@@ -13840,3 +13840,13 @@
 - 2026-11-30 04:33 Prompt kept to 5 numbered steps, per the decision that prompts have 5 steps.
 - 2026-11-30 04:33 Seed reset uses the existing seed entry point and a name and host guard, per the safety rules.
 - 2026-11-30 04:33 Row 26 time box starts at round 559, so it closes at round 571 and parks at round 570.
+- 2026-11-30 04:37 Row 26 closes BUILT with 'owner check pending' for notification seeding: the settings are device only and Isa must approve server storage.
+- 2026-11-30 04:37 Withdrawn and never answered consent both stay NULL ai_consent_at. The app cannot tell them apart and no migration is approved, so the seed keeps both.
+- 2026-11-30 04:37 Refunded seed user added now, since it is a subscription state the row names and needs no approval.
+- 2026-11-30 04:37 Seed guard accepting any localhost port is parked, not fixed. A host check cannot stop a tunnel, and a port rule would break Colima on 55432.
+- 2026-11-30 04:37 Jev said ask. Not used: Isa forbids asking, and the open items are owner steps that get parked. Run kept.
+- 2026-11-30 04:38 Chose run over ask: Isa forbids questions, and the only open item (notification seed) is already parked as an owner check, so row 26 can close without a ruling.
+- 2026-11-30 04:38 Chose run over stop: rows 26, 27, 28, 30 and 31 remain and no hosted or destructive action is involved.
+- 2026-11-30 04:38 Jev's 93% ask was not followed because ask is not an allowed action. Its 31% on clean completion argues for the smallest task, so the prompt covers only the row 26 close.
+- 2026-11-30 04:38 Rewrote the prompt to state the loop/phase4 branch rule and the no git rule, which the rejected prompt left out.
+- 2026-11-30 04:38 Withdrawn and never answered seed users stay NULL ai_consent_at (accepted in round 560).

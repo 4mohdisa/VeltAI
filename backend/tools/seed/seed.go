@@ -105,6 +105,8 @@ func accountUsers() []user {
 			access: &access{entitlement.StateExpired, "month", -3}, consent: consentWithdrawn},
 		{ID: "seed_sub_cancelled", Email: "subcancelled", Name: "Cam Cancelled",
 			access: &access{entitlement.StateCancelledActive, "month", 12}, consent: consentNeverAnswered},
+		{ID: "seed_sub_refunded", Email: "subrefunded", Name: "Rae Refunded",
+			access: &access{entitlement.StateRefunded, "year", 20}, consent: consentNeverAnswered},
 	}
 	for i := range users {
 		users[i].Email += seedEmailDomain

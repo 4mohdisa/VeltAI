@@ -1,6 +1,6 @@
 # Seed data (local only)
 
-Fills a local Lume database with eleven fake users for testing. Never point it at a hosted database.
+Fills a local Lume database with twelve fake users for testing. Never point it at a hosted database.
 
 ## Run
 
@@ -9,7 +9,7 @@ From `backend/`, with the local dev database up (`docker compose -f docker-compo
 ```sh
 export DATABASE_URL=postgres://lume:lume-local-dev-only@127.0.0.1:55432/lume
 
-go run ./tools/seed          # seed: removes existing seed users, then adds all eleven
+go run ./tools/seed          # seed: removes existing seed users, then adds all twelve
 go run ./tools/seed load     # seed, plus the 50 load test users
 go run ./tools/seed reset    # reset: removes seed users only
 ```
@@ -50,6 +50,7 @@ All values are fake. Only the `seed_sub_` and load test users have subscription 
 | `seed_sub_billing` | subbilling@example.test | Billing issue (`past_due`), 6 days of grace left; AI consent withdrawn |
 | `seed_sub_expired` | subexpired@example.test | Expired 3 days ago; AI consent withdrawn |
 | `seed_sub_cancelled` | subcancelled@example.test | Cancelled, paid through for 12 more days; AI consent never answered |
+| `seed_sub_refunded` | subrefunded@example.test | Refunded with 20 days of the period left, no access; AI consent never answered |
 | `seed_load_01` to `seed_load_50` | load01@example.test to load50@example.test | `load` only, for `cmd/loadtest`: the heavy user's history, an active plan and 60 feedback messages |
 | `seed_broken_streak` | brokenstreak@example.test | Daily sessions from 40 to 10 days ago, then none (streak 0, longest 31) |
 

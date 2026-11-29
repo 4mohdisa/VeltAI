@@ -118,6 +118,7 @@ func TestPG_ResetSeedsEveryState(t *testing.T) {
 			"seed_sub_billing":   {entitlement.StateBillingIssue, true},
 			"seed_sub_expired":   {entitlement.StateExpired, false},
 			"seed_sub_cancelled": {entitlement.StateCancelledActive, true},
+			"seed_sub_refunded":  {entitlement.StateRefunded, false},
 		} {
 			state, expires, err := store.Entitlement(ctx, id)
 			if err != nil {
@@ -137,6 +138,7 @@ func TestPG_ResetSeedsEveryState(t *testing.T) {
 			"seed_sub_billing":   {false, true},
 			"seed_sub_expired":   {false, true},
 			"seed_sub_cancelled": {false, false},
+			"seed_sub_refunded":  {false, false},
 		} {
 			at, err := store.AIConsentAt(ctx, id)
 			if err != nil {
@@ -161,8 +163,8 @@ func TestPG_ResetSeedsEveryState(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(emails) != 11 {
-			t.Errorf("%d seeded users, want 11", len(emails))
+		if len(emails) != 12 {
+			t.Errorf("%d seeded users, want 12", len(emails))
 		}
 		for _, e := range emails {
 			if !strings.HasSuffix(e, "@example.test") {
