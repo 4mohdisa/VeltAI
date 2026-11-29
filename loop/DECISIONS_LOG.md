@@ -14131,3 +14131,11 @@
 - 2026-11-30 06:16 Handover and notes disagree on rows 23, 28 and 30; the prompt reconciles them against PHASE4_ROWS.md rather than guessing.
 - 2026-11-30 06:16 Jev suggested ask or stop; rejected both. Stopping is not allowed while rows remain, and asking is forbidden. Chose the smallest task (low confidence rule).
 - 2026-11-30 06:16 Row 23 (simulator and Maestro) stays for the soak rows, per Isa's override 7. No simulator run this round.
+- 2026-11-30 06:17 Round 626: chose the small Row 30 step over the full Row 30. Jev confidence is low (0.24) and risk is high (1.7), so a smaller docs-only task is safer.
+- 2026-11-30 06:17 Round 626: the round 625 flag (type check or tests not run) is handled as the one allowed follow-up. tsc was run and passed with 0 errors, and no code changed, so Jest is not needed.
+- 2026-11-30 06:17 Round 626: Jev's stop signal (49%) not acted on. No stop condition is met: rows 9, 23, 30 and 31 are still open.
+- 2026-11-30 06:17 Round 626: Row 9 stays blocked on Isa's leaving copy. Row 23 and 27 owner steps are parked in OWNER_CHECKS_phase4.md. The scan model default shuts down 1 Dec 2026; this stays an owner check. No code change is made for it without approval.
+- 2026-11-30 06:17 Round 626: the five Row 25 bugs that dropped out of the row are added to KNOWN_ISSUES.md under Row 30, not to a row.
+- 2026-11-30 06:17 Round 627: the loop rejected the round 626 prompt for not naming the loop/phase4 branch. Rewrote it with an explicit branch check and no git writes.
+- 2026-11-30 06:17 Round 627: Row 30 step 1 (docs only) chosen. Jev confidence is low (0.14) and risk is 1.6, so a smaller task is right. No stop condition is met, so the loop continues.
+- 2026-11-30 06:17 Round 627: the count line is taken as 35 of 39 from the status column, as the Claude Code report said. The prompt asks for a recount from the table to confirm it.

@@ -1,15 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 625)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps.
+# Lume Loop Notes: Phase 4 (round 627)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps. Every prompt must name the loop/phase4 branch.
 
 ## Isa checks (not blocking)
-Migrations 20261130000001, 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage; consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts and in-app Terms promise a free tier.
-Privacy: approve 21 events and ratings wording, then redeploy web policy.
-Scan model (URGENT): approve, set LUME_GEMINI_SCAN_MODEL, run one live scan. gemini-2.5-flash shuts down 1 Dec 2026.
-Deploy backend before app (feature_rated and food version field; old backend rejects batches).
+Migrations 20261130000001, 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage; consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts, faq.ts and in-app Terms promise a free tier.
+Privacy: approve 21 events and rating wording, then redeploy web policy.
+Scan model (URGENT, default shuts down 1 Dec 2026): approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
+Deploy backend before app (feature_rated and food version field).
 
 ## State
-BUILT: 1-8, 2.2, 2b-2d, 6, 6b, 7, 8, 10-14b, 15-19, 21, 22, 24, 25, 26, 28, 29, 31 partly. Owner check pending: 20, 26, 27.
-PARTIAL: 9 (blocked on copy), 23, 31. DIFFERENT: 30 (verify in PHASE4_ROWS.md).
+BUILT: 35 of 39 rows. Owner check pending: 20, 26, 27.
+PARTIAL: 9 (blocked on copy), 23 (Maestro and sign in), 31 (soak).
+DIFFERENT: 30 (docs). Round 627 does step 1 (KNOWN_ISSUES, count line).
 
 ## Blocked on Isa (do not retry)
 - Unsent meals and workouts after expired session: keep or clear across accounts.
@@ -25,7 +26,7 @@ PARTIAL: 9 (blocked on copy), 23, 31. DIFFERENT: 30 (verify in PHASE4_ROWS.md).
 ## Open work
 - 14a parked: Ask me switch, don't ask again, npm run feedback. HealthKit not wired (device steps).
 - 22 parked: coverage report, state matrix, parity extension, accessibility.
-- 25 closed (BUILT). Parked: queue synced-food edits offline; held edits lost on restart; rows without version; open sheet overwritten by refetch; 409 after server delete; gym sessions and recipes no version check; in-flight POST after delete; queued toasts say back online on expired session.
+- 25 parked: queue synced-food edits offline; held edits lost on restart; rows without version; open sheet overwritten by refetch; 409 after server delete; gym sessions and recipes no version check; in-flight POST after delete; queued toasts say back online on expired session; deleting a queued confirmed scan leaves server review card; direct scan removed mid run still saves; pipeline scan past day sends today; label scan drops fibre, treats ml as g; new Food log with final 401 lost (all five go to KNOWN_ISSUES in round 627).
 - 31: successful refresh no replay; yesterday's refused queued workout stays in streak; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; effort not stored in queue; lost reply can show workout twice; rebuild queued gym rows after restart.
 - Other: act warnings at summaryGymStatus.loading.render.test.tsx:139; pull to refresh disables gym button; worker exit warning intermittent; same-day sheet strings English only; queue.ts console.warn English; secrets scanner misses some keys and skips unreadable files; stale free scan comments in label-scan.tsx and scanSeam.test.ts.
 - handleUpgradeRequired ignores RevenueCat paywall result (row 6b).
@@ -36,7 +37,7 @@ PARTIAL: 9 (blocked on copy), 23, 31. DIFFERENT: 30 (verify in PHASE4_ROWS.md).
 - 8: win back copy; cancelled plan opens winback; refunded plans show paywall.
 - 7: trial copy; Restore during purchase; Subscribe during restore.
 - 9: usage sentence; Apple signature unchecked (flag off).
-- 14a: exception after save would show error and retry would count twice; FeatureRatingForm can double send.
+- 14a: exception after save shows error and retry counts twice; FeatureRatingForm can double send.
 - 19: gym sessions query misleads planner; profile insert repeated on food create.
 - 26: seed guard accepts any localhost port; seed users cannot sign in.
 - Food: scan log delete FK; saved food skips checks; food name uncapped.
@@ -69,15 +70,10 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Isa forbids asking; open items are parked.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Time box: round 574 row 28, round 577 row 30, round 619 row 14a closed by time box.
-- Round 603, 618, 623: prompts with more than 5 steps rejected by loop; max 5 steps.
-- Round 604: Save anyway kept as a confirm.
-- Round 606: scan model from LUME_GEMINI_SCAN_MODEL; default stays until Isa approves.
-- Round 610: 401 first save kept in queue; sign out clears queue.
-- Round 613-614: queueExpired option (off by default); 400, 403, 422 not queued.
-- Round 615: feature_rated shipped (names and rating only, opt-in).
-- Round 620: 14a BUILT by time box. Round 621: 6b BUILT.
-- Round 622: checkpoint, no changes.
-- Round 623: Row 25 conflict PATCH built.
-- Round 624: Row 25 checks passed (full Jest, food Postgres tests).
-- Round 625: Row 25 closed as BUILT by time box. Status of rows 23, 28, 30 reconciled against PHASE4_ROWS.md, not guessed.
+- Time box: round 574 row 28; round 577 row 30 (reopened as DIFFERENT, round 626); round 619 row 14a closed by time box.
+- Max 5 numbered steps per prompt (loop rejects more).
+- Round 604: Save anyway kept as a confirm. Round 606: scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves.
+- Round 610: 401 first save kept in queue; sign out clears queue. Round 613-614: queueExpired option, off by default; 400, 403, 422 not queued.
+- Round 615: feature_rated shipped (names and rating only, opt-in). Round 620: 14a BUILT by time box. Round 621: 6b BUILT.
+- Round 625: status reconciled against PHASE4_ROWS.md.
+- Round 626: Row 30 step 1 chosen. Round 627: prompt rewritten after loop rejected it for not naming loop/phase4; Row 30 step 1 is docs only (KNOWN_ISSUES five Row 25 items, count line 35 of 39).

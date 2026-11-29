@@ -85,3 +85,10 @@ Left as is in Phase 3. Each line says where the issue is and why it was left. So
 
 ## Phase 4 Row 22 open items
 - Logging a food with an unknown figure still saves 0, with no warning when Add is tapped while a dash shows (src/app/food/detail.tsx, src/app/(tabs)/food.tsx). Food logs cannot store an unknown figure. Parked.
+
+## Open items from Row 25 (offline queue)
+- Deleting a confirmed scan that is still queued drops the queued write but not the server row the scan made, so its review card comes back on the next refresh (deleteFoodItem in src/lib/data/mutations.ts).
+- A direct scan whose row is removed while it runs still saves the food when the scan answers (fallbackSyncScan in src/lib/data/scan.ts).
+- A pipeline scan started on a past day sends today's date with no meal (scan.pipeline and scan.pipelineMulti in src/lib/api.ts).
+- Label scan leaves fibre out of the row it shows before the next refresh, and puts ml in that row's grams field; the values sent to the server include both fibre and the ml unit (src/app/food/label-scan.tsx).
+- A new Food tab log that gets a final 401 is not queued, so it is lost (logMeal and queueMealCreate in src/lib/data/mutations.ts).

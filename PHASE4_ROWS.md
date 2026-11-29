@@ -42,7 +42,7 @@
 | 30 | Docs and handover | README, ARCHITECTURE, API route list, HOSTING_CHECKLIST, DOGFOOD, KNOWN_ISSUES, OWNER_CHECKS_phase4.md ordered by priority | docs | review | DIFFERENT |  |
 | 31 | Soak and bug hunt | Rotate bug hunting methods one per round; exit when 10 rounds in a row find no new bug and every gate is green | any | npm run verify | PARTIAL | Bug hunt, read the code: the Gym tab log button stayed enabled while the streak read was loading or had failed, so today could be logged twice; it is now disabled until a read succeeds (gymLogButtonEveryDay.render.test.tsx), not checked on a device.<br>The Gym log sheet has the same guard, and a second tap on its save no longer logs twice (gymLogSheetGuard.render.test.tsx). |
 
-Built or exact: 18 of 39
+Built or exact: 35 of 39
 
 Checkpoint 27 Nov 2026 (row 31 soak, round 43): tsc 0 errors; Jest 316 of 316 suites, 0 failed, 1,956 tests, 4 snapshots, 68 console.error, 168 console.warn; go test -race 38 packages ok, 0 failed, 16 with no test files, on lume_test_local. All gates green.
 Row 10 (round 44): daily reschedule helper src/lib/notifications/daily.ts (ensureDailySchedule: once per local day, permission read only, never prompts) with 5 tests in daily.test.ts; wiring into app start is open.
