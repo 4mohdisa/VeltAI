@@ -55,6 +55,10 @@ test('a failed POST is queued once, and neither a failed nor a later flush queue
   expect(server.posts).toHaveLength(1);
   expect(pendingCount()).toBe(1);
   expect(localItems()[0].queueKey).toBe(server.posts[0].key);
+  expect(useToastStore.getState().current).toMatchObject({
+    message: en.food.quickAddOffline.replace('{{calories}}', '250 kcal'),
+    tone: 'success',
+  });
 
   await replay(); // still no signal
   expect(pendingCount()).toBe(1);
@@ -87,16 +91,13 @@ test('a save that works posts once, keyed, with the quick add body, and queues n
   expect(localItems()).toHaveLength(1);
 });
 
-test('an expired session queues it once, says so, closes the sheet, and one replay saves it', async () => {
+test('an expired session queues it once, asks to sign in, closes the sheet, and one replay saves it', async () => {
   server.mode = 'expired';
   jest.mocked(router.back).mockClear();
   await quickAdd();
   expect(pendingCount()).toBe(1);
   expect(localItems()[0].queueKey).toBe(server.posts[0].key);
-  expect(useToastStore.getState().current).toMatchObject({
-    message: en.food.quickAddOffline.replace('{{calories}}', '250 kcal'),
-    tone: 'success',
-  });
+  expect(useToastStore.getState().current).toMatchObject({ message: en.onboarding.sessionExpired, tone: 'info' });
   expect(router.back).toHaveBeenCalledTimes(1);
 
   server.mode = 'ok';

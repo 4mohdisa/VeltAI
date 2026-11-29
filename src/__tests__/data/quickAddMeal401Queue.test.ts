@@ -13,12 +13,14 @@ import { answerOnce, installFoodServer, type FoodServer } from '../render/foodSe
 const DAY = '2026-11-30';
 const ITEM = { name: 'Quick add', quantityG: 0, calories: 250, protein: 0, carbs: 0, fat: 0 };
 const BODY = { date: DAY, meal_type: 'Lunch', food_name: 'Quick add', calories: 250, source: 'quick_add' };
-const quickAdd = () => saveFoodLog('Lunch', ITEM, BODY, { queueExpired: true });
+const onExpired = jest.fn();
+const quickAdd = () => saveFoodLog('Lunch', ITEM, BODY, { onExpired });
 
 let server: FoodServer;
 const items = () => (useFoodStore.getState().byDate[DAY] ?? []).flatMap((m) => m.items);
 
 beforeEach(async () => {
+  onExpired.mockClear();
   await __resetForTests();
   useFoodStore.getState().reset();
   server = installFoodServer();
@@ -27,6 +29,7 @@ beforeEach(async () => {
 test('a 401 queues the meal exactly once, under the key it was sent with', async () => {
   server.mode = 'expired';
   expect(await quickAdd()).toBeNull();
+  expect(onExpired).toHaveBeenCalledTimes(1);
 
   expect(server.posts).toHaveLength(1);
   expect(queuedWrites('/api/food/logs').map((m) => [m.idempotencyKey, m.body])).toEqual([[server.posts[0].key, BODY]]);
@@ -77,6 +80,7 @@ test.each([400, 403, 422])('a %i is still refused: not queued, no row', async (s
 test('a 500 keeps its current behaviour: queued as a transient failure', async () => {
   answerOnce(500);
   expect(await quickAdd()).toBeNull();
+  expect(onExpired).not.toHaveBeenCalled();
   expect(pendingCount()).toBe(1);
 });
 

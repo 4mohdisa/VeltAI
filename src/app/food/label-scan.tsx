@@ -24,9 +24,10 @@ import { Stepper } from '@/components/forms/Stepper';
 import { Badge } from '@/components/display/Badge';
 import { Screen } from '@/components/navigation/Screen';
 import { CaptureGuidanceOverlay } from '@/components/food/CaptureGuidanceOverlay';
-import { showToast } from '@/components/display/toastStore';
+import { showToast, type ToastInput } from '@/components/display/toastStore';
 import { color, radius, space, surface } from '@/lib/design/tokens';
 import { STORAGE_KEYS } from '@/lib/storage/secureStore';
+import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { saveFoodLog, slotFromParam } from '@/lib/data';
 import { api, ApiError, type ScanLabelResult } from '@/lib/api';
 import { selectedFoodDate } from '@/lib/data/foodStore';
@@ -167,13 +168,14 @@ export default function LabelScanScreen() {
       fibre: fb * qty,
       source: 'label_scan',
     };
-    let toast = t('labelScan.saved');
+    let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
+    let row: { id: string } | null;
     try {
       // One idempotency key for this POST and every replay, so a save that timed
       // out after the server stored it is not stored again. No row back: the
       // write is queued (offline, or the session expired), so the hand-typed
       // macros survive (audit 2026-08-06).
-      const row = await saveFoodLog(
+      row = await saveFoodLog(
         mealType,
         {
           name: body.food_name,
@@ -184,9 +186,12 @@ export default function LabelScanScreen() {
           fat: body.fat,
         },
         body,
-        { queueExpired: true },
+        {
+          onExpired: () => {
+            queuedToast = sessionExpiredToast();
+          },
+        },
       );
-      if (!row) toast = t('labelScan.savedOffline');
     } catch {
       // Stay on the review screen. This used to navigate away regardless, so a
       // failed save discarded every per-serving macro the user had just typed
@@ -195,7 +200,7 @@ export default function LabelScanScreen() {
       setSubmitting(false);
       return;
     }
-    showToast({ message: toast, tone: 'success' });
+    showToast(row ? { message: t('labelScan.saved'), tone: 'success' } : queuedToast);
     router.replace('/(tabs)/food');
   };
 

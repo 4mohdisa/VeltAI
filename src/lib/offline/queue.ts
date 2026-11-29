@@ -179,22 +179,25 @@ async function runUnit(m: QueuedMutation): Promise<unknown> {
  * Try a write now; on a TRANSIENT failure (offline, timeout, 5xx from a proxy or
  * a restarting backend, 429), queue it with its idempotency key and resolve null.
  * Only a permanent 4xx re-throws — replaying that would fail identically forever —
- * and an expired session, unless `queueExpired`.
+ * and an expired session, unless `onExpired` is given: it is queued too, and
+ * `onExpired` is called so the caller can say so.
  */
 export async function runOrQueue<T>(
   path: string,
   body: unknown,
   onLanded?: (row: T) => void,
   key = newQueueKey(),
-  queueExpired = false,
+  onExpired?: () => void,
 ): Promise<T | null> {
   const startedBy = account;
   try {
     return await replayQueuedPost<T>(path, body, key);
   } catch (e) {
-    if ((canReplay(e) || (queueExpired && isSessionExpired(e))) && startedBy === account) {
+    const queuedExpired = onExpired !== undefined && isSessionExpired(e);
+    if ((canReplay(e) || queuedExpired) && startedBy === account) {
       const m = await enqueue(path, body, key);
       if (onLanded) whenLanded(m, onLanded);
+      if (queuedExpired) onExpired();
       return null;
     }
     throw e;

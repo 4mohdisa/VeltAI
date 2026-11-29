@@ -17,9 +17,9 @@ import {
   type AuthState,
 } from './machine';
 import { resetAllStores } from './resetRegistry';
+import { sessionExpiredToast } from './sessionExpiredToast';
 import { executeSignOut } from './signOutSeam';
 import { showToast } from '@/components/display/toastStore';
-import i18n from '@/lib/i18n';
 import { subscribe as subscribeQueue } from '@/lib/offline/queue';
 
 // --- Injectable runtime seams (Clerk lands here later) -----------------------
@@ -107,7 +107,7 @@ export function AppStateProvider({ children }: { children: ReactNode }): JSX.Ele
           });
           break;
         case 'toast:sessionExpired':
-          showToast({ message: i18n.t('onboarding.sessionExpired'), tone: 'info' });
+          showToast(sessionExpiredToast());
           break;
         case 'retryFailedRequest':
           // The API client owns retry (its 401 handler re-issues after refresh);

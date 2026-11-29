@@ -1,4 +1,6 @@
-# Lumo — Decisions
+# Lume — Decisions
+
+**Superseded (30 Nov 2026), see the title above.** Lumo — Decisions
 
 Every line here still governs live behaviour and would cause a bug or an App
 Store rejection if silently reversed. Read this before changing behaviour; add

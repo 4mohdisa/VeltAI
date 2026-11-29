@@ -1,30 +1,31 @@
-# Lume Loop Notes: Phase 4 (round 641)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, up to 3 screens of one kind.
+# Lume Loop Notes: Phase 4 (round 643)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop rule), up to 3 screens of one kind.
 
 ## State
-BUILT: 36 of 39 (30 closing this round if docs fixes land; 28 reconciled).
+BUILT: 36 of 39.
 Owner check pending: 20, 26, 27.
 PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
-Last full Jest: round 637 checkpoint, 377 suites, 2,550 tests passed. tsc 0 errors (round 640). Go tests and simulator not run since round 637 checkpoint.
+Last full Jest: round 637 checkpoint, 377 suites, 2,550 tests passed. tsc 0 errors (round 640). Go full suite: checkpoint in round 642. Simulator not run since before row 23.
+Round 642 done: DECISIONS title check (report 642 still saw Lumo, recheck in 643).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
 - Keep or clear unsent saves after expired session.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
-- Confirm: scan body 24 MB; app light only.
+- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT.
 - Dependency pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md (queue keys, idempotency, 403 vs 404, pool size, migrations, privacy wording).
 - Deploy backend before app.
 
 ## Open work (fix only in its row)
-- 25 queue: synced-food offline edits; held edits lost on restart; rows without version; 409 after server delete; gym and recipes no version check; in-flight POST after delete; queued toasts say back online on expired session; deleted queued scan leaves review card; label scan drops fibre, treats ml as g; new Food log final 401 lost.
+- 25 queue: synced-food offline edits; held edits lost on restart; rows without version; 409 after server delete; gym and recipes no version check; in-flight POST after delete; deleted queued scan leaves review card; label scan drops fibre, treats ml as g; new Food log final 401 lost. (Queued toast on expired session: round 643.)
 - 31: refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; screens do not redraw at midnight; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice.
 - 21: Retry-After unread; Retry during limit same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
 - Other: act warnings summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook no signature check; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes backend lacks.
 
 ## Parked (fix only in its row)
-- 30: LUMO_ names in 11 older docs (FIRST_RUN_CHECKLIST, DEPLOYMENT_SECURITY, others). Dockerfile golang:1.26-bookworm unpinned. Stale free tier lines in LANDING_REDESIGN.md 355 and LEGAL_BRIEF.md 170.
+- 30: LUMO_ names in 11 older docs. Dockerfile golang:1.26-bookworm unpinned. Stale free tier lines in LANDING_REDESIGN.md 355 and LEGAL_BRIEF.md 170.
 - 20: null or {} Gemini output accepted; Claude legacy model; scan cost unmeasured; failed scans not counted against cap; stale 'free quota' comments in scan.go; cap can overshoot in parallel.
 - 8: win back copy; cancelled plan opens winback; refunded plans show paywall.
 - 7: trial copy; Restore during purchase; Subscribe during restore.
@@ -59,8 +60,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Round 604-639: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays in queue; sign out clears queue; queueExpired off by default; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in).
-- Round 630: Jev suggested stop (53%). Not stopped: exit rule not met.
-- Round 638: README deploy uses migrate.sh per HOSTING_CHECKLIST. DECISIONS.md stale lines marked superseded, not deleted.
-- Round 640: Row 30 steps 1 to 6 done. Go gating test and tsc passed.
-- Round 641: Row 30 close-out, docs only: fix rate limit line and scheme line in DECISIONS.md, reconcile Row 28 status. Jev 52% ask, 38% stop; not stopped, exit rule not met.
+- Round 604-642: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays in queue; sign out clears queue; queueExpired off by default; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in). README deploy uses migrate.sh. DECISIONS.md stale lines marked superseded, not deleted.
+- Round 630, 641: Jev suggested stop (53%, then 38%). Not stopped: exit rule not met.
+- Round 643: loop rejected round 642 prompt for 7 steps. Rewrote to 5 steps. Picked expired-session toast bug (method 1, one file).
+
+## Next
+Row 31 round 644: check the round 643 result. If clean, bug hunt method 2 (random Maestro is row 23 only; use property based tests on queue logic) or the midnight redraw item.

@@ -122,13 +122,13 @@ test('a normal save posts once, keyed, with the label body, and returns to the F
   expect(router.replace).toHaveBeenCalledWith('/(tabs)/food');
 });
 
-test('an expired session queues it once, says so, returns to the Food tab, and one replay saves it', async () => {
+test('an expired session queues it once, asks to sign in, returns to the Food tab, and one replay saves it', async () => {
   server.mode = 'expired';
   await saveLabel();
   expect(server.posts).toHaveLength(1);
   expect(queuedWrites('/api/food/logs').map((m) => m.idempotencyKey)).toEqual([server.posts[0].key]);
   expect(localItems().map((it) => it.queueKey)).toEqual([server.posts[0].key]);
-  expect(useToastStore.getState().current).toMatchObject({ message: en.labelScan.savedOffline, tone: 'success' });
+  expect(useToastStore.getState().current).toMatchObject({ message: en.onboarding.sessionExpired, tone: 'info' });
   expect(router.replace).toHaveBeenCalledWith('/(tabs)/food');
 
   server.mode = 'ok';

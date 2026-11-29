@@ -26,9 +26,10 @@ import { Button, SegmentedField } from '@/components/forms';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { showToast } from '@/components/display/toastStore';
+import { showToast, type ToastInput } from '@/components/display/toastStore';
 import { color, layout, opacity, radius, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatNumber } from '@/lib/formatting';
+import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { saveFoodLog, slotFromParam } from '@/lib/data';
 import { selectedFoodDate } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
@@ -61,12 +62,17 @@ export default function QuickAddScreen() {
     setSubmitting(true);
     const name = 'Quick add';
     const item = { name, quantityG: 0, calories: kcal, protein: 0, carbs: 0, fat: 0 };
-    let toast = t('foodLog.addedToMeal', {
+    const savedMessage = t('foodLog.addedToMeal', {
       energy: formatCalories(kcal),
       slot: mealSlotName(t, mealType).toLowerCase(),
     });
+    let queuedToast: ToastInput = {
+      message: t('food.quickAddOffline', { calories: formatCalories(kcal) }),
+      tone: 'success',
+    };
+    let row: { id: string } | null;
     try {
-      const row = await saveFoodLog(
+      row = await saveFoodLog(
         mealType,
         item,
         {
@@ -76,16 +82,19 @@ export default function QuickAddScreen() {
           calories: kcal,
           source: 'quick_add',
         },
-        { queueExpired: true },
+        {
+          onExpired: () => {
+            queuedToast = sessionExpiredToast();
+          },
+        },
       );
-      // No row: the write is queued and replays when the connection or session is back.
-      if (!row) toast = t('food.quickAddOffline', { calories: formatCalories(kcal) });
     } catch {
       showToast({ message: t('food.quickAddFailed'), tone: 'error' });
       setSubmitting(false);
       return;
     }
-    showToast({ message: toast, tone: 'success' });
+    // No row: the write is queued and replays when the connection or session is back.
+    showToast(row ? { message: savedMessage, tone: 'success' } : queuedToast);
     // Clear the busy state when we can't navigate away (deep-linked as the entry
     // route), otherwise the button spins forever (AUDIT_REPORT.md M4).
     if (router.canGoBack()) router.back();

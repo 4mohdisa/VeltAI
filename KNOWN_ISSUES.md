@@ -110,4 +110,3 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - A 409 for a food deleted on the server loses the edit.
 - Gym sessions and recipes have no version check.
 - A save already on the wire when the food is deleted still lands (src/lib/offline/queue.ts).
-- A save queued because the session expired says it will sync when you are back online.

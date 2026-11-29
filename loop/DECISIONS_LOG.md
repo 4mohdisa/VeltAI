@@ -14188,3 +14188,13 @@
 - 2026-11-30 06:34 Jev ranked ask 52%, stop 38%, run 10%. Not stopping: exit rule is not met (row 31 needs 10 clean rounds), and every gate is still open. Asking is not allowed. Continuing.
 - 2026-11-30 06:34 Parked the LUMO_ names in 11 older docs under row 30 rather than fixing them now. The rename is a naming cleanup, not a launch blocker.
 - 2026-11-30 06:34 Full checkpoint (Jest and Go) deferred to the next checkpoint round. This round is docs only, so no test run is needed.
+- 2026-11-30 06:36 Round 642: one allowed follow-up for the flagged round 641 report (no tests run). Chose tsc plus a Go checkpoint because the Go suite has not run since round 637.
+- 2026-11-30 06:36 Round 642: DECISIONS.md title changed from Lumo to Lume (the only file change, docs only). Lines not deleted.
+- 2026-11-30 06:36 Round 642: Row 28 stays BUILT by time box, as already decided. Isa is told in OWNER_CHECKS_phase4.md that BUILT here means Summary snapshots only, and he may set it to DIFFERENT.
+- 2026-11-30 06:36 Round 642: Jev suggested stop at 38% and ask at 52%. Not stopped: exit rule not met (Row 31 still PARTIAL). Ask is not used: no questions to Isa.
+- 2026-11-30 06:36 Round 642: Row 31 is the next real work because rows 9 and 23 wait on Isa (copy, Maestro, sign in).
+- 2026-11-30 06:36 Loop rejected the last prompt for 7 steps (max 5 in the loop rule, Isa's override says 8). Rewrote with 5 steps to pass both.
+- 2026-11-30 06:36 Picked the expired-session toast bug: small, in one file, has a clear expected result, and fits the row 31 method 1 bug hunt.
+- 2026-11-30 06:36 Added the DECISIONS.md title fix as step 1, because the last report still saw 'Lumo' although round 642 changed it.
+- 2026-11-30 06:36 Did not start the midnight or streak bugs: each needs a larger change, so they wait for their own rounds.
+- 2026-11-30 06:36 Report flagged round 641 was already followed up in round 642; this round is a new task, not a follow-up.
