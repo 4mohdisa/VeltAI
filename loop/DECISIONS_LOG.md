@@ -13631,3 +13631,7 @@
 - 2026-11-30 03:14 Round 512: the secrets scan failure breaks npm run verify, which row 29 claims is green. Fixing it first, it is a small change in a test file.
 - 2026-11-30 03:14 Jev said ask 66%. Rules forbid asking, so no question sent to Isa.
 - 2026-11-30 03:14 No automatic flag on the last report this round, so no follow-up rule applied.
+- 2026-11-30 03:15 Round 513: verify run chosen first, because the last report and the handover both flag that verify has not been confirmed green and the handover asks for a type check and test pass before moving on.
+- 2026-11-30 03:15 Round 513: the last report's note on a closing-check round is respected; this round is a gate run, with one fix pass at most before parking.
+- 2026-11-30 03:15 Rows 16 and 18: notes say BUILT, file says DIFFERENT. Reconcile to BUILT only if their own tests pass in this verify run, which is the evidence we have.
+- 2026-11-30 03:15 Row 19 is the next row after verify, as the plan says.
