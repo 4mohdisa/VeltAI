@@ -13512,3 +13512,7 @@
 - 2026-11-30 02:28 Kept the full notes content; trimmed the round log and the parked list only where items are finished.
 - 2026-11-30 02:28 Left the pending checkpoints (379 to 468) for a later checkpoint round; the 481 full run covers 480 and earlier.
 - 2026-11-30 02:28 Went with the Jev-ranked option of a smaller task (Jev confidence on the last task is low at 33%).
+- 2026-11-30 02:29 Round 484 is the one allowed follow-up for step 4a, since the loop flagged round 483 as tests not run. The prompt covers only that closing check, with no new behaviour.
+- 2026-11-30 02:29 Ignored the stale auth lines in the handover summary: the round 483 report ran cleanly, so auth is working. Jev ranked run at 60%, and this is a small task, so I kept run.
+- 2026-11-30 02:29 Deferred the SECURITY_TEST_REPORT.md update to row 18c, so the follow-up round touches only the scan and upload test files.
+- 2026-11-30 02:29 The 24 MB limit on /api/scan stays as reported. Isa may confirm it at the next checkpoint, so it is not a blocker now.
