@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 666)
+# Lume Loop Notes: Phase 4 (round 667)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 5 numbered steps per prompt. Max 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak). Row 28 BUILT by time box.
 Round 660 checkpoint green: tsc 0, full Jest 382 suites, 2,632 tests. Full Go suite: round 642. Simulator not run since before row 23.
-Round 665: discarded scan delete goes through deleteServerFood once; 9 suites, 181 tests pass.
+Round 666: scan removed before answer deletes its server row once. 26 scanDiscard tests pass; wider run 115 suites, 883 tests. Full Jest not run.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -19,13 +19,14 @@ Round 665: discarded scan delete goes through deleteServerFood once; 9 suites, 1
 - Deploy backend before app.
 
 ## Open work (row 31 unless noted)
-- ACTIVE round 666: scan removed before pipeline answers deletes its server row once when the answer arrives (no polling for a hidden row).
-- Swiping away a failed session scan uses deleteFoodItem, which leaves its server row.
+- NEXT: checkpoint round 667 (full tsc and full Jest, no edits).
+- Then swipe away a failed or analysing session scan: deleteFoodItem ignores serverLogId, so the server row stays and an analysing poller keeps running.
 - Weekly macros count a queued delete until it is sent.
 - Midnight redraw of the food day.
 - Property based tests on queue logic (bug hunt method 2).
 - Refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
 - Scan confirm has no version check; server 4xx on confirm drops unsent changes; sheet on a row with no version saves with the current version; scan review rename sheet not version pinned.
+- Scan removed before answer: sign out sends its delete under the new session; discard sends no calibration signal; refresh shows server row beside local one; app closed before answer brings row back.
 - 25: gym and recipes no version check; label scan drops fibre and treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
 - 21: Retry-After unread; Retry during limit shows same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
 - Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks.
@@ -57,13 +58,13 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Rounds 604-662: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; scan delete FK fix by ON DELETE SET NULL migration.
 - Rounds 658, 661: offline edit and delete queues for synced foods chosen over midnight redraw (data loss first).
 - Round 663: loop rejects prompts over 5 steps; prompts use max 5.
-- Round 664: docs follow-up on the 663 flag. Round 665: 664 flag treated as spent follow-up; leftover parked.
 - Round 665: discarded scan delete chosen over weekly macros (data loss before display).
 - Round 666: pending scan delete chosen over weekly macros (server row returns on refresh).
+- Round 667: checkpoint kept over Jev's swipe-away pick (83%). Reason: loop flag requires full tsc and Jest before more work; last report says full Jest not run.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
 
 ## Next
-Round 666: pending scan delete. Then weekly macros queued delete. Then midnight redraw. Then property based tests on queue logic.
+Round 667: checkpoint (full tsc and Jest). Then swipe away a failed or analysing session scan. Then weekly macros queued delete. Then midnight redraw. Then property based tests on queue logic.

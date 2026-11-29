@@ -14282,3 +14282,5 @@
 - 2026-11-30 07:19 Chose the pending scan delete over weekly macros: the server row returns on refresh (data before display).
 - 2026-11-30 07:19 Round 665 report was not flagged partly done, so no follow-up was spent; next task is new.
 - 2026-11-30 07:19 Prompt uses 5 steps to stay under the loop limit.
+- 2026-11-30 07:22 Round 667: kept the checkpoint over Jev's swipe-away pick (83%). Reason: the loop flag requires a full type check and full app Jest before more work, and the last report says full Jest was not run. Swipe-away is next round.
+- 2026-11-30 07:22 Round 667: the checkpoint prompt changes no files and skips Go, which the flag did not ask for.
