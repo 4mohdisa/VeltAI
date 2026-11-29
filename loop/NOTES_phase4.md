@@ -1,25 +1,27 @@
-# Lume Loop Notes: Phase 4 (round 661)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 663)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop limit), up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
 Round 660 checkpoint green: tsc 0 errors, full Jest 382 suites, 2,632 tests pass. Full Go suite: round 642. Simulator not run since before row 23.
-Flag on round 660 treated as closed (checkpoint had no open part).
+Round 661: offline delete queue for synced foods done. Scan food delete still fails on the server (FK).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
-- Keep or clear unsent saves after an expired session (includes queued edits).
+- Keep or clear unsent saves after an expired session (includes queued edits and queued deletes).
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT.
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md (queue keys, idempotency, pool size, migrations, privacy wording).
-- Deploy backend before app.
+- Deploy backend before app. Apply scan FK migration to hosted DB (after round 663).
 
 ## Open work (row 31 unless noted)
-- Round 661: offline delete of a synced food is queued (in progress).
+- Round 663: scan_sessions.food_log_id ON DELETE SET NULL migration plus Go test (in progress).
 - Next: midnight redraw; property based tests on queue logic; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
+- Weekly macros read server list directly: a queued delete still counts until sent.
+- Discarding a scan made this session offline does not queue the server row delete; discarding a server scan sends DELETE twice online.
 - Edit failing with a 5xx is still dropped with no message (existing test expects this).
 - Server 4xx on the scan confirm drops unsent changes; scan confirm has no version check.
 - Sheet on a row with no version yet saves with whatever version the row has then.
@@ -51,14 +53,14 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Rounds 604-658: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); create answer version kept; scan confirm returns version; lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; late scan answer after save is superseded.
-- Round 658: offline edit queue for synced foods chosen over midnight redraw (data loss first).
-- Round 660: checkpoint first, midnight redraw after it is green.
-- Round 661: offline delete queue chosen over midnight redraw (data loss first). Midnight redraw next.
+- Rounds 604-661: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version.
+- Rounds 658, 661: offline edit and delete queues for synced foods chosen over midnight redraw (data loss first).
+- Round 662: scan delete FK fix by new migration (ON DELETE SET NULL) before midnight redraw.
+- Round 663: loop rejects prompts over 5 steps; prompts use max 5.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
 
 ## Next
-Round 661: offline delete queue. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).
+Round 663: scan FK migration and Go test. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).

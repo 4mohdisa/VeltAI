@@ -14262,3 +14262,12 @@
 - 2026-11-30 07:08 Midnight redraw moves to the next round after this one; property based tests follow it.
 - 2026-11-30 07:08 Jev ranked the midnight redraw first; kept the delete queue because it is a concrete data loss path the report found and Jev cannot see the code.
 - 2026-11-30 07:08 Prompt uses 5 numbered steps, within the 8 step limit.
+- 2026-11-30 07:11 Chose the scan delete migration: it is a server 500 on every delete of a photo scan food and it blocks queued deletes from finishing; a new migration is allowed, existing ones are not edited.
+- 2026-11-30 07:11 Protected learning_store_pg_test.go is not edited; any failure there is reported, not patched.
+- 2026-11-30 07:11 Migration applied to lume_test_local only; hosted apply is an owner step in OWNER_CHECKS_phase4.md.
+- 2026-11-30 07:11 Midnight redraw moved to after this fix, per the existing order.
+- 2026-11-30 07:11 Used a run, not ask: action ask is disabled by the brief.
+- 2026-11-30 07:11 Prompt cut to 5 numbered steps because the loop rejected 8. The brief allows 8, but the loop limit is 5, so 5 is used from now on.
+- 2026-11-30 07:11 Chose the scan FK migration first (round 662 plan): it stops queued deletes of scan foods from failing with 500 on every replay and blocking the queue.
+- 2026-11-30 07:11 Migration goes to lume_test_local only; hosted apply stays an owner step.
+- 2026-11-30 07:11 Jev suggested ask. Not used: ask is disabled, and the next step is a small, reversible, local change.

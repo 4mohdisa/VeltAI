@@ -25,7 +25,7 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - getAnomalies and dismissAnomaly (src/lib/api.ts) call routes the backend does not have and degrade to empty, so the anomaly banner never appears.
 - Recipe ingredients and saved meal items come back in random order, because they are sorted by a random UUID id (ORDER BY id in backend/internal/recipes/pg.go:126 and :292). Found in Round 173 and not fixed, since fixing it changes behaviour.
 - Integration sync reads only the first page (Strava per_page=50 at backend/internal/integrations/strava.go:127, WHOOP limit=25 at whoop.go:108) and then moves last_sync_at to now (integrations.go:442), so any workouts past that page are never imported. Found in Round 174 and not fixed.
-- A food log that came from a photo scan cannot be deleted: scan_sessions.food_log_id references food_logs with no ON DELETE rule (supabase/migrations/20260712000001_onboarding_cuisine.sql:47), so DELETE FROM food_logs (backend/internal/food/pg.go) fails with a foreign key violation. Every pipeline scan links its session up front.
+- **Fixed (30 Nov 2026) by supabase/migrations/20261201000002_scan_sessions_food_log_set_null.sql, not yet applied to the hosted database.** A food log that came from a photo scan cannot be deleted: scan_sessions.food_log_id references food_logs with no ON DELETE rule (supabase/migrations/20260712000001_onboarding_cuisine.sql:47), so DELETE FROM food_logs (backend/internal/food/pg.go) fails with a foreign key violation. Every pipeline scan links its session up front.
 
 ## Parked in the earlier loop (loop/NOTES.md)
 - Row 103 item 1 and the Macros variant of item 2: need 7-day data, a food store data model change.
@@ -105,6 +105,6 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - A pipeline scan started on a past day sends today's date with no meal (scan.pipeline and scan.pipelineMulti in src/lib/api.ts).
 - Label scan leaves fibre out of the row it shows before the next refresh, and puts ml in that row's grams field; the values sent to the server include both fibre and the ml unit (src/app/food/label-scan.tsx).
 - A food edit held after a conflict is lost on restart (src/lib/data/mutations.ts).
-- The delete of a synced food made offline is now queued and hidden until it is sent; for a food that came from a photo scan the server's delete fails (see the photo scan item above), so it stays queued and hidden while the server still counts it.
+- The delete of a synced food made offline is now queued and hidden until it is sent; where the photo scan migration above is not applied, the server's delete of a photo scan food fails, so it stays queued and hidden while the server still counts it.
 - Gym sessions and recipes have no version check.
 - A save already on the wire when the food is deleted still lands (src/lib/offline/queue.ts).
