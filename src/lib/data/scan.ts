@@ -6,7 +6,7 @@ import { api, ApiError, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { activePollers, deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
 import { barcodeProductFromApi, SLOTS } from './mappers';
-import { findFoodItem, selectedFoodDate, useFoodStore } from './foodStore';
+import { findFoodItem, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
 import { aiDetectedItems, type DetectedItem } from '@/lib/mock/ai';
 import { exampleBarcodeProduct, lookupBarcode, type BarcodeProduct } from '@/lib/food/barcode';
@@ -308,13 +308,17 @@ export function updateFoodLogStatus(
  * Fallback when the async pipeline is unavailable: run the synchronous
  * /api/scan and confirm the result directly (no review step), so a no-key /
  * degraded backend still produces a usable log. If the sync call also fails,
- * the row flips to 'failed'.
+ * the row flips to 'failed'. A row removed before the scan, or before its answer,
+ * is not saved; /api/scan makes no food row, so there is none to delete.
  */
 function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, mimeType: string): void {
+  if (!findFoodItem(localId)) return;
   trackScanChain(
     api.scan
     .analyze(imageBase64, mimeType)
     .then((r) => {
+      const found = findFoodItem(localId);
+      if (!found) return;
       const store = useFoodStore.getState();
       store.resolvePending(localId, {
         name: r.food_name,
@@ -333,7 +337,7 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
       recordFeatureUse('photo_scan');
       scanEntries.delete(localId);
       queueMealCreate(localId, queueKey, SCAN_CONFIRM_PATH, {
-        date: findFoodItem(localId)?.day ?? selectedFoodDate(),
+        date: found.day,
         meal_type: slot,
         food_name: r.food_name,
         quantity: r.quantity,

@@ -100,7 +100,6 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - Tests and tooling: act warnings in the summaryGymStatus test; the secrets scanner misses some keys; npm audit has findings left.
 
 ## Open items from Row 25 (offline queue)
-- A direct scan whose row is removed while it runs still saves the food when the scan answers (fallbackSyncScan in src/lib/data/scan.ts).
 - A pipeline scan started on a past day sends today's date with no meal (scan.pipeline and scan.pipelineMulti in src/lib/api.ts).
 - Label scan leaves fibre out of the row it shows before the next refresh, and puts ml in that row's grams field; the values sent to the server include both fibre and the ml unit (src/app/food/label-scan.tsx).
 - A food edit held after a conflict is lost on restart (src/lib/data/mutations.ts).

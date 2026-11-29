@@ -14315,3 +14315,11 @@
 - 2026-11-30 07:31 Jev ranks run at 88%, and this matches the choice. No reason to override.
 - 2026-11-30 07:31 Blocked on Isa items unchanged. The scan model shutdown on 1 Dec is listed as urgent and cannot be done by the loop.
 - 2026-11-30 07:31 Jev risk 1.6 of 2 noted. No stop: the exit rule is not met and nothing points at hosted production.
+- 2026-11-30 07:32 Round 675 follow-up accepted as closed: tsc 0, lint 0, 22 weekly macros tests and 355 hooks importer tests pass. Full Jest moved to the round 677 checkpoint, so the flag is not chased again now.
+- 2026-11-30 07:32 Round 676 picks scan removed before the answer (handover NEXT). It is a data correctness bug and is smaller than the weekly reload.
+- 2026-11-30 07:32 Weekly reload and queued-delete counting stay as the next Row 31 items after the scan fix.
+- 2026-11-30 07:32 Full suites deferred to round 677 per the checkpoint schedule.
+- 2026-11-30 07:33 Rewrote the rejected round 676 prompt to 5 numbered steps. The loop rule says max 5; the brief override allows 8, but 5 satisfies both.
+- 2026-11-30 07:33 Kept the scan removed fix as the next task, as the handover NEXT says, rather than the checkpoint.
+- 2026-11-30 07:33 Full Jest checkpoint moves to round 678 because this round is the rewritten 676 task.
+- 2026-11-30 07:33 No new strings and no es or fr work: English only at launch (Isa override 1).

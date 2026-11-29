@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 675)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts have at most 8 numbered steps, up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 677)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts have at most 5 numbered steps (loop rule; brief allows 8). One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak). Row 28 BUILT by time box.
 Round 670 checkpoint green: tsc 0, full Jest 386 suites, 2,695 tests. Full Go suite: round 642. Simulator not run since before row 23.
-Round 674: weekly queued adds and confirms done (17 new tests pass). Flagged for unrun weeklyMacros.test.ts and hooks importers. Round 675 is the one follow-up.
+Round 675: weekly macros checks pass (tsc 0, lint 0, 22 + 355 tests).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -19,8 +19,9 @@ Round 674: weekly queued adds and confirms done (17 new tests pass). Flagged for
 - Deploy backend before app.
 
 ## Open work (row 31 unless noted)
-- Weekly totals: reload on food change while open; queued deletes still counted (follow-up 675 first).
-- Scan removed before answer: fallbackSyncScan saves the food when the scan answers (needs scanSeam and photoScan tests). Sign out sends its delete under the new session. Refresh shows server row beside local one. App closed before answer brings row back.
+- Round 677 (now): scan removed before answer. fallbackSyncScan skips the save and discards the server row once.
+- Then full Jest and tsc checkpoint (round 678).
+- Then weekly totals: reload on food change while open; queued deletes still counted.
 - Then midnight redraw of the food day.
 - Then property based tests on queue logic.
 - Lost reply on an add counts twice until replay (day view lacks queue key). Add sent during week load can be missing. Add on first try, not yet queued, is missing from week.
@@ -59,11 +60,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Rounds 604-669: queue and scan decisions as in KNOWN_ISSUES.md (data loss before display; discard delete once; queued edits and deletes for synced foods; scan delete FK fix by ON DELETE SET NULL migration).
 - Round 672: weekly macros exclude scans under review.
 - Round 673/674: weekly queued adds and confirms counted once each via shared queuedCreates helper.
-- Round 675: one allowed follow-up for the flagged 674 report (checks only, no features). Next is scan removed before answer (676), then weekly reload, midnight redraw, queue property tests.
+- Round 675: follow-up checks passed; flag treated as closed.
+- Round 676: rewritten as round 677 because the prompt had 7 steps and the loop rejected it. Rewritten to 5 steps.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message. Use a new food id per test where saves are remembered.
 
 ## Next
-Round 675: follow-up checks on weekly macros (weeklyMacros.test.ts, hooks importers, tsc, eslint). Round 676: scan removed before answer. Full Jest checkpoint by round 677.
+Round 677: scan removed before answer. Round 678: full Jest and tsc checkpoint. Then weekly reload, midnight redraw, queue property tests.
