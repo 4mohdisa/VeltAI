@@ -24,6 +24,7 @@ import type { ExerciseLibraryItem, GymExerciseInput, LoggedParameters, Parameter
 import { track } from '@/lib/analytics';
 import { lastSetsFor, useGymRange, type LastSets } from '@/lib/data/gymRange';
 import { useToday } from '@/lib/data/gymSchedule';
+import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { color, motion, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
@@ -188,7 +189,7 @@ function inputFor(row: Row, st: RowState | undefined): GymExerciseInput | null {
 
 export default function GymSessionScreen(): JSX.Element {
   const { t } = useTranslation();
-  const { today, loading, isError, refetch } = useToday();
+  const { today, loading, isError, refetch, revalidate } = useToday();
   const { sessions: history } = useGymRange(HISTORY_DAYS);
   const navigation = useNavigation();
   const { mode: modeParam } = useLocalSearchParams<{ mode?: string }>();
@@ -241,6 +242,9 @@ export default function GymSessionScreen(): JSX.Element {
 
   const rows = useMemo(() => [...plannedRows, ...extras], [plannedRows, extras]);
   const hasExercises = rows.length > 0;
+  // The log sheet (which always sets a mode) has read today before it opens this
+  // screen. Opened directly, a failed read leaves the day unknown: no save.
+  const dayUnknown = isError && !today && (mode === undefined || !hasExercises);
   // Every read goes through this, so an untouched row looks the same to the
   // rows, to `dirty` and to the completion rate.
   const stateOf = (row: Row) => states[row.key] ?? initialStateFor(row, mode);
@@ -429,15 +433,18 @@ export default function GymSessionScreen(): JSX.Element {
       else {
         leavingRef.current = false;
         setSaving(false);
+        revalidate();
       }
     },
-    [plannedRows, extras, states, today, mode],
+    [plannedRows, extras, states, today, mode, revalidate],
   );
 
   // A second workout on a logged day is allowed, but only once the user confirms it.
+  // This device's own log counts too: the server may not have it yet (offline queue).
   const finishWorkout = useCallback(
     (successMessage: string) => {
-      if (today?.already_checked_in) setConfirmMessage(successMessage);
+      const loggedHere = currentStreak(useGymStore.getState().streak).gymLoggedToday;
+      if (today?.already_checked_in || loggedHere) setConfirmMessage(successMessage);
       else void saveWorkout(successMessage);
     },
     [today, saveWorkout],
@@ -620,7 +627,7 @@ export default function GymSessionScreen(): JSX.Element {
         title={today?.template?.name ?? t('gymSession.defaultTitle')}
         showBack
         footer={
-          hasExercises && !pad ? (
+          hasExercises && !dayUnknown && !pad ? (
             <Button
               title={t('gymSession.finish')}
               onPress={() => finishWorkout(t('gymSession.saved'))}
@@ -636,7 +643,7 @@ export default function GymSessionScreen(): JSX.Element {
             <Skeleton width="100%" height={72} rounded={radius.lg} />
             <Skeleton width="100%" height={72} rounded={radius.lg} />
           </View>
-        ) : !hasExercises && isError && !today ? (
+        ) : dayUnknown ? (
           // An unknown day must not read as "Nothing scheduled" — the log-session pattern.
           <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
         ) : !hasExercises ? (

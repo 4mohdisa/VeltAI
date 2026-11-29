@@ -13969,3 +13969,8 @@
 - 2026-11-30 05:10 Kept the planned order: round 588 is gymLoggedToday midnight fix, round 589 is the same day confirm for offline and direct open.
 - 2026-11-30 05:10 Jev (run 95%) agrees with running; chose the planned task because it is small and has a clear test with a fake clock.
 - 2026-11-30 05:10 Full Jest and Go are not run this round; the checkpoint is held for a later round, since rounds 586 and 587 already ran related suites.
+- 2026-11-30 05:13 Round 589 picks the session.tsx same day fix. It follows the midnight fix in round 588 and the step plan in the notes.
+- 2026-11-30 05:13 Kept the 5 step limit the loop enforces, not the brief's 8.
+- 2026-11-30 05:13 Full checkpoint moved to round 590, as planned, so this round stays small.
+- 2026-11-30 05:13 Summary workout length after midnight stays parked for row 31; it is a small display bug, not a blocker.
+- 2026-11-30 05:13 No simulator flow this round (rule 7: simulator flows only in row 23 and the soak rows).
