@@ -13796,3 +13796,7 @@
 - 2026-11-30 04:09 Round 548: prompt cut to one component (scan confirm) after the loop rejected the multi-screen prompt.
 - 2026-11-30 04:09 Scan confirm fix stays the next row 25 step; full Jest waits for the checkpoint round.
 - 2026-11-30 04:09 Queue-vanish and fibre items stay parked in row 25; one component per round.
+- 2026-11-30 04:11 Chose the full checkpoint: three rounds (545, 547, 549) changed shared save code and only targeted tests have run since round 543, as the round 549 report recommends.
+- 2026-11-30 04:11 Row 25 stays PARTIAL; its time box (544 to 558, Parked at 556) still has room after the checkpoint.
+- 2026-11-30 04:11 Did not start the scan UTC date issue or the discarded-scan return: both touch the scan pipeline and need their own row 25 round after the checkpoint.
+- 2026-11-30 04:11 Jev advised run (72%), which matches the choice.
