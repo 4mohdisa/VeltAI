@@ -26,22 +26,22 @@ const CAPTURE: Spec[] = [
   {
     term: 'Barcode',
     desc: 'Scan a packaged product and log the manufacturer’s own numbers, from Open Food Facts or the USDA FoodData Central database. Nothing is estimated.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'Nutrition label',
     desc: 'Photograph the nutrition facts panel and Lume reads the printed values into an entry you check and confirm before it saves.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'Photo',
     desc: 'Estimate a whole plate from a photo, with a confidence score attached. One to three angles; more angles let it cross-check itself.',
-    tier: '3 a day free',
+    tier: 'Pro',
   },
   {
     term: 'Search, quick add, recipes',
     desc: 'Type it, save it, or build a recipe once and log it as a unit. Portions you use repeatedly are remembered.',
-    tier: 'Free',
+    tier: 'Pro',
   },
 ];
 
@@ -49,27 +49,27 @@ const ENGINE: Spec[] = [
   {
     term: 'Cuisine library',
     desc: 'A reference library of foods across eight cuisine groups — South Asian, East Asian, Southeast Asian, Middle Eastern, Mediterranean, Western, African and Latin American. A scan that matches one uses its real per-100g values instead of an estimate, and says so.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'Learns your portions',
     desc: 'Correct a weight and Lume folds the correction into a per-food multiplier, applied to your future scans once it has seen enough of them. Your most-logged dishes and past misidentifications are fed into the next scan.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'Cardio maths',
     desc: 'Treadmill, bike, rower and stair climber burn are computed from the published ACSM metabolic equations using the speed, incline, watts or split time you enter. Strength work uses a coarser MET estimate, and is not dressed up as more.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'Energy balance',
     desc: 'Calories in against BMR plus the exercise you logged, daily and weekly. When your body stats are missing it says the net is unknown rather than inventing one.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'Gym scheduling and streaks',
     desc: 'An exercise library, reusable templates, a weekly schedule, and check-in. Miss a day and you can spend your one streak freeze instead of losing the streak.',
-    tier: 'Free',
+    tier: 'Pro',
   },
   {
     term: 'AI insights',
@@ -79,7 +79,7 @@ const ENGINE: Spec[] = [
   {
     term: 'Export and deletion',
     desc: 'Take everything out in a machine-readable file whenever you like. Delete the account and it is gone immediately — identity first, then every row, no grace period.',
-    tier: 'Free',
+    tier: 'Always open',
   },
 ];
 
@@ -185,8 +185,9 @@ export default function Home() {
             <p className="eyebrow">Specification</p>
             <h2 id="spec-h">Everything in the box.</h2>
             <p className="lead small">
-              What is free is free because it should be, not to bait an upgrade. The tier is
-              enforced on the server, so it means the same thing on every device.
+              There is no free tier: every paid feature, marked Pro, needs a trial or an active
+              subscription. That is enforced on the server, so it means the same thing on every
+              device.
             </p>
           </div>
 
@@ -373,10 +374,8 @@ export default function Home() {
               url: SITE_URL,
               offers: {
                 '@type': 'Offer',
-                price: '0',
-                priceCurrency: 'AUD',
-                description:
-                  'Free tier with unlimited manual, search and barcode logging, label scanning, three photo scans a day and all gym features. Optional Pro subscription with a 7-day free trial.',
+                category: 'subscription',
+                description: 'Every paid feature needs a trial or an active subscription. 7-day free trial.',
               },
             },
             {

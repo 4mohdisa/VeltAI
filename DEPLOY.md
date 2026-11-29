@@ -86,8 +86,8 @@ DATABASE_URL=postgres://USER:PASSWORD@HOST:6543/postgres?sslmode=require&pool_ma
 CLERK_SECRET_KEY=sk_live_REPLACE_ME
 
 # --- Required in production ---
-LUMO_ENV=production
-LUMO_BASE_URL=https://api.example.com
+LUME_ENV=production
+LUME_BASE_URL=https://api.example.com
 CLERK_ISSUER=https://clerk.example.com
 
 # --- Webhooks ---
@@ -105,9 +105,8 @@ WHOOP_CLIENT_ID=
 WHOOP_CLIENT_SECRET=
 
 # --- Tunables (defaults are sane; see CONFIG.md) ---
-LUMO_TIMEZONE=UTC
-LUMO_FREE_SCANS_PER_DAY=3
-LUMO_RATE_AI_PER_MIN=10
+LUME_TIMEZONE=UTC
+LUME_RATE_AI_PER_MIN=10
 ```
 
 > `INTEGRATION_ENCRYPTION_KEY` is **`openssl rand -base64 32`**, not `-hex`.
@@ -117,15 +116,15 @@ LUMO_RATE_AI_PER_MIN=10
 
 ```bash
 grep -c '=' /etc/lumo/lumo-api.env                 # sanity: non-zero
-sudo grep -E '^(DATABASE_URL|CLERK_SECRET_KEY|LUMO_BASE_URL)=' /etc/lumo/lumo-api.env | sed 's/=.*/=<set>/'
+sudo grep -E '^(DATABASE_URL|CLERK_SECRET_KEY|LUME_BASE_URL)=' /etc/lumo/lumo-api.env | sed 's/=.*/=<set>/'
 ```
 
 ### 3.3 Build the image
 
 ```bash
 cd /opt/lumo/backend
-export LUMO_VERSION=$(git rev-parse --short HEAD)
-docker build --build-arg VERSION=$LUMO_VERSION -t lumo-api:$LUMO_VERSION -t lumo-api:latest .
+export LUME_VERSION=$(git rev-parse --short HEAD)
+docker build --build-arg VERSION=$LUME_VERSION -t lumo-api:$LUME_VERSION -t lumo-api:latest .
 docker images lumo-api --format '{{.Tag}}\t{{.Size}}'      # expect ~15-25 MB
 ```
 
@@ -197,7 +196,7 @@ longer matches git. Stop and work out why before deploying.
 
 ```bash
 cd /opt/lumo/backend
-LUMO_IMAGE=lumo-api:$LUMO_VERSION docker compose up -d
+LUME_IMAGE=lumo-api:$LUME_VERSION docker compose up -d
 docker compose ps                       # STATUS should become "healthy" within ~30s
 docker compose logs --tail 30 api
 ```
@@ -325,7 +324,7 @@ EXPO_PUBLIC_REVENUECAT_IOS_KEY=appl_REPLACE_ME
 Then rebuild the app (`npm run ios`, or an EAS build) and verify a real request
 reaches the server: `docker compose logs -f api` while you use the app.
 
-Also update the dashboards to match `LUMO_BASE_URL`:
+Also update the dashboards to match `LUME_BASE_URL`:
 - **Clerk** → webhook endpoint `https://YOUR_REAL_DOMAIN/api/webhooks/clerk`
 - **RevenueCat** → webhook `https://YOUR_REAL_DOMAIN/api/webhooks/revenuecat`,
   Authorization header = `REVENUECAT_WEBHOOK_AUTH`
@@ -341,7 +340,7 @@ Fast path — the previous image is still on the box:
 ```bash
 cd /opt/lumo/backend
 docker images lumo-api --format '{{.Tag}}'            # pick the previous sha
-LUMO_IMAGE=lumo-api:PREVIOUS_SHA docker compose up -d
+LUME_IMAGE=lumo-api:PREVIOUS_SHA docker compose up -d
 docker compose ps && curl -s http://127.0.0.1:8080/health
 ```
 
@@ -402,9 +401,9 @@ cd /opt/lumo && git fetch && git checkout THE_NEW_TAG
 ./deploy/migrate.sh apply
 
 cd backend
-export LUMO_VERSION=$(git rev-parse --short HEAD)
-docker build --build-arg VERSION=$LUMO_VERSION -t lumo-api:$LUMO_VERSION -t lumo-api:latest .
-LUMO_IMAGE=lumo-api:$LUMO_VERSION docker compose up -d
+export LUME_VERSION=$(git rev-parse --short HEAD)
+docker build --build-arg VERSION=$LUME_VERSION -t lumo-api:$LUME_VERSION -t lumo-api:latest .
+LUME_IMAGE=lumo-api:$LUME_VERSION docker compose up -d
 docker compose ps && curl -s http://127.0.0.1:8080/health
 
 docker image prune -f             # reclaim space, keeps tagged images for rollback

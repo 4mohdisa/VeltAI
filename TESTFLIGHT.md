@@ -215,8 +215,9 @@ No email is actually sent. The Clerk allowlist/redirect scheme must be **`lume`*
 ## 7. RevenueCat sandbox
 
 - A TestFlight build **always uses the StoreKit sandbox** — purchases are free.
-- Dashboard must have: entitlement identifier exactly **`pro`**, a product, and
-  a **default Offering with a paywall designed** — if no offering/paywall
+- Dashboard must have: entitlement identifier exactly **`pro`**, two products
+  (`lume_pro_monthly` and `lume_pro_annual`), and a **default Offering with a
+  paywall designed** — if no offering/paywall
   exists, "See plans" now says *"Plans could not be loaded"* instead of doing
   nothing silently (it used to do nothing at all).
 - Trial length must match `TRIAL_DAYS = 7` in `src/lib/billing/purchases.ts` —
@@ -298,9 +299,9 @@ once**, and everything afterwards depends on it working.
    no global spend ceiling in code.
 4. **Clerk test instance**: copy `pk_test_…` and `sk_test_…`; add **`lume`** to
    the allowed redirect schemes; enable Apple and Google SSO and email-code.
-5. **RevenueCat**: entitlement id **`pro`**, one product, a **default Offering
-   with a designed paywall**, **7-day** trial, and the webhook auth value
-   matching `REVENUECAT_WEBHOOK_AUTH`.
+5. **RevenueCat**: entitlement id **`pro`**, two products (`lume_pro_monthly` and
+   `lume_pro_annual`), a **default Offering with a designed paywall**, **7-day**
+   trial, and the webhook auth value matching `REVENUECAT_WEBHOOK_AUTH`.
 6. **App Store Connect**: create the app record for `fit.lume.app`, create an
    App Store Connect **API key** (.p8) and fill the `eas.json` submit
    placeholders, add **sandbox testers**, complete the **age rating

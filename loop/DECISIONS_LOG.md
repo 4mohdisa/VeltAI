@@ -13918,3 +13918,8 @@
 - 2026-11-30 04:55 Used the one allowed follow-up round for the flagged CONFIG.md task: type check and authBilling test added to the same prompt as the CONFIG.md remainder, so no closing-only round in a row.
 - 2026-11-30 04:55 Kept row 30 one step per prompt; the web free tier claim is queued for a later row 30 round because it is public copy and needs its own small change.
 - 2026-11-30 04:55 Did not ask Isa about the StoreKit prices; the monthly and annual prices stay an owner step in App Store Connect.
+- 2026-11-30 04:57 Round 576 CONFIG.md follow-up closed (tsc 0 errors, authBilling 21 of 21). Flagged task is closed, so the flag does not block this round.
+- 2026-11-30 04:57 Chose the Claude Code NEXT (DEPLOY.md and README LUMO_ names) and merged the other open row 30 docs items into the same round, because they are one area and the row is past its time box.
+- 2026-11-30 04:57 Row 30 goes BUILT after this round. Items left are parked below, not done as separate rounds.
+- 2026-11-30 04:57 Row 31 is the only PARTIAL row left after row 30. Its exit rule still applies.
+- 2026-11-30 04:57 Jev ranked the next action as run (72%). Agreed: docs fix is small and low risk.

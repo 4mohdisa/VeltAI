@@ -2,16 +2,15 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-See OWNER_CHECKS_phase4.md. Key items: apply migrations 20261130000001 and 20261201000001; pin Go patch; choose LUME_DB_MAX_CONNS; select storekit scheme; approve scan model; USDA key; install Maestro; set real monthly and annual prices in App Store Connect; rule on notification storage and consent withdrawal recording; 2 hour soak; confirm app stays light only.
+See OWNER_CHECKS_phase4.md. Key items: apply migrations 20261130000001 and 20261201000001; pin Go patch; choose LUME_DB_MAX_CONNS; select storekit scheme; approve scan model; USDA key; install Maestro; set real monthly and annual prices in App Store Connect; rule on notification storage and consent withdrawal recording; 2 hour soak; confirm app stays light only; hosting and production Clerk LUME_ renames and allow lume:// scheme.
 
-## State (round 576)
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed). PARTIAL: 6b, 9, 20, 30, 31. DIFFERENT: 23.
+## State (round 577)
+BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed), 30 (time box closed after round 577). PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23.
 
 ## Next
-Round 576: row 30 step 2. Finish CONFIG.md (scheme name, free tier text, LUMO vs LUME names) and run the flagged tsc and authBilling checks.
-Then row 30, one step per prompt: TESTFLIGHT.md and ENV_SHEET product count (two products), web/app/page.tsx free tier claim, quick-add has no caller, ProfileAvatarButton hardcoded English.
-Then row 31 (bug hunt). First item: Gym tab double log risk.
-Max 5 numbered steps per prompt. One screen or component per prompt.
+Round 577: row 30 final docs step (DEPLOY.md, README, TESTFLIGHT.md, ENV_SHEET, web/app/page.tsx). Then row 30 BUILT.
+Then row 31 (bug hunt). First item: Gym tab double log risk (gym.tsx ~189).
+Max 8 numbered steps per prompt. Up to 3 screens or components of the same kind.
 No two closing-check rounds in a row for the same task. One follow-up round per flagged task.
 
 ## Row 23 (DIFFERENT, time box closed)
@@ -25,6 +24,10 @@ Possible leak: router.replace('/(tabs)/gym') at gym/session.tsx:655 and log-sess
 ## Row 28 (BUILT, time box)
 Done: Summary render snapshots (6 cases, en only; app is light only). Summary error: gym prompt hidden on failed read, Try again shown.
 Parked: Food tab snapshot, compact format, compare script, larger text elsewhere, empty week zeros, shared safe area mock helper.
+
+## Row 30 (BUILT, time box)
+Done: CONFIG.md corrected (scheme lume, LUME_ names, subscription gating text).
+Parked: web/app/page.tsx copy if not fixed in round 577; CONFIG.md title says Lumo and omits LUME_APP_SCHEME, LUME_DB_* pool settings and APPLE_* keys; ProfileAvatarButton 'Profile and settings' hardcoded English; quick-add has no app caller; migrations doc.
 
 ## Open work (condensed)
 - 11: device steps parked.
@@ -45,7 +48,6 @@ Parked: Food tab snapshot, compact format, compare script, larger text elsewhere
 - 9: usage sentence; Apple signature unchecked (flag off).
 - 19: gym sessions query misleads planner; profile insert repeated on food create.
 - 26: seed guard accepts any localhost port; lume_test_local lacks schema_migrations.
-- 30: web/app/page.tsx free tier with 3 scans a day at price 0 (public, contradicts backend); TESTFLIGHT.md and ENV_SHEET say one product (there are two); quick-add has no app caller; ProfileAvatarButton 'Profile and settings' hardcoded English. Test fixture price 14.99 harmless.
 - Food: scan log delete FK; saved food skips checks; food name uncapped; ai.go:401 untested.
 - Gym: exercise POST 200 not 201; session PATCH accepts future date and negative duration.
 - Goals and recipes: weight_goal, activity_level, source unchecked; recipes random order.
@@ -85,7 +87,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Round 574: row 28 time box closed. Round 575: Claude Code's NEXT overridden by row 28 time box.
-- Round 576: flagged CONFIG.md task gets its one follow-up; tsc and authBilling run in the same prompt as the remaining CONFIG.md fixes.
+- Round 576: CONFIG.md follow-up closed. Round 577: row 30 closed by time box after docs step.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

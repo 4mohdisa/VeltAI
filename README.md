@@ -55,7 +55,7 @@ reads `../supabase/migrations`.
 ## Deploy
 
 Backend: `cd backend && go build -o server ./cmd/server`, then run the binary
-with the env vars set (TLS terminated by the platform). Set `LUMO_BASE_URL` to
+with the env vars set (TLS terminated by the platform). Set `LUME_BASE_URL` to
 the public origin — CORS, OAuth redirects and webhook URLs all derive from it.
 Point the app at it with `EXPO_PUBLIC_API_URL`.
 

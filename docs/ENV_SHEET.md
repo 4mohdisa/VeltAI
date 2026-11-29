@@ -144,7 +144,7 @@ one-time deprecation warning. The new name wins.
 | Clerk | add **`lume`** to allowed redirect schemes — `@clerk/clerk-expo` derives the SSO return URL from `app.json` `expo.scheme`, and no code asserts the dashboard matches | ☐ |
 | Clerk | enable Apple SSO, Google SSO, and email-code (OTP) | ☐ |
 | Clerk | webhook endpoint → `https://<your-api>/api/webhooks/clerk`, events `user.created`, `user.updated`, `user.deleted` | ☐ |
-| RevenueCat | entitlement id **`pro`**, one product, default Offering **with a designed paywall**, 7-day trial | ☐ |
+| RevenueCat | entitlement id **`pro`**, two products (`lume_pro_monthly` and `lume_pro_annual`), default Offering **with a designed paywall**, 7-day trial | ☐ |
 | RevenueCat | webhook Authorization header = `REVENUECAT_WEBHOOK_AUTH` | ☐ |
 | Google AI Studio | billing cap on the Gemini key | ☐ |
 | Anthropic | billing cap on the API key (only if `LLM_PROVIDER=claude`) | ☐ |
