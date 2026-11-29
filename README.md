@@ -59,8 +59,10 @@ with the env vars set (TLS terminated by the platform). Set `LUME_BASE_URL` to
 the public origin — CORS, OAuth redirects and webhook URLs all derive from it.
 Point the app at it with `EXPO_PUBLIC_API_URL`.
 
-Database: `supabase db push` applies the migrations in filename order. The
-server seeds the shared exercise and cuisine libraries idempotently on startup.
+Database: back it up, then `./deploy/migrate.sh status`, `apply` and `verify`
+with `DATABASE_URL` set, before the backend is deployed. The script applies the
+migrations in filename order; nothing applies them automatically. The server
+seeds the shared exercise and cuisine libraries idempotently on startup.
 
 Site: `cd web && npm run build` produces a static `web/out/` folder.
 
@@ -69,6 +71,12 @@ Site: `cd web && npm run build` produces a static `web/out/` folder.
 | | |
 |---|---|
 | Every env var and dashboard step | [CONFIG.md](CONFIG.md) |
+| Hosting and deploy order | [HOSTING_CHECKLIST.md](HOSTING_CHECKLIST.md) |
+| How migrations are applied and rolled forward | [backend/MIGRATIONS.md](backend/MIGRATIONS.md) |
+| Steps only the owner can do | [OWNER_CHECKS_phase4.md](OWNER_CHECKS_phase4.md) |
+| Known issues and parked items | [KNOWN_ISSUES.md](KNOWN_ISSUES.md) |
+| What data is collected and why | [PRIVACY_DATA.md](PRIVACY_DATA.md) |
+| App Store listing drafts | [APP_STORE_METADATA.md](APP_STORE_METADATA.md) |
 | Current state, open issues, what's left to launch | [STATUS.md](STATUS.md) |
 | The constraints you could accidentally break | [DECISIONS.md](DECISIONS.md) |
 | Every API route and its auth rule | [ROUTE_COVERAGE.md](ROUTE_COVERAGE.md) |

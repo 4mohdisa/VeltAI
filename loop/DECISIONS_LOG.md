@@ -14174,3 +14174,10 @@
 - 2026-11-30 06:31 Round 637 is the checkpoint the loop script asked for: full tsc and full Jest, no file changes.
 - 2026-11-30 06:31 The automatic flag on round 636 (step 5 README, tests not run) is the second flag for row 30. Per rule 6, the leftover (Jest not run after docs-only edits) is parked, not repeated as a closing check. The checkpoint run covers it anyway.
 - 2026-11-30 06:31 Row 30 stays DIFFERENT until its remaining steps are done. Docs-only changes do not change app test results, so no separate test round is needed for README.
+- 2026-11-30 06:32 Round 638: picked the README deploy fix first. It is a conflict before any deploy and it is docs only, so no Jest run is needed.
+- 2026-11-30 06:32 Round 638: superseded lines in DECISIONS.md are marked with a dated note, not deleted, so the history stays.
+- 2026-11-30 06:32 Round 638: LUMO_ names in FIRST_RUN_CHECKLIST and DEPLOYMENT_SECURITY are parked to keep this round small.
+- 2026-11-30 06:32 Round 638: Jev (run 56%) agrees with the pick. No stop: exit rule for Row 31 is not met.
+- 2026-11-30 06:32 Round 639: prompt limited to 5 numbered steps because the loop rejected an 8 step prompt (LOOP NOTE). The loop validator overrides the brief's 8 step allowance; 5 is the maximum from now on.
+- 2026-11-30 06:32 Round 639: picked README deploy fix (candidate 1) because the last report named it as next and it blocks any deploy decision. Docs only, so no Jest run is needed.
+- 2026-11-30 06:32 Round 639: scan model left unchanged. Still blocked on Isa (shuts down 1 Dec 2026).
