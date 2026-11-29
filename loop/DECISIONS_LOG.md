@@ -13911,3 +13911,7 @@
 - 2026-11-30 04:53 Food tab render test (round 574 plan) dropped in favour of the time box rule.
 - 2026-11-30 04:53 Gym tab double log risk (gym.tsx ~189) and the shared Summary error are parked for row 31 bug hunt. Real data risk, so first item there.
 - 2026-11-30 04:53 Shared 'Couldn't load your gym data.' wording kept for now. Isa's choice on a Summary-specific message stays on Blocked on Isa.
+- 2026-11-30 04:54 Round 575 follows the notes plan (row 30, one step): CONFIG.md prices first, because it is a docs fix with a clear source of truth.
+- 2026-11-30 04:54 The Claude Code report suggested a Food tab snapshot test; not chosen because round 574 closed the row 28 time box and dropped that test.
+- 2026-11-30 04:54 Jev ranks running the next action at 88% confidence; agreed, with the same small task and no closing check round in a row.
+- 2026-11-30 04:54 Gym tab double log risk is kept for row 31, where it is the first bug hunt item.

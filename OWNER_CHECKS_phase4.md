@@ -202,3 +202,7 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Row 27: memory soak
 
 - [ ] Row 27 2 hour run (needs Maestro, see Row 23, and a simulator sign in): open the app, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>`, start `.maestro/row27_soak.yaml` (command in its header), and keep its output outside the repo.
+
+## Row 30: docs and handover
+
+- [ ] Row 30: set the monthly and annual prices in App Store Connect, each with a 7 day free trial. The repo holds no real price (those in `storekit/Lume.storekit` are test values), so `CONFIG.md` says 'set in App Store Connect'.

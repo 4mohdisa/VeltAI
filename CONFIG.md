@@ -84,9 +84,10 @@ daily free scan allowance. Pro: unlimited AI scans, AI insights / morning brief
 1. **Clerk**: enable Apple + Google SSO and the Email verification code
    strategy. Native API: allowlist the app scheme `veltai://` (the SSO redirect
    derives from app.json `"scheme": "veltai"` — must match).
-2. **RevenueCat**: create the products ($8.99/mo, $49.99/yr, 7-day trial), an
-   Offering (default), the **`pro` entitlement** (the exact identifier the app
-   checks), and design the hosted Paywall for that offering. Set the webhook to
+2. **RevenueCat**: create the products (monthly and annual, prices set in App
+   Store Connect, 7-day trial), an Offering (default), the **`pro`
+   entitlement** (the exact identifier the app checks), and design the hosted
+   Paywall for that offering. Set the webhook to
    `<LUMO_BASE_URL>/api/webhooks/revenuecat` with the `REVENUECAT_WEBHOOK_AUTH`
    value as the Authorization header.
 3. **App Store Connect**: the same two auto-renewing subscriptions.

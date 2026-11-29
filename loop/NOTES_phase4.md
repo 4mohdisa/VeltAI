@@ -4,12 +4,12 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## Isa checks (not blocking)
 See OWNER_CHECKS_phase4.md. Key items: apply migrations 20261130000001 and 20261201000001; pin Go patch; choose LUME_DB_MAX_CONNS; select storekit scheme; approve scan model; USDA key; install Maestro; rule on notification storage and consent withdrawal recording; 2 hour soak; confirm app stays light only.
 
-## State (round 574)
+## State (round 575)
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed). PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23, 30.
 
 ## Next
-Round 574: full Jest and tsc follow-up for the Summary fix (flag).
-Round 575 on: row 30 docs, one step per prompt (CONFIG.md prices, TESTFLIGHT.md and ENV_SHEET product count, quick-add has no caller, ProfileAvatarButton hardcoded English).
+Round 575: row 30 step 1, correct CONFIG.md prices from the StoreKit file and repo sources.
+Round 576 on: row 30 one step per prompt (TESTFLIGHT.md and ENV_SHEET product count, quick-add has no caller, ProfileAvatarButton hardcoded English).
 Then row 31 (bug hunt). First item: Gym tab double log risk.
 Max 5 numbered steps per prompt. One screen or component per prompt.
 No two closing-check rounds in a row for the same task.
@@ -24,7 +24,7 @@ Possible leak: router.replace('/(tabs)/gym') at gym/session.tsx:655 and log-sess
 
 ## Row 28 (BUILT, time box)
 Done: Summary render snapshots (6 cases, en only; app is light only). Summary error: gym prompt hidden on failed read, Try again shown.
-Parked: Food tab snapshot, compact format, compare script, larger text elsewhere, empty week zeros, shared safe area mock helper.
+Parked: Food tab snapshot (dropped round 574), compact format, compare script, larger text elsewhere, empty week zeros, shared safe area mock helper.
 
 ## Open work (condensed)
 - 11: device steps parked.
@@ -35,6 +35,7 @@ Parked: Food tab snapshot, compact format, compare script, larger text elsewhere
 - 26: notification settings device only.
 - Gym tab log button depends only on streak.gymLoggedToday (gym.tsx ~189): double log risk after failed read.
 - Summary shares one error for food and gym reads; three Try again buttons on full outage.
+- Worker force exit warning seen once in round 574 run; intermittent, untraced.
 
 ## Parked (fix only in its row)
 - 21: search 200 with no results when both sources fail; 429 generic error; OFF values not range checked.
@@ -44,7 +45,7 @@ Parked: Food tab snapshot, compact format, compare script, larger text elsewhere
 - 9: usage sentence; Apple signature unchecked (flag off).
 - 19: gym sessions query misleads planner; profile insert repeated on food create.
 - 26: seed guard accepts any localhost port; lume_test_local lacks schema_migrations.
-- 30: CONFIG.md prices; TESTFLIGHT.md and ENV_SHEET say one product (there are two); quick-add has no app caller; ProfileAvatarButton 'Profile and settings' hardcoded English.
+- 30: CONFIG.md prices (step 1 this round); TESTFLIGHT.md and ENV_SHEET say one product (there are two); quick-add has no app caller; ProfileAvatarButton 'Profile and settings' hardcoded English.
 - Food: scan log delete FK; saved food skips checks; food name uncapped; ai.go:401 untested.
 - Gym: exercise POST 200 not 201; session PATCH accepts future date and negative duration.
 - Goals and recipes: weight_goal, activity_level, source unchecked; recipes random order.
@@ -85,6 +86,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Soak exit read as row 31 (10 clean rounds).
 - Loop limit: one screen or component per prompt; max 5 numbered steps.
 - Round 574: row 28 time box closed; Food tab test dropped. Full Jest and tsc used as the one follow-up for the Summary fix flag.
+- Round 575: Claude Code's NEXT (Food tab snapshot) overridden by the row 28 time box.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.
