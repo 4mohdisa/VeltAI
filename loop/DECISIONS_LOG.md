@@ -13745,3 +13745,17 @@
 - 2026-11-30 03:54 Chose row 23 step 1 because the notes name it as next and the time box runs from round 536.
 - 2026-11-30 03:54 Kept Jev's run signal: no reason to ask or stop, and Isa forbids questions.
 - 2026-11-30 03:54 Parked nothing new this round; Maestro install and account gaps go to OWNER_CHECKS_phase4.md if found.
+- 2026-11-30 03:56 Jev said ask 85%. Not followed: Isa forbids questions (Decisions: park and carry on). An ask would stall the loop.
+- 2026-11-30 03:56 Run one follow-up for row 23 step 1, as the partly-done rule allows. Row 23 Maestro run needs Isa's install and sign in, so this round only checks what can be checked without them.
+- 2026-11-30 03:56 Row 24 is next at round 538 if the row 23 follow-up does not close it. Row 23 is parked at round 548 if still blocked.
+- 2026-11-30 03:56 Maestro install, sign in and the 8080 server stay owner or parked items. The flow is not run this round.
+- 2026-11-30 03:56 Chip screenshot stays an owner check pending item because the app cannot be driven to log food without sign in.
+- 2026-11-30 03:57 Loop rejected the last prompt for having 8 numbered steps (max 5). Rewrote this prompt with 5 steps.
+- 2026-11-30 03:57 Round 537 is the one allowed follow-up for row 23 (partly done flag). Scope cut to YAML and testID checks.
+- 2026-11-30 03:57 Jev asked for ask (85%) again. Not followed: Isa forbids questions; the blocker is parked on OWNER_CHECKS_phase4.md.
+- 2026-11-30 03:57 Row 23 Maestro run and chip screenshot parked until Isa installs Maestro and signs in. Row 23 time box ends round 550; park at 548 if still blocked.
+- 2026-11-30 03:57 Round 538 moves to row 24 with mocks, no simulator, per the override that simulator runs happen only in row 23 and the soak rows.
+- 2026-11-30 03:57 Chose the checkpoint over row 24. The loop note says this round is a checkpoint, and the last full Jest run (round 534 era) predates the row 22 and 14a changes, so the current state must be verified first.
+- 2026-11-30 03:57 Jev asked for row 24 and ranked ask or stop first. Kept the checkpoint because it is read only, changes no files and gives the next round a verified baseline.
+- 2026-11-30 03:57 Prompt restates the loj/phase4 branch rule and forbids git state changes, as the rejected prompt was missing it.
+- 2026-11-30 03:57 Row 23 follow-up is spent. Maestro and sign-in stay parked on OWNER_CHECKS_phase4.md.
