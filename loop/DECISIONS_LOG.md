@@ -13677,3 +13677,17 @@
 - 2026-11-30 03:36 Kept to one module and one test file to respect the loop rejection (more than one screen or component).
 - 2026-11-30 03:36 Screen display of the missing value is parked for row 22 because it needs a screen change.
 - 2026-11-30 03:36 Row 16 and 18 status conflict is parked for a reconciliation pass (a documentation task, after row 21).
+- 2026-11-30 03:38 Round 523: unknown food figures show an en dash, never 0 (honest display; matches the brief's Row 22 ruling).
+- 2026-11-30 03:38 Row 22 step 1 limited to the search result row, one component, per the one-component-per-prompt rule from round 520.
+- 2026-11-30 03:38 Food logs still store 0 for unknown figures. Parked: needs a logging change and a ruling on whether a food with unknown calories can be logged. Not a status change.
+- 2026-11-30 03:38 Last report's loop flag was from the earlier handover; the latest report shows tsc 0 errors and passing tests, so no follow-up round is needed.
+- 2026-11-30 03:38 Row 21 stays BUILT. No status changes this round.
+- 2026-11-30 03:39 Kept the run over Jev's ask (67% ask). Isa's rule is never ask; the unknown-food ruling is decided here as dash plus parked logging.
+- 2026-11-30 03:39 Unknown per100 figures show an en dash on screen; logMeal is unchanged and logging of unknown figures stays parked.
+- 2026-11-30 03:39 Recipe totals sum known figures only and show a dash only when every ingredient figure is unknown, so unknown values never add up to a fake 0.
+- 2026-11-30 03:39 Row 22 time box: started round 521, so it is parked at round 532 and set BUILT or PARTIAL by round 535.
+- 2026-11-30 03:39 Round 525 is the full checkpoint the loop asked for after a rejected prompt, kept to one task with no file changes.
+- 2026-11-30 03:39 Prompt rewritten to 3 numbered steps, which is within the 8 step limit in Isa's override; the loop message cited the old limit of 5.
+- 2026-11-30 03:39 Jev ranked ask first. Kept run because Isa's rule is never ask, and a checkpoint is safe and read only.
+- 2026-11-30 03:39 Rows 16 and 18: loop notes say BUILT, PHASE4_ROWS.md says DIFFERENT. Reconciliation waits until after row 22 to keep this round small.
+- 2026-11-30 03:39 Row 22 parks at round 532 (time box from round 521).
