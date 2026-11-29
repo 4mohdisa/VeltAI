@@ -179,3 +179,8 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 
 - [ ] **Apply `supabase/migrations/20261201000001_food_logs_user_food_name_idx.sql` to hosted Supabase at a quiet time.** It adds one index and blocks food log writes while it builds. The backend works with or without it.
 - [ ] **Choose the hosted pool size.** The server now defaults to 10 connections unless `LUME_DB_MAX_CONNS` or `pool_max_conns` says otherwise. Keep the total across instances below the database's connection limit.
+
+## Row 20: AI contract tests
+
+- [ ] **`LUME_TEST_ANTHROPIC_API_KEY` is not set**, so the live Anthropic insights test is parked. Set a capped test key in the environment, then from `backend/` run `LUME_TEST_LIVE_AI=1 go test -count=1 -v -run TestLive ./tests/ai_live`.
+- [ ] **The live photo scan fails: Gemini answers 404 to `gemini-2.5-flash`.** Both scan clients hardcode that model (`backend/internal/scan/gemini.go`, `backend/internal/scan/pipeline/gemini.go`). Google lists it as shut down on 1 Dec 2026 with `gemini-3.5-flash-lite` as the replacement. Approve the replacement model for photo, pipeline and label scans, then rerun the live test.

@@ -2,27 +2,22 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## ACTION FOR ISA
-None blocking. Handover failures: claude auth login or claude setup-token.
-OWNER: apply supabase/migrations/20261130000001_feedback_feature_rating.sql before deploying the backend.
-OWNER: select storekit/Lume.storekit in the Xcode scheme; match products to RevenueCat sandbox.
-OWNER: Maestro sign in steps (row 8) in OWNER_CHECKS_phase4.md.
-OWNER: pin Dockerfile Go patch at deploy.
+Not blocking. Before deploy: apply supabase/migrations/20261130000001_feedback_feature_rating.sql and 20261201000001_food_logs_user_food_name_idx.sql (the index blocks food log writes while it builds, so run at a quiet time). Pin Dockerfile Go patch. Choose hosted LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the Xcode scheme. Maestro sign in steps are in OWNER_CHECKS_phase4.md.
 
-## State (round 516)
-BUILT: 1-18 (6b partial noted), 29. Phase 3 rows 6, 13, 14, 15 BUILT.
-PARTIAL: 6b, 14a, 14b, 31. Row 7, 8, 9 BUILT with parked items below.
-In progress: 19 (load tool). DIFFERENT: 20-28, 30.
-Rows 16 and 18: status cells read BUILT (file wins over handover).
-Round 515 verify green on lume_test_local (352 suites, 2,234 tests, 3,183 Go tests, 0 skipped).
+## State (round 517)
+BUILT: 1-6 (6b partial), 7, 8, 9 (parked items below), 10-19, 29. Phase 3 rows 6, 13, 14, 15 BUILT.
+PARTIAL: 6b, 14a, 14b, 31. DIFFERENT: 20-28, 30.
+Row 19 closed round 516 (PERF_BASELINE.md, budgets met).
 
-## Row 19 time box
-Started round 516. Park leftovers at round 527. Close at round 530.
+## Row 20 time box
+Started round 517. Park leftovers at round 528. Close at round 531.
 
 ## Parked (fix only in its row)
 - 14a: chip not wired after feature use; feature_rated analytics; no don't-ask-again; Ask me switch; npm run feedback; Settings ratings throttle ruling (Isa).
 - Row 8: win back copy (Isa); cancelled plan opens winback; failed payment with no grace shows See plans; refunded or past-end plans show RevenueCat paywall; banner Manage link lacks iOS check; restore cancel error untested; paywall Restore pressable during purchase.
 - Row 7: trial copy.
 - Row 9: usage sentence (Isa copy); leaving_reason shared by leaving.tsx and MyFeedback.tsx; random map order in retention.Messages; Apple signature and appAppleId unchecked (flag off); seed_heavy for summary p95.
+- Row 19: gym sessions query misleads planner (6 expected, 51 read); profile insert repeated on food log create; brain rebuild check cost unmeasured; other routes, app start and scrolling unmeasured; pool default slower than 15 (Isa picks size).
 - Docs (30): CONFIG.md prices; TESTFLIGHT.md and ENV_SHEET say one product (there are two); CONFIG.md veltai:// unchecked; OWNER_CHECKS says StoreKit file still needed.
 - Debug: null context; retry drops fields.
 - Food: scan log delete FK; portion pref wipes meal type; saved food skips nutrition checks.
@@ -37,16 +32,17 @@ Started round 516. Park leftovers at round 527. Close at round 530.
 - Backend: 49 id::text queries; schedule sorts before LIMIT 30; swallowed errors; no long text cap.
 - Scan: failed Gemini call uses quota (row 20); HEIC and WebP skip bitmap check; corrupt files with valid signature reach Gemini.
 - Security: rate limits untested in report. TestPG redirect test records unfixed behaviour: flip when guard lands.
-- Rows 16 and 18: validation gaps on recipes, saved meals, goals, onboarding; confirm before launch.
+- Rows 16, 18: validation gaps on recipes, saved meals, goals, onboarding.
+- leaving_reason rows appear in export.
 - Npm: 39 findings left; no expo or clerk downgrades.
 - Migrations: schema test skips columns; no CONCURRENTLY guard.
 - Code: hardcoded strings; 243 console lines; two useApi; reanimated mock; verify lints src and scripts only; root JS not linted.
-- Tests: 4 refetch and lifecycle gaps; 6 copies of helpers; react-test-renderer deprecation noise.
+- Tests: 4 refetch and lifecycle gaps; 6 copies of helpers; react-test-renderer noise.
 - Docs: LUME_TEST_DATABASE_URL. Security headers test covers middleware only.
 - Dockerfile golang:1.26-bookworm unpinned.
 
 ## Blocked on Isa (do not retry)
-Migration approvals (food delete, recipe order); integration paging; null context fix; null byte 400 guard; shared test helper; shared rate limiter or redirect guard; coverage scope; 403 vs 404 (403 kept); RevenueCat shared header. Copy: consent, win back, leaving, target weight, paywall terms, Terms free tier, retention usage message. Apple and RevenueCat: Retention access, sandbox, Apple sheet, 7c key. Push and HealthKit: categories, switches, purpose strings, device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account. Confirm: scan body limit 24 MB. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4 and high npm findings (native rebuild). Throttle ruling for 14a Settings ratings.
+Migration approvals (food delete, recipe order); integration paging; null context fix; null byte 400 guard; shared test helper; shared rate limiter or redirect guard; coverage scope; 403 vs 404 (403 kept); RevenueCat shared header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, Terms free tier, retention usage message. Apple and RevenueCat: Retention access, sandbox, Apple sheet, 7c key. Push and HealthKit: categories, switches, purpose strings, device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account. Confirm: scan body limit 24 MB. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4 and high npm findings. Throttle ruling for 14a.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations are never edited.
@@ -69,14 +65,13 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Scan body limit 24 MB on scan routes, image 15 MB decoded.
 - StoreKit config in storekit/. Entitlement pro; trial 7 days.
 - Auth fixed 30 Nov 2026. Stop for auth only on a real auth error from a prompt this session.
-- Row 19 load tool excludes AI routes; index fixes only in new migrations; time box applies.
-- Prompts kept to 5 numbered steps (loop rejected an 8 step prompt, round 515 handover).
+- Row 19 accepted BUILT with the default pool size 10; Isa chooses hosted size.
+- Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
+- Round 517: chose row 20 over row 21 and row 9 (row 9 waits on Isa copy). Kept run over Jev's ask: Isa's rule is never ask.
+- Prompts kept to 5 numbered steps.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Shell may run Node 24: use Node 22. govulncheck: run from backend/ only. npm lockfile: back up before update. npm ci removes the local expo-modules-jsi patch: reapply before any simulator build. Tests rendering skeletons must mock LoadingSkeleton.
 
-## Round log (condensed)
-182-203: rows 16, 17 BUILT. 204, 209 checkpoints green. 205-208, 480-493: row 18 and 18a-c, 4a-c. 210-479: auth failures and expiry. 494-496: npm audit, safe update. 497-500: 14a. 501-505: row 7, StoreKit file. 506-507: row 8. 508: checkpoint green. 509-511: row 9. 512: secrets scan clean. 513-515: verify green.
-
 ## Next
-Round 516: row 19 step 1 (load tool, before numbers). Round 517-518: EXPLAIN, one index migration, pool config, after numbers. Round 519 or later: close row 19 or park leftovers. Then rows 20 to 30 in order, row 31 last. Park any row past round 12 of its time box.
+Round 517: row 20 (AI contract, steps in prompt). Then row 21, 22, and so on in order. Row 31 last. Park any row past round 12 of its time box.

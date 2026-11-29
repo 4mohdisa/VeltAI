@@ -146,7 +146,8 @@ func NewClaude(apiKey string) LLM {
 	}
 }
 
-// Complete wraps every failure in ErrUnavailable so callers need one check.
+// Complete wraps every failure, refusal included, in ErrUnavailable so
+// callers need one check.
 func (c *Claude) Complete(ctx context.Context, system, prompt string) (string, error) {
 	if c.APIKey == "" {
 		return "", ErrUnavailable
@@ -173,12 +174,17 @@ func (c *Claude) Complete(ctx context.Context, system, prompt string) (string, e
 		return "", fmt.Errorf("%w: status %d", ErrUnavailable, resp.StatusCode)
 	}
 	var out struct {
-		Content []struct {
+		StopReason string `json:"stop_reason"`
+		Content    []struct {
 			Text string `json:"text"`
 		} `json:"content"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
 		return "", fmt.Errorf("%w: %v", ErrUnavailable, err)
+	}
+	// A refusal is a 200 that can follow partial text, which is not an answer.
+	if out.StopReason == "refusal" {
+		return "", fmt.Errorf("%w: refused", ErrUnavailable)
 	}
 	var sb strings.Builder
 	for _, part := range out.Content {

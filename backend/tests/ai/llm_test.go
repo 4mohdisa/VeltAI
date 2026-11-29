@@ -4,9 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"lume/backend/internal/ai"
 )
@@ -54,17 +56,74 @@ func TestClaudeRequestAndResponse(t *testing.T) {
 	}
 }
 
-func TestClaudeErrorStatusIsUnavailable(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(http.StatusInternalServerError)
-	}))
-	defer srv.Close()
-
-	c := ai.NewClaude("k").(*ai.Claude)
+func claudeAt(t *testing.T, h http.HandlerFunc) *ai.Claude {
+	t.Helper()
+	srv := httptest.NewServer(h)
+	t.Cleanup(srv.Close)
+	c := ai.NewClaude("test-key").(*ai.Claude)
 	c.Base = srv.URL
 	c.HTTP = srv.Client()
-	if _, err := c.Complete(context.Background(), "s", "p"); !errors.Is(err, ai.ErrUnavailable) {
-		t.Fatalf("err = %v, want ErrUnavailable", err)
+	c.HTTP.Timeout = 200 * time.Millisecond
+	return c
+}
+
+// hang never answers. It reads the request first, because the server only
+// notices the client giving up once the body is consumed.
+func hang(_ http.ResponseWriter, r *http.Request) {
+	_, _ = io.Copy(io.Discard, r.Body)
+	<-r.Context().Done()
+}
+
+// claudeFailures is every way the Messages API can fail to give an answer.
+var claudeFailures = map[string]http.HandlerFunc{
+	"server error":            func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusInternalServerError) },
+	"rate limited":            func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusTooManyRequests) },
+	"timeout":                 hang,
+	"malformed body":          reply(`{"content":[`),
+	"wrong content type":      reply(`{"content":"text"}`),
+	"empty content":           reply(`{"content":[],"stop_reason":"end_turn"}`),
+	"refusal":                 reply(`{"content":[],"stop_reason":"refusal"}`),
+	"refusal after some text": reply(`{"content":[{"type":"text","text":"partial"}],"stop_reason":"refusal"}`),
+}
+
+func TestClaudeFailuresAreUnavailable(t *testing.T) {
+	for name, h := range claudeFailures {
+		t.Run(name, func(t *testing.T) {
+			out, err := claudeAt(t, h).Complete(context.Background(), "s", "p")
+			if !errors.Is(err, ai.ErrUnavailable) || out != "" {
+				t.Fatalf("out = %q, err = %v, want no text and ErrUnavailable", out, err)
+			}
+		})
+	}
+}
+
+// Every Claude failure, and an answer that is not the JSON asked for, still
+// gives the user the computed insights.
+func TestInsightsFallBackWhenClaudeFails(t *testing.T) {
+	cases := map[string]http.HandlerFunc{
+		"answer is not JSON":     reply(`{"content":[{"type":"text","text":"Eat more protein."}],"stop_reason":"end_turn"}`),
+		"answer is cut off JSON": reply(`{"content":[{"type":"text","text":"[{\"type\":\"food_habit\",\"ti"}],"stop_reason":"max_tokens"}`),
+	}
+	for name, h := range claudeFailures {
+		cases[name] = h
+	}
+	for name, h := range cases {
+		t.Run(name, func(t *testing.T) {
+			mux := newMux(fullStore(), claudeAt(t, h), fixedNow)
+			if w := do(t, mux, "POST", "/api/ai/brain/rebuild", nil, "user_1"); w.Code != http.StatusOK {
+				t.Fatalf("rebuild: status %d, body %s", w.Code, w.Body)
+			}
+			w := do(t, mux, "GET", "/api/ai/insights", nil, "user_1")
+			ins := dataOf[[]ai.StoredInsight](t, w)
+			if w.Code != http.StatusOK || len(ins) < 3 {
+				t.Fatalf("status %d, %d insights, want 200 and at least 3", w.Code, len(ins))
+			}
+			for _, in := range ins {
+				if in.Title == "" || in.Body == "" {
+					t.Errorf("fallback insight missing text: %+v", in)
+				}
+			}
+		})
 	}
 }
 

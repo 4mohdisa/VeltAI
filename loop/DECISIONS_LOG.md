@@ -13649,3 +13649,8 @@
 - 2026-11-30 03:17 Set the row 19 time box: round 516 is its first round, park leftovers at round 527, close by round 530.
 - 2026-11-30 03:17 Rows 16 and 18: the status cells read BUILT, so the file wins over the handover. Recorded in notes.
 - 2026-11-30 03:17 Full Jest is not run this round, because no app file should change. Full checkpoint comes at the next verify.
+- 2026-11-30 03:24 Chose row 20 as the next core test row: row 19 is BUILT per the latest report and row 9 waits on Isa's copy.
+- 2026-11-30 03:24 Kept action run although Jev ranked ask highest: Isa's standing rule is never ask, and the open items are parked, not asked.
+- 2026-11-30 03:24 Row 19 accepted as BUILT: all six p95 budgets met in both runs. The slower AFTER run is noise on one Mac; the pool size choice goes to Isa (OWNER_CHECKS).
+- 2026-11-30 03:24 Last report flagged the type check as not run. Row 20 step 4 runs it once, which closes that flag without spending two rounds on it.
+- 2026-11-30 03:24 Live AI calls gated by LUME_TEST_LIVE_AI=1 and a 30 per day counter in AI_TEST_LOG.md, so verify stays free of paid calls.

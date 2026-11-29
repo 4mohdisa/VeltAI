@@ -71,3 +71,6 @@ ds-bundle/
 .design-sync/.cache/
 .design-sync/learnings/
 .design-sync/node_modules
+
+# Cost log of the live AI contract tests (backend/tests/ai_live)
+/AI_TEST_LOG.md

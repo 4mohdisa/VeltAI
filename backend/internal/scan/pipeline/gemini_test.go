@@ -4,9 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 // wrapEnvelope returns a valid Gemini generateContent envelope whose single
@@ -133,5 +135,42 @@ func TestGemini_Unconfigured(t *testing.T) {
 	}
 	if _, err := g.ExtractLabel(context.Background(), nil, "image/jpeg"); err != ErrUnavailable {
 		t.Errorf("ExtractLabel want ErrUnavailable, got %v", err)
+	}
+}
+
+// hang never answers. It reads the request first, because the server only
+// notices the client giving up once the body is consumed.
+func hang(_ http.ResponseWriter, r *http.Request) {
+	_, _ = io.Copy(io.Discard, r.Body)
+	<-r.Context().Done()
+}
+
+// Both photo calls report every upstream failure as an error with no estimate.
+// Text that is not JSON is covered by TestIdentifyFoods_GarbageFallsBackAfterRetry.
+func TestGemini_UpstreamFailuresAreErrors(t *testing.T) {
+	body := func(b string) http.HandlerFunc {
+		return func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(b)) }
+	}
+	cases := map[string]http.HandlerFunc{
+		"server error":   func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusInternalServerError) },
+		"timeout":        hang,
+		"prompt blocked": body(`{"promptFeedback":{"blockReason":"SAFETY"}}`),
+		"no candidates":  body(`{"candidates":[]}`),
+		"safety refusal": body(`{"candidates":[{"finishReason":"SAFETY","content":{"parts":[]}}]}`),
+		"malformed body": body(`{"candidates":[`),
+	}
+	for name, h := range cases {
+		t.Run(name, func(t *testing.T) {
+			srv := httptest.NewServer(h)
+			defer srv.Close()
+			g := newTestGemini(srv.URL)
+			g.HTTP = &http.Client{Timeout: 200 * time.Millisecond}
+			if out, err := g.IdentifyFoods(context.Background(), []byte("img"), GeometryResult{}, "image/jpeg"); err == nil || out != nil {
+				t.Errorf("IdentifyFoods = %+v, %v, want an error and no estimates", out, err)
+			}
+			if out, err := g.ExtractLabel(context.Background(), []byte("img"), "image/jpeg"); err == nil || out != (LabelResult{}) {
+				t.Errorf("ExtractLabel = %+v, %v, want an error and no label", out, err)
+			}
+		})
 	}
 }
