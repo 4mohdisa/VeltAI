@@ -2,7 +2,7 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, ApiError, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
+import { api, ApiError, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
@@ -95,6 +95,17 @@ const registerMealCreate = (localId: string, create: Promise<CreatedMeal | null>
       return row.id;
     }),
   );
+
+/** A pipeline scan waiting for its server row: removing the scan meanwhile deletes
+ *  that row once it is known. Forgotten on the answer, which gives the row to the scan. */
+export const trackScanStart = (localId: string, started: Promise<ScanPipelineStart>): void => {
+  const create = started.then(
+    (scan) => scan.log_id,
+    () => null,
+  );
+  pendingMealCreates.set(localId, create);
+  sync(create.then(() => pendingMealCreates.delete(localId)));
+};
 
 /** True while (or after) a create for this local id is being synced — hydration
  *  keeps these rows since the server list can't include them yet. */
@@ -458,7 +469,10 @@ export const deleteFoodItem = (id: string) => {
   withQueueKey(itemId, discardQueued);
   sync(discardQueued(itemId));
   food().deleteFoodItem(itemId);
-  withServerId(pendingMealCreates, itemId, (serverId) => deleteServerFood(serverId, day));
+  withServerId(pendingMealCreates, itemId, (serverId) => {
+    food().deleteFoodItem(serverId); // a refresh may have brought it in before the answer
+    return deleteServerFood(serverId, day);
+  });
 };
 
 // --- Saved foods ---

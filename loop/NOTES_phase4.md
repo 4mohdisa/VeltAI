@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 665)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 5 numbered steps per prompt. Max 3 screens of one kind. One follow-up per flagged task (spent for 663 migration task). Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 666)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 5 numbered steps per prompt. Max 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
-BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
+BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak). Row 28 BUILT by time box.
 Round 660 checkpoint green: tsc 0, full Jest 382 suites, 2,632 tests. Full Go suite: round 642. Simulator not run since before row 23.
-Round 663: scan_sessions.food_log_id ON DELETE SET NULL migration plus Go test, done. Round 664: docs follow-up done (migration tests pass on lume_test_local). No tsc or Jest run in 664 (docs only).
+Round 665: discarded scan delete goes through deleteServerFood once; 9 suites, 181 tests pass.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -19,7 +19,8 @@ Round 663: scan_sessions.food_log_id ON DELETE SET NULL migration plus Go test, 
 - Deploy backend before app.
 
 ## Open work (row 31 unless noted)
-- Send the delete for a discarded scan once through the queue (discardScannedItem in src/lib/data/scan.ts): lost offline for a scan made this session, sent twice online. ACTIVE in round 665.
+- ACTIVE round 666: scan removed before pipeline answers deletes its server row once when the answer arrives (no polling for a hidden row).
+- Swiping away a failed session scan uses deleteFoodItem, which leaves its server row.
 - Weekly macros count a queued delete until it is sent.
 - Midnight redraw of the food day.
 - Property based tests on queue logic (bug hunt method 2).
@@ -30,7 +31,7 @@ Round 663: scan_sessions.food_log_id ON DELETE SET NULL migration plus Go test, 
 - Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks.
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
-- 17/30: backend/MIGRATIONS.md does not list 20260719000001, 20260911000001, 20261130000001 (they also drop constraints or relax columns).
+- 17/30: backend/MIGRATIONS.md does not list 20260719000001, 20260911000001, 20261130000001.
 - 25: scan confirm final 401 not queued; Food tab second refresh loss (needs Isa).
 - 30: LUMO_ names in 11 older docs; Dockerfile golang unpinned; stale free tier lines in LANDING_REDESIGN 355 and LEGAL_BRIEF 170.
 - 20: null or {} Gemini output accepted; Claude legacy model; scan cost unmeasured; failed scans not counted in cap; stale quota comments in scan.go; cap can overshoot in parallel.
@@ -53,16 +54,16 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Rounds 604-661: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version.
+- Rounds 604-662: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; scan delete FK fix by ON DELETE SET NULL migration.
 - Rounds 658, 661: offline edit and delete queues for synced foods chosen over midnight redraw (data loss first).
-- Round 662: scan delete FK fix by new migration (ON DELETE SET NULL).
 - Round 663: loop rejects prompts over 5 steps; prompts use max 5.
-- Round 664: docs follow-up on the 663 flag (the one allowed). Migration note says 20261201000002 is the only migration that replaces a foreign key. Round 665: 664 flag (no tsc/Jest run) treated as spent follow-up; leftover parked.
+- Round 664: docs follow-up on the 663 flag. Round 665: 664 flag treated as spent follow-up; leftover parked.
 - Round 665: discarded scan delete chosen over weekly macros (data loss before display).
+- Round 666: pending scan delete chosen over weekly macros (server row returns on refresh).
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
 
 ## Next
-Round 665: discarded scan delete through the queue. Then weekly macros queued delete. Then midnight redraw. Then property based tests on queue logic.
+Round 666: pending scan delete. Then weekly macros queued delete. Then midnight redraw. Then property based tests on queue logic.

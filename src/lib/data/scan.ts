@@ -2,9 +2,9 @@
 // provided, the real backend scan (Gemini) runs and the confirmed result is
 // persisted server-side; with no image, or when the backend is unreachable, the
 // mock resolution is the offline experience (capture-first UX keeps working).
-import { api, ApiError, type FoodLog } from '@/lib/api';
+import { api, ApiError, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { deleteFoodItem, deleteServerFood, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, supersedeFoodEdits } from './mutations';
+import { deleteFoodItem, deleteServerFood, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, supersedeFoodEdits, trackScanStart } from './mutations';
 import { barcodeProductFromApi, SLOTS } from './mappers';
 import { findFoodItem, selectedFoodDate, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
@@ -138,6 +138,29 @@ const toItem = (d: DetectedItem) => ({
 
 const pendingPlaceholder = { name: 'Analyzing…', quantityG: 0, calories: 0, protein: 0, carbs: 0, fat: 0 };
 
+/** Wait for the pipeline to take a scan, then poll its server row. A row removed
+ *  before that answer is not polled: deleteFoodItem deletes it on the server. */
+async function followPipeline(id: string, started: Promise<ScanPipelineStart>): Promise<void> {
+  trackScanStart(id, started);
+  const { log_id, scan_session_id } = await started;
+  if (!findFoodItem(id)) return;
+  // Row stays 'analyzing'; remember the session AND the server row id
+  // (serverLogId is what discard deletes), then poll for 'ready'.
+  useFoodStore.getState().updateScannedItem(id, { scanSessionId: scan_session_id, serverLogId: log_id });
+  const stop = startScanPoller(
+    log_id,
+    (log) => {
+      activePollers.delete(id);
+      updateFoodLogStatus(id, 'ready', log);
+    },
+    () => {
+      activePollers.delete(id);
+      updateFoodLogStatus(id, 'failed');
+    },
+  );
+  activePollers.set(id, stop);
+}
+
 /**
  * Capture-first photo scan: immediately logs a PENDING row to today's slot (it
  * renders as an analyzing skeleton). With `imageBase64` the ASYNC pipeline
@@ -162,25 +185,7 @@ export function startPhotoScan(
     const id = logMeal(slot, pendingPlaceholder, 'photo', true);
     scanEntries.set(id, entry);
     trackScanChain(
-      api.scan
-      .pipeline(imageBase64, mimeType)
-      .then(({ log_id, scan_session_id }) => {
-        // Row stays 'analyzing'; remember the session AND the server row id
-        // (serverLogId is what discard deletes), then poll for 'ready'.
-        useFoodStore.getState().updateScannedItem(id, { scanSessionId: scan_session_id, serverLogId: log_id });
-        const stop = startScanPoller(
-          log_id,
-          (log) => {
-            activePollers.delete(id);
-            updateFoodLogStatus(id, 'ready', log);
-          },
-          () => {
-            activePollers.delete(id);
-            updateFoodLogStatus(id, 'failed');
-          },
-        );
-        activePollers.set(id, stop);
-      })
+      followPipeline(id, api.scan.pipeline(imageBase64, mimeType))
       .catch((e: unknown) => {
         if (scanRefused(id, e)) return;
         // Pipeline unavailable (503 no key / unreachable) → old sync endpoint.
@@ -223,23 +228,7 @@ export function startMultiPhotoScan(
   const id = logMeal(slot, pendingPlaceholder, 'photo', true);
   scanEntries.set(id, 'camera');
   trackScanChain(
-    api.scan
-    .pipelineMulti(images)
-    .then(({ log_id, scan_session_id }) => {
-      useFoodStore.getState().updateScannedItem(id, { scanSessionId: scan_session_id, serverLogId: log_id });
-      const stop = startScanPoller(
-        log_id,
-        (log) => {
-          activePollers.delete(id);
-          updateFoodLogStatus(id, 'ready', log);
-        },
-        () => {
-          activePollers.delete(id);
-          updateFoodLogStatus(id, 'failed');
-        },
-      );
-      activePollers.set(id, stop);
-    })
+    followPipeline(id, api.scan.pipelineMulti(images))
     .catch((e: unknown) => {
       if (scanRefused(id, e)) return;
       // Multi endpoint unavailable → degrade to the single-image path with the

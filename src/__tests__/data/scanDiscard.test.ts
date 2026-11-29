@@ -1,11 +1,11 @@
 // PHASE4_ROWS.md row 31: discarding a scan deletes its server row exactly once, through
 // the offline queue when there is no network. Real store, API client and queue; fetch
 // is mocked (foodServerMock.ts), secure-store is the in-memory jest mock.
-import type { FoodLog } from '@/lib/api';
+import { api, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
-import { logMeal } from '@/lib/data/mutations';
-import { discardScannedItem } from '@/lib/data/scan';
+import { deleteFoodItem, logMeal } from '@/lib/data/mutations';
+import { discardScannedItem, scanChainsSettled, startMultiPhotoScan, startPhotoScan } from '@/lib/data/scan';
 import { __resetForTests, flush, pendingCount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, type FoodServer } from '../render/foodServerMock';
 
@@ -136,4 +136,126 @@ test('a discard the server refused can be made again once the row is back', asyn
   await discard(await serverCard());
   expect(server.deletes).toEqual([SERVER_ID]);
   expect(server.rows).toEqual([]);
+});
+
+describe.each([
+  ['a single photo', 'pipeline', () => startPhotoScan('IMG', 'image/jpeg', 'camera', 'Lunch')],
+  [
+    'several angles',
+    'pipelineMulti',
+    () => startMultiPhotoScan([{ image_base64: 'A', angle: 'top' }, { image_base64: 'B', angle: 'side' }], 'Lunch'),
+  ],
+] as const)('%s, still waiting for the pipeline', (_name, method, start) => {
+  let answer: (scan: ScanPipelineStart) => void;
+  let refuse: (e: Error) => void;
+
+  beforeEach(() => {
+    jest.useFakeTimers({ doNotFake: ['setImmediate', 'nextTick', 'queueMicrotask'] });
+    useFoodStore.getState().setSelectedDate(DAY);
+    jest.spyOn(api.scan, method).mockReturnValue(
+      new Promise((resolve, reject) => {
+        answer = resolve;
+        refuse = reject;
+      }),
+    );
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
+
+  const waitingScan = () => {
+    start();
+    expect(items().map((it) => [it.pending, it.serverLogId])).toEqual([[true, undefined]]);
+    return items()[0].id;
+  };
+  const answered = async () => {
+    answer({ log_id: SERVER_ID, scan_session_id: 's1', status: 'analyzing' });
+    await scanChainsSettled();
+    await settle();
+  };
+  const polls = () =>
+    (globalThis.fetch as unknown as jest.Mock).mock.calls.filter(([url, init]) => init.method === 'GET' && url.includes(SERVER_ID)).length;
+  const pollTime = async () => {
+    await jest.advanceTimersByTimeAsync(10_000);
+    await settle();
+  };
+
+  test.each([
+    ['discarded', discardScannedItem],
+    ['swiped away', deleteFoodItem],
+  ])('%s: the answer deletes the row once, and it is never shown or polled', async (_how, remove) => {
+    remove(waitingScan());
+    await settle();
+    expect(server.deletes).toEqual([]);
+    await answered();
+    expect([server.deletes, server.rows, items()]).toEqual([[SERVER_ID], [], []]);
+    server.rows = [{ ...ROW }];
+    await hydrateFoodLog(DAY);
+    await pollTime();
+    expect([items(), polls(), pendingCount()]).toEqual([[], 0, 0]);
+  });
+
+  test('discarded twice: one delete', async () => {
+    const id = waitingScan();
+    discardScannedItem(id);
+    discardScannedItem(id);
+    await answered();
+    discardScannedItem(id);
+    await settle();
+    expect(server.deletes).toEqual([SERVER_ID]);
+  });
+
+  test('a row a refresh showed before the answer goes with it', async () => {
+    discardScannedItem(waitingScan());
+    await hydrateFoodLog(DAY);
+    expect(items()).toHaveLength(1);
+    await answered();
+    expect([server.deletes, items()]).toEqual([[SERVER_ID], []]);
+  });
+
+  test('a delete that failed offline stays hidden and is sent by the next flush', async () => {
+    discardScannedItem(waitingScan());
+    server.mode = 'down';
+    await answered();
+    expect([server.deletes, pendingCount()]).toEqual([[SERVER_ID], 1]);
+
+    server.mode = 'ok';
+    await hydrateFoodLog(DAY);
+    expect(items()).toEqual([]);
+    await replay();
+    await replay();
+    expect(server.deletes).toEqual([SERVER_ID, SERVER_ID]);
+    expect([server.rows, pendingCount()]).toEqual([[], 0]);
+  });
+
+  test('discarded after the answer: the row is polled until then, and deleted once', async () => {
+    const id = waitingScan();
+    await answered();
+    expect(items()).toEqual([expect.objectContaining({ id, serverLogId: SERVER_ID })]);
+    server.rows[0].status = 'analyzing';
+    await pollTime();
+    const before = polls();
+    expect(before).toBeGreaterThan(0);
+    await discard(id);
+    await pollTime();
+    expect([server.deletes, items(), polls()]).toEqual([[SERVER_ID], [], before]);
+  });
+
+  test('cleared by a sign out: the answer is neither polled nor deleted', async () => {
+    waitingScan();
+    useFoodStore.getState().reset();
+    await answered();
+    await pollTime();
+    expect([server.deletes, polls()]).toEqual([[], 0]);
+  });
+
+  test('refused by the pipeline after the discard: nothing to delete', async () => {
+    jest.spyOn(api.scan, 'analyze').mockRejectedValue(new Error('down'));
+    discardScannedItem(waitingScan());
+    refuse(new Error('down'));
+    await scanChainsSettled();
+    await settle();
+    expect([server.deletes, items(), pendingCount()]).toEqual([[], [], 0]);
+  });
 });

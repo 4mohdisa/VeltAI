@@ -14279,3 +14279,6 @@
 - 2026-11-30 07:16 Parked: MIGRATIONS.md does not list the three older migrations (20260719000001, 20260911000001, 20261130000001) that also drop constraints or relax columns. Doc-only, fix in row 17 or 30.
 - 2026-11-30 07:16 Chose the discarded scan delete (data loss and double send) over the weekly macros count, because data loss is the higher risk.
 - 2026-11-30 07:16 Prompt kept to 5 steps and one task, per the 663 rule.
+- 2026-11-30 07:19 Chose the pending scan delete over weekly macros: the server row returns on refresh (data before display).
+- 2026-11-30 07:19 Round 665 report was not flagged partly done, so no follow-up was spent; next task is new.
+- 2026-11-30 07:19 Prompt uses 5 steps to stay under the loop limit.
