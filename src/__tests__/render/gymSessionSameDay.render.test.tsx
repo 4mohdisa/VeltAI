@@ -11,6 +11,7 @@ import type { PlannedValues } from '@/components/gym/PlannedValuesForm';
 import type { ExerciseLibraryItem } from '@/lib/api';
 import { logGymSession } from '@/lib/data';
 import { useGymStore } from '@/lib/data/gymStore';
+import { hydrateGym } from '@/lib/data/hooks';
 import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, pendingCount } from '@/lib/offline/queue';
 import { act, buttonWithTitle, findAll, renderScreen, tapHost } from './helpers';
@@ -52,6 +53,8 @@ const todayIs = (alreadyCheckedIn: boolean) => () =>
     already_checked_in: alreadyCheckedIn,
     session_id: null,
   });
+
+const STREAK = { current_streak: 3, longest_streak: 9, last_gym_date: '2026-11-29', freeze_used: false, last_freeze_date: null, total_days: 12 };
 
 /** What the server answers; a test swaps either one while the screen is open. */
 const server: { today: () => Promise<unknown>; create: () => Promise<unknown> } = {
@@ -121,6 +124,7 @@ beforeEach(async () => {
   Object.assign(server, { today: todayIs(false), create: () => json({ id: 'sess-1' }) });
   fetchMock = jest.fn((url: string, init?: RequestInit) => {
     if (url.includes('/api/gym/today')) return server.today();
+    if (url.includes('/api/gym/streak')) return json(STREAK);
     return init?.method === 'POST' ? server.create() : json([]);
   });
   (globalThis as unknown as { fetch: unknown }).fetch = fetchMock;
@@ -157,6 +161,17 @@ test('first workout still in the offline queue: Finish asks first, and Save anyw
   tapHost(tree, en.gymSession.saveAnyway);
   await settle();
   expect(pendingCount()).toBe(2);
+});
+
+test('a refresh while the first workout is still queued: Finish still asks first', async () => {
+  server.create = () => Promise.reject(new TypeError('Network request failed'));
+  await logOnThisDevice();
+  await act(hydrateGym);
+
+  const tree = await renderSession();
+  await finish(tree);
+  expect(sheetShown(tree)).toBe(true);
+  expect(pendingCount()).toBe(1);
 });
 
 test('a flag from the previous day does not ask: Finish saves at once', async () => {

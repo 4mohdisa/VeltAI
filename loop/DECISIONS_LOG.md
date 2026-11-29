@@ -13974,3 +13974,6 @@
 - 2026-11-30 05:13 Full checkpoint moved to round 590, as planned, so this round stays small.
 - 2026-11-30 05:13 Summary workout length after midnight stays parked for row 31; it is a small display bug, not a blocker.
 - 2026-11-30 05:13 No simulator flow this round (rule 7: simulator flows only in row 23 and the soak rows).
+- 2026-11-30 05:15 Round 590: chose the hydrateGym fix over the checkpoint. A refresh can drop a queued workout, which is data loss, so it goes first. The checkpoint moves to round 591.
+- 2026-11-30 05:15 Jev ranked run at 82%. Kept run with a small task (one function plus tests). No question to Isa.
+- 2026-11-30 05:15 The automatic partly-done flag from the handover is treated as already handled by the round 589 checks (tsc 0, related Jest passed). Only one follow-up round is spent on it, per the brief.

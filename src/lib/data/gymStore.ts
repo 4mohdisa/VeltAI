@@ -33,6 +33,20 @@ export type Streak = {
 export const currentStreak = (streak: Streak): Streak =>
   streak.gymLoggedToday && streak.lastGymDate !== todayISO() ? { ...streak, gymLoggedToday: false } : streak;
 
+/** The streak with today counted in, once. */
+export const countToday = (streak: Streak): Streak => {
+  if (currentStreak(streak).gymLoggedToday) return streak;
+  const current = streak.current + 1;
+  return {
+    ...streak,
+    gymLoggedToday: true,
+    lastGymDate: todayISO(),
+    current,
+    longest: Math.max(streak.longest, current),
+    totalGymDays: streak.totalGymDays + 1,
+  };
+};
+
 /** A session logged on THIS device, by ISO date. `minutes` is null when no
  *  duration was given — never 0, which would read as a zero-minute workout. */
 export type LoggedDay = { date: string; minutes: number | null };
@@ -102,17 +116,9 @@ export const useGymStore = create<GymState>((set) => ({
   logGymSession: (session) =>
     set((s) => {
       if (currentStreak(s.streak).gymLoggedToday) return s;
-      const current = s.streak.current + 1;
       const today = todayISO();
       return {
-        streak: {
-          ...s.streak,
-          gymLoggedToday: true,
-          lastGymDate: today,
-          current,
-          longest: Math.max(s.streak.longest, current),
-          totalGymDays: s.streak.totalGymDays + 1,
-        },
+        streak: countToday(s.streak),
         loggedDays: [...s.loggedDays.filter((d) => d.date !== today), { date: today, minutes: session?.durationMin ?? null }],
         sessions: [newTodaySession(session), ...s.sessions.filter((x) => x.date !== 'Today')],
       };

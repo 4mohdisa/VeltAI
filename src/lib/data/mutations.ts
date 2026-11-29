@@ -2,9 +2,9 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, type FoodLogInput, type GymExerciseInput, type ScanConfirmInput } from '@/lib/api';
+import { api, type FoodLogInput, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { amendQueued, discardQueued, newQueueKey, onEditedLanded, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
+import { amendQueued, discardQueued, newQueueKey, onEditedLanded, queuedWrites, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
 import { currentStreak, newTodaySession, useGymStore } from './gymStore';
@@ -41,10 +41,17 @@ const swapSavedId = (localId: string, serverId: string) =>
     savedFoods: s.savedFoods.map((f) => (f.id === localId ? { ...f, id: serverId } : f)),
   }));
 
-const swapGymSessionId = (localId: string, serverId: string) =>
-  useGymStore.setState((s) => ({
-    sessions: s.sessions.map((x) => (x.id === localId ? { ...x, id: serverId } : x)),
-  }));
+// A refresh can read the server's row before the create answers, so the local row
+// takes its place rather than sitting beside it.
+const swapGymSessionId = (localId: string, serverId: string) => {
+  const create = gymSessionCreates.get(localId);
+  if (create) create.rowId = serverId;
+  useGymStore.setState((s) =>
+    s.sessions.some((x) => x.id === localId)
+      ? { sessions: s.sessions.filter((x) => x.id !== serverId).map((x) => (x.id === localId ? { ...x, id: serverId } : x)) }
+      : s,
+  );
+};
 
 // In-flight creates, keyed by local id. Edits/deletes racing the create's server
 // round-trip await the promise and target the resolved server id instead of being
@@ -53,7 +60,11 @@ const swapGymSessionId = (localId: string, serverId: string) =>
 // ponytail: entries are kept for the whole session (stale-closure ops still resolve); memory is trivial.
 const pendingMealCreates = new Map<string, Promise<string | null>>();
 const pendingSavedCreates = new Map<string, Promise<string | null>>();
-const pendingGymSessionCreates = new Map<string, Promise<string | null>>();
+
+/** One gym session create. `rowId` is its store row's current id; a queued create
+ *  is found in the offline queue by `body`, the object it was queued with. */
+type GymSessionCreate = { rowId: string; body: GymSessionInput; inFlight: boolean };
+const gymSessionCreates = new Map<string, GymSessionCreate>();
 
 const trackCreate = (pending: Map<string, Promise<string | null>>, localId: string, create: Promise<string | null>) =>
   pending.set(
@@ -84,19 +95,29 @@ const registerMealCreate = (localId: string, create: Promise<{ id: string } | nu
  *  keeps these rows since the server list can't include them yet. */
 export const hasPendingCreate = (id: string): boolean => pendingMealCreates.has(id) || pendingSavedCreates.has(id);
 
-/** Same shape as registerMealCreate, for the gym session create → exercises →
- *  complete sequence: swaps the server id onto the local session row once the
- *  sequence lands, whether that's the immediate return or a queued replay. */
-export const registerGymSessionCreate = (localId: string, create: Promise<{ id: string } | null>) =>
-  trackCreate(
-    pendingGymSessionCreates,
-    localId,
-    create.then((row) => {
-      if (!row) return null;
-      swapGymSessionId(localId, row.id);
-      return row.id;
-    }),
+/** Register a gym session's create → exercises → complete sequence: swaps the
+ *  server id onto the local session row when it lands at once. A queued one swaps
+ *  through its onLanded. */
+const registerGymSessionCreate = (localId: string, body: GymSessionInput, sequence: Promise<{ id: string } | null>) => {
+  const create: GymSessionCreate = { rowId: localId, body, inFlight: true };
+  gymSessionCreates.set(localId, create);
+  sync(
+    sequence
+      .then((row) => {
+        if (row) swapGymSessionId(localId, row.id);
+      })
+      .finally(() => {
+        create.inFlight = false;
+      }),
   );
+};
+
+/** The gym session creates the server may not have yet: on the wire, or queued
+ *  with the create itself still to run. Hydration keeps their rows. */
+export const unsyncedGymSessionCreates = (): GymSessionCreate[] => {
+  const queued = new Set(queuedWrites(GYM_SESSIONS_PATH).flatMap((m) => (m.serverId ? [] : [m.body])));
+  return [...gymSessionCreates.values()].filter((c) => c.inFlight || queued.has(c.body));
+};
 
 /** Run `op` against the row's server id: directly for server ids, after the
  *  in-flight create resolves for local ids. Skipped (with a warn) when the
@@ -240,6 +261,8 @@ export const unsaveFood = (id: string) => {
 };
 
 // --- Gym ---
+export const GYM_SESSIONS_PATH = '/api/gym/sessions';
+
 /** The rest of a logged workout: the exercises to attach and the adherence rate.
  *  Given → the session is logged as create → exercises → complete, one unit. */
 export type GymWorkout = { name?: string; exercises?: GymExerciseInput[]; completionRate?: number };
@@ -267,11 +290,13 @@ export const logGymSession = (
   // queue as ONE unit with one idempotency key: offline it is replayed in order
   // on reconnect, and a replay can never produce a second session; onLanded swaps
   // the server id onto the optimistic row when a queued create finally lands.
+  const body = { date: todayISO(), name: workout?.name, duration_minutes: session?.durationMin ?? undefined, notes: session?.notes };
   registerGymSessionCreate(
     localId,
+    body,
     runOrQueueSequence<{ id: string }>(
-      '/api/gym/sessions',
-      { date: todayISO(), name: workout?.name, duration_minutes: session?.durationMin, notes: session?.notes },
+      GYM_SESSIONS_PATH,
+      body,
       workout
         ? [
             ...(workout.exercises ?? []).map((e) => ({ path: '/api/gym/sessions/{id}/exercises', body: e })),

@@ -18,7 +18,9 @@ const gym = () => useGymStore.getState();
 const loggedToday = () => currentStreak(gym().streak).gymLoggedToday;
 
 type Reply = (url: string) => unknown;
-function online(reply: Reply = () => ({ id: 'row' })) {
+let rowCount = 0;
+/** Unless told otherwise, every POST answers with a row id of its own. */
+function online(reply: Reply = () => ({ id: `row-${++rowCount}` })) {
   const fetchMock = jest.fn(async (url: string, _init?: RequestInit) => ({
     ok: true,
     status: 200,

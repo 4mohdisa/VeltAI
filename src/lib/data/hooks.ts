@@ -7,7 +7,7 @@
 // that update the store optimistically and fire the API call in the background.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type Onboarding } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type GymSessionInput, type Onboarding } from '@/lib/api';
 import { goalTypeOf } from '@/lib/goals/derive';
 import {
   entitlementFromApi,
@@ -23,14 +23,22 @@ import {
   type FoodSearchHit,
 } from './mappers';
 import { addDays, isoDate } from './foodDays';
-import { FOOD_LOGS_PATH, hasPendingCreate, SCAN_CONFIRM_PATH, swapMealItemId } from './mutations';
+import {
+  FOOD_LOGS_PATH,
+  GYM_SESSIONS_PATH,
+  hasPendingCreate,
+  SCAN_CONFIRM_PATH,
+  swapMealItemId,
+  unsyncedGymSessionCreates,
+} from './mutations';
 import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
-import { useGymStore, type LoggedDay, type Streak } from './gymStore';
+import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
 import { loadQueue, queuedWrites, whenLanded } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
+import { formatRelativeDate } from '@/lib/formatting';
 import {
   foodCatalog,
   mockPlan,
@@ -204,13 +212,30 @@ export const GYM_SESSION_HYDRATE_LIMIT = 200;
 export async function hydrateGym(): Promise<void> {
   // Sessions and streak hydrate together. The Gym month calendar reads its own
   // month of sessions (useGymMonth), so nothing calendar-shaped is stored here.
-  const [sessions, streak] = await Promise.all([
+  await loadQueue();
+  const unsyncedBefore = unsyncedGymSessionCreates();
+  const [rows, streakRow] = await Promise.all([
     api.gym.listSessions({ limit: GYM_SESSION_HYDRATE_LIMIT }),
     api.gym.streak(),
   ]);
+  // Unsynced when the fetch began or since: the answer may predate the write.
+  const dates = new Map([...unsyncedBefore, ...unsyncedGymSessionCreates()].map((c) => [c.rowId, c.body.date]));
+  const unsynced = useGymStore.getState().sessions.filter((x) => dates.has(x.id));
+  const today = todayISO();
+  // The queue also covers a workout queued before a restart, which has no row here.
+  const unsyncedToday =
+    unsynced.some((x) => dates.get(x.id) === today) ||
+    queuedWrites(GYM_SESSIONS_PATH).some((m) => (m.body as GymSessionInput).date === today);
+  const serverIds = new Set(rows.map((r) => r.id));
+  const streak = streakFromApi(streakRow);
   useGymStore.setState({
-    sessions: sessionsFromApi(sessions),
-    streak: streakFromApi(streak),
+    sessions: [
+      ...unsynced
+        .filter((x) => !serverIds.has(x.id))
+        .map((x) => ({ ...x, date: formatRelativeDate(new Date(`${dates.get(x.id)}T00:00:00`)) })),
+      ...sessionsFromApi(rows),
+    ],
+    streak: unsyncedToday ? countToday(streak) : streak,
   });
 }
 
