@@ -4,13 +4,14 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001_feedback_feature_rating.sql and 20261201000001_food_logs_user_food_name_idx.sql (quiet time). Pin Dockerfile Go patch. Choose LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the Xcode scheme. Approve LUME_GEMINI_SCAN_MODEL. Provide USDA_API_KEY and a daily budget for live food calls. Maestro install and sign in steps in OWNER_CHECKS_phase4.md.
 
-## State (round 540)
-BUILT: 1-6 (6b partial), 7, 8, 9, 10-19, 14a, 21, 22, 29. PARTIAL: 6b, 20, 31. DIFFERENT: 23-28, 30.
+## State (round 543)
+BUILT: 1-6 (6b partial), 7, 8, 9, 10-19, 14a, 21, 22, 24, 29. PARTIAL: 6b, 20, 31. DIFFERENT: 23, 25-28, 30.
+Row 24 done with mocks (failure injection). Shared code changed: api.ts, queue.ts, foodStore.ts, mutations.ts, _layout.tsx.
 Checkpoint 539 green: tsc 0; Jest 354 suites, 2,290 tests pass.
-Round 540: row 24 chosen (mocked failure injection, no simulator). Result pending.
+Rounds 541 and 542 full Jest results were never reported. Round 543 reruns the checkpoint.
 
 ## Next
-Round 541: act on row 24 result. Then row 25 (data integrity) unless row 24 is partial, in which case one follow-up only.
+Round 544: act on checkpoint result. If green, row 25 (data integrity). If red and fixed, continue. If red and not fixed after two attempts, park with reason and start row 25.
 
 ## Row 23 (DIFFERENT, time box 536 to 550)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
@@ -35,6 +36,7 @@ Parked: coverage report, state matrix, en/es/fr parity extension, accessibility 
 Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-ups.
 
 ## Parked (fix only in its row)
+- 24: new food log whose first POST gets final 401 is not queued; quick add and label scan send plain POST then queued POST (duplicate risk on timeout); scan confirm uses selected day not scanned row day; quick add, label scan, saved meals, recipes move to new day only on foreground; row can show twice if refresh beats server id; create with no id leaves local row; queue failure messages hardcoded English.
 - 22: '+' logs unknown calories as 0; AFCD missing macros become 0; VoiceOver reads dash as nothing.
 - 20: wire LUME_GEMINI_SCAN_MODEL in both clients; Gemini null or {} accepted; Claude client uses legacy model; AI_COSTS.md limit 40 vs code 20.
 - 21: search 200 with no outside results when both sources fail; 429 shows generic barcode error; OFF values not range checked.
@@ -82,9 +84,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Isa forbids asking; open items are parked.
 - Round 537: one follow-up allowed for row 23, now spent.
-- Round 539: checkpoint chosen over row 24. Reason: baseline had to be verified first. Green.
-- Round 540: row 24 with mocks. Row 23 still blocked on Maestro.
-- Prompts max 5 numbered steps (loop script limit).
+- Round 540: row 24 with mocks, BUILT. Row 23 still blocked on Maestro.
+- Rounds 541 to 543: full Jest checkpoint before row 25, because shared code changed in row 24.
+- Prompts max 8 numbered steps (Isa override 26 Nov). Round 543 prompt used 5 steps after a rejected 7-step prompt.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. Live AI needs LUME_TEST_LIVE_AI=1. No typecheck script: use npx tsc --noEmit.

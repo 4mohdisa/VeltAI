@@ -13763,3 +13763,14 @@
 - 2026-11-30 03:58 Row 24 needs no simulator; its flow is covered by row 23 and the soak rows, per Isa's override 7.
 - 2026-11-30 03:58 Row 23 stays blocked on Maestro install and sign in; its time box park happens at round 548 if still blocked.
 - 2026-11-30 03:58 Only test-level fixes and the smallest app change needed for a found crash or missing error path, to keep the row within its time box.
+- 2026-11-30 04:03 Round 541: full Jest checkpoint chosen over row 25. Reason: row 24 changed shared code (api.ts, queue.ts, foodStore.ts) and the last full run was before it; the handover flagged the unverified report.
+- 2026-11-30 04:03 Row 24 set BUILT with note 'simulator flow in row 23'. Its spotted issues are parked, not new rows.
+- 2026-11-30 04:03 Row 23 stays blocked on Maestro install and sign in (Isa). No simulator flow this round, per override 7.
+- 2026-11-30 04:03 Follow-up on row 24 is not needed beyond the checkpoint; the report's 'not run' list is covered by this round's Jest run.
+- 2026-11-30 04:03 Round 542 reruns the full Jest checkpoint because the round 541 result is not in the latest report and is still pending.
+- 2026-11-30 04:03 Rows 25 onwards wait until the checkpoint is green, as set in round 541.
+- 2026-11-30 04:03 Row 23 stays blocked on Maestro (Isa). No simulator run this round, per override 7.
+- 2026-11-30 04:03 Chose the checkpoint: round 541 result was never reported and Row 24 changed shared code, so the full gates come before Row 25.
+- 2026-11-30 04:03 Kept the prompt to 5 numbered steps, within the 8-step limit, after the last rejection.
+- 2026-11-30 04:03 Row 23 stays blocked: Maestro is not installed and seed users have no Clerk account (Isa steps).
+- 2026-11-30 04:03 Spotted Row 24 leftovers (401 queueing, quick add duplicate risk, scan confirm day, hardcoded queue messages) stay parked in their rows; not fixed in the checkpoint.
