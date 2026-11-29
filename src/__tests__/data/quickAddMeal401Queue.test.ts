@@ -6,7 +6,7 @@ import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { saveFoodLog } from '@/lib/data/mutations';
 import { __resetForTests, __resetMemoryForTests, flush, pendingCount, queuedWrites } from '@/lib/offline/queue';
-import { installFoodServer, type FoodServer } from '../render/foodServerMock';
+import { answerOnce, installFoodServer, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
 
@@ -17,12 +17,6 @@ const quickAdd = () => saveFoodLog('Lunch', ITEM, BODY, { queueExpired: true });
 
 let server: FoodServer;
 const items = () => (useFoodStore.getState().byDate[DAY] ?? []).flatMap((m) => m.items);
-const answerOnce = (status: number) =>
-  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
-    ok: false,
-    status,
-    json: async () => ({ data: null, error: 'failed' }),
-  }));
 
 beforeEach(async () => {
   await __resetForTests();

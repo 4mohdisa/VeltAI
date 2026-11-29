@@ -14082,3 +14082,6 @@
 - 2026-11-30 05:56 Round 613 retry: the last prompt was rejected for covering more than one screen, so this prompt covers only quick-add. Label-scan moves to the next round.
 - 2026-11-30 05:56 Jev's view that run is most likely is accepted. The checkpoint stays at round 615 as planned.
 - 2026-11-30 05:56 Quick-add is named by grep rather than by path, because the exact file path is not in the notes.
+- 2026-11-30 05:58 Round 614 is label scan 401 queue, as planned in the notes. Its prompt also runs the tests the 613 report did not run, which is the one allowed follow-up for the automatic flag (Isa's rule 6). The checkpoint stays at round 615.
+- 2026-11-30 05:58 The queueExpired option stays opt-in until label scan is done, then a later step can make it the default.
+- 2026-11-30 05:58 Notes condensed to fit the 600 word limit. Open items kept; finished 613 detail removed.

@@ -32,3 +32,11 @@ export function installFoodServer(): FoodServer {
   });
   return server;
 }
+
+/** Answer the next request with this failure, saving nothing. */
+export const answerOnce = (status: number) =>
+  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
+    ok: false,
+    status,
+    json: async () => ({ data: null, error: 'failed' }),
+  }));

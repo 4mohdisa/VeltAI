@@ -171,7 +171,8 @@ export default function LabelScanScreen() {
     try {
       // One idempotency key for this POST and every replay, so a save that timed
       // out after the server stored it is not stored again. No row back: the
-      // write is queued, so the hand-typed macros survive (audit 2026-08-06).
+      // write is queued (offline, or the session expired), so the hand-typed
+      // macros survive (audit 2026-08-06).
       const row = await saveFoodLog(
         mealType,
         {
@@ -183,6 +184,7 @@ export default function LabelScanScreen() {
           fat: body.fat,
         },
         body,
+        { queueExpired: true },
       );
       if (!row) toast = t('labelScan.savedOffline');
     } catch {
