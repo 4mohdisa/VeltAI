@@ -3,7 +3,9 @@
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
 import { api, type FoodLogInput, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
+import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
+import i18n from '@/lib/i18n';
 import { amendQueued, discardQueued, newQueueKey, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
@@ -126,11 +128,12 @@ export const gymSessionQueuedFor = (day: string): boolean =>
 // A gym session the server refused, queued or on its first try, never happened
 // there, so it leaves the store too. With a server id it was saved, and only an
 // exercise was refused.
-onRefused((m) => {
+onRefused((m, replayed) => {
   if (m.path !== GYM_SESSIONS_PATH || m.serverId) return;
   const { date } = m.body as GymSessionInput;
   gymSessionCreates.delete(m.idempotencyKey);
   gym().removeSession(m.idempotencyKey, date, gymSessionQueuedFor(date));
+  if (!replayed) showToast({ message: i18n.t('gymSession.refused'), tone: 'error' });
 });
 
 /** Put back the queued gym sessions a restart dropped from the store: each one's row

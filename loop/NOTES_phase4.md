@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 607)
+# Lume Loop Notes: Phase 4 (round 608)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
@@ -9,10 +9,10 @@ Scan model: approve a model, set LUME_GEMINI_SCAN_MODEL, run one live photo scan
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-20 (20 owner check pending), 21, 22, 24-28, 30 (26, 27 owner check pending).
 PARTIAL: 6b, 9, 23, 31.
 DIFFERENT: none.
-Round 606: scan model now from LUME_GEMINI_SCAN_MODEL (one constant, default unchanged). Tsc 0, go race ok on scan packages.
+Round 607: refused first save of an online workout clears row, flag and calendar day at once (18 tests). Full Jest not yet run for queue.ts change.
 
 ## Next
-Round 607: refused first save of an online gym workout clears row, flag and calendar day at once (row 31).
+Round 608: follow-up for 607. Full tsc and Jest, then toast on refused first save.
 Then: 14a open items (feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback).
 Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of the same kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
 
@@ -20,7 +20,7 @@ Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of the sam
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: refused first-save online workout (round 607); yesterday's refused queued workout after today's logged stays in streak; server create with no id treated as refused; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; stale 'Today' label after midnight; effort not stored in queue; unsynced rows sit above server rows; lost reply can show a workout twice until replay.
+- 31: refused first-save toast (608); yesterday's refused queued workout stays in streak; server create with no id treated as refused; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; stale 'Today' label after midnight; effort not stored in queue; unsynced rows sit above server rows; lost reply can show a workout twice until replay; 401 on first save loses workout.
 - Act warnings from store reset at summaryGymStatus.loading.render.test.tsx:139 (parked). Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
 - Translations: same day sheet strings are English only.
 
@@ -72,9 +72,10 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 574: row 28 closed by time box. Round 577: row 30 closed by time box.
 - Round 603: loop rejected the 8 step prompt; rewritten to 5 steps.
 - Round 604: Save anyway kept as a confirm. Offline direct-open finish parked as an owner note.
-- Round 605: refused queued workout cleanup done; Jev ranked it 84%.
+- Round 605: refused queued workout cleanup done.
 - Round 606: scan model from LUME_GEMINI_SCAN_MODEL; default gemini-2.5-flash stays until Isa approves. Row 20 BUILT (owner check pending).
-- Round 607: row 31 refused first save picked next; 5 steps.
+- Round 607: refused first save done; 18 tests.
+- Round 608: follow-up for 607 (automatic flag). Full tsc and Jest, then toast.
 
 ## Gotchas
 Jest: full paths or full run, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

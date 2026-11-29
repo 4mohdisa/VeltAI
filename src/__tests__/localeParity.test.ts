@@ -43,6 +43,7 @@ const ENGLISH_ONLY = new Set([
   'gymSession.removeSet',
   'gymSession.noSets',
   'gymSession.nothingTicked',
+  'gymSession.refused',
   'gymSession.alreadyLoggedTitle',
   'gymSession.alreadyLoggedBody',
   'gymSession.saveAnyway',

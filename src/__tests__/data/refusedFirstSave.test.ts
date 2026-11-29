@@ -2,9 +2,11 @@
 // once: its row, its calendar day and the "logged today" flag, unless another
 // workout holds the day. Real store and queue, fixed clock; fetch is mocked,
 // secure-store is the in-memory jest mock.
+import { useToastStore } from '@/components/display/toastStore';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { hydrateGym } from '@/lib/data/hooks';
 import { logGymSession } from '@/lib/data/mutations';
+import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, pendingCount } from '@/lib/offline/queue';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -158,6 +160,21 @@ test('a success answer without an id keeps the workout', async () => {
   server.create = () => ok({});
   await saveWorkout();
   expectKept();
+});
+
+test('a toast says so once for a refused first save, and not for a success or a lost reply', async () => {
+  const toasts: unknown[] = [];
+  const stop = useToastStore.subscribe(({ current }) => toasts.push(current));
+  for (const create of [() => ok({ id: 'sess-1' }), lost]) {
+    server.create = create;
+    await saveWorkout();
+  }
+  expect(toasts).toEqual([]);
+
+  server.create = refused;
+  await saveWorkout();
+  stop();
+  expect(toasts).toEqual([expect.objectContaining({ message: en.gymSession.refused, tone: 'error' })]);
 });
 
 test('success is unchanged: the row takes its server id and today stays logged', async () => {

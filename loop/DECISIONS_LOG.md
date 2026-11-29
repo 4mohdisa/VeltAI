@@ -14055,3 +14055,6 @@
 - 2026-11-30 05:46 Round 607: a Gemini shutdown date is now in the Isa checks (gemini-2.5-flash shuts down 1 Dec 2026, replacement gemini-3.5-flash-lite). Isa decides the model; the loop does not change the default.
 - 2026-11-30 05:46 Round 607: the prompt gives 5 steps, not 8, because the loop rejected an 8 step prompt in round 603.
 - 2026-11-30 05:46 Round 607: Jev ranks the 14a chip work second. Kept the row 31 pick: it is a concrete regression on the same path as round 605 and cheaper to close.
+- 2026-11-30 05:48 Round 608: the automatic flag on round 607 is this task's one follow-up. Full Jest and tsc run first, then the user toast, both in this round as one step group.
+- 2026-11-30 05:48 Round 608: the NEXT item from round 607 (tell the user on refusal) is included because the silent disappearance is a user-facing flaw, and it reuses an existing toast pattern.
+- 2026-11-30 05:48 Round 608: the 14a items and the rest of row 31 wait until this follow-up is closed, as the one-follow-up rule requires.

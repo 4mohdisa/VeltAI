@@ -60,7 +60,7 @@ const landedCallbacks = new Map<string, (row: unknown) => void>();
 let editedLanded: (row: { id: string }, edits: Record<string, unknown>) => void = () => undefined;
 
 // What to do with a write the server refused for good.
-let refused: (m: QueuedMutation) => void = () => undefined;
+let refused: (m: QueuedMutation, replayed: boolean) => void = () => undefined;
 
 let seq = 0;
 /** A fresh idempotency key (or queue id). */
@@ -204,7 +204,7 @@ export async function runOrQueueSequence<T>(
     return (await runUnit(m)) as T;
   } catch (e) {
     if (!canReplay(e)) {
-      if (m.serverId === undefined && e instanceof ApiError && e.status >= 400) refused(m);
+      if (m.serverId === undefined && e instanceof ApiError && e.status >= 400) refused(m, false);
       throw e;
     }
     await loadQueue();
@@ -252,7 +252,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
       // behind it can still sync, and tell the user instead of pretending.
       landedCallbacks.delete(m.id);
       remove(m);
-      refused(m);
+      refused(m, true);
       dropped++;
       await persist();
       notify();
@@ -310,7 +310,8 @@ export function onEditedLanded(handler: typeof editedLanded): void {
 
 /** Called with every queued write dropped because the server refused it, and with a
  *  sequence whose create was refused on its first try. A dropped one with a
- *  `serverId` was created; only a later step of it was refused. */
+ *  `serverId` was created; only a later step of it was refused. A replayed one has
+ *  its toast already (runFlush). */
 export function onRefused(handler: typeof refused): void {
   refused = handler;
 }
