@@ -47,7 +47,7 @@ Already covered before this row and not repeated: issuer pinning and non-session
 ### Open findings
 
 - The RevenueCat webhook authenticates with a shared Authorization header, not a signature over the body. A body changed in transit with the right header is accepted, so "body changed after signing" cannot be tested for this webhook. The handler's comment in `backend/internal/subscription/subscription.go` names this; the containment is TLS, the replay guards and secret rotation. Owner check pending.
-- Not done in part A: rate limits, injection fuzzing, upload limits, SSRF, headers, govulncheck and npm audit.
+- Not done in part A: rate limits, injection fuzzing, upload limits, SSRF, headers, govulncheck and npm audit. Injection is part B, upload limits, SSRF and headers are part C, and npm audit is under Dependency audit. Rate limits and govulncheck are still open.
 
 ## Part B: injection
 
@@ -155,9 +155,9 @@ Checked 27 Nov 2026 on loop/phase4 against the local test database (Row 18b step
 
 | route | size limit | accepted types | checks before the paid call |
 |---|---|---|---|
-| `POST /api/scan` | 20 MB body (`httpx.Decode`); an oversize body answers 400 `invalid JSON body`, not 413 | `mime_type` empty (sent as image/jpeg), image/jpeg, image/png, image/webp or image/heic (new this step) | consent, `image_base64` present, quota. The base64 and the image size are not checked beyond the body cap. |
-| `POST /api/scan/pipeline` | 24 MB body (413), 15 MB per decoded image (413), at most 3 images | same `mime_type` list (new this step) | consent, base64 valid, angle valid, header dimensions at most 20,000 per side and 40M pixels (413) for JPEG and PNG, quota, capacity (503) |
-| `POST /api/scan/label` | 24 MB body (413), 15 MB decoded image (413) | same `mime_type` list (new this step) | consent, base64 valid, quota. No dimension check. |
+| `POST /api/scan` | 24 MB body (413), 15 MB decoded image (413) | `mime_type` empty (sent as image/jpeg), image/jpeg, image/png, image/webp or image/heic, else 400; file bytes must be JPEG, PNG, WebP or HEIC (415) | consent, `image_base64` present, `mime_type`, `checkPhoto`, quota |
+| `POST /api/scan/pipeline` | 24 MB body (413), 15 MB per decoded image (413), at most 3 images | same as `/api/scan`, per image | consent, `image_base64` present, Gemini key configured, then per image `mime_type`, angle and `checkPhoto`, then quota, capacity (503) |
+| `POST /api/scan/label` | 24 MB body (413), 15 MB decoded image (413) | same as `/api/scan` | consent, `image_base64` present, `mime_type`, Gemini key configured, `checkPhoto`, quota |
 | `POST /api/debug-reports` | 12 MB body (413) | no type: `image_base64` is stored as sent and never decoded on the server | `client_id` and `title` present |
 | `POST /api/webhooks/clerk` | 1 MB body | JSON | Svix signature |
 | every other JSON route | 20 MB body (`httpx.Decode`) | JSON | per handler |
@@ -184,12 +184,13 @@ No user-supplied string picks a scheme, a host or a port. User text only goes in
 
 `backend/tests/security/uploads_pg_test.go`. Both tests mount the routes with `newAPI` (shared with the injection test in the same package) and give it a fake Gemini key. Food search and the three Gemini clients go through a recording transport to a local stub that plays Gemini and Open Food Facts, so nothing reaches the network.
 
-- `TestPG_UploadsAreBoundedAndTyped` (24 cases):
-  - Refused, each in the one error envelope, never 500, and with no outbound (paid) call:
+- `TestPG_UploadsAreBoundedAndTyped` (26 cases):
+  - Refused, each in the one error envelope, never 500, with no outbound (paid) call and no change to the owner's row counts:
     - `text/html` and `application/pdf` as `mime_type` on the three scan routes (400)
     - an empty body and `{}` on the three scan routes and debug reports (400)
-    - a body over the cap: `/api/scan` 21 MB (400 or 413), pipeline and label 25 MB (413), debug reports 13 MB (413)
-    - a 16 MB decoded image on pipeline and label (413)
+    - a body over the cap: the three scan routes 25 MB (413), debug reports 13 MB (413)
+    - a 16 MB decoded image on the three scan routes (413)
+    - bytes that are not an image on `/api/scan` (415)
   - Accepted: a valid 2x2 PNG on `/api/scan` (200), label (200) and pipeline (202), and a debug report with that screenshot (201).
 - `TestPG_UserInputNeverChoosesAnOutboundHost`:
   - Five hostile values (a local trap server URL, `http://127.0.0.1:1/`, `http://169.254.169.254/latest/meta-data/`, `file:///etc/passwd`, a scheme-relative redirect target) are each sent into the 11 inputs that could reach a fetch: food search `q`, the barcode path, scan `mime_type` and `image_base64`, label `mime_type`, the pipeline angle, the Ask Lume question, profile `avatar_url`, a debug report `route`, the integration provider path, and the OAuth callback `code` and `state`.
@@ -198,13 +199,102 @@ No user-supplied string picks a scheme, a host or a port. User text only goes in
 
 ### Results and fix
 
-- All size caps hold: 413, or 400 for `/api/scan`, never 500.
+- All size caps hold: 413, never 500.
 - Gap found and fixed: the three scan routes sent any `mime_type` on to the paid Gemini call. `/api/scan` passed it through as is; pipeline and label sent it as image/jpeg. They now answer 400 `mime_type must be image/jpeg, image/png, image/webp or image/heic` through one check, `pipeline.SupportedMime` (`internal/scan/pipeline/gemini.go`), used in `internal/scan/scan.go` and `internal/scan/pipeline_handler.go`. An empty `mime_type` is still sent as image/jpeg, which is what the app sends.
 - SSRF: no user input reached a fetch, so no fix was needed.
+
+### Photo guards (steps 3 to 5 of row 18b)
+
+Checked 30 Nov 2026. Step 3 pinned the security headers (`TestSecurityHeaders` in `backend/cmd/server/security_headers_test.go`); the photo guards are steps 4a to 5.
+
+`POST /api/scan`, `POST /api/scan/label` and `POST /api/scan/pipeline` read the body through `decodeScanBody` (24 MB, `maxScanBody`), then run one shared guard, `checkPhoto` (`backend/internal/scan/scan.go`), before the quota check and any paid call. The pipeline route runs it on every image.
+
+| refused photo | status |
+|---|---|
+| not base64 | 400 |
+| decoded image over 15 MB (`maxImageBytes`) | 413 |
+| JPEG or PNG header over the bitmap limit (20,000 per side, 40M pixels by default) | 413 |
+| text bytes | 415 |
+| GIF bytes | 415 |
+
+- `TestLabel_PhotoGuards` (`backend/tests/scan_pipeline/label_guards_test.go`) and `TestPipeline_PhotoGuards` (`backend/tests/scan_pipeline/pipeline_guards_test.go`) share these five cases. The pipeline test adds a valid first image with a text second image (415). Each refusal makes no Gemini call, writes no row and uses no quota. Both accept an image at 15 MB, a small PNG and a HEIC signature, each costing exactly one of each.
+- `TestPhotoScanGuards` (`backend/internal/scan/scan_body_internal_test.go`) covers the same guard on `/api/scan`, plus the body limit, an MP4 (415) and JPEG and WebP signatures (accepted).
 
 ### Open findings
 
 - No outbound client sets `CheckRedirect`, so each follows up to 10 redirects to any host. `TestPG_OutboundRedirectIsFollowedToAnotherHost` (`backend/tests/security/redirect_pg_test.go`) pins this, using the real food search client settings and the real Gemini photo scan client through the recording transport. An upstream 302 is followed to a second host (localhost, against 127.0.0.1): food search arrives with its query string intact, where the USDA key lives, and the Gemini call arrives with its `x-goog-api-key` header. Go also copies `x-api-key` (Claude); it drops only `Authorization` and cookies on a host change. The test must be flipped when the guard lands. This would only matter if a trusted upstream or its TLS were compromised, since no user input chooses the host. The fix is a `CheckRedirect` that refuses another host on each client, which is a shared guard, so it is parked. Owner check pending.
-- `/api/scan` answers 400, not 413, for an oversize body, because `httpx.Decode` hides the size error. It does not check base64 or image size before the paid call. The label route has no dimension check. Pipeline and label pass bytes that are not an image (but carry a valid `mime_type`) on to Gemini. The daily AI quota still bounds each of these. Parked.
+- `checkPhoto` reads file signatures only, so a corrupt file that starts like a supported image still reaches Gemini. The daily AI quota bounds it.
+- HEIC and WebP skip the bitmap check, because the server cannot read their headers. They are limited to 15 MB.
 - Debug report screenshots are stored without a type or base64 check. They are never decoded on the server, and the route is test-build only.
 - The Strava and WHOOP clients use a package-level `http.Client` that tests cannot inject. Their URLs are constants, and without `INTEGRATION_ENCRYPTION_KEY` the routes answer 503 before any call, so they are covered by reading the code, not by the stub.
+
+## Dependency audit
+
+Checked 30 Nov 2026 on loop/phase4 (Row 18c step 1). No version was changed, and Jest stays at ~29.7.0.
+
+### govulncheck
+
+Parked: govulncheck is not installed, so no Go result is recorded. To install and run it:
+
+```
+go install golang.org/x/vuln/cmd/govulncheck@latest
+cd backend && govulncheck ./...
+```
+
+### npm audit
+
+`npm audit` lists 49 affected packages: 1 critical, 14 high and 34 moderate. `npm audit --omit=dev` lists 44 (1 critical, 14 high, 29 moderate). Nothing was fixed. This is npm's dependency list, not a check of what ships in the app bundle.
+
+"Safe fix" is what npm reports: `yes` means `npm audit fix` can resolve it without a breaking change (27 packages), `no` means the only fix offered is a breaking one (22 packages). Some of those are wrong for this app: `expo@52.0.49` and `@clerk/clerk-expo@2.19.11` would be downgrades (56.0.17 and 2.19.42 are installed). No fix was tried, and `npm audit fix --force` must not be run.
+
+| package | severity | source | safe fix |
+|---|---|---|---|
+| `shell-quote` | critical | GHSA-pqg4-j6r4-53mv | yes |
+| `@expo/cli` | high | via @expo/config, @expo/config-plugins, @expo/inline-modules, @expo/metro-config, @expo/prebuild-config, glob, zod | yes |
+| `@xmldom/xmldom` | high | 14 advisories | yes |
+| `brace-expansion` | high | 6 advisories | yes |
+| `browserslist` | high | 2 advisories | yes |
+| `compression` | high | GHSA-vc2v-76pw-4v95 | yes |
+| `decode-uri-component` | high | 2 advisories | no, offers expo-router@58.0.33 (major) |
+| `expo-router` (direct) | high | via query-string | no, offers expo-router@58.0.33 (major) |
+| `image-size` | high | 2 advisories | yes |
+| `js-yaml` | high | 2 advisories | yes |
+| `nanoid` | high | GHSA-2v37-7h3g-55p8 | yes |
+| `node-forge` | high | 21 advisories | yes |
+| `query-string` | high | via decode-uri-component | no, offers expo-router@58.0.33 (major) |
+| `source-map-js` | high | GHSA-68fv-2mgg-jv7q | yes |
+| `zod` | high | GHSA-mrhx-c7xc-m3w5 | yes |
+| `@clerk/clerk-expo` (direct) | moderate | via @clerk/clerk-js | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `@clerk/clerk-js` | moderate | via @solana/wallet-adapter-base, @solana/wallet-adapter-react, @solana/wallet-standard | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `@expo/config` | moderate | via @expo/config-plugins, glob | no, offers expo@52.0.49 (major) |
+| `@expo/config-plugins` | moderate | via glob, xcode | no, offers expo@52.0.49 (major) |
+| `@expo/fingerprint` | moderate | via glob, minimatch | no, offers expo@52.0.49 (major) |
+| `@expo/inline-modules` | moderate | via @expo/config-plugins | yes |
+| `@expo/local-build-cache-provider` | moderate | via @expo/config | no, offers expo@52.0.49 (major) |
+| `@expo/metro-config` | moderate | via @expo/config, glob | yes |
+| `@expo/prebuild-config` | moderate | via @expo/config, @expo/config-plugins | yes |
+| `@solana-mobile/mobile-wallet-adapter-protocol-web3js` | moderate | via @solana/web3.js | yes |
+| `@solana-mobile/wallet-adapter-mobile` | moderate | via @solana-mobile/mobile-wallet-adapter-protocol-web3js, @solana/wallet-adapter-base, @solana/web3.js | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `@solana/wallet-adapter-base` | moderate | via @solana/web3.js | yes |
+| `@solana/wallet-adapter-react` | moderate | via @solana-mobile/wallet-adapter-mobile, @solana/wallet-adapter-base, @solana/wallet-standard-wallet-adapter-react, @solana/web3.js | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `@solana/wallet-standard` | moderate | via @solana/wallet-standard-wallet-adapter | yes |
+| `@solana/wallet-standard-wallet-adapter` | moderate | via @solana/wallet-standard-wallet-adapter-base, @solana/wallet-standard-wallet-adapter-react | yes |
+| `@solana/wallet-standard-wallet-adapter-base` | moderate | via @solana/wallet-adapter-base, @solana/web3.js | yes |
+| `@solana/wallet-standard-wallet-adapter-react` | moderate | via @solana/wallet-adapter-base, @solana/wallet-standard-wallet-adapter-base | yes |
+| `@solana/web3.js` | moderate | via jayson | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `@typescript-eslint/eslint-plugin` (dev only) | moderate | via @typescript-eslint/type-utils, @typescript-eslint/utils | yes |
+| `@typescript-eslint/parser` (dev only) | moderate | via @typescript-eslint/typescript-estree | yes |
+| `@typescript-eslint/type-utils` (dev only) | moderate | via @typescript-eslint/typescript-estree, @typescript-eslint/utils | yes |
+| `@typescript-eslint/typescript-estree` (dev only) | moderate | via minimatch | yes |
+| `@typescript-eslint/utils` (dev only) | moderate | via @typescript-eslint/typescript-estree | yes |
+| `baseline-browser-mapping` | moderate | GHSA-w5vr-8v7q-w6rv | yes |
+| `expo` (direct) | moderate | via @expo/cli, @expo/config, @expo/config-plugins, @expo/fingerprint, @expo/local-build-cache-provider, @expo/metro-config | no, offers expo@52.0.49 (major) |
+| `expo-sharing` (direct) | moderate | via @expo/config-plugins | no, offers expo-sharing@58.0.24 (major) |
+| `expo-splash-screen` (direct) | moderate | via @expo/config-plugins | no, offers expo-splash-screen@58.0.15 (major) |
+| `glob` | moderate | GHSA-3g3m-2fjr-6pw4; via minimatch | no, offers expo@52.0.49 (major) |
+| `i18next` (direct) | moderate | GHSA-6jcc-5g8w-32mx | no, offers i18next@27.2.10 (major) |
+| `jayson` | moderate | via stream-json, uuid | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `minimatch` | moderate | GHSA-g3hv-75wg-m249 | no, offers expo@52.0.49 (major) |
+| `stream-json` | moderate | 3 advisories | no, offers @clerk/clerk-expo@2.19.11 (major) |
+| `uuid` | moderate | GHSA-w5hq-g745-h8pq | no, offers expo@52.0.49 (major) |
+| `xcode` | moderate | via uuid | no, offers expo@52.0.49 (major) |

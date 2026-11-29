@@ -13535,3 +13535,6 @@
 - 2026-11-30 02:34 Rewrote the rejected prompt to 5 numbered steps (loop limit 5, which satisfies the 8 step brief cap too), keeping the same single task.
 - 2026-11-30 02:34 Kept step 5 over 18c: Jev 45% clean, risk 1.1 of 2; the smaller route change is safer and closes the last photo route that sends non-image bytes to Gemini.
 - 2026-11-30 02:34 Left the Gemini-failure session row for row 20 and SECURITY_TEST_REPORT.md for 18c, as in round 488.
+- 2026-11-30 02:35 Chose row 18c part 1 (report and audits) over the injection test fix: it closes the open photo guard work and is one small task.
+- 2026-11-30 02:35 Kept the Jest pin and forbade npm audit fix --force: dependency changes are not part of this round.
+- 2026-11-30 02:35 Jev rated the last task clean at 46 percent and risk 0.9, so the task is kept small and read-mostly.
