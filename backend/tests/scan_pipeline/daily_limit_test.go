@@ -57,7 +57,7 @@ func TestDailyAILimitOnPipelineAndLabel(t *testing.T) {
 			scan.RegisterPipeline(mux, gem, store, nil, aiquota.New(1, nil))
 
 			send := func() *httptest.ResponseRecorder {
-				req := httptest.NewRequest("POST", tc.path, strings.NewReader(`{"image_base64":"aGVsbG8="}`))
+				req := httptest.NewRequest("POST", tc.path, strings.NewReader(`{"image_base64":"/9j/"}`))
 				req = req.WithContext(auth.WithUserID(req.Context(), "user_1"))
 				rec := httptest.NewRecorder()
 				mux.ServeHTTP(rec, req)

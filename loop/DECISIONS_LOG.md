@@ -13525,3 +13525,7 @@
 - 2026-11-30 02:30 Prompt kept to 5 numbered steps because the loop rejected the last 8 step prompt; the brief allows 8, but the smaller prompt is safer.
 - 2026-11-30 02:30 Failed Gemini calls writing scan_sessions rows stays parked for row 20; this round only blocks rejected uploads from writing rows.
 - 2026-11-30 02:30 Jev risk 1.0 and clean-finish 20% noted; kept a small single-step task to lower the chance of a partial report.
+- 2026-11-30 02:32 Round 487: chose step 4c (label route reuses checkPhoto) because it is the next smallest step in row 18b and the notes name it as recommended.
+- 2026-11-30 02:32 Round 487: kept the prompt to 5 steps and one route, per the round 486 rejection and the Jev signal that smaller tasks are safer.
+- 2026-11-30 02:32 Round 487: the failed handover (login time limit) is parked; it does not stop the loop because the prompt run itself has no auth error.
+- 2026-11-30 02:32 Round 487: /api/scan/pipeline non-image guard and the SECURITY_TEST_REPORT.md update are left for later steps and row 18c.

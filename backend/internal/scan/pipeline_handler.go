@@ -560,13 +560,8 @@ func RegisterPipeline(mux *http.ServeMux, gem *pipeline.Gemini, store PipelineSt
 			httpx.Error(w, http.StatusServiceUnavailable, "scan unavailable: GEMINI_API_KEY not set")
 			return
 		}
-		imageBytes, err := base64.StdEncoding.DecodeString(req.ImageBase64)
-		if err != nil {
-			httpx.Error(w, http.StatusBadRequest, "image_base64 is not valid base64")
-			return
-		}
-		if len(imageBytes) > maxImageBytes {
-			httpx.Error(w, http.StatusRequestEntityTooLarge, "image too large")
+		photo, ok := checkPhoto(w, req.ImageBase64)
+		if !ok {
 			return
 		}
 		if !quota.Allow(w, r) {
@@ -579,7 +574,7 @@ func RegisterPipeline(mux *http.ServeMux, gem *pipeline.Gemini, store PipelineSt
 			httpx.Error(w, http.StatusInternalServerError, "failed to start label scan")
 			return
 		}
-		label, err := gem.ExtractLabel(r.Context(), imageBytes, req.MimeType)
+		label, err := gem.ExtractLabel(r.Context(), photo, req.MimeType)
 		if err != nil {
 			httpx.Error(w, http.StatusBadGateway, "label scan failed")
 			return

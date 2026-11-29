@@ -437,7 +437,7 @@ func TestLabel_HandlerConfidenceFloorIs80(t *testing.T) {
 	defer srv.Close()
 
 	rec := servePipeline(t, g, newFakePipelineStore(), nil,
-		"POST", "/api/scan/label", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/label", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200; body %s", rec.Code, rec.Body)
 	}
@@ -457,7 +457,7 @@ func TestLabel_WritesSessionRowForQuota(t *testing.T) {
 
 	store := newFakePipelineStore()
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/label", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/label", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200; body %s", rec.Code, rec.Body)
 	}
@@ -478,7 +478,7 @@ func TestLabel_CountsQuotaEvenWhenGeminiFails(t *testing.T) {
 
 	store := newFakePipelineStore()
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/label", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/label", `{"image_base64":"/9j/"}`)
 	if rec.Code == http.StatusOK {
 		t.Fatalf("expected the label scan to fail, got 200: %s", rec.Body)
 	}

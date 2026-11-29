@@ -614,26 +614,27 @@ func (s *PGStore) AIConsentAt(ctx context.Context, userID string) (*time.Time, e
 
 // checkPhoto refuses, before any paid call, a photo that is not base64, is over
 // maxImageBytes or the decoded-bitmap budget (413), or is not an image type the
-// scan routes accept (415). Returns false (and writes the error) when it does.
-func checkPhoto(w http.ResponseWriter, imageBase64 string) bool {
+// scan routes accept (415). Returns the decoded photo, or false (and writes the
+// error) when it refuses.
+func checkPhoto(w http.ResponseWriter, imageBase64 string) ([]byte, bool) {
 	photo, err := base64.StdEncoding.DecodeString(imageBase64)
 	if err != nil {
 		httpx.Error(w, http.StatusBadRequest, "image_base64 is not valid base64")
-		return false
+		return nil, false
 	}
 	if len(photo) > maxImageBytes {
 		httpx.Error(w, http.StatusRequestEntityTooLarge, "image too large")
-		return false
+		return nil, false
 	}
 	if err := pipeline.CheckImageBounds(photo); errors.Is(err, pipeline.ErrImageTooLarge) {
 		httpx.Error(w, http.StatusRequestEntityTooLarge, "image dimensions too large")
-		return false
+		return nil, false
 	}
 	if !pipeline.SupportedMime(http.DetectContentType(photo)) && !isHEIC(photo) {
 		httpx.Error(w, http.StatusUnsupportedMediaType, "image must be JPEG, PNG, WebP or HEIC")
-		return false
+		return nil, false
 	}
-	return true
+	return photo, true
 }
 
 // isHEIC reads the ISO media file signature, which http.DetectContentType does
@@ -668,7 +669,7 @@ func Register(mux *http.ServeMux, ocr OCR, store Store, quota *aiquota.Quota) {
 			httpx.Error(w, http.StatusBadRequest, "mime_type must be image/jpeg, image/png, image/webp or image/heic")
 			return
 		}
-		if !checkPhoto(w, req.ImageBase64) {
+		if _, ok := checkPhoto(w, req.ImageBase64); !ok {
 			return
 		}
 		if req.MimeType == "" {

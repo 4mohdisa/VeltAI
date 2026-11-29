@@ -2,12 +2,12 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## ACTION FOR ISA (read first)
-None. Auth fine for prompt runs. Handover failures at rounds 480 and 485 were a login time limit. If the next handover fails, run claude auth login or set CLAUDE_CODE_OAUTH_TOKEN.
+None. Prompt runs authenticate fine. Handover failed at rounds 480, 485 and 486 (login time limit). Run claude auth login or set CLAUDE_CODE_OAUTH_TOKEN if you want handovers to work. Loop continues without them.
 
-## State (round 486)
+## State (round 487)
 BUILT 20 of 39: 1, 2, 2.2, 2b-2d, 3-6, 10-17, 14b, 29. Phase 3 rows 6, 13, 14, 15.
 PARTIAL: 6b, 7, 8, 9, 14a, 18b, 31. DIFFERENT: 18c, 19-28, 30. 18a done.
-18b steps 1-4a done. Round 486: step 4b (decoded 15 MB check, non-image guard, no scan_sessions row on reject). Then 4c: label route dimension check.
+18b steps 1-4b done. Round 487: step 4c (label route reuses checkPhoto). Then step 5: /api/scan/pipeline non-image guard.
 
 ## Parked (fix only in its row)
 - Debug: null context; retry drops fields.
@@ -21,9 +21,10 @@ PARTIAL: 6b, 7, 8, 9, 14a, 18b, 31. DIFFERENT: 18c, 19-28, 30. 18a done.
 - Push: DELETE after 401; stale tokens.
 - Schedules: meal median across midnight; quiet hours.
 - RevenueCat ignores PAUSED, EXTENDED, NON_RENEWING, TEMPORARY.
-- Backend: 49 id::text queries; schedule sorts before LIMIT 30; swallowed errors; no long text cap; label route no dimension check (4c); debug screenshots no type check (test build).
+- Backend: 49 id::text queries; schedule sorts before LIMIT 30; swallowed errors; no long text cap; /api/scan/pipeline passes non-image bytes to Gemini (18b step 5); debug screenshots no type check (test build).
 - Scan: failed Gemini call writes a scan_sessions row that counts against the free scan quota (read from code, not tested). Check in row 20.
 - Security docs: SECURITY_TEST_REPORT.md lines 158, 191, 201, 208 still show 20 MB and 400 (row 18c).
+- Type check reads file signatures only; a corrupt file that starts like a JPEG reaches Gemini, limited by quota.
 - Migrations: schema test skips columns; no CONCURRENTLY guard.
 - Code: hardcoded strings; 243 console lines; two useApi; reanimated mock; root JS unlinted.
 - Tests: 4 refetch and lifecycle gaps.
@@ -54,19 +55,20 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Rate limits only through an existing limiter on AI and feedback routes; none means park, headers only.
 - Each test package keeps its own helper copies until Isa approves a shared package.
 - Security headers only in existing middleware chain; no HSTS (local HTTP).
-- Prompts max 8 numbered steps, up to 3 same-kind components. Round 486: kept to 5 steps after a rejection.
+- Prompts max 8 numbered steps, up to 3 same-kind components. Round 487: kept to 5 steps.
 - Stops from round 442 onward were due to external auth failure only. Auth fixed 30 Nov 2026.
 - Scan body limit 24 MB on /api/scan (shared maxScanBody), 413 on oversize. Isa may confirm.
-- Round 485: a handover auth error alone does not stop the loop. Stop for auth only if a prompt run returns a real auth error; if handover fails again, park it.
+- Round 485: a handover auth error alone does not stop the loop. Stop for auth only if a prompt run returns a real auth error.
+- Photo checks (4b): decoded bytes vs maxImageBytes; bitmap bounds via pipeline.CheckImageBounds; type via pipeline.SupportedMime plus isHEIC; refused photo writes no scan_sessions row.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only (postgres://localhost:5432/lume_test_local?sslmode=disable). Every prompt states the loop/phase4 branch rule.
 
 ## Round log (condensed)
-182-203: Rows 16, 17 BUILT. 204, 209 checkpoints green. 205: 18a done. 206-207: 18b steps 1-2. 208: redirect tripwire. 210-441: auth failures. 442-479: auth expired, stopped. 480: plugin installed; 18b step 3 done. 481: checkpoint green. 482: prompt rejected (too many components). 483: step 4a done. 484: 4a verified on Postgres. 485: prompt rejected (8 steps, old 5-step limit). 486: step 4b.
+182-203: Rows 16, 17 BUILT. 204, 209 checkpoints green. 205: 18a done. 206-207: 18b steps 1-2. 208: redirect tripwire. 210-441: auth failures. 442-479: auth expired, stopped. 480: step 3 done. 481: checkpoint green. 482: rejected (too many components). 483: step 4a done. 484: 4a verified on Postgres. 485: rejected (8 steps). 486: step 4b done (14 unit cases, 2 route cases, row-count and single Gemini call checks on local Postgres). 487: step 4c.
 
 ## Latest Claude Code report
-Round 484: 4a verified. TestPG_UploadsAreBoundedAndTyped passes on local Postgres (24 cases, none skipped). 25 MB on /api/scan returns 413 with no outbound call. Open: 15 MB decoded check and non-image guard missing before Gemini (4b).
+Round 486: 4b done. /api/scan returns 400 invalid base64, 413 oversize or bitmap, 415 wrong type, before quota and Gemini. TestPhotoScanGuards 14 cases; TestPG_UploadsAreBoundedAndTyped 26 cases on local Postgres, no skips. Six scan test bodies now send a JPEG signature. Open: label route (4c), pipeline route, and SECURITY_TEST_REPORT.md (18c).
 
 ## Latest handover summary
-Round 485 handover failed with a Claude login time limit. Plugin expo not installed (project settings). Jev round 485: next run 94 percent, risk 1.0 of 2, clean finish 20 percent. Smaller tasks preferred.
+Round 486 handover failed (login time limit). Plugin expo not installed (project settings). Jev round 486: next run 92 percent, risk 1.0 of 2. Smaller tasks preferred.
