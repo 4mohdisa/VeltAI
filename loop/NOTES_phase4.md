@@ -1,10 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 669)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 5 numbered steps per prompt. Max 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 670)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 8 numbered steps per prompt (Isa's override). Max 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak). Row 28 BUILT by time box.
 Round 667 checkpoint green: tsc 0, full Jest 384 suites, 2,680 tests. Full Go suite: round 642. Simulator not run since before row 23.
 Round 668: swipe away of a session scan deletes its server row once and stops its poller. Full Jest and scanSeam/photoScan render tests NOT run.
+Round 669: weekly macros exclude queued deletes and use queued edits (withLocalChanges in hooks.ts). 7 new tests pass. Full Jest not run.
+Round 670: checkpoint run (full Jest, scanSeam, photoScan render, weekly macros tests).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -17,18 +19,18 @@ Round 668: swipe away of a session scan deletes its server row once and stops it
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md (queue keys, idempotency, pool size, migrations, privacy wording).
 - Deploy backend before app.
-- Round 668 swipe-away: full Jest and scanSeam.test.ts and photoScan.render.test.tsx not run (flagged twice). Do not retry; re-run in the next checkpoint round.
 
 ## Open work (row 31 unless noted)
-- NOW (round 669): weekly macros count a queued delete until it is sent.
+- Checkpoint (round 670) first.
 - Then midnight redraw of the food day.
 - Then property based tests on queue logic (bug hunt method 2).
-- Scan removed before answer: fallbackSyncScan still saves the food when the scan answers (needs scanSeam and photoScan tests; parked until checkpoint).
+- Scan removed before answer: fallbackSyncScan still saves the food when the scan answers (needs scanSeam and photoScan tests; covered by checkpoint).
 - Scan pollers keep running after sign out.
 - Swiped scan sends no discard signal for calibration.
 - Refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
 - Scan confirm has no version check; server 4xx on confirm drops unsent changes; sheet on a row with no version saves with the current version; scan review rename sheet not version pinned.
-- Scan scan removed before answer: sign out sends its delete under the new session; discard sends no calibration signal; refresh shows server row beside local one; app closed before answer brings row back.
+- Scan removed before answer: sign out sends its delete under the new session; discard sends no calibration signal; refresh shows server row beside local one; app closed before answer brings row back.
+- Weekly totals count scans under review (ready or failed); day totals do not. Weekly totals do not reload on food change while open. Meal reminder times (notifications/daily.ts) ignore queued changes.
 - 25: gym and recipes no version check; label scan drops fibre and treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
 - 21: Retry-After unread; Retry during limit shows same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
 - Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks; 53 console output blocks in Jest run (not failures, not chased).
@@ -59,16 +61,17 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Soak exit read as row 31 (10 clean rounds).
 - Rounds 604-662: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; scan delete FK fix by ON DELETE SET NULL migration.
 - Rounds 658, 661: offline edit and delete queues for synced foods chosen over midnight redraw (data loss first).
-- Round 663: loop rejects prompts over 5 steps; prompts use max 5.
+- Round 663: loop rejects prompts over 5 steps; now 8 (Isa override 26 Nov).
 - Round 665: discarded scan delete chosen over weekly macros (data loss before display).
 - Round 666: pending scan delete chosen over weekly macros (server row returns on refresh).
 - Round 667: checkpoint kept over Jev's swipe-away pick. Reason: loop flag requires full tsc and Jest before more work.
 - Round 668: swipe-away fix done (data loss before display).
 - Round 669: swipe-away full Jest flagged twice; parked under Blocked. Weekly macros chosen next (no dependence on scanSeam or photoScan tests).
+- Round 670: auto flag on 669 (full Jest not run) is the one follow-up; checkpoint run now. Midnight redraw and queue property tests wait for a green base.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message. Use a new food id per test where saves are remembered.
 
 ## Next
-Round 669: weekly macros excludes queued deletes. Then midnight redraw. Then property based tests on queue logic. Checkpoint (full Jest, scanSeam, photoScan render) at next checkpoint round.
+Round 670: checkpoint (full Jest, tsc, scanSeam, photoScan render, weekly macros). Then midnight redraw. Then property based tests on queue logic.

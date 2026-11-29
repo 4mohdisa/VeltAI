@@ -14292,3 +14292,6 @@
 - 2026-11-30 07:25 Round 669: the last flag said type check or tests were not run for the swipe-away fix. It is the second flag on this task, so the full Jest run and the scanSeam and photoScan render tests are parked under Blocked on Isa. Not retried.
 - 2026-11-30 07:25 Round 669: chose weekly macros over the 'scan removed before answer' item, because that item depends on the scanSeam and photoScan tests that were not run. Picking a surface that does not depend on the blocker.
 - 2026-11-30 07:25 Round 669: Jev's top pick (swipe-away) was already done. Jev's next choice is midnight redraw; weekly macros is data-visible and smaller, so it goes first. Jev signal accepted as advisory.
+- 2026-11-30 07:27 Round 670: the automatic flag on round 669 (full Jest and scanSeam/photoScan not run) is the one follow-up allowed for this task, so this round runs the checkpoint the notes already planned. Reason: the flag rule requires the full type check and Jest before more work.
+- 2026-11-30 07:27 Round 670: midnight redraw and queue property tests wait until the checkpoint is green. Reason: a red base makes new bug fixes hard to trust.
+- 2026-11-30 07:27 Round 670: the weekly macros work from round 669 is accepted; the checkpoint covers it. Reason: its tests already pass in isolation.
