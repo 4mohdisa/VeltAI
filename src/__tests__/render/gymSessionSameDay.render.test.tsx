@@ -84,7 +84,10 @@ async function renderSession() {
 }
 type Tree = Awaited<ReturnType<typeof renderSession>>;
 
+const NOT_DONE = en.gymSession.rowNotDone.replace('{{name}}', 'Bench Press');
+/** Ticks the planned exercise if it is not yet, then presses Finish. */
 const finish = async (tree: Tree) => {
+  if (findAll(tree, (p) => p.accessibilityLabel === NOT_DONE).length > 0) tapHost(tree, NOT_DONE);
   tapHost(tree, en.gymSession.finish);
   await settle();
 };

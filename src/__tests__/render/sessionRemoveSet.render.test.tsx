@@ -110,7 +110,7 @@ test('finishing with 1 of 3 sets saves only that one set', async () => {
   expect(savedExercises()).toEqual([expect.objectContaining({ name: 'Bench Press', sets: 1, reps: 8, weight: 60 })]);
 });
 
-test('removing every set shows the empty note and saves nothing for the exercise', async () => {
+test('removing every set shows the empty note, unticks the exercise and saves nothing', async () => {
   const tree = await openSets();
   removeSet(tree, 3);
   removeSet(tree, 2);
@@ -119,5 +119,5 @@ test('removing every set shows the empty note and saves nothing for the exercise
   expect(allText(tree)).toContain(en.gymSession.noSets);
   expect(byLabel(tree, en.gymSession.rowNotDone.replace('{{name}}', 'Bench Press'))).toBeDefined();
   press(buttonWithTitle(tree, en.gymSession.finish)!);
-  expect(savedExercises()).toEqual([]);
+  expect(logGymSession).not.toHaveBeenCalled();
 });

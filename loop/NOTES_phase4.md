@@ -1,27 +1,30 @@
-# Lume Loop Notes: Phase 4 (round 592)
+# Lume Loop Notes: Phase 4 (round 594)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-OWNER_CHECKS_phase4.md holds the list. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; scan model approval; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts still promise a free tier. Also: LUME_TEST_DATABASE_URL is not in the shell or backend/.env.
+OWNER_CHECKS_phase4.md holds the list. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; scan model approval; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts still promise a free tier.
 
 ## State
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26, 27, 28, 30 (26 and 27 owner check pending).
 PARTIAL: 6b, 9, 20, 31.
 DIFFERENT: 23.
 Round 591: full checkpoint green (Jest 367 suites, 2,423 tests; Go race 49 ok; TestPG 94 ran; tsc 0).
+Round 592: workout_logged now fires once per save (duplicate removed, one test, 10 of 10 pass, tsc 0).
+Round 593: report says workout_logged fix done. Empty session guard not yet started.
 
 ## Next
-Round 592 (now): remove duplicate workout_logged in session.tsx; only logGymSession tracks it.
-Then: Summary hides gym card when only food fails; empty session can be saved from session.tsx.
-Loop rules: max 8 numbered steps per prompt, up to 3 screens or components of one kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
+Round 594: Finish in gym/session.tsx refuses an empty session (nothing ticked), with an en only message (new en key, one render test file).
+Then: Summary hides gym card when only food fails.
+Loop rules: max 5 numbered steps per prompt, up to 3 screens or components of one kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
 
 ## Open work
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 20: both scan clients hardcode gemini-2.5-flash (404 live).
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: Summary hides gym card when only food fails; Summary shares one error for food and gym; empty session can be saved; gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; server already_checked_in not tied to a date; ticks stay on after a direct-open save; open screens do not redraw at midnight; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh.
+- 31: Summary hides gym card when only food fails; Summary shares one error for food and gym; gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; ticks stay on after a direct-open save; server already_checked_in not tied to a date; open screens do not redraw at midnight; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh.
 - Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
+- Translations: same day sheet strings and 'Today' matching (index.tsx:62, gymStore.ts) are English only.
 
 ## Parked (fix only in its row)
 - 21: search 200 with no results when both sources fail; 429 generic error; OFF values not range checked.
@@ -54,8 +57,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 
 ## Decisions (never delete)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
-- English only at launch. es and fr untouched. Parity: es and fr must have no keys missing from en. New strings en only (round 592: same day sheet strings stay en only, per this rule).
-- 'Today' matched in English only is moot while the app is forced to English.
+- English only at launch. es and fr untouched. Parity: es and fr must have no keys missing from en. New strings en only.
 - Onboarding: target optional; Continue never disabled; calorie floor 1500 (1200 female).
 - 402 opens /onboarding/paywall. Deletion: Clerk first, then rows; Clerk 404 counts as deleted.
 - AI consent gated on server; Anthropic only when LLM_PROVIDER=claude.
@@ -74,6 +76,8 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 589: same-day Finish confirm checks today on open and after each save.
 - Round 590: hydrateGym keeps queued workouts and the logged-today flag.
 - Round 591: full checkpoint green, no fixes needed.
+- Round 592: workout_logged tracked once, in logGymSession only.
+- Round 594: empty gym session refused before save, en only message.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. No Prettier in the repo. Every prompt must say: work only on loop/phase4, never switch, push or merge.

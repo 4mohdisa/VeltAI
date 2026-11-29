@@ -556,6 +556,7 @@
     "tickHint": "Tick each exercise as you complete it",
     "addExtra": "Add an extra exercise",
     "progressSaved": "Progress saved",
+    "nothingTicked": "Tick at least one exercise before you finish.",
     "alreadyLoggedTitle": "Already logged today",
     "alreadyLoggedBody": "A workout is already logged today. Saving will add a second one.",
     "saveAnyway": "Save anyway",

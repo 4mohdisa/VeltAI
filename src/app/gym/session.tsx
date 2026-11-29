@@ -441,11 +441,15 @@ export default function GymSessionScreen(): JSX.Element {
   // This device's own log counts too: the server may not have it yet (offline queue).
   const finishWorkout = useCallback(
     (successMessage: string) => {
+      if (!dirty) {
+        showToast({ message: t('gymSession.nothingTicked'), tone: 'warn' });
+        return;
+      }
       const loggedHere = currentStreak(useGymStore.getState().streak).gymLoggedToday;
       if (today?.already_checked_in || loggedHere) setConfirmMessage(successMessage);
       else void saveWorkout(successMessage);
     },
-    [today, saveWorkout],
+    [dirty, today, saveWorkout, t],
   );
 
   const closeConfirm = () => setConfirmMessage(null);

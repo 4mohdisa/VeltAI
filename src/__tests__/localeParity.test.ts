@@ -42,6 +42,7 @@ const ENGLISH_ONLY = new Set([
   'aiQuery.consentNeeded',
   'gymSession.removeSet',
   'gymSession.noSets',
+  'gymSession.nothingTicked',
   'gymSession.alreadyLoggedTitle',
   'gymSession.alreadyLoggedBody',
   'gymSession.saveAnyway',
