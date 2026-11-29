@@ -4,6 +4,7 @@
 // and are not repeated here. ai.* is excluded: its accessors map/degrade
 // responses (covered by aiFallback.test.ts), not a raw path/method contract.
 import { api } from '@/lib/api';
+import { todayISO } from '@/lib/data/mappers';
 
 const BASE = 'http://localhost:8080';
 
@@ -100,7 +101,7 @@ const cases: Case[] = [
     call: () => api.scan.pipeline('b64', 'image/png'),
     method: 'POST',
     path: '/api/scan/pipeline',
-    body: { image_base64: 'b64', mime_type: 'image/png' },
+    body: { image_base64: 'b64', mime_type: 'image/png', date: todayISO() },
   },
   {
     name: 'scan.pipelineMulti',
@@ -111,7 +112,7 @@ const cases: Case[] = [
       ]),
     method: 'POST',
     path: '/api/scan/pipeline',
-    body: { images: [{ image_base64: 'a', angle: 'top' }, { image_base64: 'b', angle: 'side', mime_type: 'image/png' }] },
+    body: { images: [{ image_base64: 'a', angle: 'top' }, { image_base64: 'b', angle: 'side', mime_type: 'image/png' }], date: todayISO() },
   },
   {
     name: 'scan.confirm',

@@ -260,6 +260,35 @@ describe('startPhotoScan (async pipeline)', () => {
   });
 });
 
+test('a scan at 00:30 local is filed under the local date, not the UTC one', async () => {
+  // 13:30 UTC on 30 Nov is 00:30 on 1 Dec in Sydney; mocked, so any machine's zone will do.
+  jest.useFakeTimers({ now: Date.UTC(2026, 10, 30, 13, 30), doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'clearTimeout', 'queueMicrotask'] });
+  const sydney = (d: Date) => new Date(d.getTime() + 11 * 60 * 60 * 1000);
+  const mocks = [
+    jest.spyOn(Date.prototype, 'getFullYear').mockImplementation(function (this: Date) { return sydney(this).getUTCFullYear(); }),
+    jest.spyOn(Date.prototype, 'getMonth').mockImplementation(function (this: Date) { return sydney(this).getUTCMonth(); }),
+    jest.spyOn(Date.prototype, 'getDate').mockImplementation(function (this: Date) { return sydney(this).getUTCDate(); }),
+  ];
+  const bodies: { date?: string }[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = jest.fn(async (_url, init) => {
+    bodies.push(JSON.parse(String(init?.body)));
+    return { ok: true, status: 202, json: async () => ({ data: { log_id: 'log-1', scan_session_id: 'sess-1' }, error: null }) } as Response;
+  });
+  const { scan } = jest.requireActual<typeof import('@/lib/api')>('@/lib/api').api;
+  pipelineMock.mockImplementation(scan.pipeline);
+  pipelineMultiMock.mockImplementation(scan.pipelineMulti);
+
+  startPhotoScan('IMG');
+  startMultiPhotoScan([{ image_base64: 'T', angle: 'top' }, { image_base64: 'S', angle: 'side' }]);
+  await flush();
+
+  globalThis.fetch = realFetch;
+  mocks.forEach((m) => m.mockRestore());
+  jest.useRealTimers();
+  expect(bodies.map((b) => b.date)).toEqual(['2026-12-01', '2026-12-01']);
+});
+
 describe('startMultiPhotoScan', () => {
   // The meal photo scan from a meal's "Add to dinner" (DESIGN_INTENT.md Fix 1).
   const mealOf = (id: string) => useFoodStore.getState().meals.find((m) => m.items.some((i) => i.id === id))?.slot;

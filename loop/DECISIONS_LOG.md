@@ -13800,3 +13800,10 @@
 - 2026-11-30 04:11 Row 25 stays PARTIAL; its time box (544 to 558, Parked at 556) still has room after the checkpoint.
 - 2026-11-30 04:11 Did not start the scan UTC date issue or the discarded-scan return: both touch the scan pipeline and need their own row 25 round after the checkpoint.
 - 2026-11-30 04:11 Jev advised run (72%), which matches the choice.
+- 2026-11-30 04:12 Round 551 picks the row 25 scan date step because the Round 550 report recommends it and it is app only, a small fix with a clear test.
+- 2026-11-30 04:12 Round 550 checkpoint accepted as green; no rerun of the full suite this round, per the time box and speed rule.
+- 2026-11-30 04:12 Row 25 time box still applies: Parked at round 556, row closed at 558.
+- 2026-11-30 04:12 Row 20 model wiring stays parked: the replacement model needs Isa's approval, so the wiring waits for that answer.
+- 2026-11-30 04:12 Round 552: previous prompt was rejected for not stating the loop/phase4 branch rule. Rewritten with the branch rule first, a read only branch check, and a no git, no push, no switch rule.
+- 2026-11-30 04:12 Round 552: picked the row 25 scan date step (candidate 1). Claude Code recommended it in round 551 and the round 551 report shows it was not done. It is small, app only and has a clear test.
+- 2026-11-30 04:12 Round 552: candidates 2 and 3 are queued after this step, in the order listed in the Next line.

@@ -5,6 +5,7 @@
 // Field names are snake_case, matching the Postgres schema
 // (supabase/migrations/20260711000001_initial_schema.sql).
 import { recordApiCall, reportApiFailure } from '@/debug';
+import { todayISO } from '@/lib/data/mappers';
 import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
 
 // Deploy-time config, no code edit needed: set EXPO_PUBLIC_API_URL to the
@@ -1148,12 +1149,13 @@ export const api = {
   scan: {
     analyze: (imageBase64: string, mimeType = 'image/jpeg') =>
       req.post<ScanResult>('/api/scan', { image_base64: imageBase64, mime_type: mimeType }),
-    // Async 5-pass pipeline: returns immediately with a log id to poll.
+    // Async 5-pass pipeline: returns immediately with a log id to poll. The date
+    // is the device's, since the server files an undated row under the UTC day.
     pipeline: (imageBase64: string, mimeType = 'image/jpeg') =>
-      req.post<ScanPipelineStart>('/api/scan/pipeline', { image_base64: imageBase64, mime_type: mimeType }),
+      req.post<ScanPipelineStart>('/api/scan/pipeline', { image_base64: imageBase64, mime_type: mimeType, date: todayISO() }),
     // Multi-angle variant (1–3 shots with angle hints); same async contract.
     pipelineMulti: (images: ScanAngleImage[]) =>
-      req.post<ScanPipelineStart>('/api/scan/pipeline', { images }),
+      req.post<ScanPipelineStart>('/api/scan/pipeline', { images, date: todayISO() }),
     confirm: (input: ScanConfirmInput) => req.post<ScanConfirmed>('/api/scan/confirm', input),
     // Nutrition-label OCR → per-100g values. 503 when GEMINI_API_KEY unset.
     label: (imageBase64: string, mimeType = 'image/jpeg') =>
