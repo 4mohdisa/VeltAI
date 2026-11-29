@@ -8,7 +8,9 @@ import { tmpdir } from 'os';
 import * as path from 'path';
 
 const SCRIPT = path.join(__dirname, '..', '..', 'scripts', 'secrets-scan.mjs');
-const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz';
+// No vowels and no x, so a fake key never spells one of the scan's placeholder
+// words (fake, dummy, xxxxxx), which it lets through.
+const ALPHABET = 'BCDFGHJKMNPQRSTVWYZbcdfghjkmnpqrstvwyz';
 
 function random(length: number): string {
   return Array.from({ length }, () => ALPHABET[Math.floor(Math.random() * ALPHABET.length)]).join('');

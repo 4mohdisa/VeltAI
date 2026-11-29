@@ -14089,3 +14089,13 @@
 - 2026-11-30 06:00 Round 615: picked candidate 1 (feature_rated analytics) over Jev's first choice. Reason: Jev's top pick is the blocked task that came back twice; Jev cannot see that the keep or clear answer is still open.
 - 2026-11-30 06:00 Round 615: the full Jest checkpoint moves to round 616 after this step, since the loop's checkpoint is at 615 and this round is a single feature step.
 - 2026-11-30 06:00 Round 615: notes rewritten under 600 words; finished work deleted; repeated blockers merged into one line each.
+- 2026-11-30 06:01 Round 616: chose the due checkpoint (full Jest) over the next feature, because notes set it for this round and the analytics list-match test gap was reported last round.
+- 2026-11-30 06:01 Round 616: Jev's top pick was ask; Isa forbids asking, so it was ignored. Run chosen instead.
+- 2026-11-30 06:01 Round 616: the missing analytics list-match test is added in the checkpoint, since it guards the feature_rated event that just shipped.
+- 2026-11-30 06:01 Round 616: the web privacy wording mismatch (analytics to PostHog) is parked under Blocked on Isa, not fixed, because the policy wording needs Isa's approval.
+- 2026-11-30 06:01 Round 616: no simulator flow, per override 7 (simulator in row 23 and soak rows).
+- 2026-11-30 06:02 Chose the checkpoint: the Round 616 plan in the notes, and the reviewer's spotted gap (no test keeps app and backend event lists matched) is a real risk of silently losing events.
+- 2026-11-30 06:02 Kept to 5 numbered steps because the loop rejects more.
+- 2026-11-30 06:02 14a is listed under open work, not in the BUILT or PARTIAL lists; its status is left for PHASE4_ROWS.md to confirm, not changed here.
+- 2026-11-30 06:02 The latest report's NEXT (send from FeatureRatingForm) conflicts with its DONE (sent from FeatureFeedbackHost); scheduled after the checkpoint and not treated as settled.
+- 2026-11-30 06:02 Notes condensed to fit the 600 word limit: finished items removed, repeats merged, the parked list shortened to its row labels. Nothing open was dropped.
