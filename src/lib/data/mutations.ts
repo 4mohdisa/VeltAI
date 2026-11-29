@@ -5,6 +5,7 @@
 import { api, ApiError, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
+import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
 import { amendQueued, discardQueued, newQueueKey, onCreated, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
@@ -217,12 +218,18 @@ export const SCAN_CONFIRM_PATH = '/api/scan/confirm';
  * proxy/restarting server, 429) would otherwise exist only in this session and be
  * gone at next launch. Queued it carries an Idempotency-Key, so the replay can
  * never produce a second row; onLanded swaps the server id onto the optimistic
- * row when it finally goes through.
+ * row when it finally goes through. `onExpired` is runOrQueue's.
  */
-export const queueMealCreate = (id: string, queueKey: string, path: string, body: FoodLogInput | ScanConfirmInput) =>
+export const queueMealCreate = (
+  id: string,
+  queueKey: string,
+  path: string,
+  body: FoodLogInput | ScanConfirmInput,
+  onExpired?: () => void,
+) =>
   registerMealCreate(
     id,
-    runOrQueue<{ id: string }>(path, body, (row) => swapMealItemId(id, row.id), queueKey),
+    runOrQueue<{ id: string }>(path, body, (row) => swapMealItemId(id, row.id), queueKey, onExpired),
   );
 
 export const logMeal = (
@@ -242,7 +249,9 @@ export const logMeal = (
   // (and emit scan_* analytics instead of food_logged).
   if (!pending) {
     track('food_logged', { method });
-    queueMealCreate(id, queueKey, FOOD_LOGS_PATH, logInputFromItem(slot, item, method, day));
+    queueMealCreate(id, queueKey, FOOD_LOGS_PATH, logInputFromItem(slot, item, method, day), () =>
+      showToast(sessionExpiredToast()),
+    );
   }
   return id;
 };

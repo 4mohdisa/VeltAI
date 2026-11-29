@@ -14198,3 +14198,7 @@
 - 2026-11-30 06:36 Added the DECISIONS.md title fix as step 1, because the last report still saw 'Lumo' although round 642 changed it.
 - 2026-11-30 06:36 Did not start the midnight or streak bugs: each needs a larger change, so they wait for their own rounds.
 - 2026-11-30 06:36 Report flagged round 641 was already followed up in round 642; this round is a new task, not a follow-up.
+- 2026-11-30 06:38 Round 643 expired-session toast report is clean (tests pass, tsc 0), so no follow-up round is needed.
+- 2026-11-30 06:38 Picked the Food tab 401 loss over the midnight redraw: it is a real data loss bug in a file already known and scoped, and the report named it as NEXT.
+- 2026-11-30 06:38 Kept the simulator out of this round (decision 7: simulator only in row 23 and soak rows).
+- 2026-11-30 06:38 Did not revisit the copy blocks on Isa; they stay on Blocked on Isa.

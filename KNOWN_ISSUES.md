@@ -104,7 +104,6 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - A direct scan whose row is removed while it runs still saves the food when the scan answers (fallbackSyncScan in src/lib/data/scan.ts).
 - A pipeline scan started on a past day sends today's date with no meal (scan.pipeline and scan.pipelineMulti in src/lib/api.ts).
 - Label scan leaves fibre out of the row it shows before the next refresh, and puts ml in that row's grams field; the values sent to the server include both fibre and the ml unit (src/app/food/label-scan.tsx).
-- A new Food tab log that gets a final 401 is not queued, so it is lost (logMeal and queueMealCreate in src/lib/data/mutations.ts).
 - An edit to a food already on the server is not queued offline, and an edit held after a conflict is lost on restart (src/lib/data/mutations.ts).
 - A row just created has no version until the next refresh, and an open edit sheet can save over a change the app refetched.
 - A 409 for a food deleted on the server loses the edit.
