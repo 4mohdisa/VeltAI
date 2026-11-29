@@ -47,7 +47,7 @@ Already covered before this row and not repeated: issuer pinning and non-session
 ### Open findings
 
 - The RevenueCat webhook authenticates with a shared Authorization header, not a signature over the body. A body changed in transit with the right header is accepted, so "body changed after signing" cannot be tested for this webhook. The handler's comment in `backend/internal/subscription/subscription.go` names this; the containment is TLS, the replay guards and secret rotation. Owner check pending.
-- Not done in part A: rate limits, injection fuzzing, upload limits, SSRF, headers, govulncheck and npm audit. Injection is part B, upload limits, SSRF and headers are part C, and npm audit is under Dependency audit. Rate limits and govulncheck are still open.
+- Not done in part A: rate limits, injection fuzzing, upload limits, SSRF, headers, govulncheck and npm audit. Injection is part B, upload limits, SSRF and headers are part C, and govulncheck and npm audit are under Dependency audit. Rate limits are still open.
 
 ## Part B: injection
 
@@ -234,12 +234,34 @@ Checked 30 Nov 2026 on loop/phase4 (Row 18c step 1). No version was changed, and
 
 ### govulncheck
 
-Parked: govulncheck is not installed, so no Go result is recorded. To install and run it:
+Run 30 Nov 2026 from `backend/` with `govulncheck ./...`: govulncheck v1.10.0, vulnerability database updated 24 Nov 2026, Go 1.26.5. Node 22.23.5 was selected with nvm (the machine default is 24.16.0); govulncheck does not use Node.
 
-```
-go install golang.org/x/vuln/cmd/govulncheck@latest
-cd backend && govulncheck ./...
-```
+18 reachable findings: 17 in the Go standard library and 1 in `golang.org/x/text`. Every one has a fixed version. Go 1.26.11 covers the standard library findings and `golang.org/x/text` v0.41.0 covers the other. Nothing was upgraded.
+
+| ID | finding | found in | fixed version |
+|---|---|---|---|
+| GO-2026-6859 | HTTP/1 server crash due to MaxBytesReader header race in net/http | net/http@go1.26.5 | yes, go1.26.11 |
+| GO-2026-6809 | Distrust compromised intermediate certificates in crypto/x509 | crypto/x509@go1.26.5 | yes, go1.26.10 |
+| GO-2026-6629 | Panic parsing crafted input in x/text/secure/precis in golang.org/x/text | golang.org/x/text@v0.39.0 | yes, v0.41.0 |
+| GO-2026-6617 | HTTP/2 server crash due to HPACK encoder race in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6613 | HTTP/1 server connection desynchronization after 2xx CONNECT response in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6612 | Double flow control refund on HTTP/2 server streams in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6611 | Excessive CPU consumption from repeated initial window changes in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6610 | HTTP/2 transport accepts malformed framing-related headers in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6608 | Memory limit bypass when parsing MIME headers in net/textproto, mime/multipart | net/textproto@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6607 | Reject malformed ECH outer extension references in crypto/tls | crypto/tls@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6605 | HTTP/1 client connection desynchronization after CONNECT rejection in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6603 | HTTP/2 server memory exhaustion due to Trailer headers in net/http | net/http@go1.26.5 | yes, go1.26.9 |
+| GO-2026-6218 | Avoid quadratic complexity in resolvePath in net/url | net/url@go1.26.5 | yes, go1.26.6 |
+| GO-2026-6090 | Limit handshake messages we are willing to accept post-handshake in crypto/tls | crypto/tls@go1.26.5 | yes, go1.26.6 |
+| GO-2026-6089 | Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http | net/http@go1.26.5 | yes, go1.26.6 |
+| GO-2026-6088 | Add recursion depth guard during decode in encoding/xml | encoding/xml@go1.26.5 | yes, go1.26.6 |
+| GO-2026-5972 | Enforce maximum recursion depth in encoding/asn1 | encoding/asn1@go1.26.5 | yes, go1.26.6 |
+| GO-2026-5026 | Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna | net/http@go1.26.5 | yes, go1.26.6 |
+
+6 more findings are not reachable: GO-2026-6609, GO-2026-6604 (Windows only) and GO-2026-5942 in imported packages, and GO-2026-6600, GO-2026-6599 and GO-2026-6091 in required modules.
+
+Reachable means govulncheck found a call path, not that an exploit was shown. The scan used the Go version on this machine; `backend/Dockerfile` builds on the floating `golang:1.26-bookworm` tag, so an image may contain another 1.26 patch release.
 
 ### npm audit
 

@@ -13538,3 +13538,6 @@
 - 2026-11-30 02:35 Chose row 18c part 1 (report and audits) over the injection test fix: it closes the open photo guard work and is one small task.
 - 2026-11-30 02:35 Kept the Jest pin and forbade npm audit fix --force: dependency changes are not part of this round.
 - 2026-11-30 02:35 Jev rated the last task clean at 46 percent and risk 0.9, so the task is kept small and read-mostly.
+- 2026-11-30 02:37 Round 491: chose the govulncheck follow-up for 18c. The loop flagged round 490 as partly done, so this is the one allowed follow-up for that task under override 6. Smallest task, Jev prefers a smaller task (clean chance 13%, risk 1.1).
+- 2026-11-30 02:37 Round 491: the npm fixes and the injection baseline are left for later rounds. npm audit fix changes the lockfile and needs the app type check and Jest afterwards.
+- 2026-11-30 02:37 Round 491: the prompt asks for Node 22 explicitly, because the last report ran on Node 24.
