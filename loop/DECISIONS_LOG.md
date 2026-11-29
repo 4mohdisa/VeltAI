@@ -13774,3 +13774,11 @@
 - 2026-11-30 04:03 Kept the prompt to 5 numbered steps, within the 8-step limit, after the last rejection.
 - 2026-11-30 04:03 Row 23 stays blocked: Maestro is not installed and seed users have no Clerk account (Isa steps).
 - 2026-11-30 04:03 Spotted Row 24 leftovers (401 queueing, quick add duplicate risk, scan confirm day, hardcoded queue messages) stay parked in their rows; not fixed in the checkpoint.
+- 2026-11-30 04:04 Round 544: Row 25 starts. Duplicate save and scan day fixes come first because they can duplicate or misdate a user's food, which is a data integrity issue.
+- 2026-11-30 04:04 Round 543 checkpoint was green (356 suites, 2,320 tests), so the Jest checkpoint is not repeated this round.
+- 2026-11-30 04:04 Jev ranked run at 76%; the candidate list agrees with running a row 25 step, so no second look was needed.
+- 2026-11-30 04:04 Row 23 stays parked until Isa installs Maestro. No further row 23 rounds.
+- 2026-11-30 04:05 Kept the prompt to 5 numbered steps and one component, because the loop validator rejected the last prompt for 8 steps and more than one screen.
+- 2026-11-30 04:05 Chose the quick add duplicate save first: it can duplicate user food data, and the handover lists it as the top Row 24 leftover.
+- 2026-11-30 04:05 Backend changes are parked, not made, inside this step, to keep it to one component.
+- 2026-11-30 04:05 Notes condensed to fit the 600 word limit. Nothing open was dropped; finished items were removed.

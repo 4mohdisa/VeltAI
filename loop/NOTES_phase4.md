@@ -4,39 +4,33 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001_feedback_feature_rating.sql and 20261201000001_food_logs_user_food_name_idx.sql (quiet time). Pin Dockerfile Go patch. Choose LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the Xcode scheme. Approve LUME_GEMINI_SCAN_MODEL. Provide USDA_API_KEY and a daily budget for live food calls. Maestro install and sign in steps in OWNER_CHECKS_phase4.md.
 
-## State (round 543)
+## State (round 545)
 BUILT: 1-6 (6b partial), 7, 8, 9, 10-19, 14a, 21, 22, 24, 29. PARTIAL: 6b, 20, 31. DIFFERENT: 23, 25-28, 30.
-Row 24 done with mocks (failure injection). Shared code changed: api.ts, queue.ts, foodStore.ts, mutations.ts, _layout.tsx.
-Checkpoint 539 green: tsc 0; Jest 354 suites, 2,290 tests pass.
-Rounds 541 and 542 full Jest results were never reported. Round 543 reruns the checkpoint.
+Checkpoint 543 green: tsc 0; Jest 356 suites, 2,320 tests pass.
 
 ## Next
-Round 544: act on checkpoint result. If green, row 25 (data integrity). If red and fixed, continue. If red and not fixed after two attempts, park with reason and start row 25.
+Round 545: Row 25, quick add duplicate save on timeout. Then scan confirm uses the scan's own day, DST and day boundary tests, unit and rounding, unicode and large input cap, export and deletion completeness. Time box 544 to 558, Parked at 556.
 
-## Row 23 (DIFFERENT, time box 536 to 550)
+## Row 23 (DIFFERENT, time box closed)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
-Follow-up used (round 537). No further rounds unless Isa installs Maestro.
 Blocked: Maestro not installed (Isa); sign in needs +clerk_test address; seed users have no Clerk account; backend/.env points at role lume, missing on localhost:5432.
-Port 8080 server predates recent backend work and uses 55432. Do not use it for flows.
-Park Maestro run and chip screenshot at round 548 if still blocked.
+No further rounds unless Isa installs Maestro.
 
 ## Row 14a (BUILT, time box)
 Chip wired to food, barcode, photo scan, gym, goals, streaks, AI, templates, notifications, export. HealthKit not wired.
-Gaps: streaks recorded only on freeze; goals only in savePlan; applyFreeze records before server sync.
 Open: feature_rated analytics event; don't-ask-again; Ask me switch; npm run feedback script.
 
 ## Row 11 (BUILT, time box)
 Parked: Settings switch, purpose strings, real provider, device steps.
 
 ## Row 22 (BUILT, scope gap)
-Done: search, recipe and detail sheet show a dash for unknown figures.
 Parked: coverage report, state matrix, en/es/fr parity extension, accessibility checks.
 
 ## Row 20 (PARTIAL)
 Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-ups.
 
 ## Parked (fix only in its row)
-- 24: new food log whose first POST gets final 401 is not queued; quick add and label scan send plain POST then queued POST (duplicate risk on timeout); scan confirm uses selected day not scanned row day; quick add, label scan, saved meals, recipes move to new day only on foreground; row can show twice if refresh beats server id; create with no id leaves local row; queue failure messages hardcoded English.
+- 25: quick add and label scan can save twice on timeout; scan confirm uses selected day; new food log whose first POST gets final 401 is not queued; quick add, label scan, saved meals, recipes use old day after midnight until foreground; a row can show twice if refresh beats server id, or stays doubled if server returns no id; queue.ts messages hardcoded English.
 - 22: '+' logs unknown calories as 0; AFCD missing macros become 0; VoiceOver reads dash as nothing.
 - 20: wire LUME_GEMINI_SCAN_MODEL in both clients; Gemini null or {} accepted; Claude client uses legacy model; AI_COSTS.md limit 40 vs code 20.
 - 21: search 200 with no outside results when both sources fail; 429 shows generic barcode error; OFF values not range checked.
@@ -83,10 +77,8 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Chip prompt recorded when shown, so ignored chips obey the daily limit.
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Isa forbids asking; open items are parked.
-- Round 537: one follow-up allowed for row 23, now spent.
-- Round 540: row 24 with mocks, BUILT. Row 23 still blocked on Maestro.
-- Rounds 541 to 543: full Jest checkpoint before row 25, because shared code changed in row 24.
-- Prompts max 8 numbered steps (Isa override 26 Nov). Round 543 prompt used 5 steps after a rejected 7-step prompt.
+- Round 537: row 23 follow-up spent. Round 540: row 24 BUILT with mocks.
+- Round 545: one component per round (validator limit 5 steps, one screen). Row 25 quick add duplicate first.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. Live AI needs LUME_TEST_LIVE_AI=1. No typecheck script: use npx tsc --noEmit.

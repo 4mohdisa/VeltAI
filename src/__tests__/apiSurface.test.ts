@@ -68,13 +68,6 @@ const cases: Case[] = [
     path: '/api/food/days?from=2026-09-01&to=2026-09-30',
   },
   {
-    name: 'foodLogs.quickAdd',
-    call: () => api.foodLogs.quickAdd({ calories: 250, meal_type: 'snack' }),
-    method: 'POST',
-    path: '/api/food/quick-add',
-    body: { calories: 250, meal_type: 'snack' },
-  },
-  {
     name: 'foodLogs.portionMemory',
     call: () => api.foodLogs.portionMemory('oats'),
     method: 'GET',

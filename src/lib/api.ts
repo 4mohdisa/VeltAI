@@ -597,7 +597,6 @@ export type PortionMemory = {
 };
 
 // POST /api/food/quick-add
-export type QuickAddInput = { calories: number; meal_type?: string; date?: string; label?: string };
 
 // --- Meal builder (recipes + saved meals) -------------------------------------
 
@@ -1132,7 +1131,6 @@ export const api = {
     // for this and pulled the entire log history to do it.
     days: (range?: { from?: string; to?: string }) =>
       req.get<string[]>('/api/food/days', { from: range?.from, to: range?.to }),
-    quickAdd: (input: QuickAddInput) => req.post<FoodLog>('/api/food/quick-add', input),
     portionMemory: (foodName: string) =>
       req.get<PortionMemory>('/api/food/portion-memory', { food_name: foodName }),
   },

@@ -1,5 +1,5 @@
 // Quick Add — a native formSheet: just calories (+ meal slot), no macro
-// breakdown. Posts to /api/food/quick-add, then reflects the row in the local
+// breakdown. Posts to /api/food/logs, then reflects the row in the local
 // food log so it shows immediately.
 //
 // V1 design pass: the design's Quick add is a hero kcal figure flanked by ±50
@@ -8,14 +8,15 @@
 // discs, presets and pill until Done — the design's one number-entry model, so
 // there is no boxed field and no stepper here.
 //
-// Offline (audit 2026-08-06): a transient failure QUEUES the equivalent
-// /api/food/logs create (idempotency-keyed replay) — pre-audit the failure was
-// swallowed, the row lived only in this session's store, and the success toast
-// lied: the entry vanished at next launch. A permanent 4xx keeps the sheet
-// open with an error instead of pretending.
+// Offline (audit 2026-08-06): a transient failure QUEUES the write — pre-audit
+// it was swallowed, the row lived only in this session's store, and the success
+// toast lied: the entry vanished at next launch. A permanent 4xx keeps the sheet
+// open with an error instead of pretending. The first POST and every replay
+// carry one idempotency key, so a POST that timed out after the server saved it
+// is not saved again. /api/food/quick-add ignores that key, so it is not used.
 //
 // ponytail: the local reflection uses the store's logMeal (local-only) rather than
-// the mutations wrapper — quickAdd already creates the server food_logs row, so
+// the mutations wrapper — add() already creates the server food_logs row, so
 // the mutations wrapper's extra POST would double-write. Store insert avoids that
 // and is replaced by the real row on the next hydration.
 import { useState } from 'react';
@@ -35,7 +36,6 @@ import { formatCalories, formatNumber } from '@/lib/formatting';
 import { slotFromParam } from '@/lib/data';
 import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
-import { api, isTransient } from '@/lib/api';
 import { runOrQueue } from '@/lib/offline/queue';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
@@ -71,23 +71,19 @@ export default function QuickAddScreen() {
       slot: mealSlotName(t, mealType).toLowerCase(),
     });
     try {
-      await api.foodLogs.quickAdd({ calories: kcal, meal_type: mealType, date: selectedFoodDate() });
-    } catch (e) {
-      if (!isTransient(e)) {
-        showToast({ message: t('food.quickAddFailed'), tone: 'error' });
-        setSubmitting(false);
-        return;
-      }
-      // Offline / server down: queue the equivalent create so the entry
-      // survives a restart and replays exactly once.
-      await runOrQueue('/api/food/logs', {
+      const row = await runOrQueue('/api/food/logs', {
         date: selectedFoodDate(),
         meal_type: mealType,
         food_name: name,
         calories: kcal,
         source: 'quick_add',
       });
-      toast = t('food.quickAddOffline', { calories: formatCalories(kcal) });
+      // No row: the write is queued and replays when the connection is back.
+      if (!row) toast = t('food.quickAddOffline', { calories: formatCalories(kcal) });
+    } catch {
+      showToast({ message: t('food.quickAddFailed'), tone: 'error' });
+      setSubmitting(false);
+      return;
     }
     // Reflect locally so the food log updates immediately.
     useFoodStore.getState().logMeal(mealType, item, 'manual');

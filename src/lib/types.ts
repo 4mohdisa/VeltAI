@@ -18,7 +18,6 @@ export type {
   ScanCorrectionResult,
   ScanFeedbackRating,
   PortionMemory,
-  QuickAddInput,
   MorningBrief,
   AIInsight,
   AIAnomaly,

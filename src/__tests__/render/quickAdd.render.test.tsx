@@ -1,19 +1,12 @@
 // Food "Quick add" screen (PHASE2_ROWS.md row 5 "Quick add") — no render test
 // existed for this screen before. This EXECUTES the real screen; it is not a
 // source-text grep. The first two tests below render-only, so no mock was
-// needed for them. The submit-path tests mock add()'s three side-effect
-// modules (api, offline queue, toast) the same way paywallOnboardingPost.render.test.tsx
+// needed for them. The submit-path tests mock add()'s two side-effect
+// modules (offline queue, toast) the same way paywallOnboardingPost.render.test.tsx
 // mocks @/lib/api — a jest.fn() the test controls per-case, not the live module.
 import type { ReactTestRenderer } from 'react-test-renderer';
 import QuickAddScreen from '@/app/food/quick-add';
 import { act, allText, buttonWithTitle, renderScreen } from './helpers';
-
-const mockQuickAdd = jest.fn();
-const mockIsTransient = jest.fn();
-jest.mock('@/lib/api', () => ({
-  api: { foodLogs: { quickAdd: (...args: unknown[]) => mockQuickAdd(...args) } },
-  isTransient: (...args: unknown[]) => mockIsTransient(...args),
-}));
 
 const mockRunOrQueue = jest.fn();
 jest.mock('@/lib/offline/queue', () => ({
@@ -51,8 +44,6 @@ async function pressAdd(): Promise<ReactTestRenderer> {
 }
 
 beforeEach(() => {
-  mockQuickAdd.mockClear();
-  mockIsTransient.mockClear();
   mockRunOrQueue.mockClear();
   mockShowToast.mockClear();
   mockBack.mockClear();
@@ -72,9 +63,7 @@ test('starts on the kcal hero figure with its tap-to-type hint, not the number p
   expect(text).toContain('250');
 });
 
-test('pressing Add while the API call fails transiently queues the write and does not show the error toast', async () => {
-  mockQuickAdd.mockRejectedValueOnce(new Error('network request failed'));
-  mockIsTransient.mockReturnValueOnce(true);
+test('a write the queue keeps for later shows the offline toast, not the error toast', async () => {
   mockRunOrQueue.mockResolvedValueOnce(null);
 
   await pressAdd();
@@ -86,9 +75,8 @@ test('pressing Add while the API call fails transiently queues the write and doe
   );
 });
 
-test('pressing Add while the API call fails permanently shows the error toast and does not enqueue', async () => {
-  mockQuickAdd.mockRejectedValueOnce(new Error('Bad Request'));
-  mockIsTransient.mockReturnValueOnce(false);
+test('a write the server refuses shows the error toast and keeps the sheet open', async () => {
+  mockRunOrQueue.mockRejectedValueOnce(new Error('Bad Request'));
 
   await pressAdd();
 
@@ -96,14 +84,14 @@ test('pressing Add while the API call fails permanently shows the error toast an
   expect(mockShowToast).toHaveBeenCalledWith(
     expect.objectContaining({ message: "Couldn't add that — try again.", tone: 'error' }),
   );
-  expect(mockRunOrQueue).not.toHaveBeenCalled();
+  expect(mockBack).not.toHaveBeenCalled();
 });
 
 test('while the add request is in flight, the submit control shows its loading state', async () => {
   // Never resolves within this test's lifetime: add() stays suspended on this
   // await, so submitting (and therefore the Button's loading prop) stays true
   // for as long as the assertion below needs it to.
-  mockQuickAdd.mockImplementationOnce(() => new Promise(() => {}));
+  mockRunOrQueue.mockImplementationOnce(() => new Promise(() => {}));
 
   const tree = await pressAdd();
 
@@ -111,10 +99,10 @@ test('while the add request is in flight, the submit control shows its loading s
   expect(button.props.loading).toBe(true);
 });
 
-test('pressing Add twice while the first request is still pending calls the API exactly once', async () => {
+test('pressing Add twice while the first request is still pending writes exactly once', async () => {
   // Never resolves within this test's lifetime, so the first add() is still
   // in flight (submitting stays true) when the second press fires.
-  mockQuickAdd.mockImplementationOnce(() => new Promise(() => {}));
+  mockRunOrQueue.mockImplementationOnce(() => new Promise(() => {}));
 
   const tree = await pressAdd();
   const button = buttonWithTitle(tree, 'Add 250 kcal')!;
@@ -123,12 +111,12 @@ test('pressing Add twice while the first request is still pending calls the API 
     await new Promise((r) => setImmediate(r));
   });
 
-  expect(mockQuickAdd).toHaveBeenCalledTimes(1);
+  expect(mockRunOrQueue).toHaveBeenCalledTimes(1);
 });
 
 test('when router.canGoBack() is false, a successful add keeps the sheet open and does not navigate back', async () => {
   mockCanGoBack.mockReturnValue(false);
-  mockQuickAdd.mockResolvedValueOnce({});
+  mockRunOrQueue.mockResolvedValueOnce({ id: 'log-1' });
 
   const tree = await pressAdd();
 
@@ -155,8 +143,8 @@ describe('meal slot from ?slot', () => {
     ['an unknown slot falls back to the meal for the time of day', { slot: 'breakfast' }, 'Dinner'],
   ])('%s', async (_label, params, expected) => {
     mockParams = params;
-    mockQuickAdd.mockResolvedValueOnce({});
+    mockRunOrQueue.mockResolvedValueOnce({ id: 'log-1' });
     await pressAdd();
-    expect(mockQuickAdd).toHaveBeenCalledWith(expect.objectContaining({ meal_type: expected }));
+    expect(mockRunOrQueue).toHaveBeenCalledWith('/api/food/logs', expect.objectContaining({ meal_type: expected }));
   });
 });
