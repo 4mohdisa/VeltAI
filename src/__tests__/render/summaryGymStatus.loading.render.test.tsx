@@ -3,7 +3,7 @@
 // network. While the first dashboard read runs, the gym store still holds its
 // seed, so the card and its 'Log gym session' action are not shown; a
 // successful read with no session today shows that action; a failed read shows
-// the existing streak load-failed notice.
+// the load-failed notices, with Try again, and no gym card.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import type { ReactTestRenderer } from 'react-test-renderer';
 
@@ -19,6 +19,7 @@ const MACROS = {
   fibre: { consumed: 0, target: 30 },
 };
 
+const mockRefetch = jest.fn();
 const mockDashboard = { isLoading: false, error: null as Error | null };
 
 jest.mock('@/lib/data', () => ({
@@ -32,7 +33,7 @@ jest.mock('@/lib/data', () => ({
       planReason: null,
     },
     ...mockDashboard,
-    refetch: jest.fn(),
+    refetch: mockRefetch,
   }),
   useFibreConsumed: () => null,
 }));
@@ -75,6 +76,7 @@ const hasLabel = (tree: ReactTestRenderer, label: string) => findAll(tree, (p) =
 const hasText = (tree: ReactTestRenderer, text: string) => findAll(tree, (p) => p.children === text).length > 0;
 
 beforeEach(() => {
+  mockRefetch.mockClear();
   mockDashboard.isLoading = false;
   mockDashboard.error = null;
 });
@@ -92,6 +94,7 @@ test('after a successful read with no session today, the Log gym session action 
 
   expect(hasLabel(tree, 'Log gym session')).toBe(true);
   expect(hasText(tree, en.dashboard.streakLoadError)).toBe(false);
+  expect(hasText(tree, en.gym.loadFailed)).toBe(false);
 });
 
 test('after a failed read, the existing load-failed notice appears', async () => {
@@ -99,4 +102,19 @@ test('after a failed read, the existing load-failed notice appears', async () =>
   const tree = await renderSummary();
 
   expect(hasText(tree, en.dashboard.streakLoadError)).toBe(true);
+});
+
+test('after a failed read, the gym card is replaced by its load-failed notice, and Try again refetches', async () => {
+  mockDashboard.error = new Error('Network request failed');
+  const tree = await renderSummary();
+
+  expect(hasText(tree, en.dashboard.gymSessionNotLogged)).toBe(false);
+  expect(hasLabel(tree, en.addMenu.logGymSession)).toBe(false);
+
+  const [notice] = findAll(tree, (p) => p.message === en.gym.loadFailed);
+  const retry = notice.find((n) => n.props.accessibilityLabel === en.common.tryAgain && typeof n.props.onPress === 'function');
+  act(() => {
+    (retry.props.onPress as () => void)();
+  });
+  expect(mockRefetch).toHaveBeenCalledTimes(1);
 });

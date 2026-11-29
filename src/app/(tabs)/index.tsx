@@ -183,8 +183,11 @@ export default function DashboardScreen() {
             tab and the + menu both open the full log sheet. Removing it would
             silently degrade the feature, so it stays, below the design's cards.
             Same rule as the streak: until the first read lands, the gym store
-            still holds its seed, so the card is not shown. */}
-        {dashLoading ? null : (
+            still holds its seed, so the card is not shown. A failed read cannot
+            say whether today is logged, so it never offers a second log. */}
+        {dashLoading ? null : dashError ? (
+          <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
+        ) : (
           <GymStatusCard
             logged={gymLogged}
             durationMin={todayDurationMin}

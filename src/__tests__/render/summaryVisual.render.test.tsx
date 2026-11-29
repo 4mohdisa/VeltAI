@@ -238,6 +238,8 @@ describe('Summary tab', () => {
     expect(hasText(tree, en.dashboard.energyBalance.loadFailed)).toBe(true);
     expect(hasText(tree, en.dashboard.weekCardLoadFailed)).toBe(true);
     expect(hasText(tree, en.workoutsWeek.loadFailed)).toBe(true);
+    expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+    expect(hasLabel(tree, en.addMenu.logGymSession)).toBe(false);
     expect(hostTree(tree)).toMatchSnapshot();
   });
 
