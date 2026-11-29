@@ -14123,3 +14123,6 @@
 - 2026-11-30 06:09 Row 9 stays blocked: leaving copy needs Isa's wording.
 - 2026-11-30 06:09 Jev suggested ask; not used because Isa forbids questions. Choosing the smallest run task instead.
 - 2026-11-30 06:09 Row 25 box: rounds counted from 622; park leftovers at round 12 of the box, close at 15.
+- 2026-11-30 06:15 Round 624: one allowed follow-up for Row 25's flagged check (full Jest and food Postgres tests not run). Chosen as the single follow-up.
+- 2026-11-30 06:15 Jev ranked run at 80%; agrees with the choice. Isa forbids questions, so no ask.
+- 2026-11-30 06:15 Gym session version check left for later: no screen calls updateSession yet, so it is not urgent.
