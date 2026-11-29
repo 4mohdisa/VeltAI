@@ -14071,3 +14071,14 @@
 - 2026-11-30 05:54 Round 612 picks the queue.ts toast move because it was the planned Next and is a single small step group, so the loop stays in the time box.
 - 2026-11-30 05:54 The meal 401 queue case is next (round 613), since the report flagged it as the next gap and it touches two screens of the same kind.
 - 2026-11-30 05:54 Full Jest is not run this round; it ran clean at round 611, and the next checkpoint is at round 615.
+- 2026-11-30 05:55 Round 613: chose the meal 401 queue (candidate 1). It is the planned Next and the reported gap is a silent data loss.
+- 2026-11-30 05:55 Round 613: the workout queue path is the reference. Its behaviour is not changed.
+- 2026-11-30 05:55 Round 613: Isa's unanswered question on keeping unsent workouts across accounts stays on Blocked on Isa. Not retried.
+- 2026-11-30 05:55 Round 613: checkpoint (tsc and full Jest) stays at round 615 as planned.
+- 2026-11-30 05:56 Round 613 retry: the previous prompt was rejected for having 8 steps, so this one has 5 steps.
+- 2026-11-30 05:56 Chose the meal 401 queue over the hydrateGym rebuild, because it is planned data loss from the notes (Row 25).
+- 2026-11-30 05:56 Kept the round 610 rule: the first save stays in the queue and sign out clears it.
+- 2026-11-30 05:56 Round 615 remains the full checkpoint (tsc and full Jest) as planned.
+- 2026-11-30 05:56 Round 613 retry: the last prompt was rejected for covering more than one screen, so this prompt covers only quick-add. Label-scan moves to the next round.
+- 2026-11-30 05:56 Jev's view that run is most likely is accepted. The checkpoint stays at round 615 as planned.
+- 2026-11-30 05:56 Quick-add is named by grep rather than by path, because the exact file path is not in the notes.

@@ -252,11 +252,13 @@ export const logMeal = (
 /** Save a log whose body the screen built itself (quick add, label scan), then
  *  show it. Unlike logMeal it waits for the server's answer: a refusal throws and
  *  leaves no row, null means queued. The row carries the queue key either way, so
- *  a refresh keeps it until it syncs (hydrateFoodLog). */
+ *  a refresh keeps it until it syncs (hydrateFoodLog). `queueExpired` queues a save
+ *  that met an expired session too, instead of refusing it. */
 export async function saveFoodLog(
   slot: MealSlot,
   item: NewFoodItem,
   body: FoodLogInput & { date: string },
+  { queueExpired = false }: { queueExpired?: boolean } = {},
 ): Promise<{ id: string } | null> {
   const queueKey = newQueueKey();
   let localId: string | undefined;
@@ -265,6 +267,7 @@ export async function saveFoodLog(
     body,
     (landed) => localId && swapMealItemId(localId, landed.id),
     queueKey,
+    queueExpired,
   );
   localId = food().logMeal(slot, { ...item, queueKey }, 'manual', false, body.date);
   if (row?.id) swapMealItemId(localId, row.id);

@@ -1,8 +1,12 @@
 // PHASE4_ROWS.md row 25: a quick add whose first POST times out is never saved
 // twice. The real screen, API client and offline queue run; only fetch is mocked
 // (foodServerMock.ts).
+import { router } from 'expo-router';
+
 import QuickAddScreen from '@/app/food/quick-add';
+import { useToastStore } from '@/components/display/toastStore';
 import { useFoodStore } from '@/lib/data/foodStore';
+import en from '@/lib/i18n/locales/en.json';
 import { flush, pendingCount, __resetForTests } from '@/lib/offline/queue';
 import { installFoodServer, PAST_DEADLINE_MS, type FoodServer } from './foodServerMock';
 import { act, buttonWithTitle, renderScreen } from './helpers';
@@ -79,6 +83,27 @@ test('a save that works posts once, keyed, with the quick add body, and queues n
       },
     },
   ]);
+  expect(pendingCount()).toBe(0);
+  expect(localItems()).toHaveLength(1);
+});
+
+test('an expired session queues it once, says so, closes the sheet, and one replay saves it', async () => {
+  server.mode = 'expired';
+  jest.mocked(router.back).mockClear();
+  await quickAdd();
+  expect(pendingCount()).toBe(1);
+  expect(localItems()[0].queueKey).toBe(server.posts[0].key);
+  expect(useToastStore.getState().current).toMatchObject({
+    message: en.food.quickAddOffline.replace('{{calories}}', '250 kcal'),
+    tone: 'success',
+  });
+  expect(router.back).toHaveBeenCalledTimes(1);
+
+  server.mode = 'ok';
+  await replay();
+  await replay();
+  expect(server.posts).toHaveLength(2);
+  expect(server.posts[1]).toEqual(server.posts[0]);
   expect(pendingCount()).toBe(0);
   expect(localItems()).toHaveLength(1);
 });

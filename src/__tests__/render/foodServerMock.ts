@@ -8,7 +8,7 @@ export const PAST_DEADLINE_MS = 20_000;
 type Post = { path: string; key: string | undefined; body: unknown };
 
 export type FoodServer = {
-  mode: 'ok' | 'savedThenHangs' | 'down' | 'rejects';
+  mode: 'ok' | 'savedThenHangs' | 'down' | 'rejects' | 'expired';
   posts: Post[];
   /** The rows the server holds. */
   saved: Map<string, unknown>;
@@ -24,6 +24,7 @@ export function installFoodServer(): FoodServer {
     server.posts.push({ path, key, body });
     if (server.mode === 'down') throw new TypeError('Network request failed');
     if (server.mode === 'rejects') return { ok: false, status: 400, json: async () => ({ data: null, error: 'bad' }) };
+    if (server.mode === 'expired') return { ok: false, status: 401, json: async () => ({ data: null, error: 'unauthorized' }) };
     const id = path === '/api/food/logs' && key ? key : `row-${server.posts.length}`;
     if (!server.saved.has(id)) server.saved.set(id, body);
     if (server.mode === 'savedThenHangs') return new Promise(() => {});

@@ -10,8 +10,9 @@
 //
 // Offline (audit 2026-08-06): a transient failure QUEUES the write — pre-audit
 // it was swallowed, the row lived only in this session's store, and the success
-// toast lied: the entry vanished at next launch. A permanent 4xx keeps the sheet
-// open with an error instead of pretending. The first POST and every replay
+// toast lied: the entry vanished at next launch. An expired session (401) queues
+// it too. A permanent 4xx keeps the sheet open with an error instead of
+// pretending. The first POST and every replay
 // carry one idempotency key, so a POST that timed out after the server saved it
 // is not saved again. /api/food/quick-add ignores that key, so it is not used.
 import { useState } from 'react';
@@ -65,14 +66,19 @@ export default function QuickAddScreen() {
       slot: mealSlotName(t, mealType).toLowerCase(),
     });
     try {
-      const row = await saveFoodLog(mealType, item, {
-        date: selectedFoodDate(),
-        meal_type: mealType,
-        food_name: name,
-        calories: kcal,
-        source: 'quick_add',
-      });
-      // No row: the write is queued and replays when the connection is back.
+      const row = await saveFoodLog(
+        mealType,
+        item,
+        {
+          date: selectedFoodDate(),
+          meal_type: mealType,
+          food_name: name,
+          calories: kcal,
+          source: 'quick_add',
+        },
+        { queueExpired: true },
+      );
+      // No row: the write is queued and replays when the connection or session is back.
       if (!row) toast = t('food.quickAddOffline', { calories: formatCalories(kcal) });
     } catch {
       showToast({ message: t('food.quickAddFailed'), tone: 'error' });
