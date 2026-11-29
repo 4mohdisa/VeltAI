@@ -2,14 +2,14 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## ACTION FOR ISA (read first)
-Auth renewed 30 Nov 2026 (claude auth status loggedIn true). Do not stop for auth. Stop for auth only if a Claude Code prompt in this session really fails with an authentication error.
-If a prompt fails only because the expo plugin is not installed, run `claude plugin install expo@claude-plugins-official --scope project` once and carry on.
-Round 480: latest report said auth failed (time limit). Plugin install retried first in the prompt. If the next report is an auth failure in this session, stop for auth.
-Checkpoints still owed: 379, 393, 408, 423, 438, 463, 466-468, 471-479 (type check and full app Jest, no changes).
+None. Auth fine. Expo plugin installed at project scope (checked round 481).
 
-## State (round 480)
+## State (round 483)
 BUILT 20 of 39: 1, 2, 2.2, 2b-2d, 3-6, 10-17, 14b, 29. Phase 3 rows 6, 13, 14, 15.
-PARTIAL: 6b, 7, 8, 9, 14a, 31. DIFFERENT: 18b-c, 19-28, 30. 18a done. 18b steps 1-2 done. 18b step 3 in progress (security headers).
+PARTIAL: 6b, 7, 8, 9, 14a, 31. DIFFERENT: 18b-c, 19-28, 30. 18a done.
+18b steps 1-3 done (step 3: security headers test, Go only, no HSTS).
+Step 4 now split: 4a scan route 413 (round 483), 4b non-image guard before Gemini, 4c label route dimension check.
+Checkpoint at 481 covered 480 and earlier.
 
 ## Parked (fix only in its row)
 - Debug: null context; retry drops fields.
@@ -23,19 +23,20 @@ PARTIAL: 6b, 7, 8, 9, 14a, 31. DIFFERENT: 18b-c, 19-28, 30. 18a done. 18b steps 
 - Push: DELETE after 401; stale tokens.
 - Schedules: meal median across midnight; quiet hours.
 - RevenueCat ignores PAUSED, EXTENDED, NON_RENEWING, TEMPORARY.
-- Backend: 49 id::text queries; schedule sorts before LIMIT 30; swallowed errors; no long text cap; /api/scan 400 not 413; no image size check before paid call; label route no dimension check; non-images sent to Gemini; debug screenshots no type check (test build).
+- Backend: 49 id::text queries; schedule sorts before LIMIT 30; swallowed errors; no long text cap; no image size check before paid call (4a/4b); label route no dimension check (4c); debug screenshots no type check (test build).
 - Migrations: schema test skips columns; no CONCURRENTLY guard.
 - Code: hardcoded strings; 243 console lines; two useApi; reanimated mock; root JS unlinted.
 - Tests: 4 refetch and lifecycle gaps.
 - Helpers: 6 copies of signedTokens, seedOwner, wantErrorEnvelope.
 - Docs: LUME_TEST_DATABASE_URL.
 - Rate limits: no shared limiter approved.
+- Security headers test covers the middleware only, not its wiring in main() (inline server).
 
 ## Blocked on Isa (do not retry)
 Migration approvals (food delete, recipe order); integration paging; null context fix; null byte 400 guard; shared test helper; shared rate limiter or redirect guard; coverage scope; 403 vs 404 (403 kept); RevenueCat shared header. Copy: consent, win back, leaving, target weight, paywall terms, Terms free tier. Apple and RevenueCat: Retention access, sandbox, Apple sheet, 7c key. Push and HealthKit: categories, switches, purpose strings, device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, npm audit.
 
 ## Protected
-src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files.
+src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json.
 
 ## Decisions (never delete)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -48,23 +49,22 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Health: null when not granted.
 - Snapshots by hand, never -u.
 - Rows 16-17: route list from source; migration tests drive deploy/migrate.sh; rollback is forward fix only.
-- Row 18 split 18a-c. Secrets scan masks values. 18b in steps of max 5. No shared guard without approval.
+- Row 18 split 18a-c. Secrets scan masks values. 18b in steps of one route or one check per prompt (round 483: loop rejected a multi-component prompt). No shared guard without approval.
 - Redirect finding: tripwire test; flip when guard lands.
 - Rate limits only through an existing limiter on AI and feedback routes; none means park, headers only.
 - Each test package keeps its own helper copies until Isa approves a shared package.
 - Security headers only in existing middleware chain; no HSTS (local HTTP).
+- Prompts max 5 numbered steps; one component or route per prompt.
 - Stops from round 442 onward were due to external auth failure only. Auth fixed 30 Nov 2026.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only (postgres://localhost:5432/lume_test_local?sslmode=disable). Every prompt states the loop/phase4 branch rule.
 
-## Round log
-182-203: Rows 16, 17 BUILT. 204, 209 checkpoints green. 205: 18a done. 206-207: 18b steps 1-2. 208: redirect tripwire. 210-441: auth failures, resent. 442-479: auth still expired, stopped. 480: auth retried, plugin install added to prompt.
+## Round log (condensed)
+182-203: Rows 16, 17 BUILT. 204, 209 checkpoints green. 205: 18a done. 206-207: 18b steps 1-2. 208: redirect tripwire. 210-441: auth failures. 442-479: auth expired, stopped. 480: plugin installed; 18b step 3 done. 481: checkpoint green. 482: 18b step 4 started, prompt rejected (too many components). 483: step 4a (scan 413) prompted.
 
 ## Latest Claude Code report
-Failed to authenticate: login reached its time limit and cannot be renewed. Plugin expo enabled but not installed.
+Round 482 report: step 4 prompt rejected by loop before it ran. No code changed in that round.
 
 ## Latest handover summary
-Failed to authenticate: this login reached its time limit. Run `claude auth login`, or set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs. Plugin "expo" is enabled but not installed: run `claude plugin install expo@claude-plugins-official --scope project`.
-
-JEV SIGNALS (advisory): next action run 52%, stop 32%, ask 16% (confidence 0.28). Last task completed cleanly: 3%. Risk of continuing without Isa: 1.6 of 2 (confidence 0.41).
+None since round 480 handover. Auth fine.

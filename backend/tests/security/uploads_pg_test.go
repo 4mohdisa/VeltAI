@@ -147,7 +147,7 @@ func TestPG_UploadsAreBoundedAndTyped(t *testing.T) {
 		)
 	}
 	refused = append(refused,
-		upload{"body over the 20 MB decode cap", "/api/scan", overBody(21 << 20), []int{http.StatusRequestEntityTooLarge, http.StatusBadRequest}},
+		upload{"body over the 24 MB scan cap", "/api/scan", overBody(25 << 20), []int{http.StatusRequestEntityTooLarge}},
 		upload{"body over the 24 MB scan cap", "/api/scan/pipeline", overBody(25 << 20), []int{http.StatusRequestEntityTooLarge}},
 		upload{"body over the 24 MB scan cap", "/api/scan/label", overBody(25 << 20), []int{http.StatusRequestEntityTooLarge}},
 		upload{"image over the 15 MB cap", "/api/scan/pipeline", imageBody(bigImage, "image/png"), []int{http.StatusRequestEntityTooLarge}},

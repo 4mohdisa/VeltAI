@@ -32,6 +32,7 @@ in git — this file is not a changelog.
 - Multi-image reconciliation is **geometry-based**; Gemini identification runs **once**, on the top-down image. Agreement = 1 − stdev/mean: **≥0.75** merges (top-down ×2 weight, confidence +15); **<0.75** surfaces both estimates + `needs_user_confirmation` (−20).
 - Confidence bands: High ≥55, Medium ≥35. Band means update in SQL-side arithmetic — no read-modify-write race.
 - Per-user Gemini context (`BuildUserContext`) is capped ≈400 tokens and omits any signal with fewer than 3 observations.
+- `POST /api/scan` decodes through `decodeScanBody` and its `maxScanBody` (24 MB) in `backend/internal/scan/pipeline_handler.go`, like the pipeline and label routes: an oversize body is 413, not 400. The shared 20 MB `httpx.Decode` cap hides the size error and no longer applies to this route.
 - Scan images are never persisted — `scan_images` stores angle/quality/geometry metadata only.
 
 ## Gym and energy

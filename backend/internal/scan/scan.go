@@ -621,8 +621,7 @@ func Register(mux *http.ServeMux, ocr OCR, store Store, quota *aiquota.Quota) {
 			ImageBase64 string `json:"image_base64"`
 			MimeType    string `json:"mime_type"`
 		}
-		if err := httpx.Decode(r, &req); err != nil {
-			httpx.Error(w, http.StatusBadRequest, err.Error())
+		if !decodeScanBody(w, r, &req) {
 			return
 		}
 		if req.ImageBase64 == "" {

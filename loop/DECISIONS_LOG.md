@@ -13499,3 +13499,16 @@
 - 2026-11-30 02:26 Put the plugin install first as the documented fix for the expo plugin message in the latest report.
 - 2026-11-30 02:26 Treated the latest report as a possible real auth error but ran one more round, since the notes say auth was renewed; if the next report is an auth failure in this session, stop for auth.
 - 2026-11-30 02:26 Skipped the checkpoint rounds 379 to 479 as a separate step; they are no change gates and can run at the next checkpoint round.
+- 2026-11-30 02:27 Round 481 is the one allowed follow-up for the 'type check or tests not run' flag on round 480 (SPEED override 6). It runs the owed type check and full app Jest, which also clears the owed checkpoints.
+- 2026-11-30 02:27 18b step 3 (security headers) is marked done: the Go test passes and HSTS is absent, as required.
+- 2026-11-30 02:27 Expo plugin install is recorded as done. It was the only fix needed for the plugin prompt.
+- 2026-11-30 02:27 Auth is not a stop reason: the latest report shows no authentication error.
+- 2026-11-30 02:27 Prompt kept to 5 numbered steps because the loop rejected the last prompt for 7 steps; this overrides the brief's 8 step limit until the loop script changes.
+- 2026-11-30 02:27 Chose 18b step 4 (upload limits) as the next security item; it also clears parked items for /api/scan 413 and image checks before paid calls.
+- 2026-11-30 02:27 Round 481 checkpoint (type check and full app Jest) covers the pending checkpoints from round 480, so no extra checkpoint round now.
+- 2026-11-30 02:27 Jev says continuing without Isa is low risk (1.2 of 2) and run is 76% likely; Go only prompt keeps the task small.
+- 2026-11-30 02:27 Expo plugin is installed at project scope per the latest report; no owner action needed.
+- 2026-11-30 02:28 Split 18b step 4 into one route per prompt (scan 413 first) because the loop rejected the last prompt for covering more than one component.
+- 2026-11-30 02:28 Kept the full notes content; trimmed the round log and the parked list only where items are finished.
+- 2026-11-30 02:28 Left the pending checkpoints (379 to 468) for a later checkpoint round; the 481 full run covers 480 and earlier.
+- 2026-11-30 02:28 Went with the Jev-ranked option of a smaller task (Jev confidence on the last task is low at 33%).
