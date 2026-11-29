@@ -4,18 +4,22 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FeedbackScreen from '@/app/profile/feedback';
+import * as analytics from '@/lib/analytics';
 import { FEATURE_KEYS } from '@/lib/feedback/features';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { useSettingsStore } from '@/lib/settings/store';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 const mockPost = jest.fn();
 const mockList = jest.fn();
+const mockEvents = jest.fn();
 
 jest.mock('@/lib/api', () => ({
   api: {
     feedback: { post: (...args: unknown[]) => mockPost(...args), list: (...args: unknown[]) => mockList(...args) },
+    analytics: { events: (...args: unknown[]) => mockEvents(...args) },
   },
 }));
 
@@ -44,6 +48,7 @@ beforeEach(() => {
   jest.spyOn(Date, 'now').mockReturnValue(NOW);
   mockPost.mockReset().mockResolvedValue({ id: 'fb_1' });
   mockList.mockReset().mockResolvedValue([]);
+  mockEvents.mockReset().mockResolvedValue({ accepted: 1 });
   load.mockReset().mockResolvedValue(INITIAL_FEEDBACK_PROMPT_STATE);
   save.mockReset().mockResolvedValue(true);
 });
@@ -252,5 +257,50 @@ describe('My feedback', () => {
     expect(text).toContain(`future_thing · ${rating.down}`);
     expect(text).toContain('Add a widget');
     expect(text).not.toContain('leaving_reason');
+  });
+});
+
+describe('feature_rated', () => {
+  const NOTE = 'Slow in low light';
+  // Everything analytics sends for one rating with a note and the device fields,
+  // with the real analytics module over the mocked API.
+  async function eventsAfterSend(analyticsOn: boolean) {
+    useSettingsStore.getState().setAnalyticsEnabled(analyticsOn);
+    await analytics.__resetForTests();
+    const tree = await render();
+    await act(async () => {
+      byLabel(tree, en.feedback.includeDevice, 'switch').props.onValueChange(true);
+    });
+    await pick(tree, features.barcode_scan);
+    await typeNote(tree, NOTE);
+    await press(tree, rating.send, 'button');
+    await analytics.flushAnalytics();
+    expect(mockPost).toHaveBeenCalledWith(expect.objectContaining({ note: NOTE }));
+    return mockEvents.mock.calls.flatMap(([events]) => events as { name: string; properties: Record<string, unknown> }[]);
+  }
+  afterEach(() => useSettingsStore.getState().setAnalyticsEnabled(false));
+
+  test('analytics on: a saved rating sends exactly the feature and rating, once', async () => {
+    const track = jest.spyOn(analytics, 'track');
+    const events = await eventsAfterSend(true);
+    expect(track.mock.calls).toEqual([['feature_rated', { feature: 'barcode_scan', rating: 'down' }]]);
+    expect(events.map((e) => e.name)).toEqual(['feature_rated']);
+    const { app_version: _v, build: _b, git_sha: _g, ...own } = events[0].properties;
+    expect(own).toEqual({ feature: 'barcode_scan', rating: 'down' });
+  });
+
+  test('analytics off: nothing is sent', async () => {
+    expect(await eventsAfterSend(false)).toEqual([]);
+  });
+
+  test('the note never reaches analytics', async () => {
+    const events = await eventsAfterSend(true);
+    expect(events).toHaveLength(1);
+    expect(JSON.stringify(events)).not.toContain(NOTE);
+  });
+
+  test('a rating that was not saved is not counted', async () => {
+    mockPost.mockRejectedValueOnce(new Error('offline'));
+    expect(await eventsAfterSend(true)).toEqual([]);
   });
 });

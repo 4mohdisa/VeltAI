@@ -14099,3 +14099,14 @@
 - 2026-11-30 06:02 14a is listed under open work, not in the BUILT or PARTIAL lists; its status is left for PHASE4_ROWS.md to confirm, not changed here.
 - 2026-11-30 06:02 The latest report's NEXT (send from FeatureRatingForm) conflicts with its DONE (sent from FeatureFeedbackHost); scheduled after the checkpoint and not treated as settled.
 - 2026-11-30 06:02 Notes condensed to fit the 600 word limit: finished items removed, repeats merged, the parked list shortened to its row labels. Nothing open was dropped.
+- 2026-11-30 06:04 Round 617 picked the candidate from the notes' Next line; it is not blocked and needs no Isa answer.
+- 2026-11-30 06:04 Jev's top pick (ask) ignored: asking is forbidden by Isa.
+- 2026-11-30 06:04 Keep the feature_rated event to the feature key and rating only, as the round 615 shipped allowlist requires.
+- 2026-11-30 06:04 Privacy wording approval and the scan model stay parked on Blocked on Isa; they do not block this row.
+- 2026-11-30 06:05 Round 618: the loop rejected the 8 step prompt, so this prompt has 5 steps (the loop maximum). The brief's 8 step limit is overridden by the loop rule.
+- 2026-11-30 06:05 Round 618: the Jev top pick (ask) is ignored because asking is forbidden. Stays with feature_rated, the next open item on the row 14a list.
+- 2026-11-30 06:05 Round 618: the helper must send nothing when analytics is off. If it does not, the prompt reports it rather than adding a second check.
+- 2026-11-30 06:05 Round 619: prompt rewritten after the loop rejected round 618 for missing the loop/phase4 branch rule; every point now stated.
+- 2026-11-30 06:05 Round 619: kept feature_rated send as the next step (candidate 1); it is the open item in the last report and small.
+- 2026-11-30 06:05 Round 619: Jev top pick (ask) ignored; asking is forbidden by Isa.
+- 2026-11-30 06:05 Round 619: the rewritten prompt keeps the 5 step limit and the report format.

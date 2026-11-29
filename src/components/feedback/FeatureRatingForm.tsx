@@ -11,6 +11,7 @@ import { Button } from '@/components/forms/Button';
 import { MultiSelectField } from '@/components/forms/MultiSelectField';
 import { SegmentedField } from '@/components/forms/SegmentedField';
 import { TextField } from '@/components/forms/TextField';
+import { track } from '@/lib/analytics';
 import { api, type FeedbackDeviceFields } from '@/lib/api';
 import { space } from '@/lib/design/tokens';
 import { MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
@@ -63,6 +64,7 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
         ...(trimmed ? { note: trimmed } : {}),
         ...deviceFields,
       });
+      track('feature_rated', { feature, rating });
       const next = recordPrompt(prompts, feature, Date.now());
       setPrompts(next);
       await saveFeedbackPromptState(next);
