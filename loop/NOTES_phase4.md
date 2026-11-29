@@ -1,27 +1,28 @@
-# Lume Loop Notes: Phase 4 (round 610)
+# Lume Loop Notes: Phase 4 (round 611)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-OWNER_CHECKS_phase4.md. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts promise a free tier; offline direct-open gym finish cannot save until reconnect.
-Scan model: approve a model, set LUME_GEMINI_SCAN_MODEL, run one live photo scan. gemini-2.5-flash shuts down 1 Dec 2026; replacement gemini-3.5-flash-lite. Launch risk.
+OWNER_CHECKS_phase4.md. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage; consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts promise a free tier; offline direct-open gym finish cannot save until reconnect; unsent workouts across accounts (keep or clear).
+Scan model: approve, set LUME_GEMINI_SCAN_MODEL, run one live photo scan. gemini-2.5-flash shuts down 1 Dec 2026; replacement gemini-3.5-flash-lite. Launch risk.
 
 ## State
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-20 (20 owner check pending), 21, 22, 24-28, 30 (26, 27 owner check pending).
+BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-20, 21, 22, 24-28, 30 (20, 26, 27 owner check pending).
 PARTIAL: 6b, 9, 23, 31.
 DIFFERENT: none.
-Round 609: checkpoint passed (tsc 0, full Jest 372 suites, 2,486 tests).
-Round 610: 401 on first gym save kept in queue; sign out clears queue (check and test).
+Round 609: checkpoint passed (tsc 0, Jest 372 suites, 2,486 tests).
+Round 610: expired-session first save kept in queue; sign out clears queue. Full Jest not run after it.
 
 ## Next
-Round 611: queue.ts toasts (replay refusal, couldn't save to this device) move to en.json (ENGLISH_ONLY).
-Then: 14a open items (feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback).
-Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of the same kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
+Round 611: checkpoint (tsc, full Jest).
+Round 612: queue.ts toasts (replay refusal, couldn't save to this device) to en.json (ENGLISH_ONLY).
+Then 14a open items: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
+Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of one kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for one task.
 
 ## Open work
-- 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
+- 14a: HealthKit not wired (owner device steps). Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: 401 on first save (fixing r610); yesterday's refused queued workout stays in streak; server create with no id treated as refused; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; stale 'Today' label after midnight; effort not stored in queue; unsynced rows sit above server rows; lost reply can show a workout twice until replay; 'Workout saved' shows before server answers; workout_logged counted for refused workout; refused exercise on saved workout shows no message on first save; rebuild queued gym rows after restart (hydrateGym).
+- 31: meal save 401 not queued; successful refresh does not replay (waits for launch or foreground); 'Workout saved' shows before server answers; yesterday's refused queued workout stays in streak; server create with no id treated as refused; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; stale 'Today' label; effort not stored in queue; unsynced rows sit above server rows; lost reply can show a workout twice until replay; refused exercise on saved workout shows no message on first save; rebuild queued gym rows after restart (hydrateGym).
 - Act warnings from store reset at summaryGymStatus.loading.render.test.tsx:139 (parked). Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
 - Translations: same day sheet strings and queue.ts toasts are English only.
 
@@ -49,7 +50,7 @@ Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of the sam
 - 25 (carried): queued foods survive refresh; deleting queued confirmed scan leaves review card; direct scan saves after row removed; label scan local row lacks fibre, ml as grams; final 401 new log not queued; queue.ts English only.
 
 ## Blocked on Isa (do not retry)
-Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro (sign in needs emailed code). Confirm: scan body limit 24 MB; scan model approval (urgent, 1 Dec shutdown); app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered. Two workouts a day: rule needed (backend accepts). Offline direct-open Finish cannot save until reconnect (owner note). Keep Save anyway? (Isa, 583).
+Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro (sign in needs emailed code). Confirm: scan body limit 24 MB; scan model approval (urgent, 1 Dec shutdown); app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered. Two workouts a day: rule needed. Offline direct-open Finish cannot save until reconnect. Keep Save anyway? Unsent workouts after an expired session: keep or clear across accounts.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
@@ -71,14 +72,14 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Round 574: row 28 closed by time box. Round 577: row 30 closed by time box.
-- Round 603: loop rejected the 8 step prompt; rewritten to 5 steps.
-- Round 604: Save anyway kept as a confirm. Offline direct-open finish parked as an owner note.
+- Round 603: 8 step prompt rejected by loop; rewritten to 5 steps.
+- Round 604: Save anyway kept as a confirm. Offline direct-open finish parked as owner note.
 - Round 605: refused queued workout cleanup done.
-- Round 606: scan model from LUME_GEMINI_SCAN_MODEL; default gemini-2.5-flash stays until Isa approves. Row 20 BUILT (owner check pending).
-- Round 607: refused first save done; 18 tests.
-- Round 608: toast on refused first save done.
-- Round 609: checkpoint passed, no file changes.
-- Round 610: 401 first save kept in queue; sign out clears queue checked first; no checkpoint this round.
+- Round 606: scan model from LUME_GEMINI_SCAN_MODEL; default gemini-2.5-flash stays until Isa approves.
+- Round 607-608: refused first save done, with toast.
+- Round 609: checkpoint passed.
+- Round 610: 401 first save kept in queue; sign out clears queue checked first.
+- Round 611: checkpoint with full Jest (flag from round 610 report: full Jest not run).
 
 ## Gotchas
 Jest: full paths or full run, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

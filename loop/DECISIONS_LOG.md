@@ -14064,3 +14064,7 @@
 - 2026-11-30 05:51 Sign out queue clearing is checked inside the same round, because a queued workout sent under another account would be worse than a lost one.
 - 2026-11-30 05:51 Queue toasts in English stay for round 611 to keep this round to one step group.
 - 2026-11-30 05:51 No checkpoint this round: a full Jest run was done in round 609 and the flag rule allows no closing check rounds back to back.
+- 2026-11-30 05:53 Round 611 is a checkpoint with full Jest: the round 610 report flagged that full Jest was not run after queue.ts and mutations.ts changed. This is the one allowed follow-up for that flag.
+- 2026-11-30 05:53 queue.ts toast move waits for round 612 so this round does one closing check only.
+- 2026-11-30 05:53 Unsent workouts across accounts: kept cleared today (safe between accounts). The choice is parked in OWNER_CHECKS_phase4.md as a question, not asked.
+- 2026-11-30 05:53 Notes trimmed to under 600 words: finished work removed, repeats merged. Parked lists kept verbatim in meaning.
