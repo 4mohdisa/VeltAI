@@ -4,20 +4,21 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001_feedback_feature_rating.sql and 20261201000001_food_logs_user_food_name_idx.sql (the index locks writes; run at a quiet time). Pin Dockerfile Go patch. Choose LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the Xcode scheme. Approve LUME_GEMINI_SCAN_MODEL (default gemini-3.5-flash-lite). Live USDA and Open Food Facts calls need USDA_API_KEY and a daily budget. Maestro sign in steps in OWNER_CHECKS_phase4.md.
 
-## State (round 525)
+## State (round 528)
 BUILT: 1-6 (6b partial), 7, 8, 9, 10-19, 21, 29. Phase 3 rows 6, 13, 14, 15 BUILT.
 PARTIAL: 6b, 14a, 14b, 20, 22, 31. DIFFERENT: 23-28, 30.
 Rows 16 and 18: loop says BUILT, PHASE4_ROWS.md says DIFFERENT. Reconcile after row 22.
-Now: row 22 step 2 (food screens use per100; dash for unknown). Round 525 is a full tsc and Jest checkpoint, no edits.
+Checkpoint at 525 green (tsc 0; Jest 352 suites, 2,242 tests). Checkpoint at 527 green.
+Now: row 22 step 2 (food detail per100 dash through detailSubject.ts). Quick add is step 3.
 
 ## Row 20 (PARTIAL)
 Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-ups.
 
 ## Parked (fix only in its row)
-- 22: logMeal stores 0 for unknown figures; ruling on logging unknown calories; Australian food table turns missing macros into 0 on server; FoodResult type lives in protected mock/data.ts; detailSubject.ts must carry per100.
+- 22: quick add dash (step 3); logMeal stores 0 for unknown figures (KNOWN_ISSUES); Australian food table turns missing macros into 0 on server; FoodResult type lives in protected mock/data.ts.
 - 20: scan model not wired (read LUME_GEMINI_SCAN_MODEL in both clients, one live recheck); Gemini null or {} accepted; Google reroute from 1 Dec untested; insights Gemini path no live test; Claude client uses legacy claude-fable-5; AI calls logged at test end; AI_COSTS.md daily limit 40 vs code 20; scans uncosted; Anthropic live test needs LUME_TEST_ANTHROPIC_API_KEY (Isa).
-- 21: AFCD turns missing protein, carbs, fat into 0; search returns 200 with no outside results when OFF and USDA both fail; USDA Atwater-only energy (codes 2047, 2048) counts as missing; 429 shows same message as other barcode failures; OFF values not range checked (NaN, negatives); optFloat comment mixes two functions.
-- 14a: chip not wired after feature use; feature_rated analytics; no don't-ask-again; Ask me switch; npm run feedback; Settings throttle ruling (Isa).
+- 21: AFCD turns missing protein, carbs, fat into 0; search returns 200 with no outside results when OFF and USDA both fail; USDA Atwater-only energy counts as missing; 429 shows same message as other barcode failures; OFF values not range checked; optFloat comment mixes two functions.
+- 14a: chip not wired after feature use; feature_rated analytics; no don't-ask-again; Ask me switch; npm run feedback; Settings throttle ruling (Isa). leaving_reason rows appear in export.
 - 8: win back copy (Isa); cancelled plan opens winback; failed payment without grace shows See plans; refunded or past-end plans show RevenueCat paywall; banner Manage link lacks iOS check; restore cancel error untested; Restore pressable during purchase.
 - 7: trial copy. 9: usage sentence (Isa copy); leaving_reason shared by leaving.tsx and MyFeedback.tsx; random map order in retention.Messages; Apple signature and appAppleId unchecked (flag off); seed_heavy for summary p95.
 - 19: gym sessions query misleads planner; profile insert repeated on food log create; brain rebuild cost unmeasured.
@@ -31,8 +32,8 @@ Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-
 - Backend: 49 id::text queries; schedule sorts before LIMIT 30; swallowed errors; no long text cap.
 - Scan: HEIC and WebP skip bitmap check; corrupt files with valid signature reach Gemini.
 - Security: rate limits untested in report; TestPG redirect test records unfixed behaviour (flip when guard lands).
-- Rows 16, 18: validation gaps on recipes, saved meals, goals, onboarding. leaving_reason rows appear in export.
-- Npm: 39 findings left; no expo or clerk downgrades. Migrations: schema test skips columns; no CONCURRENTLY guard.
+- Rows 16, 18: validation gaps on recipes, saved meals, goals, onboarding.
+- Npm: 39 findings left. Migrations: schema test skips columns; no CONCURRENTLY guard.
 - Code: hardcoded strings; 243 console lines; two useApi; reanimated mock; verify lints src and scripts only.
 - Tests: 4 refetch and lifecycle gaps; 6 copies of helpers; react-test-renderer noise.
 - Docs: LUME_TEST_DATABASE_URL. Security headers test covers middleware only. Dockerfile golang:1.26-bookworm unpinned.
@@ -45,7 +46,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 
 ## Decisions (never delete)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
-- English only at launch. es and fr untouched. Parity: es and fr must have no keys missing from en.
+- English only at launch (Isa override, 25 Nov). es and fr untouched. Parity: es and fr must have no keys missing from en. New strings en only, listed in localeParity.test.ts.
 - Onboarding: target optional; Continue never disabled; calorie floor 1500 (1200 female).
 - 402 opens /onboarding/paywall via paywallHref in nav.ts (only builder).
 - Deletion: Clerk first, then rows; Clerk 404 counts as deleted.
@@ -62,16 +63,15 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 19 accepted BUILT with default pool size 10.
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Round 518: scan model moved to LUME_GEMINI_SCAN_MODEL, default gemini-3.5-flash-lite.
-- Round 519: kept run over Jev's ask. Isa's rule is never ask.
 - Round 520: row 20 parked as PARTIAL. One component per prompt.
-- Round 521: row 21 BUILT; app reads 'missing' nutrients.
-- Round 522: row 21 follow-up limited to one app module.
 - Round 523: unknown food figures show an en dash, never 0. Logging of unknown figures parked.
-- Round 524: recipe totals sum known figures; dash only when all unknown. Row 22 parks at round 532.
-- Round 525: checkpoint (tsc and full Jest, no edits) after a rejected prompt. Prompt cut to one task, 3 steps.
+- Round 524: recipe totals sum known figures; dash only when all unknown.
+- Round 526: unknown calories may still be logged; stored 0 parked in KNOWN_ISSUES.md.
+- Round 527: kept run over Jev's ask (ask 60%). Prompt kept to 5 steps after a 6 step rejection.
+- Round 528: one screen per prompt (the 527 prompt was rejected for covering two). Quick add moved to its own round. String rule settled: en only.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Shell may run Node 24: use Node 22. govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton.
 
 ## Next
-Round 525: checkpoint. Round 526 onward: row 22 step 2 (food screens dash). Then row 22 quick add and detail check, then row 23 (first simulator and Maestro flows), 24 and so on. Row 31 last. Park any row past its time box.
+Round 528: row 22 step 2 (food detail per100 dash). Round 529: row 22 step 3 (quick add dash). Rounds 530 and 531: finish row 22 (one follow-up at most per flagged task). Round 532: park whatever is left. Then reconcile rows 16 and 18, then row 14a chip wiring, then row 23 (first simulator and Maestro flows), 24 and so on. Row 31 last. Park any row past its time box.

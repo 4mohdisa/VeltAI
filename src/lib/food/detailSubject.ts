@@ -6,7 +6,7 @@
 // param could hold.
 import { create } from 'zustand';
 
-import type { BarcodeProduct } from '@/lib/food/barcode';
+import type { BarcodeProduct, FoodPer100 } from '@/lib/food/barcode';
 import type { MealSlot } from '@/lib/mock/data';
 
 /** The editable shape every subject collapses to once it is resolved. */
@@ -37,7 +37,7 @@ export type DetailSubject =
   | {
       mode: 'search';
       name: string;
-      kcalPer100: number;
+      kcalPer100: number | null;
       proteinPer100?: number | null;
       carbsPer100?: number | null;
       fatPer100?: number | null;
@@ -51,6 +51,17 @@ export type DetailSubject =
   | { mode: 'review'; item: DetailItem };
 
 export type DetailMode = DetailSubject['mode'];
+
+/** True for a figure its source has: null, undefined and non-finite are unknown. */
+export const isKnownFigure = (value: number | null | undefined): value is number => Number.isFinite(value);
+
+/** A figure as shown: an en dash when it is unknown, never a 0 nobody measured. */
+export const figureText = (value: number | null | undefined, format: (known: number) => string): string =>
+  isKnownFigure(value) ? format(value) : '–';
+
+/** A scanned product's per-100 g figures. The mock database has no unknown ones. */
+export const productBasis = (p: BarcodeProduct): FoodPer100 =>
+  p.per100 ?? { calories: p.kcalPer100, protein: p.proteinPer100, carbs: p.carbsPer100, fat: p.fatPer100 };
 
 /** A logged row's own per-100 g basis — its values divided by its weight. The
  *  only honest basis it has: no catalog lookup. Fibre is included only when the

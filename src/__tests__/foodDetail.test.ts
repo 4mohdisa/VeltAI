@@ -14,7 +14,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
 
-import { useDetailSubject, openFoodDetail } from '@/lib/food/detailSubject';
+import type { FoodPer100 } from '@/lib/food/barcode';
+import { figureText, isKnownFigure, openFoodDetail, productBasis, useDetailSubject } from '@/lib/food/detailSubject';
 
 const SRC = join(__dirname, '..');
 const src = (p: string) => readFileSync(join(SRC, p), 'utf8');
@@ -184,5 +185,41 @@ describe('the subject store round-trips every mode', () => {
     openFoodDetail({ mode: 'saved', item });
     useDetailSubject.getState().clearDetail();
     expect(useDetailSubject.getState().subject).toBeNull();
+  });
+});
+
+describe('an unknown per-100 g figure shows as an en dash, never 0', () => {
+  const texts = (per100: FoodPer100) =>
+    [per100.calories, per100.protein, per100.carbs, per100.fat].map((v) => figureText(v, String));
+
+  test.each<[string, FoodPer100, string[]]>([
+    ['all four known, a measured 0 included', { calories: 42, protein: 0, carbs: 10.6, fat: 1 }, ['42', '0', '10.6', '1']],
+    ['one unknown', { calories: 42, protein: null, carbs: 10.6, fat: 1 }, ['42', '–', '10.6', '1']],
+    ['all four unknown', { calories: null, protein: null, carbs: null, fat: null }, ['–', '–', '–', '–']],
+  ])('%s', (_label, per100, want) => {
+    expect(texts(per100)).toEqual(want);
+    // A scanned product's own figures read 0 when unknown; its per100 wins.
+    const product = { name: 'Cola', kcalPer100: 0, proteinPer100: 0, carbsPer100: 0, fatPer100: 0, servingOptions: [100] };
+    expect(texts(productBasis({ ...product, per100 }))).toEqual(want);
+  });
+
+  test.each([null, undefined, NaN, Infinity])('%s is unknown', (value) => {
+    expect(isKnownFigure(value)).toBe(false);
+    expect(figureText(value, String)).toBe('–');
+  });
+
+  test('a product without per100 keeps its own figures', () => {
+    const product = { name: 'Yoghurt', kcalPer100: 59, proteinPer100: 10, carbsPer100: 4, fatPer100: 0, servingOptions: [100] };
+    expect(productBasis(product)).toEqual({ calories: 59, protein: 10, carbs: 4, fat: 0 });
+  });
+
+  test('the sheet shows every figure through the helper', () => {
+    const sheet = src('app/food/detail.tsx');
+    expect(sheet).toContain('shown(calories, 1, formatNumber)');
+    for (const key of ['protein', 'carbs', 'fat']) {
+      expect(sheet.split(`value: shown(${key}, MACRO_PRECISION, String)`)).toHaveLength(3);
+    }
+    expect(sheet).toContain('figureText(subject.kcalPer100, formatCalories)');
+    expect(sheet).toContain('figureText(productPer100.calories, formatCalories)');
   });
 });

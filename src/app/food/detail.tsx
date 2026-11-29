@@ -44,7 +44,16 @@ import {
 } from '@/lib/data';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
-import { basisOf, presetsFor, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
+import type { FoodPer100 } from '@/lib/food/barcode';
+import {
+  basisOf,
+  figureText,
+  isKnownFigure,
+  presetsFor,
+  productBasis,
+  useDetailSubject,
+  type DetailItem,
+} from '@/lib/food/detailSubject';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 
@@ -183,22 +192,22 @@ export default function FoodDetailScreen() {
         seed={{
           name: subject.name,
           quantityG: 100,
-          calories: Math.round(subject.kcalPer100),
+          calories: Math.round(subject.kcalPer100 ?? 0),
           protein: subject.proteinPer100 ?? 0,
           carbs: subject.carbsPer100 ?? 0,
           fat: subject.fatPer100 ?? 0,
           // Only when the source actually had one (OFF omits it for most products).
           ...(subject.fibrePer100 != null ? { fibre: subject.fibrePer100 } : {}),
         }}
-        subLine={t('foodLog.per100', { value: formatCalories(subject.kcalPer100) })}
+        subLine={t('foodLog.per100', { value: figureText(subject.kcalPer100, formatCalories) })}
         servings={SEARCH_SERVINGS}
-        // A catalog result may carry macros; one that doesn't falls back to 0
+        // A catalog result may carry macros; one that doesn't shows as unknown
         // (the local dev catalog carries calories only).
         per100={{
           calories: subject.kcalPer100,
-          protein: subject.proteinPer100 ?? 0,
-          carbs: subject.carbsPer100 ?? 0,
-          fat: subject.fatPer100 ?? 0,
+          protein: subject.proteinPer100 ?? null,
+          carbs: subject.carbsPer100 ?? null,
+          fat: subject.fatPer100 ?? null,
           ...(subject.fibrePer100 != null ? { fibre: subject.fibrePer100 } : {}),
         }}
         macros
@@ -250,6 +259,7 @@ export default function FoodDetailScreen() {
     const p = lookup.product;
     const first = p.servingOptions[0] ?? 100;
     const scale = (per100: number) => (per100 * first) / 100;
+    const productPer100 = productBasis(p);
     return (
       <DetailForm
         key={`barcode:${subject.code}`}
@@ -264,13 +274,10 @@ export default function FoodDetailScreen() {
           fat: scale(p.fatPer100),
           ...(p.fibrePer100 != null ? { fibre: scale(p.fibrePer100) } : {}),
         }}
-        subLine={`${p.brand ? `${p.brand} · ` : ''}${t('foodLog.per100', { value: formatCalories(p.kcalPer100) })}`}
+        subLine={`${p.brand ? `${p.brand} · ` : ''}${t('foodLog.per100', { value: figureText(productPer100.calories, formatCalories) })}`}
         servings={p.servingOptions}
         per100={{
-          calories: p.kcalPer100,
-          protein: p.proteinPer100,
-          carbs: p.carbsPer100,
-          fat: p.fatPer100,
+          ...productPer100,
           ...(p.fibrePer100 != null ? { fibre: p.fibrePer100 } : {}),
         }}
         macros
@@ -404,8 +411,9 @@ type DetailFormProps = {
   /** Suggested serving sizes in grams. Omitted when the subject has no catalog. */
   servings?: number[];
   /** Per-100 g basis. Picking a serving — or typing grams — re-derives the
-   *  numbers from it, which is also what discards a manual override. */
-  per100?: { calories: number; protein: number; carbs: number; fat: number; fibre?: number };
+   *  numbers from it, which is also what discards a manual override. A figure it
+   *  does not know shows as a dash until one is typed, and logs as 0. */
+  per100?: FoodPer100 & { fibre?: number };
   /** False when the source carries no macros at all. */
   macros: boolean;
   /** Review rename: the name is the only editable field. */
@@ -454,10 +462,13 @@ function DetailForm({
     (SLOTS.includes(ctaSlot) ? t('addMenu.addToSlot', { slot: slotLabel(ctaSlot).toLowerCase() }) : slotLabel(ctaSlot));
   const [name, setName] = useState(seed.name);
   const [grams, setGrams] = useState(String(seed.quantityG));
-  const [calories, setCalories] = useState(String(seed.calories));
-  const [protein, setProtein] = useState(String(seed.protein));
-  const [carbs, setCarbs] = useState(String(seed.carbs));
-  const [fat, setFat] = useState(String(seed.fat));
+  // A field's text: empty while the basis does not know the figure.
+  const field = (key: keyof FoodPer100, value: number) =>
+    per100 && !isKnownFigure(per100[key]) ? '' : String(value);
+  const [calories, setCalories] = useState(field('calories', seed.calories));
+  const [protein, setProtein] = useState(field('protein', seed.protein));
+  const [carbs, setCarbs] = useState(field('carbs', seed.carbs));
+  const [fat, setFat] = useState(field('fat', seed.fat));
   // Undefined stays undefined: a food whose source had no fibre figure must not
   // acquire one by being opened.
   const [fibre, setFibre] = useState<number | undefined>(seed.fibre);
@@ -467,6 +478,10 @@ function DetailForm({
   const [entry, setEntry] = useState('');
 
   const num = (v: string, precision = 1) => Math.max(0, Math.round((Number(v) || 0) * precision) / precision);
+
+  // What a field shows; an empty one is an unknown figure.
+  const shown = (v: string, precision: number, format: (known: number) => string) =>
+    figureText(v === '' ? null : num(v, precision), format);
 
   const draft = (): FoodValues => ({
     name: name.trim() || seed.name,
@@ -484,10 +499,11 @@ function DetailForm({
     setGrams(next);
     if (!per100) return;
     const factor = num(next) / 100;
-    setCalories(String(Math.round(per100.calories * factor)));
-    setProtein(String(per100.protein * factor));
-    setCarbs(String(per100.carbs * factor));
-    setFat(String(per100.fat * factor));
+    const scaled = (key: keyof FoodPer100) => (per100[key] ?? 0) * factor;
+    setCalories(field('calories', Math.round(scaled('calories'))));
+    setProtein(field('protein', scaled('protein')));
+    setCarbs(field('carbs', scaled('carbs')));
+    setFat(field('fat', scaled('fat')));
     if (per100.fibre != null) setFibre(per100.fibre * factor);
   };
 
@@ -518,7 +534,7 @@ function DetailForm({
   const kcalRow = (tint: string) => (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: space.sm }}>
       <Text variant="statLarge" color={tint} style={{ letterSpacing: -1 }}>
-        {formatNumber(num(calories))}
+        {shown(calories, 1, formatNumber)}
       </Text>
       <Text variant="callout" color={color.secondaryLabel}>
         {t('dashboard.kcal')}
@@ -629,12 +645,12 @@ function DetailForm({
             {macros ? (
               <View style={{ gap: space.md }}>
                 {[
-                  { label: t('nutrition.protein'), value: num(protein, MACRO_PRECISION), tint: categoryAccent.protein },
-                  { label: t('nutrition.carbs'), value: num(carbs, MACRO_PRECISION), tint: categoryAccent.carbs },
-                  { label: t('nutrition.fat'), value: num(fat, MACRO_PRECISION), tint: categoryAccent.fat },
+                  { label: t('nutrition.protein'), value: shown(protein, MACRO_PRECISION, String), tint: categoryAccent.protein },
+                  { label: t('nutrition.carbs'), value: shown(carbs, MACRO_PRECISION, String), tint: categoryAccent.carbs },
+                  { label: t('nutrition.fat'), value: shown(fat, MACRO_PRECISION, String), tint: categoryAccent.fat },
                   // Fibre only when this food's source carried one — the row is
                   // absent rather than showing a 0 nobody measured.
-                  ...(fibre != null ? [{ label: t('nutrition.fibre'), value: num(String(fibre), MACRO_PRECISION), tint: categoryAccent.fibre }] : []),
+                  ...(fibre != null ? [{ label: t('nutrition.fibre'), value: String(num(String(fibre), MACRO_PRECISION)), tint: categoryAccent.fibre }] : []),
                 ].map(({ label, value, tint }) => (
                   <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
                     <View style={{ width: space.sm, height: space.sm, borderRadius: radius.full, backgroundColor: tint }} />
@@ -666,13 +682,13 @@ function DetailForm({
              are edited on the chip and the readout above. */
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.sm }}>
             {[
-              { key: 'protein' as const, label: t('nutrition.protein'), value: num(protein, MACRO_PRECISION), tint: categoryAccent.protein },
-              { key: 'carbs' as const, label: t('nutrition.carbs'), value: num(carbs, MACRO_PRECISION), tint: categoryAccent.carbs },
-              { key: 'fat' as const, label: t('nutrition.fat'), value: num(fat, MACRO_PRECISION), tint: categoryAccent.fat },
+              { key: 'protein' as const, label: t('nutrition.protein'), value: shown(protein, MACRO_PRECISION, String), tint: categoryAccent.protein },
+              { key: 'carbs' as const, label: t('nutrition.carbs'), value: shown(carbs, MACRO_PRECISION, String), tint: categoryAccent.carbs },
+              { key: 'fat' as const, label: t('nutrition.fat'), value: shown(fat, MACRO_PRECISION, String), tint: categoryAccent.fat },
               // Fibre only when this food's source carried one — the tile is
               // absent rather than showing a 0 nobody measured.
               ...(fibre != null
-                ? [{ key: 'fibre' as const, label: t('nutrition.fibre'), value: num(String(fibre), MACRO_PRECISION), tint: categoryAccent.fibre }]
+                ? [{ key: 'fibre' as const, label: t('nutrition.fibre'), value: String(num(String(fibre), MACRO_PRECISION)), tint: categoryAccent.fibre }]
                 : []),
             ].map(({ key, label, value, tint }) => (
               <Pressable

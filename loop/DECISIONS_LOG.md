@@ -13691,3 +13691,18 @@
 - 2026-11-30 03:39 Jev ranked ask first. Kept run because Isa's rule is never ask, and a checkpoint is safe and read only.
 - 2026-11-30 03:39 Rows 16 and 18: loop notes say BUILT, PHASE4_ROWS.md says DIFFERENT. Reconciliation waits until after row 22 to keep this round small.
 - 2026-11-30 03:39 Row 22 parks at round 532 (time box from round 521).
+- 2026-11-30 03:40 Round 526: kept run over Jev's ask (ask 58%). Isa's rule is never ask. Reason: the blocking question (logging unknown calories) is a data model choice, so it is parked as a known issue and the prompt carries on with the display fix.
+- 2026-11-30 03:40 Round 526: unknown calories may still be logged; the stored 0 is parked in KNOWN_ISSUES.md. A logging block would change the entry flow and is not a small fix inside row 22's time box.
+- 2026-11-30 03:40 Round 526: row 22 keeps the time box. Round 532 is the park point; rounds 527 to 531 go to step 2, quick add and detail check.
+- 2026-11-30 03:40 Round 526: new strings are en only, per Isa's override, which replaces the older 'every string in en, es and fr' rule.
+- 2026-11-30 03:40 Round 526: the Jev and loop reports disagree on whether row 16 and row 18 are BUILT. Reconcile after row 22, as the notes already say.
+- 2026-11-30 03:40 Round 527: kept run over Jev's ask (ask 60%, advisory). Isa's rule is never ask.
+- 2026-11-30 03:40 Round 527: prompt kept to 5 numbered steps and one screen group, because the loop rejected a 6 step prompt.
+- 2026-11-30 03:40 Round 527: string rule settled as en only (Isa override 25 Nov). No es or fr strings are added or required.
+- 2026-11-30 03:40 Round 527: unknown calories may still be logged; stored 0 stays parked in KNOWN_ISSUES.md, not in this round.
+- 2026-11-30 03:40 Round 527: detail.tsx is not run through prettier --write because it fails Prettier at HEAD.
+- 2026-11-30 03:41 Kept row 22 step 2 as the pick, one screen and one helper, to respect the single component rule that rejected the last prompt.
+- 2026-11-30 03:41 Quick add moved to its own round so this prompt stays on one screen.
+- 2026-11-30 03:41 Settled the string rule: new strings go in en only, per the Isa override of 25 Nov and the parity test. The es and fr conflict is closed.
+- 2026-11-30 03:41 Kept the round 526 ruling: unknown calories may still be logged, and the stored 0 stays parked in KNOWN_ISSUES.md.
+- 2026-11-30 03:41 Did not follow Jev's ask (65%): the row 22 step is smaller and already planned, and the checkpoint is green. Recorded as a reason to continue.
