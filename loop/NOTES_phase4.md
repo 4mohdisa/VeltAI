@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 633)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 8 numbered steps, max 3 screens of one kind. Name loop/phase4 in every prompt.
+# Lume Loop Notes: Phase 4 (round 635)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop limit), max 3 screens of one kind. Name loop/phase4 in every prompt.
 
 ## State
 BUILT: 35 of 39. Owner check pending: 20, 26, 27.
 PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
-DIFFERENT: 28, 30 (docs). Row 30 steps 1-3 done (ROUTE_COVERAGE.md; AI limit default 20 in CONFIG.md and AI_COSTS.md). Round 633 follow-up adds scan coverage and UTC day to those two docs. Step 4 next.
-Last full Jest: round 631, 377 suites, 2,550 tests passed. tsc 0 errors.
+DIFFERENT: 28, 30 (docs). Row 30 steps 1-3 done (ROUTE_COVERAGE.md; AI limit 20 in CONFIG.md and AI_COSTS.md). Step 4 in progress (round 635, docs only): ARCHITECTURE, HOSTING_CHECKLIST, DOGFOOD, KNOWN_ISSUES, OWNER_CHECKS order.
+Last full Jest: round 631, 377 suites, 2,550 tests passed. tsc 0 errors (round 634).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -24,8 +24,8 @@ Last full Jest: round 631, 377 suites, 2,550 tests passed. tsc 0 errors.
 - Other: act warnings summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook no signature check; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes backend lacks.
 
 ## Parked (fix only in its row)
-- 30: step 4 open (README, ARCHITECTURE, HOSTING_CHECKLIST, DOGFOOD, KNOWN_ISSUES, OWNER_CHECKS order). Root docs may be missing: check first.
-- 20: null or {} Gemini output accepted; Claude legacy model.
+- 30: step 4 in progress. Root docs may sit in subfolders: check first.
+- 20: null or {} Gemini output accepted; Claude legacy model. Scan cost per call unmeasured; failed scans not counted against cap; stale 'free quota' comments in scan.go; cap can overshoot in parallel.
 - 8: win back copy; cancelled plan opens winback; refunded plans show paywall.
 - 7: trial copy; Restore during purchase; Subscribe during restore.
 - 9: usage sentence; Apple signature unchecked (flag off).
@@ -64,5 +64,6 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 610-614: 401 first save stays in queue; sign out clears queue; queueExpired off by default; 400, 403, 422 not queued.
 - Round 615: feature_rated shipped (names and rating only, opt-in). Round 620: 14a BUILT by time box. Round 621: 6b BUILT.
 - Round 630: Jev suggested stop (53%). Not stopped: exit rule not met.
-- Round 632: row 30 step 3 done as doc fix; code value is the source of truth (default 20).
-- Round 633: follow-up on step 3 to name scan calls and UTC day in CONFIG.md and AI_COSTS.md (one allowed follow-up). Row 30 step 4 next.
+- Round 632-633: row 30 step 3 done; code value is source of truth (default 20).
+- Round 634: step 4 chosen over row 25. Flag handled by one tsc run.
+- Round 635: prompt rejected for 8 steps. Rewritten to 5 steps. Step 4 kept (docs only). Missing docs created at root only if absent everywhere.

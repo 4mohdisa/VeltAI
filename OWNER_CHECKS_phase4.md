@@ -1,46 +1,103 @@
 # Owner checks: Phase 4
 
-Steps only Isa can do. Each says what, where and why.
+Steps only Isa can do, in the order to do them. Each says what, where and why.
 
-## Rows 2c and 2d (Gemini for insights, Australia first)
+## 1. First: approve the Gemini scan model before 1 Dec 2026
 
-- [ ] **AFCD licence.** Open https://foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement
-  in a browser and confirm the points marked "read only as a summary" in
-  `legal/AFCD_LICENCE.md`: commercial use, share-alike for derived data, and
-  the exact attribution. Adjust the FSANZ credit in the Terms if needed
-  (`src/app/legal/terms.tsx` and `web/lib/legal.ts`).
-- [ ] **Load the AFCD into each database you deploy.** The migration only
-  creates the empty `afcd_foods` table; search falls back to Open Food Facts
-  until it is loaded. The importer refuses non-local databases on purpose.
-  Locally:
+- [ ] **The live photo scan fails: Gemini answers 404 to `gemini-2.5-flash`.** It is the default of `LUME_GEMINI_SCAN_MODEL`, which both scan clients read. Google lists it as shut down on 1 Dec 2026 with `gemini-3.5-flash-lite` as the replacement. Approve the replacement model for photo, pipeline and label scans, set `LUME_GEMINI_SCAN_MODEL` to it, then rerun the live test.
 
-  ```sh
-  curl -fLo /tmp/afcd-nutrient-profiles.xlsx \
-    'https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx'
-  cd backend && DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/afcd /tmp/afcd-nutrient-profiles.xlsx
-  ```
+## 2. Apple and RevenueCat
 
-  For the hosted database, decide how you want to load it (for example, export
-  the local table with `pg_dump --data-only -t afcd_foods` and restore it).
-- [ ] **Gemini billing cap.** Set a spend cap on the `GEMINI_API_KEY` in Google
-  AI Studio. It now runs insights, the morning brief and Ask Lume as well as
-  scans. `ANTHROPIC_API_KEY` can be removed unless you switch on
-  `LLM_PROVIDER=claude`.
-- [ ] **Set `LUME_TIMEZONE=Australia/Sydney`** on the server. The app sends its
-  own time zone with every request; this is only the fallback, and it is the
-  zone the background insight sweep uses for meal timing.
-- [ ] **Read `AI_COSTS.md`** and compare it with the first week of real usage in
-  Google AI Studio.
+### Row 3: Sign in with Apple (owner steps)
+
+1. Apple Developer portal, Identifiers: create or confirm the App ID for the `ios.bundleIdentifier` in `app.json`, with the Sign in with Apple capability ticked.
+2. Apple Developer portal, Identifiers: create a Services ID, enable Sign in with Apple on it, and set its website URL to the Clerk return URL shown in step 4.
+3. Apple Developer portal, Keys: create a Sign in with Apple private key and keep the .p8 file in a password manager or folder outside the repo, never in Git, notes or screenshots.
+4. Clerk dashboard, development instance, SSO connections: enable Apple and enter the Services ID, your Team ID, the Key ID and the .p8 key contents there only.
+5. Apple Developer portal, the Services ID from step 2: paste the redirect URL Clerk shows on the Apple connection into its Return URLs.
+6. Clerk dashboard, development instance, allowed redirect URLs: add `lume://sso-callback` (the `scheme` in `app.json` plus the `sso-callback` path that `useSSO` uses).
+7. Test "Continue with Apple" on the sign up screen with the development instance, on a real iPhone and on the Simulator, and confirm a new account and a returning account both sign in.
+
+### Row 9: Apple Retention Messaging (owner steps)
+
+The backend half is built and off by default (`RETENTION_MESSAGING_ENABLED`). Endpoints come from Apple's Retention Messaging API docs, read 27 Nov 2026: upload is `PUT https://api.storekit-sandbox.apple.com/inApps/v1/messaging/message/{messageIdentifier}` (production host `api.storekit.apple.com`), and Apple calls our `POST /api/webhooks/apple/retention` (Get Retention Message).
+
+- [ ] Apple calls the Retention Messaging API a pre-release. Confirm Lume has access in App Store Connect.
+- [ ] Create an App Store Connect API key for the App Store Server API. Set `APPLE_IAP_KEY_ID`, `APPLE_IAP_ISSUER_ID`, `APPLE_IAP_PRIVATE_KEY` and `APPLE_BUNDLE_ID` in `backend/.env` only, then run `go run ./tools/retention` from `backend/` with the flag on (sandbox only).
+- [ ] Set the sandbox real-time URL with Configure Realtime URL and pass Apple's performance test (a reply within 700 ms) before any production use. The webhook does not check Apple's signature yet, because its reply is the same public message id for every caller.
+
+### RevenueCat and StoreKit
+
+- [ ] Row 6 RevenueCat sandbox webhook: in the RevenueCat sandbox project, add a webhook pointing at the local or tunnelled backend URL `/api/webhooks/revenuecat`, set its Authorization header value, and put the same value in REVENUECAT_WEBHOOK_AUTH in backend/.env only (never in the repo); then send a test purchase and confirm GET /api/subscription shows it.
+- [ ] Row 7: set the RevenueCat iOS public key in the environment (EXPO_PUBLIC_REVENUECAT_IOS_KEY, never in the repo) for device and simulator runs; without it the purchases wrapper reports not configured.
+- [ ] Row 7: select `storekit/Lume.storekit` in the Xcode scheme (Edit Scheme, Run, Options, StoreKit Configuration; steps in `storekit/README.md`), because `ios/` is protected.
+
+## 3. Device and simulator checks
+
+### Push (Row 10)
+
+- [ ] On a real iPhone with a development build: allow notifications and confirm the push token is registered, then sign out and confirm it is removed (`src/lib/notifications/pushToken.ts`). Not checked on a device yet.
+
+### Row 11: HealthKit device check (owner check pending)
+
+Only the read only provider interface and the mock provider exist so far (`src/lib/health/types.ts`, `mockProvider.ts`, `index.ts`). Run this once the real provider, the Settings switch and the purpose strings land. It needs a physical iPhone: the Simulator's Health app can't produce real step or active energy samples, and the HealthKit entitlement has to be on the build.
+
+- [ ] **Entitlement.** In the Apple Developer portal, confirm the app ID has HealthKit enabled (the note in `src/lib/health/appleHealth.ts` says it was still in compliance screening), then make a development build with it.
+- [ ] **Seed data.** On the iPhone, open Health > Browse > Activity > Steps > Add Data and add 5,000 steps for today. Do the same for Active Energy (300 kcal today) and Body Measurements > Weight (one entry this week). Record one workout in the Workout app or add one under Browse > Activity > Workouts.
+- [ ] **First ask.** Install the build, sign in, open Settings > Apple Health and turn it on. The system sheet must list only read items (Steps, Active Energy, Weight, Workouts) and no write items. Check that the purpose text in the sheet matches the app's wording.
+- [ ] **Grant all.** Turn every item on and tap Allow. Today's steps and active energy, this week's weight and the workout must show in the app with the values seeded above.
+- [ ] **Deny one.** In the Health app, go to Profile (top right) > Privacy > Apps > Lume and turn Steps off. Return to Lume and pull to refresh: the seeded 5,000 steps (or any older cached value) must no longer show, while the other kinds still show. Decided: reads have no denied state, so the app shows this the same as no step data.
+- [ ] **Deny all at first ask.** Delete the app, reinstall, sign in, turn the switch on and tap Don't Allow. Nothing from Health may show anywhere, and the app must not ask again on its own.
+- [ ] **No writes.** After using the app for a day, open Health > Browse for each kind > Data Sources & Access > Lume: Lume must appear under reading only, with no samples written by Lume.
+- [ ] **Sign out.** Sign out and sign in as a different test account: no Health values from the first account may show until the switch is turned on again.
+
+### App and simulator
+
 - [ ] **Row 2.1 simulator check of the Total gym days tile.** Not run: no existing seed path gives a user more than 200 distinct gym dates (`backend/tools/seed` tops out at 59 for `seed_long_streak`, `backend/scripts/seed_local.sql` has 2). Seed users also have seed_ Clerk ids, so the E2E_EMAIL account cannot sign in as one. Decide whether to add 250 or more gym dates for the E2E account in a seed path, then rerun the check.
-- [ ] **Row 2.3 es and fr range separator.** `dashboard.rangeSeparator` is " – " in en, es and fr (week screen date range). Decide whether es and fr should use another form, for example "al" or "au".
-- [ ] **Row 12a App Store privacy label.** Answer the App Store Connect privacy questions to match `app.json` `ios.privacyManifests` and `PRIVACY_DATA.md`: product interaction (linked, analytics), other diagnostic data (linked, app functionality and analytics), crash data (not linked), customer support, photos, health, fitness and other user content (linked, app functionality), no tracking. Account data (email and name through Clerk, user ID) is not in `PRIVACY_DATA.md` or the manifest yet; decide how to declare it.
-- [ ] **Row 12a es and fr camera prompt.** Review `src/lib/i18n/infoPlist/es.json` and `fr.json`. They translate the camera plugin text, which is the prompt iOS shows. `app.json` also has a longer `infoPlist.NSCameraUsageDescription` that the plugin text overrides; decide which wording to keep (removing one needs `src/__tests__/productName.test.ts` changed).
-- [ ] Push loop/phase4 and confirm the CI workflow runs green on GitHub (Isa only).
-- [ ] **Row 2b es and fr session expired message.** Review `onboarding.sessionExpired` in `src/lib/i18n/locales/es.json` ("Tu sesión ha caducado. Vuelve a iniciar sesión para terminar la configuración.") and `fr.json` ("Votre session a expiré. Reconnectez-vous pour terminer la configuration."). Both are the agent's own translation; the message shows on the signup status check and the onboarding paywall when the session has expired.
 - [ ] **Row 2b step 1e launch gate 401 route needs a simulator check.** On launch, a signed-in user whose onboarding status check returns 401 is now sent to `/onboarding/signup?mode=signin` with the session expired message (`src/app/index.tsx`). Check it on the simulator: Clerk may still report an active session until it is cleared, so signing in again there may fail or loop.
 - [ ] **Row 2b onboarding answers survive an expired session (simulator check).** Mid-onboarding, let the Clerk session expire or revoke it in the Clerk development dashboard, then confirm on the simulator that the app opens sign-in with the session expired message and that, after signing in again, the onboarding answers and saved step are still there. A deliberate sign-out from Profile should still clear everything.
 - [ ] Simulator: confirm signup 401 ends the session and keeps onboarding answers after a real Clerk expiry.
 - [ ] Simulator: confirm the paywall 401 route (onboarding submit with an expired session) ends the Clerk session, keeps the onboarding answers and opens sign-in with the session expired message.
+- [ ] Confirm English grams from 1,000 up now show a separator (for example 1,234 g, formatGrams and formatMacro in src/lib/formatting.ts); below 1,000 English is unchanged.
+- [ ] Row 6b launch check for returning users: a user whose device already finished onboarding now waits for GET /api/onboarding on every app launch (a spinner until it answers), so a refused plan opens the paywall instead of the tabs. Offline, the app still opens the tabs. Confirm this launch wait is acceptable on a real device and a slow connection.
+- [ ] Row 2b: run the sign up and onboarding Maestro flow, shared with Row 23.
+- [ ] Row 8 simulator flow, `.maestro/row8_subscription_states.yaml` (written, not run):
+  1. Install Maestro: `curl -fsSL "https://get.maestro.mobile.dev" | bash` (it is not installed on this Mac).
+  2. Sign in by hand on the iPhone 17 Pro (iOS 26.5) simulator with the E2E test account. Sign in is a one-time email code, so the flow cannot enter it; an E2E address with `+clerk_test` in it would let a flow use Clerk's development test code.
+  3. Point the local backend at `lume_test_local` or `lume_local`. The running backend uses the database `lume` on 127.0.0.1:55432, which is not one of those names, so no state was set this round.
+  4. Before each run, set the test user's row in that local database only, then run the flow with the matching `-e STATE=`:
+     - expired: `UPDATE subscriptions SET status = 'expired', expires_at = now() - interval '1 day' WHERE user_id = '<clerk user id>';`
+     - cancelled: `UPDATE subscriptions SET status = 'cancelled', expires_at = now() + interval '7 days' WHERE user_id = '<clerk user id>';`
+     - past_due: `UPDATE subscriptions SET status = 'past_due', expires_at = now() + interval '7 days' WHERE user_id = '<clerk user id>';`
+  5. Screenshots land in /tmp/lume_r23/.
+- [ ] Install Maestro (not on this Mac): `curl -fsSL "https://get.maestro.mobile.dev" | bash`
+- [ ] Sign in by hand on the simulator (E2E_EMAIL and E2E_PASSWORD are set, but sign in is a one-time email code), run `.maestro/row23_tabs.yaml`, then log one food and screenshot the feedback chip to /tmp/lume_r536.
+- [ ] Row 27 2 hour run (needs Maestro, see Row 23, and a simulator sign in): open the app, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>`, start `.maestro/row27_soak.yaml` (command in its header), and keep its output outside the repo.
+- Offline direct open of a gym workout cannot save until reconnect, and closing the app loses it. Save anyway on the already-logged sheet is kept as a confirm (decision 604).
+
+## 4. Store metadata
+
+- [ ] **Row 12a App Store privacy label.** Answer the App Store Connect privacy questions to match `app.json` `ios.privacyManifests` and `PRIVACY_DATA.md`: product interaction (linked, analytics), other diagnostic data (linked, app functionality and analytics), crash data (not linked), customer support, photos, health, fitness and other user content (linked, app functionality), no tracking. Account data (email and name through Clerk, user ID) is not in `PRIVACY_DATA.md` or the manifest yet; decide how to declare it.
+- [ ] **Row 12a account data on the App Store privacy label.** In App Store Connect > App Privacy > Data Types, add Contact Info > Email Address, Contact Info > Name and Identifiers > User ID. For each one answer: used for App Functionality only; linked to the user's identity: yes; used for tracking: no. This matches `PRIVACY_DATA.md` (Account data) and `app.json` `ios.privacyManifests`.
+- [ ] Row 30: set the monthly and annual prices in App Store Connect, each with a 7 day free trial. The repo holds no real price (those in `storekit/Lume.storekit` are test values), so `CONFIG.md` says 'set in App Store Connect'.
+- [ ] Age rating, the review demo account and the store URLs: set in App Store Connect (drafts in `APP_STORE_METADATA.md`).
+
+## 5. Copy approvals
+
+### English
+
+- [ ] Row 5 consent copy: the Who receives it text names the insight summary for Anthropic; the brief also names questions. Isa decides the wording and the consent version (none is stored yet; profiles.ai_consent_at holds only the date).
+- [ ] Row 5: approve or change the 'Who receives it' consent wording (current text: Google Gemini for photo scans and for insights; Anthropic receives the insight summary only if the backup AI provider is switched on).
+- [ ] Row 2b: sign off the dead end 7 copy (the paywall plans unavailable message).
+- [ ] Approve the two messages in `backend/internal/retention/apple.go` (keep_progress, keep_insights). They are English only; es and fr text is still to come.
+- [ ] Row 10a notification defaults: approve or change breakfast 08:00, lunch 12:30, snacks 15:30, dinner 18:30, workout 17:00, streak at risk 20:00, weekly summary Sunday 18:00, promotional Saturday 11:00 (only after opt in) and quiet hours 22:00 to 07:00 (src/lib/notifications/schedule.ts and types.ts), and say whether workout reminders should follow the training days chosen in onboarding.
+- [ ] **Terms say there is a free tier; the app has none.** `legal.terms.sections.freeTier` in en.json describes a free tier, but the paywall saves onboarding only with a trial or plan (`src/app/onboarding/paywall.tsx:6`). Decide which is true and have the Terms wording changed with the legal review.
+- [ ] Approve the win back, leaving and Summary gym error copy, and the web legal and FAQ wording.
+
+### es and fr (the app is English only at launch)
+
+- [ ] **Row 2.3 es and fr range separator.** `dashboard.rangeSeparator` is " – " in en, es and fr (week screen date range). Decide whether es and fr should use another form, for example "al" or "au".
+- [ ] **Row 12a es and fr camera prompt.** Review `src/lib/i18n/infoPlist/es.json` and `fr.json`. They translate the camera plugin text, which is the prompt iOS shows. `app.json` also has a longer `infoPlist.NSCameraUsageDescription` that the plugin text overrides; decide which wording to keep (removing one needs `src/__tests__/productName.test.ts` changed).
 - [ ] Review R217 es and fr wording for onboarding.preview (title, createAccount, trialNote, the 8 cuisine lines, targets, portions, halal) in src/lib/i18n/locales/es.json and fr.json. All are agent translations.
 - [ ] Review R219 es and fr wording for onboarding.done in src/lib/i18n/locales/es.json and fr.json: title es 'Todo listo', fr 'Tout est prêt'; welcomeToast es '¡Te damos la bienvenida a Lume!', fr 'Bienvenue sur Lume !'. All are agent translations.
 - [ ] Row 2b paywall es and fr wording needs review: keys under onboarding.paywall in src/lib/i18n/locales/es.json and fr.json (17 keys, including features.*, trialNote, plansUnavailable, storeError, submitFailed, restore, restoring, noSubscription).
@@ -74,76 +131,62 @@ Steps only Isa can do. Each says what, where and why.
 - [ ] es and fr wording needs review: dashboard.energyTarget in src/lib/i18n/locales/es.json and fr.json (agent translation).
 - [ ] es and fr wording needs review: scanCards.noBreakdown in src/lib/i18n/locales/es.json and fr.json (agent translation).
 - [ ] es and fr wording needs review: the Terms health disclaimer legal.terms.healthDisclaimer in src/lib/i18n/locales/es.json and fr.json (agent translation, legal text).
-- [ ] Confirm English grams from 1,000 up now show a separator (for example 1,234 g, formatGrams and formatMacro in src/lib/formatting.ts); below 1,000 English is unchanged.
 - [ ] es and fr wording needs review: barcodeScan.lookupFailedTitle, lookupFailedReason and lookupFailedHint in src/lib/i18n/locales/es.json and fr.json (agent translation, barcode network error).
 - [ ] es and fr wording needs review: calendar.loadFailedTitle and calendar.loadFailedMessage in src/lib/i18n/locales/es.json and fr.json (agent translation, calendar error state).
 - [ ] es and fr wording needs review: food.loggedDaysFailed in src/lib/i18n/locales/es.json and fr.json (agent translation, Food tab logged-days notice).
+- [ ] Row 2b: write the es and fr text for onboarding.measurements.heightRangeIn and onboarding.targets.caloriesRange (English only for now).
 
-## Row 3: Sign in with Apple (owner steps)
+## 6. Deploy the backend before the app
 
-1. Apple Developer portal, Identifiers: create or confirm the App ID for the `ios.bundleIdentifier` in `app.json`, with the Sign in with Apple capability ticked.
-2. Apple Developer portal, Identifiers: create a Services ID, enable Sign in with Apple on it, and set its website URL to the Clerk return URL shown in step 4.
-3. Apple Developer portal, Keys: create a Sign in with Apple private key and keep the .p8 file in a password manager or folder outside the repo, never in Git, notes or screenshots.
-4. Clerk dashboard, development instance, SSO connections: enable Apple and enter the Services ID, your Team ID, the Key ID and the .p8 key contents there only.
-5. Apple Developer portal, the Services ID from step 2: paste the redirect URL Clerk shows on the Apple connection into its Return URLs.
-6. Clerk dashboard, development instance, allowed redirect URLs: add `lume://sso-callback` (the `scheme` in `app.json` plus the `sso-callback` path that `useSSO` uses).
-7. Test "Continue with Apple" on the sign up screen with the development instance, on a real iPhone and on the Simulator, and confirm a new account and a returning account both sign in.
+- [ ] **Deploy the backend before any app release.** Analytics rejects a whole batch that holds an event name the server does not know. The order is in `HOSTING_CHECKLIST.md`.
+- [ ] **AFCD licence.** Open https://foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement
+  in a browser and confirm the points marked "read only as a summary" in
+  `legal/AFCD_LICENCE.md`: commercial use, share-alike for derived data, and
+  the exact attribution. Adjust the FSANZ credit in the Terms if needed
+  (`src/app/legal/terms.tsx` and `web/lib/legal.ts`).
+- [ ] **Load the AFCD into each database you deploy.** The migration only
+  creates the empty `afcd_foods` table; search falls back to Open Food Facts
+  until it is loaded. The importer refuses non-local databases on purpose.
+  Locally:
 
-- Row 4, delete account screen: its text cannot move into en.json while English-only rounds forbid es and fr edits, because localeParity.test.ts fails on any en key that es and fr lack. Choose: allow es and fr keys for it, or let the parity test accept en-only keys.
-- [ ] Row 2b plan-ready summary screen: decide whether to add a summary of the answers between targets and paywall (src/app/onboarding). The row stays PARTIAL until you choose.
+  ```sh
+  curl -fLo /tmp/afcd-nutrient-profiles.xlsx \
+    'https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx'
+  cd backend && DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/afcd /tmp/afcd-nutrient-profiles.xlsx
+  ```
+
+  For the hosted database, decide how you want to load it (for example, export
+  the local table with `pg_dump --data-only -t afcd_foods` and restore it).
+- [ ] **Gemini billing cap.** Set a spend cap on the `GEMINI_API_KEY` in Google
+  AI Studio. It now runs insights, the morning brief and Ask Lume as well as
+  scans. `ANTHROPIC_API_KEY` can be removed unless you switch on
+  `LLM_PROVIDER=claude`.
+- [ ] **Set `LUME_TIMEZONE=Australia/Sydney`** on the server. The app sends its
+  own time zone with every request; this is only the fallback, and it is the
+  zone the background insight sweep uses for meal timing.
+- [ ] **Read `AI_COSTS.md`** and compare it with the first week of real usage in
+  Google AI Studio.
+- [ ] Push loop/phase4 and confirm the CI workflow runs green on GitHub (Isa only).
+- [ ] **Pin the Go patch version.** In `backend/Dockerfile`, pin `golang:1.26.11-bookworm` or later at the next deploy, and rerun govulncheck on the image. `backend/go.mod` now needs Go 1.26.11, so a build on an older cached `golang:1.26-bookworm` image can fail.
+- [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` to hosted Supabase before deploying the backend.** The deploy order matters: without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
+- [ ] **Apply `supabase/migrations/20261201000001_food_logs_user_food_name_idx.sql` to hosted Supabase at a quiet time.** It adds one index and blocks food log writes while it builds. The backend works with or without it.
+- [ ] **Choose the hosted pool size.** The server now defaults to 10 connections unless `LUME_DB_MAX_CONNS` or `pool_max_conns` says otherwise. Keep the total across instances below the database's connection limit.
+- [ ] Row 30: in hosting, rename any variable that still has the old product prefix to `LUME_*` (old names still work, with a warning) and remove the old daily free scans variable (nothing reads it); in production Clerk, allow the `lume://` scheme, not `veltai://`.
+
+## 7. Decisions that block no step above
+
+- [ ] Decide whether unsent saves are kept or cleared after an expired session.
+- [ ] Row 2b plan-ready summary screen: decide whether to add a summary of the answers between targets and paywall (src/app/onboarding). The notes disagree on whether it was approved.
 - [ ] Row 5a consent version: consent is stored as a timestamp only (profiles.ai_consent_at). Decide whether to add a consent version so a changed disclosure asks everyone again. If yes, choose what happens to users who consented before versions existed: keep their consent or ask again.
 - [ ] Row 5a consent read error: when the database cannot read a user's AI consent, every AI route (POST /api/scan, /api/scan/pipeline, /api/scan/label, /api/ai/brain/rebuild, /api/ai/query and GET /api/ai/morning-brief) refuses with 500 "failed to check AI consent". A 403 ai_consent_required would show a user who already agreed the consent screen again during a database hiccup, so it stays 500. If you want 403, it is a one line change in requireScanConsent (backend/internal/scan/scan.go) plus one test row in TestRequireScanConsent, and the same change in requireAIConsent (backend/internal/ai/ai.go).
-- [ ] Row 6 RevenueCat sandbox webhook: in the RevenueCat sandbox project, add a webhook pointing at the local or tunnelled backend URL `/api/webhooks/revenuecat`, set its Authorization header value, and put the same value in REVENUECAT_WEBHOOK_AUTH in backend/.env only (never in the repo); then send a test purchase and confirm GET /api/subscription shows it.
-- [ ] Row 6b launch check for returning users: a user whose device already finished onboarding now waits for GET /api/onboarding on every app launch (a spinner until it answers), so a refused plan opens the paywall instead of the tabs. Offline, the app still opens the tabs. Confirm this launch wait is acceptable on a real device and a slow connection.
-- [ ] Row 5 consent copy: the Who receives it text names the insight summary for Anthropic; the brief also names questions. Isa decides the wording and the consent version (none is stored yet; profiles.ai_consent_at holds only the date).
-- [ ] Row 5: approve or change the 'Who receives it' consent wording (current text: Google Gemini for photo scans and for insights; Anthropic receives the insight summary only if the backup AI provider is switched on).
-- [ ] Row 5: decide whether the consent screen needs a version number (none is stored today; profiles.ai_consent_at holds only the date).
-- [ ] Row 5: decide whether a consent read error returns 500 or 403 (current: 500).
-- [ ] Row 2b: write the es and fr text for onboarding.measurements.heightRangeIn and onboarding.targets.caloriesRange (English only for now).
 - [ ] Row 2b: decide whether target weight stays required on measurements for the lose and muscle goals.
-- [ ] Row 2b: sign off the dead end 7 copy (the paywall plans unavailable message).
-- [ ] Row 2b: decide on the plan-ready summary screen between targets and paywall.
-- [ ] Row 2b: run the sign up and onboarding Maestro flow, shared with Row 23.
-- [ ] Row 7: set the RevenueCat iOS public key in the environment (EXPO_PUBLIC_REVENUECAT_IOS_KEY, never in the repo) for device and simulator runs; without it the purchases wrapper reports not configured.
-- [ ] Row 7: a StoreKit configuration file is needed later so Simulator purchases can run (step 7b or later).
-- [ ] Row 7: select `storekit/Lume.storekit` in the Xcode scheme (Edit Scheme, Run, Options, StoreKit Configuration; steps in `storekit/README.md`), because `ios/` is protected.
-- [ ] Row 8 simulator flow, `.maestro/row8_subscription_states.yaml` (written, not run):
-  1. Install Maestro: `curl -fsSL "https://get.maestro.mobile.dev" | bash` (it is not installed on this Mac).
-  2. Sign in by hand on the iPhone 17 Pro (iOS 26.5) simulator with the E2E test account. Sign in is a one-time email code, so the flow cannot enter it; an E2E address with `+clerk_test` in it would let a flow use Clerk's development test code.
-  3. Point the local backend at `lume_test_local` or `lume_local`. The running backend uses the database `lume` on 127.0.0.1:55432, which is not one of those names, so no state was set this round.
-  4. Before each run, set the test user's row in that local database only, then run the flow with the matching `-e STATE=`:
-     - expired: `UPDATE subscriptions SET status = 'expired', expires_at = now() - interval '1 day' WHERE user_id = '<clerk user id>';`
-     - cancelled: `UPDATE subscriptions SET status = 'cancelled', expires_at = now() + interval '7 days' WHERE user_id = '<clerk user id>';`
-     - past_due: `UPDATE subscriptions SET status = 'past_due', expires_at = now() + interval '7 days' WHERE user_id = '<clerk user id>';`
-  5. Screenshots land in /tmp/lume_r23/.
-
-## Row 9: Apple Retention Messaging (owner steps)
-
-The backend half is built and off by default (`RETENTION_MESSAGING_ENABLED`). Endpoints come from Apple's Retention Messaging API docs, read 27 Nov 2026: upload is `PUT https://api.storekit-sandbox.apple.com/inApps/v1/messaging/message/{messageIdentifier}` (production host `api.storekit.apple.com`), and Apple calls our `POST /api/webhooks/apple/retention` (Get Retention Message).
-
-- [ ] Apple calls the Retention Messaging API a pre-release. Confirm Lume has access in App Store Connect.
-- [ ] Create an App Store Connect API key for the App Store Server API. Set `APPLE_IAP_KEY_ID`, `APPLE_IAP_ISSUER_ID`, `APPLE_IAP_PRIVATE_KEY` and `APPLE_BUNDLE_ID` in `backend/.env` only, then run `go run ./tools/retention` from `backend/` with the flag on (sandbox only).
-- [ ] Approve the two messages in `backend/internal/retention/apple.go` (keep_progress, keep_insights). They are English only; es and fr text is still to come.
-- [ ] Set the sandbox real-time URL with Configure Realtime URL and pass Apple's performance test (a reply within 700 ms) before any production use. The webhook does not check Apple's signature yet, because its reply is the same public message id for every caller.
-- [ ] Row 10a notification defaults: approve or change breakfast 08:00, lunch 12:30, snacks 15:30, dinner 18:30, workout 17:00, streak at risk 20:00, weekly summary Sunday 18:00, promotional Saturday 11:00 (only after opt in) and quiet hours 22:00 to 07:00 (src/lib/notifications/schedule.ts and types.ts), and say whether workout reminders should follow the training days chosen in onboarding.
-
-## Row 11: HealthKit device check (owner check pending)
-
-Only the read only provider interface and the mock provider exist so far (`src/lib/health/types.ts`, `mockProvider.ts`, `index.ts`). Run this once the real provider, the Settings switch and the purpose strings land. It needs a physical iPhone: the Simulator's Health app can't produce real step or active energy samples, and the HealthKit entitlement has to be on the build.
-
-- [ ] **Entitlement.** In the Apple Developer portal, confirm the app ID has HealthKit enabled (the note in `src/lib/health/appleHealth.ts` says it was still in compliance screening), then make a development build with it.
-- [ ] **Seed data.** On the iPhone, open Health > Browse > Activity > Steps > Add Data and add 5,000 steps for today. Do the same for Active Energy (300 kcal today) and Body Measurements > Weight (one entry this week). Record one workout in the Workout app or add one under Browse > Activity > Workouts.
-- [ ] **First ask.** Install the build, sign in, open Settings > Apple Health and turn it on. The system sheet must list only read items (Steps, Active Energy, Weight, Workouts) and no write items. Check that the purpose text in the sheet matches the app's wording.
-- [ ] **Grant all.** Turn every item on and tap Allow. Today's steps and active energy, this week's weight and the workout must show in the app with the values seeded above.
-- [ ] **Deny one.** In the Health app, go to Profile (top right) > Privacy > Apps > Lume and turn Steps off. Return to Lume and pull to refresh: the seeded 5,000 steps (or any older cached value) must no longer show, while the other kinds still show. Decided: reads have no denied state, so the app shows this the same as no step data.
-- [ ] **Deny all at first ask.** Delete the app, reinstall, sign in, turn the switch on and tap Don't Allow. Nothing from Health may show anywhere, and the app must not ask again on its own.
-- [ ] **No writes.** After using the app for a day, open Health > Browse for each kind > Data Sources & Access > Lume: Lume must appear under reading only, with no samples written by Lume.
-- [ ] **Sign out.** Sign out and sign in as a different test account: no Health values from the first account may show until the switch is turned on again.
-- [ ] **Row 12a account data on the App Store privacy label.** In App Store Connect > App Privacy > Data Types, add Contact Info > Email Address, Contact Info > Name and Identifiers > User ID. For each one answer: used for App Functionality only; linked to the user's identity: yes; used for tracking: no. This matches `PRIVACY_DATA.md` (Account data) and `app.json` `ios.privacyManifests`.
-
-## Row 15: backend coverage scope (owner check pending)
-
 - [ ] **Scope ruling for the 70 percent target.** Every in-app `internal/` package is at 70 percent or more with all tests counted (`BACKEND_COVERAGE.md`). Decide whether `cmd/server` (7.6%), `scripts` (2.5%), `tools/afcd` (0.0%), `tools/retention` (0.0%), `tools/seed` (21.5%) and `internal/db` (0.0%) must also reach 70 percent, or are out of scope.
+- [ ] **NUL byte answers 500.** A string input holding a NUL byte gets a 500 on 103 routes and fields (nothing is written). Approve one shared guard that answers 400 for a NUL in the path, the query, `httpx.Decode` and the debug report and scan pipeline decoders (SECURITY_TEST_REPORT.md Part B).
+- [ ] **Outbound clients follow redirects to other hosts.** None sets `CheckRedirect`, so an upstream redirect would carry the USDA key and the Gemini and Claude key headers to another host. Approve a redirect guard that refuses other hosts on every outbound client (SECURITY_TEST_REPORT.md Part C).
+- [ ] **`LUME_TEST_ANTHROPIC_API_KEY` is not set**, so the live Anthropic insights test is parked. Set a capped test key in the environment, then from `backend/` run `LUME_TEST_LIVE_AI=1 go test -count=1 -v -run TestLive ./tests/ai_live`.
+- [ ] **Live USDA and Open Food Facts calls (owner check pending).** Needs `USDA_API_KEY` in the environment and a daily call budget; the tests use fixtures only, so no live answer has been checked.
+- [ ] Row 26: notification settings (all on, all off, quiet hours) are device only. Isa to rule on server storage (table, API, sync).
+- [ ] **Withdrawn and never answered AI consent are both `profiles.ai_consent_at` NULL.** Seeded withdrawn users differ only by `updated_at` later than `created_at`, which any profile edit also causes. Decide whether a withdrawal must be recorded.
 
 ## Post launch UI
 
@@ -157,54 +200,3 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 - [ ] A per-muscle drill-down on the Muscles screen once per-muscle data exists.
 - [ ] Post launch UI item (Fix 24): drop the onboarding training-days step, which nothing reads; needs your ruling.
 - [ ] Post launch UI item (Fix 25): remove the Profile rows repeated in Privacy and Subscription and keep one feedback path; needs your ruling.
-
-## Row 14b: owner decision
-
-- [ ] **Terms say there is a free tier; the app has none.** `legal.terms.sections.freeTier` in en.json describes a free tier, but the paywall saves onboarding only with a trial or plan (`src/app/onboarding/paywall.tsx:6`). Decide which is true and have the Terms wording changed with the legal review.
-
-## Row 18b: owner decision
-
-- [ ] **NUL byte answers 500.** A string input holding a NUL byte gets a 500 on 103 routes and fields (nothing is written). Approve one shared guard that answers 400 for a NUL in the path, the query, `httpx.Decode` and the debug report and scan pipeline decoders (SECURITY_TEST_REPORT.md Part B).
-- [ ] **Outbound clients follow redirects to other hosts.** None sets `CheckRedirect`, so an upstream redirect would carry the USDA key and the Gemini and Claude key headers to another host. Approve a redirect guard that refuses other hosts on every outbound client (SECURITY_TEST_REPORT.md Part C).
-
-## Row 18c: next deploy
-
-- [ ] **Pin the Go patch version.** In `backend/Dockerfile`, pin `golang:1.26.11-bookworm` or later at the next deploy, and rerun govulncheck on the image. `backend/go.mod` now needs Go 1.26.11, so a build on an older cached `golang:1.26-bookworm` image can fail.
-
-## Row 14a: next deploy
-
-- [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` to hosted Supabase before deploying the backend.** The deploy order matters: without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
-
-## Row 19: next deploy
-
-- [ ] **Apply `supabase/migrations/20261201000001_food_logs_user_food_name_idx.sql` to hosted Supabase at a quiet time.** It adds one index and blocks food log writes while it builds. The backend works with or without it.
-- [ ] **Choose the hosted pool size.** The server now defaults to 10 connections unless `LUME_DB_MAX_CONNS` or `pool_max_conns` says otherwise. Keep the total across instances below the database's connection limit.
-
-## Row 20: AI contract tests
-
-- [ ] **`LUME_TEST_ANTHROPIC_API_KEY` is not set**, so the live Anthropic insights test is parked. Set a capped test key in the environment, then from `backend/` run `LUME_TEST_LIVE_AI=1 go test -count=1 -v -run TestLive ./tests/ai_live`.
-- [ ] **The live photo scan fails: Gemini answers 404 to `gemini-2.5-flash`.** It is the default of `LUME_GEMINI_SCAN_MODEL`, which both scan clients read. Google lists it as shut down on 1 Dec 2026 with `gemini-3.5-flash-lite` as the replacement. Approve the replacement model for photo, pipeline and label scans, set `LUME_GEMINI_SCAN_MODEL` to it, then rerun the live test.
-
-## Row 21: food data API tests
-
-- [ ] **Live USDA and Open Food Facts calls (owner check pending).** Needs `USDA_API_KEY` in the environment and a daily call budget; the tests use fixtures only, so no live answer has been checked.
-
-## Row 23: Maestro end to end (step 1)
-
-- [ ] Install Maestro (not on this Mac): `curl -fsSL "https://get.maestro.mobile.dev" | bash`
-- [ ] Sign in by hand on the simulator (E2E_EMAIL and E2E_PASSWORD are set, but sign in is a one-time email code), run `.maestro/row23_tabs.yaml`, then log one food and screenshot the feedback chip to /tmp/lume_r536.
-
-## Row 26: seed data
-
-- [ ] Row 26: notification settings (all on, all off, quiet hours) are device only. Isa to rule on server storage (table, API, sync).
-- [ ] **Withdrawn and never answered AI consent are both `profiles.ai_consent_at` NULL.** Seeded withdrawn users differ only by `updated_at` later than `created_at`, which any profile edit also causes. Decide whether a withdrawal must be recorded.
-
-## Row 27: memory soak
-
-- [ ] Row 27 2 hour run (needs Maestro, see Row 23, and a simulator sign in): open the app, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>`, start `.maestro/row27_soak.yaml` (command in its header), and keep its output outside the repo.
-
-## Row 30: docs and handover
-
-- [ ] Row 30: set the monthly and annual prices in App Store Connect, each with a 7 day free trial. The repo holds no real price (those in `storekit/Lume.storekit` are test values), so `CONFIG.md` says 'set in App Store Connect'.
-- [ ] Row 30: in hosting, rename any `LUMO_*` variable to `LUME_*` (old names still work, with a warning) and remove `LUMO_FREE_SCANS_PER_DAY` (nothing reads it); in production Clerk, allow the `lume://` scheme, not `veltai://`.
-- Offline direct open of a gym workout cannot save until reconnect, and closing the app loses it. Save anyway on the already-logged sheet is kept as a confirm (decision 604).

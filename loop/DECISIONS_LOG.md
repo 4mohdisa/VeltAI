@@ -14161,3 +14161,10 @@
 - 2026-11-30 06:24 Round 633: fixed the CONFIG.md and AI_COSTS.md scan gap the report spotted, because it sits inside Row 30 step 3 and is a doc accuracy fix, not a new task.
 - 2026-11-30 06:24 Round 633: Row 30 step 4 comes next, not row 25, to keep the docs step moving. Row 25 items stay open in its row.
 - 2026-11-30 06:24 Round 633: Jev (run 87%) agrees with run. No override.
+- 2026-11-30 06:25 Chose row 30 step 4 (docs) over row 25 queue fixes: finishes the last open docs step with low risk, and Jev's 70% run signal agrees.
+- 2026-11-30 06:25 Kept the loop's flag (type check or tests not run) in mind: this round runs tsc once; Jest is not run because the round is docs only. Not a second closing check round.
+- 2026-11-30 06:25 Step-3 follow-up used (round 633). Step 4 is a new task, so it gets a fresh allowance.
+- 2026-11-30 06:25 Scan cost unmeasured and the over-limit scan comments are stale: parked, not in row 30 scope.
+- 2026-11-30 06:26 Round 635: the loop rejected the previous prompt for having 8 steps (loop limit 5). Rewrote the prompt with 5 steps, which also meets the loop limit.
+- 2026-11-30 06:26 Round 635: kept Row 30 step 4 (docs only, low risk). Jev ranked run at 84%, so no second look needed.
+- 2026-11-30 06:26 Round 635: docs task moves files only if they are missing everywhere. Existing subfolder copies are updated in place, to avoid breaking links.
