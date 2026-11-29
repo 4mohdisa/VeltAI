@@ -14219,3 +14219,12 @@
 - 2026-11-30 06:45 Loop rejected the last prompt (8 steps, max 5, two screens). Rewrote it as one fix with 5 steps. Same task, so it is not a flagged follow-up.
 - 2026-11-30 06:45 Kept the scan confirm version task first: it was in progress and closes the last unversioned first edit (rounds 646 to 648 pattern).
 - 2026-11-30 06:45 Used no simulator run and no full suite: row 23 covers the simulator, and checkpoint suites are due later.
+- 2026-11-30 06:47 Chose the data loss candidate over the midnight redraw in the old Next line, because losing a user's edit on the server outranks a display bug.
+- 2026-11-30 06:47 Not a flagged follow-up: the previous round was a completed round with a clean report, so the one follow-up rule does not apply.
+- 2026-11-30 06:47 Scope limited to one fix with one backend test and one app test, to keep the round within the time box.
+- 2026-11-30 06:48 Round 651: chose the lost-reply data loss over the open edit sheet, because data loss outranks display bugs (same rule as round 650). Round 650 report left it unfixed.
+- 2026-11-30 06:48 Loop rejection fixed: the prompt now states the loop/phase4 only rule first, forbids branch and git changes, and keeps the report format.
+- 2026-11-30 06:48 Rewrote the rejected round-651 prompt to 5 numbered steps and kept it to one task: checkpoint run with no file changes, as the loop note asked.
+- 2026-11-30 06:48 Chose the checkpoint over the open row 31 items because the loop note makes it the only permitted task this round.
+- 2026-11-30 06:48 Kept the open row 31 items in order for the next round: lost confirm reply then edit first, then the open edit sheet, then midnight redraw.
+- 2026-11-30 06:48 Did not treat the Jev suggestion to run or ask as a reason to change the task; the loop note sets the task directly.
