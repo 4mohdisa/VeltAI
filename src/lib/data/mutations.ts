@@ -429,9 +429,10 @@ const sendDelete = async (id: string): Promise<void> => {
   }
 };
 
-/** Delete a server row. One that got no answer is queued, and stays out of the log;
- *  one the server refuses comes back on the next refresh. */
-const deleteServerFood = async (id: string, day?: string): Promise<void> => {
+/** Delete a server row, once. One that got no answer is queued, and stays out of the
+ *  log; one the server refuses comes back on the next refresh. */
+export const deleteServerFood = async (id: string, day?: string): Promise<void> => {
+  if (food().deletedIds[id]) return;
   markDeleted(id, true);
   try {
     await sendDelete(id);

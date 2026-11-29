@@ -4,8 +4,8 @@
 // mock resolution is the offline experience (capture-first UX keeps working).
 import { api, ApiError, type FoodLog } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, supersedeFoodEdits } from './mutations';
-import { barcodeProductFromApi, isServerId, SLOTS } from './mappers';
+import { deleteFoodItem, deleteServerFood, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, supersedeFoodEdits } from './mutations';
+import { barcodeProductFromApi, SLOTS } from './mappers';
 import { findFoodItem, selectedFoodDate, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
 import { aiDetectedItems, type DetectedItem } from '@/lib/mock/ai';
@@ -526,14 +526,14 @@ export function saveScannedItem(itemId: string): void {
  *  estimate the user explicitly rejected resurrected as a review card on the
  *  next refresh — and, once 'ready', sat in the log forever. */
 export function discardScannedItem(itemId: string): void {
-  const item = findFoodItem(itemId)?.item;
+  const found = findFoodItem(itemId);
+  const item = found?.item;
   stopPoller(itemId); // cancel an in-flight poll if discarded mid-analysis
   scanEstimates.delete(itemId);
   track('scan_discarded', { entry: scanEntryOf(itemId) });
   scanEntries.delete(itemId);
-  const serverRow = item?.serverLogId ?? (item && isServerId(item.id) ? item.id : undefined);
-  if (serverRow) {
-    api.foodLogs.delete(serverRow).catch(warn('discard: server row delete failed'));
+  if (item?.serverLogId) {
+    deleteServerFood(item.serverLogId, found?.day).catch(warn('discard: server row delete failed'));
   }
   if (item?.scanSessionId) {
     api.scan
@@ -557,7 +557,7 @@ export function discardScannedItem(itemId: string): void {
       })
       .catch(warn('discard signal failed'));
   }
-  deleteFoodItem(itemId); // local id → no server call; server ids are cleaned up too
+  deleteFoodItem(itemId); // a row read from the server has its own id as serverLogId: not deleted twice
 }
 
 /** Send the one-tap accuracy rating for a scan session (best-effort). */

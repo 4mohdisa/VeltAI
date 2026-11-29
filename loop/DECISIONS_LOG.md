@@ -14275,3 +14275,7 @@
 - 2026-11-30 07:15 The migration drops and re-adds a constraint, so it is not purely additive. Recorded in MIGRATIONS.md, not by editing the migration.
 - 2026-11-30 07:15 Hosted apply stays an owner step (OWNER_CHECKS_phase4.md). Not run.
 - 2026-11-30 07:15 Jev suggested run at 60%. Chose the follow-up, which is the only allowed action on the flagged task.
+- 2026-11-30 07:16 Round 664 report had no type check or Jest run and the flag was on the same migration task; the one allowed follow-up is spent, so the leftover goes to Parked and the loop moves on (rule 6).
+- 2026-11-30 07:16 Parked: MIGRATIONS.md does not list the three older migrations (20260719000001, 20260911000001, 20261130000001) that also drop constraints or relax columns. Doc-only, fix in row 17 or 30.
+- 2026-11-30 07:16 Chose the discarded scan delete (data loss and double send) over the weekly macros count, because data loss is the higher risk.
+- 2026-11-30 07:16 Prompt kept to 5 steps and one task, per the 663 rule.
