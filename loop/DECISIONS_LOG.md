@@ -13824,3 +13824,7 @@
 - 2026-11-30 04:24 Round 555: row 25 time box still ends at round 558 and Parked is written at 556; the queued scan delete gap and the pipeline past-day gap are parked for row 25.
 - 2026-11-30 04:24 Round 555: prompt kept to 5 steps, the loop limit, which overrides the brief's 8 steps.
 - 2026-11-30 04:24 Round 555: no backend change, since the backend edit items are on Blocked on Isa.
+- 2026-11-30 04:27 Round 556 is a full checkpoint because the shared queue and edit code changed in round 555 and the brief asks for full suites on checkpoint rounds.
+- 2026-11-30 04:27 Row 25 time box ends at round 558. Remaining row 25 items go to Parked, not new rounds, after 558.
+- 2026-11-30 04:27 Row 25 line in PHASE4_ROWS.md is updated to cover rounds 544 to 555, which the last report said was missing.
+- 2026-11-30 04:27 After row 25, the loop moves to row 26 (seed data), then 27, 28, 30 and 31, per the order in the brief.
