@@ -1,14 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 658)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 steps (until the loop limit is confirmed), up to 3 screens of one kind. One follow-up per flagged task. Every prompt must say: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 660)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop rule), up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
 Last full Jest: round 652 (378 suites, 2,575 tests). tsc 0 errors (round 655). Full Go suite: round 642. Simulator not run since before row 23.
-Round 657: late scan answer fixed (supersedeFoodEdits; scanLateAnswer.test.ts).
+Round 658 done: offline edit queue for synced foods (replay via saveFoodEdit, onReplay hook, 28 new tests).
+Round 659 rejected by loop (6 steps). Re-issued as round 660.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
-- Keep or clear unsent saves after an expired session.
+- Keep or clear unsent saves after an expired session (includes queued edits).
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
@@ -18,13 +19,13 @@ Round 657: late scan answer fixed (supersedeFoodEdits; scanLateAnswer.test.ts).
 - Deploy backend before app.
 
 ## Open work (row 31 unless noted)
-- Round 658 (in progress): queue offline edits to foods already on the server (KNOWN_ISSUES 107).
-- Midnight redraw; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version; PATCH after replay fails drops edit.
-- Server 4xx on the scan confirm drops unsent changes; scan confirm has no version check (another device's change to a card can be overwritten).
-- Sheet on a row with no version yet (create unanswered or queued) saves with whatever version the row has then.
-- Scan review rename sheet not version pinned (writes only the name).
-- Lost reply on own food edit: a sheet left open gets 409 until reopened.
-- 25: edit failing with 403, 500 or no network dropped with no toast; gym and recipes no version check; label scan drops fibre, treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
+- Round 660: full Jest checkpoint after the offline queue change (in progress).
+- Next: midnight redraw; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
+- Edit failing with a 5xx is still dropped with no message (existing test expects this); deleting a synced food while offline is not queued.
+- Server 4xx on the scan confirm drops unsent changes; scan confirm has no version check.
+- Sheet on a row with no version yet saves with whatever version the row has then.
+- Scan review rename sheet not version pinned.
+- 25: gym and recipes no version check; label scan drops fibre, treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
 - 21: Retry-After unread; Retry during limit shows same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
 - Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks.
 
@@ -51,12 +52,13 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Rounds 604-657: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); create answer version kept; scan confirm returns version; lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; late scan answer after save is superseded (657, a 409 from another device before the save is silent after it).
+- Rounds 604-658: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); create answer version kept; scan confirm returns version; lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; late scan answer after save is superseded.
+- Round 658: offline edit queue for synced foods chosen over midnight redraw (data loss first).
+- Round 660: checkpoint first, midnight redraw after it is green.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
-- Round 658: offline edit queue for synced foods chosen over midnight redraw (data loss first; the report recommended it).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
 
 ## Next
-Round 658: offline edit queue for synced foods (in progress). Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).
+Round 660: full Jest checkpoint. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).

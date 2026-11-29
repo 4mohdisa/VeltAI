@@ -14251,3 +14251,9 @@
 - 2026-11-30 07:01 Kept the prompt at 5 steps, per the limit noted in the last rejected prompt.
 - 2026-11-30 07:01 Left the 4xx confirm drop and the confirm version check out of scope: they are separate bugs needing their own rounds.
 - 2026-11-30 07:01 Kept the existing rule that 400, 403 and 422 are not queued.
+- 2026-11-30 07:07 Chose the full Jest checkpoint: the queue and food save path changed over several rounds and the report recommends a full run before new work.
+- 2026-11-30 07:07 Midnight redraw stays next after the checkpoint, as in the notes.
+- 2026-11-30 07:07 Jev ranked the next action as run (83%), so no change of plan.
+- 2026-11-30 07:07 Round 660: the rejected round 659 prompt had 6 steps, so the checkpoint is rewritten in 5 steps.
+- 2026-11-30 07:07 Full Jest checkpoint first, because the queue and food save path changed over several rounds.
+- 2026-11-30 07:07 Midnight redraw waits until the checkpoint is green, so a failure is not mixed with new code.
