@@ -13609,3 +13609,13 @@
 - 2026-11-30 03:01 Kept the prompt to 5 numbered steps because the loop rejected an 8 step prompt last round, even though the brief allows 8.
 - 2026-11-30 03:01 Win back screen left out of this round: its copy is blocked on Isa.
 - 2026-11-30 03:01 StoreKit file from round 505 accepted as built; Xcode selection and RevenueCat certificate stay as owner checks.
+- 2026-11-30 03:04 Chose the full Jest checkpoint: row 8 changed the shared hooks.ts and the last full run predates it, so a regression there would hide in later rows.
+- 2026-11-30 03:04 Row 8 leftovers (failed-payment banner copy, refunded and past-end plans showing RevenueCat's hosted paywall, returning-subscriber onboarding wording on the paywall, Manage link without iOS check, restore cancel error, winback still accepting expired plans) are parked for row 8 and row 30, not fixed now. They are not on the Blocked on Isa list because they need no owner decision except the win back copy.
+- 2026-11-30 03:04 Row 8 stays BUILT with 'simulator flow in row 23'. Maestro and the hand sign in are an owner step in OWNER_CHECKS_phase4.md.
+- 2026-11-30 03:04 Jev's 'run' signal (81%) agrees with the checkpoint choice; the 'Risk 1.2' note is about continuing without Isa, which the loop already handles by parking.
+- 2026-11-30 03:04 Reconciled the handover's row status against the notes: rows 16, 18 and 7 are BUILT per the notes and round log (round 493 for row 18, round 505 for row 7). PHASE4_ROWS.md must be checked on this round to confirm the same.
+- 2026-11-30 03:04 Chose the checkpoint first: the last report asked for it, hooks.ts is shared, and round 507's result was never recorded.
+- 2026-11-30 03:04 Kept the prompt to 5 steps because the loop script still enforces a maximum of 5. Isa's override allows 8, so this stays inside both rules.
+- 2026-11-30 03:04 Trusted the loop notes and the latest report over the handover for row statuses (the handover is stale: it lists row 7 as PARTIAL and rows 16 and 18 as DIFFERENT). Step 4 reconciles the table against the notes.
+- 2026-11-30 03:04 Did not repeat the win back copy item: Isa's approval is still blocked, so it stays parked.
+- 2026-11-30 03:04 Simulator and Maestro flows deferred to row 23 per Isa's override 7.
