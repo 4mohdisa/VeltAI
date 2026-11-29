@@ -14323,3 +14323,7 @@
 - 2026-11-30 07:33 Kept the scan removed fix as the next task, as the handover NEXT says, rather than the checkpoint.
 - 2026-11-30 07:33 Full Jest checkpoint moves to round 678 because this round is the rewritten 676 task.
 - 2026-11-30 07:33 No new strings and no es or fr work: English only at launch (Isa override 1).
+- 2026-11-30 07:35 Chose the checkpoint over the scan poller fix because the last report said full Jest was not run and the notes place the checkpoint at round 678.
+- 2026-11-30 07:35 Limited the prompt to 5 numbered steps, as the loop rejected a 7-step prompt in round 676.
+- 2026-11-30 07:35 Kept the scan tests in step 2 because the scan fallback changed in round 677 and the report asks for these tests to run.
+- 2026-11-30 07:35 Did not run the simulator, per override 7 (simulator flow in row 23).

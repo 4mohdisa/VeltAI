@@ -283,9 +283,9 @@ test('a non-upgrade pipeline rejection falls back to the sync scan, calling api.
 });
 
 test.each([
-  ['a scan made on day A while day B is selected saves under day A', false, '2026-01-10'],
-  ['a scan whose row is on no day falls back to the selected day', true, '2026-01-11'],
-])('%s', async (_name, rowGone, expectedDate) => {
+  ['a scan made on day A while day B is selected saves under day A', false, ['2026-01-10']],
+  ['a scan whose row is on no day was removed, so it is not saved', true, []],
+])('%s', async (_name, rowGone, savedDates) => {
   useFoodStore.getState().setSelectedDate('2026-01-10');
   mockTakePicture.mockResolvedValue({ base64: 'b64-top' });
   mockPipeline.mockRejectedValue(new Error('503'));
@@ -307,8 +307,7 @@ test.each([
     await scanChainsSettled();
   });
 
-  expect(mockConfirm).toHaveBeenCalledTimes(1);
-  expect(mockConfirm).toHaveBeenCalledWith(expect.objectContaining({ date: expectedDate }));
+  expect(mockConfirm.mock.calls.map(([body]) => body.date)).toEqual(savedDates);
 });
 
 test('pressing "Save all items" on a ready scanned item calls api.scan.confirm with the reviewed item', async () => {
