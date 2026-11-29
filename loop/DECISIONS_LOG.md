@@ -13492,3 +13492,6 @@
 - 2026-11-29 00:00 Checkpoints 379, 393, 408, 423, 438, 463, 466-468 and 471-477 are still owed on restart (type check and full app Jest, no changes).
 - 2026-11-29 00:36 Round 478: stopped again for auth. Probing again would only burn rounds, since the same failure has repeated for 36 rounds. Jev stop signal (64%) followed because no action can run without auth.
 - 2026-11-29 00:36 Notes condensed to stay under 600 words. No status or rule changed; parked items and blocked items kept as written.
+- 2026-11-30 01:50 Round 479: stopped again, same reason as rounds 442-478 (external auth failure). No probe prompt sent, since 37 rounds of probes already failed and would only burn budget.
+- 2026-11-30 01:50 Followed Jev's stop signal (57%, risk 1.7) because no action can run without auth. Consistent with the rule set at round 442.
+- 2026-11-30 01:50 Kept all state unchanged. Resume point is unchanged: 18b step 3 (security headers in the existing middleware chain, no HSTS).
