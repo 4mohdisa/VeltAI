@@ -14181,3 +14181,6 @@
 - 2026-11-30 06:32 Round 639: prompt limited to 5 numbered steps because the loop rejected an 8 step prompt (LOOP NOTE). The loop validator overrides the brief's 8 step allowance; 5 is the maximum from now on.
 - 2026-11-30 06:32 Round 639: picked README deploy fix (candidate 1) because the last report named it as next and it blocks any deploy decision. Docs only, so no Jest run is needed.
 - 2026-11-30 06:32 Round 639: scan model left unchanged. Still blocked on Isa (shuts down 1 Dec 2026).
+- 2026-11-30 06:33 Round 640: follow-up to the automatic flag (tests not run). One round only, per the speed override. Chose the Row 30 docs fix because the DECISIONS.md entitlement wording could make someone misconfigure access.
+- 2026-11-30 06:33 Round 640: the Go gating test is the only test run. Full Jest waits for the next checkpoint so the flag is not answered with a long suite.
+- 2026-11-30 06:33 Round 640: Jev run 42% for run, no stop. Kept run. The prompt is 5 steps to match the loop validator limit.

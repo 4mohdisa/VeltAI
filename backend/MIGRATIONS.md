@@ -42,7 +42,7 @@ instead:
 Done by the owner, on the server, never by a test or the loop. The full steps
 are in `DEPLOY.md` section 4.
 
-1. Take a dump: `pg_dump "$DATABASE_URL" --no-owner --no-acl -Fc -f ~/lumo-pre-migration-$(date +%F-%H%M).dump`
+1. Take a dump: `pg_dump "$DATABASE_URL" --no-owner --no-acl -Fc -f ~/lume-pre-migration-$(date +%F-%H%M).dump`
    and check its size with `ls -lh`.
 2. `./deploy/migrate.sh status`, then `apply`, then `verify`.
 3. To undo at the data level: `pg_restore -d "$DATABASE_URL" --clean --no-owner --no-acl <dump>`.

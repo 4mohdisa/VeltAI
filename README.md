@@ -71,6 +71,8 @@ Site: `cd web && npm run build` produces a static `web/out/` folder.
 | | |
 |---|---|
 | Every env var and dashboard step | [CONFIG.md](CONFIG.md) |
+| How the app and API fit together | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Running Lume locally | [DOGFOOD.md](DOGFOOD.md) |
 | Hosting and deploy order | [HOSTING_CHECKLIST.md](HOSTING_CHECKLIST.md) |
 | How migrations are applied and rolled forward | [backend/MIGRATIONS.md](backend/MIGRATIONS.md) |
 | Steps only the owner can do | [OWNER_CHECKS_phase4.md](OWNER_CHECKS_phase4.md) |
