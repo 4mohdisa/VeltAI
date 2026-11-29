@@ -1,0 +1,45 @@
+{
+  "totalHits": 5,
+  "foods": [
+    {
+      "description": "OAT CEREAL", "brandOwner": "Example Foods", "gtinUpc": "00000000000017",
+      "servingSize": 37.5, "servingSizeUnit": "g",
+      "foodNutrients": [
+        { "nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 379.333 },
+        { "nutrientId": 1062, "nutrientName": "Energy", "unitName": "kJ", "value": 1587 },
+        { "nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 13.15 },
+        { "nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 67.7 },
+        { "nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 6.52 },
+        { "nutrientId": 1079, "nutrientName": "Fiber, total dietary", "unitName": "G", "value": 10.1 }
+      ]
+    },
+    {
+      "description": "Broth, no fat listed", "servingSize": 240, "servingSizeUnit": "ml",
+      "foodNutrients": [
+        { "nutrientId": 1008, "value": 5 },
+        { "nutrientId": 1003, "value": 0.6 },
+        { "nutrientId": 1005, "value": 0.4 }
+      ]
+    },
+    {
+      "description": "Sugar, measured zeros",
+      "foodNutrients": [
+        { "nutrientId": 1008, "value": 387 },
+        { "nutrientId": 1003, "value": 0 },
+        { "nutrientId": 1005, "value": 99.98 },
+        { "nutrientId": 1004, "value": 0 },
+        { "nutrientId": 1079, "value": 0 }
+      ]
+    },
+    {
+      "description": "Rice, protein has no value", "servingSize": 0, "servingSizeUnit": "",
+      "foodNutrients": [
+        { "nutrientId": 1008, "value": 130 },
+        { "nutrientId": 1003 },
+        { "nutrientId": 1005, "value": 28.2 },
+        { "nutrientId": 1004, "value": null }
+      ]
+    },
+    { "description": "Nothing measured", "foodNutrients": [] }
+  ]
+}

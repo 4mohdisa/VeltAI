@@ -1,0 +1,31 @@
+{
+  "0000000000017": {
+    "status": 1,
+    "product": {
+      "product_name": "Muesli", "brands": "Example Foods", "code": "0000000000017",
+      "serving_quantity": "45.5", "serving_quantity_unit": "g",
+      "nutriments": {
+        "energy-kcal_100g": 371.4, "proteins_100g": "9.75", "carbohydrates_100g": 64, "fat_100g": 7.1, "fiber_100g": 8.2
+      }
+    }
+  },
+  "0000000000024": {
+    "status": 1,
+    "product": { "product_name": "No nutriments", "brands": "", "code": "0000000000024" }
+  },
+  "0000000000031": {
+    "status": 1,
+    "product": {
+      "product_name": "No serving, no fat", "code": "0000000000031",
+      "nutriments": { "energy-kcal_100g": 42, "proteins_100g": 0, "carbohydrates_100g": 10.6, "fat_100g": "" }
+    }
+  },
+  "0000000000048": {
+    "status": 1,
+    "product": {
+      "product_name": "Kilojoule label", "code": "0000000000048", "serving_quantity": 250, "serving_quantity_unit": "ml",
+      "nutriments": { "energy-kj_100g": 180, "energy_100g": 180, "proteins_100g": 0, "carbohydrates_100g": 10.6, "fat_100g": 0 }
+    }
+  },
+  "0000000000055": { "status": 0, "status_verbose": "product not found" }
+}

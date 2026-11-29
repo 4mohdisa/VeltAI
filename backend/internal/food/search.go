@@ -28,10 +28,33 @@ type SearchResult struct {
 	// lot: Open Food Facts omits fiber_100g for most products, and USDA search
 	// rows only carry nutrient 1079 when the lab measured it. Flattening the
 	// absent case to 0 made the app report a confident 0 g it had no basis for.
-	Fibre       *float64 `json:"fibre"`
+	Fibre *float64 `json:"fibre"`
+	// Missing names the figures (calories, protein, carbs, fat) the source does
+	// not have for this food. Those fields hold 0, which is not a measurement.
+	Missing     []string `json:"missing,omitempty"`
 	ServingSize float64  `json:"serving_size"`
 	ServingUnit string   `json:"serving_unit"`
 	Source      string   `json:"source"`
+}
+
+// setMacros stores the figures the source has and names the ones it does not.
+func (r *SearchResult) setMacros(calories, protein, carbs, fat *float64) {
+	for _, m := range []struct {
+		name string
+		dst  *float64
+		src  *float64
+	}{
+		{"calories", &r.Calories, calories},
+		{"protein", &r.Protein, protein},
+		{"carbs", &r.Carbs, carbs},
+		{"fat", &r.Fat, fat},
+	} {
+		if m.src == nil {
+			r.Missing = append(r.Missing, m.name)
+			continue
+		}
+		*m.dst = *m.src
+	}
 }
 
 // SearchClient queries Open Food Facts and, when USDAKey is set, USDA
@@ -125,19 +148,23 @@ func (p offProduct) result() SearchResult {
 	if unit == "" {
 		unit = "g"
 	}
-	return SearchResult{
+	r := SearchResult{
 		FoodName:    p.ProductName,
 		Brand:       p.Brands,
 		Barcode:     p.Code,
-		Calories:    toFloat(p.Nutriments["energy-kcal_100g"]),
-		Protein:     toFloat(p.Nutriments["proteins_100g"]),
-		Carbs:       toFloat(p.Nutriments["carbohydrates_100g"]),
-		Fat:         toFloat(p.Nutriments["fat_100g"]),
 		Fibre:       optFloat(p.Nutriments["fiber_100g"]),
 		ServingSize: size,
 		ServingUnit: unit,
 		Source:      "off",
 	}
+	calories := optFloat(p.Nutriments["energy-kcal_100g"])
+	if kj := optFloat(p.Nutriments["energy-kj_100g"]); calories == nil && kj != nil {
+		kcal := KJToKcal(*kj)
+		calories = &kcal
+	}
+	r.setMacros(calories, optFloat(p.Nutriments["proteins_100g"]),
+		optFloat(p.Nutriments["carbohydrates_100g"]), optFloat(p.Nutriments["fat_100g"]))
+	return r
 }
 
 func (c *SearchClient) searchOFF(ctx context.Context, q string) ([]SearchResult, error) {
@@ -168,8 +195,8 @@ func (c *SearchClient) searchUSDA(ctx context.Context, q string) ([]SearchResult
 			ServingSize     float64 `json:"servingSize"`
 			ServingSizeUnit string  `json:"servingSizeUnit"`
 			FoodNutrients   []struct {
-				NutrientID int     `json:"nutrientId"`
-				Value      float64 `json:"value"`
+				NutrientID int      `json:"nutrientId"`
+				Value      *float64 `json:"value"`
 			} `json:"foodNutrients"`
 		} `json:"foods"`
 	}
@@ -195,21 +222,12 @@ func (c *SearchClient) searchUSDA(ctx context.Context, q string) ([]SearchResult
 			r.ServingUnit = "g"
 		}
 		// USDA search nutrient values are per 100g.
+		per100 := map[int]*float64{}
 		for _, n := range f.FoodNutrients {
-			switch n.NutrientID {
-			case 1008:
-				r.Calories = n.Value
-			case 1003:
-				r.Protein = n.Value
-			case 1005:
-				r.Carbs = n.Value
-			case 1004:
-				r.Fat = n.Value
-			case 1079:
-				v := n.Value
-				r.Fibre = &v
-			}
+			per100[n.NutrientID] = n.Value
 		}
+		r.setMacros(per100[1008], per100[1003], per100[1005], per100[1004])
+		r.Fibre = per100[1079]
 		out = append(out, r)
 	}
 	return out, nil
