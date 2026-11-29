@@ -14157,3 +14157,7 @@
 - 2026-11-30 06:24 Round 632: kept Row 30 step 3 as the next task (small doc fix, two files, code is source of truth).
 - 2026-11-30 06:24 Round 632: Jev suggested run 65%; chose run. Jev ask 24% not used: no questions allowed.
 - 2026-11-30 06:24 Round 632: Jev stop 11% not used: exit rule not met, rows 25, 31 and 21 still have open items.
+- 2026-11-30 06:24 Round 633: the loop flagged round 632 (type check or tests not run). That round was doc-only with no code change, so it is handled as the single allowed follow-up for this task (override 6). The follow-up also runs the config test and tsc once.
+- 2026-11-30 06:24 Round 633: fixed the CONFIG.md and AI_COSTS.md scan gap the report spotted, because it sits inside Row 30 step 3 and is a doc accuracy fix, not a new task.
+- 2026-11-30 06:24 Round 633: Row 30 step 4 comes next, not row 25, to keep the docs step moving. Row 25 items stay open in its row.
+- 2026-11-30 06:24 Round 633: Jev (run 87%) agrees with run. No override.

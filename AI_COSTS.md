@@ -49,8 +49,10 @@ capped at 1,024, so no call can cost more than about $0.003 in output.
 - The morning brief is generated once per user per calendar day.
 - The same user sending the same input within `LUME_AI_CACHE_SECONDS`
   (default 900) gets the cached answer with no paid call.
-- `LUME_AI_DAILY_LIMIT` (default 20) caps paid calls per user per day. Over it,
-  the brief and insights use the plain text fallback and Ask Lume answers 429.
+- `LUME_AI_DAILY_LIMIT` (default 20, 0 turns it off) caps insights, briefs, Ask
+  Lume queries and photo, pipeline and label scans together, per user per UTC
+  day. Over it, the brief and insights use the plain text fallback, and Ask Lume
+  and the scans answer 429.
 - Failed calls are not cached and do not use the allowance.
 
 ## Monthly estimate
@@ -68,8 +70,10 @@ Heavy user: 4 insight generations a day, 1 brief, 2 questions a day:
 | 100 | about $9 a month | about $31 a month |
 | 1,000 | about $90 a month | about $310 a month |
 
-Worst case for one user who hits the daily limit every day at the insight
-price: 20 x 30 x $0.0017 = about $1.02 a month.
+Worst case for one user who hits the daily limit every day: the 20 calls can be
+any mix of kinds, each priced at its cost under Per call. Scan cost not yet
+measured. With no scans, all 20 at the insight price, the dearest of the three,
+is 20 x 30 x $0.0017 = about $1.02 a month.
 
 Photo and label scans also use Gemini (`gemini-2.5-flash`
 unless `LUME_GEMINI_SCAN_MODEL` is set) and are not included above.
