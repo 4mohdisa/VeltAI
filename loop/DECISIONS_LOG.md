@@ -13555,3 +13555,6 @@
 - 2026-11-30 02:41 Reason Jev cannot see: round 492 never ran the app type check or Jest after the Go and x/text change. Running that baseline first means any 14a failure can be traced to 14a, not to older drift.
 - 2026-11-30 02:41 Kept the prompt to 5 numbered steps because the loop rejects prompts with more than 5, even though the brief now allows 8.
 - 2026-11-30 02:41 Npm audit fix (non-breaking, 27 of 49) stays parked until this checkpoint is green.
+- 2026-11-30 02:42 Round 495: checkpoint from round 494 was green (tsc 0 errors, Jest 350 suites and 2190 tests pass), so the baseline is clean.
+- 2026-11-30 02:42 Round 495: chose the npm non-breaking fix over 14a. It closes a critical finding (shell-quote), it is bounded, and it is the next step the checkpoint report recommended.
+- 2026-11-30 02:42 Round 495: npm fix must not take expo or clerk downgrades (existing decision). Any such change is reverted and parked.

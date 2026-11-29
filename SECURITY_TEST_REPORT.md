@@ -331,3 +331,38 @@ Reachable means govulncheck found a call path, not that an exploit was shown. Th
 | `stream-json` | moderate | 3 advisories | no, offers @clerk/clerk-expo@2.19.11 (major) |
 | `uuid` | moderate | GHSA-w5hq-g745-h8pq | no, offers expo@52.0.49 (major) |
 | `xcode` | moderate | via uuid | no, offers expo@52.0.49 (major) |
+
+### npm audit fix attempt, 30 Nov 2026 (Row 18c)
+
+Node 22.23.5, npm 10.9.9. Result: not applied. `npm audit fix` was run with `--package-lock-only` on a copy of `package.json` and `package-lock.json` outside the repo, after a dry run in the repo. It leaves `package.json` alone but moves `expo` (56.0.17 to 56.0.24), `expo-router` (56.2.11 to 56.2.22), `@clerk/clerk-expo` (2.19.42 to 2.20.4) and five other `@clerk/*` packages. That is outside the limit set for this step, so both files were left as they were. No direct dependency moves to a new major version and Jest stays at 29.7.0.
+
+| | before | after |
+|---|---|---|
+| critical | 1 | 1 |
+| high | 14 | 14 |
+| moderate | 34 | 34 |
+| total | 49 | 49 |
+
+A trial on another copy updated only `shell-quote`, `@xmldom/xmldom`, `brace-expansion`, `browserslist`, `compression`, `image-size`, `js-yaml`, `nanoid`, `node-forge` and `source-map-js` (`npm update --package-lock-only`). It changed 22 lockfile entries, no `expo`, `expo-router`, `react-native` or `@clerk/*` package and no direct dependency, and left 39 findings: 0 critical, 6 high and 33 moderate. It was not applied and no tests were run on it.
+
+The "fix available" text in npm's output differs between two audits of the same lockfile, so the safe fix column in the first audit above is a guide only.
+
+Critical and high findings still open:
+
+| package | severity | why it is open |
+|---|---|---|
+| `shell-quote` | critical | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `@expo/cli` | high | the `npm audit fix` result moves it (56.1.21 to 56.1.27) along with `expo`; updating it alone was not tried |
+| `@xmldom/xmldom` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `brace-expansion` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `browserslist` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `compression` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `decode-uri-component` | high | no safe fix without a breaking change: npm offers only `expo-router@58.0.33` |
+| `expo-router` | high | no safe fix without a breaking change: npm offers only `expo-router@58.0.33` |
+| `image-size` | high | remained after the trial targeted update, so a lockfile update inside the current ranges does not clear it |
+| `js-yaml` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `nanoid` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `node-forge` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `query-string` | high | no safe fix without a breaking change: npm offers only `expo-router@58.0.33` |
+| `source-map-js` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
+| `zod` | high | remained after the trial targeted update, which did not include it; npm offers 4.6.7, a new major for this transitive package |
