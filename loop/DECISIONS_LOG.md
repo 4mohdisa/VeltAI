@@ -13985,3 +13985,7 @@
 - 2026-11-30 05:20 Round 591 prompt rewritten to 5 numbered steps after the loop rejected the 8 step version (loop maximum is 5).
 - 2026-11-30 05:20 Round 591 kept as the full checkpoint, as planned in round 590; the double event fix moves to round 592.
 - 2026-11-30 05:20 Jev ranked run 96%; agreed, because a full checkpoint is needed after 225 dependent suites were not run.
+- 2026-11-30 05:21 Round 592 takes the duplicate workout_logged fix first, as the last report recommended; it is small and clearly scoped.
+- 2026-11-30 05:21 Same day sheet strings stay en only. Isa's English only override covers new strings, and the parity test only requires es and fr to have no keys missing from en.
+- 2026-11-30 05:21 'Today' matched in English only is moot while the app is forced to English, so no change is needed.
+- 2026-11-30 05:21 Only the changed Jest files run this round; the full checkpoint was green at round 591.

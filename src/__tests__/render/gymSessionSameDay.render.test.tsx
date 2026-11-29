@@ -8,6 +8,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GymSessionScreen from '@/app/gym/session';
 import type { PlannedValues } from '@/components/gym/PlannedValuesForm';
+import * as analytics from '@/lib/analytics';
 import type { ExerciseLibraryItem } from '@/lib/api';
 import { logGymSession } from '@/lib/data';
 import { useGymStore } from '@/lib/data/gymStore';
@@ -229,4 +230,22 @@ test('opened from the log sheet, which has read today: an added exercise can sti
   pickExtra(tree);
   expect(hasText(tree, en.gym.loadFailed)).toBe(false);
   expect(canFinish(tree)).toBe(true);
+});
+
+test('workout_logged is tracked once per save, with no properties, and not while the sheet is asking', async () => {
+  const trackSpy = jest.spyOn(analytics, 'track');
+  const logged = () => trackSpy.mock.calls.filter(([name]) => name === 'workout_logged');
+  jest.mocked(router.canGoBack).mockReturnValue(false);
+  const tree = await renderSession();
+  await finish(tree);
+  expect(logged()).toEqual([['workout_logged']]);
+
+  await finish(tree);
+  expect(sheetShown(tree)).toBe(true);
+  expect(logged()).toHaveLength(1);
+
+  tapHost(tree, en.gymSession.saveAnyway);
+  await settle();
+  expect(logged()).toEqual([['workout_logged'], ['workout_logged']]);
+  trackSpy.mockRestore();
 });
