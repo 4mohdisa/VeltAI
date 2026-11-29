@@ -13937,3 +13937,6 @@
 - 2026-11-30 05:00 Parked row 30 leftovers: LUMO_ names in FIRST_RUN_CHECKLIST.md (lines 69, 70, 115, 163) and DEPLOYMENT_SECURITY.md (lines 289, 290); DEPLOY.md has no step that creates /etc/lume; DEPLOY.md:204 startup message omits build; TESTFLIGHT.md step 10 scans after a cancelled purchase; DEPLOY.md:70 repo name to confirm.
 - 2026-11-30 05:00 Row 31 starts with the Gym tab double log risk, the first item in the notes. Chosen over the Summary error because it can create a duplicate record.
 - 2026-11-30 05:00 No simulator or Maestro flow this round (Isa override 7).
+- 2026-11-30 05:01 Round 581: the log sheet fix is the next row 31 item, as the last report's NEXT says. It is a small, same-kind fix.
+- 2026-11-30 05:01 Backend double session check is read only this round, so the answer decides the severity without a backend change.
+- 2026-11-30 05:01 Pull to refresh disabling the button and Try again placement are parked, not done, to keep the round small.

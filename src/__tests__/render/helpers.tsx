@@ -55,6 +55,14 @@ export function findAll(tree: ReactTestRenderer, pred: (p: Record<string, unknow
   }, { deep: true });
 }
 
+/** Tap the host node with this label through its own press handler, which
+ *  respects `disabled` as a real tap does. Returns the node. */
+export function tapHost(tree: ReactTestRenderer, label: string): ReactTestInstance {
+  const [host] = findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onClick === 'function');
+  act(() => (host.props.onClick as (e: object) => void)({}));
+  return host;
+}
+
 /** The first node carrying this exact `title` prop (our Button API). */
 export function buttonWithTitle(tree: ReactTestRenderer, title: string): ReactTestInstance | undefined {
   return findAll(tree, (p) => p.title === title)[0];

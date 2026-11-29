@@ -96,6 +96,9 @@ export default function LogSessionScreen() {
   const { t } = useTranslation();
   const {
     data: { streak },
+    isLoading: gymLoading,
+    error: gymError,
+    refetch: refetchGym,
   } = useGym();
   const { today, loading, refetch } = useToday();
   const [celebrating, setCelebrating] = useState(false);
@@ -148,7 +151,9 @@ export default function LogSessionScreen() {
 
   if (alreadyLogged) return null;
 
-  if (loading) {
+  // Only a finished gym read can say today is not logged already, so nothing
+  // here saves, or opens a screen that does, until one lands.
+  if (loading || gymLoading) {
     return (
       <SheetContent variant="leading" title={t('gymLog.title')} onClose={close}>
         <Skeleton height={TILE_HEIGHT} rounded={radius.lg} />
@@ -158,10 +163,14 @@ export default function LogSessionScreen() {
 
   // useToday yields null only when the read failed; a real response is always an
   // object. An unknown day must not read as a rest day.
-  if (!today) {
+  if (!today || gymError) {
+    const retry = () => {
+      refetch();
+      refetchGym();
+    };
     return (
       <SheetContent variant="leading" title={t('gymLog.title')} onClose={close}>
-        <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
+        <LoadFailedNotice message={t('gym.loadFailed')} onRetry={retry} />
       </SheetContent>
     );
   }
@@ -193,6 +202,7 @@ export default function LogSessionScreen() {
             setSomeOpen(false);
             setSkipped([]);
           }}
+          logged={streak.gymLoggedToday}
           onLog={save}
         />
       ) : (
@@ -259,7 +269,7 @@ export default function LogSessionScreen() {
               undo the sheet body's 20pt sides and take its 20pt block gap down to 12. */}
           <View style={{ height: layout.hairline, backgroundColor: surface.divider, marginHorizontal: -space.xl, marginVertical: -space.sm }} />
           <View style={{ gap: space.sm }}>
-            <Button title={t('gymLog.asPlanned')} onPress={save} labelSize="pill" />
+            <Button title={t('gymLog.asPlanned')} onPress={save} disabled={streak.gymLoggedToday} labelSize="pill" />
             <Text variant="caption" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
               {t('gymLog.asPlannedCaption', { plan: planName ?? t('gymLog.thisSession') })}
             </Text>
@@ -296,12 +306,14 @@ function SomeOfItSheet({
   skipped,
   onToggle,
   onBack,
+  logged,
   onLog,
 }: {
   planned: TemplateExercise[];
   skipped: string[];
   onToggle: (id: string) => void;
   onBack: () => void;
+  logged: boolean;
   onLog: () => void;
 }) {
   const { t } = useTranslation();
@@ -394,7 +406,7 @@ function SomeOfItSheet({
         <Button
           title={count === 0 ? t('gymSomeOfIt.nothingTicked') : t('gymSomeOfIt.log', { count })}
           onPress={onLog}
-          disabled={count === 0}
+          disabled={count === 0 || logged}
           labelSize="pill"
           style={count === 0 ? { backgroundColor: color.light3, opacity: 1 } : undefined}
         />

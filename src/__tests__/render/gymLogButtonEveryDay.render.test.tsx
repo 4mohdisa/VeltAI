@@ -9,7 +9,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import GymLogScreen from '@/app/(tabs)/gym';
 import { useGymStore } from '@/lib/data/gymStore';
 import en from '@/lib/i18n/locales/en.json';
-import { act, findAll, renderScreen } from './helpers';
+import { act, findAll, renderScreen, tapHost } from './helpers';
 
 jest.mock('@/components/display/LoadingSkeleton', () => ({
   Skeleton: () => null,
@@ -124,12 +124,7 @@ test('the log button stays while a past month is on the calendar', async () => {
   expect(logButton(tree)).toBeDefined();
 });
 
-// The host node's own press handler, which respects disabled as a real tap does.
-function tapLog(tree: Awaited<ReturnType<typeof renderGym>>) {
-  const [host] = findAll(tree, (p) => p.accessibilityLabel === en.gym.logThisSession && typeof p.onClick === 'function');
-  act(() => (host.props.onClick as (e: object) => void)({}));
-  return host;
-}
+const tapLog = (tree: Awaited<ReturnType<typeof renderGym>>) => tapHost(tree, en.gym.logThisSession);
 
 test('once the streak read lands, a tap on the log button opens log session', async () => {
   const host = tapLog(await renderGym(REST_DAY));
