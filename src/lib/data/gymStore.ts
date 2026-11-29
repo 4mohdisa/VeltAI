@@ -54,13 +54,18 @@ export type LoggedDay = { date: string; minutes: number | null };
 let gid = 0;
 const sessionId = () => `g_${Date.now().toString(36)}_${(gid++).toString(36)}`;
 
+/** A session row in the store. `date` is display text; `day` is the local calendar
+ *  day it belongs to, absent only on the dev seed. */
+export type StoredGymSession = GymSession & { day?: string };
+
 type NewGymSession = Partial<Omit<GymSession, 'id' | 'date'>> & { energy?: number };
 
 /** A session row for today with its own local id. No fabricated duration/effort:
  *  a one-tap log knows only that it happened. */
-export const newTodaySession = (session?: NewGymSession): GymSession => ({
+export const newTodaySession = (session?: NewGymSession): StoredGymSession => ({
   id: sessionId(),
   date: 'Today',
+  day: todayISO(),
   ...session,
   durationMin: session?.durationMin ?? null,
   effort: session?.effort ?? null,
@@ -68,7 +73,7 @@ export const newTodaySession = (session?: NewGymSession): GymSession => ({
 
 type GymState = {
   streak: Streak;
-  sessions: GymSession[];
+  sessions: StoredGymSession[];
   /** Days trained on this device, by date — the calendar's echo of a log whose
    *  server row has not been read back yet. */
   loggedDays: LoggedDay[];
@@ -120,7 +125,7 @@ export const useGymStore = create<GymState>((set) => ({
       return {
         streak: countToday(s.streak),
         loggedDays: [...s.loggedDays.filter((d) => d.date !== today), { date: today, minutes: session?.durationMin ?? null }],
-        sessions: [newTodaySession(session), ...s.sessions.filter((x) => x.date !== 'Today')],
+        sessions: [newTodaySession(session), ...s.sessions.filter((x) => x.day !== today)],
       };
     }),
 

@@ -188,8 +188,32 @@ describe('gymStore', () => {
     expect(s.streak.longest).toBe(Math.max(mockStreak.longest, mockStreak.current + 1));
     expect(s.loggedDays).toEqual([{ date: today(), minutes: 45 }]);
     expect(s.sessions[0]).toMatchObject({ date: 'Today', durationMin: 45, effort: 9 });
-    // mock already had a 'Today' session — it gets replaced, not duplicated.
-    expect(s.sessions.filter((x) => x.date === 'Today')).toHaveLength(1);
+    // The seed's row labelled 'Today' has no day, so it does not count as today's.
+    expect(s.sessions.filter((x) => x.day === today())).toHaveLength(1);
+  });
+
+  describe('a row belongs to its day, not its label', () => {
+    beforeEach(() => jest.useFakeTimers({ now: new Date(2026, 10, 30, 9, 0) }));
+    afterEach(() => jest.useRealTimers());
+    const row = (id: string, day: string) => ({ id, date: 'Today', day, durationMin: 40, effort: null });
+    const idsAfterLogging = (id: string, day: string) => {
+      useGymStore.setState({ sessions: [row(id, day)] });
+      gym().logGymSession({ durationMin: 45 });
+      return gym().sessions.map((x) => x.id);
+    };
+
+    test("today's row is replaced by the new log", () => {
+      const ids = idsAfterLogging('mine', '2026-11-30');
+      expect(ids).toHaveLength(1);
+      expect(ids).not.toContain('mine');
+      expect(gym().sessions[0].day).toBe('2026-11-30');
+    });
+
+    test("a row labelled 'Today' but dated yesterday is kept", () => {
+      const ids = idsAfterLogging('yesterdays', '2026-11-29');
+      expect(ids).toHaveLength(2);
+      expect(ids[1]).toBe('yesterdays');
+    });
   });
 
   test('a quick log with no duration records null minutes, never an invented length', () => {

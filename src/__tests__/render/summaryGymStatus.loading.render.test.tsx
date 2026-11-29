@@ -8,6 +8,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import type { ReactTestRenderer } from 'react-test-renderer';
 
 import DashboardScreen from '@/app/(tabs)/index';
+import { useGymStore } from '@/lib/data/gymStore';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -20,6 +21,7 @@ const MACROS = {
 };
 
 const mockRefetch = jest.fn();
+const mockStreak = { current: 0, longest: 0, gymLoggedToday: false, lastGymDate: null as string | null };
 const mockDashboard = { isLoading: false, error: null as Error | null };
 
 jest.mock('@/lib/data', () => ({
@@ -27,7 +29,7 @@ jest.mock('@/lib/data', () => ({
   useDashboard: () => ({
     data: {
       profile: null,
-      streak: { current: 0, longest: 0, gymLoggedToday: false },
+      streak: mockStreak,
       macros: MACROS,
       plan: [],
       planReason: null,
@@ -117,4 +119,31 @@ test('after a failed read, the gym card is replaced by its load-failed notice, a
     (retry.props.onPress as () => void)();
   });
   expect(mockRefetch).toHaveBeenCalledTimes(1);
+});
+
+describe("the logged card shows the length of today's workout, by date", () => {
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date(2026, 10, 30, 9, 0), doNotFake: ['setImmediate'] });
+    Object.assign(mockStreak, { gymLoggedToday: true, lastGymDate: '2026-11-30' });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    Object.assign(mockStreak, { gymLoggedToday: false, lastGymDate: null });
+    useGymStore.getState().reset();
+  });
+
+  const shownLength = async (day: string, date: string) => {
+    useGymStore.setState({ sessions: [{ id: 's1', date, day, durationMin: 62, effort: null }] });
+    const [card] = findAll(await renderSummary(), (p) => p.logged === true && typeof p.onLog === 'function');
+    return card.props.durationMin as number | undefined;
+  };
+
+  test("a row dated today is today's, whatever its label says", async () => {
+    expect(await shownLength('2026-11-30', 'Today')).toBe(62);
+    expect(await shownLength('2026-11-30', 'Hoy')).toBe(62);
+  });
+
+  test("a row labelled 'Today' but dated yesterday is not", async () => {
+    expect(await shownLength('2026-11-29', 'Today')).toBeUndefined();
+  });
 });

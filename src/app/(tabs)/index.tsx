@@ -59,7 +59,7 @@ export default function DashboardScreen() {
   const fibreConsumed = useFibreConsumed();
   const gymLogged = currentStreak(streak).gymLoggedToday;
   // Real logged duration for today (undefined until logged — card renders without it).
-  const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.date === 'Today')?.durationMin);
+  const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.day === todayISO())?.durationMin);
   const [refreshing, setRefreshing] = useState(false);
   const nextMeal = plan.find((p) => p.kind === 'meal');
   // V16 data: one 7-day energy window feeds Energy balance (today = its last

@@ -13,8 +13,8 @@ import type {
   SubscriptionStatus,
 } from '@/lib/api';
 import type { StoredFoodItem, StoredMeal } from './foodStore';
-import type { Streak } from './gymStore';
-import type { EntryMethod, FoodResult, GymSession, MealSlot, SavedFood } from '@/lib/mock/data';
+import type { StoredGymSession, Streak } from './gymStore';
+import type { EntryMethod, FoodResult, MealSlot, SavedFood } from '@/lib/mock/data';
 import type { BarcodeProduct, FoodPer100 } from '@/lib/food/barcode';
 import type { QueuedMutation } from '@/lib/offline/queue';
 import type { MacroGoals, ServerEntitlement } from '@/lib/settings/store';
@@ -244,10 +244,11 @@ export const savedInputFromApp = (f: Omit<SavedFood, 'id'>): SavedFoodInput => (
 
 // --- Gym ------------------------------------------------------------------------
 
-export const sessionsFromApi = (rows: ApiGymSession[]): GymSession[] =>
+export const sessionsFromApi = (rows: ApiGymSession[]): StoredGymSession[] =>
   rows.map((r) => ({
     id: r.id,
     date: formatRelativeDate(new Date(`${r.date}T00:00:00`)),
+    day: r.date,
     durationMin: r.duration_minutes ?? null,
     // Effort has no server column, so a hydrated row genuinely does not know it.
     // It used to read 0, which the history list rendered as "effort 0/10".

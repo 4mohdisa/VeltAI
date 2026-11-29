@@ -1210,3 +1210,8 @@ No code changed for this decision.
 
 - `expo-notifications` (~56.0.26) was added with `npx expo install` on 27 Nov 2026. Only `src/lib/notifications/permissions.ts` and `src/lib/notifications/device.ts` import it. `src/lib/notifications/permissions.ts` is the only file that asks for permission, and only the reminders priming sheet (`src/components/domain/NotificationPriming.tsx`) calls it, so the system prompt never appears before the user has seen the sheet.
 - The priming sheet shows once, after the first logged meal. Its answer (`granted`, `denied` or `not_now`; closing the sheet counts as `not_now`) stays on the device across sign-outs, because the system permission it stands in front of does too.
+
+## Gym rows match today by date (Row 31, round 597)
+
+- A gym store row's `date` is display text. `day`, the local calendar day, decides whether it is today's, compared with `todayISO()`. The dev seed rows have no `day`, so none of them counts as today's.
+- Three assertions that pinned the "Today" label now pin `day`: `stores.test.ts` (one row for today after a log; it also no longer expects the seed's "Today" row to be replaced), `data/gymLoggedTodayMidnight.test.ts` (the second workout of the new day) and the `todayRows` helper in `data/sessionRowIdReuse.test.ts`.

@@ -3,6 +3,7 @@
 // fetch is mocked; secure-store is the in-memory jest mock (moduleNameMapper).
 import { logGymSession } from '@/lib/data/mutations';
 import { useGymStore } from '@/lib/data/gymStore';
+import { todayISO } from '@/lib/data/mappers';
 import { flush, pendingCount, __resetForTests } from '@/lib/offline/queue';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -11,7 +12,7 @@ const setFetch = (fn: jest.Mock) => {
   (globalThis as unknown as { fetch: unknown }).fetch = fn;
 };
 const tick = () => new Promise((r) => setImmediate(r));
-const todayRows = () => useGymStore.getState().sessions.filter((s) => s.date === 'Today');
+const todayRows = () => useGymStore.getState().sessions.filter((s) => s.day === todayISO());
 const idOf = (minutes: number) => todayRows().find((s) => s.durationMin === minutes)?.id;
 
 /** Every session create answers with its own id, sess-1 then sess-2. */

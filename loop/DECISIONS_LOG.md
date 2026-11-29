@@ -14001,3 +14001,9 @@
 - 2026-11-30 05:24 Round 595: log sheet empty save check kept as the next candidate, not parked, because it may save an empty workout.
 - 2026-11-30 05:24 Round 595: CLAUDE.md still asks for en, es and fr strings, which conflicts with the English only override. Not edited by Claude Code; parked as an owner check for Isa to update CLAUDE.md.
 - 2026-11-30 05:24 Round 595: Jev said continue (100%). Kept my choice: the report's own NEXT item is the concrete reason.
+- 2026-11-30 05:26 Kept the checkpoint over Jev's ranking: the loop script requires a full checkpoint this round, and running it on the unchanged round 595 code gives a clean baseline before the Today fix touches Summary and gymStore.
+- 2026-11-30 05:26 The 'Today' date fix moves to round 597, the round after this checkpoint, so it is tested against a known green base.
+- 2026-11-30 05:26 Round 597 picks the Today date match as Jev and the notes both rank it first; it is a real bug for all users.
+- 2026-11-30 05:26 Prompt kept to 5 numbered steps because the loop rejected the last prompt for having 6, even though the brief allows 8. Logged as a conflict for Isa.
+- 2026-11-30 05:26 Visible 'Today' label kept as display text; only the matching changes.
+- 2026-11-30 05:26 Pin of the label match in tests may change with one recorded assertion.

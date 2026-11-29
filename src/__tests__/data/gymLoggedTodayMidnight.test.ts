@@ -72,7 +72,7 @@ test('a second save on the new day is still a second workout', async () => {
 
   expect(gym().streak).toEqual(streak);
   expect(gym().loggedDays).toEqual(loggedDays);
-  expect(gym().sessions.filter((s) => s.date === 'Today').map((s) => s.durationMin)).toEqual([20, 50]);
+  expect(gym().sessions.filter((s) => s.day === TODAY).map((s) => s.durationMin)).toEqual([20, 50]);
 });
 
 test('a one-tap log works again after midnight', async () => {

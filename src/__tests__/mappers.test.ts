@@ -141,6 +141,7 @@ test('sessionsFromApi maps rows and keeps an unrecorded duration null', () => {
   const out = sessionsFromApi(rows);
   expect(out[0].id).toBe('g1');
   expect(out[0].date).toBe('Today');
+  expect(out[0].day).toBe(rows[0].date);
   // Was 0, which the history list rendered as a real "0 min" session. The
   // server said "unknown", so the app says unknown (see gymDurationHonesty).
   expect(out[0].durationMin).toBeNull();
