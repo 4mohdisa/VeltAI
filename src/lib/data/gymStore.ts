@@ -33,6 +33,18 @@ export type LoggedDay = { date: string; minutes: number | null };
 let gid = 0;
 const sessionId = () => `g_${Date.now().toString(36)}_${(gid++).toString(36)}`;
 
+type NewGymSession = Partial<Omit<GymSession, 'id' | 'date'>> & { energy?: number };
+
+/** A session row for today with its own local id. No fabricated duration/effort:
+ *  a one-tap log knows only that it happened. */
+export const newTodaySession = (session?: NewGymSession): GymSession => ({
+  id: sessionId(),
+  date: 'Today',
+  ...session,
+  durationMin: session?.durationMin ?? null,
+  effort: session?.effort ?? null,
+});
+
 type GymState = {
   streak: Streak;
   sessions: GymSession[];
@@ -45,7 +57,7 @@ type GymState = {
   /** Log today's gym session: records today's date, extends the streak, prepends
    *  history. `energy` (1–5) is device-local only — the backend session row has
    *  no field for it. */
-  logGymSession: (session?: Partial<Omit<GymSession, 'id' | 'date'>> & { energy?: number }) => void;
+  logGymSession: (session?: NewGymSession) => void;
   /** Spend a freeze token to protect the day `offsetDays` from today (0 = today). */
   applyFreeze: (offsetDays?: number) => void;
 
@@ -94,11 +106,7 @@ export const useGymStore = create<GymState>((set) => ({
           totalGymDays: s.streak.totalGymDays + 1,
         },
         loggedDays: [...s.loggedDays.filter((d) => d.date !== today), { date: today, minutes: session?.durationMin ?? null }],
-        sessions: [
-          // No fabricated duration/effort: a one-tap log knows only that it happened.
-          { id: sessionId(), date: 'Today', ...session, durationMin: session?.durationMin ?? null, effort: session?.effort ?? null },
-          ...s.sessions.filter((x) => x.date !== 'Today'),
-        ],
+        sessions: [newTodaySession(session), ...s.sessions.filter((x) => x.date !== 'Today')],
       };
     }),
 

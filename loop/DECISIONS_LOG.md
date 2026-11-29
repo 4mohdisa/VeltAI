@@ -13957,3 +13957,7 @@
 - 2026-11-30 05:06 Same day save is a confirm sheet, not a block, matching round 584's decision and mutations.ts:251's rule that full workouts always write.
 - 2026-11-30 05:06 Strings en only, es and fr untouched, per Isa's English only override.
 - 2026-11-30 05:06 No simulator flow this round; simulator flows run in row 23 and the soak rows.
+- 2026-11-30 05:08 Round 585 report edited localeParity.test.ts, which was not in the prompt. Accepted: the three new en-only keys are added to its ENGLISH_ONLY list because the parity test fails on en keys missing from es and fr. Recorded here.
+- 2026-11-30 05:08 Round 585 flag ('type check or tests failed or were not run') treated as the one allowed follow-up for that task. Its report shows tsc 0, ESLint 0, 5 of 5 new tests and 47 related tests passing; only full Jest was not run. No further follow-up on that task. Full suites wait for the next checkpoint.
+- 2026-11-30 05:08 Round 586 picks the mutations.ts:258 id reuse, which the report named as NEXT and which can write data to the wrong row. Jev ranked it as the run action at 65%; chose it because it is a data correctness bug, not a closing check.
+- 2026-11-30 05:08 Round 585 en-only strings kept per Isa's override 1. es and fr copy is out of scope and not on the Blocked list.
