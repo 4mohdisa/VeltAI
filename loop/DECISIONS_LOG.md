@@ -14271,3 +14271,7 @@
 - 2026-11-30 07:11 Chose the scan FK migration first (round 662 plan): it stops queued deletes of scan foods from failing with 500 on every replay and blocking the queue.
 - 2026-11-30 07:11 Migration goes to lume_test_local only; hosted apply stays an owner step.
 - 2026-11-30 07:11 Jev suggested ask. Not used: ask is disabled, and the next step is a small, reversible, local change.
+- 2026-11-30 07:15 Round 664 is the one allowed follow-up for the round 663 flag (overrides the loop note). The task is closed after it.
+- 2026-11-30 07:15 The migration drops and re-adds a constraint, so it is not purely additive. Recorded in MIGRATIONS.md, not by editing the migration.
+- 2026-11-30 07:15 Hosted apply stays an owner step (OWNER_CHECKS_phase4.md). Not run.
+- 2026-11-30 07:15 Jev suggested run at 60%. Chose the follow-up, which is the only allowed action on the flagged task.

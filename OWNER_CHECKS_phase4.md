@@ -170,6 +170,7 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 - [ ] **Pin the Go patch version.** In `backend/Dockerfile`, pin `golang:1.26.11-bookworm` or later at the next deploy, and rerun govulncheck on the image. `backend/go.mod` now needs Go 1.26.11, so a build on an older cached `golang:1.26-bookworm` image can fail.
 - [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` to hosted Supabase before deploying the backend.** The deploy order matters: without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
 - [ ] **Apply `supabase/migrations/20261201000001_food_logs_user_food_name_idx.sql` to hosted Supabase at a quiet time.** It adds one index and blocks food log writes while it builds. The backend works with or without it.
+- [ ] **Apply `supabase/migrations/20261201000002_scan_sessions_food_log_set_null.sql` to hosted Supabase with the normal migration step.** Until then, deleting a scanned food on the hosted backend returns 500.
 - [ ] **Choose the hosted pool size.** The server now defaults to 10 connections unless `LUME_DB_MAX_CONNS` or `pool_max_conns` says otherwise. Keep the total across instances below the database's connection limit.
 - [ ] Row 30: in hosting, rename any variable that still has the old product prefix to `LUME_*` (old names still work, with a warning) and remove the old daily free scans variable (nothing reads it); in production Clerk, allow the `lume://` scheme, not `veltai://`.
 

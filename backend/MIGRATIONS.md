@@ -30,10 +30,14 @@ instead:
    `apply` again.
 2. A migration that applied but is wrong gets a new, later migration that
    corrects it. Never edit an applied file: `verify` reports it as drift.
-3. Every migration so far is additive (new tables, columns and indexes; no
-   DROP or RENAME), so an older server binary keeps working against the newer
-   schema. A destructive migration breaks that: write its reverse by hand and
-   take a backup first.
+3. Most migrations are additive (new tables, columns and indexes), so an older
+   server binary keeps working against the newer schema. A destructive migration
+   breaks that: write its reverse by hand and take a backup first.
+   `supabase/migrations/20261201000002_scan_sessions_food_log_set_null.sql` is not
+   additive: it drops and re-adds the `scan_sessions.food_log_id` foreign key with
+   `ON DELETE SET NULL`, so that deleting a scanned food no longer fails. It drops
+   no data, and an older binary keeps working after it. Its rollback is a forward
+   fix only, as in point 2.
 4. If the data itself is wrong, restore the backup below (`DEPLOY.md`, section
    9).
 

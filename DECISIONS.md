@@ -53,6 +53,7 @@ in git — this file is not a changelog.
 - Every route responds with the `{data, error}` envelope. All `/api` sits behind Clerk JWT middleware except `/health`, the signature-verified webhooks, and the state-token-verified OAuth callback.
 - Migrations are **append-only**, and every `references profiles(id)` must declare `ON DELETE CASCADE` — enforced by a migration-parse test, because that cascade is what makes account deletion real.
 - `scan_sessions.food_log_id` uses `ON DELETE SET NULL` (`20261201000002`): deleting a scanned food keeps its scan session, which scan accuracy and learning read, and only clears the link.
+- The `20261201000002` constraint change is the one exception to the additive rule that replaces a foreign key; it is documented in `backend/MIGRATIONS.md`.
 - `DELETE /api/profile` deletes the **Clerk identity first**, then the row; a provider failure returns 502 and leaves the row intact, so the app never claims a deletion that left the account able to sign in.
 - `GET /api/export` must cover every user table — enforced by a test that derives the table list from the migrations, so a new user-data migration without an export entry fails CI. OAuth tokens are stripped from the export.
 - Idempotency: partial unique indexes on `food_logs` / `gym_sessions` plus the `Idempotency-Key` header; the offline queue reuses one key across retries of the same mutation.
