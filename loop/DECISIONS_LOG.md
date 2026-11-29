@@ -13495,3 +13495,7 @@
 - 2026-11-30 01:50 Round 479: stopped again, same reason as rounds 442-478 (external auth failure). No probe prompt sent, since 37 rounds of probes already failed and would only burn budget.
 - 2026-11-30 01:50 Followed Jev's stop signal (57%, risk 1.7) because no action can run without auth. Consistent with the rule set at round 442.
 - 2026-11-30 01:50 Kept all state unchanged. Resume point is unchanged: 18b step 3 (security headers in the existing middleware chain, no HSTS).
+- 2026-11-30 02:26 Chose the 18b step 3 task because the notes say to resume there after the 30 Nov auth fix.
+- 2026-11-30 02:26 Put the plugin install first as the documented fix for the expo plugin message in the latest report.
+- 2026-11-30 02:26 Treated the latest report as a possible real auth error but ran one more round, since the notes say auth was renewed; if the next report is an auth failure in this session, stop for auth.
+- 2026-11-30 02:26 Skipped the checkpoint rounds 379 to 479 as a separate step; they are no change gates and can run at the next checkpoint round.

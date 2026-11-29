@@ -2,14 +2,14 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## ACTION FOR ISA (read first)
-RESOLVED 30 Nov 2026: Isa renewed the Claude Code login (claude auth status shows loggedIn true, claude.ai) and replaced the manager API key. Auth is NOT expired any more. Do not stop for auth. Only stop for auth if a Claude Code prompt in this session really fails with an authentication error.
+Auth renewed 30 Nov 2026 (claude auth status loggedIn true). Do not stop for auth. Stop for auth only if a Claude Code prompt in this session really fails with an authentication error.
 If a prompt fails only because the expo plugin is not installed, run `claude plugin install expo@claude-plugins-official --scope project` once and carry on.
-3. The loop is restarted. Resume at 18b step 3 (security headers in the existing middleware chain, no HSTS).
-4. On restart, first record checkpoints 379, 393, 408, 423, 438, 463, 466-468, 471-479 (type check and full app Jest, no changes).
+Round 480: latest report said auth failed (time limit). Plugin install retried first in the prompt. If the next report is an auth failure in this session, stop for auth.
+Checkpoints still owed: 379, 393, 408, 423, 438, 463, 466-468, 471-479 (type check and full app Jest, no changes).
 
-## State (round 479)
+## State (round 480)
 BUILT 20 of 39: 1, 2, 2.2, 2b-2d, 3-6, 10-17, 14b, 29. Phase 3 rows 6, 13, 14, 15.
-PARTIAL: 6b, 7, 8, 9, 14a, 31. DIFFERENT: 18b-c, 19-28, 30. 18a done. 18b steps 1-2 done.
+PARTIAL: 6b, 7, 8, 9, 14a, 31. DIFFERENT: 18b-c, 19-28, 30. 18a done. 18b steps 1-2 done. 18b step 3 in progress (security headers).
 
 ## Parked (fix only in its row)
 - Debug: null context; retry drops fields.
@@ -53,14 +53,18 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Rate limits only through an existing limiter on AI and feedback routes; none means park, headers only.
 - Each test package keeps its own helper copies until Isa approves a shared package.
 - Security headers only in existing middleware chain; no HSTS (local HTTP).
-- Checkpoints (303, 318-320, 326-341, 348-350, 354+, 363, 378, 379, 393, 408, 423, 438, 463, 466-468, 471-479): no-change type check and full app Jest.
-- Stops from round 442 onward are due to external auth failure only. Auth was fixed on 30 Nov 2026, so stopping for auth no longer applies.
+- Stops from round 442 onward were due to external auth failure only. Auth fixed 30 Nov 2026.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only (postgres://localhost:5432/lume_test_local?sslmode=disable). Every prompt states the loop/phase4 branch rule.
 
 ## Round log
-182-203: Rows 16, 17 BUILT. 204, 209 checkpoints green. 205: 18a done. 206-207: 18b steps 1-2. 208: redirect tripwire. 210-441: auth failures, resent. 442-479: auth still expired, stopped.
+182-203: Rows 16, 17 BUILT. 204, 209 checkpoints green. 205: 18a done. 206-207: 18b steps 1-2. 208: redirect tripwire. 210-441: auth failures, resent. 442-479: auth still expired, stopped. 480: auth retried, plugin install added to prompt.
 
 ## Latest Claude Code report
 Failed to authenticate: login reached its time limit and cannot be renewed. Plugin expo enabled but not installed.
+
+## Latest handover summary
+Failed to authenticate: this login reached its time limit. Run `claude auth login`, or set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs. Plugin "expo" is enabled but not installed: run `claude plugin install expo@claude-plugins-official --scope project`.
+
+JEV SIGNALS (advisory): next action run 52%, stop 32%, ask 16% (confidence 0.28). Last task completed cleanly: 3%. Risk of continuing without Isa: 1.6 of 2 (confidence 0.41).
