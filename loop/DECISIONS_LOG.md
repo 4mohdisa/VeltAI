@@ -14257,3 +14257,8 @@
 - 2026-11-30 07:07 Round 660: the rejected round 659 prompt had 6 steps, so the checkpoint is rewritten in 5 steps.
 - 2026-11-30 07:07 Full Jest checkpoint first, because the queue and food save path changed over several rounds.
 - 2026-11-30 07:07 Midnight redraw waits until the checkpoint is green, so a failure is not mixed with new code.
+- 2026-11-30 07:08 Round 660 checkpoint is green; the automatic 'partly done' flag is treated as closed, because the checkpoint task had no open part and the override forbids two closing rounds in a row.
+- 2026-11-30 07:08 Chose the offline delete queue over the planned midnight redraw: a lost delete is data loss, and the decision from round 658 (data loss first) still applies.
+- 2026-11-30 07:08 Midnight redraw moves to the next round after this one; property based tests follow it.
+- 2026-11-30 07:08 Jev ranked the midnight redraw first; kept the delete queue because it is a concrete data loss path the report found and Jev cannot see the code.
+- 2026-11-30 07:08 Prompt uses 5 numbered steps, within the 8 step limit.

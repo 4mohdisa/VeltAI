@@ -63,7 +63,8 @@ const landedCallbacks = new Map<string, (row: unknown) => void>();
 let editedLanded: (row: { id: string }, edits: Record<string, unknown>, path: string) => void = () => undefined;
 
 // Who sends the queued writes of a path that is not a plain POST.
-const replayers = new Map<string, (m: QueuedMutation) => Promise<void>>();
+type Replay = { send: (m: QueuedMutation) => Promise<void>; independent: boolean };
+const replayers = new Map<string, Replay>();
 
 // What to do with a write the server refused for good.
 let refused: (m: QueuedMutation, replayed: boolean) => void = () => undefined;
@@ -161,7 +162,7 @@ const isSessionExpired = (e: unknown): boolean => e instanceof ApiError && e.sta
  */
 async function runUnit(m: QueuedMutation): Promise<unknown> {
   const replay = replayers.get(m.path);
-  if (replay) return replay(m);
+  if (replay) return replay.send(m);
   const steps = m.steps ?? [];
   let row: { id?: string } | null | undefined;
   if (m.serverId === undefined) {
@@ -266,12 +267,16 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
   await loadQueue();
   let flushed = 0;
   let dropped = 0;
-  while (queue.length > 0) {
-    const m = queue[0];
+  const waiting = new Set<QueuedMutation>();
+  for (let m: QueuedMutation | undefined; (m = queue.find((q) => !waiting.has(q))); ) {
     let answer: unknown;
     try {
       answer = await runUnit(m);
     } catch (e) {
+      if (canReplay(e) && e instanceof ApiError && replayers.get(m.path)?.independent) {
+        waiting.add(m);
+        continue;
+      }
       if (canReplay(e)) break; // offline / server down — retry next flush
       // Kept for the flush after the refresh. A real sign-out empties the queue
       // (resetRegistry).
@@ -326,9 +331,10 @@ export async function amendQueued(idempotencyKey: string, fields: object): Promi
 }
 
 /** Send the queued writes to `path` with `send` instead of a POST. Its rejection is
- *  treated as the POST's would be. */
-export function onReplay(path: string, send: (m: QueuedMutation) => Promise<void>): void {
-  replayers.set(path, send);
+ *  treated as the POST's would be. Nothing queued after an `independent` write needs
+ *  it, so one the server cannot take yet waits without holding the rest up. */
+export function onReplay(path: string, send: Replay['send'], { independent = false } = {}): void {
+  replayers.set(path, { send, independent });
 }
 
 /** Called with the server's answer to every edited write that lands, and the path

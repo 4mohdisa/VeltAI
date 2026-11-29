@@ -105,5 +105,6 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - A pipeline scan started on a past day sends today's date with no meal (scan.pipeline and scan.pipelineMulti in src/lib/api.ts).
 - Label scan leaves fibre out of the row it shows before the next refresh, and puts ml in that row's grams field; the values sent to the server include both fibre and the ml unit (src/app/food/label-scan.tsx).
 - A food edit held after a conflict is lost on restart (src/lib/data/mutations.ts).
+- The delete of a synced food made offline is now queued and hidden until it is sent; for a food that came from a photo scan the server's delete fails (see the photo scan item above), so it stays queued and hidden while the server still counts it.
 - Gym sessions and recipes have no version check.
 - A save already on the wire when the food is deleted still lands (src/lib/offline/queue.ts).

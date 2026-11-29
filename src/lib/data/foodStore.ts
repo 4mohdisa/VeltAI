@@ -199,6 +199,9 @@ type FoodState = {
   /** The version this device's last edit of a row gave it, by row id, and the
    *  versions its edits replaced one after another to get there. */
   ownEdits: Record<string, { version: string; replaced: string[] } | undefined>;
+  /** Server rows deleted here, which the server may not have deleted yet. Hydration
+   *  leaves them out. */
+  deletedIds: Record<string, boolean>;
 
   // --- day selection ---
   /** Show a different day. Cached days appear instantly; an unfetched day is
@@ -288,10 +291,11 @@ export const useFoodStore = create<FoodState>((set) => {
     savedFoods: seedSaved(),
     heldEdits: {},
     ownEdits: {},
+    deletedIds: {},
     reset: () => {
       const fresh = seedByDate();
       const day = localToday();
-      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved(), heldEdits: {}, ownEdits: {} });
+      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved(), heldEdits: {}, ownEdits: {}, deletedIds: {} });
     },
 
     setSelectedDate: (date) =>

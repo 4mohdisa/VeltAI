@@ -289,7 +289,6 @@ test('an edit still on the wire at sign-out is not queued for the next account',
 
 test('deleting the food drops its queued edit', async () => {
   await editOffline();
-  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(() => Promise.reject(new TypeError('Network request failed')));
   deleteFoodItem(ID);
   await settle();
   expect(pendingCount()).toBe(0);

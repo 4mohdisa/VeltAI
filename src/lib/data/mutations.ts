@@ -143,6 +143,12 @@ onRefused((m, replayed) => {
     sync(hydrateFoodLog(findFoodItem(id)?.day));
     return;
   }
+  if (m.path === FOOD_DELETE_PATH) {
+    const { id, day } = m.body as FoodDelete;
+    markDeleted(id, false);
+    sync(hydrateFoodLog(day));
+    return;
+  }
   if (m.path !== GYM_SESSIONS_PATH || m.serverId) return;
   const { date } = m.body as GymSessionInput;
   gymSessionCreates.delete(m.idempotencyKey);
@@ -222,6 +228,9 @@ export const FOOD_LOGS_PATH = '/api/food/logs';
 /** The queue path of an edit to a server row. Its queue key is the row's id, so a
  *  row has one queued edit at most. */
 const FOOD_EDIT_PATH = `${FOOD_LOGS_PATH}/{id}`;
+/** The queue path of a delete of a server row. */
+const FOOD_DELETE_PATH = `${FOOD_EDIT_PATH}#delete`;
+type FoodDelete = { id: string; day?: string };
 /** Ignores the idempotency key: the scan session is what keeps a replay to one row. */
 export const SCAN_CONFIRM_PATH = '/api/scan/confirm';
 
@@ -308,8 +317,10 @@ const savingEdits = new Map<string, EditRun>();
 
 const queuedEdit = (id: string) => queuedWrites(FOOD_EDIT_PATH).find((m) => m.idempotencyKey === id);
 
-/** Put back the held edits a restart dropped from the store. Call loadQueue first. */
-export const showQueuedEdits = (): void => {
+/** Put back the held edits and deletes a restart dropped from the store. Call
+ *  loadQueue first. */
+export const showQueuedChanges = (): void => {
+  for (const m of queuedWrites(FOOD_DELETE_PATH)) markDeleted((m.body as FoodDelete).id, true);
   for (const m of queuedWrites(FOOD_EDIT_PATH)) {
     if (!heldEdit(m.idempotencyKey)) holdEdit(m.idempotencyKey, m.body as FoodLogPatch);
   }
@@ -406,14 +417,47 @@ export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: Mea
   withQueueKey(itemId, (queueKey) => amendQueued(queueKey, changes));
 };
 
+const markDeleted = (id: string, deleted: boolean) =>
+  useFoodStore.setState((s) => ({ deletedIds: { ...s.deletedIds, [id]: deleted } }));
+
+/** Delete a row on the server, which may already have. */
+const sendDelete = async (id: string): Promise<void> => {
+  try {
+    await api.foodLogs.delete(id);
+  } catch (e) {
+    if (!(e instanceof ApiError && e.status === 404)) throw e;
+  }
+};
+
+/** Delete a server row. One that got no answer is queued, and stays out of the log;
+ *  one the server refuses comes back on the next refresh. */
+const deleteServerFood = async (id: string, day?: string): Promise<void> => {
+  markDeleted(id, true);
+  try {
+    await sendDelete(id);
+  } catch (e) {
+    // Not marked: the user signed out meanwhile.
+    if (!food().deletedIds[id]) return;
+    if (e instanceof ApiError) {
+      markDeleted(id, false);
+      throw e;
+    }
+    const body: FoodDelete = { id, day };
+    await enqueue(FOOD_DELETE_PATH, body);
+  }
+};
+
+onReplay(FOOD_DELETE_PATH, (m) => sendDelete((m.body as FoodDelete).id), { independent: true });
+
 export const deleteFoodItem = (id: string) => {
   const itemId = currentMealId(id);
+  const day = findFoodItem(itemId)?.day;
   // Still queued: take the write back, or the next refresh shows it again. Before
   // the row goes, since the row holds the key.
   withQueueKey(itemId, discardQueued);
   sync(discardQueued(itemId));
   food().deleteFoodItem(itemId);
-  withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.delete(serverId));
+  withServerId(pendingMealCreates, itemId, (serverId) => deleteServerFood(serverId, day));
 };
 
 // --- Saved foods ---

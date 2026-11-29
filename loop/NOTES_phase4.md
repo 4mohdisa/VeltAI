@@ -1,11 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 660)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop rule), up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 661)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
-Last full Jest: round 652 (378 suites, 2,575 tests). tsc 0 errors (round 655). Full Go suite: round 642. Simulator not run since before row 23.
-Round 658 done: offline edit queue for synced foods (replay via saveFoodEdit, onReplay hook, 28 new tests).
-Round 659 rejected by loop (6 steps). Re-issued as round 660.
+Round 660 checkpoint green: tsc 0 errors, full Jest 382 suites, 2,632 tests pass. Full Go suite: round 642. Simulator not run since before row 23.
+Flag on round 660 treated as closed (checkpoint had no open part).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -19,9 +18,9 @@ Round 659 rejected by loop (6 steps). Re-issued as round 660.
 - Deploy backend before app.
 
 ## Open work (row 31 unless noted)
-- Round 660: full Jest checkpoint after the offline queue change (in progress).
-- Next: midnight redraw; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
-- Edit failing with a 5xx is still dropped with no message (existing test expects this); deleting a synced food while offline is not queued.
+- Round 661: offline delete of a synced food is queued (in progress).
+- Next: midnight redraw; property based tests on queue logic; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
+- Edit failing with a 5xx is still dropped with no message (existing test expects this).
 - Server 4xx on the scan confirm drops unsent changes; scan confirm has no version check.
 - Sheet on a row with no version yet saves with whatever version the row has then.
 - Scan review rename sheet not version pinned.
@@ -55,10 +54,11 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Rounds 604-658: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); create answer version kept; scan confirm returns version; lost-reply data loss chosen over display bugs; open edit sheet pinned to its opened version; late scan answer after save is superseded.
 - Round 658: offline edit queue for synced foods chosen over midnight redraw (data loss first).
 - Round 660: checkpoint first, midnight redraw after it is green.
+- Round 661: offline delete queue chosen over midnight redraw (data loss first). Midnight redraw next.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
 
 ## Next
-Round 660: full Jest checkpoint. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).
+Round 661: offline delete queue. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).

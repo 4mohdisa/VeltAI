@@ -1,7 +1,7 @@
 // Shared fetch stand-in for the save retry render tests: a server that keeps one
 // row per Idempotency-Key on POST /api/food/logs and ignores the header on every
 // other route (backend/internal/food). The rows a test puts in `rows` are listed by
-// GET, or read one at a time, and edited by PATCH, which refuses a stale version with 409.
+// GET, or read one at a time, deleted by DELETE, and edited by PATCH, which refuses a stale version with 409.
 import type { FoodLog, FoodLogPatch } from '@/lib/api';
 
 /** Longer than the client's 15 second request deadline. */
@@ -16,6 +16,8 @@ export type FoodServer = {
   saved: Map<string, unknown>;
   rows: FoodLog[];
   patches: FoodLogPatch[];
+  /** The ids DELETE was sent for. */
+  deletes: string[];
 };
 
 const answer = (status: number, data: unknown, error: string | null = null) => ({
@@ -34,12 +36,21 @@ function patchRow(server: FoodServer, id: string, { version, ...fields }: FoodLo
 
 /** Install the server as global fetch. Change `mode` to break or mend it. */
 export function installFoodServer(): FoodServer {
-  const server: FoodServer = { mode: 'ok', posts: [], saved: new Map(), rows: [], patches: [] };
+  const server: FoodServer = { mode: 'ok', posts: [], saved: new Map(), rows: [], patches: [], deletes: [] };
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string, init: RequestInit) => {
     const path = new URL(url).pathname;
     if (init.method === 'GET') {
       const one = server.rows.find((r) => path.endsWith(r.id));
       return answer(200, one ? { ...one } : server.rows.map((r) => ({ ...r })));
+    }
+    if (init.method === 'DELETE') {
+      const id = path.split('/').pop() ?? '';
+      server.deletes.push(id);
+      if (server.mode === 'down') throw new TypeError('Network request failed');
+      const found = server.rows.some((r) => r.id === id);
+      server.rows = server.rows.filter((r) => r.id !== id);
+      if (server.mode === 'savedThenHangs') return new Promise(() => {});
+      return found ? answer(200, { deleted: true }) : answer(404, null, 'not found');
     }
     const key = (init.headers as Record<string, string>)['Idempotency-Key'];
     const body: unknown = JSON.parse(String(init.body));

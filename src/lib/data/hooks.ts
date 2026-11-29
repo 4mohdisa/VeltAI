@@ -28,7 +28,7 @@ import {
   gymSessionQueuedFor,
   hasPendingCreate,
   SCAN_CONFIRM_PATH,
-  showQueuedEdits,
+  showQueuedChanges,
   showQueuedGymSessions,
   swapMealItemId,
   unsyncedGymSessionCreates,
@@ -197,13 +197,13 @@ export async function hydrateFoodLog(date?: string): Promise<void> {
   const [rows, queuedBefore] = await Promise.all([
     api.foodLogs.list({ date: day }),
     loadQueue().then(() => {
-      showQueuedEdits();
+      showQueuedChanges();
       return showQueued(day);
     }),
   ]);
   const queued = new Set([...queuedBefore, ...showQueued(day)]);
-  const { byDate, heldEdits, setDayMeals } = useFoodStore.getState();
-  const edited = rows.map((r) => ({ ...r, ...heldEdits[r.id] }));
+  const { byDate, heldEdits, deletedIds, setDayMeals } = useFoodStore.getState();
+  const edited = rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
   setDayMeals(day, mergeMeals(mealsFromLogs(edited), byDate[day] ?? [], queued));
 }
 async function hydrateSavedFoods(): Promise<void> {
