@@ -4,6 +4,7 @@
 // the real store and queue, with fetch stubbed and the clock fixed. The sheet's
 // own buttons are covered by gymSessionSameDayConfirm.render.test.tsx.
 import { router } from 'expo-router';
+import { Alert } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GymSessionScreen from '@/app/gym/session';
@@ -18,10 +19,11 @@ import { __resetForTests, pendingCount } from '@/lib/offline/queue';
 import { act, buttonWithTitle, findAll, renderScreen, tapHost } from './helpers';
 
 const mockParams: { mode?: string } = {};
+const mockAddListener = jest.fn((_event: string, _cb: (e: unknown) => void) => jest.fn());
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: jest.fn() },
   useLocalSearchParams: () => mockParams,
-  useNavigation: () => ({ addListener: jest.fn(() => jest.fn()) }),
+  useNavigation: () => ({ addListener: mockAddListener, dispatch: jest.fn() }),
   usePathname: () => '/gym/session',
 }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
@@ -57,14 +59,16 @@ const todayIs = (alreadyCheckedIn: boolean) => () =>
 
 const STREAK = { current_streak: 3, longest_streak: 9, last_gym_date: '2026-11-29', freeze_used: false, last_freeze_date: null, total_days: 12 };
 
-/** What the server answers; a test swaps either one while the screen is open. */
-const server: { today: () => Promise<unknown>; create: () => Promise<unknown> } = {
+/** What the server answers; a test swaps any of them while the screen is open. */
+const server: Record<'today' | 'streak' | 'create', () => Promise<unknown>> = {
+  streak: () => json(STREAK),
   today: todayIs(false),
   create: () => json({ id: 'sess-1' }),
 };
 let fetchMock: jest.Mock;
 const calls = (path: string, method: string) =>
   fetchMock.mock.calls.filter(([url, init]) => url.endsWith(path) && (init?.method ?? 'GET') === method).length;
+const statusReads = () => calls('/api/gym/streak', 'GET');
 const creates = () => calls('/api/gym/sessions', 'POST');
 
 const settle = async () => {
@@ -125,10 +129,10 @@ beforeEach(async () => {
   useGymStore.getState().reset();
   delete mockParams.mode;
   jest.mocked(router.canGoBack).mockReturnValue(true);
-  Object.assign(server, { today: todayIs(false), create: () => json({ id: 'sess-1' }) });
+  Object.assign(server, { today: todayIs(false), streak: () => json(STREAK), create: () => json({ id: 'sess-1' }) });
   fetchMock = jest.fn((url: string, init?: RequestInit) => {
     if (url.includes('/api/gym/today')) return server.today();
-    if (url.includes('/api/gym/streak')) return json(STREAK);
+    if (url.includes('/api/gym/streak')) return server.streak();
     return init?.method === 'POST' ? server.create() : json([]);
   });
   (globalThis as unknown as { fetch: unknown }).fetch = fetchMock;
@@ -251,4 +255,68 @@ test('workout_logged is tracked once per save, with no properties, and not while
   await settle();
   expect(logged()).toEqual([['workout_logged'], ['workout_logged']]);
   trackSpy.mockRestore();
+});
+
+describe('direct open: the gym status is read again before a save', () => {
+  const loggedElsewhere = () => json({ ...STREAK, last_gym_date: '2026-11-30' });
+
+  test('logged elsewhere since the screen opened: the already logged sheet shows and nothing is saved', async () => {
+    const tree = await renderSession();
+    server.streak = loggedElsewhere;
+    await finish(tree);
+    expect(statusReads()).toBe(1);
+    expect(sheetShown(tree)).toBe(true);
+    expect(creates()).toBe(0);
+  });
+
+  test('not logged: one read and one save, even when Finish is pressed twice', async () => {
+    const tree = await renderSession();
+    tapHost(tree, NOT_DONE);
+    tapHost(tree, en.gymSession.finish);
+    tapHost(tree, en.gymSession.finish);
+    await settle();
+    expect(statusReads()).toBe(1);
+    expect(sheetShown(tree)).toBe(false);
+    expect(creates()).toBe(1);
+  });
+
+  test('the read fails: the load failure shows, nothing is saved and the ticks stay; Try again saves once', async () => {
+    server.streak = failed;
+    const tree = await renderSession();
+    await finish(tree);
+    expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+    expect(creates()).toBe(0);
+    expect(findAll(tree, (p) => p.accessibilityLabel === NOT_DONE)).toHaveLength(0);
+
+    server.streak = () => json(STREAK);
+    tapHost(tree, en.common.tryAgain);
+    await settle();
+    expect(hasText(tree, en.gym.loadFailed)).toBe(false);
+    expect(creates()).toBe(1);
+  });
+
+  test('the ticks cannot change while the read runs, and discarding then saves nothing', async () => {
+    const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    let answer: () => void = () => undefined;
+    server.streak = () => new Promise((resolve) => (answer = () => resolve(json(STREAK))));
+    const tree = await renderSession();
+    await finish(tree);
+    expect(findAll(tree, (p) => p.pointerEvents === 'none').length).toBeGreaterThan(0);
+
+    const beforeRemove = mockAddListener.mock.calls.filter(([event]) => event === 'beforeRemove').at(-1)?.[1];
+    act(() => beforeRemove?.({ preventDefault: jest.fn(), data: { action: {} } }));
+    act(() => alertSpy.mock.calls[0][2]?.find((b) => b.text === en.gymSession.discard)?.onPress?.());
+    answer();
+    await settle();
+    expect(creates()).toBe(0);
+    alertSpy.mockRestore();
+  });
+
+  test('opened from the log sheet, which has read it: Finish does not read it again', async () => {
+    mockParams.mode = 'ticklist';
+    const tree = await renderSession();
+    await finish(tree);
+    expect(statusReads()).toBe(0);
+    expect(creates()).toBe(1);
+  });
 });

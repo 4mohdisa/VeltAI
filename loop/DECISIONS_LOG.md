@@ -14032,3 +14032,11 @@
 - 2026-11-30 05:33 Snapshots are never updated. If the summaryVisual snapshot still differs, it is reported and parked, not regenerated.
 - 2026-11-30 05:33 The act warnings at summaryGymStatus.loading.render.test.tsx:139 stay parked under the time box rule.
 - 2026-11-30 05:33 Jev advisory ignored on the next action: it agrees with running the checkpoint and tsc first.
+- 2026-11-30 05:34 Round 603 picks candidate 1: it is the next item in the notes and the last handover, and it is a real save-without-check bug. Candidate 2 follows next.
+- 2026-11-30 05:34 Round 602 checkpoint was clean (full Jest 2,443 tests green, no follow-up needed), so this is a normal round and not a closing check.
+- 2026-11-30 05:34 Jev advisory (run 98%) agreed; the risk signal (1.4 of 2) is handled by keeping the change small and parking anything wider.
+- 2026-11-30 05:34 English only for new strings, per Isa's override; no es or fr work.
+- 2026-11-30 05:35 Rewrote the rejected round 603 prompt from 8 steps to 5, because the loop validator caps prompts at 5 steps. Same task and same files.
+- 2026-11-30 05:35 Kept candidate 1 (direct /gym/session today check) as the next task: it is an open data-safety bug on a launch path, and the Jev advisory agreed at 98%.
+- 2026-11-30 05:35 Kept the prompt to one step group, with no simulator flow (row 23 only), per override 7.
+- 2026-11-30 05:35 Chose en-only strings and no es or fr work, per override 1.

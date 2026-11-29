@@ -26,6 +26,7 @@ jest.mock('@/lib/data/gymRange', () => ({
   useGymRange: () => ({ sessions: [] }),
 }));
 jest.mock('@/lib/data', () => ({ ...jest.requireActual('@/lib/data'), logGymSession: jest.fn() }));
+jest.mock('@/lib/data/hooks', () => ({ ...jest.requireActual('@/lib/data/hooks'), hydrateGym: jest.fn(async () => undefined) }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({ Skeleton: () => null, SkeletonList: () => null }));
 
@@ -61,47 +62,53 @@ function renderSession(alreadyLogged: boolean) {
 type Tree = ReturnType<typeof renderSession>;
 
 const NOT_DONE = en.gymSession.rowNotDone.replace('{{name}}', 'Bench Press');
-const tickAndFinish = (tree: Tree) => {
+const settle = async () => {
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+};
+const tickAndFinish = async (tree: Tree) => {
   tapHost(tree, NOT_DONE);
   tapHost(tree, en.gymSession.finish);
+  await settle();
 };
 const sheetShown = (tree: Tree) => findAll(tree, (p) => p.children === en.gymSession.alreadyLoggedBody).length > 0;
 
 beforeEach(() => jest.clearAllMocks());
 
-test('a day not yet logged saves at once, with no sheet', () => {
+test('a day not yet logged saves at once, with no sheet', async () => {
   const tree = renderSession(false);
-  tickAndFinish(tree);
+  await tickAndFinish(tree);
   expect(sheetShown(tree)).toBe(false);
   expect(logGymSession).toHaveBeenCalledTimes(1);
 });
 
-test('a logged day shows the sheet and saves nothing yet', () => {
+test('a logged day shows the sheet and saves nothing yet', async () => {
   const tree = renderSession(true);
   expect(sheetShown(tree)).toBe(false);
-  tickAndFinish(tree);
+  await tickAndFinish(tree);
   expect(sheetShown(tree)).toBe(true);
   expect(findAll(tree, (p) => p.children === en.gymSession.alreadyLoggedTitle).length).toBeGreaterThan(0);
   expect(logGymSession).not.toHaveBeenCalled();
 });
 
-test('Cancel closes the sheet and saves nothing', () => {
+test('Cancel closes the sheet and saves nothing', async () => {
   const tree = renderSession(true);
-  tickAndFinish(tree);
+  await tickAndFinish(tree);
   tapHost(tree, en.common.cancel);
   expect(sheetShown(tree)).toBe(false);
   expect(logGymSession).not.toHaveBeenCalled();
 });
 
-test('Save anyway closes the sheet and saves once', () => {
+test('Save anyway closes the sheet and saves once', async () => {
   const tree = renderSession(true);
-  tickAndFinish(tree);
+  await tickAndFinish(tree);
   tapHost(tree, en.gymSession.saveAnyway);
   expect(sheetShown(tree)).toBe(false);
   expect(logGymSession).toHaveBeenCalledTimes(1);
 });
 
-test('Save in the unsaved progress alert asks first on a logged day too', () => {
+test('Save in the unsaved progress alert asks first on a logged day too', async () => {
   const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
   const tree = renderSession(true);
   tapHost(tree, NOT_DONE);

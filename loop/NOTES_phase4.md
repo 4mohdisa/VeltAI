@@ -1,29 +1,28 @@
-# Lume Loop Notes: Phase 4 (round 602)
+# Lume Loop Notes: Phase 4 (round 604)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-OWNER_CHECKS_phase4.md. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; scan model approval; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts promise a free tier; CLAUDE.md asks for es and fr (update to English only).
+OWNER_CHECKS_phase4.md. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; scan model approval; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts promise a free tier.
 
 ## State
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26, 27, 28, 30 (26 and 27 owner check pending).
 PARTIAL: 6b, 9, 20, 23, 31.
 DIFFERENT: 23 (simulator flow in row 23 only).
-Round 600: Summary food and gym split loading and Try again (index.tsx, hooks.ts). Flagged partly done.
-Round 601: follow-up. Mock fix in summaryVisual.render.test.tsx issued.
-Round 602: checkpoint. Full Jest with --ci, tsc, summaryVisual mock check. Snapshot not updated.
+Round 602: full Jest checkpoint green (370 suites, 2,443 tests), tsc 0.
 
 ## Next
-Round 603: /gym/session direct open must check today before saving.
+Round 603 (rewritten, 5 steps): direct /gym/session open re-checks today before saving.
+Then: rebuild queued gym workout row in hydrateGym after restart.
 Then: scan model constant wired to LUME_GEMINI_SCAN_MODEL (row 20).
-Loop rules: one screen or component per prompt, max 5 steps. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
+Loop rules: one step group per prompt, up to 5 steps (loop validator cap), up to 3 screens of the same kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
 
 ## Open work
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 20: both scan clients hardcode gemini-2.5-flash (404 live).
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; open screens do not redraw at midnight; server already_checked_in not tied to a date; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh; stale 'Today' label in gym history after midnight; seeded dev 'Today' row has no day.
-- Act warnings from store reset at summaryGymStatus.loading.render.test.tsx:139 (parked).
+- 31: gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save (round 603); open screens do not redraw at midnight; server already_checked_in not tied to a date; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh; stale 'Today' label in gym history after midnight; seeded dev 'Today' row has no day.
+- Act warnings from store reset at summaryGymStatus.loading.render.test.tsx:139 (parked). 4 act warnings in round 602 untraced.
 - Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
 - Translations: same day sheet strings are English only.
 
@@ -73,10 +72,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Round 574: row 28 closed by time box. Round 577: row 30 closed by time box.
-- Round 586 to 600: Gym and Summary fixes (see git log).
-- Round 601: follow-up for the round 600 partly-done flag.
-- Round 602: full Jest checkpoint with --ci, tsc, and the summaryVisual mock check in the same round.
-- Jev advisory (round 602): run 98%, agreed; checkpoint first.
+- Round 603: loop rejected the 8 step prompt; rewritten to 5 steps, same task. Jev advisory run 98%, agreed.
 
 ## Gotchas
-Jest: full paths or full run, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. No Prettier in the repo. Every prompt must say: work only on loop/phase4, never switch, push or merge.
+Jest: full paths or full run, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

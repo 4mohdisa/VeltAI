@@ -81,6 +81,10 @@ function typeWeight(tree: Tree, n: number, weight: string) {
   act(() => (pad.props.onDone as () => void)());
 }
 
+const finish = async (tree: Tree) => {
+  press(buttonWithTitle(tree, en.gymSession.finish)!);
+  await act(async () => new Promise((r) => setImmediate(r)));
+};
 const savedExercises = () => jest.mocked(logGymSession).mock.calls[0][1]?.exercises;
 
 test('removing a planned set that was not typed into leaves the other two', async () => {
@@ -97,7 +101,7 @@ test('removing a set that was typed into drops its value and moves the next set 
   typeWeight(tree, 2, '70');
   removeSet(tree, 1);
   expect(setCount(tree)).toBe(2);
-  press(buttonWithTitle(tree, en.gymSession.finish)!);
+  await finish(tree);
   // The removed set held the top weight (80), so a top weight of 70 means it is gone.
   expect(savedExercises()).toEqual([expect.objectContaining({ name: 'Bench Press', sets: 2, weight: 70 })]);
 });
@@ -106,7 +110,7 @@ test('finishing with 1 of 3 sets saves only that one set', async () => {
   const tree = await openSets();
   removeSet(tree, 3);
   removeSet(tree, 2);
-  press(buttonWithTitle(tree, en.gymSession.finish)!);
+  await finish(tree);
   expect(savedExercises()).toEqual([expect.objectContaining({ name: 'Bench Press', sets: 1, reps: 8, weight: 60 })]);
 });
 
@@ -118,6 +122,6 @@ test('removing every set shows the empty note, unticks the exercise and saves no
   expect(setCount(tree)).toBe(0);
   expect(allText(tree)).toContain(en.gymSession.noSets);
   expect(byLabel(tree, en.gymSession.rowNotDone.replace('{{name}}', 'Bench Press'))).toBeDefined();
-  press(buttonWithTitle(tree, en.gymSession.finish)!);
+  await finish(tree);
   expect(logGymSession).not.toHaveBeenCalled();
 });

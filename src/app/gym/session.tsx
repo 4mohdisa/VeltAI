@@ -24,6 +24,7 @@ import type { ExerciseLibraryItem, GymExerciseInput, LoggedParameters, Parameter
 import { lastSetsFor, useGymRange, type LastSets } from '@/lib/data/gymRange';
 import { useToday } from '@/lib/data/gymSchedule';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
+import { hydrateGym } from '@/lib/data/hooks';
 import { color, motion, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
@@ -208,6 +209,7 @@ export default function GymSessionScreen(): JSX.Element {
   // 'picker' is "Something else" — the library opens over the check-in.
   const [pickerVisible, setPickerVisible] = useState(mode === 'picker');
   const [saving, setSaving] = useState(false);
+  const [statusFailed, setStatusFailed] = useState(false);
   // Set while the "already logged today" sheet is open: the toast its save will show.
   const [confirmMessage, setConfirmMessage] = useState<string | null>(null);
   // Which value the docked bar is editing, and its raw entry string. One at a
@@ -215,6 +217,7 @@ export default function GymSessionScreen(): JSX.Element {
   const [pad, setPad] = useState<PadTarget | null>(null);
   const [entry, setEntry] = useState('');
   const extraSeq = useRef(0);
+  const checkingRef = useRef(false); // true while Finish reads the gym status
   const leavingRef = useRef(false); // true once we intentionally navigate away (skip the guard)
 
   const plannedRows = useMemo<Row[]>(
@@ -443,17 +446,37 @@ export default function GymSessionScreen(): JSX.Element {
 
   // A second workout on a logged day is allowed, but only once the user confirms it.
   // This device's own log counts too: the server may not have it yet (offline queue).
+  // Opened directly, the status is read again first: this device cannot know about
+  // a workout logged elsewhere. The rows are locked while it runs, so what is saved
+  // is what was finished.
   const finishWorkout = useCallback(
-    (successMessage: string) => {
+    async (successMessage: string) => {
+      if (checkingRef.current) return;
       if (!dirty) {
         showToast({ message: t('gymSession.nothingTicked'), tone: 'warn' });
         return;
       }
-      const loggedHere = currentStreak(useGymStore.getState().streak).gymLoggedToday;
-      if (today?.already_checked_in || loggedHere) setConfirmMessage(successMessage);
+      const alreadyLogged = () =>
+        today?.already_checked_in || currentStreak(useGymStore.getState().streak).gymLoggedToday;
+      if (mode === undefined && !alreadyLogged()) {
+        checkingRef.current = true;
+        setSaving(true);
+        setPad(null);
+        try {
+          await hydrateGym();
+          setStatusFailed(false);
+        } catch {
+          setStatusFailed(true);
+          return;
+        } finally {
+          checkingRef.current = false;
+          setSaving(false);
+        }
+      }
+      if (alreadyLogged()) setConfirmMessage(successMessage);
       else void saveWorkout(successMessage);
     },
-    [dirty, today, saveWorkout, t],
+    [dirty, mode, today, saveWorkout, t],
   );
 
   const closeConfirm = () => setConfirmMessage(null);
@@ -479,7 +502,7 @@ export default function GymSessionScreen(): JSX.Element {
             navigation.dispatch(e.data.action);
           },
         },
-        { text: t('gymSession.save'), onPress: () => finishWorkout(t('gymSession.progressSaved')) },
+        { text: t('gymSession.save'), onPress: () => void finishWorkout(t('gymSession.progressSaved')) },
         // Abort and resume the workout — without this the user is forced to either
         // discard or exit-with-save (AUDIT_REPORT.md M2).
         { text: t('gymSession.keepEditing'), style: 'cancel' },
@@ -636,7 +659,7 @@ export default function GymSessionScreen(): JSX.Element {
           hasExercises && !dayUnknown && !pad ? (
             <Button
               title={t('gymSession.finish')}
-              onPress={() => finishWorkout(t('gymSession.saved'))}
+              onPress={() => void finishWorkout(t('gymSession.saved'))}
               loading={saving}
               disabled={saving}
             />
@@ -661,7 +684,10 @@ export default function GymSessionScreen(): JSX.Element {
             onAction={() => setPickerVisible(true)}
           />
         ) : (
-          <View style={{ gap: space.md }}>
+          <View style={{ gap: space.md }} pointerEvents={saving ? 'none' : 'auto'}>
+            {statusFailed ? (
+              <LoadFailedNotice message={t('gym.loadFailed')} onRetry={() => void finishWorkout(t('gymSession.saved'))} />
+            ) : null}
             <Text variant="footnote" color={color.secondaryLabel}>
               {t('gymSession.tickHint')}
             </Text>

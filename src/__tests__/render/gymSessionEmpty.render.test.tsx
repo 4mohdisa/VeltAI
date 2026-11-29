@@ -8,7 +8,7 @@ import { track } from '@/lib/analytics';
 import { logGymSession } from '@/lib/data';
 import { useToday } from '@/lib/data/gymSchedule';
 import en from '@/lib/i18n/locales/en.json';
-import { renderScreen, tapHost } from './helpers';
+import { act, renderScreen, tapHost } from './helpers';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
@@ -26,6 +26,7 @@ jest.mock('@/lib/data/gymRange', () => ({
   useGymRange: () => ({ sessions: [] }),
 }));
 jest.mock('@/lib/data', () => ({ ...jest.requireActual('@/lib/data'), logGymSession: jest.fn() }));
+jest.mock('@/lib/data/hooks', () => ({ ...jest.requireActual('@/lib/data/hooks'), hydrateGym: jest.fn(async () => undefined) }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({ Skeleton: () => null, SkeletonList: () => null }));
 
@@ -60,20 +61,28 @@ function renderSession() {
 }
 const toast = () => useToastStore.getState().current?.message;
 
+const settle = async () => {
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+};
+
 beforeEach(() => jest.clearAllMocks());
 
-test('nothing ticked: Finish shows the message and saves nothing', () => {
+test('nothing ticked: Finish shows the message and saves nothing', async () => {
   const tree = renderSession();
   tapHost(tree, en.gymSession.finish);
+  await settle();
   expect(toast()).toBe(en.gymSession.nothingTicked);
   expect(logGymSession).not.toHaveBeenCalled();
   expect(track).not.toHaveBeenCalled();
 });
 
-test('one exercise ticked: Finish saves it exactly once', () => {
+test('one exercise ticked: Finish saves it exactly once', async () => {
   const tree = renderSession();
   tapHost(tree, en.gymSession.rowNotDone.replace('{{name}}', 'Bench Press'));
   tapHost(tree, en.gymSession.finish);
+  await settle();
   expect(logGymSession).toHaveBeenCalledTimes(1);
   expect(jest.mocked(logGymSession).mock.calls[0][1]?.exercises).toEqual([expect.objectContaining({ name: 'Bench Press' })]);
   expect(toast()).toBe(en.gymSession.saved);

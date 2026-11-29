@@ -9,7 +9,7 @@ import { useToastStore } from '@/components/display/toastStore';
 import { logGymSession } from '@/lib/data';
 import { useToday } from '@/lib/data/gymSchedule';
 import en from '@/lib/i18n/locales/en.json';
-import { findAll, renderScreen, tapHost } from './helpers';
+import { act, findAll, renderScreen, tapHost } from './helpers';
 
 const mockParams: { mode?: string } = {};
 jest.mock('expo-router', () => ({
@@ -27,6 +27,7 @@ jest.mock('@/lib/data/gymRange', () => ({
   useGymRange: () => ({ sessions: [] }),
 }));
 jest.mock('@/lib/data', () => ({ ...jest.requireActual('@/lib/data'), logGymSession: jest.fn() }));
+jest.mock('@/lib/data/hooks', () => ({ ...jest.requireActual('@/lib/data/hooks'), hydrateGym: jest.fn(async () => undefined) }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({ Skeleton: () => null, SkeletonList: () => null }));
 
@@ -64,7 +65,15 @@ const done = (name: string) => en.gymSession.rowDone.replace('{{name}}', name);
 const notDone = (name: string) => en.gymSession.rowNotDone.replace('{{name}}', name);
 const isTicked = (tree: Tree, name: string) => findAll(tree, (p) => p.accessibilityLabel === done(name)).length > 0;
 const tick = (tree: Tree, name: string) => tapHost(tree, notDone(name));
-const finish = (tree: Tree) => tapHost(tree, en.gymSession.finish);
+const settle = async () => {
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+};
+const finish = async (tree: Tree) => {
+  tapHost(tree, en.gymSession.finish);
+  await settle();
+};
 const toast = () => useToastStore.getState().current?.message;
 const savedNames = () => jest.mocked(logGymSession).mock.calls.map(([, workout]) => workout?.exercises?.map((e) => e.name));
 
@@ -73,42 +82,42 @@ beforeEach(() => {
   delete mockParams.mode;
 });
 
-test('a save that leaves the screen open unticks the exercise', () => {
+test('a save that leaves the screen open unticks the exercise', async () => {
   const tree = renderSession();
   tick(tree, 'Bench Press');
   expect(isTicked(tree, 'Bench Press')).toBe(true);
-  finish(tree);
+  await finish(tree);
   expect(savedNames()).toEqual([['Bench Press']]);
   expect(toast()).toBe(en.gymSession.saved);
   expect(router.back).not.toHaveBeenCalled();
   expect(isTicked(tree, 'Bench Press')).toBe(false);
 });
 
-test('Finish straight after shows the nothing ticked message and saves nothing', () => {
+test('Finish straight after shows the nothing ticked message and saves nothing', async () => {
   const tree = renderSession();
   tick(tree, 'Bench Press');
-  finish(tree);
-  finish(tree);
+  await finish(tree);
+  await finish(tree);
   expect(toast()).toBe(en.gymSession.nothingTicked);
   expect(logGymSession).toHaveBeenCalledTimes(1);
 });
 
-test('a second save sends only what was ticked since the first', () => {
+test('a second save sends only what was ticked since the first', async () => {
   const tree = renderSession();
   tick(tree, 'Bench Press');
-  finish(tree);
+  await finish(tree);
   tick(tree, 'Shoulder Press');
-  finish(tree);
+  await finish(tree);
   expect(savedNames()).toEqual([['Bench Press'], ['Shoulder Press']]);
 });
 
-test('exercises that open already ticked are unticked too', () => {
+test('exercises that open already ticked are unticked too', async () => {
   mockParams.mode = 'ticklist';
   const tree = renderSession();
   expect(isTicked(tree, 'Bench Press')).toBe(true);
-  finish(tree);
+  await finish(tree);
   expect(isTicked(tree, 'Bench Press')).toBe(false);
   expect(isTicked(tree, 'Shoulder Press')).toBe(false);
-  finish(tree);
+  await finish(tree);
   expect(logGymSession).toHaveBeenCalledTimes(1);
 });
