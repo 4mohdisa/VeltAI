@@ -11,6 +11,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"lume/backend/internal/config"
 )
 
 // ErrUnavailable is returned when no Gemini API key is configured.
@@ -19,24 +21,28 @@ var ErrUnavailable = errors.New("scan pipeline: gemini unavailable")
 // Gemini is the structured (geometry-constrained) vision client for pass 3 and
 // the nutrition-label reader. Base and HTTP are exported for tests.
 type Gemini struct {
-	Base string
-	HTTP *http.Client
-	key  string
+	Base  string
+	HTTP  *http.Client
+	key   string
+	model string
 }
 
-// NewGemini returns a structured-pipeline Gemini client; an empty key makes the
-// calls fail with ErrUnavailable.
+// NewGemini returns a structured-pipeline Gemini client on
+// config.GeminiScanModel; an empty key makes the calls fail with ErrUnavailable.
 func NewGemini(apiKey string) *Gemini {
 	return &Gemini{
-		Base: "https://generativelanguage.googleapis.com",
-		HTTP: &http.Client{Timeout: 30 * time.Second},
-		key:  apiKey,
+		Base:  "https://generativelanguage.googleapis.com",
+		HTTP:  &http.Client{Timeout: 30 * time.Second},
+		key:   apiKey,
+		model: config.GeminiScanModel(),
 	}
 }
 
 // newTestGemini injects a fake server (key is unexported, so tests can't set it).
 func newTestGemini(base string) *Gemini {
-	return &Gemini{Base: base, HTTP: http.DefaultClient, key: "test"}
+	g := NewGemini("test")
+	g.Base, g.HTTP = base, http.DefaultClient
+	return g
 }
 
 // Key reports whether an API key is configured (label handler uses it to 503).
@@ -273,7 +279,7 @@ func (g *Gemini) generate(ctx context.Context, prompt string, imageBytes []byte,
 		return "", err
 	}
 	// Key goes in a header, never the URL.
-	url := g.Base + "/v1beta/models/gemini-2.5-flash:generateContent"
+	url := g.Base + "/v1beta/models/" + g.model + ":generateContent"
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(payload))
 	if err != nil {
 		return "", err

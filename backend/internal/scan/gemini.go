@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"net/http"
 	"time"
+
+	"lume/backend/internal/config"
 )
 
 // ErrUnavailable is returned when no Gemini API key is configured.
@@ -38,18 +40,20 @@ type OCR interface {
 
 // Gemini calls the Gemini vision API. Base and HTTP are exported for tests.
 type Gemini struct {
-	Base string
-	HTTP *http.Client
-	key  string
+	Base  string
+	HTTP  *http.Client
+	key   string
+	model string
 }
 
-// NewGemini returns a Gemini-backed OCR; an empty key makes Extract fail
-// with ErrUnavailable.
+// NewGemini returns a Gemini-backed OCR on config.GeminiScanModel; an empty key
+// makes Extract fail with ErrUnavailable.
 func NewGemini(apiKey string) OCR {
 	return &Gemini{
-		Base: "https://generativelanguage.googleapis.com",
-		HTTP: &http.Client{Timeout: 30 * time.Second},
-		key:  apiKey,
+		Base:  "https://generativelanguage.googleapis.com",
+		HTTP:  &http.Client{Timeout: 30 * time.Second},
+		key:   apiKey,
+		model: config.GeminiScanModel(),
 	}
 }
 
@@ -85,7 +89,7 @@ func (g *Gemini) Extract(ctx context.Context, imageBase64, mimeType string) (Res
 		return Result{}, err
 	}
 	// Key goes in a header, never the URL: transport errors stringify the full URL.
-	url := g.Base + "/v1beta/models/gemini-2.5-flash:generateContent"
+	url := g.Base + "/v1beta/models/" + g.model + ":generateContent"
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(payload))
 	if err != nil {
 		return Result{}, err

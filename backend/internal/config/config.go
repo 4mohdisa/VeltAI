@@ -148,6 +148,17 @@ func LLMProvider() string {
 	return strings.ToLower(strings.TrimSpace(Env("LLM_PROVIDER", "gemini")))
 }
 
+// DefaultGeminiScanModel answers scans when LUME_GEMINI_SCAN_MODEL is unset.
+const DefaultGeminiScanModel = "gemini-2.5-flash"
+
+// GeminiScanModel is the Gemini model for photo, pipeline and label scans.
+func GeminiScanModel() string {
+	if v := strings.TrimSpace(lookup("LUME_GEMINI_SCAN_MODEL")); v != "" {
+		return v
+	}
+	return DefaultGeminiScanModel
+}
+
 // Timezone is the fallback timezone for server-side "today"/"yesterday" math
 // (streaks, morning brief, meal timing) when a request carries none, and for
 // background work with no request at all. Log dates are client-authored; this

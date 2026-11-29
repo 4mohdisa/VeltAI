@@ -14047,3 +14047,6 @@
 - 2026-11-30 05:42 Asked for the full Jest run this round because the flag says tests were not run; one follow-up round only, so the step is in the same prompt.
 - 2026-11-30 05:42 Kept the rule that unsynced rows match by queue key; no change to the server replay contract.
 - 2026-11-30 05:42 Left the offline direct-open Finish gap as an owner note (already in OWNER_CHECKS_phase4.md), not a new round.
+- 2026-11-30 05:44 Round 606: picked the scan model constant over the first-save refused workout. Row 20 comes before row 31 in the order Isa set, and the 404 on the live scan model is the biggest launch risk. The refused-workout case is a small edge in the last row and can follow.
+- 2026-11-30 05:44 Round 606: the scan model default stays gemini-2.5-flash. Only the source of the name changes, because approving a model is Isa's decision.
+- 2026-11-30 05:44 Round 606: Jev's current advice (run 94%) agrees with the pick, so no second look is needed.

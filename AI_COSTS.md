@@ -71,5 +71,5 @@ Heavy user: 4 insight generations a day, 1 brief, 2 questions a day:
 Worst case for one user who hits the daily limit every day at the insight
 price: 40 x 30 x $0.0017 = about $2.04 a month.
 
-Photo and label scans also use Gemini (`gemini-2.5-flash` in
-`backend/internal/scan`) and are not included above.
+Photo and label scans also use Gemini (`gemini-2.5-flash`
+unless `LUME_GEMINI_SCAN_MODEL` is set) and are not included above.

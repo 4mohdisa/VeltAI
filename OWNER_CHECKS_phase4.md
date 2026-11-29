@@ -183,7 +183,7 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Row 20: AI contract tests
 
 - [ ] **`LUME_TEST_ANTHROPIC_API_KEY` is not set**, so the live Anthropic insights test is parked. Set a capped test key in the environment, then from `backend/` run `LUME_TEST_LIVE_AI=1 go test -count=1 -v -run TestLive ./tests/ai_live`.
-- [ ] **The live photo scan fails: Gemini answers 404 to `gemini-2.5-flash`.** Both scan clients hardcode that model (`backend/internal/scan/gemini.go`, `backend/internal/scan/pipeline/gemini.go`). Google lists it as shut down on 1 Dec 2026 with `gemini-3.5-flash-lite` as the replacement. Approve the replacement model for photo, pipeline and label scans, then rerun the live test.
+- [ ] **The live photo scan fails: Gemini answers 404 to `gemini-2.5-flash`.** It is the default of `LUME_GEMINI_SCAN_MODEL`, which both scan clients read. Google lists it as shut down on 1 Dec 2026 with `gemini-3.5-flash-lite` as the replacement. Approve the replacement model for photo, pipeline and label scans, set `LUME_GEMINI_SCAN_MODEL` to it, then rerun the live test.
 
 ## Row 21: food data API tests
 

@@ -19,8 +19,8 @@ import (
 // Prices are USD per million tokens, read from the providers' pricing pages on
 // 30 Nov 2026.
 
-// gemini is priced for gemini-2.5-flash, which the scan client asks for, and
-// for gemini-3.5-flash-lite, which Google serves in its place from 1 Dec 2026.
+// gemini is priced for config.DefaultGeminiScanModel and for
+// gemini-3.5-flash-lite, which Google serves in its place from 1 Dec 2026.
 var gemini = provider{
 	testKeyEnv: "LUME_TEST_GEMINI_API_KEY", backendKeyEnv: "GEMINI_API_KEY",
 	usage: geminiUsage, inPerMillion: 0.30, outPerMillion: 2.50,

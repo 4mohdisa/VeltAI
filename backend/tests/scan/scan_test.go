@@ -12,6 +12,7 @@ import (
 
 	"lume/backend/internal/aiquota"
 	"lume/backend/internal/auth"
+	"lume/backend/internal/config"
 	"lume/backend/internal/scan"
 )
 
@@ -495,7 +496,7 @@ func TestGeminiRequestAndParsing(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Extract: %v", err)
 	}
-	if gotPath != "/v1beta/models/gemini-2.5-flash:generateContent" {
+	if gotPath != "/v1beta/models/"+config.GeminiScanModel()+":generateContent" {
 		t.Fatalf("path = %q", gotPath)
 	}
 	if gotKeyHeader != "test-key" {
