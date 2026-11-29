@@ -356,7 +356,7 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
       registerMealCreate(
         localId,
         api.scan.confirm({
-          date: selectedFoodDate(),
+          date: findScanItem(localId)?.day ?? selectedFoodDate(),
           meal_type: slot,
           food_name: r.food_name,
           quantity: r.quantity,
@@ -438,11 +438,14 @@ const warn = (label: string) => (e: unknown) => {
   devWarn(`[scan] ${label}:`, e);
 };
 
-/** Find a scanned row + the slot it lives in (its meal_type for confirm). */
-function findScanItem(itemId: string): { item: StoredFoodItem; slot: MealSlot } | null {
-  for (const m of useFoodStore.getState().meals) {
-    const item = m.items.find((it) => it.id === itemId);
-    if (item) return { item, slot: m.slot };
+/** Find a scanned row, with the day and slot it lives in (its date and meal_type
+ *  for confirm). Any day: the user may have moved on since the scan. */
+function findScanItem(itemId: string): { item: StoredFoodItem; slot: MealSlot; day: string } | null {
+  for (const [day, meals] of Object.entries(useFoodStore.getState().byDate)) {
+    for (const m of meals) {
+      const item = m.items.find((it) => it.id === itemId);
+      if (item) return { item, slot: m.slot, day };
+    }
   }
   return null;
 }
@@ -459,7 +462,7 @@ export function saveScannedItem(itemId: string): void {
   stopPoller(itemId); // ready by now, but never leave a poll running
   const found = findScanItem(itemId);
   if (!found) return;
-  const { item, slot } = found;
+  const { item, slot, day } = found;
 
   // Macros were kept fixed at the estimate weight while reviewing; scale to the
   // chosen weight exactly once, here, so there's no repeated-rounding drift.
@@ -510,7 +513,7 @@ export function saveScannedItem(itemId: string): void {
   registerMealCreate(
     itemId,
     api.scan.confirm({
-      date: selectedFoodDate(),
+      date: day,
       meal_type: slot,
       food_name: item.name,
       quantity: item.quantityG,

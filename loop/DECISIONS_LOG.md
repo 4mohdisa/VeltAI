@@ -13790,3 +13790,9 @@
 - 2026-11-30 04:07 Round 547: label scan follows the quick add fix (runOrQueue, one key, /api/food/logs) because row 25 is in progress and the quick add test showed the double save pattern.
 - 2026-11-30 04:07 Round 547: rewrote the prompt to 5 numbered steps because the loop rejected the 8 step prompt, which exceeds the loop's maximum of 5.
 - 2026-11-30 04:07 Round 547: one component per round kept, so scan confirm day, DST and unit tests wait for later rounds in the 544 to 558 time box.
+- 2026-11-30 04:09 Round 548 picks the scan confirm day fix: it is the next Row 25 step in the notes and is a real wrong-date data bug.
+- 2026-11-30 04:09 Full Jest checkpoint deferred to the loop's checkpoint round; this round runs only the type check and changed tests to keep the step small.
+- 2026-11-30 04:09 Queued-item disappearance and the missing fibre and ml unit issues are parked under row 25 for later rounds, inside the time box (parked at 556).
+- 2026-11-30 04:09 Round 548: prompt cut to one component (scan confirm) after the loop rejected the multi-screen prompt.
+- 2026-11-30 04:09 Scan confirm fix stays the next row 25 step; full Jest waits for the checkpoint round.
+- 2026-11-30 04:09 Queue-vanish and fibre items stay parked in row 25; one component per round.

@@ -281,6 +281,35 @@ test('a non-upgrade pipeline rejection falls back to the sync scan, calling api.
   );
 });
 
+test.each([
+  ['a scan made on day A while day B is selected saves under day A', false, '2026-01-10'],
+  ['a scan whose row is on no day falls back to the selected day', true, '2026-01-11'],
+])('%s', async (_name, rowGone, expectedDate) => {
+  useFoodStore.getState().setSelectedDate('2026-01-10');
+  mockTakePicture.mockResolvedValue({ base64: 'b64-top' });
+  mockPipeline.mockRejectedValue(new Error('503'));
+  let finishAnalysis: (result: unknown) => void = () => undefined;
+  mockAnalyze.mockImplementation(() => new Promise((resolve) => (finishAnalysis = resolve)));
+  mockConfirm.mockResolvedValue({ id: 'server-sync' });
+
+  const tree = renderCapture();
+  press(tree, 'Capture photo');
+  await settle();
+  pressTitle(tree, 'Use this photo');
+  await settle();
+  act(() => {
+    useFoodStore.getState().setSelectedDate('2026-01-11');
+    if (rowGone) useFoodStore.setState({ byDate: {}, meals: [] });
+  });
+  await act(async () => {
+    finishAnalysis({ food_name: 'Grilled Chicken', quantity: 150, unit: 'g', calories: 250, protein: 40, carbs: 5, fat: 8, fibre: 0, scan_session_id: 'sess-sync' });
+    await scanChainsSettled();
+  });
+
+  expect(mockConfirm).toHaveBeenCalledTimes(1);
+  expect(mockConfirm).toHaveBeenCalledWith(expect.objectContaining({ date: expectedDate }));
+});
+
 test('pressing "Save all items" on a ready scanned item calls api.scan.confirm with the reviewed item', async () => {
   mockConfirm.mockResolvedValue({ id: 'server-9' });
   const tree = await renderFoodLog();
