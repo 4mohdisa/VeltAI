@@ -14058,3 +14058,5 @@
 - 2026-11-30 05:48 Round 608: the automatic flag on round 607 is this task's one follow-up. Full Jest and tsc run first, then the user toast, both in this round as one step group.
 - 2026-11-30 05:48 Round 608: the NEXT item from round 607 (tell the user on refusal) is included because the silent disappearance is a user-facing flaw, and it reuses an existing toast pattern.
 - 2026-11-30 05:48 Round 608: the 14a items and the rest of row 31 wait until this follow-up is closed, as the one-follow-up rule requires.
+- 2026-11-30 05:50 Round 609: the automatic flag on round 608 is the one allowed follow-up for that task. It is a checkpoint (full tsc and full Jest, no file changes), because the 608 report says full Jest was not run after the toast change.
+- 2026-11-30 05:50 Round 609 ranks checkpoint first because it is the only open gate for 608. The 401 first-save fix is queued next, not this round, to keep the flagged task to one follow-up.
