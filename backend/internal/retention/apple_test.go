@@ -97,6 +97,33 @@ func TestWebhookFlagOnPicksDefaultMessage(t *testing.T) {
 	}
 }
 
+// Apple drops a real-time reply slower than 700 ms, so the slowest call counts,
+// not the p95. It covers the handler only, not the network.
+func TestWebhookRepliesWithinAppleLimit(t *testing.T) {
+	const runs, limit = 200, 700 * time.Millisecond
+	for _, c := range []struct {
+		name    string
+		enabled bool
+		code    int
+	}{
+		{"flag on", true, http.StatusOK},
+		{"flag off", false, http.StatusNotFound},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			times := sortedTimes(runs, func() {
+				if rec := webhook(c.enabled); rec.Code != c.code {
+					t.Fatalf("status = %d, want %d", rec.Code, c.code)
+				}
+			})
+			slowest := times[runs-1]
+			t.Logf("retention webhook slowest = %v over %d runs", slowest, runs)
+			if slowest >= limit {
+				t.Errorf("slowest reply %v, Apple allows %v", slowest, limit)
+			}
+		})
+	}
+}
+
 func TestUploadOutcomes(t *testing.T) {
 	m := retention.Messages[retention.DefaultMessageKey]
 	cases := []struct {

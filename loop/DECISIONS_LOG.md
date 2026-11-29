@@ -13619,3 +13619,7 @@
 - 2026-11-30 03:04 Trusted the loop notes and the latest report over the handover for row statuses (the handover is stale: it lists row 7 as PARTIAL and rows 16 and 18 as DIFFERENT). Step 4 reconciles the table against the notes.
 - 2026-11-30 03:04 Did not repeat the win back copy item: Isa's approval is still blocked, so it stays parked.
 - 2026-11-30 03:04 Simulator and Maestro flows deferred to row 23 per Isa's override 7.
+- 2026-11-30 03:06 Round 509: ran row 9 rather than asking. Jev rated ask at 61%, but the brief forbids asking; the risk is handled by parking the copy item.
+- 2026-11-30 03:06 Round 509: set 14a and 14b to BUILT, as round 500 closed 14a and the notes list 10-14b as BUILT. Their leftovers stay parked.
+- 2026-11-30 03:06 Round 509: the row 8 routing bug (running cancelled plan opens win back) is left for row 8 leftovers, to keep to one row per round.
+- 2026-11-30 03:06 Round 509: leaving_reason rows in export decided in this round's step 4 (keep if clearly labelled, else fix).

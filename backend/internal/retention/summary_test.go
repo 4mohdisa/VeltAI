@@ -173,6 +173,18 @@ func TestPG_SummaryCountsWindowAndIsolatesUsers(t *testing.T) {
 	}
 }
 
+// sortedTimes times each of runs calls, fastest first.
+func sortedTimes(runs int, call func()) []time.Duration {
+	times := make([]time.Duration, runs)
+	for i := range times {
+		start := time.Now()
+		call()
+		times[i] = time.Since(start)
+	}
+	slices.Sort(times)
+	return times
+}
+
 // Budget from PERF_BASELINE.md: slowest backend route, 200 ms p95, local
 // database, seeded heavy user (go run ./tools/seed).
 func TestPG_SummaryP95OnSeededHeavyUser(t *testing.T) {
@@ -186,15 +198,11 @@ func TestPG_SummaryP95OnSeededHeavyUser(t *testing.T) {
 		t.Skip("seed_heavy missing — run go run ./tools/seed against this database")
 	}
 	h := server(retention.NewPGStore(pool))
-	times := make([]time.Duration, runs)
-	for i := range times {
-		start := time.Now()
+	times := sortedTimes(runs, func() {
 		if rec := get(h, heavy); rec.Code != http.StatusOK {
 			t.Fatalf("status %d", rec.Code)
 		}
-		times[i] = time.Since(start)
-	}
-	slices.Sort(times)
+	})
 	p95 := times[runs*95/100-1]
 	t.Logf("retention summary p95 = %v over %d runs (seed_heavy)", p95, runs)
 	if p95 > budget {
