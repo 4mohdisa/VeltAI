@@ -201,4 +201,4 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 
 ## Row 27: memory soak
 
-- [ ] Row 27 2 hour run (needs Maestro, see Row 23, a simulator sign in and the soak flow, not written yet): with the flow repeating, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>` and keep its output outside the repo.
+- [ ] Row 27 2 hour run (needs Maestro, see Row 23, and a simulator sign in): open the app, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>`, start `.maestro/row27_soak.yaml` (command in its header), and keep its output outside the repo.

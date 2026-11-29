@@ -4,11 +4,14 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001 and 20261201000001; pin Dockerfile Go patch; choose LUME_DB_MAX_CONNS (default 10); select storekit/Lume.storekit in scheme; approve LUME_GEMINI_SCAN_MODEL; provide USDA_API_KEY and daily budget; install Maestro; rule on notification settings storage and AI consent withdrawal recording (row 26); confirm 100 MB memory limit; run 2 hour soak (OWNER_CHECKS_phase4.md).
 
-## State (round 567)
+## State (round 568)
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending). PARTIAL: 6b, 9, 20, 27, 31. DIFFERENT: 23, 28, 30.
+Round 567 checkpoint: tsc 0 errors; full Jest 360 suites, 2,369 tests green.
 
 ## Next
-Round 567: checkpoint, full tsc and full Jest, read only. Round 568: write .maestro/row27_soak.yaml from row23_tabs.yaml, check testIDs against src/. Then row 27 close-out (grep only), mark BUILT with owner check pending. Then 28 (snapshot set), 30 (docs), 31.
+Round 568 (now): write .maestro/row27_soak.yaml from row23_tabs.yaml, check testIDs against src/. Round 569: row 27 close-out (grep only), mark BUILT with owner check pending. Then 28 (snapshot set), 30 (docs), 31.
+Do not spend two rounds in a row on closing checks.
+Check the Jest worker force exit (log line 6011) only if it recurs in a later full run.
 
 ## Row 23 (DIFFERENT, time box closed)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
@@ -16,7 +19,7 @@ Blocked: Maestro not installed; sign in needs +clerk_test or E2E account; seed u
 
 ## Row 27 (PARTIAL)
 Done: scripts/soak-watch.mjs with --self-test (4 cases pass). Fails if no sample at or after minute 10, if the process is gone at any check, or if --out is inside the repo.
-Missing: soak flow, live run past minute 10, 2 hour run (owner check).
+Missing: soak flow (round 568), live run past minute 10, 2 hour run (owner check).
 
 ## Partial or open work
 - 11 (BUILT): device steps parked.

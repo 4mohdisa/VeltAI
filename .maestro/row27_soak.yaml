@@ -1,0 +1,100 @@
+# Row 27: memory soak. Cycles the tabs and opens and closes the food log, gym
+# session, settings and goals screens, for at least 2 hours. Logs nothing.
+#   maestro test -e E2E_EMAIL="$E2E_EMAIL" -e E2E_PASSWORD="$E2E_PASSWORD" .maestro/row27_soak.yaml
+# Open the app first, then start scripts/soak-watch.mjs on its PID. The app must
+# stay running: launchApp here keeps the process, so the PID does not change.
+# Sign in is a one-time email code: if the app is signed out, the flow enters
+# E2E_EMAIL and waits 3 minutes for the code to be typed by hand. The app has no
+# password field, so E2E_PASSWORD is accepted but not used.
+# The app must be in English: screens without a testID are found by their label.
+appId: fit.lume.app
+---
+- launchApp:
+    stopApp: false
+
+- runFlow:
+    when:
+      visible: "Get Started"
+    commands:
+      - tapOn: "Sign in"
+      - tapOn: "Continue with email.*"
+      - tapOn: "you@example.com"
+      - inputText: ${E2E_EMAIL}
+      - tapOn: "Send code"
+      - extendedWaitUntil:
+          visible:
+            id: "tab-index"
+          timeout: 180000
+
+# Soak run: at least 2 hours. The 5 spare minutes outlast the watcher's 120.
+- evalScript: ${output.soakEndsAt = Date.now() + 125 * 60 * 1000}
+- repeat:
+    while:
+      true: ${Date.now() < output.soakEndsAt}
+    commands:
+      # One pass: 2 cycles, roughly 2 minutes.
+      - repeat:
+          times: 2
+          commands:
+            - tapOn:
+                id: "tab-food"
+            - assertVisible:
+                id: "tab-food"
+                selected: true
+            - tapOn:
+                id: "tab-gym"
+            - assertVisible:
+                id: "tab-gym"
+                selected: true
+            - tapOn:
+                id: "tab-index"
+            - assertVisible:
+                id: "tab-index"
+                selected: true
+
+            # Food log
+            - tapOn: "Add"
+            - tapOn: "Log food"
+            - assertVisible: "Add meal"
+            - tapOn: "Close"
+            - assertNotVisible: "Add meal"
+
+            # Gym session: the chooser with a plan today, the exercise picker
+            # without one, neither when today is already logged.
+            - tapOn: "Add"
+            - tapOn: "Log gym session"
+            - runFlow:
+                when:
+                  visible: "How did it go\\?"
+                commands:
+                  - tapOn: "Close"
+                  - assertNotVisible: "How did it go\\?"
+            - runFlow:
+                when:
+                  visible: "Search exercises"
+                commands:
+                  - swipe:
+                      from: "Add Exercise"
+                      direction: DOWN
+                  - assertNotVisible: "Search exercises"
+            - tapOn:
+                id: "tab-index"
+            - assertVisible:
+                id: "tab-index"
+                selected: true
+
+            # Settings and goals
+            - tapOn: "Profile and settings"
+            - scrollUntilVisible:
+                element: "Goals"
+                direction: DOWN
+            - tapOn: "Goals"
+            - assertVisible: "Daily targets"
+            - tapOn: "Go back"
+            - assertNotVisible: "Daily targets"
+            - tapOn: "Go back"
+
+            # Back at the start
+            - assertVisible:
+                id: "tab-index"
+                selected: true

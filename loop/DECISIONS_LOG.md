@@ -13878,3 +13878,7 @@
 - 2026-11-30 04:43 Jev rated ask at 30 percent and advised a smaller task. Not used: Isa forbids questions, and a read only check is the smallest safe step.
 - 2026-11-30 04:43 Row 27 soak flow (.maestro/row27_soak.yaml) stays the next build step, because the last report says it was not written.
 - 2026-11-30 04:43 Row 27 is PARTIAL, not BUILT. The earlier plan to close it this round is moved after the flow exists.
+- 2026-11-30 04:44 Chose the row 27 soak flow over the Jest worker force exit check: the flow is the open step blocking row 27 and the checkpoint already passed, so a closing check would repeat the last round.
+- 2026-11-30 04:44 Kept the flow file-only with no Maestro or simulator run: Maestro is not installed and simulator flows run only in row 23 and the soak rows.
+- 2026-11-30 04:44 Kept E2E credentials as environment references: secrets never go in the repo or prompts.
+- 2026-11-30 04:44 Recorded the loop flag as a single follow-up on the previous checkpoint: the checkpoint had no open file work, so the next task moves on to the soak flow.
