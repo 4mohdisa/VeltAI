@@ -13723,3 +13723,16 @@
 - 2026-11-30 03:46 Row 22 stays BUILT with its scope gap parked (coverage report, state matrix, parity extension, accessibility). Reason: the row's time box is closed at round 530; Isa can reopen it.
 - 2026-11-30 03:46 Prompt uses 5 numbered steps to clear the loop's step limit in the last rejection.
 - 2026-11-30 03:46 Row 14a chip scope limited to wiring; throttle switch, don't-ask-again, feature_rated and npm run feedback stay parked (one part per round).
+- 2026-11-30 03:51 Round 533: row 14a set BUILT at its time box. The chip works for the core features; the rest is parked in the row notes.
+- 2026-11-30 03:51 Round 533: full Jest checkpoint before row 23, as the last report and handover asked, instead of a simulator run now (simulator runs are row 23 only).
+- 2026-11-30 03:51 Round 533: Jev said ask 25%; kept run, since Isa forbids questions and the open items are parked.
+- 2026-11-30 03:51 Round 533: the Settings rating throttle stays on Isa's list; no change to the throttle this round.
+- 2026-11-30 03:52 Round 534: full Jest checkpoint chosen first because the chip change touches the tab bar and eight data paths and the last full run predates it.
+- 2026-11-30 03:52 Loop note said the last prompt asked for more than one component: this prompt covers one component (the feedback chip wiring) only.
+- 2026-11-30 03:52 Row 14a closed in round 533 by time box; its stale wiring note is corrected in place, status unchanged.
+- 2026-11-30 03:52 Jev said ask (19%); kept run. Isa forbids asking, so the Settings rating throttle stays parked for Isa.
+- 2026-11-30 03:52 Chip ignored blocks Settings ratings: left as built, listed as Isa's ruling.
+- 2026-11-30 03:52 Round 534 runs the full checkpoint first, because the chip change in rounds 532-533 has not had a full run and foodStore and the tab bar are widely used.
+- 2026-11-30 03:52 Jev said ask (92% run). Kept run: Isa forbids questions, the Settings rating throttle stays parked for his ruling.
+- 2026-11-30 03:52 Row 14a note corrected in PHASE4_ROWS.md (chip is wired, HealthKit is not), because the report flagged the stale note.
+- 2026-11-30 03:52 The checkpoint is limited to one follow-up round, per override 6.
