@@ -1,14 +1,15 @@
 // PHASE4_ROWS.md row 25: an edit the server refuses with 409, because the row
-// changed since it was read, stays on screen over the refetched row and says so.
+// changed since it was read, stays on screen over the refetched row and says so. One
+// refused with 404, because the food was deleted, is dropped with its row (row 31).
 // Real store; fetch is mocked.
 import { useToastStore } from '@/components/display/toastStore';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
-import { editFoodItem } from '@/lib/data/mutations';
+import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import en from '@/lib/i18n/locales/en.json';
-import { __resetForTests } from '@/lib/offline/queue';
+import { __resetForTests, flush, pendingCount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -143,6 +144,89 @@ test('a food deleted before the conflict arrives stays deleted, with no toast', 
   await settle();
   expect(items()).toEqual([]);
   expect(toast()).toBeNull();
+});
+
+describe('a food deleted on the server', () => {
+  const patches = () => server.patches.length;
+  const expectGone = () => {
+    expect(items()).toEqual([]);
+    expect(useFoodStore.getState().heldEdits[ID]).toBeUndefined();
+    expect(pendingCount()).toBe(0);
+  };
+  beforeEach(() => void (server.rows = []));
+
+  test('drops the edit and the row, queues nothing and says so once', async () => {
+    const shown = jest.fn();
+    const unsubscribe = useToastStore.subscribe(shown);
+    editFoodItem(ID, { calories: 300 });
+    editFoodItem(ID, { name: 'Big oats' }); // while the first is on the wire
+    await settle();
+    unsubscribe();
+
+    expectGone();
+    expect(shown).toHaveBeenCalledTimes(1);
+    expect(toast()).toMatchObject({ message: en.food.noLongerInLogMessage, tone: 'error' });
+
+    await flush();
+    await hydrateFoodLog(DAY);
+    expectGone();
+    expect(patches()).toBe(1);
+  });
+
+  test('an edit held after a conflict is dropped the same way', async () => {
+    answerOnce(409);
+    answerOnce(400); // the refetch fails, so the row and its edit stay
+    editFoodItem(ID, { calories: 300 });
+    await settle();
+    editFoodItem(ID, { name: 'Big oats' });
+    await settle();
+    expectGone();
+    expect(toast()).toMatchObject({ message: en.food.noLongerInLogMessage });
+  });
+
+  test('saving a sheet still open on it says so again', async () => {
+    editFoodItem(ID, { calories: 300 });
+    await settle();
+    useToastStore.getState().dismiss();
+    editFoodItem(ID, { calories: 320 });
+    await settle();
+    expectGone();
+    expect(toast()).toMatchObject({ message: en.food.noLongerInLogMessage });
+  });
+
+  test.each([
+    ['deletes it', () => deleteFoodItem(ID)],
+    ['signs out', () => resetAllStores()],
+  ])('shows no toast when the user %s before the answer', async (_case, leave) => {
+    editFoodItem(ID, { calories: 300 });
+    await leave();
+    await settle();
+    expect(toast()).toBeNull();
+    expect(useFoodStore.getState().heldEdits[ID]).toBeUndefined();
+  });
+
+  test('an edit of a queued log drops its row when the food is gone once it lands', async () => {
+    useFoodStore.getState().reset();
+    server.mode = 'down';
+    const id = logMeal('Lunch', { name: 'Oats', quantityG: 80, calories: 200, protein: 10, carbs: 30, fat: 4 }, 'manual', false, DAY);
+    await settle();
+    editFoodItem(id, { calories: 300 });
+    await settle();
+    expect(pendingCount()).toBe(1);
+
+    // The replay answers with the row an earlier attempt stored, without the edit.
+    (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
+      ok: true,
+      status: 201,
+      json: async () => ({ data: { id: ID, calories: 200 }, error: null }),
+    }));
+    server.mode = 'ok';
+    await flush();
+    await settle();
+    expect(server.patches).toEqual([{ calories: 300 }]);
+    expectGone();
+    expect(toast()).toMatchObject({ message: en.food.noLongerInLogMessage });
+  });
 });
 
 test('sign-out drops a held edit', async () => {

@@ -202,7 +202,7 @@ const withQueueKey = (itemId: string, op: (queueKey: string) => Promise<void>) =
 onEditedLanded((row, edits) => {
   const held: Record<string, unknown> = row;
   const missing = Object.entries(edits).filter(([field, value]) => field in held && held[field] !== value);
-  if (missing.length > 0) sync(api.foodLogs.update(row.id, Object.fromEntries(missing)));
+  if (missing.length > 0) sync(saveFoodEdit(row.id, Object.fromEntries(missing)));
 });
 
 // --- Food log ---
@@ -302,6 +302,13 @@ const sendHeldEdits = async (id: string) => {
         sync(hydrateFoodLog(row.day));
         return;
       }
+      if (e instanceof ApiError && e.status === 404) {
+        // Nothing held: the user deleted the food, or signed out, meanwhile.
+        if (!heldEdit(id)) return;
+        food().deleteFoodItem(id);
+        showToast({ message: i18n.t('food.noLongerInLogMessage'), tone: 'error' });
+        return;
+      }
       devWarn('[data] background sync failed:', e);
     }
     if (heldEdit(id) === edit) holdEdit(id, undefined);
@@ -310,7 +317,8 @@ const sendHeldEdits = async (id: string) => {
 
 /** Save an edit to a server row, with any edit of it still held. One the server
  *  refuses because the row has changed (409) stays held and on screen over the
- *  refetched row, until the user saves again. */
+ *  refetched row, until the user saves again. One for a food the server no longer
+ *  has (404) is dropped with its row. */
 const saveFoodEdit = async (id: string, changes: FoodLogPatch) => {
   holdEdit(id, { ...heldEdit(id), ...changes });
   if (savingEdits.has(id)) return;

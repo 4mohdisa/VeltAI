@@ -14202,3 +14202,10 @@
 - 2026-11-30 06:38 Picked the Food tab 401 loss over the midnight redraw: it is a real data loss bug in a file already known and scoped, and the report named it as NEXT.
 - 2026-11-30 06:38 Kept the simulator out of this round (decision 7: simulator only in row 23 and soak rows).
 - 2026-11-30 06:38 Did not revisit the copy blocks on Isa; they stay on Blocked on Isa.
+- 2026-11-30 06:40 Round 644 flag: the Food tab 401 queue item depends on Isa's keep or clear decision (Blocked on Isa, do not retry). Its leftover is parked, so the one allowed follow-up goes to the next task instead.
+- 2026-11-30 06:40 Picked the 409 or 404 deleted food edit loss: it is real data loss and the report named it as next. Midnight redraw waits.
+- 2026-11-30 06:40 Jev said ask 61%. Ask is not allowed, so the choice stays on run. Jev said stop 5%, but the exit rule is not met.
+- 2026-11-30 06:40 Round 646: picked the deleted food edit loss, as the last report recommended, over the midnight redraw and property tests.
+- 2026-11-30 06:40 Round 646: prompt cut to 5 numbered steps because the loop rejected the 6 step prompt. The brief's 8 step limit is not what the loop accepts, so 5 is the cap.
+- 2026-11-30 06:40 Round 646: the 404 path reuses the Row 25 shared helper and one toast; no new es or fr strings.
+- 2026-11-30 06:40 Round 646: the Food tab second refresh loss and unsent saves after expiry stay parked for Isa; not touched this round.

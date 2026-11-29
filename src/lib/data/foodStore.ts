@@ -215,6 +215,7 @@ type FoodState = {
   editFoodItem: (itemId: string, patch: Partial<StoredFoodItem>) => void;
   /** Move a row to another meal on its own day; an emptied meal goes away. */
   moveFoodItem: (itemId: string, slot: MealSlot) => void;
+  /** Drop a row, and any edit of it still held. */
   deleteFoodItem: (itemId: string) => void;
   /** A create landed: give the row its server id, on whatever day holds it. If
    *  a refresh already brought the server's row in, that one stays. */
@@ -415,9 +416,10 @@ export const useFoodStore = create<FoodState>((set) => {
       ),
 
     deleteFoodItem: (itemId) =>
-      set((s) =>
-        commit(s, mapDayWithItem(s.byDate, itemId, (meals) => withoutItem(meals, itemId))),
-      ),
+      set((s) => ({
+        ...commit(s, mapDayWithItem(s.byDate, itemId, (meals) => withoutItem(meals, itemId))),
+        heldEdits: { ...s.heldEdits, [itemId]: undefined },
+      })),
 
     replaceItemId: (itemId, serverId) =>
       set((s) =>

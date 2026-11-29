@@ -1,7 +1,7 @@
 package foodtests
 
 // PHASE4_ROWS.md row 25: PATCH /api/food/logs/{id} refuses an edit based on a
-// version the row has moved on from, and writes nothing. Runs on Postgres when
+// version the row has moved on from, or whose row is gone, and writes nothing. Runs on Postgres when
 // LUME_TEST_DATABASE_URL is set, else on the fake store.
 
 import (
@@ -10,10 +10,21 @@ import (
 	"net/http"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 
 	"lume/backend/internal/food"
 )
+
+// deletedMeanwhile deletes the row after the handler has found its owner.
+type deletedMeanwhile struct{ food.Store }
+
+func (s deletedMeanwhile) UpdateLog(ctx context.Context, id string, p food.LogPatch) (food.Log, error) {
+	if err := s.DeleteLog(ctx, id); err != nil {
+		return food.Log{}, err
+	}
+	return s.Store.UpdateLog(ctx, id, p)
+}
 
 func TestPatchLogVersion(t *testing.T) {
 	ctx := context.Background()
@@ -79,6 +90,71 @@ func TestPatchLogVersion(t *testing.T) {
 			}
 			if after.Calories != 300 || after.Protein != protein || after.Version == before.Version {
 				t.Fatalf("row after the edit = %+v", after)
+			}
+		})
+	}
+}
+
+func TestPatchDeletedLog(t *testing.T) {
+	ctx := context.Background()
+	owner := fmt.Sprintf("edit_deleted_a_%d", os.Getpid())
+	other := fmt.Sprintf("edit_deleted_b_%d", os.Getpid())
+	var store food.Store = &fakeStore{}
+	if os.Getenv("LUME_TEST_DATABASE_URL") != "" {
+		pg, pool := daysPGStore(t)
+		seedOwner(t, pool, owner)
+		seedOwner(t, pool, other)
+		store = pg
+	}
+	deletedBefore := newMux(store, nil)
+	deletedDuring := newMux(deletedMeanwhile{store}, nil)
+
+	versioned := func(version string) map[string]any {
+		return map[string]any{"version": version, "food_name": "Big oats", "calories": 300, "quantity": 50}
+	}
+	unversioned := func(string) map[string]any {
+		return map[string]any{"food_name": "Big oats", "calories": 300, "quantity": 50}
+	}
+	cases := []struct {
+		name   string
+		user   string
+		before bool
+		body   func(version string) map[string]any
+	}{
+		{"deleted before the edit, with a version", owner, true, versioned},
+		{"deleted before the edit, no version", owner, true, unversioned},
+		{"deleted during the edit, with a version", owner, false, versioned},
+		{"deleted during the edit, no version", owner, false, unversioned},
+		{"another user's deleted food, with a version", other, true, versioned},
+		{"another user's deleted food, no version", other, true, unversioned},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			lunch := "lunch"
+			created, err := store.CreateLog(ctx, food.Log{UserID: owner, Date: "2026-11-30", MealType: &lunch, FoodName: "Oats", Calories: 200})
+			if err != nil {
+				t.Fatalf("create: %v", err)
+			}
+			mux := deletedDuring
+			if c.before {
+				mux = deletedBefore
+				if err := store.DeleteLog(ctx, created.ID); err != nil {
+					t.Fatalf("delete: %v", err)
+				}
+			}
+
+			rec := do(t, mux, http.MethodPatch, "/api/food/logs/"+created.ID, c.user, c.body(created.Version))
+			if rec.Code != http.StatusNotFound {
+				t.Fatalf("PATCH = %d, want 404 (body %s)", rec.Code, rec.Body.String())
+			}
+			if want := `{"data":null,"error":"not found"}`; strings.TrimSpace(rec.Body.String()) != want {
+				t.Fatalf("body = %s, want %s", rec.Body.String(), want)
+			}
+			for _, user := range []string{owner, other} {
+				logs, err := store.ListLogs(ctx, user, nil, nil, nil)
+				if err != nil || len(logs) != 0 {
+					t.Fatalf("logs of %s = %+v, %v, want none", user, logs, err)
+				}
 			}
 		})
 	}

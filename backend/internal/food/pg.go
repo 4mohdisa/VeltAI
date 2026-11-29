@@ -137,10 +137,10 @@ func (s *PGStore) UpdateLog(ctx context.Context, id string, p LogPatch) (Log, er
 		p.Calories, p.Protein, p.Carbs, p.Fat, p.Fibre, p.Source, p.Version)
 	l, err := scanLog(row)
 	if errors.Is(err, pgx.ErrNoRows) {
-		if p.Version != nil {
-			return Log{}, ErrConflict
+		if _, err := s.GetLogOwner(ctx, id); err != nil {
+			return Log{}, err
 		}
-		return Log{}, ErrNotFound
+		return Log{}, ErrConflict
 	}
 	return l, err
 }
