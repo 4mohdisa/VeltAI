@@ -144,6 +144,7 @@ var authzRoutes = []authzRoute{
 	{"GET /api/subscription", protected, ""},
 	{"GET /api/retention/summary", protected, ""},
 	{"POST /api/analytics/events", protected, ""},
+	{"GET /api/feedback", protected, ""},
 	{"POST /api/feedback", protected, ""},
 	{"POST /api/push/token", protected, ""},
 	{"DELETE /api/push/token", protected, ""},

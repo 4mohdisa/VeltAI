@@ -10,11 +10,9 @@ import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { color, radius, space, surface } from '@/lib/design/tokens';
-import type { FeatureKey } from '@/lib/feedback/features';
+import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { canPromptFeature, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
-
-export type FeatureRating = 'up' | 'down';
 
 export function FeatureFeedbackChip({
   featureKey,

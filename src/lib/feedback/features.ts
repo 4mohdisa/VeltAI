@@ -15,6 +15,8 @@ export const FEATURE_KEYS = [
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
+export type FeatureRating = 'up' | 'down';
+
 /** Asked only after a purchase or a cancel, so kept apart from the in-use prompts. */
 export const AFTER_PURCHASE_FEATURE_KEYS = ['paywall', 'trial'] as const;
 

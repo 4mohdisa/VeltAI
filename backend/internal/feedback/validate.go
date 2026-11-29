@@ -1,10 +1,12 @@
-// Package feedback stores help and feedback messages sent from Settings. The
+// Package feedback stores help and feedback messages and feature ratings sent
+// from Settings, and lists a user's own back to them. The
 // author is always the verified caller; nothing about the request itself
 // (headers, IP address, logs, tokens, email) is kept.
 package feedback
 
 import (
 	"errors"
+	"regexp"
 	"strings"
 	"unicode/utf8"
 )
@@ -12,45 +14,83 @@ import (
 const (
 	maxMessage = 2000 // characters, after trimming
 	maxField   = 64   // characters, app_version and device_model
+
+	kindMessage       = "message"
+	kindFeatureRating = "feature_rating"
 )
 
 var categories = map[string]bool{"bug": true, "idea": true, "account": true, "other": true}
 
-// Request is the POST /api/feedback body.
+// featureKey is the shape of a feature key. The list of keys lives in the app
+// (src/lib/feedback/features.ts).
+var featureKey = regexp.MustCompile(`^[a-z][a-z_]{0,63}$`)
+
+// Request is the POST /api/feedback body. Kind is message (the default:
+// category and message) or feature_rating (feature, rating and an optional note).
 type Request struct {
+	Kind        string  `json:"kind"`
+	Feature     string  `json:"feature"`
+	Rating      string  `json:"rating"`
+	Note        string  `json:"note"`
 	Category    string  `json:"category"`
 	Message     string  `json:"message"`
 	AppVersion  *string `json:"app_version"`
 	DeviceModel *string `json:"device_model"`
 }
 
-// Feedback is one validated message, ready for storage. A nil field was not
-// sent and is stored as null.
+// Feedback is one validated message or rating, ready for storage. A nil or empty
+// field was not sent and is stored as null. Message holds a rating's note.
 type Feedback struct {
+	Kind        string
+	Feature     string
+	Rating      string
 	Category    string
 	Message     string
 	AppVersion  *string
 	DeviceModel *string
 }
 
-// Validate checks the request and returns the trimmed message ready to store.
+// Validate checks the request and returns the trimmed feedback ready to store.
 func (r Request) Validate() (Feedback, error) {
-	if !categories[r.Category] {
-		return Feedback{}, errors.New("category must be one of bug, idea, account, other")
-	}
-	msg := strings.TrimSpace(r.Message)
-	if n := utf8.RuneCountInString(msg); n == 0 || n > maxMessage {
-		return Feedback{}, errors.New("message must be 1 to 2000 characters")
-	}
-	appVersion, err := optional(r.AppVersion, "app_version")
+	f, err := r.content()
 	if err != nil {
 		return Feedback{}, err
 	}
-	deviceModel, err := optional(r.DeviceModel, "device_model")
-	if err != nil {
+	if f.AppVersion, err = optional(r.AppVersion, "app_version"); err != nil {
 		return Feedback{}, err
 	}
-	return Feedback{Category: r.Category, Message: msg, AppVersion: appVersion, DeviceModel: deviceModel}, nil
+	if f.DeviceModel, err = optional(r.DeviceModel, "device_model"); err != nil {
+		return Feedback{}, err
+	}
+	return f, nil
+}
+
+// content checks the fields that belong to the request's kind.
+func (r Request) content() (Feedback, error) {
+	switch r.Kind {
+	case "", kindMessage:
+		if !categories[r.Category] {
+			return Feedback{}, errors.New("category must be one of bug, idea, account, other")
+		}
+		msg := strings.TrimSpace(r.Message)
+		if n := utf8.RuneCountInString(msg); n == 0 || n > maxMessage {
+			return Feedback{}, errors.New("message must be 1 to 2000 characters")
+		}
+		return Feedback{Kind: kindMessage, Category: r.Category, Message: msg}, nil
+	case kindFeatureRating:
+		if !featureKey.MatchString(r.Feature) {
+			return Feedback{}, errors.New("feature must be a feature key")
+		}
+		if r.Rating != "up" && r.Rating != "down" {
+			return Feedback{}, errors.New("rating must be up or down")
+		}
+		note := strings.TrimSpace(r.Note)
+		if utf8.RuneCountInString(note) > maxMessage {
+			return Feedback{}, errors.New("note must be at most 2000 characters")
+		}
+		return Feedback{Kind: kindFeatureRating, Feature: r.Feature, Rating: r.Rating, Message: note}, nil
+	}
+	return Feedback{}, errors.New("kind must be message or feature_rating")
 }
 
 // optional trims a field; absent or blank becomes nil, over maxField is an error.

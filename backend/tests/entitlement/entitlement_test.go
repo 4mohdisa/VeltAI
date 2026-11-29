@@ -124,6 +124,7 @@ func TestPolicyTable(t *testing.T) {
 		{"DELETE", "/api/integrations/strava", entitlement.Free}, // revoke a connection
 		{"GET", "/api/export", entitlement.Free},                 // GDPR access
 		{"DELETE", "/api/profile", entitlement.Free},             // account deletion
+		{"GET", "/api/feedback", entitlement.Free},
 		{"POST", "/api/feedback", entitlement.Free},
 		{"DELETE", "/api/push/token", entitlement.Free}, // stop push to a device
 		{"POST", "/api/webhooks/revenuecat", entitlement.Free},

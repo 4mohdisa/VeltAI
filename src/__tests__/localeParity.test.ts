@@ -34,6 +34,10 @@ const ENGLISH_ONLY = new Set([
   ...flatten(en.onboarding.paywall.terms, 'onboarding.paywall.terms').keys(),
   // The feature feedback chip (src/components/feedback/FeatureFeedbackChip.tsx).
   ...flatten(en.feedback.chip, 'feedback.chip').keys(),
+  // The feature rating and My feedback sections (src/app/profile/feedback.tsx).
+  ...flatten(en.feedback.rating, 'feedback.rating').keys(),
+  ...flatten(en.feedback.features, 'feedback.features').keys(),
+  ...flatten(en.feedback.mine, 'feedback.mine').keys(),
   // English only for now: es and fr text waits for Isa.
   'aiQuery.consentNeeded',
   'gymSession.removeSet',

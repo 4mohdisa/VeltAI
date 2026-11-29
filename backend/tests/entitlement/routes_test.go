@@ -34,6 +34,7 @@ var publicRoutes = map[string]bool{
 	// Data export, account deletion and feedback.
 	"GET /api/export":     true,
 	"DELETE /api/profile": true,
+	"GET /api/feedback":   true,
 	"POST /api/feedback":  true,
 
 	// Removing a push token stops push to that device.

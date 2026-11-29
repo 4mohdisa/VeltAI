@@ -169,3 +169,7 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Row 18c: next deploy
 
 - [ ] **Pin the Go patch version.** In `backend/Dockerfile`, pin `golang:1.26.11-bookworm` or later at the next deploy, and rerun govulncheck on the image. `backend/go.mod` now needs Go 1.26.11, so a build on an older cached `golang:1.26-bookworm` image can fail.
+
+## Row 14a: next deploy
+
+- [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` before deploying the backend.** Without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.

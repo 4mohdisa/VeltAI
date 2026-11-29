@@ -134,6 +134,37 @@
       "thumbsUp": "Yes, this was useful",
       "thumbsDown": "No, this was not useful",
       "dismiss": "Dismiss"
+    },
+    "rating": {
+      "featureLabel": "Rate a feature",
+      "ratingLabel": "How is it?",
+      "up": "Thumbs up",
+      "down": "Thumbs down",
+      "noteLabel": "Note (optional)",
+      "notePlaceholder": "What works, or what went wrong?",
+      "recent": "You can rate one feature a day, and each feature once every 30 days. Please try again later.",
+      "send": "Send rating",
+      "sent": "Thanks, your rating was sent.",
+      "error": "Couldn't send your rating. Check your connection and try again."
+    },
+    "features": {
+      "food_logging": "Food logging",
+      "barcode_scan": "Barcode scan",
+      "photo_scan": "Photo scan",
+      "ai_insights": "AI insights",
+      "gym_session": "Gym session",
+      "workout_templates": "Workout templates",
+      "goals": "Goals",
+      "streaks": "Streaks",
+      "export": "Data export",
+      "notifications": "Notifications",
+      "healthkit": "Apple Health"
+    },
+    "mine": {
+      "title": "My feedback",
+      "emptyTitle": "No feedback yet",
+      "emptyBody": "Messages and ratings you send will show here.",
+      "error": "Couldn't load your feedback."
     }
   },
   "profile": {

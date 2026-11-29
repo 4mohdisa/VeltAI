@@ -1,6 +1,7 @@
-// Help and feedback (PHASE3_ROWS.md row 10). A category, a message, and an
-// opt-in switch for the app version and device model. Sends only what is shown
-// here: no logs, headers, tokens or email.
+// Help and feedback (PHASE3_ROWS.md row 10, PHASE4_ROWS.md row 14a). A category,
+// a message, and an opt-in switch for the app version and device model; then a
+// feature rating, which the same switch covers, and My feedback. Sends only what
+// is shown here: no logs, headers, tokens or email.
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -9,22 +10,19 @@ import * as Device from 'expo-device';
 import { Screen } from '@/components/navigation/Screen';
 import { SettingsList } from '@/components/display/SettingsList';
 import { showToast } from '@/components/display/toastStore';
+import { FeatureRatingForm } from '@/components/feedback/FeatureRatingForm';
+import { MyFeedback } from '@/components/feedback/MyFeedback';
 import { Button } from '@/components/forms/Button';
 import { SegmentedField } from '@/components/forms/SegmentedField';
 import { TextField } from '@/components/forms/TextField';
-import { api, type FeedbackCategory, type FeedbackInput } from '@/lib/api';
+import { api, type FeedbackCategory, type FeedbackDeviceFields, type FeedbackItem } from '@/lib/api';
 import { VERSION_LABEL } from '@/lib/appVersion';
+import { useApi } from '@/lib/data/gymSchedule';
 import { space } from '@/lib/design/tokens';
+import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 
-const MAX_MESSAGE = 2000;
 const MAX_FIELD = 64;
 const CATEGORIES: FeedbackCategory[] = ['bug', 'idea', 'account', 'other'];
-const CATEGORY_KEY = {
-  bug: 'feedback.categoryBug',
-  idea: 'feedback.categoryIdea',
-  account: 'feedback.categoryAccount',
-  other: 'feedback.categoryOther',
-} as const;
 
 export default function FeedbackScreen() {
   const { t } = useTranslation();
@@ -33,19 +31,22 @@ export default function FeedbackScreen() {
   const [includeDevice, setIncludeDevice] = useState(false);
   const [sending, setSending] = useState(false);
 
+  const mine = useApi<FeedbackItem[]>(() => api.feedback.list(), []);
+
+  const deviceFields: FeedbackDeviceFields = includeDevice
+    ? {
+        app_version: VERSION_LABEL.slice(0, MAX_FIELD),
+        device_model: (Device.modelName ?? '').slice(0, MAX_FIELD),
+      }
+    : {};
   const trimmed = message.trim();
   const canSend = category !== '' && trimmed.length > 0 && !sending;
 
   const send = async () => {
     if (!canSend) return;
-    const input: FeedbackInput = { category, message: trimmed };
-    if (includeDevice) {
-      input.app_version = VERSION_LABEL.slice(0, MAX_FIELD);
-      input.device_model = (Device.modelName ?? '').slice(0, MAX_FIELD);
-    }
     setSending(true);
     try {
-      await api.feedback.post(input);
+      await api.feedback.post({ category, message: trimmed, ...deviceFields });
       showToast({ message: t('feedback.sent'), tone: 'success' });
       router.back();
     } catch {
@@ -59,7 +60,7 @@ export default function FeedbackScreen() {
     <Screen variant="floating" eyebrow={t('settings.supportEyebrow')} title={t('feedback.title')} showBack contentStyle={{ gap: space.xl }}>
       <SegmentedField
         label={t('feedback.categoryLabel')}
-        options={CATEGORIES.map((value) => ({ value, label: t(CATEGORY_KEY[value]) }))}
+        options={CATEGORIES.map((value) => ({ value, label: t(FEEDBACK_CATEGORY_KEY[value]) }))}
         value={category}
         onChange={setCategory}
         variant="inset"
@@ -71,7 +72,7 @@ export default function FeedbackScreen() {
         helper={t('feedback.counter', { count: message.length })}
         value={message}
         onChangeText={setMessage}
-        maxLength={MAX_MESSAGE}
+        maxLength={MAX_FEEDBACK_TEXT}
         multiline
       />
       <SettingsList
@@ -92,6 +93,8 @@ export default function FeedbackScreen() {
         disabled={!canSend}
         onPress={() => void send()}
       />
+      <FeatureRatingForm deviceFields={deviceFields} onSent={mine.refetch} />
+      <MyFeedback items={mine.data} loading={mine.loading} isError={mine.isError} onRetry={mine.refetch} />
     </Screen>
   );
 }

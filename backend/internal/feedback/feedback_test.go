@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -39,6 +40,16 @@ func (m *memStore) Insert(_ context.Context, userID string, f feedback.Feedback)
 	return fmt.Sprintf("id_%d", len(m.rows)), nil
 }
 
+func (m *memStore) List(_ context.Context, userID string) ([]feedback.Item, error) {
+	items := []feedback.Item{}
+	for i, r := range m.rows {
+		if r.userID == userID {
+			items = append(items, feedback.Item{ID: fmt.Sprintf("id_%d", i+1), Kind: r.f.Kind})
+		}
+	}
+	return items, nil
+}
+
 func server(store feedback.Store, writePerMin int) http.Handler {
 	mux := http.NewServeMux()
 	feedback.Register(mux, store)
@@ -48,7 +59,11 @@ func server(store feedback.Store, writePerMin int) http.Handler {
 }
 
 func post(h http.Handler, user, body string) *httptest.ResponseRecorder {
-	r := httptest.NewRequest(http.MethodPost, "/api/feedback", strings.NewReader(body))
+	return send(h, http.MethodPost, user, body)
+}
+
+func send(h http.Handler, method, user, body string) *httptest.ResponseRecorder {
+	r := httptest.NewRequest(method, "/api/feedback", strings.NewReader(body))
 	if user != "" {
 		r.Header.Set("Authorization", "Bearer "+user)
 	}
@@ -84,6 +99,61 @@ func TestValidFeedbackStoresOneRowForCaller(t *testing.T) {
 	}
 }
 
+func TestFeatureRatingStoredForCaller(t *testing.T) {
+	store := &memStore{}
+	rec := post(server(store, 10), "user_a",
+		`{"kind":"feature_rating","feature":"photo_scan","rating":"up","note":"  Fast  ","app_version":"1.4.0","category":"bug","message":"ignored"}`)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("status = %d, body %s", rec.Code, rec.Body)
+	}
+	got := store.rows[0]
+	if f := got.f; got.userID != "user_a" || f.Kind != "feature_rating" || f.Feature != "photo_scan" || f.Rating != "up" ||
+		f.Message != "Fast" || f.Category != "" || f.AppVersion == nil || *f.AppVersion != "1.4.0" {
+		t.Errorf("stored %+v", got)
+	}
+}
+
+func TestListIsCallerOnlyAndNeedsAToken(t *testing.T) {
+	store := &memStore{}
+	h := server(store, 10)
+	post(h, "user_a", `{"category":"bug","message":"hi"}`)
+	if got := listed(t, h, "user_a"); len(got) != 1 {
+		t.Errorf("user A sees %d, want 1", len(got))
+	}
+	if got := listed(t, h, "user_b"); len(got) != 0 {
+		t.Errorf("user B sees %d, want 0", len(got))
+	}
+	if rec := send(h, http.MethodGet, "", ""); rec.Code != http.StatusUnauthorized {
+		t.Errorf("no token: status = %d, want 401", rec.Code)
+	}
+}
+
+// listed is the user's GET /api/feedback, one "kind feature rating message" each.
+func listed(t *testing.T, h http.Handler, user string) []string {
+	t.Helper()
+	rec := send(h, http.MethodGet, user, "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("list: status = %d, body %s", rec.Code, rec.Body)
+	}
+	var body struct {
+		Data []feedback.Item `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil || body.Data == nil {
+		t.Fatalf("list body: %v (%s)", err, rec.Body)
+	}
+	text := func(v *string) string {
+		if v == nil {
+			return "-"
+		}
+		return *v
+	}
+	lines := make([]string, len(body.Data))
+	for i, it := range body.Data {
+		lines[i] = strings.Join([]string{it.Kind, text(it.Feature), text(it.Rating), text(it.Message)}, " ")
+	}
+	return lines
+}
+
 func TestNoTokenIs401(t *testing.T) {
 	store := &memStore{}
 	if rec := post(server(store, 10), "", `{"category":"bug","message":"hi"}`); rec.Code != http.StatusUnauthorized {
@@ -104,6 +174,12 @@ func TestInvalidRequestsRejected(t *testing.T) {
 		"app_version over 64":  `{"category":"idea","message":"hi","app_version":"` + strings.Repeat("1", 65) + `"}`,
 		"device_model over 64": `{"category":"idea","message":"hi","device_model":"` + strings.Repeat("x", 65) + `"}`,
 		"not JSON":             `category=bug`,
+		"unknown kind":         `{"kind":"praise","category":"idea","message":"hi"}`,
+		"rating, no feature":   `{"kind":"feature_rating","rating":"up"}`,
+		"rating, odd feature":  `{"kind":"feature_rating","feature":"Food log!","rating":"up"}`,
+		"rating, no rating":    `{"kind":"feature_rating","feature":"goals"}`,
+		"rating, odd rating":   `{"kind":"feature_rating","feature":"goals","rating":"5"}`,
+		"rating, long note":    `{"kind":"feature_rating","feature":"goals","rating":"up","note":"` + strings.Repeat("a", 2001) + `"}`,
 	}
 	for name, body := range cases {
 		store := &memStore{}
@@ -180,9 +256,23 @@ func TestPG_FeedbackRowsBelongToCallerOnly(t *testing.T) {
 		t.Fatalf("status = %d, body %s", rec.Code, rec.Body)
 	}
 
+	if rec := post(h, a, `{"kind":"feature_rating","feature":"barcode_scan","rating":"down","note":" Slow "}`); rec.Code != http.StatusCreated {
+		t.Fatalf("rating with a note: status = %d, body %s", rec.Code, rec.Body)
+	}
+	if rec := post(h, a, `{"kind":"feature_rating","feature":"goals","rating":"up"}`); rec.Code != http.StatusCreated {
+		t.Fatalf("rating without a note: status = %d, body %s", rec.Code, rec.Body)
+	}
+	want := []string{"feature_rating goals up -", "feature_rating barcode_scan down Slow", "message - - hello"}
+	if got := listed(t, h, a); !slices.Equal(got, want) {
+		t.Errorf("user A's list = %q, want %q", got, want)
+	}
+	if got := listed(t, h, b); len(got) != 0 {
+		t.Errorf("user B's list = %q, want none of user A's", got)
+	}
+
 	var aRows, bRows int
 	var appVersion, deviceModel *string
-	if err := pool.QueryRow(ctx, `SELECT count(*) FROM feedback WHERE user_id = $1`, a).Scan(&aRows); err != nil {
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM feedback WHERE user_id = $1 AND kind = 'message'`, a).Scan(&aRows); err != nil {
 		t.Fatal(err)
 	}
 	if err := pool.QueryRow(ctx, `SELECT count(*) FROM feedback WHERE user_id = $1`, b).Scan(&bRows); err != nil {
@@ -191,7 +281,7 @@ func TestPG_FeedbackRowsBelongToCallerOnly(t *testing.T) {
 	if aRows != 1 || bRows != 0 {
 		t.Fatalf("rows: user A %d, user B %d; want 1 and 0", aRows, bRows)
 	}
-	if err := pool.QueryRow(ctx, `SELECT app_version, device_model FROM feedback WHERE user_id = $1`, a).Scan(&appVersion, &deviceModel); err != nil {
+	if err := pool.QueryRow(ctx, `SELECT app_version, device_model FROM feedback WHERE user_id = $1 AND kind = 'message'`, a).Scan(&appVersion, &deviceModel); err != nil {
 		t.Fatal(err)
 	}
 	if appVersion != nil || deviceModel != nil {

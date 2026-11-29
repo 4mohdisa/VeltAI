@@ -189,6 +189,14 @@ const cases: Case[] = [
     path: '/api/scan/calibration-report',
   },
   {
+    name: 'feedback.post (feature rating)',
+    call: () => api.feedback.post({ kind: 'feature_rating', feature: 'goals', rating: 'up', note: 'Clear' }),
+    method: 'POST',
+    path: '/api/feedback',
+    body: { kind: 'feature_rating', feature: 'goals', rating: 'up', note: 'Clear' },
+  },
+  { name: 'feedback.list', call: () => api.feedback.list(), method: 'GET', path: '/api/feedback' },
+  {
     name: 'scan.feedback',
     call: () => api.scan.feedback('ss1', 'spot_on'),
     method: 'POST',

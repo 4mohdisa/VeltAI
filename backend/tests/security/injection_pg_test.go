@@ -170,6 +170,8 @@ var fuzzRoutes = []fuzzRoute{
 		fields: []string{"events.0.name", "events.0.session_id", "events.0.client_ts"}},
 	{pattern: "POST /api/feedback", body: `{"category":"bug","message":"It broke","app_version":"1.0.0","device_model":"iPhone"}`,
 		fields: []string{"category", "message", "app_version", "device_model"}},
+	{pattern: "POST /api/feedback", body: `{"kind":"feature_rating","feature":"barcode_scan","rating":"up","note":"Quick"}`,
+		fields: []string{"kind", "feature", "rating", "note"}},
 	{pattern: "POST /api/push/token", body: `{"token":"ExponentPushToken[abc]","platform":"ios"}`, fields: []string{"token", "platform"}},
 	{pattern: "DELETE /api/push/token", body: `{"token":"ExponentPushToken[abc]"}`, fields: []string{"token"}},
 	{pattern: "POST /api/debug-reports", body: `{"client_id":"c1","created_at":"2026-11-01T08:00:00Z","title":"Crash","notes":"n","severity":"low","kind":"bug","area":"food","trigger":"button","route":"/today","app_version":"1.0.0","build_number":"1"}`,

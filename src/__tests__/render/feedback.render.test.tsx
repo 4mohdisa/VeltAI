@@ -1,7 +1,8 @@
 // PHASE3_ROWS.md row 10: the Help and feedback screen (src/app/profile/feedback.tsx).
 // Send stays disabled until a category is chosen and the message has text; the
 // device switch starts off, and the request body carries app_version and
-// device_model only when it is on.
+// device_model only when it is on. The feature rating and My feedback sections
+// (PHASE4_ROWS.md row 14a) are covered in feedbackRating.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FeedbackScreen from '@/app/profile/feedback';
@@ -11,8 +12,10 @@ import { act, findAll, renderScreen } from './helpers';
 const mockPost = jest.fn();
 
 jest.mock('@/lib/api', () => ({
-  api: { feedback: { post: (...args: unknown[]) => mockPost(...args) } },
+  api: { feedback: { post: (...args: unknown[]) => mockPost(...args), list: async () => [] } },
 }));
+
+jest.mock('@/components/display/LoadingSkeleton', () => ({ SkeletonList: () => null }));
 
 jest.mock('@/lib/appVersion', () => ({ VERSION_LABEL: '1.4.0 (12)' }));
 

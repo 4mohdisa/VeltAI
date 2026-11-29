@@ -78,6 +78,7 @@ var publicRoutes = map[string]bool{
 	"DELETE /api/ai/consent": true,
 	"GET /api/export":        true,
 	"DELETE /api/profile":    true,
+	"GET /api/feedback":      true,
 	"POST /api/feedback":     true,
 	// Removing a push token stops push to that device, so a lapsed subscriber
 	// can always do it. Registering one (POST) stays gated.

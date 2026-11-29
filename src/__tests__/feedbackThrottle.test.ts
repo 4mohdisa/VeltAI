@@ -4,6 +4,7 @@
 import { AFTER_PURCHASE_FEATURE_KEYS, FEATURE_KEYS } from '@/lib/feedback/features';
 import {
   canPromptFeature,
+  canRateFeature,
   INITIAL_FEEDBACK_PROMPT_STATE,
   recordPrompt,
   type FeedbackPromptState,
@@ -102,5 +103,21 @@ describe('recordPrompt', () => {
     expect(reason(next, T0 + HOUR).reason).toBe('feature_cooldown');
     expect(canPromptFeature(next, 'goals', T0 + HOUR, false).reason).toBe('daily_limit');
     expect(canPromptFeature(next, 'goals', T0 + DAY, false).allowed).toBe(true);
+  });
+});
+
+describe('rating from Settings', () => {
+  test('the first session and prompts switched off do not block it', () => {
+    expect(canRateFeature(INITIAL_FEEDBACK_PROMPT_STATE, 'barcode_scan', T0)).toBe(true);
+    expect(canRateFeature(ready({ enabled: false }), 'barcode_scan', T0)).toBe(true);
+  });
+
+  test('the 30 day, one a day and do not ask again rules do', () => {
+    const rated = recordPrompt(INITIAL_FEEDBACK_PROMPT_STATE, 'barcode_scan', T0);
+    expect(canRateFeature(rated, 'goals', T0 + DAY - 1)).toBe(false);
+    expect(canRateFeature(rated, 'goals', T0 + DAY)).toBe(true);
+    expect(canRateFeature(rated, 'barcode_scan', T0 + 30 * DAY - 1)).toBe(false);
+    expect(canRateFeature(rated, 'barcode_scan', T0 + 30 * DAY)).toBe(true);
+    expect(canRateFeature(ready({ dontAskAgain: ['goals'] }), 'goals', T0)).toBe(false);
   });
 });

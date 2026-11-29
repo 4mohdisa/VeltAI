@@ -85,9 +85,12 @@ Extra fields beyond the table:
 
 - **Service**: Lume backend only (`POST /api/feedback`), stored in its own
   database in the `feedback` table. No third party receives it. Source of
-  truth: `src/app/profile/feedback.tsx`, `backend/internal/feedback/` and
-  `supabase/migrations/20261123000001_feedback.sql`.
-- **Sent only when** the user taps Send on Settings → Help and feedback.
+  truth: `src/app/profile/feedback.tsx`, `backend/internal/feedback/`,
+  `supabase/migrations/20261123000001_feedback.sql` and
+  `supabase/migrations/20261130000001_feedback_feature_rating.sql`.
+- **Sent only when** the user taps Send or Send rating on Settings → Help and
+  feedback. A rating carries the feature key, up or down, and an optional note.
+- **Read back** by the same user only, in My feedback (`GET /api/feedback`).
 - **Switch**: "include app version and device model" is off by default. Only
   the app version and the device model name are behind it; the app does not
   send the device maker or the OS.

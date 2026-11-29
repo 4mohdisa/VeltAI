@@ -5,6 +5,7 @@
 // Field names are snake_case, matching the Postgres schema
 // (supabase/migrations/20260711000001_initial_schema.sql).
 import { recordApiCall, reportApiFailure } from '@/debug';
+import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
 
 // Deploy-time config, no code edit needed: set EXPO_PUBLIC_API_URL to the
 // deployed backend origin (see CONFIG.md). Dev default matches
@@ -1056,17 +1057,26 @@ function mapBrainToProfile(b: AiBrain): AIBrainProfile {
 
 // --- Endpoints -----------------------------------------------------------------
 
-// POST /api/feedback — category and message, plus app_version and device_model
-// only when the user opts in. Limits match backend/internal/feedback/validate.go.
+// POST /api/feedback — a message or a feature rating, plus app_version and
+// device_model only when the user opts in. Limits match
+// backend/internal/feedback/validate.go.
 export type FeedbackCategory = 'bug' | 'idea' | 'account' | 'other';
 export type PushTokenInput = { token: string; platform: 'ios' | 'android' };
 
-export type FeedbackInput = {
-  category: FeedbackCategory;
-  message: string;
-  app_version?: string;
-  device_model?: string;
-};
+export type FeedbackDeviceFields = { app_version?: string; device_model?: string };
+
+export type FeedbackInput = FeedbackDeviceFields &
+  (
+    | { category: FeedbackCategory; message: string }
+    | { kind: 'feature_rating'; feature: FeatureKey; rating: FeatureRating; note?: string }
+  );
+
+// GET /api/feedback — the caller's own rows, newest first. A rating's note is
+// in message, and its feature may be a key this build does not know.
+export type FeedbackItem = { id: string; created_at: string } & (
+  | { kind: 'message'; category: FeedbackCategory; message: string }
+  | { kind: 'feature_rating'; feature: string; rating: FeatureRating; message: string | null }
+);
 
 // GET /api/retention/summary — counts only, for the thinking of leaving screen.
 // Shape matches backend/internal/retention/summary.go.
@@ -1259,6 +1269,7 @@ export const api = {
   // device fields are present only when the user turned the switch on.
   feedback: {
     post: (input: FeedbackInput) => req.post<{ id: string }>('/api/feedback', input),
+    list: () => req.get<FeedbackItem[]>('/api/feedback'),
   },
 
   // The device's push token, owned by the caller. Both answer 204. POST needs a

@@ -13562,3 +13562,18 @@
 - 2026-11-30 02:45 Round 496: Jev ranked ask first, but ask is not allowed in this loop, so the choice is run. Jev's risk score was 1.1 of 2, and the update is limited to the lockfile with an automatic restore on failure, so it is not treated as high risk.
 - 2026-11-30 02:45 Round 496: Claude login is still expired and handovers keep failing. No Isa action is needed for the loop to continue; the handover file is skipped until login is renewed.
 - 2026-11-30 02:45 Round 496: kept 14a open; it is the next candidate after the npm task closes.
+- 2026-11-30 02:47 Round 497: chose 14a finish over row 7 because 14a is already in progress and closer to BUILT.
+- 2026-11-30 02:47 Round 497: npm task closed. Safe lockfile update is done; the six high findings need breaking or major moves and stay on Blocked on Isa.
+- 2026-11-30 02:47 Round 497: rate limit test gap in SECURITY_TEST_REPORT.md is parked under row 18 (BUILT), not a new round.
+- 2026-11-30 02:47 Round 497: 14a strings in English only, per override 1 (es and fr are not written).
+- 2026-11-30 02:47 Round 497: Claude login expiry is an external issue, not a stop. The loop continues without handovers.
+- 2026-11-30 02:47 Round 498: last prompt rejected for covering more than one screen. Rewritten as one screen (Help and feedback) with 8 steps, to match the rule.
+- 2026-11-30 02:47 Round 498: kept 14a finish over rows 18 and 19. 14a is closest to BUILT, and the earlier choice of 14a still holds.
+- 2026-11-30 02:47 Round 498: handover failed on Claude login (time limit). This is not a prompt auth error, so the loop continues. Isa's action is noted at the top of the notes.
+- 2026-11-30 02:47 Round 498: 14a strings written in en only, per the override and the earlier decision.
+- 2026-11-30 02:47 Round 498: the simulator flow for 14a is deferred to row 23, per override 7.
+- 2026-11-30 02:48 Round 499: chose 14a Help screen over row 18 rate limit tests, because 14a is the open feature and was already in progress.
+- 2026-11-30 02:48 Round 499: prompt kept to 5 numbered steps and one screen, because the loop rejects more than 5 steps (the brief allows 8, the loop script does not).
+- 2026-11-30 02:48 Round 499: handover auth failure is not a Claude Code prompt auth error, so the loop continues (per brief rule on auth).
+- 2026-11-30 02:48 Round 499: asked Claude Code to locate the screen by grep rather than name a path, because the path was not in the notes.
+- 2026-11-30 02:48 Round 499: 14a strings en only, per Isa override 1.

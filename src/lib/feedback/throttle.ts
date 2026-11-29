@@ -54,6 +54,13 @@ export function canPromptFeature(
   return { allowed: reason === 'allowed', reason };
 }
 
+/** Whether the user may rate `feature` from Settings. They opened the screen
+ *  themselves, so the rules that only hold back an unasked prompt (first session,
+ *  prompts switched off) do not apply. */
+export function canRateFeature(state: FeedbackPromptState, feature: FeatureKey, now: number): boolean {
+  return canPromptFeature({ ...state, enabled: true, sessionCount: 2 }, feature, now, false).allowed;
+}
+
 /** A new state with the prompt for `feature` recorded at `now`; the input is not changed. */
 export function recordPrompt(state: FeedbackPromptState, feature: FeatureKey, now: number): FeedbackPromptState {
   return {

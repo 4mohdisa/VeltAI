@@ -7,8 +7,8 @@ import (
 	"lume/backend/internal/httpx"
 )
 
-// Register mounts POST /api/feedback. It sits under /api/, so main.go's auth
-// middleware and shared rate limiter already wrap it.
+// Register mounts POST and GET /api/feedback. They sit under /api/, so main.go's
+// auth middleware and shared rate limiter already wrap them.
 func Register(mux *http.ServeMux, store Store) {
 	mux.HandleFunc("POST /api/feedback", func(w http.ResponseWriter, r *http.Request) {
 		var req Request
@@ -28,5 +28,14 @@ func Register(mux *http.ServeMux, store Store) {
 			return
 		}
 		httpx.JSON(w, http.StatusCreated, map[string]string{"id": id})
+	})
+
+	mux.HandleFunc("GET /api/feedback", func(w http.ResponseWriter, r *http.Request) {
+		items, err := store.List(r.Context(), auth.UserID(r.Context()))
+		if err != nil {
+			httpx.Error(w, http.StatusInternalServerError, "failed to load feedback")
+			return
+		}
+		httpx.JSON(w, http.StatusOK, items)
 	})
 }
