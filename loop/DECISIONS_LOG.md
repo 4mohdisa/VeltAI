@@ -13923,3 +13923,13 @@
 - 2026-11-30 04:57 Row 30 goes BUILT after this round. Items left are parked below, not done as separate rounds.
 - 2026-11-30 04:57 Row 31 is the only PARTIAL row left after row 30. Its exit rule still applies.
 - 2026-11-30 04:57 Jev ranked the next action as run (72%). Agreed: docs fix is small and low risk.
+- 2026-11-30 04:58 Chose the docs fix first because DEPLOY.md would send Isa to the wrong env path and break the server, a launch risk that is cheap to fix.
+- 2026-11-30 04:58 Parked web/lib/legal.ts and web/lib/faq.ts for Isa's approval: they are public legal and FAQ copy, and Isa forbids approving copy on his behalf.
+- 2026-11-30 04:58 Row 30 stays BUILT: this step only corrects docs, so it does not reopen the time box.
+- 2026-11-30 04:58 Did not treat the LOOP NOTE about a failed type check as current: it belongs to the round 558 handover, and the round 577 report shows lint and tsc passing.
+- 2026-11-30 04:58 Row 31 starts at the gym double log item after this round.
+- 2026-11-30 04:59 Rewrote the rejected round as 5 numbered steps to satisfy the loop's limit of 5, merging the four docs fixes into one step where possible.
+- 2026-11-30 04:59 Kept the round to docs only because round 578 was a docs follow-up and the brief forbids two closing-check rounds in a row for one task.
+- 2026-11-30 04:59 Left web/lib/legal.ts and web/lib/faq.ts untouched because the legal text needs Isa's approval (already on Blocked on Isa).
+- 2026-11-30 04:59 Used the real iOS scheme name from ios/ as the source of truth for FIRST_RUN_CHECKLIST.md, not the old veltai name.
+- 2026-11-30 04:59 Chose the row 31 gym double log bug as the next round after this docs follow-up, as set in the notes.

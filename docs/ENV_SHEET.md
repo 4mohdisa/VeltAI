@@ -127,7 +127,6 @@ Clerk retries; profile email and name never populate.
 | `LUME_RATE_READ_PER_MIN` | `—` | per-user read bucket |
 | `LUME_RATE_WRITE_PER_MIN` | `120` | per-user write bucket — **analytics flushes share this** |
 | `LUME_RATE_AI_PER_MIN` | — | per-user AI bucket |
-| `LUME_FREE_SCANS_PER_DAY` | — | free-tier scan allowance |
 | `LUME_GATING_ENABLED` | — | entitlement gating master switch |
 | `LUME_SCAN_CONCURRENCY`, `LUME_SCAN_TIMEOUT_SEC`, `LUME_MAX_IMAGE_PIXELS`, `LUME_MAX_QUESTION_CHARS`, `LUME_SUB_DEFAULT_TTL_HOURS` | — | bounds; see `internal/config` |
 | `DEMO_ACCOUNT_PASSWORD` | — | `scripts/seed_demo_account.go` only, never production |

@@ -112,9 +112,9 @@ send.
 
 | Variable | Where | Skip it → |
 |---|---|---|
-| `LUMO_APP_SCHEME` | backend | Defaults to `veltai`, matching `app.json`'s `expo.scheme`. **Must equal the app's registered scheme.** Both sides previously hardcoded `lumo://` while the app registered `veltai`, so any OAuth callback that escaped the in-app auth session dead-ended. A test now pins the backend default to `app.json`. |
+| `LUMO_APP_SCHEME` | backend | Defaults to `lume`, matching `app.json`'s `expo.scheme`. **Must equal the app's registered scheme.** Both sides previously hardcoded `lumo://` while the app registered `veltai`, so any OAuth callback that escaped the in-app auth session dead-ended. A test now pins the backend default to `app.json`. |
 
-In the Clerk dashboard, allowlist `veltai://` (or whatever you set `expo.scheme`
+In the Clerk dashboard, allowlist `lume://` (or whatever you set `expo.scheme`
 to — change both together).
 
 ---

@@ -2,16 +2,16 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-See OWNER_CHECKS_phase4.md. Key items: apply migrations 20261130000001 and 20261201000001; pin Go patch; choose LUME_DB_MAX_CONNS; select storekit scheme; approve scan model; USDA key; install Maestro; set real monthly and annual prices in App Store Connect; rule on notification storage and consent withdrawal recording; 2 hour soak; confirm app stays light only; hosting and production Clerk LUME_ renames and allow lume:// scheme.
+See OWNER_CHECKS_phase4.md. Key: apply migrations 20261130000001 and 20261201000001; pin Go patch; LUME_DB_MAX_CONNS; storekit scheme; approve scan model; USDA key; install Maestro; real monthly and annual prices in App Store Connect; notification storage and consent withdrawal rulings; 2 hour soak; app light only; hosting and production Clerk LUME_ renames; allow lume:// scheme; approve web legal and FAQ wording (web/lib/legal.ts and web/lib/faq.ts still show a free tier and 3 free scans).
 
-## State (round 577)
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed), 30 (time box closed after round 577). PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23.
+## State (round 579)
+BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed), 30 (time box closed). PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23.
 
 ## Next
-Round 577: row 30 final docs step (DEPLOY.md, README, TESTFLIGHT.md, ENV_SHEET, web/app/page.tsx). Then row 30 BUILT.
+Round 579: row 30 docs follow-up (DEPLOY.md paths to lume, TESTFLIGHT free tier line, ENV_SHEET LUME_FREE_SCANS_PER_DAY line, FIRST_RUN scheme). One follow-up only.
 Then row 31 (bug hunt). First item: Gym tab double log risk (gym.tsx ~189).
-Max 8 numbered steps per prompt. Up to 3 screens or components of the same kind.
-No two closing-check rounds in a row for the same task. One follow-up round per flagged task.
+Max 5 numbered steps per prompt (loop limit). Up to 3 screens or components of the same kind.
+One follow-up round per flagged task. No two closing-check rounds in a row for the same task.
 
 ## Row 23 (DIFFERENT, time box closed)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
@@ -22,12 +22,13 @@ Done: scripts/soak-watch.mjs with --self-test; .maestro/row27_soak.yaml never ru
 Possible leak: router.replace('/(tabs)/gym') at gym/session.tsx:655 and log-session.tsx:112.
 
 ## Row 28 (BUILT, time box)
-Done: Summary render snapshots (6 cases, en only; app is light only). Summary error: gym prompt hidden on failed read, Try again shown.
-Parked: Food tab snapshot, compact format, compare script, larger text elsewhere, empty week zeros, shared safe area mock helper.
+Done: Summary render snapshots (6 cases, en). Summary error: gym prompt hidden on failed read, Try again shown.
+Parked: Food tab snapshot, compact format, compare script, larger text, empty week zeros, shared safe area helper.
 
 ## Row 30 (BUILT, time box)
-Done: CONFIG.md corrected (scheme lume, LUME_ names, subscription gating text).
-Parked: web/app/page.tsx copy if not fixed in round 577; CONFIG.md title says Lumo and omits LUME_APP_SCHEME, LUME_DB_* pool settings and APPLE_* keys; ProfileAvatarButton 'Profile and settings' hardcoded English; quick-add has no app caller; migrations doc.
+Done: CONFIG.md corrected; round 577 docs (DEPLOY LUME_ names, web page free tier removed, product IDs in TESTFLIGHT and ENV_SHEET).
+Round 579 docs follow-up: see Next.
+Parked: CONFIG.md title says Lumo, omits LUME_APP_SCHEME, LUME_DB_* pool settings and APPLE_* keys; ProfileAvatarButton 'Profile and settings' hardcoded English; quick-add has no app caller; migrations doc.
 
 ## Open work (condensed)
 - 11: device steps parked.
@@ -59,12 +60,12 @@ Parked: web/app/page.tsx copy if not fixed in round 577; CONFIG.md title says Lu
 - Security: rate limits untested; redirect test records unfixed behaviour; Apple webhook no signature check.
 - Npm: 39 findings left. Migrations: schema test skips columns; no CONCURRENTLY guard.
 - Code: hardcoded strings; 243 console lines; two useApi; two near-copy export functions.
-- Tests: 4 refetch and lifecycle gaps. Docs: Dockerfile golang:1.26-bookworm unpinned.
+- Tests: 4 refetch and lifecycle gaps. Docs: Dockerfile golang:1.26-bookworm unpinned; audit records left as records.
 - 22: '+' logs unknown calories as 0; AFCD missing macros become 0.
 - 25 (carried): queued foods survive refresh; deleting a queued confirmed scan leaves review card; direct scan saves after row removed; past day pipeline scan sends today; label scan local row lacks fibre, ml as grams; final 401 new log not queued; queue.ts English only; seed guard accepts any localhost port.
 
 ## Blocked on Isa (do not retry)
-Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message. Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro. Confirm: scan body limit 24 MB; scan model approval; app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. Live Gemini scan model 404 (launch risk). GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered.
+Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording. Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro. Confirm: scan body limit 24 MB; scan model approval; app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. Live Gemini scan model 404 (launch risk). GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
@@ -87,7 +88,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Round 574: row 28 time box closed. Round 575: Claude Code's NEXT overridden by row 28 time box.
-- Round 576: CONFIG.md follow-up closed. Round 577: row 30 closed by time box after docs step.
+- Round 577: row 30 closed by time box after docs step.
+- Round 578: docs-only follow-up for row 30; web legal and FAQ text parked for Isa.
+- Round 579: loop rejected the 8 step prompt; rewritten to 5 steps; docs-only follow-up.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

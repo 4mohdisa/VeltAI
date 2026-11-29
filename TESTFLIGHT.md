@@ -258,8 +258,8 @@ once**, and everything afterwards depends on it working.
 7. Sign in with `you+clerk_test@example.com` / `424242`.
 8. Complete onboarding. Age, sex, height and weight are all required now; the
    Continue button explains what is missing rather than sitting inert.
-9. Paywall → "See plans". Confirm the RevenueCat sheet renders. Cancel it, and
-   confirm onboarding still completes on the free tier.
+9. Confirm onboarding finishes and a new user then reaches the trial or paywall
+   step. Tap "See plans", confirm the RevenueCat sheet renders, then cancel it.
 10. Scan a real meal. Confirm the day's calories do **not** change on
     pull-to-refresh.
 

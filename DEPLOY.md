@@ -17,7 +17,7 @@ assumes it is done.
 resource limits / log rotation / healthcheck / read-only rootfs are declared in
 one file, and rollback is "point at the previous tag". A systemd unit for
 running the raw binary is provided as the alternative at
-`deploy/systemd/lumo-api.service` — use one or the other, never both.
+`deploy/systemd/lume-api.service` — use one or the other, never both.
 
 **Read this before you start:** the migration in step 4 must be applied
 **before** the new binary starts. The rate limiter, webhook replay guard and
@@ -33,7 +33,7 @@ Complete [DEPLOYMENT_SECURITY.md](DEPLOYMENT_SECURITY.md) §1 and §2. Confirm:
 
 ```bash
 sudo ufw status                      # 22, 80, 443 only
-sudo ls -l /etc/lumo/lumo-api.env    # -rw------- root root
+sudo ls -l /etc/lume/lume-api.env    # -rw------- root root
 ```
 
 ---
@@ -66,16 +66,16 @@ docker --version && docker compose version
 ## 3. Clone and configure
 
 ```bash
-sudo mkdir -p /opt/lumo && sudo chown deploy:deploy /opt/lumo
-git clone https://github.com/4mohdisa/VeltAI.git /opt/lumo
-cd /opt/lumo
+sudo mkdir -p /opt/lume && sudo chown deploy:deploy /opt/lume
+git clone https://github.com/4mohdisa/VeltAI.git /opt/lume
+cd /opt/lume
 git checkout main            # or the release tag you are deploying
 ```
 
 ### 3.1 Fill in the env file
 
 ```bash
-sudo nano /etc/lumo/lumo-api.env
+sudo nano /etc/lume/lume-api.env
 ```
 
 Minimum viable production set (see [CONFIG.md](CONFIG.md) for all of them):
@@ -115,24 +115,24 @@ LUME_RATE_AI_PER_MIN=10
 ### 3.2 Verify the config before starting anything
 
 ```bash
-grep -c '=' /etc/lumo/lumo-api.env                 # sanity: non-zero
-sudo grep -E '^(DATABASE_URL|CLERK_SECRET_KEY|LUME_BASE_URL)=' /etc/lumo/lumo-api.env | sed 's/=.*/=<set>/'
+grep -c '=' /etc/lume/lume-api.env                 # sanity: non-zero
+sudo grep -E '^(DATABASE_URL|CLERK_SECRET_KEY|LUME_BASE_URL)=' /etc/lume/lume-api.env | sed 's/=.*/=<set>/'
 ```
 
 ### 3.3 Build the image
 
 ```bash
-cd /opt/lumo/backend
+cd /opt/lume/backend
 export LUME_VERSION=$(git rev-parse --short HEAD)
-docker build --build-arg VERSION=$LUME_VERSION -t lumo-api:$LUME_VERSION -t lumo-api:latest .
-docker images lumo-api --format '{{.Tag}}\t{{.Size}}'      # expect ~15-25 MB
+docker build --build-arg VERSION=$LUME_VERSION -t lume-api:$LUME_VERSION -t lume-api:latest .
+docker images lume-api --format '{{.Tag}}\t{{.Size}}'      # expect ~15-25 MB
 ```
 
 Prove it runs as non-root (it must print `65532`, never `0`):
 
 ```bash
-docker run --rm --entrypoint="" lumo-api:latest id -u 2>/dev/null \
-  || docker inspect lumo-api:latest --format '{{.Config.User}}'   # distroless has no `id`; expect 65532:65532
+docker run --rm --entrypoint="" lume-api:latest id -u 2>/dev/null \
+  || docker inspect lume-api:latest --format '{{.Config.User}}'   # distroless has no `id`; expect 65532:65532
 ```
 
 ### 3.4 Pin the base images (do this once)
@@ -157,9 +157,9 @@ docker inspect --format='{{index .RepoDigests 0}}' gcr.io/distroless/static-debi
 
 ```bash
 sudo apt-get install -y postgresql-client
-set -a; source /etc/lumo/lumo-api.env; set +a
-pg_dump "$DATABASE_URL" --no-owner --no-acl -Fc -f ~/lumo-pre-migration-$(date +%F-%H%M).dump
-ls -lh ~/lumo-pre-migration-*.dump
+set -a; source /etc/lume/lume-api.env; set +a
+pg_dump "$DATABASE_URL" --no-owner --no-acl -Fc -f ~/lume-pre-migration-$(date +%F-%H%M).dump
+ls -lh ~/lume-pre-migration-*.dump
 ```
 
 If this is the very first deploy against an empty database, the dump is trivial
@@ -168,7 +168,7 @@ If this is the very first deploy against an empty database, the dump is trivial
 ### 4.2 See what is pending
 
 ```bash
-cd /opt/lumo
+cd /opt/lume
 ./deploy/migrate.sh status
 ```
 
@@ -195,13 +195,13 @@ longer matches git. Stop and work out why before deploying.
 ## 5. Start the service
 
 ```bash
-cd /opt/lumo/backend
-LUME_IMAGE=lumo-api:$LUME_VERSION docker compose up -d
+cd /opt/lume/backend
+LUME_IMAGE=lume-api:$LUME_VERSION docker compose up -d
 docker compose ps                       # STATUS should become "healthy" within ~30s
 docker compose logs --tail 30 api
 ```
 
-Expect `lumo backend <sha> listening on :8080 (https://api.example.com)` and
+Expect `lume backend <sha> listening on :8080 (https://api.example.com)` and
 any config warnings. If the container exits, the log names the bad variable.
 
 ```bash
@@ -216,10 +216,10 @@ curl -s http://127.0.0.1:8080/health    # {"data":{"status":"ok"},"error":null}
 sudo apt-get install -y nginx certbot python3-certbot-nginx
 sudo mkdir -p /var/www/certbot /etc/nginx/snippets
 
-sudo cp /opt/lumo/deploy/nginx/snippets/lumo-proxy.conf /etc/nginx/snippets/
-sudo cp /opt/lumo/deploy/nginx/lumo-api.conf /etc/nginx/sites-available/lumo-api.conf
-sudo sed -i 's/api\.example\.com/YOUR_REAL_DOMAIN/g' /etc/nginx/sites-available/lumo-api.conf
-sudo ln -sf /etc/nginx/sites-available/lumo-api.conf /etc/nginx/sites-enabled/lumo-api.conf
+sudo cp /opt/lume/deploy/nginx/snippets/lume-proxy.conf /etc/nginx/snippets/
+sudo cp /opt/lume/deploy/nginx/lume-api.conf /etc/nginx/sites-available/lume-api.conf
+sudo sed -i 's/api\.example\.com/YOUR_REAL_DOMAIN/g' /etc/nginx/sites-available/lume-api.conf
+sudo ln -sf /etc/nginx/sites-available/lume-api.conf /etc/nginx/sites-enabled/lume-api.conf
 sudo rm -f /etc/nginx/sites-enabled/default        # the default vhost answers on 80 otherwise
 ```
 
@@ -338,9 +338,9 @@ Also update the dashboards to match `LUME_BASE_URL`:
 Fast path — the previous image is still on the box:
 
 ```bash
-cd /opt/lumo/backend
-docker images lumo-api --format '{{.Tag}}'            # pick the previous sha
-LUME_IMAGE=lumo-api:PREVIOUS_SHA docker compose up -d
+cd /opt/lume/backend
+docker images lume-api --format '{{.Tag}}'            # pick the previous sha
+LUME_IMAGE=lume-api:PREVIOUS_SHA docker compose up -d
 docker compose ps && curl -s http://127.0.0.1:8080/health
 ```
 
@@ -354,7 +354,7 @@ and take a backup first.
 If the database itself is wrong, restore the dump from step 4.1:
 
 ```bash
-pg_restore -d "$DATABASE_URL" --clean --no-owner --no-acl ~/lumo-pre-migration-TIMESTAMP.dump
+pg_restore -d "$DATABASE_URL" --clean --no-owner --no-acl ~/lume-pre-migration-TIMESTAMP.dump
 ```
 
 ---
@@ -366,7 +366,7 @@ pg_restore -d "$DATABASE_URL" --clean --no-owner --no-acl ~/lumo-pre-migration-T
 ```bash
 docker compose logs -f api | grep -iE 'error|panic|config'   # anything repeating?
 docker compose ps                                            # still "healthy"?
-docker stats --no-stream lumo-api                            # memory well under 1 GB?
+docker stats --no-stream lume-api                            # memory well under 1 GB?
 sudo tail -f /var/log/nginx/access.log | grep -vE '" (200|201|204|304) '   # non-2xx
 ```
 
@@ -396,14 +396,14 @@ retries. (True zero-downtime needs two containers and an nginx upstream swap —
 not worth the complexity at this scale.)
 
 ```bash
-cd /opt/lumo && git fetch && git checkout THE_NEW_TAG
+cd /opt/lume && git fetch && git checkout THE_NEW_TAG
 ./deploy/migrate.sh status        # migrations FIRST, if any
 ./deploy/migrate.sh apply
 
 cd backend
 export LUME_VERSION=$(git rev-parse --short HEAD)
-docker build --build-arg VERSION=$LUME_VERSION -t lumo-api:$LUME_VERSION -t lumo-api:latest .
-LUME_IMAGE=lumo-api:$LUME_VERSION docker compose up -d
+docker build --build-arg VERSION=$LUME_VERSION -t lume-api:$LUME_VERSION -t lume-api:latest .
+LUME_IMAGE=lume-api:$LUME_VERSION docker compose up -d
 docker compose ps && curl -s http://127.0.0.1:8080/health
 
 docker image prune -f             # reclaim space, keeps tagged images for rollback
@@ -422,8 +422,8 @@ journalctl -u docker --since "1 hour ago"     # runtime itself
 ## Rotating a secret
 
 ```bash
-sudo nano /etc/lumo/lumo-api.env
-cd /opt/lumo/backend && docker compose up -d --force-recreate
+sudo nano /etc/lume/lume-api.env
+cd /opt/lume/backend && docker compose up -d --force-recreate
 curl -s http://127.0.0.1:8080/health
 ```
 
