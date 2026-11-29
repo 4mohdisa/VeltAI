@@ -2,10 +2,9 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## ACTION FOR ISA (read first)
-Loop STOPPED from round 442 and kept stopped through 479. Claude Code auth expired (login time limit reached).
-1. Run `claude auth login`, or run `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended runs.
-2. Run `claude plugin install expo@claude-plugins-official --scope project` (plugin enabled but not installed).
-3. Restart the loop. It resumes at 18b step 3 (security headers in the existing middleware chain, no HSTS).
+RESOLVED 30 Nov 2026: Isa renewed the Claude Code login (claude auth status shows loggedIn true, claude.ai) and replaced the manager API key. Auth is NOT expired any more. Do not stop for auth. Only stop for auth if a Claude Code prompt in this session really fails with an authentication error.
+If a prompt fails only because the expo plugin is not installed, run `claude plugin install expo@claude-plugins-official --scope project` once and carry on.
+3. The loop is restarted. Resume at 18b step 3 (security headers in the existing middleware chain, no HSTS).
 4. On restart, first record checkpoints 379, 393, 408, 423, 438, 463, 466-468, 471-479 (type check and full app Jest, no changes).
 
 ## State (round 479)
@@ -55,7 +54,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Each test package keeps its own helper copies until Isa approves a shared package.
 - Security headers only in existing middleware chain; no HSTS (local HTTP).
 - Checkpoints (303, 318-320, 326-341, 348-350, 354+, 363, 378, 379, 393, 408, 423, 438, 463, 466-468, 471-479): no-change type check and full app Jest.
-- Stops from round 442 onward are due to external auth failure only. Rounds 442-479: stop kept while auth is expired.
+- Stops from round 442 onward are due to external auth failure only. Auth was fixed on 30 Nov 2026, so stopping for auth no longer applies.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only (postgres://localhost:5432/lume_test_local?sslmode=disable). Every prompt states the loop/phase4 branch rule.
