@@ -2,15 +2,14 @@
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-See OWNER_CHECKS_phase4.md. Key: apply migrations 20261130000001 and 20261201000001; pin Go patch; LUME_DB_MAX_CONNS; storekit scheme; approve scan model; USDA key; install Maestro; real monthly and annual prices in App Store Connect; notification storage and consent withdrawal rulings; 2 hour soak; app light only; hosting and production Clerk LUME_ renames; allow lume:// scheme; approve web legal and FAQ wording (web/lib/legal.ts and web/lib/faq.ts still show a free tier and 3 free scans).
+See OWNER_CHECKS_phase4.md. Key: apply migrations 20261130000001 and 20261201000001; pin Go patch; LUME_DB_MAX_CONNS; storekit scheme; approve scan model; USDA key; install Maestro; real monthly and annual prices in App Store Connect; notification storage and consent withdrawal rulings; 2 hour soak; app light only; hosting and production Clerk LUME_ renames; allow lume:// scheme; approve web legal and FAQ wording (web/lib/legal.ts and web/lib/faq.ts still promise a free tier).
 
-## State (round 579)
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed), 30 (time box closed). PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23.
+## State (round 580)
+BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26 (owner check pending), 27 (owner check pending), 28 (time box closed), 30 (time box closed, leftovers parked). PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23.
 
 ## Next
-Round 579: row 30 docs follow-up (DEPLOY.md paths to lume, TESTFLIGHT free tier line, ENV_SHEET LUME_FREE_SCANS_PER_DAY line, FIRST_RUN scheme). One follow-up only.
-Then row 31 (bug hunt). First item: Gym tab double log risk (gym.tsx ~189).
-Max 5 numbered steps per prompt (loop limit). Up to 3 screens or components of the same kind.
+Round 580: row 31 bug hunt, first item: Gym tab double log risk (gym.tsx ~189). Then Summary shared error.
+Max 5 numbered steps per prompt. Up to 3 screens or components of the same kind.
 One follow-up round per flagged task. No two closing-check rounds in a row for the same task.
 
 ## Row 23 (DIFFERENT, time box closed)
@@ -26,9 +25,8 @@ Done: Summary render snapshots (6 cases, en). Summary error: gym prompt hidden o
 Parked: Food tab snapshot, compact format, compare script, larger text, empty week zeros, shared safe area helper.
 
 ## Row 30 (BUILT, time box)
-Done: CONFIG.md corrected; round 577 docs (DEPLOY LUME_ names, web page free tier removed, product IDs in TESTFLIGHT and ENV_SHEET).
-Round 579 docs follow-up: see Next.
-Parked: CONFIG.md title says Lumo, omits LUME_APP_SCHEME, LUME_DB_* pool settings and APPLE_* keys; ProfileAvatarButton 'Profile and settings' hardcoded English; quick-add has no app caller; migrations doc.
+Done: CONFIG.md corrected; DEPLOY, TESTFLIGHT, ENV_SHEET and FIRST_RUN docs aligned to lume names and no free tier.
+Parked: LUMO_ names in FIRST_RUN_CHECKLIST.md (69, 70, 115, 163) and DEPLOYMENT_SECURITY.md (289, 290); DEPLOY.md has no /etc/lume creation step; DEPLOY.md:204 startup message omits build; TESTFLIGHT step 10 scans after cancel; DEPLOY.md:70 repo name; CONFIG.md title says Lumo; ProfileAvatarButton 'Profile and settings' hardcoded English; quick-add has no app caller; migrations doc.
 
 ## Open work (condensed)
 - 11: device steps parked.
@@ -37,7 +35,7 @@ Parked: CONFIG.md title says Lumo, omits LUME_APP_SCHEME, LUME_DB_* pool setting
 - 22: coverage report, state matrix, parity extension, accessibility checks parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete; used through midnight, quick add, label scan, saved meals, recipes log old day.
 - 26: notification settings device only.
-- Gym tab log button depends only on streak.gymLoggedToday (gym.tsx ~189): double log risk after failed read.
+- Gym tab log button depends only on streak.gymLoggedToday (gym.tsx ~189): double log risk after failed read. IN PROGRESS round 580.
 - Summary shares one error for food and gym reads; three Try again buttons on full outage.
 - Worker force exit warning seen once in round 574; intermittent, untraced.
 
@@ -90,7 +88,8 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 574: row 28 time box closed. Round 575: Claude Code's NEXT overridden by row 28 time box.
 - Round 577: row 30 closed by time box after docs step.
 - Round 578: docs-only follow-up for row 30; web legal and FAQ text parked for Isa.
-- Round 579: loop rejected the 8 step prompt; rewritten to 5 steps; docs-only follow-up.
+- Round 579: docs-only follow-up for row 30 done. Flagged partly done, but the one follow-up is spent: leftovers parked, row 30 stays BUILT (override 6).
+- Round 580: row 31 starts with Gym tab double log risk.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

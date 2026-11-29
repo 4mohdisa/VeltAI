@@ -13933,3 +13933,7 @@
 - 2026-11-30 04:59 Left web/lib/legal.ts and web/lib/faq.ts untouched because the legal text needs Isa's approval (already on Blocked on Isa).
 - 2026-11-30 04:59 Used the real iOS scheme name from ios/ as the source of truth for FIRST_RUN_CHECKLIST.md, not the old veltai name.
 - 2026-11-30 04:59 Chose the row 31 gym double log bug as the next round after this docs follow-up, as set in the notes.
+- 2026-11-30 05:00 Row 30 follow-up from round 579 was the one allowed follow-up. Its flag is spent, so row 30 is closed as BUILT and its leftovers are parked (Isa override 6).
+- 2026-11-30 05:00 Parked row 30 leftovers: LUMO_ names in FIRST_RUN_CHECKLIST.md (lines 69, 70, 115, 163) and DEPLOYMENT_SECURITY.md (lines 289, 290); DEPLOY.md has no step that creates /etc/lume; DEPLOY.md:204 startup message omits build; TESTFLIGHT.md step 10 scans after a cancelled purchase; DEPLOY.md:70 repo name to confirm.
+- 2026-11-30 05:00 Row 31 starts with the Gym tab double log risk, the first item in the notes. Chosen over the Summary error because it can create a duplicate record.
+- 2026-11-30 05:00 No simulator or Maestro flow this round (Isa override 7).

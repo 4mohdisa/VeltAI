@@ -185,9 +185,15 @@ export default function GymLogScreen() {
           <TodayCard />
 
           {/* The design's showLogCta. This tab only ever shows today, so its "not past" always holds.
-              Shown on rest days too: log session opens the library when nothing is planned. */}
+              Shown on rest days too: log session opens the library when nothing is planned.
+              Disabled until a read says today is not logged: a loading or failed read cannot,
+              and the notice above carries Try again. */}
           {!streak.gymLoggedToday ? (
-            <GymSessionButton logged={false} onPress={() => router.push('/gym/log-session')} />
+            <GymSessionButton
+              logged={false}
+              disabled={gymLoading || gymError != null}
+              onPress={() => router.push('/gym/log-session')}
+            />
           ) : null}
 
           {/* Learned gym habits + muscle focus (both degrade to muted text with no data). */}

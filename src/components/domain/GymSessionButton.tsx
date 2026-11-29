@@ -11,10 +11,11 @@ import { haptics } from '@/lib/haptics';
 
 export type GymSessionButtonProps = {
   logged: boolean;
+  disabled?: boolean;
   onPress: () => void;
 };
 
-export function GymSessionButton({ logged, onPress }: GymSessionButtonProps) {
+export function GymSessionButton({ logged, disabled, onPress }: GymSessionButtonProps) {
   const { t } = useTranslation();
 
   if (logged) {
@@ -48,6 +49,7 @@ export function GymSessionButton({ logged, onPress }: GymSessionButtonProps) {
   return (
     <Pressable
       haptic={false}
+      disabled={disabled}
       onPress={() => {
         haptics.impactMedium();
         onPress();
