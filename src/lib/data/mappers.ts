@@ -6,6 +6,7 @@ import type {
   FoodSearchResult,
   Goals,
   GymSession as ApiGymSession,
+  GymSessionInput,
   GymStreak,
   SavedFood as ApiSavedFood,
   SavedFoodInput,
@@ -255,6 +256,21 @@ export const sessionsFromApi = (rows: ApiGymSession[]): StoredGymSession[] =>
     effort: null,
     notes: r.notes ?? undefined,
   }));
+
+/** A queued gym session create as the row it will become, so sessionsFromApi can
+ *  show it before the server has it. Its key is the local row's id. */
+export function sessionFromQueued(m: QueuedMutation): ApiGymSession {
+  const body = m.body as GymSessionInput;
+  return {
+    id: m.serverId || m.idempotencyKey,
+    user_id: '',
+    date: body.date,
+    name: body.name ?? null,
+    notes: body.notes ?? null,
+    duration_minutes: body.duration_minutes ?? null,
+    created_at: new Date(m.createdAt).toISOString(),
+  };
+}
 
 export const streakFromApi = (row: GymStreak): Streak => ({
   current: row.current_streak,

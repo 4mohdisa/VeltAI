@@ -51,8 +51,9 @@ export const countToday = (streak: Streak): Streak => {
  *  duration was given — never 0, which would read as a zero-minute workout. */
 export type LoggedDay = { date: string; minutes: number | null };
 
+// Also the save's idempotency key, so it must be unique across the user's devices.
 let gid = 0;
-const sessionId = () => `g_${Date.now().toString(36)}_${(gid++).toString(36)}`;
+const sessionId = () => `g_${Date.now().toString(36)}_${(gid++).toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
 /** A session row in the store. `date` is display text; `day` is the local calendar
  *  day it belongs to, absent only on the dev seed. */

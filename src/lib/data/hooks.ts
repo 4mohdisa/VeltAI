@@ -28,6 +28,7 @@ import {
   GYM_SESSIONS_PATH,
   hasPendingCreate,
   SCAN_CONFIRM_PATH,
+  showQueuedGymSessions,
   swapMealItemId,
   unsyncedGymSessionCreates,
 } from './mutations';
@@ -213,6 +214,8 @@ export async function hydrateGym(): Promise<void> {
   // Sessions and streak hydrate together. The Gym month calendar reads its own
   // month of sessions (useGymMonth), so nothing calendar-shaped is stored here.
   await loadQueue();
+  // Before the fetch, so a queued workout shows when it fails (offline).
+  showQueuedGymSessions();
   const unsyncedBefore = unsyncedGymSessionCreates();
   const [rows, streakRow] = await Promise.all([
     api.gym.listSessions({ limit: GYM_SESSION_HYDRATE_LIMIT }),
@@ -222,7 +225,7 @@ export async function hydrateGym(): Promise<void> {
   const dates = new Map([...unsyncedBefore, ...unsyncedGymSessionCreates()].map((c) => [c.rowId, c.body.date]));
   const unsynced = useGymStore.getState().sessions.filter((x) => dates.has(x.id));
   const today = todayISO();
-  // The queue also covers a workout queued before a restart, which has no row here.
+  // The queue also covers a workout whose create landed but not its exercises.
   const unsyncedToday =
     unsynced.some((x) => dates.get(x.id) === today) ||
     queuedWrites(GYM_SESSIONS_PATH).some((m) => (m.body as GymSessionInput).date === today);

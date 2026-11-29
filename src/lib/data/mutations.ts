@@ -4,8 +4,8 @@
 // background; failures are logged and the local state stands.
 import { api, type FoodLogInput, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { amendQueued, discardQueued, newQueueKey, onEditedLanded, queuedWrites, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
-import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, todayISO } from './mappers';
+import { amendQueued, discardQueued, newQueueKey, onEditedLanded, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
+import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
 import { currentStreak, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
@@ -117,6 +117,35 @@ const registerGymSessionCreate = (localId: string, body: GymSessionInput, sequen
 export const unsyncedGymSessionCreates = (): GymSessionCreate[] => {
   const queued = new Set(queuedWrites(GYM_SESSIONS_PATH).flatMap((m) => (m.serverId ? [] : [m.body])));
   return [...gymSessionCreates.values()].filter((c) => c.inFlight || queued.has(c.body));
+};
+
+/** Put back the queued gym sessions a restart dropped from the store: each one's row
+ *  under its own local id, its calendar day, and today's logged flag. The streak's
+ *  counts stay the server's. Call loadQueue first. */
+export const showQueuedGymSessions = (): void => {
+  const queued = queuedWrites(GYM_SESSIONS_PATH);
+  const { sessions, loggedDays, streak } = gym();
+  const shown = new Set(sessions.map((x) => x.id));
+  // A row still under its local id may already have a server id on its write.
+  const missing = queued.filter((m) => !shown.has(m.idempotencyKey) && !(m.serverId && shown.has(m.serverId)));
+  if (missing.length === 0) return;
+  const rows = missing.map(sessionFromQueued);
+  const days = [...loggedDays];
+  for (const r of rows) {
+    if (!days.some((d) => d.date === r.date)) days.push({ date: r.date, minutes: r.duration_minutes });
+  }
+  const today = todayISO();
+  useGymStore.setState({
+    sessions: [...sessionsFromApi(rows).reverse(), ...sessions],
+    loggedDays: days,
+    ...(rows.some((r) => r.date === today) ? { streak: { ...streak, gymLoggedToday: true, lastGymDate: today } } : {}),
+  });
+  missing.forEach((m, i) => {
+    if (m.serverId) return;
+    const { id } = rows[i];
+    gymSessionCreates.set(id, { rowId: id, body: m.body as GymSessionInput, inFlight: false });
+    whenLanded<{ id: string }>(m, (row) => swapGymSessionId(id, row.id));
+  });
 };
 
 /** Run `op` against the row's server id: directly for server ids, after the
@@ -304,6 +333,7 @@ export const logGymSession = (
           ]
         : [],
       (row) => swapGymSessionId(localId, row.id),
+      localId,
     ),
   );
 };

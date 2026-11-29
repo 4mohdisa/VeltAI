@@ -14040,3 +14040,6 @@
 - 2026-11-30 05:35 Kept candidate 1 (direct /gym/session today check) as the next task: it is an open data-safety bug on a launch path, and the Jev advisory agreed at 98%.
 - 2026-11-30 05:35 Kept the prompt to one step group, with no simulator flow (row 23 only), per override 7.
 - 2026-11-30 05:35 Chose en-only strings and no es or fr work, per override 1.
+- 2026-11-30 05:38 Round 604: chose run over ask (Jev 83% ask). Isa forbids asking, so the Save anyway question is settled without him: keep it as a confirm (existing round 583 behaviour, consistent with confirm-not-block) and record it in decisions.
+- 2026-11-30 05:38 Offline direct-open finish is parked as an owner note in OWNER_CHECKS_phase4.md; it needs a new queue path, too large for one step.
+- 2026-11-30 05:38 Chose the smallest candidate (Jev last task clean 46%): one hydrateGym step, one test file, no backend change.

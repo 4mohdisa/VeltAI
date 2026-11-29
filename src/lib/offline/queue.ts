@@ -52,8 +52,8 @@ const listeners = new Set<(count: number) => void>();
 // optimistic local row can swap in the server id when a queued create lands
 // (without it, hydration would show the local row AND the server row).
 // ponytail: in-memory only, deliberately. The stores it patches are in-session
-// too (foodStore has no cross-restart persistence), so after a restart there is
-// no local row left to reconcile — the replay just creates the server row.
+// too, so after a restart the hydrator that rebuilds a queued row registers it
+// again (whenLanded).
 const landedCallbacks = new Map<string, (row: unknown) => void>();
 
 // What to do with the server row of a write that was edited while queued.
@@ -193,8 +193,9 @@ export async function runOrQueueSequence<T>(
   body: unknown,
   steps: QueuedStep[],
   onLanded?: (row: T) => void,
+  key = newQueueKey(),
 ): Promise<T | null> {
-  const m: QueuedMutation = { id: newQueueKey(), idempotencyKey: newQueueKey(), path, body, createdAt: Date.now(), steps };
+  const m: QueuedMutation = { id: newQueueKey(), idempotencyKey: key, path, body, createdAt: Date.now(), steps };
   try {
     return (await runUnit(m)) as T;
   } catch (e) {

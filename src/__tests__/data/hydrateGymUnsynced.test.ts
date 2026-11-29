@@ -170,12 +170,126 @@ test('a workout that syncs while an older answer is on its way is kept', async (
   expect(loggedToday()).toBe(true);
 });
 
-test('after a restart, a workout still queued for today keeps today logged', async () => {
-  await saveWorkout();
+const restart = () => {
   __resetMemoryForTests();
   gym().reset();
+};
+// The reads retry, so the clock has to move before they give up.
+const refreshOffline = async () => {
+  Object.assign(server, { sessions: offline, streak: offline });
+  const failed = expect(hydrateGym()).rejects.toThrow();
+  await jest.advanceTimersByTimeAsync(60_000);
+  await failed;
+};
+
+test('after a restart, a queued workout is back under its local id and today stays logged', async () => {
+  await saveWorkout();
+  const localId = rowOf(30)?.id;
+  restart();
   await hydrateGym();
+  await hydrateGym();
+
+  expect(rowIds()).toEqual([localId, 'sess-0']);
+  expect(rowOf(30)).toMatchObject({ day: TODAY, date: 'Today', effort: null });
+  expect(gym().loggedDays).toEqual([{ date: TODAY, minutes: 30 }]);
   expect(loggedToday()).toBe(true);
+  expect(gym().streak).toMatchObject({ lastGymDate: TODAY, current: 4, longest: 9, totalGymDays: 13 });
+});
+
+test('after a restart offline, the row and the flag are back and no streak is made up', async () => {
+  await saveWorkout();
+  const localId = rowOf(30)?.id;
+  restart();
+  await refreshOffline();
+
+  expect(rowIds()).toEqual([localId]);
+  expect(loggedToday()).toBe(true);
+  expect(gym().streak).toMatchObject({ current: 0, longest: 0, totalGymDays: 0 });
+
+  serverHas(YESTERDAY, 3, 12, [YESTERDAY_ROW]);
+  await hydrateGym();
+  expect(rowIds()).toEqual([localId, 'sess-0']);
+  expect(gym().streak).toMatchObject({ current: 4, totalGymDays: 13 });
+});
+
+test('after a restart, the rebuilt row is not doubled when it syncs and the server returns it', async () => {
+  await saveWorkout();
+  const localId = rowOf(30)?.id;
+  restart();
+  await hydrateGym();
+  let sentKey: unknown;
+  const send = globalThis.fetch as unknown as (url: string, init?: RequestInit) => Reply;
+  (globalThis as unknown as { fetch: unknown }).fetch = (url: string, init?: RequestInit) => {
+    if (init?.method === 'POST' && url.endsWith('/api/gym/sessions')) {
+      sentKey = new Headers(init.headers).get('Idempotency-Key');
+    }
+    return send(url, init);
+  };
+  server.create = () => ok({ id: 'sess-1' });
+  await flush();
+  expect(sentKey).toBe(localId);
+  expect(rowIds()).toEqual(['sess-1', 'sess-0']);
+
+  serverHas(TODAY, 4, 13, [sessionRow('sess-1', TODAY, 30), YESTERDAY_ROW]);
+  await hydrateGym();
+  expect(rowIds()).toEqual(['sess-1', 'sess-0']);
+  expect(loggedToday()).toBe(true);
+  expect(gym().streak).toMatchObject({ current: 4, totalGymDays: 13 });
+});
+
+test('after a restart, a refresh that reads the row before the replay answers shows it once', async () => {
+  await saveWorkout();
+  restart();
+  let answer: (row: unknown) => void = () => undefined;
+  server.create = () => new Promise((resolve) => (answer = (row) => resolve(ok(row))));
+  const replay = flush();
+  await settle();
+  serverHas(TODAY, 4, 13, [sessionRow('sess-1', TODAY, 30), YESTERDAY_ROW]);
+  await hydrateGym();
+  answer({ id: 'sess-1' });
+  await replay;
+  expect(rowIds()).toEqual(['sess-1', 'sess-0']);
+});
+
+test('after a restart, a workout whose create landed but not its exercises shows once, online or offline', async () => {
+  server.create = () => ok({ id: 'sess-1' });
+  server.step = offline;
+  await saveWorkout();
+  restart();
+  await refreshOffline();
+  expect(rowIds()).toEqual(['sess-1']);
+
+  serverHas(TODAY, 4, 13, [sessionRow('sess-1', TODAY, 30), YESTERDAY_ROW]);
+  await hydrateGym();
+  expect(rowIds()).toEqual(['sess-1', 'sess-0']);
+  expect(loggedToday()).toBe(true);
+});
+
+test('after a restart, two queued workouts are back newest first and the day counts once', async () => {
+  await saveWorkout(30);
+  await saveWorkout(50);
+  restart();
+  await hydrateGym();
+  expect(gym().sessions.map((s) => s.durationMin)).toEqual([50, 30, 40]);
+  expect(gym().streak).toMatchObject({ current: 4, totalGymDays: 13 });
+});
+
+test('after a restart the next day, a workout queued yesterday is back under its own day', async () => {
+  await saveWorkout();
+  restart();
+  jest.setSystemTime(new Date(2026, 11, 1, 9, 0));
+  await hydrateGym();
+  expect(rowOf(30)).toMatchObject({ day: TODAY, date: 'Yesterday' });
+  expect(loggedToday()).toBe(false);
+});
+
+test('after a restart, an empty queue adds nothing', async () => {
+  restart();
+  await hydrateGym();
+  expect(pendingCount()).toBe(0);
+  expect(rowIds()).toEqual(['sess-0']);
+  expect(gym().loggedDays).toEqual([]);
+  expect(loggedToday()).toBe(false);
 });
 
 test('queued yesterday: the row stays under its own day and today is not logged', async () => {
