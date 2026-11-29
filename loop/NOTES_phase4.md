@@ -4,12 +4,12 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001_feedback_feature_rating.sql and 20261201000001_food_logs_user_food_name_idx.sql (quiet time). Pin Dockerfile Go patch. Choose LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the Xcode scheme. Approve LUME_GEMINI_SCAN_MODEL. Provide USDA_API_KEY and a daily budget for live food calls. Maestro install and sign in steps in OWNER_CHECKS_phase4.md.
 
-## State (round 545)
-BUILT: 1-6 (6b partial), 7, 8, 9, 10-19, 14a, 21, 22, 24, 29. PARTIAL: 6b, 20, 31. DIFFERENT: 23, 25-28, 30.
-Checkpoint 543 green: tsc 0; Jest 356 suites, 2,320 tests pass.
+## State (round 547)
+BUILT: 1-6 (6b partial), 7-19 except 20, 14a, 21, 22, 24, 29. PARTIAL: 6b, 20, 25, 31. DIFFERENT: 23, 26-28, 30.
+Last checkpoint 543 green: tsc 0; Jest 356 suites, 2,320 tests pass.
 
 ## Next
-Round 545: Row 25, quick add duplicate save on timeout. Then scan confirm uses the scan's own day, DST and day boundary tests, unit and rounding, unicode and large input cap, export and deletion completeness. Time box 544 to 558, Parked at 556.
+Round 547: row 25, label scan double save (quick add fixed in 545). Then scan confirm uses the scan's own day, DST and day boundary tests, unit and rounding, unicode and large input cap, export and deletion completeness. Time box 544 to 558, Parked at 556.
 
 ## Row 23 (DIFFERENT, time box closed)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
@@ -30,7 +30,7 @@ Parked: coverage report, state matrix, en/es/fr parity extension, accessibility 
 Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-ups.
 
 ## Parked (fix only in its row)
-- 25: quick add and label scan can save twice on timeout; scan confirm uses selected day; new food log whose first POST gets final 401 is not queued; quick add, label scan, saved meals, recipes use old day after midnight until foreground; a row can show twice if refresh beats server id, or stays doubled if server returns no id; queue.ts messages hardcoded English.
+- 25: label scan double save (round 547); scan confirm uses selected day; new food log whose first POST gets final 401 is not queued; quick add, label scan, saved meals, recipes use old day after midnight until foreground; a row can show twice if refresh beats server id, or stays doubled if server returns no id; queue.ts messages hardcoded English; queued quick add can vanish from Food tab until sync (not marked pending).
 - 22: '+' logs unknown calories as 0; AFCD missing macros become 0; VoiceOver reads dash as nothing.
 - 20: wire LUME_GEMINI_SCAN_MODEL in both clients; Gemini null or {} accepted; Claude client uses legacy model; AI_COSTS.md limit 40 vs code 20.
 - 21: search 200 with no outside results when both sources fail; 429 shows generic barcode error; OFF values not range checked.
@@ -39,7 +39,7 @@ Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-
 - 7: trial copy; Restore pressable during purchase; Subscribe during restore.
 - 9: usage sentence (Isa copy); Apple signature and appAppleId unchecked (flag off).
 - 19: gym sessions query misleads planner; profile insert repeated on food create.
-- Docs (30): CONFIG.md prices; TESTFLIGHT.md and ENV_SHEET say one product (there are two).
+- Docs (30): CONFIG.md prices; TESTFLIGHT.md and ENV_SHEET say one product (there are two). POST /api/food/quick-add has no app caller; backend route kept for old builds.
 - Debug: null context; retry drops fields. Food: scan log delete FK; saved food skips nutrition checks.
 - Gym: exercise POST 200 not 201; session PATCH accepts future date and negative duration.
 - Goals: weight_goal, activity_level, source unchecked. Recipes: random UUID order; PATCH and meal_type unchecked.
@@ -53,6 +53,7 @@ Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-
 - Code: hardcoded strings; 243 console lines; two useApi; two near-copy export functions.
 - Tests: 4 refetch and lifecycle gaps; react-test-renderer noise.
 - Docs: Dockerfile golang:1.26-bookworm unpinned.
+- Food tab '+' and unknown calories: see 22 above. Both search sources down shows no results: see 21.
 
 ## Blocked on Isa (do not retry)
 Migration approvals (food delete, recipe order); integration paging; null context fix; null byte 400 guard; shared test helper; shared rate limiter or redirect guard; coverage scope; 403 vs 404 (403 kept); RevenueCat shared header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, Terms free tier, retention usage message. Apple and RevenueCat: Retention access, sandbox, Apple sheet, 7c key, product IDs. Push and HealthKit: categories, switches, purpose strings, device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account. Confirm: scan body limit 24 MB; scan model approval. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4, high npm findings. Throttle ruling: chip and Settings share one limit. Row 22 scope: keep BUILT or reopen. Live Gemini scan model 404: replacement approval (launch risk).
@@ -78,7 +79,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Isa forbids asking; open items are parked.
 - Round 537: row 23 follow-up spent. Round 540: row 24 BUILT with mocks.
-- Round 545: one component per round (validator limit 5 steps, one screen). Row 25 quick add duplicate first.
+- Round 545: quick add save uses runOrQueue with one key; timeout no longer double saves.
+- Round 547: label scan takes the same fix. One component per round.
+- Round 547: prompt rewritten to 5 steps after the loop rejected 8.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. Live AI needs LUME_TEST_LIVE_AI=1. No typecheck script: use npx tsc --noEmit.

@@ -1121,7 +1121,6 @@ export const api = {
   foodLogs: {
     list: (params?: { date?: string; mealType?: string }) =>
       req.get<FoodLog[]>('/api/food/logs', { date: params?.date, meal_type: params?.mealType }),
-    create: (input: FoodLogInput) => req.post<FoodLog>('/api/food/logs', input),
     update: (id: string, patch: FoodLogPatch) => req.patch<FoodLog>(`/api/food/logs/${id}`, patch),
     delete: (id: string) => req.del<{ deleted: boolean }>(`/api/food/logs/${id}`),
     get: (id: string) => req.get<FoodLog>(`/api/food/logs/${encodeURIComponent(id)}`),

@@ -45,13 +45,6 @@ const cases: Case[] = [
     path: '/api/food/logs?date=2026-07-01&meal_type=lunch',
   },
   {
-    name: 'foodLogs.create',
-    call: () => api.foodLogs.create({ food_name: 'oats', calories: 380 }),
-    method: 'POST',
-    path: '/api/food/logs',
-    body: { food_name: 'oats', calories: 380 },
-  },
-  {
     name: 'foodLogs.update',
     call: () => api.foodLogs.update('fl1', { calories: 400 }),
     method: 'PATCH',

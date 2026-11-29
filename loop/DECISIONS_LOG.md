@@ -13782,3 +13782,11 @@
 - 2026-11-30 04:05 Chose the quick add duplicate save first: it can duplicate user food data, and the handover lists it as the top Row 24 leftover.
 - 2026-11-30 04:05 Backend changes are parked, not made, inside this step, to keep it to one component.
 - 2026-11-30 04:05 Notes condensed to fit the 600 word limit. Nothing open was dropped; finished items were removed.
+- 2026-11-30 04:06 Round 546 takes the label scan double save: it is the direct next step in row 25 and the same pattern as the quick add fix from round 545.
+- 2026-11-30 04:06 Checked the time box: round 546 is inside 544 to 558, so no change to the plan.
+- 2026-11-30 04:06 No follow-up was needed for round 545: its report was not flagged as partly done, and it ran the type check and the changed tests.
+- 2026-11-30 04:06 Kept the step to one screen and a small test file, within the one component per round rule.
+- 2026-11-30 04:06 Full suites are not run this round; the next checkpoint is at round 548 or later.
+- 2026-11-30 04:07 Round 547: label scan follows the quick add fix (runOrQueue, one key, /api/food/logs) because row 25 is in progress and the quick add test showed the double save pattern.
+- 2026-11-30 04:07 Round 547: rewrote the prompt to 5 numbered steps because the loop rejected the 8 step prompt, which exceeds the loop's maximum of 5.
+- 2026-11-30 04:07 Round 547: one component per round kept, so scan confirm day, DST and unit tests wait for later rounds in the 544 to 558 time box.

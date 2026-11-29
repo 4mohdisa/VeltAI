@@ -124,7 +124,7 @@ test('a GET that fails once on the network succeeds on the retry', async () => {
 
 test('a 500 on a POST is NOT retried — one attempt, no duplicate row', async () => {
   const f = setFetch(jest.fn(async () => jsonErr(500, 'boom')));
-  await expect(api.foodLogs.create({ food_name: 'Rice', calories: 200 })).rejects.toBeInstanceOf(ApiError);
+  await expect(api.savedFoods.create({ food_name: 'Rice', calories: 200, protein: 4, carbs: 45, fat: 1 })).rejects.toBeInstanceOf(ApiError);
   expect(f).toHaveBeenCalledTimes(1);
 });
 

@@ -137,7 +137,7 @@ export const logMeal = (
   // (and emit scan_* analytics instead of food_logged).
   if (!pending) {
     track('food_logged', { method });
-    // Through the offline queue, NOT api.foodLogs.create directly: the food store
+    // Through the offline queue, NOT a plain POST: the food store
     // has no cross-restart persistence, so a write the backend refuses (offline,
     // 5xx from a proxy/restarting server, 429) would otherwise exist only in this
     // session and be gone at next launch. Queued it carries an Idempotency-Key,

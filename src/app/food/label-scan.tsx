@@ -28,7 +28,7 @@ import { showToast } from '@/components/display/toastStore';
 import { color, radius, space, surface } from '@/lib/design/tokens';
 import { STORAGE_KEYS } from '@/lib/storage/secureStore';
 import { slotFromParam } from '@/lib/data';
-import { api, ApiError, isTransient, type ScanLabelResult } from '@/lib/api';
+import { api, ApiError, type ScanLabelResult } from '@/lib/api';
 import { runOrQueue } from '@/lib/offline/queue';
 import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
@@ -170,21 +170,18 @@ export default function LabelScanScreen() {
     };
     let toast = t('labelScan.saved');
     try {
-      await api.foodLogs.create(body);
-    } catch (e) {
-      if (!isTransient(e)) {
-        // Stay on the review screen. This used to navigate away regardless, so a
-        // failed save discarded every per-serving macro the user had just typed
-        // in by hand, with no retry — the error toast was the only trace.
-        showToast({ message: t('labelScan.saveFailed'), tone: 'error' });
-        setSubmitting(false);
-        return;
-      }
-      // Offline / server down: queue the create (idempotency-keyed replay) so
-      // the hand-typed macros survive — pre-audit this path could only retry
-      // forever or abandon the data (audit 2026-08-06).
-      await runOrQueue('/api/food/logs', body);
-      toast = t('labelScan.savedOffline');
+      // One idempotency key for this POST and every replay, so a save that timed
+      // out after the server stored it is not stored again. No row back: the
+      // write is queued, so the hand-typed macros survive (audit 2026-08-06).
+      const row = await runOrQueue('/api/food/logs', body);
+      if (!row) toast = t('labelScan.savedOffline');
+    } catch {
+      // Stay on the review screen. This used to navigate away regardless, so a
+      // failed save discarded every per-serving macro the user had just typed
+      // in by hand, with no retry — the error toast was the only trace.
+      showToast({ message: t('labelScan.saveFailed'), tone: 'error' });
+      setSubmitting(false);
+      return;
     }
     // Reflect locally so the food log shows it immediately either way.
     useFoodStore.getState().logMeal(mealType, {
