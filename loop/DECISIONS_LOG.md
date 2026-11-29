@@ -14302,3 +14302,11 @@
 - 2026-11-30 07:28 Round 672: weekly macro scan exclusion chosen. It is the NEXT item in the latest report, is small, and reuses countsInTotals. Jev ran 80% agreed, so no second look.
 - 2026-11-30 07:28 Targeted Jest only this round; full checkpoint after the next flagged round or by round 675.
 - 2026-11-30 07:28 Prompt kept to 5 numbered steps to fit the loop limit from the rejected prompt.
+- 2026-11-30 07:29 Chose weekly queued adds and confirms: the latest report calls it the next task and it is a concrete, visible mismatch with the day totals.
+- 2026-11-30 07:29 Targeted Jest and tsc only this round; full checkpoint by round 675 as planned.
+- 2026-11-30 07:29 Jev signals were not in this round's input; followed the latest report's NEXT line.
+- 2026-11-30 07:29 Row 31 stays PARTIAL until the soak exit rule (10 clean rounds, all gates green) is met.
+- 2026-11-30 07:30 Round 674: the last prompt was rejected for 8 steps; this prompt has 5 steps to pass the loop limit.
+- 2026-11-30 07:30 Chose the weekly queued adds and confirms task, which the notes list as in progress for round 673; the handover's scan removed task waits for the next round.
+- 2026-11-30 07:30 Queued deletes are left out of this round, as the notes allow, to keep the change small.
+- 2026-11-30 07:30 Targeted Jest and tsc only, per the time box and the checkpoint schedule (full Jest by round 675).

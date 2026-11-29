@@ -1,11 +1,13 @@
 // PHASE4_ROWS.md row 31: the weekly macro totals leave out a food whose delete is still
-// queued, and use the values of an edit still queued. Real store and queue; fetch is
+// queued, use the values of an edit still queued, and count the adds and scan confirms
+// still queued, once. Real store and queue; fetch is
 // mocked (foodServerMock.ts), and the list call answers one day at a time.
 import { api, type FoodLog } from '@/lib/api';
 import { addDays, isoDate } from '@/lib/data/foodDays';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { fetchWeeklyMacros, hydrateFoodLog } from '@/lib/data/hooks';
-import { deleteFoodItem, editFoodItem } from '@/lib/data/mutations';
+import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
+import { saveScannedItem } from '@/lib/data/scan';
 import { __resetForTests, __resetMemoryForTests, flush, pendingCount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, type FoodServer } from '../render/foodServerMock';
 
@@ -127,4 +129,96 @@ test('a food with nothing queued is unchanged by what is queued for another', as
 test('an empty week is seven days of zeros', async () => {
   const days = await fetchWeeklyMacros();
   expect(days).toEqual(Array.from({ length: 7 }, (_, i) => ({ date: addDays(TODAY, i - 6), ...ZERO })));
+});
+
+const food = (macros: typeof ZERO) => ({ name: 'Food', quantityG: 100, calories: 200, ...macros });
+const add = (day: string, macros = PASTA) => offline(() => logMeal('Lunch', food(macros), 'manual', false, day));
+
+/** A scan made in this session, under review, whose row the server holds as `ready`. */
+async function scanned(): Promise<string> {
+  const row = { ...serverRow(TODAY, PASTA), source: 'scan', status: 'ready', scan_results: { scan_session_id: newId() } };
+  server.rows = [row];
+  const id = logMeal('Lunch', food(PASTA), 'photo', true, TODAY);
+  useFoodStore.getState().updateScannedItem(id, {
+    status: 'ready',
+    serverLogId: row.id,
+    scanSessionId: row.scan_results.scan_session_id,
+    estimatedWeightG: 100,
+  });
+  return id;
+}
+const SCANNED = { ...PASTA, fibre: 0 }; // a confirm carries no fibre
+
+test('a queued add counts beside the rows the server has, after a restart too', async () => {
+  await logged(serverRow(TODAY, OATS));
+  await add(TODAY);
+  expect([pendingCount(), server.rows.length]).toEqual([1, 1]);
+  const both = { protein: 15, carbs: 50, fat: 7, fibre: 3 };
+  expect(await dayTotals(TODAY)).toEqual(both);
+  restart();
+  expect(await dayTotals(TODAY)).toEqual(both);
+});
+
+test('a queued add that was edited counts with the edited values', async () => {
+  await add(TODAY);
+  const [{ id }] = useFoodStore.getState().byDate[TODAY].flatMap((m) => m.items);
+  await offline(() => editFoodItem(id, { protein: 25 }));
+  expect(await dayTotals(TODAY)).toEqual({ ...PASTA, protein: 25 });
+});
+
+test('a queued add that was deleted again does not count', async () => {
+  await add(TODAY);
+  const [{ id }] = useFoodStore.getState().byDate[TODAY].flatMap((m) => m.items);
+  await offline(() => deleteFoodItem(id));
+  expect(await dayTotals(TODAY)).toEqual(ZERO);
+});
+
+test('a ready scan with no confirm does not count; its queued confirm does, after a restart too', async () => {
+  const id = await scanned();
+  expect(await dayTotals(TODAY)).toEqual(ZERO);
+  await offline(() => saveScannedItem(id));
+  expect([pendingCount(), server.rows[0].status]).toEqual([1, 'ready']);
+  expect(await dayTotals(TODAY)).toEqual(SCANNED);
+  restart();
+  expect(await dayTotals(TODAY)).toEqual(SCANNED);
+});
+
+test.each([
+  ['the same day', TODAY],
+  ['another day', EARLIER],
+])('a queued confirm the server has already saved on %s counts once', async (_name, day) => {
+  const id = await scanned();
+  await offline(() => saveScannedItem(id));
+  Object.assign(server.rows[0], { status: 'confirmed', date: day });
+  expect(await dayTotals(TODAY)).toEqual(SCANNED);
+  expect(await dayTotals(EARLIER)).toEqual(ZERO);
+});
+
+test('a queued add on another day of the week counts once, on that day', async () => {
+  await add(EARLIER);
+  const week = await fetchWeeklyMacros();
+  expect(week.filter((d) => d.protein > 0)).toEqual([{ date: EARLIER, ...PASTA }]);
+});
+
+test('a queued add from before the week does not count', async () => {
+  await add(addDays(TODAY, -7));
+  expect((await fetchWeeklyMacros()).every((d) => d.protein === 0)).toBe(true);
+});
+
+test('a queued add that has been sent counts once', async () => {
+  await add(TODAY);
+  await flush();
+  await settle();
+  server.rows = [serverRow(TODAY, PASTA)];
+  expect(pendingCount()).toBe(0);
+  expect(await dayTotals(TODAY)).toEqual(PASTA);
+});
+
+test('a queued add that lands while the week is read counts once', async () => {
+  await add(TODAY);
+  jest.spyOn(api.foodLogs, 'list').mockImplementation(async (params) => {
+    await flush();
+    return params?.date === TODAY ? [serverRow(TODAY, PASTA)] : [];
+  });
+  expect(await dayTotals(TODAY)).toEqual(PASTA);
 });

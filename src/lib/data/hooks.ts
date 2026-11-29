@@ -170,11 +170,15 @@ function addItems(base: StoredMeal[], extra: StoredMeal[]): StoredMeal[] {
   }));
 }
 
+/** The day's queued food logs and scan confirms. Call loadQueue first. */
+const queuedCreates = (day: string) =>
+  queuedWrites(FOOD_LOGS_PATH, SCAN_CONFIRM_PATH).filter((m) => (m.body as FoodLogInput).date === day);
+
 /** Put the day's queued creates into the store, each shown once (a row already
  *  there carries its queue key), and return their keys. A row rebuilt here takes
  *  its server id when its write lands. */
 function showQueued(day: string): string[] {
-  const queued = queuedWrites(FOOD_LOGS_PATH, SCAN_CONFIRM_PATH).filter((m) => (m.body as FoodLogInput).date === day);
+  const queued = queuedCreates(day);
   const meals = useFoodStore.getState().byDate[day] ?? [];
   const shown = new Set(meals.flatMap((m) => m.items.map((it) => it.queueKey)));
   const missing = queued.filter((m) => !shown.has(m.idempotencyKey));
@@ -440,16 +444,21 @@ export function fetchWeekLogs(dates: string[] = lastSevenDays()): Promise<FoodLo
   return Promise.all(dates.map((date) => api.foodLogs.list({ date })));
 }
 
-/** Each day's rows summed into that day's totals, with the deletes and edits still
- *  waiting to be sent and without scans still under review (countsInTotals). A day with
+/** Each day's rows summed into that day's totals, with the adds, scan confirms, edits
+ *  and deletes still waiting to be sent, and without scans still under review (countsInTotals). A day with
  *  no rows sums to zero rather than being omitted. Exported so it can be tested
  *  directly, the same way hydrateFoodLog/hydrateGym are. */
 export async function fetchWeeklyMacros(): Promise<WeeklyMacroDay[]> {
   const dates = lastSevenDays();
   const [rowsByDay] = await Promise.all([fetchWeekLogs(dates), loadQueue().then(showQueuedChanges)]);
+  // Read after the fetch: one that landed meanwhile may be among the rows already.
+  const queuedByDay = dates.map((date) => queuedCreates(date).map(logFromQueued));
+  // A queued confirm stands in for its scan's row, which the server may have confirmed.
+  const confirming = new Set(queuedByDay.flat().map((r) => r.scan_results?.scan_session_id));
+  const isConfirming = ({ scan_results: scan }: FoodLog) => !!scan && confirming.has(scan.scan_session_id);
   return dates.map((date, i) => ({
     date,
-    ...withLocalChanges(rowsByDay[i])
+    ...[...withLocalChanges(rowsByDay[i]).filter((r) => !isConfirming(r)), ...queuedByDay[i]]
       .filter((r) => countsInTotals({ status: r.status as StoredFoodItem['status'] }))
       .reduce(
         (a, r) => ({ protein: a.protein + r.protein, carbs: a.carbs + r.carbs, fat: a.fat + r.fat, fibre: a.fibre + r.fibre }),

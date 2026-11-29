@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 672)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 5 numbered steps per prompt (loop limit). Max 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 674)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts have at most 5 numbered steps (the loop rejects more), up to 3 screens of one kind. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak). Row 28 BUILT by time box.
 Round 670 checkpoint green: tsc 0, full Jest 386 suites, 2,695 tests. Full Go suite: round 642. Simulator not run since before row 23.
-Round 671: no code change (weekly macro change not yet made).
-Round 672: weekly macros exclude scans under review. Targeted Jest only.
+Round 672: weekly macros exclude scans under review. Done, targeted tests pass.
+Round 673: weekly queued adds and confirms. Report says not finished; re-run in round 674.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -20,14 +20,14 @@ Round 672: weekly macros exclude scans under review. Targeted Jest only.
 - Deploy backend before app.
 
 ## Open work (row 31 unless noted)
-- Weekly macros exclude scans under review (round 672).
+- Weekly totals leave out queued deletes (round 674 covers adds and confirms).
 - Scan removed before answer: fallbackSyncScan saves the food when the scan answers (needs scanSeam and photoScan tests). Sign out sends its delete under the new session. Refresh shows server row beside local one. App closed before answer brings row back.
 - Then midnight redraw of the food day.
 - Then property based tests on queue logic.
 - Scan pollers keep running after sign out. Swiped scan sends no discard signal for calibration. Swiping away a failed scan leaves its server row.
 - Refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
 - Scan confirm has no version check; server 4xx on confirm drops unsent changes; sheet on a row with no version saves with current version; scan review rename sheet not version pinned.
-- Day and weekly totals do not reload on food change while open. Weekly totals leave out queued adds. Meal reminder times (notifications/daily.ts) ignore queued changes.
+- Day and weekly totals do not reload on food change while open. Meal reminder times (notifications/daily.ts) ignore queued changes and the review rule.
 - 25: gym and recipes no version check; label scan drops fibre and treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
 - 21: Retry-After unread; Retry during limit shows same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
 - Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks; 53 console output blocks in Jest (not failures).
@@ -57,12 +57,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Rounds 604-669: queue and scan decisions as in KNOWN_ISSUES.md (data loss before display; discard delete once; queued edits and deletes for synced foods; scan delete FK fix by ON DELETE SET NULL migration).
-- Round 671 report: weekly macro exclusion is the next task; Jev 79% agreed.
-- Round 672: weekly macro exclusion chosen again (Jev 80% agreed). Targeted Jest only.
+- Round 672: weekly macros exclude scans under review, by the day rule.
+- Round 673: weekly queued adds and confirms chosen. Round 674 repeats it after a rejected prompt (8 steps, over the 5 step limit).
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message. Use a new food id per test where saves are remembered.
 
 ## Next
-Round 672: weekly macros exclude scans under review. Then scan removed before answer. Then midnight redraw. Then queue property tests. Full Jest checkpoint by round 675.
+Round 674: weekly queued adds and confirms (queued deletes later). Then scan removed before answer. Then midnight redraw. Then queue property tests. Full Jest checkpoint by round 675.
