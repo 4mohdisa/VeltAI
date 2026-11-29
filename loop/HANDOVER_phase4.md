@@ -1,35 +1,33 @@
-HANDOVER, loop/phase4, 30 Nov 2026 (after round 621)
+HANDOVER, loop/phase4, 30 Nov 2026 (after the Row 30 close-out)
 
-ROWS (read from PHASE4_ROWS.md)
-PARTIAL: 9, 20, 27, 31. DIFFERENT: 23, 28, 30. All others BUILT. 6b became BUILT this session; 14a confirmed BUILT by time box.
+ROWS (PHASE4_ROWS.md status column)
+36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). This session: 20, 27, 28, 30 set BUILT; 25 closed. Owner check pending: 20, 26, 27. Row 28 is BUILT by time box: Summary snapshots only, no compare script; Isa may disagree.
 
 IN PROGRESS
-Nothing half done. loop/NOTES still lists 23 and 25 as PARTIAL.
+Nothing half done.
 
 DONE
-31: queued workouts survive restart; refused workouts leave the store at once, with a toast on first save; a 401 workout is queued.
-25: quick add and label scan queue a 401 (queueExpired, off by default); queue toasts in en.json.
-20: scan model from LUME_GEMINI_SCAN_MODEL, default gemini-2.5-flash.
-14a: feature_rated from chip and Help form. Parked: Ask me switch, don't ask again, npm run feedback.
-6b: mid-session 402 shows reason copy.
+25: food logs return version (Postgres xmin, no migration); stale PATCH gets 409 and writes nothing; the app keeps the edit on screen, refetches, toasts.
+21: food search 429 message on Food tab and New Recipe.
+30: ARCHITECTURE, HOSTING_CHECKLIST, DOGFOOD written; KNOWN_ISSUES, OWNER_CHECKS_phase4, README, DECISIONS, CONFIG, AI_COSTS, ROUTE_COVERAGE refreshed.
 
 CHECKS
-Full Jest last run round 616: 374 suites, 2,519 tests passed. Since then only targeted tests; tsc 0 in 621. Simulator not run; Go Postgres tests skipped.
+Full Jest: 377 suites, 2,550 tests pass; docs only since. Last tsc 0. Food Go tests on lume_test_local: 211 pass, 0 skipped. Entitlement route tests pass. Full Go suite and simulator not run.
 
 FILES
-src/lib/offline/queue.ts; src/lib/data/{mutations,gymStore,hooks,mappers}.ts; src/lib/billing/upgradePrompt.ts; src/lib/analytics.ts; backend/internal/{config,analytics}; src/__tests__/data/.
+src/lib/data/{mutations,foodStore,hooks,mappers,scan}.ts; src/lib/offline/queue.ts; src/lib/food/searchError.ts; backend/internal/food; backend/tests/food/edit_conflict_test.go; src/__tests__/data/foodEditConflict.test.ts; src/__tests__/render/{foodServerMock.ts,foodSearchRateLimit.render.test.tsx}.
 
 DECISIONS
-Local row id is the queue key. Sign-out empties the queue; saves on the wire then are never queued. workout_logged counts when the server has it. feature_rated counts after save, never the note. Label scan keeps its own queued toast. 500 still queues. English only: en-only keys go in ENGLISH_ONLY.
+Unversioned PATCH still writes (old apps). Edits to one row are sent one at a time; held edits live in foodStore.heldEdits, cleared on sign-out. 409 toast reuses preferences.food.saveFailed. Docs follow code. Stale DECISIONS lines are marked superseded, not deleted.
 
 GOTCHAS
-Node 22. No git, jest -u or Prettier --write. zsh: use xargs, not $F. Backend rejects unknown event names, whole batch: deploy it before the app. useApiHarness doesn't fit saves; use foodServerMock.
+Shell defaults to Node 24: use ~/.nvm/versions/node/v22.23.5/bin. zsh expands --include globs: run greps in a bash script. Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. scripts/audit-routes.mjs is gitignored and writes ROUTE_COVERAGE.md. Dev builds hide the 429 message.
 
 ISA
-Scan model (default listed to shut down 1 Dec). Privacy wording (21 events). Free tier in Terms, web legal, FAQ. Keep unsent saves after an expired session? Older list in OWNER_CHECKS_phase4.md.
+Scan model, listed to shut down 1 Dec. Order is in OWNER_CHECKS_phase4.md.
 
 NEXT
-Row 9 (leaving copy blocked on Isa); full Jest.
+Row 31 bug hunt.
 
 NOT FIXED
-401 lost for logMeal and scan confirms; refresh doesn't replay; "back online" wording; success toast before server answers; refused exercise silent on first save; lost reply shows twice; unsynced order; yesterday's refused workout may stay counted; FeatureRatingForm can double send if saving the prompt throws; handleUpgradeRequired ignores paywall result; secrets scanner skips unreadable files and placeholder words; CONFIG.md and AI_COSTS.md say daily limit 40, code 20; stale free scan comments; act warnings.
+KNOWN_ISSUES.md has the full list. Main: synced-food edits not queued offline; held edits lost on restart or a failed retry; new rows unversioned until refresh; open edit sheet can overwrite a refetched change; gym and recipes unversioned; failed scans not counted in the AI limit; stale quota comments in scan code; Apple retention webhook unsigned and described wrongly in authz_routes_test.go; appleHealth.ts has a write call (inactive); DECISIONS title says Lumo; LUMO_ in 11 older docs; free tier wording in LANDING_REDESIGN 355 and LEGAL_BRIEF 170.
