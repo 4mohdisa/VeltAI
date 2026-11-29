@@ -13859,3 +13859,18 @@
 - 2026-11-30 04:40 Row 27 closed as BUILT with 'owner check pending: 2 hour soak run', because the 2 hour run needs Maestro and a simulator sign in that only Isa can provide.
 - 2026-11-30 04:40 Chose the row 27 close-out over row 28 because the time box for row 27 ends at round 577 and the soak files already exist.
 - 2026-11-30 04:40 No Jest suite or simulator run this round, per the time box and speed overrides.
+- 2026-11-30 04:40 Row 27 set to PARTIAL: the round 562 files never existed, so the BUILT claim was false. It returns to BUILT only when the self-test passes.
+- 2026-11-30 04:40 Memory limit set to 100 MB growth measured from 10 minutes, the value the last report suggested. No agreed limit was recorded anywhere, so this is the working value until Isa rules otherwise.
+- 2026-11-30 04:40 The 2 hour run is an owner check (Maestro install and E2E account) and does not block the loop.
+- 2026-11-30 04:40 The stop rule needs the soak row to meet its exit rule. Read as row 31 (soak and bug hunt, 10 clean rounds), since row 27 has no exit rule of its own.
+- 2026-11-30 04:40 Follow-up round for row 27 is the single allowed one under the flagged-report rule. If the self-test still fails, park the rest and move on.
+- 2026-11-30 04:41 Row 27 files were never written, so row 27 stays PARTIAL until this round writes them and the self-test passes.
+- 2026-11-30 04:41 Prompt kept to 5 numbered steps on one component (the soak harness), to match the loop's 5 step limit.
+- 2026-11-30 04:41 Row 27 2 hour run is an owner check, as recorded in the decisions. Maestro is not installed, so no simulator run this round.
+- 2026-11-30 04:41 Corrected NOTES: row 27 was wrongly listed as BUILT with 'soak script and watcher checked'. It is PARTIAL.
+- 2026-11-30 04:41 Read the stop rule's soak exit as row 31, as already decided. Row 27 is not the stop row.
+- 2026-11-30 04:41 Row 27 was marked BUILT in the notes, but its files do not exist (latest report). Corrected to PARTIAL in the notes.
+- 2026-11-30 04:41 Chose the watcher as the single task: it is the core of row 27 and small. The Maestro soak flow and the 2 hour run go to owner checks, since Maestro is not installed.
+- 2026-11-30 04:41 Used the 100 MB growth limit from minute 10 already recorded in the decisions. No new value set.
+- 2026-11-30 04:41 The rejected prompt asked for more than one component, so this prompt is limited to one file.
+- 2026-11-30 04:41 Did not use action ask (Isa forbids questions). Jev's ask signal was not followed.

@@ -198,3 +198,7 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 
 - [ ] Row 26: notification settings (all on, all off, quiet hours) are device only. Isa to rule on server storage (table, API, sync).
 - [ ] **Withdrawn and never answered AI consent are both `profiles.ai_consent_at` NULL.** Seeded withdrawn users differ only by `updated_at` later than `created_at`, which any profile edit also causes. Decide whether a withdrawal must be recorded.
+
+## Row 27: memory soak
+
+- [ ] Row 27 2 hour run (needs Maestro, see Row 23, a simulator sign in and the soak flow, not written yet): with the flow repeating, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>` and keep its output outside the repo.
