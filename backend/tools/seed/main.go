@@ -3,11 +3,13 @@
 //	DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/seed          # seed
 //	DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/seed load     # seed, plus the cmd/loadtest users
 //	DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/seed reset    # remove seed users
+//	DATABASE_URL=postgres://...@localhost:5432/lume_test_local go run ./tools/seed resetdb  # drop, recreate, migrate, seed
 //
 // Refuses to run unless DATABASE_URL points at localhost or 127.0.0.1. Every
 // seed user has a clerk id starting with seed_ and an @example.test email, and
 // reset deletes only those users (their rows go with them through the
-// ON DELETE CASCADE foreign keys on profiles). See README.md.
+// ON DELETE CASCADE foreign keys on profiles). resetdb also refuses a database
+// whose name does not start with lume_test or lume_local. See README.md.
 package main
 
 import (
@@ -49,8 +51,8 @@ func run(args []string) error {
 	if len(args) > 0 {
 		cmd = args[0]
 	}
-	if cmd != "seed" && cmd != "load" && cmd != "reset" {
-		return fmt.Errorf("unknown command %q (use seed, load or reset)", cmd)
+	if cmd != "seed" && cmd != "load" && cmd != "reset" && cmd != "resetdb" {
+		return fmt.Errorf("unknown command %q (use seed, load, reset or resetdb)", cmd)
 	}
 	dsn, err := localDSN()
 	if err != nil {
@@ -58,6 +60,11 @@ func run(args []string) error {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
+	if cmd == "resetdb" {
+		if err := recreateDatabase(ctx, dsn); err != nil {
+			return fmt.Errorf("resetdb: %w", err)
+		}
+	}
 	conn, err := pgx.Connect(ctx, dsn)
 	if err != nil {
 		return fmt.Errorf("connect: %w", err)

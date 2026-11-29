@@ -193,3 +193,8 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 
 - [ ] Install Maestro (not on this Mac): `curl -fsSL "https://get.maestro.mobile.dev" | bash`
 - [ ] Sign in by hand on the simulator (E2E_EMAIL and E2E_PASSWORD are set, but sign in is a one-time email code), run `.maestro/row23_tabs.yaml`, then log one food and screenshot the feedback chip to /tmp/lume_r536.
+
+## Row 26: seed data
+
+- [ ] **Notification settings cannot be seeded.** They are stored on the device only (`lume.notificationSettings`, `src/lib/settings/store.ts`) and no table holds them. Decide: leave them device only and drop this part of the row, or store them on the server (new migration, API and sync).
+- [ ] **Withdrawn and never answered AI consent are both `profiles.ai_consent_at` NULL.** Seeded withdrawn users differ only by `updated_at` later than `created_at`, which any profile edit also causes. Decide whether a withdrawal must be recorded.

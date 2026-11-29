@@ -56,8 +56,8 @@ func TestIsSeedEmail(t *testing.T) {
 
 func TestSeedUsersUseSeedIdentities(t *testing.T) {
 	users, load := seedUsers(time.Now()), loadUsers(time.Now())
-	if len(users) != 6 || len(load) != loadUserCount {
-		t.Fatalf("want 6 seed and %d load users, got %d and %d", loadUserCount, len(users), len(load))
+	if len(users) != 11 || len(load) != loadUserCount {
+		t.Fatalf("want 11 seed and %d load users, got %d and %d", loadUserCount, len(users), len(load))
 	}
 	seen := map[string]bool{}
 	for _, u := range append(users, load...) {

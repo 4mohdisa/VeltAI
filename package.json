@@ -70,6 +70,7 @@
     "verify": "tsc --noEmit && npm run lint -- --max-warnings 0 && jest --ci && npm run verify:go && npm run verify:migrations && npm run secrets:scan && npm run check:manifest",
     "verify:go": "node scripts/require-local-test-db.mjs verify:go && cd backend && go test -race -count=1 $(go list ./... | grep -v '/tests/migrations$')",
     "verify:migrations": "node scripts/require-local-test-db.mjs verify:migrations && cd backend && go test -race -count=1 -v ./tests/migrations",
+    "db:reset": "node scripts/require-local-test-db.mjs db:reset && cd backend && DATABASE_URL=\"$LUME_TEST_DATABASE_URL\" go run ./tools/seed resetdb",
     "secrets:scan": "node scripts/secrets-scan.mjs",
     "check:manifest": "node scripts/checkPrivacyManifest.js"
   },

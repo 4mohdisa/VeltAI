@@ -9,6 +9,10 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+
+	"lume/backend/internal/ai"
+	"lume/backend/internal/entitlement"
+	"lume/backend/internal/subscription"
 )
 
 // body is a seed user's onboarding answers and goals. Nil means the user never
@@ -26,6 +30,22 @@ const (
 	loadFeedbackRows = 60 // more than the 50 the list returns
 )
 
+// access is a seed user's stored subscription. Days is the expiry counted from
+// today, negative when it has passed.
+type access struct {
+	state, interval string
+	days            int
+}
+
+// consent is a seed user's answer to the AI consent question.
+type consent int
+
+const (
+	consentNeverAnswered consent = iota
+	consentGranted
+	consentWithdrawn
+)
+
 type user struct {
 	ID, Email, Name string
 	body            *body
@@ -33,6 +53,9 @@ type user struct {
 	gymDays         []int // days ago with a gym session
 	weightEvery     int   // a body weight entry every N food days, 0 for none
 	weightTrend     float64
+	joinedDaysAgo   int
+	access          *access // nil for no subscription row
+	consent         consent
 	load            bool // a cmd/loadtest user, see loadUsers
 }
 
@@ -69,6 +92,28 @@ func heavyUser(today time.Time) user {
 	}
 }
 
+// accountUsers cover the subscription and AI consent states.
+func accountUsers() []user {
+	users := []user{
+		{ID: "seed_sub_trial", Email: "subtrial", Name: "Tess Trial",
+			access: &access{entitlement.StateTrial, "year", 5}, consent: consentGranted},
+		{ID: "seed_sub_active", Email: "subactive", Name: "Abe Active",
+			access: &access{entitlement.StateActive, "year", 200}, consent: consentGranted},
+		{ID: "seed_sub_billing", Email: "subbilling", Name: "Gia Grace",
+			access: &access{entitlement.StateBillingIssue, "month", 6}, consent: consentWithdrawn},
+		{ID: "seed_sub_expired", Email: "subexpired", Name: "Eli Expired",
+			access: &access{entitlement.StateExpired, "month", -3}, consent: consentWithdrawn},
+		{ID: "seed_sub_cancelled", Email: "subcancelled", Name: "Cam Cancelled",
+			access: &access{entitlement.StateCancelledActive, "month", 12}, consent: consentNeverAnswered},
+	}
+	for i := range users {
+		users[i].Email += seedEmailDomain
+		users[i].body = &body{30, "female", 168, 66, "moderate", "maintain", 2000, 110, 245, 65}
+		users[i].joinedDaysAgo = 30
+	}
+	return users
+}
+
 // loadUsers are the users cmd/loadtest signs in as: heavyUser's history, plus
 // the active plan that gets past the entitlement gate and a full feedback list.
 func loadUsers(today time.Time) []user {
@@ -77,13 +122,14 @@ func loadUsers(today time.Time) []user {
 		u := heavyUser(today)
 		u.ID, u.Email = fmt.Sprintf("seed_load_%02d", i+1), fmt.Sprintf("load%02d%s", i+1, seedEmailDomain)
 		u.Name, u.load = "Lee Load", true
+		u.access = &access{entitlement.StateActive, "year", 365}
 		users[i] = u
 	}
 	return users
 }
 
 func seedUsers(today time.Time) []user {
-	return []user{
+	return append(accountUsers(), []user{
 		{ID: "seed_new", Email: "new" + seedEmailDomain, Name: "Nova New"},
 		{
 			ID: "seed_active", Email: "active" + seedEmailDomain, Name: "Ari Active",
@@ -110,7 +156,7 @@ func seedUsers(today time.Time) []user {
 			foodDays: span(40, 0), gymDays: span(40, 10),
 			weightEvery: 6, weightTrend: -0.03,
 		},
-	}
+	}...)
 }
 
 type meal struct {
@@ -167,9 +213,14 @@ func seedUser(ctx context.Context, tx pgx.Tx, u user, today time.Time) error {
 	rng := rand.New(rand.NewSource(int64(h.Sum64()))) // same data every run
 	date := func(daysAgo int) string { return today.AddDate(0, 0, -daysAgo).Format("2006-01-02") }
 
-	if _, err := tx.Exec(ctx, `INSERT INTO profiles (id, email, display_name) VALUES ($1, $2, $3)`,
-		u.ID, u.Email, u.Name); err != nil {
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO profiles (id, email, display_name, created_at, updated_at)
+		VALUES ($1, $2, $3, now() - make_interval(days => $4), now() - make_interval(days => $4))`,
+		u.ID, u.Email, u.Name, u.joinedDaysAgo); err != nil {
 		return fmt.Errorf("profile: %w", err)
+	}
+	if err := seedAccount(ctx, tx, u, today); err != nil {
+		return err
 	}
 	if u.body == nil {
 		return nil
@@ -249,13 +300,37 @@ func seedUser(ctx context.Context, tx pgx.Tx, u user, today time.Time) error {
 	return nil
 }
 
-// seedLoadExtras adds the active plan and the feedback messages.
-func seedLoadExtras(ctx context.Context, tx pgx.Tx, userID string) error {
-	if _, err := tx.Exec(ctx, `
-		INSERT INTO subscriptions (user_id, platform, status, plan_interval, expires_at)
-		VALUES ($1, 'ios', 'active', 'year', now() + interval '1 year')`, userID); err != nil {
-		return fmt.Errorf("subscription: %w", err)
+// seedAccount stores the subscription and the AI consent through the stores the
+// RevenueCat webhook and the consent routes use. Withdrawing clears
+// ai_consent_at, so a withdrawn user differs from one who never answered only by
+// a profile updated after it was created.
+func seedAccount(ctx context.Context, tx pgx.Tx, u user, today time.Time) error {
+	if u.access != nil {
+		platform, expires := "ios", today.AddDate(0, 0, u.access.days)
+		if _, err := subscription.NewPGStore(tx).UpsertIfNewer(ctx, subscription.Sub{
+			UserID: u.ID, Platform: &platform, Status: u.access.state,
+			PlanInterval: &u.access.interval, ExpiresAt: &expires, RevenueCatUserID: &u.ID,
+		}, today.UnixMilli()); err != nil {
+			return fmt.Errorf("subscription: %w", err)
+		}
 	}
+	if u.consent == consentNeverAnswered {
+		return nil
+	}
+	store := ai.NewPGStore(tx)
+	if err := store.SetAIConsent(ctx, u.ID); err != nil {
+		return fmt.Errorf("consent: %w", err)
+	}
+	if u.consent == consentWithdrawn {
+		if err := store.RevokeAIConsent(ctx, u.ID); err != nil {
+			return fmt.Errorf("withdraw consent: %w", err)
+		}
+	}
+	return nil
+}
+
+// seedLoadExtras adds the feedback messages.
+func seedLoadExtras(ctx context.Context, tx pgx.Tx, userID string) error {
 	if _, err := tx.Exec(ctx, `
 		INSERT INTO feedback (user_id, category, message, created_at)
 		SELECT $1, 'idea', 'Load test message ' || n, now() - n * interval '1 hour' FROM generate_series(1, $2::int) n`,

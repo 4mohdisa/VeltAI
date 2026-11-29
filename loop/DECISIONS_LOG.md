@@ -13835,3 +13835,8 @@
 - 2026-11-30 04:29 Round 558: close row 25 BUILT at the time box after the gap check; open items parked in its notes column.
 - 2026-11-30 04:29 Row 25 gap check limited to 3 new test files plus branches, to stay inside the time box.
 - 2026-11-30 04:29 Next row is 26 (seed data) since rows 23 and 24 are settled and no simulator flow is required until row 23 or the soak rows.
+- 2026-11-30 04:33 Chose row 26: it is the next open row in order and unblocks rows 23, 27 and 28, which need seeded users.
+- 2026-11-30 04:33 Kept the concurrent edits gap (row 25) parked, as the row is already closed at its time box.
+- 2026-11-30 04:33 Prompt kept to 5 numbered steps, per the decision that prompts have 5 steps.
+- 2026-11-30 04:33 Seed reset uses the existing seed entry point and a name and host guard, per the safety rules.
+- 2026-11-30 04:33 Row 26 time box starts at round 559, so it closes at round 571 and parks at round 570.

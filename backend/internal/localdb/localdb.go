@@ -1,5 +1,5 @@
-// Package localdb guards scripts that write seed data: they run against a
-// local database only.
+// Package localdb guards scripts that write seed data or recreate a database:
+// they run against a local database only.
 package localdb
 
 import (
@@ -44,4 +44,27 @@ func DSN(raw string) (string, error) {
 		}
 	}
 	return raw, nil
+}
+
+// resettablePrefixes are the database names the reset command may drop.
+var resettablePrefixes = []string{"lume_test", "lume_local"}
+
+// ResettableConfig returns the parsed raw only if DSN accepts it and its
+// database name starts with lume_test or lume_local, so it may be dropped.
+func ResettableConfig(raw string) (*pgx.ConnConfig, error) {
+	dsn, err := DSN(raw)
+	if err != nil {
+		return nil, err
+	}
+	cfg, err := pgx.ParseConfig(dsn)
+	if err != nil {
+		return nil, fmt.Errorf("parse DATABASE_URL: %w", err)
+	}
+	for _, p := range resettablePrefixes {
+		if strings.HasPrefix(cfg.Database, p) {
+			return cfg, nil
+		}
+	}
+	return nil, fmt.Errorf("refusing database %q: only a database whose name starts with %s may be reset",
+		cfg.Database, strings.Join(resettablePrefixes, " or "))
 }

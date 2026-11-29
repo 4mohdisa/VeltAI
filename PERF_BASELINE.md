@@ -54,7 +54,7 @@ Run on 30 Nov 2026 on a 15-core Mac, with the load tool, the server and Postgres
 ```sh
 DATABASE_URL=<lume_test_local URL> go run ./tools/seed load
 LUME_TEST_DATABASE_URL=<lume_test_local URL> go run ./cmd/loadtest
-DATABASE_URL=<lume_test_local URL> go run ./tools/seed          # back to the six seed users
+DATABASE_URL=<lume_test_local URL> go run ./tools/seed          # back to the seed users only
 ```
 
 ### BEFORE and AFTER
