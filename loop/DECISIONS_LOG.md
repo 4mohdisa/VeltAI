@@ -14149,3 +14149,11 @@
 - 2026-11-30 06:22 Round 630: chose the checkpoint over Row 30 step 3 because the 429 change has not had a full suite run since round 616.
 - 2026-11-30 06:22 Round 630: Retry-After handling and Retry during the limit stay parked in Row 21; they are not needed to close the row.
 - 2026-11-30 06:22 Round 629 (kept): Row 30 step 3 parked; Row 21 429 message done; Row 30 docs step 3 still open.
+- 2026-11-30 06:23 Round 631: chose Row 30 step 3 again as one small doc fix. It was parked in round 629, but it is a two-file change with a clear source of truth (the code), so it is cheaper to finish than to carry.
+- 2026-11-30 06:23 Round 630: Jev suggests stop (53%). Not stopping: the stop rule is not met (rows 9, 20, 23, 27, 28, 30, 31 are not BUILT or EXACT).
+- 2026-11-30 06:23 Round 630: the scan model shutdown on 1 Dec 2026 still needs Isa. It stays on Blocked on Isa and in OWNER_CHECKS_phase4.md. No code change without approval.
+- 2026-11-30 06:23 Round 631: Row 30 steps 4 to 8 (README, ARCHITECTURE, HOSTING_CHECKLIST, DOGFOOD, KNOWN_ISSUES, OWNER_CHECKS ordering) stay open after step 3.
+- 2026-11-30 06:24 Round 632: last prompt (6 numbered steps) was rejected by the loop; resent as 5 steps to match the loop limit.
+- 2026-11-30 06:24 Round 632: kept Row 30 step 3 as the next task (small doc fix, two files, code is source of truth).
+- 2026-11-30 06:24 Round 632: Jev suggested run 65%; chose run. Jev ask 24% not used: no questions allowed.
+- 2026-11-30 06:24 Round 632: Jev stop 11% not used: exit rule not met, rows 25, 31 and 21 still have open items.

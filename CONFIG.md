@@ -47,7 +47,7 @@ always win. Production: set real env vars on the host.
 | `LUME_GEMINI_SCAN_MODEL` | Gemini model for photo, pipeline and label scans (pending owner approval) | no — default `gemini-2.5-flash` |
 | `ANTHROPIC_API_KEY` | Only for the optional Claude fallback (`LLM_PROVIDER=claude`) | no — warned about only when the provider is `claude` |
 | `LUME_AI_CACHE_SECONDS` | Same user + same AI input inside this window is served from memory, not paid twice. `0` disables | no — default `900` |
-| `LUME_AI_DAILY_LIMIT` | Paid insight / brief / query calls per user per calendar day. Over it the brief and insights use plain text and the query answers 429. `0` = unlimited | no — default `40` |
+| `LUME_AI_DAILY_LIMIT` | Paid insight / brief / query calls per user per calendar day. Over it the brief and insights use plain text and the query answers 429. `0` = unlimited | no — default `20` |
 | `USDA_API_KEY` | Optional last fallback for food search. Unset ⇒ USDA is skipped (the Australian table and Open Food Facts still answer) | no |
 | `STRAVA_CLIENT_ID` / `STRAVA_CLIENT_SECRET` | Strava OAuth import | for Strava |
 | `WHOOP_CLIENT_ID` / `WHOOP_CLIENT_SECRET` | WHOOP OAuth import | for WHOOP |
