@@ -1,40 +1,35 @@
-HANDOVER, loop/phase4, 30 Nov 2026 (after round 603)
+HANDOVER, loop/phase4, 30 Nov 2026 (after round 621)
 
-ROWS
-From the last handover, not rechecked; PHASE4_ROWS.md not opened this session.
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-12b, 13, 14, 14a, 14b, 15-19, 21, 22, 24, 25, 26, 29. PARTIAL: 6b, 9, 20, 27, 31. DIFFERENT: 23, 28, 30.
-This session: row 31 only; no row status changed.
-
-DONE (row 31)
-/gym/session: logged day asks first (sheet, Save anyway); empty Finish refused; ticks clear if the screen stays open; workout_logged once per save. Direct open re-reads status (hydrateGym) at Finish; failed read saves nothing.
-Gym data: second save gets its own row; logged flag expires at midnight; refresh keeps unsynced rows; today matched by `day`, not label.
-Summary: food and gym load, fail and retry separately.
+ROWS (read from PHASE4_ROWS.md)
+PARTIAL: 9, 20, 27, 31. DIFFERENT: 23, 28, 30. All others BUILT. 6b became BUILT this session; 14a confirmed BUILT by time box.
 
 IN PROGRESS
-Nothing half done.
+Nothing half done. loop/NOTES still lists 23 and 25 as PARTIAL.
+
+DONE
+31: queued workouts survive restart; refused workouts leave the store at once, with a toast on first save; a 401 workout is queued.
+25: quick add and label scan queue a 401 (queueExpired, off by default); queue toasts in en.json.
+20: scan model from LUME_GEMINI_SCAN_MODEL, default gemini-2.5-flash.
+14a: feature_rated from chip and Help form. Parked: Ask me switch, don't ask again, npm run feedback.
+6b: mid-session 402 shows reason copy.
 
 CHECKS
-Round 602: tsc 0; full Jest 370 suites, 2,443 tests, 10 snapshots. Round 603: tsc 0, 6 suites, 36 tests; full Jest not run since. Go with race, round 591: 49 packages ok. Simulator not run.
+Full Jest last run round 616: 374 suites, 2,519 tests passed. Since then only targeted tests; tsc 0 in 621. Simulator not run; Go Postgres tests skipped.
 
 FILES
-src/app/gym/session.tsx; src/app/(tabs)/index.tsx; src/lib/data/{gymStore,mutations,hooks,mappers}.ts; src/__tests__/render/{gymSession*,summary*}; src/__tests__/data/{sessionRowIdReuse,gymLoggedTodayMidnight,hydrateGymUnsynced}.test.ts; localeParity.test.ts; DECISIONS.md.
+src/lib/offline/queue.ts; src/lib/data/{mutations,gymStore,hooks,mappers}.ts; src/lib/billing/upgradePrompt.ts; src/lib/analytics.ts; backend/internal/{config,analytics}; src/__tests__/data/.
 
 DECISIONS
-Confirm, not block (Isa, 583): finished exercises aren't discarded. Round 603 said not to save a second; Save anyway kept.
-currentStreak reads the flag; countToday counts once. Queued creates match by body object.
-English only this phase: en-only keys go in localeParity's ENGLISH_ONLY list; CLAUDE.md still says en, es, fr.
+Local row id is the queue key. Sign-out empties the queue; saves on the wire then are never queued. workout_logged counts when the server has it. feature_rated counts after save, never the note. Label scan keeps its own queued toast. 500 still queues. English only: en-only keys go in ENGLISH_ONLY.
 
 GOTCHAS
-nvm use 22. No git. Never jest -u; --ci. No Prettier --write. Protected: mock/data.ts, useApiHarness.ts.
-Go used the passwordless lume_test_local URL in backend/MIGRATIONS.md:70; backend/.env points at lume.
-Finish is async: tests must settle. LoadFailedNotice hides Try again without a handler.
+Node 22. No git, jest -u or Prettier --write. zsh: use xargs, not $F. Backend rejects unknown event names, whole batch: deploy it before the app. useApiHarness doesn't fit saves; use foodServerMock.
 
 ISA
-Keep Save anyway? Offline direct-open Finish can't save. CLAUDE.md language rule.
-Older: Maestro and sign in, notification settings storage, recording consent, web legal/faq free tier, prices, hosting renames, Gemini 404.
+Scan model (default listed to shut down 1 Dec). Privacy wording (21 events). Free tier in Terms, web legal, FAQ. Keep unsent saves after an expired session? Older list in OWNER_CHECKS_phase4.md.
 
 NEXT
-Rebuild queued gym rows after restart (hydrateGym).
+Row 9 (leaving copy blocked on Isa); full Jest.
 
 NOT FIXED
-Refused workout keeps row and flag until refresh; already_checked_in stale at midnight; open screens don't redraw; stale "Today" labels in gym history; streak adds one after a missed day until refresh; act warnings (summaryGymStatus.loading:139); intermittent worker exit. Earlier handover's unfixed list otherwise stands, unrechecked.
+401 lost for logMeal and scan confirms; refresh doesn't replay; "back online" wording; success toast before server answers; refused exercise silent on first save; lost reply shows twice; unsynced order; yesterday's refused workout may stay counted; FeatureRatingForm can double send if saving the prompt throws; handleUpgradeRequired ignores paywall result; secrets scanner skips unreadable files and placeholder words; CONFIG.md and AI_COSTS.md say daily limit 40, code 20; stale free scan comments; act warnings.
