@@ -6,7 +6,7 @@ import { api, type FoodLogInput, type GymExerciseInput, type GymSessionInput, ty
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import i18n from '@/lib/i18n';
-import { amendQueued, discardQueued, newQueueKey, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
+import { amendQueued, discardQueued, newQueueKey, onCreated, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
@@ -124,6 +124,11 @@ export const unsyncedGymSessionCreates = (): GymSessionCreate[] => {
 /** True while a gym session for this day waits in the queue. */
 export const gymSessionQueuedFor = (day: string): boolean =>
   queuedWrites(GYM_SESSIONS_PATH).some((m) => (m.body as GymSessionInput).date === day);
+
+// Counted once the server has it, so a workout still queued, or refused, is not.
+onCreated((m) => {
+  if (m.path === GYM_SESSIONS_PATH) track('workout_logged');
+});
 
 // A gym session the server refused, queued or on its first try, never happened
 // there, so it leaves the store too. With a server id it was saved, and only an
@@ -328,7 +333,6 @@ export const logGymSession = (
   if (alreadyLogged) useGymStore.setState((s) => ({ sessions: [newTodaySession(session), ...s.sessions] }));
   else gym().logGymSession(session);
   const localId = gym().sessions[0].id;
-  track('workout_logged');
   recordFeatureUse('gym_session');
   // GymSessionInput has no effort/energy field (backend session row is
   // date/name/notes/duration only) — both stay device-local on the store session.

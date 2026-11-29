@@ -62,6 +62,13 @@ let editedLanded: (row: { id: string }, edits: Record<string, unknown>) => void 
 // What to do with a write the server refused for good.
 let refused: (m: QueuedMutation, replayed: boolean) => void = () => undefined;
 
+// What to do when a write's row is created on the server.
+let created: (m: QueuedMutation) => void = () => undefined;
+
+// Goes up at every sign-out, so a write that was on the wire then is never queued
+// for the next account.
+let account = 0;
+
 let seq = 0;
 /** A fresh idempotency key (or queue id). */
 export function newQueueKey(): string {
@@ -132,6 +139,9 @@ export async function enqueue(path: string, body: unknown, idempotencyKey?: stri
  *  write may not have landed, and the idempotency key makes a replay safe. */
 const canReplay = (e: unknown): boolean => isTransient(e) || (e instanceof ApiError && e.code === INVALID_RESPONSE);
 
+/** An expired session says nothing about the write: it can go once the session is back. */
+const isSessionExpired = (e: unknown): boolean => e instanceof ApiError && e.status === 401;
+
 /**
  * Run a unit from wherever it left off: the create (at most once), then each
  * remaining step against the id the create returned. Every step shares the unit's
@@ -144,12 +154,13 @@ const canReplay = (e: unknown): boolean => isTransient(e) || (e instanceof ApiEr
  */
 async function runUnit(m: QueuedMutation): Promise<unknown> {
   const steps = m.steps ?? [];
-  let created: unknown;
+  let row: { id?: string } | null | undefined;
   if (m.serverId === undefined) {
-    created = await replayQueuedPost<{ id?: string } | null>(m.path, m.body, m.idempotencyKey);
-    const id = (created as { id?: string } | null)?.id;
+    row = await replayQueuedPost<{ id?: string } | null>(m.path, m.body, m.idempotencyKey);
+    const id = row?.id;
     // Set before the check below, so a create that landed is never taken for a refused one.
     m.serverId = id ?? '';
+    created(m);
     // No id to address the steps with — permanent. 422, not 5xx: isTransient()
     // must NOT classify this as "try again later" or it would requeue forever.
     if (steps.length > 0 && !id) throw new ApiError(422, 'sequenced create returned no id');
@@ -160,7 +171,7 @@ async function runUnit(m: QueuedMutation): Promise<unknown> {
     m.doneSteps = i + 1;
     await persist();
   }
-  return created;
+  return row;
 }
 
 /**
@@ -174,10 +185,11 @@ export async function runOrQueue<T>(
   onLanded?: (row: T) => void,
   key = newQueueKey(),
 ): Promise<T | null> {
+  const startedBy = account;
   try {
     return await replayQueuedPost<T>(path, body, key);
   } catch (e) {
-    if (canReplay(e)) {
+    if (canReplay(e) && startedBy === account) {
       const m = await enqueue(path, body, key);
       if (onLanded) whenLanded(m, onLanded);
       return null;
@@ -188,7 +200,8 @@ export async function runOrQueue<T>(
 
 /**
  * Like runOrQueue, but for a multi-step sequence that must stay one ordered unit
- * (gym: create session → add exercises → complete). Queued as a single entry with
+ * (gym: create session → add exercises → complete), and an expired session queues
+ * it too. Queued as a single entry with
  * one shared idempotency key, so a half-run sequence resumes at the right step and
  * can never create a second session.
  */
@@ -199,15 +212,17 @@ export async function runOrQueueSequence<T>(
   onLanded?: (row: T) => void,
   key = newQueueKey(),
 ): Promise<T | null> {
+  const startedBy = account;
   const m: QueuedMutation = { id: newQueueKey(), idempotencyKey: key, path, body, createdAt: Date.now(), steps };
   try {
     return (await runUnit(m)) as T;
   } catch (e) {
-    if (!canReplay(e)) {
+    await loadQueue();
+    if (startedBy !== account) throw e;
+    if (!canReplay(e) && !isSessionExpired(e)) {
       if (m.serverId === undefined && e instanceof ApiError && e.status >= 400) refused(m, false);
       throw e;
     }
-    await loadQueue();
     queue.push(m); // carries whatever progress runUnit made
     if (onLanded) whenLanded(m, onLanded);
     await persist();
@@ -240,14 +255,14 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
   let dropped = 0;
   while (queue.length > 0) {
     const m = queue[0];
-    let created: unknown;
+    let answer: unknown;
     try {
-      created = await runUnit(m);
+      answer = await runUnit(m);
     } catch (e) {
       if (canReplay(e)) break; // offline / server down — retry next flush
-      // An expired session says nothing about the write: keep it for the flush
-      // after the refresh. A real sign-out empties the queue (resetRegistry).
-      if (e instanceof ApiError && e.status === 401) break;
+      // Kept for the flush after the refresh. A real sign-out empties the queue
+      // (resetRegistry).
+      if (isSessionExpired(e)) break;
       // Permanent rejection: drop the poison mutation so everything queued
       // behind it can still sync, and tell the user instead of pretending.
       landedCallbacks.delete(m.id);
@@ -260,7 +275,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     }
     const landed = landedCallbacks.get(m.id);
     landedCallbacks.delete(m.id);
-    const row = created as { id?: string } | null;
+    const row = answer as { id?: string } | null;
     // No id to swap in (a partial answer): the local row keeps its own.
     if (row?.id) {
       landed?.(row);
@@ -308,6 +323,12 @@ export function onEditedLanded(handler: typeof editedLanded): void {
   editedLanded = handler;
 }
 
+/** Called once for each write in the queue, or sequence, whose create the server
+ *  took, before its steps run. */
+export function onCreated(handler: typeof created): void {
+  created = handler;
+}
+
 /** Called with every queued write dropped because the server refused it, and with a
  *  sequence whose create was refused on its first try. A dropped one with a
  *  `serverId` was created; only a later step of it was refused. A replayed one has
@@ -349,6 +370,7 @@ export async function __resetForTests(): Promise<void> {
   flushing = null;
   listeners.clear();
   landedCallbacks.clear();
+  account++;
   await persist();
 }
 

@@ -77,7 +77,7 @@ beforeEach(async () => {
 });
 afterEach(() => jest.useRealTimers());
 
-test.each([400, 401, 402, 403, 409, 422])('refused with %i: the row, the calendar day and the flag go at once', async (status) => {
+test.each([400, 402, 403, 409, 422])('refused with %i: the row, the calendar day and the flag go at once', async (status) => {
   server.create = failed(status);
   await saveWorkout();
   expectTakenBack();

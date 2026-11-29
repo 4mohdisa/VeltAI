@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 609)
+# Lume Loop Notes: Phase 4 (round 610)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
@@ -9,11 +9,11 @@ Scan model: approve a model, set LUME_GEMINI_SCAN_MODEL, run one live photo scan
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-20 (20 owner check pending), 21, 22, 24-28, 30 (26, 27 owner check pending).
 PARTIAL: 6b, 9, 23, 31.
 DIFFERENT: none.
-Round 608: refused first save shows toast (queue.ts onRefused, mutations.ts, gymSession.refused in en, 1 test). Targeted tests and ESLint pass. Full Jest after toast not yet run.
-Round 609: checkpoint, full tsc and full Jest, no file changes.
+Round 609: checkpoint passed (tsc 0, full Jest 372 suites, 2,486 tests).
+Round 610: 401 on first gym save kept in queue; sign out clears queue (check and test).
 
 ## Next
-Round 610: keep a workout whose first save gets a 401 in the queue (replays already do; today it is lost). Then the queue toasts: move hardcoded English in queue.ts to en.json (en-only, ENGLISH_ONLY).
+Round 611: queue.ts toasts (replay refusal, couldn't save to this device) move to en.json (ENGLISH_ONLY).
 Then: 14a open items (feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback).
 Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of the same kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
 
@@ -21,7 +21,7 @@ Loop rules: one step group per prompt, up to 5 steps, up to 3 screens of the sam
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: 401 on first save loses workout; yesterday's refused queued workout stays in streak; server create with no id treated as refused; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; stale 'Today' label after midnight; effort not stored in queue; unsynced rows sit above server rows; lost reply can show a workout twice until replay; 'Workout saved' shows before server answers; workout_logged counted for refused workout; refused exercise on saved workout shows no message on first save.
+- 31: 401 on first save (fixing r610); yesterday's refused queued workout stays in streak; server create with no id treated as refused; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; stale 'Today' label after midnight; effort not stored in queue; unsynced rows sit above server rows; lost reply can show a workout twice until replay; 'Workout saved' shows before server answers; workout_logged counted for refused workout; refused exercise on saved workout shows no message on first save; rebuild queued gym rows after restart (hydrateGym).
 - Act warnings from store reset at summaryGymStatus.loading.render.test.tsx:139 (parked). Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
 - Translations: same day sheet strings and queue.ts toasts are English only.
 
@@ -76,8 +76,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 605: refused queued workout cleanup done.
 - Round 606: scan model from LUME_GEMINI_SCAN_MODEL; default gemini-2.5-flash stays until Isa approves. Row 20 BUILT (owner check pending).
 - Round 607: refused first save done; 18 tests.
-- Round 608: toast on refused first save done. Automatic flag: full checks not run after toast.
-- Round 609: the flag on 608 is its one allowed follow-up: checkpoint tsc and full Jest, no file changes.
+- Round 608: toast on refused first save done.
+- Round 609: checkpoint passed, no file changes.
+- Round 610: 401 first save kept in queue; sign out clears queue checked first; no checkpoint this round.
 
 ## Gotchas
 Jest: full paths or full run, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. Every prompt must say: work only on loop/phase4, never switch, push or merge.

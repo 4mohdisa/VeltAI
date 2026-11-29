@@ -14060,3 +14060,7 @@
 - 2026-11-30 05:48 Round 608: the 14a items and the rest of row 31 wait until this follow-up is closed, as the one-follow-up rule requires.
 - 2026-11-30 05:50 Round 609: the automatic flag on round 608 is the one allowed follow-up for that task. It is a checkpoint (full tsc and full Jest, no file changes), because the 608 report says full Jest was not run after the toast change.
 - 2026-11-30 05:50 Round 609 ranks checkpoint first because it is the only open gate for 608. The 401 first-save fix is queued next, not this round, to keep the flagged task to one follow-up.
+- 2026-11-30 05:51 Round 610 takes the 401 first save fix: it is the top open loss of data item and the round 609 report names it as NEXT.
+- 2026-11-30 05:51 Sign out queue clearing is checked inside the same round, because a queued workout sent under another account would be worse than a lost one.
+- 2026-11-30 05:51 Queue toasts in English stay for round 611 to keep this round to one step group.
+- 2026-11-30 05:51 No checkpoint this round: a full Jest run was done in round 609 and the flag rule allows no closing check rounds back to back.
