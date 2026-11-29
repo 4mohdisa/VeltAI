@@ -82,3 +82,6 @@ Left as is in Phase 3. Each line says where the issue is and why it was left. So
 - No outbound HTTP client sets CheckRedirect, so food search, Gemini, Claude, Clerk, Strava, WHOOP and Apple follow redirects to any host, and the USDA key (query string) and the Gemini and Claude key headers go with them. No user input picks the host. Parked: the fix is a shared redirect guard, see SECURITY_TEST_REPORT.md Part C.
 - POST /api/scan answers 400, not 413, for a body over the 20 MB cap, and does not check base64 or image size before the paid call; the label route has no dimension check; pipeline and label send bytes that are not an image on to Gemini. The AI quota bounds each. Parked.
 - backend/tests/security/redirect_pg_test.go (TestPG_OutboundRedirectIsFollowedToAnotherHost) pins the open redirect finding for food search and the Gemini photo scan; the fix, a shared redirect guard, needs Isa's approval, and the test is flipped when it lands.
+
+## Phase 4 Row 22 open items
+- Logging a food with an unknown figure still saves 0, with no warning when Add is tapped while a dash shows (src/app/food/detail.tsx, src/app/(tabs)/food.tsx). Food logs cannot store an unknown figure. Parked.

@@ -13706,3 +13706,11 @@
 - 2026-11-30 03:41 Settled the string rule: new strings go in en only, per the Isa override of 25 Nov and the parity test. The es and fr conflict is closed.
 - 2026-11-30 03:41 Kept the round 526 ruling: unknown calories may still be logged, and the stored 0 stays parked in KNOWN_ISSUES.md.
 - 2026-11-30 03:41 Did not follow Jev's ask (65%): the row 22 step is smaller and already planned, and the checkpoint is green. Recorded as a reason to continue.
+- 2026-11-30 03:43 Round 529: the last report was flagged partly done for row 22 step 2. Used the one allowed follow-up: run the render tests that open the sheet, fix only failures in the two changed files, and log the logging park in KNOWN_ISSUES.md. The quick add step moves to round 530.
+- 2026-11-30 03:43 Jev asked to run (91%). Kept run, since the follow-up is a small test check and the risk is low.
+- 2026-11-30 03:43 Parked the search row and recipe 0 kcal display under row 22 closure, not a new round.
+- 2026-11-30 03:43 Round 530: the last prompt was rejected for 8 steps and for missing the branch rule. Rewritten with 5 steps and the branch rule stated first.
+- 2026-11-30 03:43 Row 22 closes as BUILT after this quick add round. Row 22 is well past its 15 round time box, so the leftovers are parked, not worked on.
+- 2026-11-30 03:43 Row 22 step 3 is the last step for row 22. The Parked items go to KNOWN_ISSUES.md and the row notes.
+- 2026-11-30 03:43 The KNOWN_ISSUES line for the logging park was missing (the report found none). It is added now.
+- 2026-11-30 03:43 Full Jest checkpoint moves to round 531, after the render tests from round 529 and the quick add change.

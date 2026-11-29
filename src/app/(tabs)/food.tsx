@@ -61,7 +61,7 @@ import {
 } from '@/lib/data';
 import { subscribeToFoodLogStatus } from '@/lib/data/realtime';
 import { useFoodStore } from '@/lib/data/foodStore';
-import { todayISO } from '@/lib/data/mappers';
+import { todayISO, type FoodSearchHit } from '@/lib/data/mappers';
 import { fromIso, useLoggedDays } from '@/lib/data/foodDays';
 import { WeekStrip } from '@/components/food/WeekStrip';
 import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
@@ -69,7 +69,7 @@ import { useInsights } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { DietaryRequirement, ScanFeedbackRating, ScanItemStatus } from '@/lib/types';
-import type { FoodResult, MealSlot } from '@/lib/mock/data';
+import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 
 const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
@@ -150,10 +150,10 @@ type MealSection = { slot: MealSlot; subtotal: number; data: FoodRow[] };
 
 // The one SectionList renders two kinds of section: the meal slots (normal log)
 // and, while searching, a single results section. Branch on `kind` to render.
-type ListRow = FoodRow | FoodResult;
+type ListRow = FoodRow | FoodSearchHit;
 type ListSection =
   | { kind: 'meal'; slot: MealSlot; subtotal: number; data: FoodRow[] }
-  | { kind: 'result'; data: FoodResult[] };
+  | { kind: 'result'; data: FoodSearchHit[] };
 
 // Group the store's meals into one section per canonical slot (rows carry the
 // store item id so edits/deletes/pending map straight back through the seam).
@@ -383,14 +383,16 @@ export default function FoodLogScreen() {
     router.push('/food/detail');
   };
 
-  const pick = (food: FoodResult) => {
+  const pick = (food: FoodSearchHit) => {
+    // An API hit's per100 keeps an unknown figure null; its own fields read 0.
+    const { calories, protein, carbs, fat } = food.per100 ?? { ...food, calories: food.kcalPer100 };
     openFoodDetail({
       mode: 'search',
       name: food.name,
-      kcalPer100: food.kcalPer100,
-      proteinPer100: food.protein,
-      carbsPer100: food.carbs,
-      fatPer100: food.fat,
+      kcalPer100: calories,
+      proteinPer100: protein,
+      carbsPer100: carbs,
+      fatPer100: fat,
       fibrePer100: food.fibre,
       slot: addSlot,
     });
@@ -411,7 +413,7 @@ export default function FoodLogScreen() {
     if (!text) dropSlot();
   };
   useEffect(() => useDetailSubject.subscribe((s, prev) => s.logs !== prev.logs && dropSlot()), [dropSlot]);
-  const quickAdd = (food: FoodResult) => {
+  const quickAdd = (food: FoodSearchHit) => {
     logMeal(
       addSlot,
       {
@@ -573,7 +575,7 @@ export default function FoodLogScreen() {
         }
         renderItem={({ item, index, section }) => {
           if (section.kind === 'result') {
-            const food = item as FoodResult;
+            const food = item as FoodSearchHit;
             return (
               <SearchResultRow
                 food={food}
@@ -1026,7 +1028,7 @@ function SearchResultRow({
   onAdd,
   slot,
 }: {
-  food: FoodResult;
+  food: FoodSearchHit;
   first: boolean;
   last: boolean;
   conflict: DietaryRequirement | null;
