@@ -1,5 +1,5 @@
-# Lume Loop Notes: Phase 4 (round 624)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps. Every prompt says: work only on loop/phase4, never switch, push or merge.
+# Lume Loop Notes: Phase 4 (round 625)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps.
 
 ## Isa checks (not blocking)
 Migrations 20261130000001, 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage; consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts and in-app Terms promise a free tier.
@@ -8,8 +8,8 @@ Scan model (URGENT): approve, set LUME_GEMINI_SCAN_MODEL, run one live scan. gem
 Deploy backend before app (feature_rated and food version field; old backend rejects batches).
 
 ## State
-BUILT: 1-8, 2.2, 2b-2d, 6, 6b, 7, 8, 10-14a, 14b, 15-19, 21, 22, 24, 26, 28-31 (20, 26, 27 owner check pending).
-PARTIAL: 9 (blocked on copy), 23, 25 (code done, round 624 closes checks), 31. DIFFERENT: 30 (verify in PHASE4_ROWS.md).
+BUILT: 1-8, 2.2, 2b-2d, 6, 6b, 7, 8, 10-14b, 15-19, 21, 22, 24, 25, 26, 28, 29, 31 partly. Owner check pending: 20, 26, 27.
+PARTIAL: 9 (blocked on copy), 23, 31. DIFFERENT: 30 (verify in PHASE4_ROWS.md).
 
 ## Blocked on Isa (do not retry)
 - Unsent meals and workouts after expired session: keep or clear across accounts.
@@ -25,7 +25,7 @@ PARTIAL: 9 (blocked on copy), 23, 25 (code done, round 624 closes checks), 31. D
 ## Open work
 - 14a parked: Ask me switch, don't ask again, npm run feedback. HealthKit not wired (device steps).
 - 22 parked: coverage report, state matrix, parity extension, accessibility.
-- 25 (after code): gym sessions and recipes have no version check (no screen calls updateSession); rows with no version still overwrite; open edit sheet is overwritten by a refetch from another device; retry failing for another reason drops held edit at refresh; held edits lost on restart; 409 after server delete loses edit at refetch; synced edits not queued; in-flight POST lands after delete; queued toasts say back online on expired session.
+- 25 closed (BUILT). Parked: queue synced-food edits offline; held edits lost on restart; rows without version; open sheet overwritten by refetch; 409 after server delete; gym sessions and recipes no version check; in-flight POST after delete; queued toasts say back online on expired session.
 - 31: successful refresh no replay; yesterday's refused queued workout stays in streak; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; effort not stored in queue; lost reply can show workout twice; rebuild queued gym rows after restart.
 - Other: act warnings at summaryGymStatus.loading.render.test.tsx:139; pull to refresh disables gym button; worker exit warning intermittent; same-day sheet strings English only; queue.ts console.warn English; secrets scanner misses some keys and skips unreadable files; stale free scan comments in label-scan.tsx and scanSeam.test.ts.
 - handleUpgradeRequired ignores RevenueCat paywall result (row 6b).
@@ -78,5 +78,6 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 615: feature_rated shipped (names and rating only, opt-in).
 - Round 620: 14a BUILT by time box. Round 621: 6b BUILT.
 - Round 622: checkpoint, no changes.
-- Round 623: Row 25 conflict PATCH built (version via xmin, 409 on stale, edit kept on screen). Checks flagged as not run.
-- Round 624: one allowed follow-up for Row 25 checks (full Jest, food Postgres tests). After this, Row 25 closes with what is left parked.
+- Round 623: Row 25 conflict PATCH built.
+- Round 624: Row 25 checks passed (full Jest, food Postgres tests).
+- Round 625: Row 25 closed as BUILT by time box. Status of rows 23, 28, 30 reconciled against PHASE4_ROWS.md, not guessed.

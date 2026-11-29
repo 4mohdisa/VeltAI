@@ -14126,3 +14126,8 @@
 - 2026-11-30 06:15 Round 624: one allowed follow-up for Row 25's flagged check (full Jest and food Postgres tests not run). Chosen as the single follow-up.
 - 2026-11-30 06:15 Jev ranked run at 80%; agrees with the choice. Isa forbids questions, so no ask.
 - 2026-11-30 06:15 Gym session version check left for later: no screen calls updateSession yet, so it is not urgent.
+- 2026-11-30 06:16 Row 25 closed as BUILT after the one allowed follow-up (round 624 checks passed, so no further code work).
+- 2026-11-30 06:16 Open Row 25 items parked in PHASE4_ROWS.md notes, not new code, because the brief time box is 15 rounds per row.
+- 2026-11-30 06:16 Handover and notes disagree on rows 23, 28 and 30; the prompt reconciles them against PHASE4_ROWS.md rather than guessing.
+- 2026-11-30 06:16 Jev suggested ask or stop; rejected both. Stopping is not allowed while rows remain, and asking is forbidden. Chose the smallest task (low confidence rule).
+- 2026-11-30 06:16 Row 23 (simulator and Maestro) stays for the soak rows, per Isa's override 7. No simulator run this round.
