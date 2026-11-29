@@ -1,36 +1,37 @@
-HANDOVER, loop/phase4, 30 Nov 2026 (after round 558)
+HANDOVER, loop/phase4, 30 Nov 2026 (after round 579 and the log sheet fix)
 
 ROWS
-Built this session: 24, 25.
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-12b, 13, 14, 14a, 14b, 15-19, 21, 22, 24, 25, 29. PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23, 26, 27, 28, 30. "Built or exact: 18 of 39" is stale.
-Row 25 has no concurrent edits test. 23: flow written, never run.
+Built this session: 26.
+BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-12b, 13, 14, 14a, 14b, 15-19, 21, 22, 24, 25, 26, 29. PARTIAL: 6b, 9, 20, 27, 31. DIFFERENT: 23, 28, 30 (28 and 30 are started). Earlier rows are from the last handover, not rechecked.
 
 DONE
-24: failure injection tests; fixed double counted foods, logs on the old day after midnight, dropped queued writes.
-25: quick add, label scan, scan confirm and food logs use the offline queue with one key; queued foods survive refresh and restart; edits amend the queue; scan dates; Go date and export tests; freeze fix in gym.go.
+26: six seed_sub_ users; npm run db:reset.
+27: watcher (self-test passes) and flow written; flow never run, no 2 hour run.
+28: Summary snapshots only, 560 KB.
+30: CONFIG, DEPLOY, README, TESTFLIGHT, ENV_SHEET, FIRST_RUN_CHECKLIST (scheme only), web/app/page.tsx.
+31: Summary, Gym tab and log sheet no longer offer a log on a failed read.
 
 CHECKS
-Round 556: tsc 0; full Jest 360 suites, 2,362 tests. Round 558: changed tests only, green. Full Go not run this session.
+Round 574: tsc 0; full Jest 361 suites, 2,376 tests. Since the Gym fixes: tsc 0, related gym tests only (14 suites, 96). Full Jest and full Go not run since.
 
 IN PROGRESS
-Nothing half done. Next: row 26 seed data.
+Nothing half done. Next: /gym/session, opened directly by TodayCard, saves without checking today.
 
 FILES
-src/lib/offline/queue.ts; src/lib/data/{mutations,hooks,mappers,foodStore,scan}.ts; src/lib/api.ts; src/__tests__/{failureInjection,queuedFoodVisible,queuedFoodEdit}.test.ts; src/__tests__/render/foodServerMock.ts; .maestro/row23_tabs.yaml; backend/internal/auth/export_test.go; backend/tests/{gym,food}; OWNER_CHECKS_phase4.md.
+backend/tools/seed; backend/internal/localdb; backend/tests/seed; scripts/soak-watch.mjs; .maestro/row27_soak.yaml; src/app/(tabs)/{index,gym}.tsx; src/app/gym/log-session.tsx; src/__tests__/render/{helpers,summaryVisual.render.test,gymLogSheetGuard.render.test}.tsx; OWNER_CHECKS_phase4.md.
 
 DECISIONS
-queueKey marks a waiting row; pending:true draws the scan skeleton.
-Scans keep /api/scan/confirm (server dedupes by session); saveFoodLog would duplicate them.
-While queued, the local copy wins.
-Go fake clock: testing/synctest.
+Sheet uses skeleton or notice, because tiles and the redirect also lead to saves.
+Summary reuses gym.loadFailed: hydrationErrorScreens needs es and fr.
+Prices: set in App Store Connect; StoreKit's are test values.
+Dark snapshot equals light: app is light only.
 
 GOTCHAS
-nvm use 22. Never jest -u. Git only if the prompt allows.
-Go TestPG: LUME_TEST_DATABASE_URL on localhost:5432/lume_test_local.
-backend/.env names a missing role (lume). Port 8080 server dates from 19 Nov, on Colima 55432 (round 536). Metro was not running.
+nvm use 22. Never jest -u; --ci writes no new snapshots. No Prettier in the repo. No git.
+lume_test_local has no schema_migrations table.
 
 BLOCKED ON ISA
-Install Maestro; simulator sign in or +clerk_test address; Gemini scan model 404 (launch risk); return idempotency key from GET /api/food/logs; confirm ignores key and echoes sent values; Settings rating throttle.
+Maestro and sign in (emailed code; E2E_PASSWORD unused); notification settings storage; recording consent withdrawal; two sessions a day (backend accepts); web legal.ts and faq.ts still promise a free tier; prices; hosting renames; Gemini scan model 404 (last handover).
 
 NOT FIXED
-Conflict PATCH failure loses edit; synced edits not queued; deleting a queued confirmed scan leaves the review card; direct scan saves after row removed; past day pipeline scan sends today, no meal; label scan local row lacks fibre, ml as grams; in-flight POST lands after delete; final 401 new log not queued; queue.ts English only; used through midnight, quick add, label scan, saved meals and recipes log the old day; ai.go:401 yesterday, probable same fault as freeze, untested; food name length uncapped; seed guard accepts any localhost port. Row 11 is BUILT but its notes list open work.
+gymLoggedToday stale after midnight; gym/session.tsx:655 replace may stack tabs (untested); Summary hides the gym card when only food fails; intermittent Jest worker force exit; "Profile and settings" hardcoded; LUMO_ names in FIRST_RUN_CHECKLIST and DEPLOYMENT_SECURITY; DEPLOY.md never creates /etc/lume; reset guard accepts any localhost port; seed users cannot sign in; NOTES_phase4.md listed row 27 BUILT (not rechecked). Last handover's queue and sync faults still stand.
