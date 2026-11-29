@@ -55,12 +55,12 @@ func TestIsSeedEmail(t *testing.T) {
 }
 
 func TestSeedUsersUseSeedIdentities(t *testing.T) {
-	users := seedUsers(time.Now())
-	if len(users) != 6 {
-		t.Fatalf("want 6 seed users, got %d", len(users))
+	users, load := seedUsers(time.Now()), loadUsers(time.Now())
+	if len(users) != 6 || len(load) != loadUserCount {
+		t.Fatalf("want 6 seed and %d load users, got %d and %d", loadUserCount, len(users), len(load))
 	}
 	seen := map[string]bool{}
-	for _, u := range users {
+	for _, u := range append(users, load...) {
 		if !strings.HasPrefix(u.ID, seedIDPrefix) || !isSeedEmail(u.Email) {
 			t.Errorf("%s %s: not a seed identity", u.ID, u.Email)
 		}

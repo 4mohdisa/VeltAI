@@ -1,6 +1,7 @@
 // Local-only seed data for Lume.
 //
 //	DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/seed          # seed
+//	DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/seed load     # seed, plus the cmd/loadtest users
 //	DATABASE_URL=postgres://...@127.0.0.1:55432/lume go run ./tools/seed reset    # remove seed users
 //
 // Refuses to run unless DATABASE_URL points at localhost or 127.0.0.1. Every
@@ -48,8 +49,8 @@ func run(args []string) error {
 	if len(args) > 0 {
 		cmd = args[0]
 	}
-	if cmd != "seed" && cmd != "reset" {
-		return fmt.Errorf("unknown command %q (use seed or reset)", cmd)
+	if cmd != "seed" && cmd != "load" && cmd != "reset" {
+		return fmt.Errorf("unknown command %q (use seed, load or reset)", cmd)
 	}
 	dsn, err := localDSN()
 	if err != nil {
@@ -82,6 +83,9 @@ func run(args []string) error {
 	}
 	today := time.Now()
 	users := seedUsers(today)
+	if cmd == "load" {
+		users = append(users, loadUsers(today)...)
+	}
 	for _, u := range users {
 		if err := seedUser(ctx, tx, u, today); err != nil {
 			return fmt.Errorf("%s: %w", u.ID, err)

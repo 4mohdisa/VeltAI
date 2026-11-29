@@ -21,6 +21,11 @@ type body struct {
 	kcal, p, c, f      int
 }
 
+const (
+	loadUserCount    = 50
+	loadFeedbackRows = 60 // more than the 50 the list returns
+)
+
 type user struct {
 	ID, Email, Name string
 	body            *body
@@ -28,6 +33,7 @@ type user struct {
 	gymDays         []int // days ago with a gym session
 	weightEvery     int   // a body weight entry every N food days, 0 for none
 	weightTrend     float64
+	load            bool // a cmd/loadtest user, see loadUsers
 }
 
 // span returns the days-ago values from..to inclusive (from >= to).
@@ -53,6 +59,29 @@ func weekly(from, to int, today time.Time, days ...time.Weekday) []int {
 	return out
 }
 
+// heavyUser is the seed user with the most data.
+func heavyUser(today time.Time) user {
+	return user{
+		ID: "seed_heavy", Email: "heavy" + seedEmailDomain, Name: "Hana Heavy",
+		body:     &body{29, "male", 180, 84, "active", "lose", 2450, 150, 270, 75},
+		foodDays: span(89, 0), gymDays: weekly(89, 0, today, time.Monday, time.Tuesday, time.Thursday, time.Saturday),
+		weightEvery: 2, weightTrend: -0.06,
+	}
+}
+
+// loadUsers are the users cmd/loadtest signs in as: heavyUser's history, plus
+// the active plan that gets past the entitlement gate and a full feedback list.
+func loadUsers(today time.Time) []user {
+	users := make([]user, loadUserCount)
+	for i := range users {
+		u := heavyUser(today)
+		u.ID, u.Email = fmt.Sprintf("seed_load_%02d", i+1), fmt.Sprintf("load%02d%s", i+1, seedEmailDomain)
+		u.Name, u.load = "Lee Load", true
+		users[i] = u
+	}
+	return users
+}
+
 func seedUsers(today time.Time) []user {
 	return []user{
 		{ID: "seed_new", Email: "new" + seedEmailDomain, Name: "Nova New"},
@@ -62,12 +91,7 @@ func seedUsers(today time.Time) []user {
 			foodDays: span(20, 0), gymDays: weekly(20, 0, today, time.Monday, time.Wednesday, time.Friday),
 			weightEvery: 4, weightTrend: 0,
 		},
-		{
-			ID: "seed_heavy", Email: "heavy" + seedEmailDomain, Name: "Hana Heavy",
-			body:     &body{29, "male", 180, 84, "active", "lose", 2450, 150, 270, 75},
-			foodDays: span(89, 0), gymDays: weekly(89, 0, today, time.Monday, time.Tuesday, time.Thursday, time.Saturday),
-			weightEvery: 2, weightTrend: -0.06,
-		},
+		heavyUser(today),
 		{
 			ID: "seed_lapsed", Email: "lapsed" + seedEmailDomain, Name: "Leo Lapsed",
 			body:     &body{38, "male", 175, 90, "light", "lose", 2200, 160, 220, 70},
@@ -218,6 +242,25 @@ func seedUser(ctx context.Context, tx pgx.Tx, u user, today time.Time) error {
 			u.ID, current, longest, date(u.gymDays[len(u.gymDays)-1])); err != nil {
 			return fmt.Errorf("streak: %w", err)
 		}
+	}
+	if u.load {
+		return seedLoadExtras(ctx, tx, u.ID)
+	}
+	return nil
+}
+
+// seedLoadExtras adds the active plan and the feedback messages.
+func seedLoadExtras(ctx context.Context, tx pgx.Tx, userID string) error {
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO subscriptions (user_id, platform, status, plan_interval, expires_at)
+		VALUES ($1, 'ios', 'active', 'year', now() + interval '1 year')`, userID); err != nil {
+		return fmt.Errorf("subscription: %w", err)
+	}
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO feedback (user_id, category, message, created_at)
+		SELECT $1, 'idea', 'Load test message ' || n, now() - n * interval '1 hour' FROM generate_series(1, $2::int) n`,
+		userID, loadFeedbackRows); err != nil {
+		return fmt.Errorf("feedback: %w", err)
 	}
 	return nil
 }

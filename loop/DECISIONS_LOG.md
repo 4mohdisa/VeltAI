@@ -13635,3 +13635,17 @@
 - 2026-11-30 03:15 Round 513: the last report's note on a closing-check round is respected; this round is a gate run, with one fix pass at most before parking.
 - 2026-11-30 03:15 Rows 16 and 18: notes say BUILT, file says DIFFERENT. Reconcile to BUILT only if their own tests pass in this verify run, which is the evidence we have.
 - 2026-11-30 03:15 Row 19 is the next row after verify, as the plan says.
+- 2026-11-30 03:17 Round 514 starts row 19 because round 513 verify was green and rows 16 and 18 were reconciled from passing evidence.
+- 2026-11-30 03:17 Row 19 load tool excludes AI routes so no paid calls happen, per the 30 a day rule.
+- 2026-11-30 03:17 Index work goes into a new migration only, because existing migration edits need Isa's approval.
+- 2026-11-30 03:17 Full Jest checkpoint moved to the next round so this round stays small (lowest-risk option).
+- 2026-11-30 03:17 Chose row 19 steps over the full Jest checkpoint: the checkpoint is folded in as step 7 so it is not a separate round.
+- 2026-11-30 03:17 Used 8 numbered steps: the newer override (26 Nov) allows up to 8. The old limit of 5 in the handover is stale.
+- 2026-11-30 03:17 Row 19 gets a time box: if the budgets cannot be recorded this round, it stays PARTIAL and the rest is parked, per the 12 round rule.
+- 2026-11-30 03:17 Row 16 and row 18 are BUILT in the status cells, which matches the latest report. Loop notes and handover disagreement resolved in favour of the file.
+- 2026-11-30 03:17 Load tool excludes AI routes and uses local data only, to keep the paid AI budget at zero for this row.
+- 2026-11-30 03:17 Chose row 19 per the notes' Next line; row 9 is waiting on Isa's copy.
+- 2026-11-30 03:17 Kept the prompt at 5 numbered steps, because the loop rejected an 8 step prompt last round. Overrides allow up to 8, so a 5 step prompt is safe.
+- 2026-11-30 03:17 Set the row 19 time box: round 516 is its first round, park leftovers at round 527, close by round 530.
+- 2026-11-30 03:17 Rows 16 and 18: the status cells read BUILT, so the file wins over the handover. Recorded in notes.
+- 2026-11-30 03:17 Full Jest is not run this round, because no app file should change. Full checkpoint comes at the next verify.

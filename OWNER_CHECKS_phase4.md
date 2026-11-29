@@ -174,3 +174,8 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Row 14a: next deploy
 
 - [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` to hosted Supabase before deploying the backend.** The deploy order matters: without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
+
+## Row 19: next deploy
+
+- [ ] **Apply `supabase/migrations/20261201000001_food_logs_user_food_name_idx.sql` to hosted Supabase at a quiet time.** It adds one index and blocks food log writes while it builds. The backend works with or without it.
+- [ ] **Choose the hosted pool size.** The server now defaults to 10 connections unless `LUME_DB_MAX_CONNS` or `pool_max_conns` says otherwise. Keep the total across instances below the database's connection limit.
