@@ -230,13 +230,13 @@ Checked 30 Nov 2026. Step 3 pinned the security headers (`TestSecurityHeaders` i
 
 ## Dependency audit
 
-Checked 30 Nov 2026 on loop/phase4 (Row 18c step 1). No version was changed, and Jest stays at ~29.7.0.
+Checked 30 Nov 2026 on loop/phase4 (Row 18c). No app package version was changed, and Jest stays at ~29.7.0.
 
 ### govulncheck
 
 Run 30 Nov 2026 from `backend/` with `govulncheck ./...`: govulncheck v1.10.0, vulnerability database updated 24 Nov 2026, Go 1.26.5. Node 22.23.5 was selected with nvm (the machine default is 24.16.0); govulncheck does not use Node.
 
-18 reachable findings: 17 in the Go standard library and 1 in `golang.org/x/text`. Every one has a fixed version. Go 1.26.11 covers the standard library findings and `golang.org/x/text` v0.41.0 covers the other. Nothing was upgraded.
+18 reachable findings: 17 in the Go standard library and 1 in `golang.org/x/text`. Every one has a fixed version. Go 1.26.11 covers the standard library findings and `golang.org/x/text` v0.41.0 covers the other.
 
 | ID | finding | found in | fixed version |
 |---|---|---|---|
@@ -262,6 +262,17 @@ Run 30 Nov 2026 from `backend/` with `govulncheck ./...`: govulncheck v1.10.0, v
 6 more findings are not reachable: GO-2026-6609, GO-2026-6604 (Windows only) and GO-2026-5942 in imported packages, and GO-2026-6600, GO-2026-6599 and GO-2026-6091 in required modules.
 
 Reachable means govulncheck found a call path, not that an exploit was shown. The scan used the Go version on this machine; `backend/Dockerfile` builds on the floating `golang:1.26-bookworm` tag, so an image may contain another 1.26 patch release.
+
+#### After the upgrade (Row 18c step 2)
+
+30 Nov 2026. Go 1.26.5 before, 1.26.11 after: Homebrew's Go is still 1.26.5 (it only offers 1.27.4), and the `go 1.26.11` line in `backend/go.mod` makes it use the official 1.26.11 toolchain in `backend/`. `golang.org/x/text` went from v0.39.0 to v0.41.0, which requires `golang.org/x/sync` v0.22.0 (was v0.21.0). No other module changed.
+
+| | before | after |
+|---|---|---|
+| reachable findings | 18 | 0 |
+| findings in imported packages or required modules, not called | 6 | 0 |
+
+`govulncheck ./...` (v1.10.0, database updated 24 Nov 2026) answers "No vulnerabilities found". A scan of the built `cmd/server` binary (Go 1.26.11) answers the same. Run it from `backend/`: started from the repo root, it uses Go 1.26.5 and reports the 17 standard library findings again. `go build ./...` is clean and `go test -race -count=1 ./...` on local Postgres passes: 45 packages ok, 12 without test files, none failed. The table above is the result before the upgrade.
 
 ### npm audit
 
