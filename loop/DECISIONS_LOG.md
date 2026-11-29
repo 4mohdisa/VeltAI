@@ -14171,3 +14171,6 @@
 - 2026-11-30 06:30 Round 636: chose row 30 step 5 (README) as the one allowed follow-up for the flagged step 4 report, because the flag said tests were not run. Only tsc runs, since the round is docs only; this uses the one follow-up allowed for the task.
 - 2026-11-30 06:30 Round 636: Jest is not rerun on docs-only changes; the last full run (round 631) stands.
 - 2026-11-30 06:30 Round 636: notes condensed to under 600 words to avoid a cut off reply. No items were dropped; repeated lines were merged.
+- 2026-11-30 06:31 Round 637 is the checkpoint the loop script asked for: full tsc and full Jest, no file changes.
+- 2026-11-30 06:31 The automatic flag on round 636 (step 5 README, tests not run) is the second flag for row 30. Per rule 6, the leftover (Jest not run after docs-only edits) is parked, not repeated as a closing check. The checkpoint run covers it anyway.
+- 2026-11-30 06:31 Row 30 stays DIFFERENT until its remaining steps are done. Docs-only changes do not change app test results, so no separate test round is needed for README.
