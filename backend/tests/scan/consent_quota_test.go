@@ -36,7 +36,7 @@ var _ scan.ConsentStore = (*consentStore)(nil)
 func TestScanWithoutRecordedConsentIs403(t *testing.T) {
 	ocr := &fakeOCR{result: scan.Result{FoodName: "banana", Calories: 105}}
 	store := &consentStore{} // consentAt nil → never consented
-	rec := serve(t, ocr, store, "POST", "/api/scan", `{"image_base64":"aGVsbG8="}`)
+	rec := serve(t, ocr, store, "POST", "/api/scan", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusForbidden {
 		t.Fatalf("status = %d, want 403 — the photo must not reach Gemini without recorded consent; body %s", rec.Code, rec.Body)
 	}
@@ -46,7 +46,7 @@ func TestScanWithRecordedConsentProceeds(t *testing.T) {
 	now := time.Now()
 	ocr := &fakeOCR{result: scan.Result{FoodName: "banana", Calories: 105}}
 	store := &consentStore{consentAt: &now}
-	rec := serve(t, ocr, store, "POST", "/api/scan", `{"image_base64":"aGVsbG8="}`)
+	rec := serve(t, ocr, store, "POST", "/api/scan", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200 with consent recorded; body %s", rec.Code, rec.Body)
 	}
@@ -56,7 +56,7 @@ func TestFailedGeminiCallStillConsumesQuota(t *testing.T) {
 	now := time.Now()
 	ocr := &fakeOCR{err: errors.New("gemini: status 500")} // billed, then failed
 	store := &consentStore{consentAt: &now}
-	rec := serve(t, ocr, store, "POST", "/api/scan", `{"image_base64":"aGVsbG8="}`)
+	rec := serve(t, ocr, store, "POST", "/api/scan", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusBadGateway {
 		t.Fatalf("status = %d, want 502; body %s", rec.Code, rec.Body)
 	}

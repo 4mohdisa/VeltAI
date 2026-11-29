@@ -322,7 +322,7 @@ func decodeData(t *testing.T, rec *httptest.ResponseRecorder, dst any) {
 
 func TestScanReturnsResult(t *testing.T) {
 	ocr := &fakeOCR{result: scan.Result{FoodName: "banana", Calories: 105, Protein: 1.3, Confidence: 0.9}}
-	rec := serve(t, ocr, &fakeStore{}, "POST", "/api/scan", `{"image_base64":"aGVsbG8="}`)
+	rec := serve(t, ocr, &fakeStore{}, "POST", "/api/scan", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200; body %s", rec.Code, rec.Body)
 	}
@@ -341,7 +341,7 @@ func TestScanMissingImage(t *testing.T) {
 }
 
 func TestScanUnavailable(t *testing.T) {
-	rec := serve(t, scan.NewGemini(""), &fakeStore{}, "POST", "/api/scan", `{"image_base64":"aGVsbG8="}`)
+	rec := serve(t, scan.NewGemini(""), &fakeStore{}, "POST", "/api/scan", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("status = %d, want 503; body %s", rec.Code, rec.Body)
 	}

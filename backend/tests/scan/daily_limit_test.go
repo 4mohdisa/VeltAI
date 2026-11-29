@@ -123,7 +123,7 @@ func TestDailyAILimitFailsClosedWhenTheCountCannotBeRead(t *testing.T) {
 }
 
 func scanAs(mux *http.ServeMux, user string) *httptest.ResponseRecorder {
-	req := httptest.NewRequest("POST", "/api/scan", strings.NewReader(`{"image_base64":"aGVsbG8="}`))
+	req := httptest.NewRequest("POST", "/api/scan", strings.NewReader(`{"image_base64":"/9j/"}`))
 	req = req.WithContext(auth.WithUserID(req.Context(), user))
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)

@@ -13516,3 +13516,12 @@
 - 2026-11-30 02:29 Ignored the stale auth lines in the handover summary: the round 483 report ran cleanly, so auth is working. Jev ranked run at 60%, and this is a small task, so I kept run.
 - 2026-11-30 02:29 Deferred the SECURITY_TEST_REPORT.md update to row 18c, so the follow-up round touches only the scan and upload test files.
 - 2026-11-30 02:29 The 24 MB limit on /api/scan stays as reported. Isa may confirm it at the next checkpoint, so it is not a blocker now.
+- 2026-11-30 02:30 Round 484 follow-up for 4a came back with passing Postgres and unit tests, so 4a is closed and the follow-up budget for 4a is used.
+- 2026-11-30 02:30 Chose 4b next because the Round 484 report says 20 to 24 MB bodies can still reach the paid Gemini call. This is the highest cost risk.
+- 2026-11-30 02:30 Rejected uploads must write no scan_sessions row, which also addresses the free quota concern raised in the Round 484 correction.
+- 2026-11-30 02:30 The handover summary shows a Claude login time limit error. The Round 484 prompt ran normally with auth, so the loop continues. Brief rule: stop for auth only on a real auth error in a prompt run. Watch the next handover; if it fails again, park it as an owner step and continue the rows instead of stopping.
+- 2026-11-30 02:30 Jev ranked run at 91 percent. Agreed, no reason to override.
+- 2026-11-30 02:30 Chose 4b over 4c because the notes say bodies of 20 to 24 MB can reach the paid Gemini call until the guard lands.
+- 2026-11-30 02:30 Prompt kept to 5 numbered steps because the loop rejected the last 8 step prompt; the brief allows 8, but the smaller prompt is safer.
+- 2026-11-30 02:30 Failed Gemini calls writing scan_sessions rows stays parked for row 20; this round only blocks rejected uploads from writing rows.
+- 2026-11-30 02:30 Jev risk 1.0 and clean-finish 20% noted; kept a small single-step task to lower the chance of a partial report.

@@ -75,6 +75,7 @@ type stubbedAPI struct {
 	stub *httptest.Server
 	rec  *recorder
 	send func(method, target, body string) *httptest.ResponseRecorder
+	rows func() string // the owner's row counts, see ownerCounts
 }
 
 func newStubbedAPI(t *testing.T, upstreamHandler http.Handler) stubbedAPI {
@@ -100,7 +101,8 @@ func newStubbedAPI(t *testing.T, upstreamHandler http.Handler) stubbedAPI {
 	client.Transport = rec
 	handler, sign := newAPI(t, pool, upstream{geminiKey: "test-key", base: stub.URL, client: &client})
 	token := sign(owner)
-	return stubbedAPI{stub: stub, rec: rec, send: func(method, target, body string) *httptest.ResponseRecorder {
+	rows := func() string { return ownerCounts(t, pool, owner) }
+	return stubbedAPI{stub: stub, rec: rec, rows: rows, send: func(method, target, body string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(method, target, strings.NewReader(body))
 		req.Header.Set("Authorization", "Bearer "+token)
 		req.Header.Set("Content-Type", "application/json")
@@ -150,6 +152,8 @@ func TestPG_UploadsAreBoundedAndTyped(t *testing.T) {
 		upload{"body over the 24 MB scan cap", "/api/scan", overBody(25 << 20), []int{http.StatusRequestEntityTooLarge}},
 		upload{"body over the 24 MB scan cap", "/api/scan/pipeline", overBody(25 << 20), []int{http.StatusRequestEntityTooLarge}},
 		upload{"body over the 24 MB scan cap", "/api/scan/label", overBody(25 << 20), []int{http.StatusRequestEntityTooLarge}},
+		upload{"image over the 15 MB cap", "/api/scan", imageBody(bigImage, "image/png"), []int{http.StatusRequestEntityTooLarge}},
+		upload{"not an image", "/api/scan", imageBody(base64.StdEncoding.EncodeToString([]byte("<html>hello</html>")), "image/png"), []int{http.StatusUnsupportedMediaType}},
 		upload{"image over the 15 MB cap", "/api/scan/pipeline", imageBody(bigImage, "image/png"), []int{http.StatusRequestEntityTooLarge}},
 		upload{"image over the 15 MB cap", "/api/scan/label", imageBody(bigImage, "image/png"), []int{http.StatusRequestEntityTooLarge}},
 		upload{"body over the 12 MB cap", "/api/debug-reports", `{"client_id":"c1","title":"Crash","image_base64":"` + strings.Repeat("A", 13<<20) + `"}`, []int{http.StatusRequestEntityTooLarge}},
@@ -158,7 +162,7 @@ func TestPG_UploadsAreBoundedAndTyped(t *testing.T) {
 	)
 	for _, u := range refused {
 		t.Run("refused/"+u.target+"/"+u.name, func(t *testing.T) {
-			before := len(api.rec.calls())
+			before, rowsBefore := len(api.rec.calls()), api.rows()
 			rec := api.send(http.MethodPost, u.target, u.body)
 			wantEnvelope(t, rec)
 			if !slices.Contains(u.want, rec.Code) {
@@ -166,6 +170,9 @@ func TestPG_UploadsAreBoundedAndTyped(t *testing.T) {
 			}
 			if after := len(api.rec.calls()); after != before {
 				t.Fatalf("a refused upload made %d outbound call(s)", after-before)
+			}
+			if rowsAfter := api.rows(); rowsAfter != rowsBefore {
+				t.Fatalf("a refused upload changed the owner's rows\nbefore %s\nafter  %s", rowsBefore, rowsAfter)
 			}
 		})
 	}
@@ -178,10 +185,14 @@ func TestPG_UploadsAreBoundedAndTyped(t *testing.T) {
 	}
 	for _, u := range accepted {
 		t.Run("accepted/"+u.target+"/"+u.name, func(t *testing.T) {
+			before := len(api.rec.calls())
 			rec := api.send(http.MethodPost, u.target, u.body)
 			wantEnvelope(t, rec)
 			if !slices.Contains(u.want, rec.Code) {
 				t.Fatalf("status %d, want %v (body %.200s)", rec.Code, u.want, rec.Body.String())
+			}
+			if made := len(api.rec.calls()) - before; u.target == "/api/scan" && made != 1 {
+				t.Fatalf("an accepted photo made %d Gemini calls, want 1", made)
 			}
 		})
 	}

@@ -4,11 +4,13 @@ package scan
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"log"
 	"math"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -610,6 +612,40 @@ func (s *PGStore) AIConsentAt(ctx context.Context, userID string) (*time.Time, e
 	return at, err
 }
 
+// checkPhoto refuses, before any paid call, a photo that is not base64, is over
+// maxImageBytes or the decoded-bitmap budget (413), or is not an image type the
+// scan routes accept (415). Returns false (and writes the error) when it does.
+func checkPhoto(w http.ResponseWriter, imageBase64 string) bool {
+	photo, err := base64.StdEncoding.DecodeString(imageBase64)
+	if err != nil {
+		httpx.Error(w, http.StatusBadRequest, "image_base64 is not valid base64")
+		return false
+	}
+	if len(photo) > maxImageBytes {
+		httpx.Error(w, http.StatusRequestEntityTooLarge, "image too large")
+		return false
+	}
+	if err := pipeline.CheckImageBounds(photo); errors.Is(err, pipeline.ErrImageTooLarge) {
+		httpx.Error(w, http.StatusRequestEntityTooLarge, "image dimensions too large")
+		return false
+	}
+	if !pipeline.SupportedMime(http.DetectContentType(photo)) && !isHEIC(photo) {
+		httpx.Error(w, http.StatusUnsupportedMediaType, "image must be JPEG, PNG, WebP or HEIC")
+		return false
+	}
+	return true
+}
+
+// isHEIC reads the ISO media file signature, which http.DetectContentType does
+// not know for HEIC: a "ftyp" box whose major brand is he** or mif1/msf1.
+func isHEIC(photo []byte) bool {
+	if len(photo) < 12 || string(photo[4:8]) != "ftyp" {
+		return false
+	}
+	brand := string(photo[8:12])
+	return strings.HasPrefix(brand, "he") || brand == "mif1" || brand == "msf1"
+}
+
 // Register mounts the scan routes. quota caps the paid Gemini calls.
 func Register(mux *http.ServeMux, ocr OCR, store Store, quota *aiquota.Quota) {
 	mux.HandleFunc("POST /api/scan", func(w http.ResponseWriter, r *http.Request) {
@@ -630,6 +666,9 @@ func Register(mux *http.ServeMux, ocr OCR, store Store, quota *aiquota.Quota) {
 		}
 		if !pipeline.SupportedMime(req.MimeType) {
 			httpx.Error(w, http.StatusBadRequest, "mime_type must be image/jpeg, image/png, image/webp or image/heic")
+			return
+		}
+		if !checkPhoto(w, req.ImageBase64) {
 			return
 		}
 		if req.MimeType == "" {
