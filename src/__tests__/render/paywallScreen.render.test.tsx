@@ -1,8 +1,8 @@
 // Onboarding paywall (Row 7b) on the purchases wrapper. EXECUTES the screen;
 // src/lib/purchases/revenuecat.ts is mocked, so no SDK and no store call.
 // Covers loading, error with Try again, cancelled, purchased, not configured,
-// trial eligible and not, restore with and without a subscription, the
-// Terms and Privacy links, and the arrival message for each paywall reason.
+// trial eligible and not, restore (idle, loading, with and without a
+// subscription, failed, cancelled), the Terms and Privacy links, and the arrival message for each paywall reason.
 import { router } from 'expo-router';
 
 import PaywallScreen from '@/app/onboarding/paywall';
@@ -10,7 +10,7 @@ import { showToast } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
 import { WINBACK_REASON } from '@/lib/nav';
 import { getEntitlementState, getOfferings, purchasePackage, restorePurchases } from '@/lib/purchases/revenuecat';
-import type { Offering } from '@/lib/purchases/types';
+import type { Offering, RestoreResult } from '@/lib/purchases/types';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, allText, buttonWithTitle, findAll, renderScreen, screenTitle } from './helpers';
 
@@ -87,7 +87,7 @@ beforeEach(() => {
   mockDevBuild = true;
   jest.mocked(getOfferings).mockReset().mockResolvedValue([offering(false)]);
   jest.mocked(purchasePackage).mockReset().mockResolvedValue({ kind: 'purchased' });
-  jest.mocked(restorePurchases).mockReset().mockResolvedValue('none');
+  jest.mocked(restorePurchases).mockReset().mockResolvedValue({ kind: 'ok', state: 'none' });
   jest.mocked(getEntitlementState).mockReset().mockResolvedValue('active');
   jest.mocked(showToast).mockClear();
   mockPost.mockReset().mockResolvedValue({ completed: true });
@@ -181,8 +181,51 @@ test('not configured in a release build shows plans unavailable and no purchase'
   expect(buttonWithTitle(tree, en.onboarding.measurements.continue)).toBeUndefined();
 });
 
+const restoreControl = (tree: ReturnType<typeof renderScreen>, title: string) =>
+  findAll(tree, (q) => typeof q.onPress === 'function').find(
+    (n) => n.props.accessibilityRole === 'button' && n.findAll((c) => c.props.children === title).length > 0,
+  );
+
+test('restore is idle until pressed', async () => {
+  const tree = await render();
+  expect(restoreControl(tree, p.restore)!.props.disabled).toBe(false);
+  expect(allText(tree)).not.toContain(p.restoring);
+  expect(restorePurchases).not.toHaveBeenCalled();
+});
+
+test('restore shows loading and cannot be pressed again until it settles', async () => {
+  let finish: (r: RestoreResult) => void = () => undefined;
+  jest.mocked(restorePurchases).mockReturnValue(new Promise((r) => (finish = r)));
+  const tree = await render();
+  await press(tree, p.restore);
+  expect(restoreControl(tree, p.restoring)!.props.disabled).toBe(true);
+
+  await act(async () => finish({ kind: 'cancelled' }));
+  await flush();
+  expect(restoreControl(tree, p.restore)!.props.disabled).toBe(false);
+});
+
+test('a failed restore shows the store error, not "no subscription", and saves nothing', async () => {
+  jest.mocked(restorePurchases).mockResolvedValue({ kind: 'error', code: '10' });
+  const tree = await render();
+  await press(tree, p.restore);
+
+  expect(jest.mocked(showToast).mock.calls).toEqual([[{ message: en.profile.storeUnreachable, tone: 'error' }]]);
+  expect(mockPost).not.toHaveBeenCalled();
+  expect(restoreControl(tree, p.restore)!.props.disabled).toBe(false);
+});
+
+test('a cancelled restore shows no message and saves nothing', async () => {
+  jest.mocked(restorePurchases).mockResolvedValue({ kind: 'cancelled' });
+  const tree = await render();
+  await press(tree, p.restore);
+
+  expect(showToast).not.toHaveBeenCalled();
+  expect(mockPost).not.toHaveBeenCalled();
+});
+
 test('restore with a subscription says so, saves and moves on', async () => {
-  jest.mocked(restorePurchases).mockResolvedValue('active');
+  jest.mocked(restorePurchases).mockResolvedValue({ kind: 'ok', state: 'active' });
   const tree = await render();
   await press(tree, p.restore);
 

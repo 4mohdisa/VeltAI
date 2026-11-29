@@ -17,4 +17,7 @@ export type Offering = {
 
 export type EntitlementState = 'trial' | 'active' | 'billing_issue' | 'cancelled_active' | 'expired' | 'none';
 
+/** 'ok' is a restore that ran; its state is 'none' when there was nothing to restore. */
+export type RestoreResult = { kind: 'ok'; state: EntitlementState } | { kind: 'cancelled' } | { kind: 'error'; code: string };
+
 export type PurchaseResult = { kind: 'purchased' } | { kind: 'cancelled' } | { kind: 'error'; code: string };

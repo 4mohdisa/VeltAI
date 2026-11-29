@@ -67,7 +67,7 @@ describe('not configured (no key)', () => {
     await expect(
       rc.purchasePackage({ identifier: 'x', productId: 'x', priceString: '', periodLabel: '', trialEligible: false }),
     ).resolves.toEqual({ kind: 'error', code: 'not_configured' });
-    await expect(rc.restorePurchases()).resolves.toBe('none');
+    await expect(rc.restorePurchases()).resolves.toEqual({ kind: 'error', code: 'not_configured' });
     await expect(rc.getEntitlementState()).resolves.toBe('none');
     expect(mockSdk.configure).not.toHaveBeenCalled();
   });
@@ -136,11 +136,24 @@ describe('configured', () => {
     await expect(rc.purchasePackage(offering.packages[0])).resolves.toEqual({ kind: 'error', code: '2' });
   });
 
-  test('restore returns the restored entitlement state', async () => {
-    mockSdk.restorePurchases.mockResolvedValueOnce(pro({}));
+  test.each([
+    ['a subscription', pro({}), { kind: 'ok', state: 'active' }],
+    ['nothing to restore', noEntitlement, { kind: 'ok', state: 'none' }],
+  ])('restore with %s returns ok and the state', async (_name, info, want) => {
+    mockSdk.restorePurchases.mockResolvedValueOnce(info);
     const rc = load();
-    await expect(rc.restorePurchases()).resolves.toBe('active');
+    await expect(rc.restorePurchases()).resolves.toEqual(want);
     expect(mockSdk.restorePurchases).toHaveBeenCalledTimes(1);
+  });
+
+  test.each([
+    ['cancelled', { code: '1' }, { kind: 'cancelled' }],
+    ['failed with a code', { code: '10' }, { kind: 'error', code: '10' }],
+    ['failed with no code', new Error('offline'), { kind: 'error', code: 'unknown' }],
+  ])('restore %s', async (_name, failure, want) => {
+    mockSdk.restorePurchases.mockRejectedValueOnce(failure);
+    const rc = load();
+    await expect(rc.restorePurchases()).resolves.toEqual(want);
   });
 
   test.each([

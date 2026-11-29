@@ -251,8 +251,14 @@ export default function PaywallScreen() {
       return;
     }
     setRestoring(true);
-    const restored = isEntitledState(await restorePurchases());
+    const result = await restorePurchases();
     setRestoring(false);
+    if (result.kind === 'cancelled') return;
+    if (result.kind === 'error') {
+      showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+      return;
+    }
+    const restored = isEntitledState(result.state);
     showToast({
       message: restored ? t('profile.subscriptionRestored') : t('onboarding.paywall.noSubscription'),
       tone: restored ? 'success' : 'info',

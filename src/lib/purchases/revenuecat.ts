@@ -16,10 +16,14 @@ import {
 } from '@/lib/billing/purchases';
 import i18n from '@/lib/i18n';
 
-import type { EntitlementState, Offering, PurchasablePackage, PurchaseResult } from './types';
+import type { EntitlementState, Offering, PurchasablePackage, PurchaseResult, RestoreResult } from './types';
 
 // INTRO_ELIGIBILITY_STATUS_ELIGIBLE in react-native-purchases.
 const INTRO_ELIGIBLE = 2;
+
+// PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR in react-native-purchases. The
+// SDK sets userCancelled on a purchase only, so a restore is told by its code.
+const CANCELLED_CODE = '1';
 
 const NOT_CONFIGURED = 'not_configured';
 
@@ -100,12 +104,15 @@ export async function purchasePackage(pkg: PurchasablePackage): Promise<Purchase
   }
 }
 
-/** Restores purchases and returns the resulting state ('none' when not configured or on failure). */
-export async function restorePurchases(): Promise<EntitlementState> {
+/** Restores purchases. The user cancelling (the App Store sign-in) is 'cancelled'. */
+export async function restorePurchases(): Promise<RestoreResult> {
   try {
-    return entitlementStateOf(await restoreSdk());
-  } catch {
-    return 'none';
+    const info = await restoreSdk();
+    if (!info) return { kind: 'error', code: NOT_CONFIGURED };
+    return { kind: 'ok', state: entitlementStateOf(info) };
+  } catch (e) {
+    const code = String((e as { code?: string | number }).code ?? 'unknown');
+    return code === CANCELLED_CODE ? { kind: 'cancelled' } : { kind: 'error', code };
   }
 }
 

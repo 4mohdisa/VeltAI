@@ -13582,3 +13582,12 @@
 - 2026-11-30 02:53 Round 500: the migration stays on lume_test_local. Hosted apply is an owner step, recorded in OWNER_CHECKS_phase4.md.
 - 2026-11-30 02:53 Round 500: leaving_reason raw feedback rows in the export parked under row 14a and privacy (not a blocker).
 - 2026-11-30 02:53 Round 500: Jev said ask 54%. Not used: the loop never asks Isa. Took the smaller task because risk was 1.3.
+- 2026-11-30 02:54 Round 500 flagged 14a as partly done again. Per Isa override 6, the leftovers are parked and 14a is set BUILT (rating and Help screen work). Chip wiring, leaving_reason export and the don't-ask-again message are parked.
+- 2026-11-30 02:54 Chose Row 7 over Row 19 and Row 8: it is a core feature in the Isa order (3 to 14b before 15 to 30), and it is PARTIAL with the purchase path needed before launch.
+- 2026-11-30 02:54 The handover reported an expired login. Override 8 says to stop for auth only on a real authentication error from a Claude Code prompt in this session. The round 500 prompt ran and returned a report, so I continue. If a prompt returns an auth error, I stop.
+- 2026-11-30 02:54 Feedback throttle ruling (Settings ratings: one per feature per day, dismiss counts) is left for Isa on the Blocked list. It does not block any row.
+- 2026-11-30 02:55 Round 502: chose row 7 restore step. Row 7 is a core launch feature and was already in progress.
+- 2026-11-30 02:55 Prompt kept to 5 numbered steps and one component, because the loop rejected the last prompt for having 6 steps and asking for more than one component. This follows the stricter loop limit.
+- 2026-11-30 02:55 Did not stop for the expired handover login. This session's last prompt ran normally with no real authentication error, and the brief says to stop for auth only on a real error from a prompt in this session. Handovers may fail until Isa runs claude auth login.
+- 2026-11-30 02:55 Plugin expo is enabled but not installed. Not needed for row 7, so ignored for now. Logged for Isa in OWNER_CHECKS if it blocks a later round.
+- 2026-11-30 02:55 Chip wiring and the leaving_reason export leak stay parked under row 14a. Row 14a is already BUILT, so they are not a new round.
