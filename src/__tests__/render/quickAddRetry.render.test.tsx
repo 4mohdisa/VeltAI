@@ -50,6 +50,7 @@ test('a failed POST is queued once, and neither a failed nor a later flush queue
   await quickAdd();
   expect(server.posts).toHaveLength(1);
   expect(pendingCount()).toBe(1);
+  expect(localItems()[0].queueKey).toBe(server.posts[0].key);
 
   await replay(); // still no signal
   expect(pendingCount()).toBe(1);

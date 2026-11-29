@@ -13807,3 +13807,9 @@
 - 2026-11-30 04:12 Round 552: previous prompt was rejected for not stating the loop/phase4 branch rule. Rewritten with the branch rule first, a read only branch check, and a no git, no push, no switch rule.
 - 2026-11-30 04:12 Round 552: picked the row 25 scan date step (candidate 1). Claude Code recommended it in round 551 and the round 551 report shows it was not done. It is small, app only and has a clear test.
 - 2026-11-30 04:12 Round 552: candidates 2 and 3 are queued after this step, in the order listed in the Next line.
+- 2026-11-30 04:14 Round 553: chose the queued-items-visible step, the one Claude Code recommended and the one most likely to finish inside the row 25 time box (ends 558).
+- 2026-11-30 04:14 Round 553: kept the full Jest run once because src/lib/api.ts is shared and changed in round 552, as Claude Code asked.
+- 2026-11-30 04:14 Round 553: added a read-only branch check as the first step, after the loop rejected a prompt without one in round 552.
+- 2026-11-30 04:14 Chose step 2 as the reviewer's recommended task: queued items vanish after refresh, which invites duplicate logging. Reason: user-visible data loss risk, small change.
+- 2026-11-30 04:14 Kept Jev's 'run' signal. Reason: the task is small, one shared file, and row 25 time box runs to round 558.
+- 2026-11-30 04:14 Full Jest allowed once as the checkpoint because api.ts is shared. Reason: the brief requires a full run for shared files.

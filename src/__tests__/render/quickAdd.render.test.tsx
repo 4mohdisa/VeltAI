@@ -10,6 +10,7 @@ import { act, allText, buttonWithTitle, renderScreen } from './helpers';
 
 const mockRunOrQueue = jest.fn();
 jest.mock('@/lib/offline/queue', () => ({
+  ...jest.requireActual('@/lib/offline/queue'),
   runOrQueue: (...args: unknown[]) => mockRunOrQueue(...args),
   subscribe: () => () => undefined,
 }));
@@ -145,6 +146,6 @@ describe('meal slot from ?slot', () => {
     mockParams = params;
     mockRunOrQueue.mockResolvedValueOnce({ id: 'log-1' });
     await pressAdd();
-    expect(mockRunOrQueue).toHaveBeenCalledWith('/api/food/logs', expect.objectContaining({ meal_type: expected }));
+    expect(mockRunOrQueue.mock.calls[0].slice(0, 2)).toEqual(['/api/food/logs', expect.objectContaining({ meal_type: expected })]);
   });
 });

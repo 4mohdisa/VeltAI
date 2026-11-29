@@ -5,6 +5,8 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodLogScreen from '@/app/(tabs)/food';
 import { useFoodStore } from '@/lib/data/foodStore';
+import { todayISO } from '@/lib/data/mappers';
+import { enqueue, __resetForTests } from '@/lib/offline/queue';
 import { act, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
@@ -65,4 +67,13 @@ test('an empty day from a healthy backend is the empty state, not an error', asy
   const tree = await renderFoodTab();
   expect(hasText(tree, LOAD_ERROR)).toBe(false);
   expect(hasText(tree, 'No meals yet')).toBe(true);
+});
+
+test('a food still in the offline queue shows on the Food tab while the backend is down', async () => {
+  await enqueue('/api/food/logs', { date: todayISO(), meal_type: 'Lunch', food_name: 'Queued muesli', calories: 180 });
+  setFetch(() => Promise.reject(new TypeError('Network request failed')));
+  const tree = await renderFoodTab();
+  expect(hasText(tree, 'Queued muesli')).toBe(true);
+  expect(hasText(tree, 'No meals yet')).toBe(false);
+  await __resetForTests();
 });

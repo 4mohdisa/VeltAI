@@ -15,6 +15,7 @@ import type { StoredFoodItem, StoredMeal } from './foodStore';
 import type { Streak } from './gymStore';
 import type { EntryMethod, FoodResult, GymSession, MealSlot, SavedFood } from '@/lib/mock/data';
 import type { BarcodeProduct, FoodPer100 } from '@/lib/food/barcode';
+import type { QueuedMutation } from '@/lib/offline/queue';
 import type { MacroGoals, ServerEntitlement } from '@/lib/settings/store';
 import { formatRelativeDate } from '@/lib/formatting';
 
@@ -48,8 +49,8 @@ const hhmm = (iso: string): string => {
 
 /** Group flat food_logs rows into the store's per-slot meals. Item ids are the
  *  server row ids, so subsequent edit/delete mutations address the real rows. */
-export function mealsFromLogs(rows: FoodLog[]): StoredMeal[] {
-  const bySlot = new Map<MealSlot, FoodLog[]>();
+export function mealsFromLogs(rows: (FoodLog & { queueKey?: string })[]): StoredMeal[] {
+  const bySlot = new Map<MealSlot, typeof rows>();
   for (const row of rows) {
     const slot = slotOf(row.meal_type);
     bySlot.set(slot, [...(bySlot.get(slot) ?? []), row]);
@@ -86,6 +87,7 @@ export function mealsFromLogs(rows: FoodLog[]): StoredMeal[] {
         // consequence (a genuine 0 g food reads as unknown) is the conservative
         // direction, and is logged in DECISIONS.md.
         ...(r.fibre > 0 ? { fibre: r.fibre } : {}),
+        ...(r.queueKey ? { queueKey: r.queueKey } : {}),
         ...(r.status ? { status: r.status as StoredFoodItem['status'] } : {}),
         ...(sr?.scan_session_id
           ? {
@@ -114,6 +116,31 @@ export function mealsFromLogs(rows: FoodLog[]): StoredMeal[] {
     });
   }
   return meals;
+}
+
+/** A queued POST /api/food/logs as the row it will become, so mealsFromLogs can
+ *  show it before the server has it. */
+export function logFromQueued(m: QueuedMutation): FoodLog & { queueKey: string } {
+  const body = m.body as FoodLogInput;
+  return {
+    id: `queued_${m.idempotencyKey}`,
+    queueKey: m.idempotencyKey,
+    user_id: '',
+    date: body.date ?? '',
+    meal_type: body.meal_type ?? null,
+    food_name: body.food_name,
+    brand: body.brand ?? null,
+    barcode: body.barcode ?? null,
+    quantity: body.quantity ?? null,
+    unit: body.unit ?? null,
+    calories: body.calories ?? 0,
+    protein: body.protein ?? 0,
+    carbs: body.carbs ?? 0,
+    fat: body.fat ?? 0,
+    fibre: body.fibre ?? 0,
+    source: body.source ?? null,
+    created_at: new Date(m.createdAt).toISOString(),
+  };
 }
 
 export function logInputFromItem(

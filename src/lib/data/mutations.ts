@@ -2,9 +2,9 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, type GymExerciseInput } from '@/lib/api';
+import { api, type FoodLogInput, type GymExerciseInput } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
+import { discardQueued, newQueueKey, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
 import { useGymStore } from './gymStore';
@@ -31,7 +31,7 @@ const sync = (p: Promise<unknown>) =>
 // still holds the local id, so it is remembered for editFoodItem/deleteFoodItem.
 const landedMealIds = new Map<string, string>();
 const currentMealId = (id: string) => landedMealIds.get(id) ?? id;
-const swapMealItemId = (localId: string, serverId: string) => {
+export const swapMealItemId = (localId: string, serverId: string) => {
   landedMealIds.set(localId, serverId);
   food().replaceItemId(localId, serverId);
 };
@@ -121,6 +121,8 @@ const withServerId = (pending: Map<string, Promise<string | null>>, id: string, 
 };
 
 // --- Food log ---
+export const FOOD_LOGS_PATH = '/api/food/logs';
+
 export const logMeal = (
   slot: MealSlot,
   item: NewFoodItem,
@@ -132,7 +134,8 @@ export const logMeal = (
 ): string => {
   food().followToday();
   const day = date ?? food().selectedDate;
-  const id = food().logMeal(slot, item, method, pending, day);
+  const queueKey = newQueueKey();
+  const id = food().logMeal(slot, pending ? item : { ...item, queueKey }, method, pending, day);
   // Pending rows are scan placeholders — the scan confirm endpoint persists those
   // (and emit scan_* analytics instead of food_logged).
   if (!pending) {
@@ -145,13 +148,38 @@ export const logMeal = (
     // onto the optimistic row when it finally goes through.
     registerMealCreate(
       id,
-      runOrQueue<{ id: string }>('/api/food/logs', logInputFromItem(slot, item, method, day), (row) =>
-        swapMealItemId(id, row.id),
+      runOrQueue<{ id: string }>(
+        FOOD_LOGS_PATH,
+        logInputFromItem(slot, item, method, day),
+        (row) => swapMealItemId(id, row.id),
+        queueKey,
       ),
     );
   }
   return id;
 };
+
+/** Save a log whose body the screen built itself (quick add, label scan), then
+ *  show it. Unlike logMeal it waits for the server's answer: a refusal throws and
+ *  leaves no row, null means queued. The row carries the queue key either way, so
+ *  a refresh keeps it until it syncs (hydrateFoodLog). */
+export async function saveFoodLog(
+  slot: MealSlot,
+  item: NewFoodItem,
+  body: FoodLogInput & { date: string },
+): Promise<{ id: string } | null> {
+  const queueKey = newQueueKey();
+  let localId: string | undefined;
+  const row = await runOrQueue<{ id: string }>(
+    FOOD_LOGS_PATH,
+    body,
+    (landed) => localId && swapMealItemId(localId, landed.id),
+    queueKey,
+  );
+  localId = food().logMeal(slot, { ...item, queueKey }, 'manual', false, body.date);
+  if (row?.id) swapMealItemId(localId, row.id);
+  return row;
+}
 
 /** `slot` moves the row to another meal (V6) — in the same PATCH as the edit. */
 export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: MealSlot) => {
@@ -165,8 +193,13 @@ export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: Mea
 
 export const deleteFoodItem = (id: string) => {
   const itemId = currentMealId(id);
+  const queueKey = Object.values(food().byDate)
+    .flatMap((meals) => meals.flatMap((m) => m.items))
+    .find((it) => it.id === itemId)?.queueKey;
   food().deleteFoodItem(itemId);
   withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.delete(serverId));
+  // Still queued: take the write back, or the next refresh shows it again.
+  if (queueKey) sync((pendingMealCreates.get(itemId) ?? Promise.resolve()).then(() => discardQueued(queueKey)));
 };
 
 // --- Saved foods ---

@@ -27,10 +27,9 @@ import { CaptureGuidanceOverlay } from '@/components/food/CaptureGuidanceOverlay
 import { showToast } from '@/components/display/toastStore';
 import { color, radius, space, surface } from '@/lib/design/tokens';
 import { STORAGE_KEYS } from '@/lib/storage/secureStore';
-import { slotFromParam } from '@/lib/data';
+import { saveFoodLog, slotFromParam } from '@/lib/data';
 import { api, ApiError, type ScanLabelResult } from '@/lib/api';
-import { runOrQueue } from '@/lib/offline/queue';
-import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
+import { selectedFoodDate } from '@/lib/data/foodStore';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { servingToCanonical } from '@/lib/units';
@@ -173,7 +172,18 @@ export default function LabelScanScreen() {
       // One idempotency key for this POST and every replay, so a save that timed
       // out after the server stored it is not stored again. No row back: the
       // write is queued, so the hand-typed macros survive (audit 2026-08-06).
-      const row = await runOrQueue('/api/food/logs', body);
+      const row = await saveFoodLog(
+        mealType,
+        {
+          name: body.food_name,
+          quantityG: body.quantity,
+          calories: body.calories,
+          protein: body.protein,
+          carbs: body.carbs,
+          fat: body.fat,
+        },
+        body,
+      );
       if (!row) toast = t('labelScan.savedOffline');
     } catch {
       // Stay on the review screen. This used to navigate away regardless, so a
@@ -183,15 +193,6 @@ export default function LabelScanScreen() {
       setSubmitting(false);
       return;
     }
-    // Reflect locally so the food log shows it immediately either way.
-    useFoodStore.getState().logMeal(mealType, {
-      name: body.food_name,
-      quantityG: body.quantity,
-      calories: body.calories,
-      protein: body.protein,
-      carbs: body.carbs,
-      fat: body.fat,
-    }, 'manual');
     showToast({ message: toast, tone: 'success' });
     router.replace('/(tabs)/food');
   };

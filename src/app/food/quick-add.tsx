@@ -14,11 +14,6 @@
 // open with an error instead of pretending. The first POST and every replay
 // carry one idempotency key, so a POST that timed out after the server saved it
 // is not saved again. /api/food/quick-add ignores that key, so it is not used.
-//
-// ponytail: the local reflection uses the store's logMeal (local-only) rather than
-// the mutations wrapper — add() already creates the server food_logs row, so
-// the mutations wrapper's extra POST would double-write. Store insert avoids that
-// and is replaced by the real row on the next hydration.
 import { useState } from 'react';
 import { KeyboardAvoidingView, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -33,10 +28,9 @@ import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { color, layout, opacity, radius, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatNumber } from '@/lib/formatting';
-import { slotFromParam } from '@/lib/data';
-import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
+import { saveFoodLog, slotFromParam } from '@/lib/data';
+import { selectedFoodDate } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
-import { runOrQueue } from '@/lib/offline/queue';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 
@@ -71,7 +65,7 @@ export default function QuickAddScreen() {
       slot: mealSlotName(t, mealType).toLowerCase(),
     });
     try {
-      const row = await runOrQueue('/api/food/logs', {
+      const row = await saveFoodLog(mealType, item, {
         date: selectedFoodDate(),
         meal_type: mealType,
         food_name: name,
@@ -85,8 +79,6 @@ export default function QuickAddScreen() {
       setSubmitting(false);
       return;
     }
-    // Reflect locally so the food log updates immediately.
-    useFoodStore.getState().logMeal(mealType, item, 'manual');
     showToast({ message: toast, tone: 'success' });
     // Clear the busy state when we can't navigate away (deep-linked as the entry
     // route), otherwise the button spins forever (AUDIT_REPORT.md M4).

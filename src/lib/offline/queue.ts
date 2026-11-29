@@ -55,8 +55,14 @@ const listeners = new Set<(count: number) => void>();
 const landedCallbacks = new Map<string, (row: unknown) => void>();
 
 let seq = 0;
-function genId(): string {
+/** A fresh idempotency key (or queue id). */
+export function newQueueKey(): string {
   return `${Date.now().toString(36)}-${(seq++).toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+/** By identity, not position: discardQueued can take the head mid-flush. */
+function remove(m: QueuedMutation): void {
+  queue = queue.filter((other) => other !== m);
 }
 
 function notify(): void {
@@ -102,8 +108,8 @@ export async function loadQueue(): Promise<void> {
 export async function enqueue(path: string, body: unknown, idempotencyKey?: string): Promise<QueuedMutation> {
   await loadQueue();
   const m: QueuedMutation = {
-    id: genId(),
-    idempotencyKey: idempotencyKey ?? genId(),
+    id: newQueueKey(),
+    idempotencyKey: idempotencyKey ?? newQueueKey(),
     path,
     body,
     createdAt: Date.now(),
@@ -153,14 +159,18 @@ async function runUnit(m: QueuedMutation): Promise<unknown> {
  * a restarting backend, 429), queue it with its idempotency key and resolve null.
  * Only a permanent 4xx re-throws — replaying that would fail identically forever.
  */
-export async function runOrQueue<T>(path: string, body: unknown, onLanded?: (row: T) => void): Promise<T | null> {
-  const key = genId();
+export async function runOrQueue<T>(
+  path: string,
+  body: unknown,
+  onLanded?: (row: T) => void,
+  key = newQueueKey(),
+): Promise<T | null> {
   try {
     return await replayQueuedPost<T>(path, body, key);
   } catch (e) {
     if (canReplay(e)) {
       const m = await enqueue(path, body, key);
-      if (onLanded) landedCallbacks.set(m.id, onLanded as (row: unknown) => void);
+      if (onLanded) whenLanded(m, onLanded);
       return null;
     }
     throw e;
@@ -179,14 +189,14 @@ export async function runOrQueueSequence<T>(
   steps: QueuedStep[],
   onLanded?: (row: T) => void,
 ): Promise<T | null> {
-  const m: QueuedMutation = { id: genId(), idempotencyKey: genId(), path, body, createdAt: Date.now(), steps };
+  const m: QueuedMutation = { id: newQueueKey(), idempotencyKey: newQueueKey(), path, body, createdAt: Date.now(), steps };
   try {
     return (await runUnit(m)) as T;
   } catch (e) {
     if (!canReplay(e)) throw e;
     await loadQueue();
     queue.push(m); // carries whatever progress runUnit made
-    if (onLanded) landedCallbacks.set(m.id, onLanded as (row: unknown) => void);
+    if (onLanded) whenLanded(m, onLanded);
     await persist();
     notify();
     return null;
@@ -228,7 +238,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
       // Permanent rejection: drop the poison mutation so everything queued
       // behind it can still sync, and tell the user instead of pretending.
       landedCallbacks.delete(m.id);
-      queue.shift();
+      remove(m);
       dropped++;
       await persist();
       notify();
@@ -240,7 +250,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
       // No id to swap in (a partial answer): the local row keeps its own.
       if ((created as { id?: string } | null)?.id) landed(created);
     }
-    queue.shift();
+    remove(m);
     flushed++;
     await persist();
     notify();
@@ -252,6 +262,28 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     });
   }
   return { flushed, remaining: queue.length };
+}
+
+/** The queued writes to `path`, oldest first. Call loadQueue first. */
+export function queuedWrites(path: string): QueuedMutation[] {
+  return queue.filter((m) => m.path === path);
+}
+
+/** Run `onLanded` with the server row when this queued write goes through. */
+export function whenLanded<T>(m: QueuedMutation, onLanded: (row: T) => void): void {
+  landedCallbacks.set(m.id, onLanded as (row: unknown) => void);
+}
+
+/** Drop a write the user took back before it synced. No-op once it has gone.
+ *  ponytail: a POST already on the wire still lands; its row shows on the next
+ *  refresh and can be deleted there. */
+export async function discardQueued(idempotencyKey: string): Promise<void> {
+  const m = queue.find((q) => q.idempotencyKey === idempotencyKey);
+  if (!m) return;
+  remove(m);
+  landedCallbacks.delete(m.id);
+  await persist();
+  notify();
 }
 
 /** Current queue depth (for the "N pending" indicator). */

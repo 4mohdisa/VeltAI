@@ -7,13 +7,14 @@
 // that update the store optimistically and fire the API call in the background.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { api, ApiError, type FoodLog, type Goals, type Onboarding } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type Onboarding } from '@/lib/api';
 import { goalTypeOf } from '@/lib/goals/derive';
 import {
   entitlementFromApi,
   foodResultFromApi,
   goalsFromApi,
   isServerId,
+  logFromQueued,
   mealsFromLogs,
   savedFoodFromApi,
   sessionsFromApi,
@@ -22,12 +23,13 @@ import {
   type FoodSearchHit,
 } from './mappers';
 import { addDays, isoDate } from './foodDays';
-import { hasPendingCreate } from './mutations';
+import { FOOD_LOGS_PATH, hasPendingCreate, swapMealItemId } from './mutations';
 import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
 import { useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
+import { loadQueue, queuedWrites, whenLanded } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import {
   foodCatalog,
@@ -119,36 +121,53 @@ const keepAcrossHydration = (it: { id: string; pending?: boolean; status?: strin
  *  'ready'/'failed' rows the store's own recompute excludes, so the two
  *  disagreed about the same meal.
  */
-function mergeMeals(server: StoredMeal[], prev: StoredMeal[]): StoredMeal[] {
-  const keepBySlot = new Map<StoredMeal['slot'], StoredFoodItem[]>();
-  const keptSessions = new Set<string>();
-  for (const m of prev) {
-    const keep = m.items.filter(keepAcrossHydration);
-    if (keep.length > 0) {
-      keepBySlot.set(m.slot, keep);
-      for (const it of keep) if (it.scanSessionId) keptSessions.add(it.scanSessionId);
-    }
-  }
-  if (keepBySlot.size === 0) return server;
-  const retotal = (m: StoredMeal): StoredMeal => ({
+function mergeMeals(server: StoredMeal[], prev: StoredMeal[], queued: ReadonlySet<string>): StoredMeal[] {
+  const serverIds = new Set(server.flatMap((m) => m.items.map((it) => it.id)));
+  // Queued when the fetch began or since. One that landed meanwhile has its
+  // server id, and may or may not be in an answer sent before it landed.
+  const isQueued = (it: StoredFoodItem) => it.queueKey !== undefined && queued.has(it.queueKey) && !serverIds.has(it.id);
+  const kept = prev
+    .map((m) => ({ ...m, items: m.items.filter((it) => keepAcrossHydration(it) || isQueued(it)) }))
+    .filter((m) => m.items.length > 0);
+  if (kept.length === 0) return server;
+  const keptSessions = new Set(kept.flatMap((m) => m.items.flatMap((it) => it.scanSessionId ?? [])));
+  return addItems(
+    server.map((m) => ({ ...m, items: m.items.filter((it) => !it.scanSessionId || !keptSessions.has(it.scanSessionId)) })),
+    kept,
+  );
+}
+
+/** `base` with each extra meal's items appended to its slot, totals recounted. */
+function addItems(base: StoredMeal[], extra: StoredMeal[]): StoredMeal[] {
+  const total = (items: StoredFoodItem[], key: 'calories' | 'protein' | 'carbs' | 'fat') =>
+    items.reduce((sum, it) => sum + (countsInTotals(it) ? it[key] : 0), 0);
+  const added = base.map((m) => ({
     ...m,
-    calories: m.items.reduce((a, it) => a + (countsInTotals(it) ? it.calories : 0), 0),
-    protein: m.items.reduce((a, it) => a + (countsInTotals(it) ? it.protein : 0), 0),
-    carbs: m.items.reduce((a, it) => a + (countsInTotals(it) ? it.carbs : 0), 0),
-    fat: m.items.reduce((a, it) => a + (countsInTotals(it) ? it.fat : 0), 0),
-  });
-  const merged = server.map((m) => {
-    const extra = keepBySlot.get(m.slot);
-    const items = m.items.filter((it) => !it.scanSessionId || !keptSessions.has(it.scanSessionId));
-    if (!extra) return retotal({ ...m, items });
-    keepBySlot.delete(m.slot);
-    return retotal({ ...m, items: [...items, ...extra] });
-  });
-  for (const [slot, items] of keepBySlot) {
-    const shell = prev.find((m) => m.slot === slot);
-    if (shell) merged.push(retotal({ ...shell, items }));
+    items: [...m.items, ...extra.filter((e) => e.slot === m.slot).flatMap((e) => e.items)],
+  }));
+  return [...added, ...extra.filter((e) => !base.some((m) => m.slot === e.slot))].map((m) => ({
+    ...m,
+    calories: total(m.items, 'calories'),
+    protein: total(m.items, 'protein'),
+    carbs: total(m.items, 'carbs'),
+    fat: total(m.items, 'fat'),
+  }));
+}
+
+/** Put the day's queued creates into the store, each shown once (a row already
+ *  there carries its queue key), and return their keys. A row rebuilt here takes
+ *  its server id when its write lands. */
+function showQueued(day: string): string[] {
+  const queued = queuedWrites(FOOD_LOGS_PATH).filter((m) => (m.body as FoodLogInput).date === day);
+  const meals = useFoodStore.getState().byDate[day] ?? [];
+  const shown = new Set(meals.flatMap((m) => m.items.map((it) => it.queueKey)));
+  const missing = queued.filter((m) => !shown.has(m.idempotencyKey));
+  if (missing.length > 0) {
+    const rows = missing.map(logFromQueued);
+    useFoodStore.getState().setDayMeals(day, addItems(meals, mealsFromLogs(rows)));
+    missing.forEach((m, i) => whenLanded<{ id: string }>(m, (row) => swapMealItemId(rows[i].id, row.id)));
   }
-  return merged;
+  return queued.map((m) => m.idempotencyKey);
 }
 
 // Module-level hydrators (stable identities for useHydration's deps).
@@ -158,8 +177,13 @@ function mergeMeals(server: StoredMeal[], prev: StoredMeal[]): StoredMeal[] {
  *  smallest unit we can ask for. */
 export async function hydrateFoodLog(date?: string): Promise<void> {
   const day = date ?? useFoodStore.getState().selectedDate;
-  const rows = await api.foodLogs.list({ date: day });
-  const merged = mergeMeals(mealsFromLogs(rows), useFoodStore.getState().byDate[day] ?? []);
+  // Not only after the fetch, so a queued row shows when it fails (offline).
+  const [rows, queuedBefore] = await Promise.all([
+    api.foodLogs.list({ date: day }),
+    loadQueue().then(() => showQueued(day)),
+  ]);
+  const queued = new Set([...queuedBefore, ...showQueued(day)]);
+  const merged = mergeMeals(mealsFromLogs(rows), useFoodStore.getState().byDate[day] ?? [], queued);
   useFoodStore.getState().setDayMeals(day, merged);
 }
 async function hydrateSavedFoods(): Promise<void> {

@@ -45,6 +45,9 @@ import type { FeatureKey } from '@/lib/feedback/features';
 export type StoredFoodItem = FoodItem & {
   id: string;
   pending?: boolean;
+  /** The idempotency key this row was saved under. While that key is in the
+   *  offline queue the row is waiting to sync (`pending` means a scan skeleton). */
+  queueKey?: string;
   status?: ScanItemStatus;
   scanSessionId?: string;
   // The server food_logs row behind a scan review card. Local rows learn it
@@ -172,7 +175,7 @@ function nowTime(): string {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-export type NewFoodItem = Omit<FoodItem, 'confidence'> & { confidence?: number };
+export type NewFoodItem = Omit<FoodItem, 'confidence'> & { confidence?: number; queueKey?: string };
 
 type FoodState = {
   /** The day the UI is showing, ISO YYYY-MM-DD. Defaults to today. */
@@ -206,7 +209,8 @@ type FoodState = {
   /** Move a row to another meal on its own day; an emptied meal goes away. */
   moveFoodItem: (itemId: string, slot: MealSlot) => void;
   deleteFoodItem: (itemId: string) => void;
-  /** A create landed: give the row its server id, on whatever day holds it. */
+  /** A create landed: give the row its server id, on whatever day holds it. If
+   *  a refresh already brought the server's row in, that one stays. */
   replaceItemId: (itemId: string, serverId: string) => void;
   resolvePending: (itemId: string, item: NewFoodItem) => void;
 
@@ -252,6 +256,12 @@ function mapDayWithItem(
   }
   return next;
 }
+
+/** The day without one row; an emptied meal goes away. */
+const withoutItem = (meals: StoredMeal[], itemId: string): StoredMeal[] =>
+  meals
+    .map((m) => recompute({ ...m, items: m.items.filter((it) => it.id !== itemId) }))
+    .filter((m) => m.items.length > 0);
 
 export const useFoodStore = create<FoodState>((set) => {
   const initial = seedByDate();
@@ -398,14 +408,7 @@ export const useFoodStore = create<FoodState>((set) => {
 
     deleteFoodItem: (itemId) =>
       set((s) =>
-        commit(
-          s,
-          mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals
-              .map((m) => recompute({ ...m, items: m.items.filter((it) => it.id !== itemId) }))
-              .filter((m) => m.items.length > 0),
-          ),
-        ),
+        commit(s, mapDayWithItem(s.byDate, itemId, (meals) => withoutItem(meals, itemId))),
       ),
 
     replaceItemId: (itemId, serverId) =>
@@ -413,7 +416,9 @@ export const useFoodStore = create<FoodState>((set) => {
         commit(
           s,
           mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals.map((m) => ({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, id: serverId } : it)) })),
+            meals.some((m) => m.items.some((it) => it.id === serverId))
+              ? withoutItem(meals, itemId)
+              : meals.map((m) => ({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, id: serverId } : it)) })),
           ),
         ),
       ),
