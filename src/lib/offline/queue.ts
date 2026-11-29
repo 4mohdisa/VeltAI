@@ -35,6 +35,8 @@ export type QueuedMutation = {
   createdAt: number;
   /** The body fields changed since it was queued (amendQueued). */
   edits?: Record<string, unknown>;
+  /** The row version the write is based on, for a write its owner sends (onReplay). */
+  version?: string;
   // --- sequenced unit (gym: create session → add exercises → complete) ---
   /** Steps that run, in order, only after the first POST succeeded. */
   steps?: QueuedStep[];
@@ -59,6 +61,9 @@ const landedCallbacks = new Map<string, (row: unknown) => void>();
 
 // What to do with the server row of a write that was edited while queued.
 let editedLanded: (row: { id: string }, edits: Record<string, unknown>, path: string) => void = () => undefined;
+
+// Who sends the queued writes of a path that is not a plain POST.
+const replayers = new Map<string, (m: QueuedMutation) => Promise<void>>();
 
 // What to do with a write the server refused for good.
 let refused: (m: QueuedMutation, replayed: boolean) => void = () => undefined;
@@ -121,7 +126,7 @@ export async function loadQueue(): Promise<void> {
 }
 
 /** Append a mutation and persist it. Reuses the given key if provided. */
-export async function enqueue(path: string, body: unknown, idempotencyKey?: string): Promise<QueuedMutation> {
+export async function enqueue(path: string, body: unknown, idempotencyKey?: string, version?: string): Promise<QueuedMutation> {
   await loadQueue();
   const m: QueuedMutation = {
     id: newQueueKey(),
@@ -129,6 +134,7 @@ export async function enqueue(path: string, body: unknown, idempotencyKey?: stri
     path,
     body,
     createdAt: Date.now(),
+    version,
   };
   queue.push(m);
   await persist();
@@ -154,6 +160,8 @@ const isSessionExpired = (e: unknown): boolean => e instanceof ApiError && e.sta
  * Add an idempotency_key to gym_exercises if duplicate exercises ever show up.
  */
 async function runUnit(m: QueuedMutation): Promise<unknown> {
+  const replay = replayers.get(m.path);
+  if (replay) return replay(m);
   const steps = m.steps ?? [];
   let row: { id?: string } | null | undefined;
   if (m.serverId === undefined) {
@@ -315,6 +323,12 @@ export async function amendQueued(idempotencyKey: string, fields: object): Promi
   m.body = { ...(m.body as object), ...fields };
   m.edits = { ...m.edits, ...fields };
   await persist();
+}
+
+/** Send the queued writes to `path` with `send` instead of a POST. Its rejection is
+ *  treated as the POST's would be. */
+export function onReplay(path: string, send: (m: QueuedMutation) => Promise<void>): void {
+  replayers.set(path, send);
 }
 
 /** Called with the server's answer to every edited write that lands, and the path

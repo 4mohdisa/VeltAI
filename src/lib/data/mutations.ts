@@ -7,7 +7,7 @@ import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
-import { amendQueued, discardQueued, newQueueKey, onCreated, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
+import { amendQueued, discardQueued, enqueue, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { findFoodItem, useFoodStore, type NewFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
@@ -137,6 +137,12 @@ onCreated((m) => {
 // there, so it leaves the store too. With a server id it was saved, and only an
 // exercise was refused.
 onRefused((m, replayed) => {
+  if (m.path === FOOD_EDIT_PATH) {
+    const id = m.idempotencyKey;
+    holdEdit(id, undefined);
+    sync(hydrateFoodLog(findFoodItem(id)?.day));
+    return;
+  }
   if (m.path !== GYM_SESSIONS_PATH || m.serverId) return;
   const { date } = m.body as GymSessionInput;
   gymSessionCreates.delete(m.idempotencyKey);
@@ -213,6 +219,9 @@ onEditedLanded((row, edits, path) => {
 
 // --- Food log ---
 export const FOOD_LOGS_PATH = '/api/food/logs';
+/** The queue path of an edit to a server row. Its queue key is the row's id, so a
+ *  row has one queued edit at most. */
+const FOOD_EDIT_PATH = `${FOOD_LOGS_PATH}/{id}`;
 /** Ignores the idempotency key: the scan session is what keeps a replay to one row. */
 export const SCAN_CONFIRM_PATH = '/api/scan/confirm';
 
@@ -294,7 +303,25 @@ const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
 // Rows with a PATCH on the wire. An edit made meanwhile waits for its answer, which
 // brings the version it has to carry. A run no longer here was superseded
 // (supersedeFoodEdits), so its answer is ignored.
-const savingEdits = new Map<string, symbol>();
+type EditRun = { done: Promise<void> };
+const savingEdits = new Map<string, EditRun>();
+
+const queuedEdit = (id: string) => queuedWrites(FOOD_EDIT_PATH).find((m) => m.idempotencyKey === id);
+
+/** Put back the held edits a restart dropped from the store. Call loadQueue first. */
+export const showQueuedEdits = (): void => {
+  for (const m of queuedWrites(FOOD_EDIT_PATH)) {
+    if (!heldEdit(m.idempotencyKey)) holdEdit(m.idempotencyKey, m.body as FoodLogPatch);
+  }
+};
+
+/** True when a queued edit is refused only because its first try was saved and the
+ *  answer lost: the server's row already has it. */
+const alreadySaved = async (id: string, edit: FoodLogPatch): Promise<boolean> => {
+  if (!queuedEdit(id)) return false;
+  const row: Record<string, unknown> = await api.foodLogs.get(id).catch(() => ({}));
+  return Object.entries(edit).every(([field, value]) => row[field] === value);
+};
 
 // A sheet opened before this device's own edit was answered is not out of date.
 const afterOwnEdits = (id: string, version: string): string => {
@@ -302,31 +329,37 @@ const afterOwnEdits = (id: string, version: string): string => {
   return own?.replaced.includes(version) ? own.version : version;
 };
 
-const sendHeldEdits = async (id: string, run: symbol) => {
+const sendHeldEdits = async (id: string, run: EditRun) => {
   const superseded = () => savingEdits.get(id) !== run;
   for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
+    const sent = queuedEdit(id)?.version ?? findFoodItem(id)?.item.version;
     try {
-      const sent = findFoodItem(id)?.item.version;
       const { version } = await api.foodLogs.update(id, { ...edit, version: sent });
       if (superseded()) return;
       if (sent && version) food().addOwnEdit(id, sent, version);
       food().editFoodItem(id, { version });
+      sync(discardQueued(id));
     } catch (e) {
-      if (superseded()) return;
+      // Nothing held: the user deleted the food, or signed out, meanwhile.
+      const over = () => superseded() || !heldEdit(id);
+      if (over()) return;
       if (e instanceof ApiError && e.status === 409) {
-        const row = findFoodItem(id);
-        if (!row) return;
-        showToast({ message: i18n.t('preferences.food.saveFailed'), tone: 'error' });
-        sync(hydrateFoodLog(row.day));
+        const saved = await alreadySaved(id, edit);
+        if (over()) return;
+        sync(discardQueued(id));
+        if (saved && heldEdit(id) === edit) holdEdit(id, undefined);
+        else showToast({ message: i18n.t('preferences.food.saveFailed'), tone: 'error' });
+        sync(hydrateFoodLog(findFoodItem(id)?.day));
         return;
       }
       if (e instanceof ApiError && e.status === 404) {
-        // Nothing held: the user deleted the food, or signed out, meanwhile.
-        if (!heldEdit(id)) return;
+        sync(discardQueued(id));
         food().deleteFoodItem(id);
         showToast({ message: i18n.t('food.noLongerInLogMessage'), tone: 'error' });
         return;
       }
+      if (!(e instanceof ApiError) && !queuedEdit(id)) await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
+      if (queuedEdit(id)) throw e;
       devWarn('[data] background sync failed:', e);
     }
     if (heldEdit(id) === edit) holdEdit(id, undefined);
@@ -336,22 +369,29 @@ const sendHeldEdits = async (id: string, run: symbol) => {
 /** Save an edit to a server row, with any edit of it still held. One the server
  *  refuses because the row has changed (409) stays held and on screen over the
  *  refetched row, until the user saves again. One for a food the server no longer
- *  has (404) is dropped with its row. */
-const saveFoodEdit = async (id: string, changes: FoodLogPatch) => {
+ *  has (404) is dropped with its row. One that got no answer is queued, and stays
+ *  held until the queue has sent it. */
+const saveFoodEdit = (id: string, changes: FoodLogPatch): Promise<void> => {
   holdEdit(id, { ...heldEdit(id), ...changes });
-  if (savingEdits.has(id)) return;
-  const run = Symbol(id);
+  sync(amendQueued(id, changes));
+  const current = savingEdits.get(id);
+  if (current) return current.done;
+  const run: EditRun = { done: Promise.resolve() };
   savingEdits.set(id, run);
-  await sendHeldEdits(id, run).finally(() => {
+  run.done = sendHeldEdits(id, run).finally(() => {
     if (savingEdits.get(id) === run) savingEdits.delete(id);
   });
+  return run.done;
 };
+
+onReplay(FOOD_EDIT_PATH, (m) => saveFoodEdit(m.idempotencyKey, m.body as FoodLogPatch));
 
 /** A write that carries the whole row replaces the edits made before it: drop the
  *  held ones, and ignore a late answer, whose version or refusal is out of date. */
 export const supersedeFoodEdits = (id: string): void => {
   savingEdits.delete(id);
   holdEdit(id, undefined);
+  sync(discardQueued(id));
 };
 
 /** `slot` moves the row to another meal (V6) — in the same PATCH as the edit.
@@ -371,6 +411,7 @@ export const deleteFoodItem = (id: string) => {
   // Still queued: take the write back, or the next refresh shows it again. Before
   // the row goes, since the row holds the key.
   withQueueKey(itemId, discardQueued);
+  sync(discardQueued(itemId));
   food().deleteFoodItem(itemId);
   withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.delete(serverId));
 };

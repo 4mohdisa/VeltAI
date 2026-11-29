@@ -1,7 +1,7 @@
 // Shared fetch stand-in for the save retry render tests: a server that keeps one
 // row per Idempotency-Key on POST /api/food/logs and ignores the header on every
 // other route (backend/internal/food). The rows a test puts in `rows` are listed by
-// GET and edited by PATCH, which refuses a stale version with 409.
+// GET, or read one at a time, and edited by PATCH, which refuses a stale version with 409.
 import type { FoodLog, FoodLogPatch } from '@/lib/api';
 
 /** Longer than the client's 15 second request deadline. */
@@ -37,12 +37,17 @@ export function installFoodServer(): FoodServer {
   const server: FoodServer = { mode: 'ok', posts: [], saved: new Map(), rows: [], patches: [] };
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string, init: RequestInit) => {
     const path = new URL(url).pathname;
-    if (init.method === 'GET') return answer(200, server.rows.map((r) => ({ ...r })));
+    if (init.method === 'GET') {
+      const one = server.rows.find((r) => path.endsWith(r.id));
+      return answer(200, one ? { ...one } : server.rows.map((r) => ({ ...r })));
+    }
     const key = (init.headers as Record<string, string>)['Idempotency-Key'];
     const body: unknown = JSON.parse(String(init.body));
     if (init.method === 'PATCH') {
       server.patches.push(body as FoodLogPatch);
-      return patchRow(server, path.split('/').pop() ?? '', body as FoodLogPatch);
+      if (server.mode === 'down') throw new TypeError('Network request failed');
+      const patched = patchRow(server, path.split('/').pop() ?? '', body as FoodLogPatch);
+      return server.mode === 'savedThenHangs' ? new Promise(() => {}) : patched;
     }
     server.posts.push({ path, key, body });
     if (server.mode === 'down') throw new TypeError('Network request failed');

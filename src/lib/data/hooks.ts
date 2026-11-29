@@ -28,6 +28,7 @@ import {
   gymSessionQueuedFor,
   hasPendingCreate,
   SCAN_CONFIRM_PATH,
+  showQueuedEdits,
   showQueuedGymSessions,
   swapMealItemId,
   unsyncedGymSessionCreates,
@@ -195,7 +196,10 @@ export async function hydrateFoodLog(date?: string): Promise<void> {
   // Not only after the fetch, so a queued row shows when it fails (offline).
   const [rows, queuedBefore] = await Promise.all([
     api.foodLogs.list({ date: day }),
-    loadQueue().then(() => showQueued(day)),
+    loadQueue().then(() => {
+      showQueuedEdits();
+      return showQueued(day);
+    }),
   ]);
   const queued = new Set([...queuedBefore, ...showQueued(day)]);
   const { byDate, heldEdits, setDayMeals } = useFoodStore.getState();

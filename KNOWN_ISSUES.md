@@ -104,6 +104,6 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - A direct scan whose row is removed while it runs still saves the food when the scan answers (fallbackSyncScan in src/lib/data/scan.ts).
 - A pipeline scan started on a past day sends today's date with no meal (scan.pipeline and scan.pipelineMulti in src/lib/api.ts).
 - Label scan leaves fibre out of the row it shows before the next refresh, and puts ml in that row's grams field; the values sent to the server include both fibre and the ml unit (src/app/food/label-scan.tsx).
-- An edit to a food already on the server is not queued offline, and an edit held after a conflict is lost on restart (src/lib/data/mutations.ts).
+- A food edit held after a conflict is lost on restart (src/lib/data/mutations.ts).
 - Gym sessions and recipes have no version check.
 - A save already on the wire when the food is deleted still lands (src/lib/offline/queue.ts).

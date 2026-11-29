@@ -14247,3 +14247,7 @@
 - 2026-11-30 06:55 Kept the Row 31 bug hunt order: late scan answer, then midnight redraw, then property based queue tests.
 - 2026-11-30 06:55 Simulator not run; row 23 holds the simulator flows per Isa's override 7.
 - 2026-11-30 06:55 Jev suggested run at 95%; agreed, no concrete reason to differ.
+- 2026-11-30 07:01 Chose the offline edit queue fix: it is a data loss bug and the last report's NEXT recommends it.
+- 2026-11-30 07:01 Kept the prompt at 5 steps, per the limit noted in the last rejected prompt.
+- 2026-11-30 07:01 Left the 4xx confirm drop and the confirm version check out of scope: they are separate bugs needing their own rounds.
+- 2026-11-30 07:01 Kept the existing rule that 400, 403 and 422 are not queued.
