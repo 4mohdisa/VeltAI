@@ -14145,3 +14145,7 @@
 - 2026-11-30 06:20 Round 629: the automatic flag for Row 30 came back on a docs-only change, the same task as round 628. Override 6 applies, so the Row 30 step 3 leftover is parked and the loop moves to another task.
 - 2026-11-30 06:20 Round 629: picked Row 21 429 handling (parked, in its own row, small and testable) over Row 9, which is blocked on Isa copy.
 - 2026-11-30 06:20 Round 629: Jest and tsc are run on changed files in this round, because the flag said tests were not run last round.
+- 2026-11-30 06:22 Round 630: full Jest and tsc are the single allowed follow-up for the Row 21 429 task (override 6), since the report flagged tests not run.
+- 2026-11-30 06:22 Round 630: chose the checkpoint over Row 30 step 3 because the 429 change has not had a full suite run since round 616.
+- 2026-11-30 06:22 Round 630: Retry-After handling and Retry during the limit stay parked in Row 21; they are not needed to close the row.
+- 2026-11-30 06:22 Round 629 (kept): Row 30 step 3 parked; Row 21 429 message done; Row 30 docs step 3 still open.
