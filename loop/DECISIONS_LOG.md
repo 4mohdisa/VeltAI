@@ -14142,3 +14142,6 @@
 - 2026-11-30 06:19 Kept Jev's pick (Row 30 step 2). Reason: the automatic flag is about Jest not running on a docs-only change; tsc ran with 0 errors in round 627, so one follow-up is enough under override 6. Row 9 stays blocked on copy.
 - 2026-11-30 06:19 Did not run Jest for the docs-only round; Jest is only needed when TypeScript or tests change.
 - 2026-11-30 06:19 Row 30 step 2 may need a Go test only if the 409 behaviour is found in code and untested; otherwise it is recorded as an open item, not claimed in the docs.
+- 2026-11-30 06:20 Round 629: the automatic flag for Row 30 came back on a docs-only change, the same task as round 628. Override 6 applies, so the Row 30 step 3 leftover is parked and the loop moves to another task.
+- 2026-11-30 06:20 Round 629: picked Row 21 429 handling (parked, in its own row, small and testable) over Row 9, which is blocked on Isa copy.
+- 2026-11-30 06:20 Round 629: Jest and tsc are run on changed files in this round, because the flag said tests were not run last round.

@@ -65,6 +65,7 @@ import { todayISO, type FoodSearchHit } from '@/lib/data/mappers';
 import { fromIso, useLoggedDays } from '@/lib/data/foodDays';
 import { WeekStrip } from '@/components/food/WeekStrip';
 import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
+import { searchErrorKey } from '@/lib/food/searchError';
 import { useInsights } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
@@ -650,7 +651,7 @@ export default function FoodLogScreen() {
             </View>
           ) : searching && searchError ? (
             <ErrorState
-              message={t('food.empty.searchFailed')}
+              message={t(searchErrorKey(searchError))}
               onRetry={retrySearch}
             />
           ) : searching ? (

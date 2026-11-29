@@ -410,6 +410,7 @@
     "title": "Food",
     "empty": {
       "searchFailed": "Search couldn't reach the food database. Check your connection and try again.",
+      "searchRateLimited": "Too many searches. Try again in a minute.",
       "loadFailed": "We couldn't load today's food log. Check your connection and try again.",
       "loadFailedPast": "We couldn't load this day's food log. Check your connection and try again."
     },

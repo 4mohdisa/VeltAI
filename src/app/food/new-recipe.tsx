@@ -29,6 +29,7 @@ import { replace } from '@/lib/nav';
 import { color, layout, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
+import { searchErrorKey } from '@/lib/food/searchError';
 import { api, type RecipeIngredient } from '@/lib/api';
 import type { FoodResult } from '@/lib/mock/data';
 import { devWarn } from '@/lib/env';
@@ -223,7 +224,7 @@ export default function NewRecipeScreen() {
             {searching && searchLoading ? (
               <SkeletonList rows={3} />
             ) : searching && searchError ? (
-              <ErrorState message={t('food.empty.searchFailed')} onRetry={retrySearch} />
+              <ErrorState message={t(searchErrorKey(searchError))} onRetry={retrySearch} />
             ) : searching && results.length === 0 ? (
               <EmptyState icon="magnifyingglass" title={t('foodLog.noMatches', { query: query.trim() })} />
             ) : !searching && recents.length === 0 ? (
