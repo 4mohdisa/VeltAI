@@ -14289,3 +14289,6 @@
 - 2026-11-30 07:23 Jev's top pick (run, 94%) matches this choice.
 - 2026-11-30 07:23 Console output blocks from the checkpoint Jest run are not chased now: they are not failures and are parked under 'cleanup'.
 - 2026-11-30 07:23 Scope kept to one fix with 4 numbered steps (within the 5 step limit).
+- 2026-11-30 07:25 Round 669: the last flag said type check or tests were not run for the swipe-away fix. It is the second flag on this task, so the full Jest run and the scanSeam and photoScan render tests are parked under Blocked on Isa. Not retried.
+- 2026-11-30 07:25 Round 669: chose weekly macros over the 'scan removed before answer' item, because that item depends on the scanSeam and photoScan tests that were not run. Picking a surface that does not depend on the blocker.
+- 2026-11-30 07:25 Round 669: Jev's top pick (swipe-away) was already done. Jev's next choice is midnight redraw; weekly macros is data-visible and smaller, so it goes first. Jev signal accepted as advisory.

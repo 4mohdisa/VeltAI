@@ -186,6 +186,13 @@ function showQueued(day: string): string[] {
   return queued.map((m) => m.idempotencyKey);
 }
 
+/** Fetched rows as the user left them: without those deleted here, and with the edits
+ *  the server does not have. Call showQueuedChanges first. */
+function withLocalChanges(rows: FoodLog[]): FoodLog[] {
+  const { heldEdits, deletedIds } = useFoodStore.getState();
+  return rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
+}
+
 // Module-level hydrators (stable identities for useHydration's deps).
 /** Fetch one day's food log and merge it over what the store already holds for
  *  that day. Defaults to the day the UI is showing. Note the endpoint takes ONE
@@ -202,9 +209,8 @@ export async function hydrateFoodLog(date?: string): Promise<void> {
     }),
   ]);
   const queued = new Set([...queuedBefore, ...showQueued(day)]);
-  const { byDate, heldEdits, deletedIds, setDayMeals } = useFoodStore.getState();
-  const edited = rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
-  setDayMeals(day, mergeMeals(mealsFromLogs(edited), byDate[day] ?? [], queued));
+  const { byDate, setDayMeals } = useFoodStore.getState();
+  setDayMeals(day, mergeMeals(mealsFromLogs(withLocalChanges(rows)), byDate[day] ?? [], queued));
 }
 async function hydrateSavedFoods(): Promise<void> {
   const rows = await api.savedFoods.list();
@@ -434,15 +440,15 @@ export function fetchWeekLogs(dates: string[] = lastSevenDays()): Promise<FoodLo
   return Promise.all(dates.map((date) => api.foodLogs.list({ date })));
 }
 
-/** Each day's rows summed into that day's totals. A day with no rows sums to
- *  zero rather than being omitted. Exported so it can be tested directly, the
+/** Each day's rows summed into that day's totals, with the deletes and edits still
+ *  waiting to be sent. A day with no rows sums to zero rather than being omitted. Exported so it can be tested directly, the
  *  same way hydrateFoodLog/hydrateGym are. */
 export async function fetchWeeklyMacros(): Promise<WeeklyMacroDay[]> {
   const dates = lastSevenDays();
-  const rowsByDay = await fetchWeekLogs(dates);
+  const [rowsByDay] = await Promise.all([fetchWeekLogs(dates), loadQueue().then(showQueuedChanges)]);
   return dates.map((date, i) => ({
     date,
-    ...rowsByDay[i].reduce(
+    ...withLocalChanges(rowsByDay[i]).reduce(
       (a, r) => ({ protein: a.protein + r.protein, carbs: a.carbs + r.carbs, fat: a.fat + r.fat, fibre: a.fibre + r.fibre }),
       { protein: 0, carbs: 0, fat: 0, fibre: 0 },
     ),
