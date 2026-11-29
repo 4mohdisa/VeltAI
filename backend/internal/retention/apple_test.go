@@ -3,6 +3,7 @@
 package retention_test
 
 import (
+	"bytes"
 	"context"
 	"crypto/ecdsa"
 	"crypto/elliptic"
@@ -13,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync"
 	"testing"
@@ -58,12 +60,24 @@ func appleServer(t *testing.T, f *fakeApple) *retention.AppleClient {
 	return c
 }
 
-func webhook(enabled bool) *httptest.ResponseRecorder {
+// appleRequest is Apple's Get Retention Message body: a JWS whose payload holds
+// the documented DecodedRealtimeRequestBody fields, every value and the
+// signature made up.
+func appleRequest(t *testing.T) []byte {
+	t.Helper()
+	body, err := os.ReadFile("testdata/apple_request.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return body
+}
+
+func webhook(body []byte, enabled bool) *httptest.ResponseRecorder {
 	mux := http.NewServeMux()
 	retention.RegisterWebhook(mux, enabled)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/webhooks/apple/retention",
-		strings.NewReader(`{"signedPayload":"a.b.c"}`)))
+		bytes.NewReader(body)))
 	return rec
 }
 
@@ -77,13 +91,13 @@ func TestFlagDefaultsOff(t *testing.T) {
 }
 
 func TestWebhookFlagOffIs404(t *testing.T) {
-	if rec := webhook(false); rec.Code != http.StatusNotFound {
+	if rec := webhook(appleRequest(t), false); rec.Code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404", rec.Code)
 	}
 }
 
 func TestWebhookFlagOnPicksDefaultMessage(t *testing.T) {
-	rec := webhook(true)
+	rec := webhook(appleRequest(t), true)
 	var body struct {
 		Message struct {
 			MessageIdentifier string `json:"messageIdentifier"`
@@ -101,6 +115,7 @@ func TestWebhookFlagOnPicksDefaultMessage(t *testing.T) {
 // not the p95. It covers the handler only, not the network.
 func TestWebhookRepliesWithinAppleLimit(t *testing.T) {
 	const runs, limit = 200, 700 * time.Millisecond
+	body := appleRequest(t)
 	for _, c := range []struct {
 		name    string
 		enabled bool
@@ -111,7 +126,7 @@ func TestWebhookRepliesWithinAppleLimit(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			times := sortedTimes(runs, func() {
-				if rec := webhook(c.enabled); rec.Code != c.code {
+				if rec := webhook(body, c.enabled); rec.Code != c.code {
 					t.Fatalf("status = %d, want %d", rec.Code, c.code)
 				}
 			})
@@ -171,7 +186,7 @@ func TestOutgoingBodiesCarryNoUserOrPromoData(t *testing.T) {
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	sent := append(f.bodies, webhook(true).Body.String())
+	sent := append(f.bodies, webhook(appleRequest(t), true).Body.String())
 	banned := []string{
 		"chicken", "rice", "oats", "egg", "kcal", "calorie", "protein", "carb", "fat", "fibre",
 		" kg", " lb", "weight", "height", "bmi", "@", "price", "$", "%", "discount", "offer", "free", "trial", "deal", "save",

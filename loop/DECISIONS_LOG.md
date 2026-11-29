@@ -13623,3 +13623,7 @@
 - 2026-11-30 03:06 Round 509: set 14a and 14b to BUILT, as round 500 closed 14a and the notes list 10-14b as BUILT. Their leftovers stay parked.
 - 2026-11-30 03:06 Round 509: the row 8 routing bug (running cancelled plan opens win back) is left for row 8 leftovers, to keep to one row per round.
 - 2026-11-30 03:06 Round 509: leaving_reason rows in export decided in this round's step 4 (keep if clearly labelled, else fix).
+- 2026-11-30 03:12 Chose the fixture step: it is the smallest remaining row 9 gap and is in the previous report's NEXT line.
+- 2026-11-30 03:12 Jev said ask 52%, but the rules forbid asking. Kept run.
+- 2026-11-30 03:12 Next round sets row 9 BUILT with the usage message parked as Isa copy (time box reached, round 12 or later).
+- 2026-11-30 03:12 Summary p95 skip (seed_heavy) left for row 30 docs unless it blocks the test run.
