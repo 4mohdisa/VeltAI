@@ -35,7 +35,7 @@ import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { formatWeekdayDate } from '@/lib/formatting';
 import { useDashboard, useFibreConsumed, logGymSession } from '@/lib/data';
-import { useGymStore } from '@/lib/data/gymStore';
+import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { useEnergyWeek } from '@/lib/data/energy';
 import { useGymRange } from '@/lib/data/gymRange';
 import { todayISO } from '@/lib/data/mappers';
@@ -57,7 +57,7 @@ export default function DashboardScreen() {
   } = useDashboard();
   // null when nothing logged today came from a source that carries fibre.
   const fibreConsumed = useFibreConsumed();
-  const gymLogged = streak.gymLoggedToday;
+  const gymLogged = currentStreak(streak).gymLoggedToday;
   // Real logged duration for today (undefined until logged — card renders without it).
   const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.date === 'Today')?.durationMin);
   const [refreshing, setRefreshing] = useState(false);

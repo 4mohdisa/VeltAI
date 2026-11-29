@@ -20,11 +20,18 @@ export type Streak = {
   longest: number;
   totalGymDays: number;
   freezesAvailable: number;
+  /** True for `lastGymDate` only; read it through currentStreak. */
   gymLoggedToday: boolean;
+  /** The local day last trained (server `last_gym_date`); null or absent when there is none. */
+  lastGymDate?: string | null;
   /** The day the active freeze covers (server `last_freeze_date`); null or
    *  absent when there is none. */
   freezeDate?: string | null;
 };
+
+/** The streak as of now: a flag set on an earlier day no longer counts as today's. */
+export const currentStreak = (streak: Streak): Streak =>
+  streak.gymLoggedToday && streak.lastGymDate !== todayISO() ? { ...streak, gymLoggedToday: false } : streak;
 
 /** A session logged on THIS device, by ISO date. `minutes` is null when no
  *  duration was given — never 0, which would read as a zero-minute workout. */
@@ -94,13 +101,14 @@ export const useGymStore = create<GymState>((set) => ({
 
   logGymSession: (session) =>
     set((s) => {
-      if (s.streak.gymLoggedToday) return s;
+      if (currentStreak(s.streak).gymLoggedToday) return s;
       const current = s.streak.current + 1;
       const today = todayISO();
       return {
         streak: {
           ...s.streak,
           gymLoggedToday: true,
+          lastGymDate: today,
           current,
           longest: Math.max(s.streak.longest, current),
           totalGymDays: s.streak.totalGymDays + 1,

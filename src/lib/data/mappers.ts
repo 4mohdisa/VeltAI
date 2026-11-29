@@ -263,6 +263,7 @@ export const streakFromApi = (row: GymStreak): Streak => ({
   totalGymDays: row.total_days,
   freezesAvailable: row.freeze_used ? 0 : 1, // one freeze per streak (backend semantics)
   gymLoggedToday: row.last_gym_date === todayISO(),
+  lastGymDate: row.last_gym_date,
   freezeDate: row.last_freeze_date ?? null,
 });
 

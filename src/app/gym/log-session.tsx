@@ -26,6 +26,7 @@ import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { logGymSession, useGym } from '@/lib/data';
+import { currentStreak } from '@/lib/data/gymStore';
 import { useToday } from '@/lib/data/gymSchedule';
 import { formatDuration } from '@/lib/formatting';
 import { displayToKg, formatWeight } from '@/lib/units';
@@ -95,11 +96,12 @@ export default function LogSessionScreen() {
 
   const { t } = useTranslation();
   const {
-    data: { streak },
+    data: { streak: storedStreak },
     isLoading: gymLoading,
     error: gymError,
     refetch: refetchGym,
   } = useGym();
+  const streak = currentStreak(storedStreak);
   const { today, loading, refetch } = useToday();
   const [celebrating, setCelebrating] = useState(false);
   const [savedHere, setSavedHere] = useState(false);

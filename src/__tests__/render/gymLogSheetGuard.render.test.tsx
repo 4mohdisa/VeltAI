@@ -7,10 +7,11 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import LogSessionScreen from '@/app/gym/log-session';
 import { logGymSession } from '@/lib/data';
 import { useToday } from '@/lib/data/gymSchedule';
+import { todayISO } from '@/lib/data/mappers';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen, tapHost } from './helpers';
 
-const mockGym = { isLoading: false, error: null as Error | null, gymLoggedToday: false };
+const mockGym = { isLoading: false, error: null as Error | null, gymLoggedToday: false, lastGymDate: todayISO() };
 const mockRefetchGym = jest.fn();
 
 jest.mock('expo-router', () => ({
@@ -21,7 +22,7 @@ jest.mock('@/lib/data/gymSchedule', () => ({ useToday: jest.fn() }));
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
   useGym: () => ({
-    data: { streak: { current: 1, gymLoggedToday: mockGym.gymLoggedToday }, loggedDays: [], frozenDates: [], sessions: [] },
+    data: { streak: { current: 1, gymLoggedToday: mockGym.gymLoggedToday, lastGymDate: mockGym.lastGymDate }, loggedDays: [], frozenDates: [], sessions: [] },
     isLoading: mockGym.isLoading,
     error: mockGym.error,
     refetch: mockRefetchGym,
@@ -82,7 +83,7 @@ function expectNoWayToSave(tree: Tree) {
 }
 
 beforeEach(() => {
-  Object.assign(mockGym, { isLoading: false, error: null, gymLoggedToday: false });
+  Object.assign(mockGym, { isLoading: false, error: null, gymLoggedToday: false, lastGymDate: todayISO() });
   jest.clearAllMocks();
 });
 
@@ -148,4 +149,12 @@ test('logged today: the sheet offers no way to save and goes to the Gym tab', ()
   mockGym.gymLoggedToday = true;
   expectNoWayToSave(renderSheet());
   expect(router.replace).toHaveBeenCalledWith('/(tabs)/gym');
+});
+
+test('logged before midnight: the new day can be saved', () => {
+  Object.assign(mockGym, { gymLoggedToday: true, lastGymDate: '2000-01-01' });
+  const tree = renderSheet();
+  expect(router.replace).not.toHaveBeenCalled();
+  tapHost(tree, en.gymLog.asPlanned);
+  expect(logGymSession).toHaveBeenCalledTimes(1);
 });

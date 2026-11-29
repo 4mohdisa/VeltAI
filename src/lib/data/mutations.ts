@@ -7,7 +7,7 @@ import { track } from '@/lib/analytics';
 import { amendQueued, discardQueued, newQueueKey, onEditedLanded, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
-import { newTodaySession, useGymStore } from './gymStore';
+import { currentStreak, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
 import { bodyFromOnboarding } from './hooks';
 import { deriveGoals, goalForDerivation, goalTypeOf, type PlanGoal } from '@/lib/goals/derive';
@@ -253,7 +253,7 @@ export const logGymSession = (
   // than create a duplicate row. A FULL workout (workout given — the user just
   // finished a scheduled session) always writes: silently discarding the
   // exercises someone just performed is worse than a second session row.
-  const alreadyLogged = gym().streak.gymLoggedToday;
+  const alreadyLogged = currentStreak(gym().streak).gymLoggedToday;
   if (!workout && alreadyLogged) return;
   // The store counts a day once, so a second workout only adds its own row.
   if (alreadyLogged) useGymStore.setState((s) => ({ sessions: [newTodaySession(session), ...s.sessions] }));

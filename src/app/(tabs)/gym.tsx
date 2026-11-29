@@ -25,6 +25,7 @@ import { categoryAccent, color, motion, space, surface } from '@/lib/design/toke
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { useGym } from '@/lib/data';
 import { addMonths } from '@/lib/data/foodDays';
+import { currentStreak } from '@/lib/data/gymStore';
 import { monthSummary, monthTitle, monthView, useGymMonth } from '@/lib/data/gymRange';
 import { todayISO } from '@/lib/data/mappers';
 import { formatWeekdayDate } from '@/lib/formatting';
@@ -188,7 +189,7 @@ export default function GymLogScreen() {
               Shown on rest days too: log session opens the library when nothing is planned.
               Disabled until a read says today is not logged: a loading or failed read cannot,
               and the notice above carries Try again. */}
-          {!streak.gymLoggedToday ? (
+          {!currentStreak(streak).gymLoggedToday ? (
             <GymSessionButton
               logged={false}
               disabled={gymLoading || gymError != null}

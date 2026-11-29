@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 586)
+# Lume Loop Notes: Phase 4 (round 588)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
@@ -10,11 +10,11 @@ PARTIAL: 6b, 9, 20, 31.
 DIFFERENT: 23.
 
 ## Next
-Round 586: second session id reuse in mutations.ts:258 (data layer, one fix, one test file).
-Round 587: gymLoggedToday stale after midnight.
-Max 8 numbered steps per prompt, up to 3 screens or components of one kind.
+Round 588 (now): gymLoggedToday stale after midnight, 5 steps, fake clock tests.
+Round 589: same day confirm also covers an offline queued first workout and a direct open of session.tsx.
+Round 590: full Jest and Go checkpoint (last full Jest run was round 587).
+Loop rule: max 5 numbered steps per prompt (the brief's 8 is overridden by the loop). Up to 3 screens or components of one kind.
 No two closing-check rounds in a row for the same task.
-Full Jest and Go run at the next checkpoint (last full run round 582).
 
 ## Open work
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
@@ -22,7 +22,7 @@ Full Jest and Go run at the next checkpoint (last full run round 582).
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete; used through midnight, quick add, label scan, saved meals, recipes log old day.
 - 26: notification settings device only.
-- 31: gymLoggedToday stale after midnight; Summary hides gym card when only food fails; Summary shares one error for food and gym; empty session can be saved (Finish with nothing ticked); second session may reuse first Today row id (mutations.ts:258, round 586); workout_logged tracked twice (session.tsx:405 and mutations.ts:259); gym/session.tsx:655 replace may stack tabs; direct open does not re-read today, so a second Finish saves without asking; missed confirm after an unsynced first save (offline queue or today read pending).
+- 31: Summary hides gym card when only food fails; Summary shares one error for food and gym; empty session can be saved (Finish with nothing ticked); workout_logged tracked twice (session.tsx:405 and mutations.ts:259); gym/session.tsx:655 replace may stack tabs; direct open does not re-read today, so a second Finish saves without asking; missed confirm after an unsynced first save (offline queue or today read pending); hydrateGym replaces local sessions so an unsynced workout's row disappears on refresh; pendingGymSessionCreates is written but never read (mutations.ts:92).
 - Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
 
 ## Parked (fix only in its row)
@@ -49,7 +49,7 @@ Full Jest and Go run at the next checkpoint (last full run round 582).
 - 25 (carried): queued foods survive refresh; deleting queued confirmed scan leaves review card; direct scan saves after row removed; past day pipeline scan sends today; label scan local row lacks fibre, ml as grams; final 401 new log not queued; queue.ts English only.
 
 ## Blocked on Isa (do not retry)
-Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro (sign in needs emailed code). Confirm: scan body limit 24 MB; scan model approval; app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. Live Gemini scan model 404 (launch risk). GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered. Two workouts a day: rule needed (backend accepts; mutations.ts:251 says full workouts always write). New copy for gym same day sheet (gymSession.alreadyLoggedTitle, alreadyLoggedBody, saveAnyway) is en only; es and fr to add later.
+Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro (sign in needs emailed code). Confirm: scan body limit 24 MB; scan model approval; app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. Live Gemini scan model 404 (launch risk). GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered. Two workouts a day: rule needed (backend accepts). New copy for gym same day sheet (gymSession.alreadyLoggedTitle, alreadyLoggedBody, saveAnyway) is en only; es and fr to add later.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
@@ -73,8 +73,11 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 574: row 28 closed by time box. Round 577: row 30 closed by time box.
 - Round 580-581: gym tab button and log sheet guarded.
 - Round 582: checkpoint (tsc 0, Jest 362 suites, 2,388 tests). Two-workouts rule parked for Isa.
-- Round 584 decision: same day gym save is a confirm sheet, not a block (en only).
-- Round 585: same day confirm sheet built (session.tsx, 5 render tests). Flagged by an automatic check; one follow-up allowed, none spent after that.
+- Round 584: same day gym save is a confirm sheet, not a block (en only).
+- Round 585: same day confirm sheet built (session.tsx, 5 render tests).
+- Round 586: second workout row id fixed (mutations.ts logGymSession, gymStore newTodaySession, sessionRowIdReuse.test.ts, 5 tests; 282 related suites passed). Flagged by an automatic check.
+- Round 587: follow-up checkpoint for the round 586 flag (tsc, related Jest, ESLint).
+- Round 588 prompt was rejected by the loop for 8 steps (limit is 5). Rewritten with 5 steps. Brief's 8-step line is overridden by the loop limit.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. No Prettier in the repo. Every prompt must say: work only on loop/phase4, never switch, push or merge.

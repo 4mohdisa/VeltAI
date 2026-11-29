@@ -13961,3 +13961,11 @@
 - 2026-11-30 05:08 Round 585 flag ('type check or tests failed or were not run') treated as the one allowed follow-up for that task. Its report shows tsc 0, ESLint 0, 5 of 5 new tests and 47 related tests passing; only full Jest was not run. No further follow-up on that task. Full suites wait for the next checkpoint.
 - 2026-11-30 05:08 Round 586 picks the mutations.ts:258 id reuse, which the report named as NEXT and which can write data to the wrong row. Jev ranked it as the run action at 65%; chose it because it is a data correctness bug, not a closing check.
 - 2026-11-30 05:08 Round 585 en-only strings kept per Isa's override 1. es and fr copy is out of scope and not on the Blocked list.
+- 2026-11-30 05:10 Round 587 is a one-time follow-up for the automatic flag on round 586 (type check and full tests not run). It is the one allowed follow-up for that task, so the next round moves on.
+- 2026-11-30 05:10 Round 587 is a checkpoint (full tsc and full Jest), not a closing check on the same task twice in a row: the row id fix itself was already tested in round 586.
+- 2026-11-30 05:10 Jev ranks the run action highest; the choice matches it. The gymLoggedToday fix stays as the next task after the checkpoint.
+- 2026-11-30 05:10 Isa is away: no questions asked. Any failure unrelated to the change is parked, not fixed.
+- 2026-11-30 05:10 Loop rejected the last prompt for having 8 numbered steps; the brief says up to 8 but the loop limit is 5. Used 5 steps, as the loop requires.
+- 2026-11-30 05:10 Kept the planned order: round 588 is gymLoggedToday midnight fix, round 589 is the same day confirm for offline and direct open.
+- 2026-11-30 05:10 Jev (run 95%) agrees with running; chose the planned task because it is small and has a clear test with a fake clock.
+- 2026-11-30 05:10 Full Jest and Go are not run this round; the checkpoint is held for a later round, since rounds 586 and 587 already ran related suites.
