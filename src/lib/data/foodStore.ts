@@ -196,6 +196,9 @@ type FoodState = {
   /** Edits the server does not have, by row id: being saved, or refused because
    *  the row had changed (409). Hydration shows them over the server's row. */
   heldEdits: Record<string, FoodLogPatch | undefined>;
+  /** The version this device's last edit of a row gave it, by row id, and the
+   *  versions its edits replaced one after another to get there. */
+  ownEdits: Record<string, { version: string; replaced: string[] } | undefined>;
 
   // --- day selection ---
   /** Show a different day. Cached days appear instantly; an unfetched day is
@@ -215,6 +218,8 @@ type FoodState = {
   editFoodItem: (itemId: string, patch: Partial<StoredFoodItem>) => void;
   /** Move a row to another meal on its own day; an emptied meal goes away. */
   moveFoodItem: (itemId: string, slot: MealSlot) => void;
+  /** This device's edit of a row replaced version `replaced` with `version`. */
+  addOwnEdit: (itemId: string, replaced: string, version: string) => void;
   /** Drop a row, and any edit of it still held. */
   deleteFoodItem: (itemId: string) => void;
   /** A create landed: give the row its server id, and version when the answer
@@ -282,10 +287,11 @@ export const useFoodStore = create<FoodState>((set) => {
     meals: initial[today] ?? [],
     savedFoods: seedSaved(),
     heldEdits: {},
+    ownEdits: {},
     reset: () => {
       const fresh = seedByDate();
       const day = localToday();
-      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved(), heldEdits: {} });
+      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved(), heldEdits: {}, ownEdits: {} });
     },
 
     setSelectedDate: (date) =>
@@ -415,6 +421,13 @@ export const useFoodStore = create<FoodState>((set) => {
           ),
         ),
       ),
+
+    addOwnEdit: (itemId, replaced, version) =>
+      set((s) => {
+        const own = s.ownEdits[itemId];
+        const earlier = own?.version === replaced ? own.replaced : [];
+        return { ownEdits: { ...s.ownEdits, [itemId]: { version, replaced: [...earlier, replaced] } } };
+      }),
 
     deleteFoodItem: (itemId) =>
       set((s) => ({

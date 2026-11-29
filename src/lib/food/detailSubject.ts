@@ -20,6 +20,8 @@ export type DetailItem = {
   fat: number;
   /** Grams of fibre, when the source behind this item had a figure. */
   fibre?: number;
+  /** The logged row's version when the sheet was opened. */
+  version?: string;
 };
 
 /** What the sheet was opened on. `mode` selects the sheet's behaviour:

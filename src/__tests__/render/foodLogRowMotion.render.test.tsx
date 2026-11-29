@@ -18,6 +18,7 @@ import { FadeIn, FadeInDown, FadeOut, FadeOutUp } from 'react-native-reanimated'
 import FoodLogScreen from '@/app/(tabs)/food';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { todayISO } from '@/lib/data/mappers';
+import { useDetailSubject } from '@/lib/food/detailSubject';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -56,6 +57,7 @@ const LOGGED_ROW = {
   source: null,
   created_at: `${today}T12:30:00Z`,
   status: 'confirmed',
+  version: '7',
 };
 
 const settle = async () => {
@@ -99,4 +101,11 @@ test('Reduce Motion branch: a plain fade, no slide', async () => {
   expect(row.props.exiting).toBe(FadeOut);
   expect(row.props.entering).not.toBe(FadeInDown);
   expect(row.props.exiting).not.toBe(FadeOutUp);
+});
+
+test("tapping a row opens its sheet with the row's version", async () => {
+  const tree = await renderFoodLog();
+  const row = findAll(tree, (p) => typeof p.onPress === 'function' && (p.item as { id?: string } | undefined)?.id === 'log1')[0];
+  act(() => (row.props.onPress as () => void)());
+  expect(useDetailSubject.getState().subject).toMatchObject({ mode: 'logged', item: { id: 'log1', version: '7' } });
 });

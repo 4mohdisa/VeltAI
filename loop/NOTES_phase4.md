@@ -1,10 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 653)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 8 numbered steps (up to 3 screens of one kind). One follow-up per flagged task. Every prompt must say: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 655)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (up to 3 screens of one kind). One follow-up per flagged task. Every prompt must say: work only on loop/phase4, no branch or git changes.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
-Last full Jest: round 652 checkpoint (378 suites, 2,575 tests pass). tsc 0 errors (round 652). Full Go suite: checkpoint round 642. Simulator not run since before row 23.
-Round 652: checkpoint, 4 act warnings seen (none fail).
+Last full Jest: round 652 (378 suites, 2,575 tests). tsc 0 errors (round 652). Full Go suite: round 642. Simulator not run since before row 23.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -17,11 +16,14 @@ Round 652: checkpoint, 4 act warnings seen (none fail).
 - Design calls in OWNER_CHECKS_phase4.md (queue keys, idempotency, pool size, migrations, privacy wording).
 - Deploy backend before app.
 
-## Open work (fix only in its row)
-- 31: lost confirm reply then edit (round 653 target); open edit sheet overwrite (KNOWN_ISSUES 108; check whether row 25 version check covers it first); late weight or name answer after scan save causes false error; midnight redraw; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version with older values.
-- 25 leftovers: edit failing with 403, 500 or no network dropped with no toast; gym and recipes no version check; label scan drops fibre and treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
+## Open work (row 31 unless noted)
+- Open edit sheet overwrite (KNOWN_ISSUES 108): re-check in round 655, then fix or refute.
+- Late weight or name answer after scan save causes false error.
+- Midnight redraw; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version; PATCH after replay fails drops edit (KNOWN_ISSUES 107).
+- 25: edit failing with 403, 500 or no network dropped with no toast; gym and recipes no version check; label scan drops fibre, treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
 - 21: Retry-After unread; Retry during limit shows same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
 - Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks.
+- Removed: lost confirm reply then edit (fixed round 654, verified).
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
 - 25: scan confirm final 401 not queued; Food tab second refresh loss (needs Isa).
@@ -46,13 +48,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Rounds 604-652: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); create answer version kept; scan confirm returns version (649).
-- Round 650-653: chose lost-reply data loss over display bugs (data loss outranks display bug).
-- Round 653: Jev put the open edit sheet overwrite first (80%). Kept lost confirm reply as pick. Reason: silent loss of a saved edit is data loss. Row 25 added versions and 409, so the sheet overwrite may already be covered; re-check next round, and if still open it is next.
+- Rounds 604-654: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays queued; sign out clears queue; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in); create answer version kept; scan confirm returns version; lost-reply data loss chosen over display bugs.
+- Round 655: open edit sheet re-check first (Jev 93% run). Reason: possible silent data loss.
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts (zsh expands globs). Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message.
 
 ## Next
-Round 653: lost confirm reply then edit. Then re-check open edit sheet overwrite (KNOWN_ISSUES 108) against the row 25 version check. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).
+Round 655: open edit sheet overwrite (KNOWN_ISSUES 108). Then late weight or name answer after scan save. Then midnight redraw. Then property based tests on queue logic (bug hunt method 2).

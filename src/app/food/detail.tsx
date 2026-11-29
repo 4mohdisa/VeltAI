@@ -82,9 +82,9 @@ const MACRO_PRECISION = 10;
 const CHIP_HEIGHT = 34;
 const CHIP_GLYPH = 13;
 
-/** What the sheet's fields hold. NO id: `logMeal` assigns the row's own, and a
+/** What the sheet's fields hold. NO version, and NO id: `logMeal` assigns the row's own, and a
  *  subject id spread into the write would overwrite it. */
-type FoodValues = Omit<DetailItem, 'id'>;
+type FoodValues = Omit<DetailItem, 'id' | 'version'>;
 
 export default function FoodDetailScreen() {
   const { t } = useTranslation();
@@ -359,7 +359,7 @@ export default function FoodDetailScreen() {
       meal={loggedSlot}
       onClose={close}
       onDone={(draft, meal) => {
-        editFoodItem(item.id, review ? { name: draft.name } : draft, meal !== loggedSlot ? meal : undefined);
+        editFoodItem(item.id, review ? { name: draft.name } : draft, meal !== loggedSlot ? meal : undefined, item.version);
         close();
       }}
       // Star equivalent: keep this logged food for one-tap re-adding later.

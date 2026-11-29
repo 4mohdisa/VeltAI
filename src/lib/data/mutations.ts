@@ -295,10 +295,18 @@ const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
 // brings the version it has to carry.
 const savingEdits = new Set<string>();
 
+// A sheet opened before this device's own edit was answered is not out of date.
+const afterOwnEdits = (id: string, version: string): string => {
+  const own = food().ownEdits[id];
+  return own?.replaced.includes(version) ? own.version : version;
+};
+
 const sendHeldEdits = async (id: string) => {
   for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
     try {
-      const { version } = await api.foodLogs.update(id, { ...edit, version: findFoodItem(id)?.item.version });
+      const sent = findFoodItem(id)?.item.version;
+      const { version } = await api.foodLogs.update(id, { ...edit, version: sent });
+      if (sent && version) food().addOwnEdit(id, sent, version);
       food().editFoodItem(id, { version });
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) {
@@ -332,11 +340,13 @@ const saveFoodEdit = async (id: string, changes: FoodLogPatch) => {
   await sendHeldEdits(id).finally(() => savingEdits.delete(id));
 };
 
-/** `slot` moves the row to another meal (V6) — in the same PATCH as the edit. */
-export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: MealSlot) => {
+/** `slot` moves the row to another meal (V6) — in the same PATCH as the edit.
+ *  `openedVersion` is the row's version when the sheet was opened: a refetch since
+ *  may have brought a change the sheet never showed, so the save carries this one. */
+export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: MealSlot, openedVersion?: string) => {
   const itemId = currentMealId(id);
   const changes = logPatchFromItem({ ...patch, slot });
-  food().editFoodItem(itemId, patch);
+  food().editFoodItem(itemId, openedVersion ? { ...patch, version: afterOwnEdits(itemId, openedVersion) } : patch);
   if (slot) food().moveFoodItem(itemId, slot);
   withServerId(pendingMealCreates, itemId, (serverId) => saveFoodEdit(serverId, changes));
   withQueueKey(itemId, (queueKey) => amendQueued(queueKey, changes));

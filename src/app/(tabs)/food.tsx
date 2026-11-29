@@ -173,6 +173,7 @@ function buildSections(meals: StoredMeal[]): MealSection[] {
         carbs: it.carbs,
         fat: it.fat,
         ...(it.fibre != null ? { fibre: it.fibre } : {}),
+        version: it.version,
         pending: it.pending,
         // A pending (unresolved) row renders as 'analyzing'.
         status: it.status ?? (it.pending ? 'analyzing' : undefined),
@@ -379,6 +380,7 @@ export default function FoodLogScreen() {
         carbs: row.carbs,
         fat: row.fat,
         ...(row.fibre != null ? { fibre: row.fibre } : {}),
+        version: row.version,
       },
     });
     router.push('/food/detail');

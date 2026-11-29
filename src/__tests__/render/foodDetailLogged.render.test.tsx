@@ -117,6 +117,14 @@ test('presets come from the row: picking double doubles every value', () => {
   expect(t).toContain('176 g');
 });
 
+test('saving carries the version the sheet was opened with, whatever the row has now', () => {
+  openFoodDetail({ mode: 'logged', item: { ...item, version: '1' }, slot: 'Lunch' });
+  const tree = renderSheet();
+  act(() => useFoodStore.getState().editFoodItem(item.id, { version: '2' }));
+  act(() => buttonWithTitle(tree, 'Save changes')!.props.onPress());
+  expect(useFoodStore.getState().meals[0].items[0].version).toBe('1');
+});
+
 test('switching the meal and pressing the pill moves the row', () => {
   const tree = renderScreen(<FoodDetailScreen />);
   const meal = findAll(tree, (p) => p.value === 'Lunch' && typeof p.onChange === 'function')[0];

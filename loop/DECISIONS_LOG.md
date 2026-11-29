@@ -14231,3 +14231,11 @@
 - 2026-11-30 06:49 Kept the lost confirm reply case over the open edit sheet overwrite, despite Jev ranking the sheet at 80%. Reason: the lost reply case silently drops a user's saved edit (data loss), which outranks a display or overwrite bug (rule from rounds 650 and 651). Row 25 added food versions and 409 on stale PATCH, so the sheet overwrite should now fail with 409 and a toast rather than write. Re-check that in the next round: if the sheet overwrite is still open after the version check, it is the next pick.
 - 2026-11-30 06:49 Round 653 is one task, five steps, one screen kind (food edit replay), within the speed rules.
 - 2026-11-30 06:49 Simulator not run this round (row 23 and soak rows only).
+- 2026-11-30 06:51 Round 654: chose the open edit sheet overwrite re-check (candidate 1), matching Jev's top pick. Reason: it is data loss, and the previous report said the version check may not cover it.
+- 2026-11-30 06:51 Round 654: removed 'lost confirm reply then edit' from the Row 31 list. The previous report fixed it (queue.ts, mutations.ts, scanConfirmLostReplyEdit.test.ts), and the loop files were protected then.
+- 2026-11-30 06:51 Round 654: kept 'PATCH after replay fails with no network or 500 drops the edit' as an open data loss item (KNOWN_ISSUES 107). It is listed under Open work.
+- 2026-11-30 06:51 Round 654: no step asks Isa. The scan model shutdown (1 Dec) remains on Blocked on Isa; nothing in this round needs it.
+- 2026-11-30 06:52 Round 655 takes the open edit sheet re-check first. Reason: possible silent data loss outranks display bugs. Jev ranked the same pick at 93 percent.
+- 2026-11-30 06:52 Removed 'lost reply then edit' from the open work list. It was fixed in round 654 and verified, and the loop files were protected in that round.
+- 2026-11-30 06:52 Rewrote the prompt to five numbered steps, since the last prompt was rejected for having eight.
+- 2026-11-30 06:52 Kept the prompt to one row step with one new test file, under the limits of the time box.
