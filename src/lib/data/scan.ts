@@ -4,7 +4,7 @@
 // mock resolution is the offline experience (capture-first UX keeps working).
 import { api, ApiError, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { deleteFoodItem, deleteServerFood, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, supersedeFoodEdits, trackScanStart } from './mutations';
+import { activePollers, deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
 import { barcodeProductFromApi, SLOTS } from './mappers';
 import { findFoodItem, selectedFoodDate, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
@@ -17,10 +17,6 @@ import { showToast } from '@/components/display/toastStore';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { newQueueKey } from '@/lib/offline/queue';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
-
-// Active status pollers keyed by the LOCAL review-row id, so save/discard can
-// cancel a still-running poll. Pollers also self-terminate on ready/failed/60s.
-const activePollers = new Map<string, () => void>();
 
 // In-flight scan chains. Starting a scan is deliberately fire-and-forget — the
 // capture screen navigates away immediately and the store row is filled in
@@ -84,14 +80,6 @@ export function scanEntryOf(localId: string): ScanEntry {
   return scanEntries.get(localId) ?? 'camera';
 }
 
-function stopPoller(localId: string): void {
-  const stop = activePollers.get(localId);
-  if (stop) {
-    stop();
-    activePollers.delete(localId);
-  }
-}
-
 // The AI estimate captured when a scan lands in 'ready', keyed by local item id.
 // saveScannedItem reads it to send the ORIGINAL side of a /correction (the store
 // row holds the user's CORRECTED name/weight by then). Session-lived; entries are
@@ -145,7 +133,7 @@ async function followPipeline(id: string, started: Promise<ScanPipelineStart>): 
   const { log_id, scan_session_id } = await started;
   if (!findFoodItem(id)) return;
   // Row stays 'analyzing'; remember the session AND the server row id
-  // (serverLogId is what discard deletes), then poll for 'ready'.
+  // (serverLogId is what deleteFoodItem deletes), then poll for 'ready'.
   useFoodStore.getState().updateScannedItem(id, { scanSessionId: scan_session_id, serverLogId: log_id });
   const stop = startScanPoller(
     log_id,
@@ -510,20 +498,16 @@ export function saveScannedItem(itemId: string): void {
  *  signal 6: an outright discard is the strongest negative signal — report it
  *  (best-effort) so capture conditions that produce useless scans get learned.
  *
- *  The server row DIES here too (audit 2026-08-06): the pipeline created a
+ *  The server row DIES here too, in deleteFoodItem (audit 2026-08-06): the pipeline created a
  *  real food_logs row for this scan, and pre-audit nothing deleted it, so the
  *  estimate the user explicitly rejected resurrected as a review card on the
  *  next refresh — and, once 'ready', sat in the log forever. */
 export function discardScannedItem(itemId: string): void {
-  const found = findFoodItem(itemId);
-  const item = found?.item;
-  stopPoller(itemId); // cancel an in-flight poll if discarded mid-analysis
+  const item = findFoodItem(itemId)?.item;
+  deleteFoodItem(itemId);
   scanEstimates.delete(itemId);
   track('scan_discarded', { entry: scanEntryOf(itemId) });
   scanEntries.delete(itemId);
-  if (item?.serverLogId) {
-    deleteServerFood(item.serverLogId, found?.day).catch(warn('discard: server row delete failed'));
-  }
   if (item?.scanSessionId) {
     api.scan
       .correction({
@@ -546,7 +530,6 @@ export function discardScannedItem(itemId: string): void {
       })
       .catch(warn('discard signal failed'));
   }
-  deleteFoodItem(itemId); // a row read from the server has its own id as serverLogId: not deleted twice
 }
 
 /** Send the one-tap accuracy rating for a scan session (best-effort). */

@@ -107,6 +107,14 @@ export const trackScanStart = (localId: string, started: Promise<ScanPipelineSta
   sync(create.then(() => pendingMealCreates.delete(localId)));
 };
 
+/** Active status pollers keyed by the LOCAL review-row id, so a save or a delete can
+ *  cancel a still-running poll. Pollers also end themselves (scanPoller.ts). */
+export const activePollers = new Map<string, () => void>();
+export const stopPoller = (localId: string): void => {
+  activePollers.get(localId)?.();
+  activePollers.delete(localId);
+};
+
 /** True while (or after) a create for this local id is being synced — hydration
  *  keeps these rows since the server list can't include them yet. */
 export const hasPendingCreate = (id: string): boolean => pendingMealCreates.has(id) || pendingSavedCreates.has(id);
@@ -198,19 +206,27 @@ export const showQueuedGymSessions = (): void => {
 
 /** Run `op` against the row's server id: directly for server ids, after the
  *  in-flight create resolves for local ids. Skipped (with a warn) when the
- *  create failed OR was queued — there is no server row to address yet. A queued
- *  food log is changed in the queue instead (withQueueKey). */
-const withServerId = (pending: Map<string, Promise<string | null>>, id: string, op: (serverId: string) => Promise<unknown>) => {
+ *  create failed OR was queued — there is no server row to address yet, other than
+ *  `knownId`, the one a scan was made under. A queued food log is changed in the queue
+ *  instead (withQueueKey). */
+const withServerId = (
+  pending: Map<string, Promise<string | null>>,
+  id: string,
+  op: (serverId: string) => Promise<unknown>,
+  knownId?: string,
+) => {
   const inFlight = pending.get(id);
   if (inFlight) {
     sync(
-      inFlight.then((serverId) => {
+      inFlight.then((landedId) => {
+        const serverId = landedId ?? knownId;
         if (serverId) return op(serverId);
         if (__DEV__) console.warn('[data] create never synced; skipping server op for', id);
       }),
     );
-  } else if (isServerId(id)) {
-    sync(op(id));
+  } else {
+    const serverId = isServerId(id) ? id : knownId;
+    if (serverId) sync(op(serverId));
   }
 };
 
@@ -442,7 +458,7 @@ const sendDelete = async (id: string): Promise<void> => {
 
 /** Delete a server row, once. One that got no answer is queued, and stays out of the
  *  log; one the server refuses comes back on the next refresh. */
-export const deleteServerFood = async (id: string, day?: string): Promise<void> => {
+const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   if (food().deletedIds[id]) return;
   markDeleted(id, true);
   try {
@@ -463,16 +479,22 @@ onReplay(FOOD_DELETE_PATH, (m) => sendDelete((m.body as FoodDelete).id), { indep
 
 export const deleteFoodItem = (id: string) => {
   const itemId = currentMealId(id);
-  const day = findFoodItem(itemId)?.day;
+  const found = findFoodItem(itemId);
+  stopPoller(itemId);
   // Still queued: take the write back, or the next refresh shows it again. Before
   // the row goes, since the row holds the key.
   withQueueKey(itemId, discardQueued);
   sync(discardQueued(itemId));
   food().deleteFoodItem(itemId);
-  withServerId(pendingMealCreates, itemId, (serverId) => {
-    food().deleteFoodItem(serverId); // a refresh may have brought it in before the answer
-    return deleteServerFood(serverId, day);
-  });
+  withServerId(
+    pendingMealCreates,
+    itemId,
+    (serverId) => {
+      food().deleteFoodItem(serverId); // a refresh may have brought it in before the answer
+      return deleteServerFood(serverId, found?.day);
+    },
+    found?.item.serverLogId,
+  );
 };
 
 // --- Saved foods ---

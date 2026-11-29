@@ -14284,3 +14284,8 @@
 - 2026-11-30 07:19 Prompt uses 5 steps to stay under the loop limit.
 - 2026-11-30 07:22 Round 667: kept the checkpoint over Jev's swipe-away pick (83%). Reason: the loop flag requires a full type check and full app Jest before more work, and the last report says full Jest was not run. Swipe-away is next round.
 - 2026-11-30 07:22 Round 667: the checkpoint prompt changes no files and skips Go, which the flag did not ask for.
+- 2026-11-30 07:23 Round 668: checkpoint 667 is green (tsc 0, 384 suites, 2,680 tests), so the checkpoint rule is met and the next round is the swipe-away fix.
+- 2026-11-30 07:23 Swipe-away fix chosen over weekly macros: the server row returns on refresh (data loss and a live poller) ranks above a display bug, same reasoning as rounds 665 and 666.
+- 2026-11-30 07:23 Jev's top pick (run, 94%) matches this choice.
+- 2026-11-30 07:23 Console output blocks from the checkpoint Jest run are not chased now: they are not failures and are parked under 'cleanup'.
+- 2026-11-30 07:23 Scope kept to one fix with 4 numbered steps (within the 5 step limit).
