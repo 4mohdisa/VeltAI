@@ -20,9 +20,9 @@ const MACROS = {
   fibre: { consumed: 0, target: 30 },
 };
 
-const mockRefetch = jest.fn();
+const mockRefetchGym = jest.fn();
 const mockStreak = { current: 0, longest: 0, gymLoggedToday: false, lastGymDate: null as string | null };
-const mockDashboard = { isLoading: false, foodError: null as Error | null, gymError: null as Error | null };
+const mockDashboard = { foodLoading: false, foodError: null as Error | null, gymLoading: false, gymError: null as Error | null };
 
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
@@ -35,7 +35,9 @@ jest.mock('@/lib/data', () => ({
       planReason: null,
     },
     ...mockDashboard,
-    refetch: mockRefetch,
+    refetch: jest.fn(),
+    refetchFood: jest.fn(),
+    refetchGym: mockRefetchGym,
   }),
   useFibreConsumed: () => null,
 }));
@@ -78,14 +80,16 @@ const hasLabel = (tree: ReactTestRenderer, label: string) => findAll(tree, (p) =
 const hasText = (tree: ReactTestRenderer, text: string) => findAll(tree, (p) => p.children === text).length > 0;
 
 beforeEach(() => {
-  mockRefetch.mockClear();
-  mockDashboard.isLoading = false;
+  mockRefetchGym.mockClear();
+  mockDashboard.foodLoading = false;
+  mockDashboard.gymLoading = false;
   mockDashboard.foodError = null;
   mockDashboard.gymError = null;
 });
 
 test('while the first read is loading, the Log gym session action is not rendered', async () => {
-  mockDashboard.isLoading = true;
+  mockDashboard.foodLoading = true;
+  mockDashboard.gymLoading = true;
   const tree = await renderSummary();
 
   expect(hasLabel(tree, 'Log gym session')).toBe(false);
@@ -121,7 +125,7 @@ test('after a failed read, the gym card is replaced by its load-failed notice, a
   act(() => {
     (retry.props.onPress as () => void)();
   });
-  expect(mockRefetch).toHaveBeenCalledTimes(1);
+  expect(mockRefetchGym).toHaveBeenCalledTimes(1);
 });
 
 describe("the logged card shows the length of today's workout, by date", () => {

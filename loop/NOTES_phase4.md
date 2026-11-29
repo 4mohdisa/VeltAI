@@ -1,25 +1,28 @@
-# Lume Loop Notes: Phase 4 (round 598)
+# Lume Loop Notes: Phase 4 (round 600)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
-OWNER_CHECKS_phase4.md holds the list. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; scan model approval; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts still promise a free tier; CLAUDE.md asks for es and fr (update to English only).
+OWNER_CHECKS_phase4.md. Key: migrations 20261130000001 and 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; scan model approval; USDA key; Maestro install; App Store prices; notification storage and consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts promise a free tier; CLAUDE.md asks for es and fr (update to English only).
 
 ## State
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26, 27, 28, 30 (26 and 27 owner check pending).
 PARTIAL: 6b, 9, 20, 31.
 DIFFERENT: 23.
-Round 597: Today matched by date (done, typecheck and 5 files green). Round 598: Summary split error (in progress).
+Round 598: Summary error split (food and gym) done.
+Round 599: prompt rejected (more than one screen).
+Round 600: Summary food and gym own loading and Try again (index.tsx only). Issued.
 
 ## Next
-Round 598: Summary hides gym card when only food fails (split shared error). Then: /gym/session direct open saves without checking today.
-Loop rules: max 5 numbered steps per prompt, up to 3 screens or components of one kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
+Round 601: full Jest checkpoint (last full run round 591).
+Then: /gym/session direct open saves without checking today.
+Loop rules: one screen or component per prompt (after the round 599 rejection). One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
 
 ## Open work
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 20: both scan clients hardcode gemini-2.5-flash (404 live).
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: Summary hides gym card when only food fails (round 598); Summary shares one error (same); gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; open screens do not redraw at midnight; server already_checked_in not tied to a date; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh; /gym/session opened directly saves without checking today; stale label in gym history after midnight; seeded dev 'Today' row has no day.
+- 31: gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; open screens do not redraw at midnight; server already_checked_in not tied to a date; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh; stale 'Today' label in gym history after midnight; seeded dev 'Today' row has no day.
 - Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
 - Translations: same day sheet strings are English only.
 
@@ -47,7 +50,7 @@ Loop rules: max 5 numbered steps per prompt, up to 3 screens or components of on
 - 25 (carried): queued foods survive refresh; deleting queued confirmed scan leaves review card; direct scan saves after row removed; label scan local row lacks fibre, ml as grams; final 401 new log not queued; queue.ts English only.
 
 ## Blocked on Isa (do not retry)
-Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro (sign in needs emailed code). Confirm: scan body limit 24 MB; scan model approval; app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. Live Gemini scan model 404 (launch risk). GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered. Two workouts a day: rule needed (backend accepts). Loop prompt limit: brief says 8 steps, loop enforces 5.
+Migration approvals; integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error wording. Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro (sign in needs emailed code). Confirm: scan body limit 24 MB; scan model approval; app light only. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4. Throttle ruling: chip and Settings share one limit. Live Gemini scan model 404 (launch risk). GET /api/food/logs must return idempotency key; /api/scan/confirm ignores queue key. Row 26: notification storage; AI consent withdrawn vs never answered. Two workouts a day: rule needed (backend accepts).
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
@@ -69,14 +72,10 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Round 574: row 28 closed by time box. Round 577: row 30 closed by time box.
-- Round 586: second workout row id fixed. Round 588: gymLoggedToday reads through currentStreak.
-- Round 589: same-day Finish confirm checks today on open and after each save.
-- Round 590: hydrateGym keeps queued workouts and the logged-today flag.
-- Round 592: workout_logged tracked once, in logGymSession only.
-- Round 594: empty gym session refused before save, en only message.
-- Round 595: save leaving the session open unticks every row. CLAUDE.md conflict parked as owner check.
-- Round 597: Today matched by date, not label. Visible label unchanged.
-- Round 598: Summary split error before /gym/session (visible card bug first).
+- Round 586 to 598: Gym and Summary fixes (see git log).
+- Round 599: prompt rejected for covering more than one screen; rewritten in round 600.
+- Round 600: Summary food and gym loading and Try again only; full Jest moved to round 601.
+- Jev advisory (round 600): run at 0.9 risk, low confidence; chose the smallest safe task.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. No Prettier in the repo. Every prompt must say: work only on loop/phase4, never switch, push or merge.

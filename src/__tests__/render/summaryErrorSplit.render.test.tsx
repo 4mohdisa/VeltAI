@@ -1,6 +1,6 @@
 // Summary (src/app/(tabs)/index.tsx): the food and gym reads fail on their own.
 // A failed food read shows the Macros card's error only; a failed gym read shows
-// the streak's and the gym card's. Mounts the real screen over the real stores and
+// the streak's and the gym card's. Each loads and retries on its own too. Mounts the real screen over the real stores and
 // hydration, with fetch stubbed and the clock fixed.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import type { ReactTestRenderer } from 'react-test-renderer';
@@ -37,6 +37,11 @@ const STREAK = {
   current_streak: 11, longest_streak: 11, total_days: 11, last_gym_date: TODAY, freeze_used: false, last_freeze_date: null,
 };
 
+let fetchMock: jest.Mock;
+const reads = (path: string) => fetchMock.mock.calls.filter(([url]) => url.includes(path)).length;
+/** How often each source was read. Workouts reads /api/gym/sessions too, so the streak counts gym reads. */
+const readCounts = () => ({ food: reads('/api/food/logs'), gym: reads('/api/gym/streak') });
+
 const down = { food: false, gym: false };
 
 const settle = async () => {
@@ -58,6 +63,13 @@ async function renderSummary() {
 
 const hasText = (tree: ReactTestRenderer, text: string) => findAll(tree, (p) => p.children === text).length > 0;
 const hasStreak = (tree: ReactTestRenderer) => hasText(tree, en.dashboard.dayStreak_other.replace('{{count}}', '11'));
+const isMacrosSkeleton = (p: Record<string, unknown>) => p.width === '100%' && p.height === 168;
+const macrosLoading = (tree: ReactTestRenderer) => findAll(tree, isMacrosSkeleton).length > 0;
+const tryAgain = (tree: ReactTestRenderer, message: string) => {
+  const [notice] = findAll(tree, (p) => p.message === message);
+  const retry = notice.find((n) => n.props.accessibilityLabel === en.common.tryAgain && typeof n.props.onPress === 'function');
+  act(() => (retry.props.onPress as () => void)());
+};
 const gymCard = (tree: ReactTestRenderer) =>
   findAll(tree, (p) => typeof p.onLog === 'function').map((n) => ({ logged: n.props.logged, durationMin: n.props.durationMin }))[0];
 const proteinEaten = (tree: ReactTestRenderer) => {
@@ -81,12 +93,13 @@ beforeEach(() => {
   useGymStore.getState().reset();
   useFoodStore.getState().reset();
   Object.assign(down, { food: false, gym: false });
-  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) => {
+  fetchMock = jest.fn((url: string) => {
     if (url.includes('/api/food/logs')) return down.food ? failed() : json([FOOD_LOG]);
     if (url.includes('/api/gym/streak')) return down.gym ? failed() : json(STREAK);
     if (url.includes('/api/gym/sessions')) return down.gym ? failed() : json([SESSION]);
     return json([]);
   });
+  (globalThis as unknown as { fetch: unknown }).fetch = fetchMock;
 });
 afterEach(() => jest.useRealTimers());
 
@@ -127,4 +140,54 @@ test('both fail: each says so', async () => {
   expect(hasText(tree, en.nutrition.macrosLoadFailed)).toBe(true);
   expect(hasText(tree, en.gym.loadFailed)).toBe(true);
   expect(gymCard(tree)).toBeUndefined();
+});
+
+test('food is slow: the gym card and the streak show while the macros still load', async () => {
+  let answer: () => void = () => undefined;
+  const online = fetchMock.getMockImplementation();
+  fetchMock.mockImplementation((url: string) =>
+    url.includes('/api/food/logs') ? new Promise((resolve) => (answer = () => resolve(json([FOOD_LOG])))) : online?.(url),
+  );
+  const tree = await renderSummary();
+  expectGymShown(tree);
+  expect(macrosLoading(tree)).toBe(true);
+  expect(proteinEaten(tree)).toBeUndefined();
+
+  answer();
+  await settle();
+  expect(macrosLoading(tree)).toBe(false);
+  expectFoodShown(tree);
+});
+
+test('Try again on the macros reads food only, and the gym card stays', async () => {
+  down.food = true;
+  const tree = await renderSummary();
+  const before = readCounts();
+  down.food = false;
+  tryAgain(tree, en.nutrition.macrosLoadFailed);
+  expect(macrosLoading(tree)).toBe(true);
+  expectGymShown(tree);
+
+  await settle();
+  expect(readCounts()).toEqual({ food: before.food + 1, gym: before.gym });
+  expectGymShown(tree);
+  expectFoodShown(tree);
+});
+
+test.each([
+  ['the gym card', en.gym.loadFailed],
+  ['the streak', en.dashboard.streakLoadError],
+])('Try again on %s reads gym only, and the macros stay', async (_where, message) => {
+  down.gym = true;
+  const tree = await renderSummary();
+  const before = readCounts();
+  down.gym = false;
+  tryAgain(tree, message);
+  expect(macrosLoading(tree)).toBe(false);
+  expectFoodShown(tree);
+
+  await settle();
+  expect(readCounts()).toEqual({ food: before.food, gym: before.gym + 1 });
+  expectGymShown(tree);
+  expectFoodShown(tree);
 });

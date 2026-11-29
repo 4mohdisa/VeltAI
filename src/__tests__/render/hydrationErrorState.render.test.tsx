@@ -56,14 +56,16 @@ beforeEach(() => {
   useFoodStore.getState().reset();
 });
 
-const withError = (read: ReturnType<typeof useDashboard>, key: 'foodError' | 'gymError'): State => ({ ...read, error: read[key] });
+type Dashboard = ReturnType<typeof useDashboard>;
+const foodRead = (d: Dashboard): State => ({ isLoading: d.foodLoading, error: d.foodError, refetch: d.refetchFood });
+const gymRead = (d: Dashboard): State => ({ isLoading: d.gymLoading, error: d.gymError, refetch: d.refetchGym });
 
 describe('a failed read surfaces an error, on every caller', () => {
   test.each([
     ['useGym', () => useGym()],
     ['useFoodLog', () => useFoodLog()],
-    ['useDashboard (food)', () => withError(useDashboard(), 'foodError')],
-    ['useDashboard (gym)', () => withError(useDashboard(), 'gymError')],
+    ['useDashboard (food)', () => foodRead(useDashboard())],
+    ['useDashboard (gym)', () => gymRead(useDashboard())],
   ])('%s reports the failure instead of swallowing it', async (_name, useHook) => {
     offline();
     const seen = capture(useHook as () => { isLoading: boolean; error: Error | null; refetch: () => void });

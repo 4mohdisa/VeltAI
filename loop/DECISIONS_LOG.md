@@ -14010,3 +14010,16 @@
 - 2026-11-30 05:28 Round 598: chose the Summary split error because it is a visible card bug that hides good data; /gym/session needs a larger change in the save path.
 - 2026-11-30 05:28 Round 598: kept the prompt to 5 steps because the loop rejects 6 (carried from round 597).
 - 2026-11-30 05:28 Round 598: the Jev next action (run) agrees with this choice; no override.
+- 2026-11-30 05:30 Chose candidate 1 over Jev's ranking? No: it matches Jev's top pick (85%). Reason: it is the one allowed follow-up round for the task flagged in the loop note, and it fixes a visible bug.
+- 2026-11-30 05:30 Folded the full app Jest checkpoint into this round, because the loop flag said tests were not run and full Jest was last run in round 591.
+- 2026-11-30 05:30 Kept the follow-up within one round for this flagged task. Next round moves to /gym/session direct open regardless of the result, unless the report is flagged again.
+- 2026-11-30 05:30 Round 599 is a fix round, not a closing check, so it does not break the no two closing check rounds rule.
+- 2026-11-30 05:31 Round 599 prompt was rejected for covering more than one screen, so round 600 rewrites it as the Summary screen only (index.tsx plus useDashboard).
+- 2026-11-30 05:31 Full Jest moved out of this round to a checkpoint round, so the prompt stays on one screen.
+- 2026-11-30 05:31 Chose candidate 1, the top Jev pick (run 100%), because it finishes the open Summary task that was flagged and rejected.
+- 2026-11-30 05:31 Snapshot changes are reported, never updated, to keep the no-update rule.
+- 2026-11-30 05:31 Chose the Summary split: the 598 error split is done per notes; this round covers the loading and Try again part that the last report left open.
+- 2026-11-30 05:31 Kept to one screen (index.tsx) because round 599 was rejected for covering more than one screen.
+- 2026-11-30 05:31 Full Jest stays at round 601 as planned, so this round runs only changed and related tests.
+- 2026-11-30 05:31 Jev says run with 0.9 risk on a 0 to 2 scale at low confidence (0.38), so I chose the smallest safe task instead of a broader one.
+- 2026-11-30 05:31 Treated the report's contradictory NEXT line as stale, because its DONE section already shows the error split.

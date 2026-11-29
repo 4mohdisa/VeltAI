@@ -73,15 +73,16 @@ test("the store takes the server's streak, so Summary stops showing its seed", a
   expect(useGymStore.getState().streak.current).not.toBe(seeded);
 });
 
-test('isLoading is true until the reads settle, and false after', async () => {
-  let seen: boolean[] = [];
+test('each read is loading until it settles, and not after', async () => {
+  let seen: boolean[][] = [];
   function Watch() {
-    seen.push(useDashboard().isLoading);
+    const { foodLoading, gymLoading } = useDashboard();
+    seen.push([foodLoading, gymLoading]);
     return null;
   }
   seen = [];
   renderScreen(<Watch />);
-  expect(seen[0]).toBe(true); // first paint: nothing true to show yet
+  expect(seen[0]).toEqual([true, true]); // first paint: nothing true to show yet
   await settle();
-  expect(seen[seen.length - 1]).toBe(false);
+  expect(seen[seen.length - 1]).toEqual([false, false]);
 });

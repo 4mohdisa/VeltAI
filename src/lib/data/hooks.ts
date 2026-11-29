@@ -637,11 +637,12 @@ const planReasonForBuild = () => (isDevBuild() ? mockPlanReason : null);
  * fetch was pull-to-refresh. So a cold launch that stayed on Summary showed the
  * SEEDED streak and macros as though they were current, forever (13 days in dev,
  * 0 in a release build). It now hydrates on its own mount, like every other tab,
- * and `isLoading` is true until those reads actually settle so the screen can say
+ * and each read's loading flag is true until it actually settles so the screen can say
  * "loading" instead of showing a seed as fact.
  *
  * The food read is the macros and the gym read is the streak and the gym card, so
- * each reports its own error: one failing says nothing about the other. The profile
+ * each loads, fails and retries on its own: one says nothing about the other. `refetch`
+ * reads everything, for pull-to-refresh. The profile
  * read's error is deliberately unused: the avatar already falls back to a glyph
  * when there is no name, which is honest on its own.
  *
@@ -663,9 +664,12 @@ export function useDashboard() {
   }, [refetchFood, refetchGym, refetchProfile]);
   return {
     data: { profile, streak, macros, plan: planForBuild(), planReason: planReasonForBuild() },
-    isLoading: foodLoading || gymLoading,
+    foodLoading,
     foodError,
+    refetchFood,
+    gymLoading,
     gymError,
+    refetchGym,
     refetch,
   };
 }

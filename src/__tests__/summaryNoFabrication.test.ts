@@ -77,8 +77,9 @@ test('a seeded value is never shown as current while the read is in flight', () 
   // store still holds the seed (13 days in dev, 0 in release), so the streak and
   // the macro rows must show a loading state rather than that seed.
   const s = code(src(SUMMARY));
-  expect(s).toContain('isLoading: dashLoading');
-  expect(s).toMatch(/dashLoading \? \(/);
+  expect(s).toMatch(/gymLoading \? \(/);
+  expect(s).toMatch(/foodLoading \? \(/);
+  expect(s).toMatch(/gymLoading \? null/);
   expect(s).toContain('MACRO_ROWS_H');
 
   // And the loading state must be backed by a real fetch, not the old cosmetic
