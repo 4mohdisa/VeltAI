@@ -4,7 +4,7 @@
 // mock resolution is the offline experience (capture-first UX keeps working).
 import { api, ApiError, type FoodLog } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH } from './mutations';
+import { deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, supersedeFoodEdits } from './mutations';
 import { barcodeProductFromApi, isServerId, SLOTS } from './mappers';
 import { findFoodItem, selectedFoodDate, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
@@ -493,6 +493,7 @@ export function saveScannedItem(itemId: string): void {
   const queueKey = newQueueKey();
   // The confirm rewrites the server row, so its version no longer holds. The answer
   // brings the new one (queueMealCreate).
+  supersedeFoodEdits(itemId);
   useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed', queueKey, version: undefined });
   track('scan_confirmed', { entry: scanEntryOf(itemId) });
   recordFeatureUse('photo_scan');

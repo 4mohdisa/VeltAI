@@ -14239,3 +14239,11 @@
 - 2026-11-30 06:52 Removed 'lost reply then edit' from the open work list. It was fixed in round 654 and verified, and the loop files were protected in that round.
 - 2026-11-30 06:52 Rewrote the prompt to five numbered steps, since the last prompt was rejected for having eight.
 - 2026-11-30 06:52 Kept the prompt to one row step with one new test file, under the limits of the time box.
+- 2026-11-30 06:55 Round 656: take the late scan answer fix first, as the last report's NEXT item. Reason: it can show a false save error for a successful write, which is a user facing data trust bug.
+- 2026-11-30 06:55 Round 656: Jev 98% run agreed; no stop. Exit rule not met (Row 31 needs 10 clean rounds).
+- 2026-11-30 06:55 Round 656: scan model shutdown on 1 Dec stays on Blocked on Isa (order in OWNER_CHECKS_phase4.md). Not retried.
+- 2026-11-30 06:55 Rejected prompt had 6 steps; rewrote to 5 numbered steps and kept the task the same (late scan answer fix, round 656).
+- 2026-11-30 06:55 Chose the late scan answer first because it causes a false error on a successful save (data trust), as decided in round 656.
+- 2026-11-30 06:55 Kept the Row 31 bug hunt order: late scan answer, then midnight redraw, then property based queue tests.
+- 2026-11-30 06:55 Simulator not run; row 23 holds the simulator flows per Isa's override 7.
+- 2026-11-30 06:55 Jev suggested run at 95%; agreed, no concrete reason to differ.

@@ -292,8 +292,9 @@ const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
   useFoodStore.setState((s) => ({ heldEdits: { ...s.heldEdits, [id]: edit } }));
 
 // Rows with a PATCH on the wire. An edit made meanwhile waits for its answer, which
-// brings the version it has to carry.
-const savingEdits = new Set<string>();
+// brings the version it has to carry. A run no longer here was superseded
+// (supersedeFoodEdits), so its answer is ignored.
+const savingEdits = new Map<string, symbol>();
 
 // A sheet opened before this device's own edit was answered is not out of date.
 const afterOwnEdits = (id: string, version: string): string => {
@@ -301,14 +302,17 @@ const afterOwnEdits = (id: string, version: string): string => {
   return own?.replaced.includes(version) ? own.version : version;
 };
 
-const sendHeldEdits = async (id: string) => {
+const sendHeldEdits = async (id: string, run: symbol) => {
+  const superseded = () => savingEdits.get(id) !== run;
   for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
     try {
       const sent = findFoodItem(id)?.item.version;
       const { version } = await api.foodLogs.update(id, { ...edit, version: sent });
+      if (superseded()) return;
       if (sent && version) food().addOwnEdit(id, sent, version);
       food().editFoodItem(id, { version });
     } catch (e) {
+      if (superseded()) return;
       if (e instanceof ApiError && e.status === 409) {
         const row = findFoodItem(id);
         if (!row) return;
@@ -336,8 +340,18 @@ const sendHeldEdits = async (id: string) => {
 const saveFoodEdit = async (id: string, changes: FoodLogPatch) => {
   holdEdit(id, { ...heldEdit(id), ...changes });
   if (savingEdits.has(id)) return;
-  savingEdits.add(id);
-  await sendHeldEdits(id).finally(() => savingEdits.delete(id));
+  const run = Symbol(id);
+  savingEdits.set(id, run);
+  await sendHeldEdits(id, run).finally(() => {
+    if (savingEdits.get(id) === run) savingEdits.delete(id);
+  });
+};
+
+/** A write that carries the whole row replaces the edits made before it: drop the
+ *  held ones, and ignore a late answer, whose version or refusal is out of date. */
+export const supersedeFoodEdits = (id: string): void => {
+  savingEdits.delete(id);
+  holdEdit(id, undefined);
 };
 
 /** `slot` moves the row to another meal (V6) — in the same PATCH as the edit.
