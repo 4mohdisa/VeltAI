@@ -30,13 +30,15 @@ const sync = (p: Promise<unknown>) =>
   });
 
 // After a successful create, swap the optimistic local id for the server row id
-// so later edits/deletes address the real row. A screen opened before the swap
+// so later edits/deletes address the real row, and keep the version it answered
+// with, if any, for the first edit to carry. A screen opened before the swap
 // still holds the local id, so it is remembered for editFoodItem/deleteFoodItem.
 const landedMealIds = new Map<string, string>();
 const currentMealId = (id: string) => landedMealIds.get(id) ?? id;
-export const swapMealItemId = (localId: string, serverId: string) => {
-  landedMealIds.set(localId, serverId);
-  food().replaceItemId(localId, serverId);
+export type CreatedMeal = { id: string; version?: string };
+export const swapMealItemId = (localId: string, { id, version }: CreatedMeal) => {
+  landedMealIds.set(localId, id);
+  food().replaceItemId(localId, id, version);
 };
 
 const swapSavedId = (localId: string, serverId: string) =>
@@ -83,13 +85,13 @@ const trackCreate = (pending: Map<string, Promise<string | null>>, localId: stri
  *  never propagates to the caller.
  *  A null row means "queued for replay" (see queueMealCreate): the local id stands until
  *  the flush lands, and hydration keeps the row because hasPendingCreate is true. */
-const registerMealCreate = (localId: string, create: Promise<{ id: string } | null>) =>
+const registerMealCreate = (localId: string, create: Promise<CreatedMeal | null>) =>
   trackCreate(
     pendingMealCreates,
     localId,
     create.then((row) => {
       if (!row?.id) return null;
-      swapMealItemId(localId, row.id);
+      swapMealItemId(localId, row);
       return row.id;
     }),
   );
@@ -229,7 +231,7 @@ export const queueMealCreate = (
 ) =>
   registerMealCreate(
     id,
-    runOrQueue<{ id: string }>(path, body, (row) => swapMealItemId(id, row.id), queueKey, onExpired),
+    runOrQueue<CreatedMeal>(path, body, (row) => swapMealItemId(id, row), queueKey, onExpired),
   );
 
 export const logMeal = (
@@ -266,18 +268,18 @@ export async function saveFoodLog(
   item: NewFoodItem,
   body: FoodLogInput & { date: string },
   { onExpired }: { onExpired?: () => void } = {},
-): Promise<{ id: string } | null> {
+): Promise<CreatedMeal | null> {
   const queueKey = newQueueKey();
   let localId: string | undefined;
-  const row = await runOrQueue<{ id: string }>(
+  const row = await runOrQueue<CreatedMeal>(
     FOOD_LOGS_PATH,
     body,
-    (landed) => localId && swapMealItemId(localId, landed.id),
+    (landed) => localId && swapMealItemId(localId, landed),
     queueKey,
     onExpired,
   );
   localId = food().logMeal(slot, { ...item, queueKey }, 'manual', false, body.date);
-  if (row?.id) swapMealItemId(localId, row.id);
+  if (row?.id) swapMealItemId(localId, row);
   return row;
 }
 

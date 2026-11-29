@@ -31,6 +31,7 @@ import {
   showQueuedGymSessions,
   swapMealItemId,
   unsyncedGymSessionCreates,
+  type CreatedMeal,
 } from './mutations';
 import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
@@ -179,7 +180,7 @@ function showQueued(day: string): string[] {
   if (missing.length > 0) {
     const rows = missing.map(logFromQueued);
     useFoodStore.getState().setDayMeals(day, addItems(meals, mealsFromLogs(rows)));
-    missing.forEach((m, i) => whenLanded<{ id: string }>(m, (row) => swapMealItemId(rows[i].id, row.id)));
+    missing.forEach((m, i) => whenLanded<CreatedMeal>(m, (row) => swapMealItemId(rows[i].id, row)));
   }
   return queued.map((m) => m.idempotencyKey);
 }

@@ -14209,3 +14209,7 @@
 - 2026-11-30 06:40 Round 646: prompt cut to 5 numbered steps because the loop rejected the 6 step prompt. The brief's 8 step limit is not what the loop accepts, so 5 is the cap.
 - 2026-11-30 06:40 Round 646: the 404 path reuses the Row 25 shared helper and one toast; no new es or fr strings.
 - 2026-11-30 06:40 Round 646: the Food tab second refresh loss and unsent saves after expiry stay parked for Isa; not touched this round.
+- 2026-11-30 06:43 Round 647: picked the new-row version fix over the midnight redraw, because it is the report's NEXT and it closes the first half of the unversioned-row risk, which can overwrite newer data.
+- 2026-11-30 06:43 Round 647: one follow-up allowed per flagged task; the 404 fix round 646 report had no flag, so it counts as clean.
+- 2026-11-30 06:43 Round 647: no stop. Exit rule for row 31 (10 clean rounds) is not met; Jev stop signal (5%) is advisory only.
+- 2026-11-30 06:43 Round 647: Gemini scan model deadline (1 Dec) stays on Blocked on Isa; no prompt touches it.

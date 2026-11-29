@@ -217,9 +217,10 @@ type FoodState = {
   moveFoodItem: (itemId: string, slot: MealSlot) => void;
   /** Drop a row, and any edit of it still held. */
   deleteFoodItem: (itemId: string) => void;
-  /** A create landed: give the row its server id, on whatever day holds it. If
+  /** A create landed: give the row its server id, and version when the answer
+   *  has one, on whatever day holds it. If
    *  a refresh already brought the server's row in, that one stays. */
-  replaceItemId: (itemId: string, serverId: string) => void;
+  replaceItemId: (itemId: string, serverId: string, version?: string) => void;
   resolvePending: (itemId: string, item: NewFoodItem) => void;
 
   // --- scan review lifecycle ---
@@ -421,14 +422,19 @@ export const useFoodStore = create<FoodState>((set) => {
         heldEdits: { ...s.heldEdits, [itemId]: undefined },
       })),
 
-    replaceItemId: (itemId, serverId) =>
+    replaceItemId: (itemId, serverId, version) =>
       set((s) =>
         commit(
           s,
           mapDayWithItem(s.byDate, itemId, (meals) =>
             itemId !== serverId && meals.some((m) => m.items.some((it) => it.id === serverId))
               ? withoutItem(meals, itemId)
-              : meals.map((m) => ({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, id: serverId } : it)) })),
+              : meals.map((m) => ({
+                  ...m,
+                  items: m.items.map((it) =>
+                    it.id === itemId ? { ...it, id: serverId, ...(version ? { version } : {}) } : it,
+                  ),
+                })),
           ),
         ),
       ),

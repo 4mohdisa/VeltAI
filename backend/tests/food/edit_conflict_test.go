@@ -6,6 +6,7 @@ package foodtests
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
@@ -155,6 +156,47 @@ func TestPatchDeletedLog(t *testing.T) {
 				if err != nil || len(logs) != 0 {
 					t.Fatalf("logs of %s = %+v, %v, want none", user, logs, err)
 				}
+			}
+		})
+	}
+}
+
+func TestPatchCreatedLogVersion(t *testing.T) {
+	user := fmt.Sprintf("edit_created_%d", os.Getpid())
+	var store food.Store = &fakeStore{}
+	if os.Getenv("LUME_TEST_DATABASE_URL") != "" {
+		pg, pool := daysPGStore(t)
+		seedOwner(t, pool, user)
+		store = pg
+	}
+	mux := newMux(store, nil)
+
+	rec := do(t, mux, http.MethodPost, "/api/food/logs", user, map[string]any{
+		"date": "2026-11-30", "meal_type": "lunch", "food_name": "Oats", "quantity": 80, "calories": 200,
+	})
+	var created struct{ Data food.Log }
+	if err := json.Unmarshal(rec.Body.Bytes(), &created); err != nil || rec.Code != http.StatusCreated || created.Data.Version == "" {
+		t.Fatalf("POST = %d %s (%v), want 201 with a version", rec.Code, rec.Body.String(), err)
+	}
+
+	cases := []struct {
+		name     string
+		calories float64
+		want     int
+	}{
+		{"the version the create answered with", 300, http.StatusOK},
+		{"the same version once it is older", 400, http.StatusConflict},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			rec := do(t, mux, http.MethodPatch, "/api/food/logs/"+created.Data.ID, user,
+				map[string]any{"version": created.Data.Version, "calories": c.calories})
+			if rec.Code != c.want {
+				t.Fatalf("PATCH = %d, want %d (body %s)", rec.Code, c.want, rec.Body.String())
+			}
+			after, err := store.GetLog(context.Background(), created.Data.ID)
+			if err != nil || after.Calories != 300 {
+				t.Fatalf("row after the edit = %+v, %v, want 300 calories", after, err)
 			}
 		})
 	}

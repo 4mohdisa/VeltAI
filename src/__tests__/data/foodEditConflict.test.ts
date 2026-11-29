@@ -6,14 +6,15 @@ import { useToastStore } from '@/components/display/toastStore';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
-import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
+import { deleteFoodItem, editFoodItem, logMeal, saveFoodLog } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import en from '@/lib/i18n/locales/en.json';
-import { __resetForTests, flush, pendingCount } from '@/lib/offline/queue';
+import { __resetForTests, __resetMemoryForTests, flush, pendingCount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
 
+const OATS = { name: 'Oats', quantityG: 80, calories: 200, protein: 10, carbs: 30, fat: 4 };
 const DAY = '2026-11-30';
 const ID = '11111111-1111-4111-8111-111111111111';
 
@@ -24,6 +25,14 @@ const items = () => meals().flatMap((m) => m.items);
 const toast = () => useToastStore.getState().current;
 /** Another device saves protein 20. */
 const editElsewhere = () => Object.assign(server.rows[0], { protein: 20, version: '2' });
+
+/** The next request is a create, answered with this row. */
+const createAnswers = (row: { id: string; version?: string; calories?: number }) =>
+  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
+    ok: true,
+    status: 201,
+    json: async () => ({ data: row, error: null }),
+  }));
 
 beforeEach(async () => {
   await __resetForTests();
@@ -146,6 +155,78 @@ test('a food deleted before the conflict arrives stays deleted, with no toast', 
   expect(toast()).toBeNull();
 });
 
+describe('the first edit of a new food carries the version its create answered with', () => {
+  const log = () => void logMeal('Lunch', OATS, 'manual', false, DAY);
+  const logOffline = async () => {
+    server.mode = 'down';
+    log();
+    await settle();
+  };
+  const land = async () => {
+    createAnswers({ id: ID, version: '1' });
+    server.mode = 'ok';
+    await flush();
+  };
+  beforeEach(() => useFoodStore.getState().reset());
+
+  test.each<[string, () => Promise<unknown>]>([
+    [
+      'a log',
+      async () => {
+        createAnswers({ id: ID, version: '1' });
+        log();
+        await settle();
+      },
+    ],
+    [
+      'a quick add or label scan',
+      () => {
+        createAnswers({ id: ID, version: '1' });
+        return saveFoodLog('Lunch', OATS, { date: DAY, food_name: 'Oats', calories: 200 });
+      },
+    ],
+    [
+      'a queued log',
+      async () => {
+        await logOffline();
+        await land();
+      },
+    ],
+    [
+      'a queued log after a restart',
+      async () => {
+        await logOffline();
+        useFoodStore.getState().reset();
+        __resetMemoryForTests();
+        const { rows } = server;
+        server.rows = [];
+        await hydrateFoodLog(DAY);
+        server.rows = rows;
+        await land();
+      },
+    ],
+  ])('%s', async (_case, save) => {
+    await save();
+    expect(items()).toEqual([expect.objectContaining({ id: ID, version: '1' })]);
+    editElsewhere();
+    editFoodItem(ID, { calories: 300 });
+    await settle();
+
+    expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+    expect(server.rows[0]).toMatchObject({ calories: 200, protein: 20 });
+    expect(toast()).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+  });
+
+  test('an edit made before the create answers waits for it', async () => {
+    createAnswers({ id: ID, version: '1' });
+    const localId = logMeal('Lunch', OATS, 'manual', false, DAY);
+    editFoodItem(localId, { calories: 300 });
+    await settle();
+    expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+    expect(server.rows[0]).toMatchObject({ calories: 300 });
+  });
+});
+
 describe('a food deleted on the server', () => {
   const patches = () => server.patches.length;
   const expectGone = () => {
@@ -208,18 +289,14 @@ describe('a food deleted on the server', () => {
   test('an edit of a queued log drops its row when the food is gone once it lands', async () => {
     useFoodStore.getState().reset();
     server.mode = 'down';
-    const id = logMeal('Lunch', { name: 'Oats', quantityG: 80, calories: 200, protein: 10, carbs: 30, fat: 4 }, 'manual', false, DAY);
+    const id = logMeal('Lunch', OATS, 'manual', false, DAY);
     await settle();
     editFoodItem(id, { calories: 300 });
     await settle();
     expect(pendingCount()).toBe(1);
 
     // The replay answers with the row an earlier attempt stored, without the edit.
-    (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
-      ok: true,
-      status: 201,
-      json: async () => ({ data: { id: ID, calories: 200 }, error: null }),
-    }));
+    createAnswers({ id: ID, calories: 200 });
     server.mode = 'ok';
     await flush();
     await settle();
