@@ -33,7 +33,7 @@ let mockReads: Reads;
 
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
-  useDashboard: () => ({ ...mockReads.dashboard, refetch: jest.fn() }),
+  useDashboard: () => ({ ...mockReads.dashboard, refetch: jest.fn(), refetchFood: jest.fn(), refetchGym: jest.fn() }),
   useFibreConsumed: () => mockReads.fibre,
   useServerEntitlement: () => null,
 }));

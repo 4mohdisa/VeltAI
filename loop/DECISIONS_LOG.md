@@ -14023,3 +14023,12 @@
 - 2026-11-30 05:31 Full Jest stays at round 601 as planned, so this round runs only changed and related tests.
 - 2026-11-30 05:31 Jev says run with 0.9 risk on a 0 to 2 scale at low confidence (0.38), so I chose the smallest safe task instead of a broader one.
 - 2026-11-30 05:31 Treated the report's contradictory NEXT line as stale, because its DONE section already shows the error split.
+- 2026-11-30 05:33 Chose the one-line mock fix as the one allowed follow-up round for the partly-done flag (round 600 report).
+- 2026-11-30 05:33 Full Jest checkpoint moved to round 602, after the follow-up is clean, because a checkpoint round cannot follow a closing check.
+- 2026-11-30 05:33 Act warning fix parked: it is not the flagged task and would be a second follow-up.
+- 2026-11-30 05:33 Snapshot must not be updated if it still differs: the report says the existing snapshot should pass unchanged.
+- 2026-11-30 05:33 Round 602 is the full Jest and tsc checkpoint, as the notes planned; the summaryVisual mock is checked in the same round so it is not a second closing check on the same task.
+- 2026-11-30 05:33 Loop note says the prompt limit is 5 numbered steps; this prompt has 5 steps, so the override of 8 steps is not used.
+- 2026-11-30 05:33 Snapshots are never updated. If the summaryVisual snapshot still differs, it is reported and parked, not regenerated.
+- 2026-11-30 05:33 The act warnings at summaryGymStatus.loading.render.test.tsx:139 stay parked under the time box rule.
+- 2026-11-30 05:33 Jev advisory ignored on the next action: it agrees with running the checkpoint and tsc first.
