@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 627)
+# Lume Loop Notes: Phase 4 (round 628)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps. Every prompt must name the loop/phase4 branch.
 
 ## Isa checks (not blocking)
@@ -10,7 +10,7 @@ Deploy backend before app (feature_rated and food version field).
 ## State
 BUILT: 35 of 39 rows. Owner check pending: 20, 26, 27.
 PARTIAL: 9 (blocked on copy), 23 (Maestro and sign in), 31 (soak).
-DIFFERENT: 30 (docs). Round 627 does step 1 (KNOWN_ISSUES, count line).
+DIFFERENT: 30 (docs). Round 628: step 2 (route list vs Go routes, food log version and 409).
 
 ## Blocked on Isa (do not retry)
 - Unsent meals and workouts after expired session: keep or clear across accounts.
@@ -26,14 +26,14 @@ DIFFERENT: 30 (docs). Round 627 does step 1 (KNOWN_ISSUES, count line).
 ## Open work
 - 14a parked: Ask me switch, don't ask again, npm run feedback. HealthKit not wired (device steps).
 - 22 parked: coverage report, state matrix, parity extension, accessibility.
-- 25 parked: queue synced-food edits offline; held edits lost on restart; rows without version; open sheet overwritten by refetch; 409 after server delete; gym sessions and recipes no version check; in-flight POST after delete; queued toasts say back online on expired session; deleting a queued confirmed scan leaves server review card; direct scan removed mid run still saves; pipeline scan past day sends today; label scan drops fibre, treats ml as g; new Food log with final 401 lost (all five go to KNOWN_ISSUES in round 627).
+- 25 parked (all in KNOWN_ISSUES): queue synced-food edits offline; held edits lost on restart; rows without version; open sheet overwritten by refetch; 409 after server delete; gym sessions and recipes no version check; in-flight POST after delete; queued toasts say back online on expired session; deleting a queued confirmed scan leaves server review card; direct scan removed mid run still saves; pipeline scan past day sends today; label scan drops fibre in the row until refresh, treats ml as g; new Food log with final 401 lost.
 - 31: successful refresh no replay; yesterday's refused queued workout stays in streak; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; effort not stored in queue; lost reply can show workout twice; rebuild queued gym rows after restart.
 - Other: act warnings at summaryGymStatus.loading.render.test.tsx:139; pull to refresh disables gym button; worker exit warning intermittent; same-day sheet strings English only; queue.ts console.warn English; secrets scanner misses some keys and skips unreadable files; stale free scan comments in label-scan.tsx and scanSeam.test.ts.
 - handleUpgradeRequired ignores RevenueCat paywall result (row 6b).
 
 ## Parked (fix only in its row)
 - 21: search 200 with no results when both sources fail; 429 generic error; OFF values not range checked.
-- 20: null or {} Gemini output accepted; Claude legacy model; AI_COSTS.md and CONFIG.md limit 40 vs code 20.
+- 20: null or {} Gemini output accepted; Claude legacy model; AI_COSTS.md and CONFIG.md limit 40 vs code 20 (fits row 30).
 - 8: win back copy; cancelled plan opens winback; refunded plans show paywall.
 - 7: trial copy; Restore during purchase; Subscribe during restore.
 - 9: usage sentence; Apple signature unchecked (flag off).
@@ -75,5 +75,5 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 604: Save anyway kept as a confirm. Round 606: scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves.
 - Round 610: 401 first save kept in queue; sign out clears queue. Round 613-614: queueExpired option, off by default; 400, 403, 422 not queued.
 - Round 615: feature_rated shipped (names and rating only, opt-in). Round 620: 14a BUILT by time box. Round 621: 6b BUILT.
-- Round 625: status reconciled against PHASE4_ROWS.md.
-- Round 626: Row 30 step 1 chosen. Round 627: prompt rewritten after loop rejected it for not naming loop/phase4; Row 30 step 1 is docs only (KNOWN_ISSUES five Row 25 items, count line 35 of 39).
+- Round 625: status reconciled against PHASE4_ROWS.md. Round 627: Row 30 step 1 done (KNOWN_ISSUES Row 25 items, count 35 of 39).
+- Round 628: kept Jev's pick (Row 30 step 2). Flag was about Jest not run on a docs-only change; tsc gave 0 errors in round 627, so one follow-up is enough (override 6).

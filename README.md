@@ -71,9 +71,20 @@ Site: `cd web && npm run build` produces a static `web/out/` folder.
 | Every env var and dashboard step | [CONFIG.md](CONFIG.md) |
 | Current state, open issues, what's left to launch | [STATUS.md](STATUS.md) |
 | The constraints you could accidentally break | [DECISIONS.md](DECISIONS.md) |
+| Every API route and its auth rule | [ROUTE_COVERAGE.md](ROUTE_COVERAGE.md) |
 | How to work in this repo | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Reporting a vulnerability | [SECURITY.md](SECURITY.md) |
 
 All API routes live under `/api`, require `Authorization: Bearer <Clerk JWT>`
-(webhooks and the OAuth callback excepted — those are signature- and
-state-verified), and respond with the envelope `{ "data": ..., "error": null }`.
+(webhooks and the OAuth callback excepted), and respond with the envelope
+`{ "data": ..., "error": null }`. The Clerk webhook checks a Svix signature, the
+RevenueCat webhook a shared authorization header, and the OAuth callback a
+one-time state. The Apple retention webhook checks no signature: it answers 404
+unless enabled, gives every caller the same message id, and uses neither the
+envelope nor the request body. `GET /health` and `GET /health/live` are public
+and sit outside `/api`.
+
+A food log carries a `version` that changes with every write to the row.
+`PATCH /api/food/logs/{id}` takes an optional `version`: when it is not the row's
+current one, the answer is 409 and nothing is written; without it, the edit is
+always written.

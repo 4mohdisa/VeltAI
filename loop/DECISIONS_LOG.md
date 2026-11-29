@@ -14139,3 +14139,6 @@
 - 2026-11-30 06:17 Round 627: the loop rejected the round 626 prompt for not naming the loop/phase4 branch. Rewrote it with an explicit branch check and no git writes.
 - 2026-11-30 06:17 Round 627: Row 30 step 1 (docs only) chosen. Jev confidence is low (0.14) and risk is 1.6, so a smaller task is right. No stop condition is met, so the loop continues.
 - 2026-11-30 06:17 Round 627: the count line is taken as 35 of 39 from the status column, as the Claude Code report said. The prompt asks for a recount from the table to confirm it.
+- 2026-11-30 06:19 Kept Jev's pick (Row 30 step 2). Reason: the automatic flag is about Jest not running on a docs-only change; tsc ran with 0 errors in round 627, so one follow-up is enough under override 6. Row 9 stays blocked on copy.
+- 2026-11-30 06:19 Did not run Jest for the docs-only round; Jest is only needed when TypeScript or tests change.
+- 2026-11-30 06:19 Row 30 step 2 may need a Go test only if the 409 behaviour is found in code and untested; otherwise it is recorded as an open item, not claimed in the docs.
