@@ -13977,3 +13977,11 @@
 - 2026-11-30 05:15 Round 590: chose the hydrateGym fix over the checkpoint. A refresh can drop a queued workout, which is data loss, so it goes first. The checkpoint moves to round 591.
 - 2026-11-30 05:15 Jev ranked run at 82%. Kept run with a small task (one function plus tests). No question to Isa.
 - 2026-11-30 05:15 The automatic partly-done flag from the handover is treated as already handled by the round 589 checks (tsc 0, related Jest passed). Only one follow-up round is spent on it, per the brief.
+- 2026-11-30 05:19 Round 591 is the full checkpoint, as set in round 590. The 225 dependent Jest suites that did not run in round 590 need it first.
+- 2026-11-30 05:19 Jev ranked the run action at 96% confidence, so the choice matches the second opinion.
+- 2026-11-30 05:19 The round 590 report was not flagged as partly done, so no follow-up round is needed.
+- 2026-11-30 05:19 Failures caused by round 590 are fixed in this round. Failures from other causes are recorded and parked, to avoid widening the round.
+- 2026-11-30 05:19 Go run uses LUME_TEST_DATABASE_URL on the command line only, per the gotcha rule.
+- 2026-11-30 05:20 Round 591 prompt rewritten to 5 numbered steps after the loop rejected the 8 step version (loop maximum is 5).
+- 2026-11-30 05:20 Round 591 kept as the full checkpoint, as planned in round 590; the double event fix moves to round 592.
+- 2026-11-30 05:20 Jev ranked run 96%; agreed, because a full checkpoint is needed after 225 dependent suites were not run.
