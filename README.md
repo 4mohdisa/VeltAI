@@ -1,4 +1,4 @@
-# Lumo
+# Lume
 
 Food and fitness tracking for iOS. Log meals by photo, barcode, nutrition
 label or search; log gym sessions with real exercise parameters; see an honest
@@ -38,7 +38,7 @@ and SSO to work end to end.
 ## Test
 
 ```bash
-npx tsc --noEmit && npm run lint && npm test   # app: types, lint, 317 tests
+npx tsc --noEmit && npm run lint && npm test   # app: types, lint, 377 suites, 2,550 tests
 ```
 
 ```bash

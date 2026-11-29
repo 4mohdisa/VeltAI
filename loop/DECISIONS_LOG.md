@@ -14168,3 +14168,6 @@
 - 2026-11-30 06:26 Round 635: the loop rejected the previous prompt for having 8 steps (loop limit 5). Rewrote the prompt with 5 steps, which also meets the loop limit.
 - 2026-11-30 06:26 Round 635: kept Row 30 step 4 (docs only, low risk). Jev ranked run at 84%, so no second look needed.
 - 2026-11-30 06:26 Round 635: docs task moves files only if they are missing everywhere. Existing subfolder copies are updated in place, to avoid breaking links.
+- 2026-11-30 06:30 Round 636: chose row 30 step 5 (README) as the one allowed follow-up for the flagged step 4 report, because the flag said tests were not run. Only tsc runs, since the round is docs only; this uses the one follow-up allowed for the task.
+- 2026-11-30 06:30 Round 636: Jest is not rerun on docs-only changes; the last full run (round 631) stands.
+- 2026-11-30 06:30 Round 636: notes condensed to under 600 words to avoid a cut off reply. No items were dropped; repeated lines were merged.
