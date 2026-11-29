@@ -13820,3 +13820,7 @@
 - 2026-11-30 04:20 Kept row 25 step 3 as the next task; it is within the row 25 time box (544 to 558), with Parked at 556.
 - 2026-11-30 04:20 Did not retry the server idempotency key (Blocked on Isa); the prompt tells Claude Code to leave food.go alone.
 - 2026-11-30 04:20 Queued food edits deferred to the next round, since step 3 was partly met and the brief allows one follow-up only.
+- 2026-11-30 04:24 Round 555: chose row 25 step 4 (queued food edits), the recommended next task from the round 554 report, over the delete-queued-scan and pipeline date gaps.
+- 2026-11-30 04:24 Round 555: row 25 time box still ends at round 558 and Parked is written at 556; the queued scan delete gap and the pipeline past-day gap are parked for row 25.
+- 2026-11-30 04:24 Round 555: prompt kept to 5 steps, the loop limit, which overrides the brief's 8 steps.
+- 2026-11-30 04:24 Round 555: no backend change, since the backend edit items are on Blocked on Isa.

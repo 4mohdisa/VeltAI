@@ -32,6 +32,8 @@ export type QueuedMutation = {
   path: string; //   e.g. '/api/food/logs'
   body: unknown;
   createdAt: number;
+  /** The body fields changed since it was queued (amendQueued). */
+  edits?: Record<string, unknown>;
   // --- sequenced unit (gym: create session → add exercises → complete) ---
   /** Steps that run, in order, only after the first POST succeeded. */
   steps?: QueuedStep[];
@@ -53,6 +55,9 @@ const listeners = new Set<(count: number) => void>();
 // too (foodStore has no cross-restart persistence), so after a restart there is
 // no local row left to reconcile — the replay just creates the server row.
 const landedCallbacks = new Map<string, (row: unknown) => void>();
+
+// What to do with the server row of a write that was edited while queued.
+let editedLanded: (row: { id: string }, edits: Record<string, unknown>) => void = () => undefined;
 
 let seq = 0;
 /** A fresh idempotency key (or queue id). */
@@ -245,10 +250,12 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
       continue;
     }
     const landed = landedCallbacks.get(m.id);
-    if (landed) {
-      landedCallbacks.delete(m.id);
-      // No id to swap in (a partial answer): the local row keeps its own.
-      if ((created as { id?: string } | null)?.id) landed(created);
+    landedCallbacks.delete(m.id);
+    const row = created as { id?: string } | null;
+    // No id to swap in (a partial answer): the local row keeps its own.
+    if (row?.id) {
+      landed?.(row);
+      if (m.edits) editedLanded({ ...row, id: row.id }, m.edits);
     }
     remove(m);
     flushed++;
@@ -272,6 +279,24 @@ export function queuedWrites(...paths: string[]): QueuedMutation[] {
 /** Run `onLanded` with the server row when this queued write goes through. */
 export function whenLanded<T>(m: QueuedMutation, onLanded: (row: T) => void): void {
   landedCallbacks.set(m.id, onLanded as (row: unknown) => void);
+}
+
+/** Change the body of a write that has not synced, under the same key. No-op once
+ *  it has gone; undefined fields are left as they were. */
+export async function amendQueued(idempotencyKey: string, fields: object): Promise<void> {
+  const m = queue.find((q) => q.idempotencyKey === idempotencyKey);
+  if (!m) return;
+  const changed = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
+  m.body = { ...(m.body as object), ...changed };
+  m.edits = { ...m.edits, ...changed };
+  await persist();
+}
+
+/** Called with the server row of every edited write that lands. The row may lack
+ *  the edits: the key answers with the row an earlier attempt stored, and an edit
+ *  can arrive while the write is on the wire. */
+export function onEditedLanded(handler: typeof editedLanded): void {
+  editedLanded = handler;
 }
 
 /** Drop a write the user took back before it synced. No-op once it has gone.

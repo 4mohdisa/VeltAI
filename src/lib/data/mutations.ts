@@ -4,7 +4,7 @@
 // background; failures are logged and the local state stands.
 import { api, type FoodLogInput, type GymExerciseInput, type ScanConfirmInput } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { discardQueued, newQueueKey, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
+import { amendQueued, discardQueued, newQueueKey, onEditedLanded, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
 import { useGymStore } from './gymStore';
@@ -100,12 +100,8 @@ export const registerGymSessionCreate = (localId: string, create: Promise<{ id: 
 
 /** Run `op` against the row's server id: directly for server ids, after the
  *  in-flight create resolves for local ids. Skipped (with a warn) when the
- *  create failed OR was queued — there is no server row to address yet.
- *
- *  ponytail: an edit made between a queued create and its flush is therefore
- *  local-only — the replay posts the ORIGINAL body. (Still strictly better than
- *  before, when the whole row never reached the server.) Give the queue a
- *  "patch a pending body" call if users report edited portions reverting. */
+ *  create failed OR was queued — there is no server row to address yet. A queued
+ *  food log is changed in the queue instead (withQueueKey). */
 const withServerId = (pending: Map<string, Promise<string | null>>, id: string, op: (serverId: string) => Promise<unknown>) => {
   const inFlight = pending.get(id);
   if (inFlight) {
@@ -119,6 +115,24 @@ const withServerId = (pending: Map<string, Promise<string | null>>, id: string, 
     sync(op(id));
   }
 };
+
+/** Run `op` on the food row's queued write, if it has one: once its first save is
+ *  decided when that is still in flight, else now. */
+const withQueueKey = (itemId: string, op: (queueKey: string) => Promise<void>) => {
+  const queueKey = Object.values(food().byDate)
+    .flatMap((meals) => meals.flatMap((m) => m.items))
+    .find((it) => it.id === itemId)?.queueKey;
+  if (!queueKey) return;
+  const inFlight = pendingMealCreates.get(itemId);
+  sync(inFlight ? inFlight.then(() => op(queueKey)) : op(queueKey));
+};
+
+// An edited write whose server row lacks the edit gets it as a PATCH.
+onEditedLanded((row, edits) => {
+  const held: Record<string, unknown> = row;
+  const missing = Object.entries(edits).filter(([field, value]) => field in held && held[field] !== value);
+  if (missing.length > 0) sync(api.foodLogs.update(row.id, Object.fromEntries(missing)));
+});
 
 // --- Food log ---
 export const FOOD_LOGS_PATH = '/api/food/logs';
@@ -188,22 +202,20 @@ export async function saveFoodLog(
 /** `slot` moves the row to another meal (V6) — in the same PATCH as the edit. */
 export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: MealSlot) => {
   const itemId = currentMealId(id);
+  const changes = logPatchFromItem({ ...patch, slot });
   food().editFoodItem(itemId, patch);
   if (slot) food().moveFoodItem(itemId, slot);
-  withServerId(pendingMealCreates, itemId, (serverId) =>
-    api.foodLogs.update(serverId, logPatchFromItem({ ...patch, slot })),
-  );
+  withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.update(serverId, changes));
+  withQueueKey(itemId, (queueKey) => amendQueued(queueKey, changes));
 };
 
 export const deleteFoodItem = (id: string) => {
   const itemId = currentMealId(id);
-  const queueKey = Object.values(food().byDate)
-    .flatMap((meals) => meals.flatMap((m) => m.items))
-    .find((it) => it.id === itemId)?.queueKey;
+  // Still queued: take the write back, or the next refresh shows it again. Before
+  // the row goes, since the row holds the key.
+  withQueueKey(itemId, discardQueued);
   food().deleteFoodItem(itemId);
   withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.delete(serverId));
-  // Still queued: take the write back, or the next refresh shows it again.
-  if (queueKey) sync((pendingMealCreates.get(itemId) ?? Promise.resolve()).then(() => discardQueued(queueKey)));
 };
 
 // --- Saved foods ---
