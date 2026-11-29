@@ -42,7 +42,7 @@ func TestPipeline_ReturnsScanSessionID(t *testing.T) {
 	store := newFakePipelineStore()
 
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202; body %s", rec.Code, rec.Body)
 	}
@@ -80,7 +80,7 @@ func TestPipeline_SessionUpdatedAfterComplete(t *testing.T) {
 	store := newFakePipelineStore()
 
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202; body %s", rec.Code, rec.Body)
 	}
@@ -120,7 +120,7 @@ func TestPipeline_WithoutRecordedConsentIs403(t *testing.T) {
 	defer srv.Close()
 	store := consentPipelineStore{newFakePipelineStore()}
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusForbidden {
 		t.Fatalf("status = %d, want 403 — photos must not reach Gemini without recorded consent; body %s", rec.Code, rec.Body)
 	}
@@ -139,7 +139,7 @@ func TestLabel_WithoutRecordedConsentIs403(t *testing.T) {
 	g := pipeline.NewGemini("test")
 	g.Base = srv.URL
 	rec := servePipeline(t, g, consentPipelineStore{newFakePipelineStore()}, nil,
-		"POST", "/api/scan/label", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/label", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusForbidden {
 		t.Fatalf("status = %d, want 403; body %s", rec.Code, rec.Body)
 	}
@@ -160,7 +160,7 @@ func TestPipeline_GeminiFailureFinishesAsFailedNotFabricatedReady(t *testing.T) 
 	store := newFakePipelineStore()
 
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202; body %s", rec.Code, rec.Body)
 	}
@@ -182,7 +182,7 @@ func TestPipeline_ScanResultsEmbedsSessionID(t *testing.T) {
 	store := newFakePipelineStore()
 
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202; body %s", rec.Code, rec.Body)
 	}
@@ -255,7 +255,7 @@ func TestPipeline_OversizeImageIsRejected(t *testing.T) {
 func TestPipeline_NoAPIKeyIs503(t *testing.T) {
 	g := pipeline.NewGemini("") // Configured() == false
 	rec := servePipeline(t, g, newFakePipelineStore(), nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("status = %d, want 503; body %s", rec.Code, rec.Body)
 	}
@@ -334,7 +334,7 @@ func TestPipeline_ConcurrentRequestsGetDistinctIDs(t *testing.T) {
 		go func(i int) {
 			defer wg.Done()
 			rec := servePipeline(t, g, store, nil,
-				"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+				"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 			if rec.Code != http.StatusAccepted {
 				t.Errorf("req %d status = %d, want 202; body %s", i, rec.Code, rec.Body)
 				return

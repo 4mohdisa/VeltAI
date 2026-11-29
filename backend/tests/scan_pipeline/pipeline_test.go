@@ -501,7 +501,7 @@ func TestPipeline_CreatesAnalyzingLog(t *testing.T) {
 	store := newFakePipelineStore()
 
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202; body %s", rec.Code, rec.Body)
 	}
@@ -542,7 +542,7 @@ func TestPipeline_StatusUpdatedToReady(t *testing.T) {
 	store := newFakePipelineStore()
 
 	rec := servePipeline(t, g, store, nil,
-		"POST", "/api/scan/pipeline", `{"image_base64":"aGVsbG8="}`)
+		"POST", "/api/scan/pipeline", `{"image_base64":"/9j/"}`)
 	if rec.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202; body %s", rec.Code, rec.Body)
 	}

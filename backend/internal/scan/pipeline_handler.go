@@ -2,7 +2,6 @@ package scan
 
 import (
 	"context"
-	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -459,24 +458,11 @@ func RegisterPipeline(mux *http.ServeMux, gem *pipeline.Gemini, store PipelineSt
 				httpx.Error(w, http.StatusBadRequest, "angle must be top, side or oblique")
 				return
 			}
-			bytes, err := base64.StdEncoding.DecodeString(raw.b64)
-			if err != nil {
-				httpx.Error(w, http.StatusBadRequest, "image_base64 is not valid base64")
+			photo, ok := checkPhoto(w, raw.b64)
+			if !ok {
 				return
 			}
-			if len(bytes) > maxImageBytes {
-				httpx.Error(w, http.StatusRequestEntityTooLarge, "image too large")
-				return
-			}
-			// maxImageBytes caps the COMPRESSED payload; a small file can still
-			// declare a gigapixel bitmap. Reject on the header alone, before
-			// anything allocates per pixel. A format we cannot parse locally
-			// (heic/webp) is still left to Gemini, as before.
-			if err := pipeline.CheckImageBounds(bytes); errors.Is(err, pipeline.ErrImageTooLarge) {
-				httpx.Error(w, http.StatusRequestEntityTooLarge, "image dimensions too large")
-				return
-			}
-			images = append(images, pipeline.AngleImage{Bytes: bytes, MimeType: raw.mime, Angle: raw.angle})
+			images = append(images, pipeline.AngleImage{Bytes: photo, MimeType: raw.mime, Angle: raw.angle})
 		}
 
 		if !quota.Allow(w, r) {

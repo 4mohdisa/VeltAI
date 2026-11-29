@@ -626,6 +626,9 @@ func checkPhoto(w http.ResponseWriter, imageBase64 string) ([]byte, bool) {
 		httpx.Error(w, http.StatusRequestEntityTooLarge, "image too large")
 		return nil, false
 	}
+	// maxImageBytes caps the COMPRESSED payload; a small file can still declare a
+	// gigapixel bitmap. Reject on the header alone, before anything allocates per
+	// pixel. A format we cannot parse locally (heic/webp) is left to Gemini.
 	if err := pipeline.CheckImageBounds(photo); errors.Is(err, pipeline.ErrImageTooLarge) {
 		httpx.Error(w, http.StatusRequestEntityTooLarge, "image dimensions too large")
 		return nil, false

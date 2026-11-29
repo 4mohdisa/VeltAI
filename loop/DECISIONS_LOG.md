@@ -13529,3 +13529,9 @@
 - 2026-11-30 02:32 Round 487: kept the prompt to 5 steps and one route, per the round 486 rejection and the Jev signal that smaller tasks are safer.
 - 2026-11-30 02:32 Round 487: the failed handover (login time limit) is parked; it does not stop the loop because the prompt run itself has no auth error.
 - 2026-11-30 02:32 Round 487: /api/scan/pipeline non-image guard and the SECURITY_TEST_REPORT.md update are left for later steps and row 18c.
+- 2026-11-30 02:33 Chose step 5 over 18c: Jev gives a 39% chance the last task closed cleanly and a risk of 0.8, so the smaller task is safer. Step 5 is also the last photo route still sending non-image bytes to Gemini.
+- 2026-11-30 02:33 Kept the prompt to 7 steps and one component group (the pipeline route) to stay inside the speed rules.
+- 2026-11-30 02:33 Handover auth failure again at round 487: not a stop, per the round 485 decision. Prompt runs authenticate.
+- 2026-11-30 02:34 Rewrote the rejected prompt to 5 numbered steps (loop limit 5, which satisfies the 8 step brief cap too), keeping the same single task.
+- 2026-11-30 02:34 Kept step 5 over 18c: Jev 45% clean, risk 1.1 of 2; the smaller route change is safer and closes the last photo route that sends non-image bytes to Gemini.
+- 2026-11-30 02:34 Left the Gemini-failure session row for row 20 and SECURITY_TEST_REPORT.md for 18c, as in round 488.
