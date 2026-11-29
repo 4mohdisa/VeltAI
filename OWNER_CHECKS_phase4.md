@@ -206,3 +206,4 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Row 30: docs and handover
 
 - [ ] Row 30: set the monthly and annual prices in App Store Connect, each with a 7 day free trial. The repo holds no real price (those in `storekit/Lume.storekit` are test values), so `CONFIG.md` says 'set in App Store Connect'.
+- [ ] Row 30: in hosting, rename any `LUMO_*` variable to `LUME_*` (old names still work, with a warning) and remove `LUMO_FREE_SCANS_PER_DAY` (nothing reads it); in production Clerk, allow the `lume://` scheme, not `veltai://`.

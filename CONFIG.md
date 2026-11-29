@@ -34,13 +34,13 @@ always win. Production: set real env vars on the host.
 | `DATABASE_URL` | Supabase Postgres connection string | yes |
 | `CLERK_SECRET_KEY` | JWKS fetch for JWT verification (sk_…) | yes |
 | `CLERK_WEBHOOK_SECRET` | Svix signature check on POST /api/webhooks/clerk (whsec_…) | yes |
-| `LUMO_BASE_URL` | Public origin of the API — CORS, OAuth redirects, webhook URLs derive from it | yes (prod) — dev default `http://localhost:8080` |
-| `PORT` | Listen port (set automatically by Railway/Fly/Heroku) | no — falls back to LUMO_BASE_URL port, then 8080 |
-| `LUMO_TIMEZONE` | Fallback calendar TZ (IANA) for streak/brief math when a request has no `X-Timezone` header (the app always sends the device zone), and for the background sweep | no — default UTC; `Australia/Sydney` suits an Australian launch |
+| `LUME_BASE_URL` | Public origin of the API — CORS, OAuth redirects, webhook URLs derive from it | yes (prod) — dev default `http://localhost:8080` |
+| `PORT` | Listen port (set automatically by Railway/Fly/Heroku) | no — falls back to LUME_BASE_URL port, then 8080 |
+| `LUME_TIMEZONE` | Fallback calendar TZ (IANA) for streak/brief math when a request has no `X-Timezone` header (the app always sends the device zone), and for the background sweep | no — default UTC; `Australia/Sydney` suits an Australian launch |
 | `REVENUECAT_WEBHOOK_AUTH` | Shared secret for POST /api/webhooks/revenuecat | for billing sync |
 | `REVENUECAT_WEBHOOK_AUTH_PREVIOUS` | The secret being retired. Set during a rotation so in-flight webhooks aren't dropped; unset it once traffic confirms it is unused | no |
 | `CLERK_ISSUER` | Clerk Frontend API URL. Pins the JWT `iss` claim so a template token minted for another service can't authenticate here | prod: strongly recommended (warns if unset) |
-| `LUMO_ENV` | `production` turns on the strict startup checks and drops the Expo dev origin from CORS. Inferred from `PORT` when unset | no |
+| `LUME_ENV` | `production` turns on the strict startup checks and drops the Expo dev origin from CORS. Inferred from `PORT` when unset | no |
 | `GEMINI_API_KEY` | Photo/label scan pipeline, and insights / morning brief / query by default | scan 503 and AI falls back to plain text without |
 | `LLM_PROVIDER` | Text AI provider for insights / morning brief / query: `gemini` or `claude`. Anything else is fatal at startup | no — default `gemini` |
 | `GEMINI_MODEL` | Gemini model for insights / brief / query (see AI_COSTS.md) | no — default `gemini-3.5-flash-lite` |
@@ -52,43 +52,42 @@ always win. Production: set real env vars on the host.
 | `WHOOP_CLIENT_ID` / `WHOOP_CLIENT_SECRET` | WHOOP OAuth import | for WHOOP |
 | `INTEGRATION_ENCRYPTION_KEY` | AES-256-GCM key for stored OAuth tokens. **`openssl rand -base64 32`** — the cipher base64-DECODES this and requires exactly 32 bytes. (`-hex 32` decodes to 48 bytes and fails closed with a 503; it was documented wrong here until 2026-07-29.) | for integrations |
 
-### Free/Pro gating (server-enforced — see `internal/entitlement`)
+### Subscription gating (server-enforced — see `internal/entitlement`)
 
 | Var | Purpose | Default |
 |---|---|---|
-| `LUMO_GATING_ENABLED` | Master switch for Pro enforcement. `false` opens every paid feature to everyone (promo periods only) | `true` |
-| `LUMO_FREE_SCANS_PER_DAY` | AI scans a non-subscriber may run per day. `0` = none, negative = unlimited | `3` |
+| `LUME_GATING_ENABLED` | Master switch for Pro enforcement. `false` opens every paid feature to everyone (promo periods only) | `true` |
 
 ### Limits and bounds (all env-tunable, no redeploy)
 
 | Var | Purpose | Default |
 |---|---|---|
-| `LUMO_RATE_AI_PER_MIN` | Per-user requests/min to the paid AI + scan routes | `10` |
-| `LUMO_RATE_WRITE_PER_MIN` | Per-user writes/min | `120` |
-| `LUMO_RATE_READ_PER_MIN` | Per-user reads/min | `300` |
-| `LUMO_MAX_QUESTION_CHARS` | Ask-Lumo question cap, in runes | `500` |
-| `LUMO_MAX_IMAGE_PIXELS` | Decoded-pixel ceiling, checked from the header before decode (decompression-bomb guard) | `40000000` |
-| `LUMO_SCAN_CONCURRENCY` | Concurrent scan-pipeline runs; over this returns 503 + Retry-After | `4` |
-| `LUMO_SCAN_TIMEOUT_SEC` | Deadline for one background pipeline run | `120` |
-| `LUMO_SUB_DEFAULT_TTL_HOURS` | Bounded expiry for a grant event that carries none (never infinite) | `36` |
+| `LUME_RATE_AI_PER_MIN` | Per-user requests/min to the paid AI + scan routes | `10` |
+| `LUME_RATE_WRITE_PER_MIN` | Per-user writes/min | `120` |
+| `LUME_RATE_READ_PER_MIN` | Per-user reads/min | `300` |
+| `LUME_MAX_QUESTION_CHARS` | Ask-Lumo question cap, in runes | `500` |
+| `LUME_MAX_IMAGE_PIXELS` | Decoded-pixel ceiling, checked from the header before decode (decompression-bomb guard) | `40000000` |
+| `LUME_SCAN_CONCURRENCY` | Concurrent scan-pipeline runs; over this returns 503 + Retry-After | `4` |
+| `LUME_SCAN_TIMEOUT_SEC` | Deadline for one background pipeline run | `120` |
+| `LUME_SUB_DEFAULT_TTL_HOURS` | Bounded expiry for a grant event that carries none (never infinite) | `36` |
 
 A limit of `0` or less disables that rate-limit class. Rate-limit counters, webhook replay records and OAuth CSRF states all live in Postgres, so they hold across instances and restarts — see DECISIONS.md.
 
-Free: manual/search/barcode logging, all gym features, your own data,
-dashboards, energy balance, export, account management and deletion, plus the
-daily free scan allowance. Pro: unlimited AI scans, AI insights / morning brief
-/ Ask-Lumo / brain rebuild, and the Strava + WHOOP integrations.
+There is no free tier: every paid feature needs a trial or an active
+subscription. Open without one: subscription status, reading and withdrawing AI
+consent, revoking an integration, removing a push token, data export, account
+deletion and feedback, plus the webhooks and the OAuth callback.
 
 ## Dashboard configuration (no code)
 
 1. **Clerk**: enable Apple + Google SSO and the Email verification code
-   strategy. Native API: allowlist the app scheme `veltai://` (the SSO redirect
-   derives from app.json `"scheme": "veltai"` — must match).
+   strategy. Native API: allowlist the app scheme `lume://` (the SSO redirect
+   derives from app.json `"scheme": "lume"` — must match).
 2. **RevenueCat**: create the products (monthly and annual, prices set in App
    Store Connect, 7-day trial), an Offering (default), the **`pro`
    entitlement** (the exact identifier the app checks), and design the hosted
    Paywall for that offering. Set the webhook to
-   `<LUMO_BASE_URL>/api/webhooks/revenuecat` with the `REVENUECAT_WEBHOOK_AUTH`
+   `<LUME_BASE_URL>/api/webhooks/revenuecat` with the `REVENUECAT_WEBHOOK_AUTH`
    value as the Authorization header.
 3. **App Store Connect**: the same two auto-renewing subscriptions.
 
@@ -98,5 +97,5 @@ daily free scan allowance. Pro: unlimited AI scans, AI insights / morning brief
   **native build** (`expo run:ios` / dev client). Expo Go: Clerk works
   (JS-only); RevenueCat does NOT (native module) — billing-disabled mode covers
   Expo Go.
-- app.json has: `scheme: veltai` (OAuth redirects), iOS `bundleIdentifier`,
+- app.json has: `scheme: lume` (OAuth redirects), iOS `bundleIdentifier`,
   `buildNumber`, and all permission usage strings.

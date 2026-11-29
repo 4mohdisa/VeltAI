@@ -13915,3 +13915,6 @@
 - 2026-11-30 04:54 The Claude Code report suggested a Food tab snapshot test; not chosen because round 574 closed the row 28 time box and dropped that test.
 - 2026-11-30 04:54 Jev ranks running the next action at 88% confidence; agreed, with the same small task and no closing check round in a row.
 - 2026-11-30 04:54 Gym tab double log risk is kept for row 31, where it is the first bug hunt item.
+- 2026-11-30 04:55 Used the one allowed follow-up round for the flagged CONFIG.md task: type check and authBilling test added to the same prompt as the CONFIG.md remainder, so no closing-only round in a row.
+- 2026-11-30 04:55 Kept row 30 one step per prompt; the web free tier claim is queued for a later row 30 round because it is public copy and needs its own small change.
+- 2026-11-30 04:55 Did not ask Isa about the StoreKit prices; the monthly and annual prices stay an owner step in App Store Connect.
