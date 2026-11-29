@@ -1,38 +1,35 @@
-HANDOVER, loop/phase4, 30 Nov 2026
+HANDOVER, loop/phase4, 30 Nov 2026 (after round 532)
 
-ROWS (PHASE4_ROWS.md)
-BUILT: 1-6 (with 2b-2d), 10-14 (with 12b), 15, 17, 29. PARTIAL: 6b, 7, 8, 9, 14a, 14b, 31. DIFFERENT: 16, 18-28, 30. Loop notes say 16 and 18 are BUILT; the file disagrees. Reconcile.
+ROWS (PHASE4_ROWS.md, as last seen)
+BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-12b, 13, 14, 14a, 14b, 15-19, 21, 22, 29.
+PARTIAL: 6b, 9, 20, 31. DIFFERENT: 23-28, 30.
+Row 22 was set BUILT on instruction, but its defined scope (coverage report, state matrix, parity, accessibility) was not done. 14a, 16 and 18 notes list open work; 14a's note is stale on chip wiring.
 
 THIS SESSION
-Row 18: header tests; checkPhoto guard on all three scan routes (400/413/415); Go 1.26.11 and x/text 0.41 (18 reachable findings to 0); npm audit 49 to 39, 0 critical.
-14a: Help screen with feature picker, rating, My feedback; new feature_rating kind, GET /api/feedback, migration.
-Row 7: paywall restore returns ok, cancelled or error.
-Last full Jest: 351 suites, 2209 tests, before the restore change. tsc clean since. Go suite green after 14a.
+7: StoreKit file. 8: manage, banner, expired to paywall. 9: webhook 700 ms test, fixture. 19: load tool, index, pool settings. 20: AI contract tests. 21: food API tests, missing field. 22: dash for unknown per100. 14a: chip wired (not HealthKit).
+Verify green round 512. Last full Jest: 352 suites, 2242 tests, before row 22 and 14a. tsc 0 errors.
 
 IN PROGRESS
-Nothing half done. Next: full Jest checkpoint, then row 7 StoreKit file. Simulator not run on new screens.
+Nothing half done. Next: full Jest, then chip look in simulator (row 23).
 
 FILES
-backend/internal/scan/scan.go, pipeline_handler.go; backend/internal/feedback; supabase/migrations/20261130000001_feedback_feature_rating.sql; src/app/profile/feedback.tsx; src/components/feedback; src/lib/feedback; src/lib/purchases/revenuecat.ts; src/app/onboarding/paywall.tsx; SECURITY_TEST_REPORT.md; OWNER_CHECKS_phase4.md.
+src/lib/feedback/featureUse.ts; src/components/feedback; src/lib/food/detailSubject.ts; src/lib/data/mappers.ts; src/app/food/detail.tsx; backend/cmd/loadtest; backend/tests/ai_live; backend/internal/food/search.go; backend/internal/db/db.go; OWNER_CHECKS_phase4.md.
 
 DECISIONS
-Scan body limit 24 MB (maxScanBody), image 15 MB decoded bytes.
-npm audit fix rejected: it moves expo, expo-router and Clerk. Targeted lockfile update used.
-Settings ratings obey the 30 day, daily and don't-ask-again rules; Isa to rule.
-Restore cancel detected by code "1"; the SDK sets userCancelled on purchases only.
+Chip prompt recorded when shown, so ignored chips obey the daily limit; this also blocks Settings ratings.
+per100 sits beside the old number fields; unknown still logs 0.
+Pool default 10 matches DEPLOY.md, about 10% slower locally.
+leaving_reason rows kept in export.
 New strings en only, listed in localeParity.test.ts.
 
 GOTCHAS
-Shell defaults to Node 24: nvm use 22.
-Run govulncheck inside backend/.
-npm ci removes the local Xcode patch in node_modules/expo-modules-jsi (JavaScriptRuntime.swift); restore it.
-Tests rendering skeletons must mock LoadingSkeleton.
-Owner: apply the migration before deploying the backend; pin the Dockerfile Go patch.
+nvm use 22. No git unless allowed. Never jest -u. Re-seed before loadtest (tools/seed load), then plain seed.
+Live AI needs LUME_TEST_LIVE_AI=1; one call used. No typecheck script; use npx tsc.
+npm ci removes the local expo-modules-jsi patch.
+
+BLOCKED ON ISA
+Live Gemini photo scan 404 for gemini-2.5-flash, hardcoded in both scan clients; replacement model needs approval (launch risk). Cause unproven.
+Anthropic test key; win back and leaving copy; Apple retention access; product IDs; apply migrations 20261130000001 and 20261201000001; row 22 scope; Settings rating throttle.
 
 NOT FIXED
-14a: chip wiring, feature_rated, Ask me switch, don't-ask-again setting, npm run feedback.
-Row 18: rate limits untested in report; injection test photo "hello" stops at 415 on /api/scan; corrupt files with a valid signature reach Gemini; HEIC/WebP skip the bitmap check; NUL byte 500 and redirect guard await Isa. Row 18 npm counts stale.
-leaving_reason rows appear in export.
-Profile and Subscription restore appear to show an error on cancel (untested).
-Paywall: Restore pressable during purchase, Subscribe during restore.
-Row 7 notes not updated.
+Food tab "+" logs unknown calories as 0; search row and recipes show 0. AFCD macros become 0. Both search sources down looks like no results. Scan accepts null or {}. Apple webhook checks no signature. CONFIG.md prices.
