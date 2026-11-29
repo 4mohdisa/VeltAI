@@ -97,6 +97,13 @@ type ScanEstimate = {
 };
 const scanEstimates = new Map<string, ScanEstimate>();
 
+/** Sign-out: stop every poller and forget the scans under review. */
+export function resetScans(): void {
+  [...activePollers.keys()].forEach(stopPoller);
+  scanEntries.clear();
+  scanEstimates.clear();
+}
+
 const ANALYZE_MS = 1600;
 const LOOKUP_MS = 900;
 

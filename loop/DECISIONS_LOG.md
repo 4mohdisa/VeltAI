@@ -14327,3 +14327,6 @@
 - 2026-11-30 07:35 Limited the prompt to 5 numbered steps, as the loop rejected a 7-step prompt in round 676.
 - 2026-11-30 07:35 Kept the scan tests in step 2 because the scan fallback changed in round 677 and the report asks for these tests to run.
 - 2026-11-30 07:35 Did not run the simulator, per override 7 (simulator flow in row 23).
+- 2026-11-30 07:37 Round 679 picks the sign out poller stop: it is the NEXT item in the last report and it is a data leak between accounts, which outranks the weekly totals reload.
+- 2026-11-30 07:37 The loop flag on round 678 is treated as closed: tsc and full Jest passed in that report, and the flag's 'not run' note refers to Go and the simulator, which are not needed for this task. Go is queued as a checkpoint candidate.
+- 2026-11-30 07:37 Prompt kept to 5 numbered steps (loop rule) and one task, so it can finish in one round.

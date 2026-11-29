@@ -2,6 +2,7 @@
 // zustand stores, persisted secure-store keys, and the offline queue. The auth
 // machine's `purgeAllState` effect calls this; tests assert nothing survives.
 import { useFoodStore } from '@/lib/data/foodStore';
+import { resetScans } from '@/lib/data/scan';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useUserStore } from '@/lib/data/userStore';
 import { useSettingsStore } from '@/lib/settings/store';
@@ -44,6 +45,9 @@ export async function resetAllStores({ keepOnboarding = false }: { keepOnboardin
   // Started first, while the session can still sign the request, and not
   // awaited: removing the push token never holds up the rest of sign-out.
   void removePushToken();
+
+  // Before the stores: a poller writes its answer to the food store.
+  resetScans();
 
   // Zustand stores — every one has a reset (asserted by test).
   useFoodStore.getState().reset();
