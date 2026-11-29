@@ -19,6 +19,7 @@
 import { getItem, setItem } from '@/lib/storage/secureStore';
 import { ApiError, INVALID_RESPONSE, replayQueuedPost, isTransient } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
+import i18n from '@/lib/i18n';
 
 const STORAGE_KEY = 'lume.offline.queue';
 
@@ -97,7 +98,7 @@ async function persist(): Promise<void> {
     warnedPersistFailed = true;
     console.warn(`[offline] could not persist ${queue.length} queued write(s) — they will not survive a restart`);
     showToast({
-      message: "Couldn't save your offline changes to this device. They'll still sync while the app is open.",
+      message: i18n.t('offlineQueue.notPersisted'),
       tone: 'error',
     });
   }
@@ -201,9 +202,8 @@ export async function runOrQueue<T>(
 /**
  * Like runOrQueue, but for a multi-step sequence that must stay one ordered unit
  * (gym: create session → add exercises → complete), and an expired session queues
- * it too. Queued as a single entry with
- * one shared idempotency key, so a half-run sequence resumes at the right step and
- * can never create a second session.
+ * it too. Queued as a single entry with one shared idempotency key, so a half-run
+ * sequence resumes at the right step and can never create a second session.
  */
 export async function runOrQueueSequence<T>(
   path: string,
@@ -287,10 +287,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     notify();
   }
   if (dropped > 0) {
-    showToast({
-      message: dropped === 1 ? "A queued change couldn't sync and was discarded." : `${dropped} queued changes couldn't sync and were discarded.`,
-      tone: 'error',
-    });
+    showToast({ message: i18n.t('offlineQueue.discarded', { count: dropped }), tone: 'error' });
   }
   return { flushed, remaining: queue.length };
 }

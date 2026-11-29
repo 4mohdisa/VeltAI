@@ -14068,3 +14068,6 @@
 - 2026-11-30 05:53 queue.ts toast move waits for round 612 so this round does one closing check only.
 - 2026-11-30 05:53 Unsent workouts across accounts: kept cleared today (safe between accounts). The choice is parked in OWNER_CHECKS_phase4.md as a question, not asked.
 - 2026-11-30 05:53 Notes trimmed to under 600 words: finished work removed, repeats merged. Parked lists kept verbatim in meaning.
+- 2026-11-30 05:54 Round 612 picks the queue.ts toast move because it was the planned Next and is a single small step group, so the loop stays in the time box.
+- 2026-11-30 05:54 The meal 401 queue case is next (round 613), since the report flagged it as the next gap and it touches two screens of the same kind.
+- 2026-11-30 05:54 Full Jest is not run this round; it ran clean at round 611, and the next checkpoint is at round 615.

@@ -1192,6 +1192,11 @@
     "waiting_one": "{{count}} change waiting to sync",
     "waiting_other": "{{count}} changes waiting to sync"
   },
+  "offlineQueue": {
+    "notPersisted": "Couldn't save your offline changes to this device. They'll still sync while the app is open.",
+    "discarded_one": "A queued change couldn't sync and was discarded.",
+    "discarded_other": "{{count}} queued changes couldn't sync and were discarded."
+  },
   "insights": {
     "eyebrow": "Your patterns",
     "title": "Insights",

@@ -2,6 +2,7 @@
 // row, its calendar day and the "logged today" flag, unless another workout holds
 // the day. Real store and queue, fixed clock; fetch is mocked, secure-store is the
 // in-memory jest mock.
+import { useToastStore } from '@/components/display/toastStore';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { hydrateGym } from '@/lib/data/hooks';
 import { applyFreeze, logGymSession } from '@/lib/data/mutations';
@@ -81,6 +82,16 @@ test('refused: the row, the calendar day, the flag and the counted streak go at 
   expect(minutes()).toEqual([40]);
   expect(gym().loggedDays).toEqual([]);
   expect(gym().streak).toMatchObject(SERVER_STREAK);
+});
+
+test.each([
+  [1, "A queued change couldn't sync and was discarded."],
+  [2, "2 queued changes couldn't sync and were discarded."],
+])('%i refused on replay: one toast says so', async (count, message) => {
+  for (let i = 0; i < count; i++) await saveWorkout();
+  server.create = refused;
+  await flush();
+  expect(useToastStore.getState().current).toMatchObject({ message, tone: 'error' });
 });
 
 test('refused after a restart: the rebuilt row, day and flag go at once', async () => {
