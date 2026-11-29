@@ -59,7 +59,7 @@ const landedCallbacks = new Map<string, (row: unknown) => void>();
 // What to do with the server row of a write that was edited while queued.
 let editedLanded: (row: { id: string }, edits: Record<string, unknown>) => void = () => undefined;
 
-// What to do with a queued write the server refused for good.
+// What to do with a write the server refused for good.
 let refused: (m: QueuedMutation) => void = () => undefined;
 
 let seq = 0;
@@ -148,10 +148,11 @@ async function runUnit(m: QueuedMutation): Promise<unknown> {
   if (m.serverId === undefined) {
     created = await replayQueuedPost<{ id?: string } | null>(m.path, m.body, m.idempotencyKey);
     const id = (created as { id?: string } | null)?.id;
+    // Set before the check below, so a create that landed is never taken for a refused one.
+    m.serverId = id ?? '';
     // No id to address the steps with — permanent. 422, not 5xx: isTransient()
     // must NOT classify this as "try again later" or it would requeue forever.
     if (steps.length > 0 && !id) throw new ApiError(422, 'sequenced create returned no id');
-    m.serverId = id ?? '';
     if (steps.length > 0) await persist();
   }
   for (let i = m.doneSteps ?? 0; i < steps.length; i++) {
@@ -202,7 +203,10 @@ export async function runOrQueueSequence<T>(
   try {
     return (await runUnit(m)) as T;
   } catch (e) {
-    if (!canReplay(e)) throw e;
+    if (!canReplay(e)) {
+      if (m.serverId === undefined && e instanceof ApiError && e.status >= 400) refused(m);
+      throw e;
+    }
     await loadQueue();
     queue.push(m); // carries whatever progress runUnit made
     if (onLanded) whenLanded(m, onLanded);
@@ -304,8 +308,9 @@ export function onEditedLanded(handler: typeof editedLanded): void {
   editedLanded = handler;
 }
 
-/** Called with every queued write dropped because the server refused it. One with
- *  a `serverId` was created; only a later step of it was refused. */
+/** Called with every queued write dropped because the server refused it, and with a
+ *  sequence whose create was refused on its first try. A dropped one with a
+ *  `serverId` was created; only a later step of it was refused. */
 export function onRefused(handler: typeof refused): void {
   refused = handler;
 }

@@ -123,8 +123,9 @@ export const unsyncedGymSessionCreates = (): GymSessionCreate[] => {
 export const gymSessionQueuedFor = (day: string): boolean =>
   queuedWrites(GYM_SESSIONS_PATH).some((m) => (m.body as GymSessionInput).date === day);
 
-// A queued gym session the server refused never happened there, so it leaves the
-// store too. With a server id it was saved, and only an exercise was refused.
+// A gym session the server refused, queued or on its first try, never happened
+// there, so it leaves the store too. With a server id it was saved, and only an
+// exercise was refused.
 onRefused((m) => {
   if (m.path !== GYM_SESSIONS_PATH || m.serverId) return;
   const { date } = m.body as GymSessionInput;

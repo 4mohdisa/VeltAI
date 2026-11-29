@@ -14050,3 +14050,8 @@
 - 2026-11-30 05:44 Round 606: picked the scan model constant over the first-save refused workout. Row 20 comes before row 31 in the order Isa set, and the 404 on the live scan model is the biggest launch risk. The refused-workout case is a small edge in the last row and can follow.
 - 2026-11-30 05:44 Round 606: the scan model default stays gemini-2.5-flash. Only the source of the name changes, because approving a model is Isa's decision.
 - 2026-11-30 05:44 Round 606: Jev's current advice (run 94%) agrees with the pick, so no second look is needed.
+- 2026-11-30 05:46 Round 607: row 20 set to BUILT with 'owner check pending' (approve the scan model, set LUME_GEMINI_SCAN_MODEL, one live photo scan). The code work is finished and the default stays gemini-2.5-flash until Isa approves.
+- 2026-11-30 05:46 Round 607: picked the row 31 refused first save next, as the notes planned. It is a small change on the same path as round 605 and does not touch the model question.
+- 2026-11-30 05:46 Round 607: a Gemini shutdown date is now in the Isa checks (gemini-2.5-flash shuts down 1 Dec 2026, replacement gemini-3.5-flash-lite). Isa decides the model; the loop does not change the default.
+- 2026-11-30 05:46 Round 607: the prompt gives 5 steps, not 8, because the loop rejected an 8 step prompt in round 603.
+- 2026-11-30 05:46 Round 607: Jev ranks the 14a chip work second. Kept the row 31 pick: it is a concrete regression on the same path as round 605 and cheaper to close.
