@@ -14228,3 +14228,6 @@
 - 2026-11-30 06:48 Chose the checkpoint over the open row 31 items because the loop note makes it the only permitted task this round.
 - 2026-11-30 06:48 Kept the open row 31 items in order for the next round: lost confirm reply then edit first, then the open edit sheet, then midnight redraw.
 - 2026-11-30 06:48 Did not treat the Jev suggestion to run or ask as a reason to change the task; the loop note sets the task directly.
+- 2026-11-30 06:49 Kept the lost confirm reply case over the open edit sheet overwrite, despite Jev ranking the sheet at 80%. Reason: the lost reply case silently drops a user's saved edit (data loss), which outranks a display or overwrite bug (rule from rounds 650 and 651). Row 25 added food versions and 409 on stale PATCH, so the sheet overwrite should now fail with 409 and a toast rather than write. Re-check that in the next round: if the sheet overwrite is still open after the version check, it is the next pick.
+- 2026-11-30 06:49 Round 653 is one task, five steps, one screen kind (food edit replay), within the speed rules.
+- 2026-11-30 06:49 Simulator not run this round (row 23 and soak rows only).

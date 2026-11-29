@@ -58,7 +58,7 @@ const listeners = new Set<(count: number) => void>();
 const landedCallbacks = new Map<string, (row: unknown) => void>();
 
 // What to do with the server row of a write that was edited while queued.
-let editedLanded: (row: { id: string }, edits: Record<string, unknown>) => void = () => undefined;
+let editedLanded: (row: { id: string }, edits: Record<string, unknown>, path: string) => void = () => undefined;
 
 // What to do with a write the server refused for good.
 let refused: (m: QueuedMutation, replayed: boolean) => void = () => undefined;
@@ -284,7 +284,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     // No id to swap in (a partial answer): the local row keeps its own.
     if (row?.id) {
       landed?.(row);
-      if (m.edits) editedLanded({ ...row, id: row.id }, m.edits);
+      if (m.edits) editedLanded({ ...row, id: row.id }, m.edits, m.path);
     }
     remove(m);
     flushed++;
@@ -317,7 +317,8 @@ export async function amendQueued(idempotencyKey: string, fields: object): Promi
   await persist();
 }
 
-/** Called with the server row of every edited write that lands. The row may lack
+/** Called with the server's answer to every edited write that lands, and the path
+ *  it was sent to. The row may lack
  *  the edits: the key answers with the row an earlier attempt stored, and an edit
  *  can arrive while the write is on the wire. */
 export function onEditedLanded(handler: typeof editedLanded): void {

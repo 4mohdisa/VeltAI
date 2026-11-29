@@ -200,10 +200,14 @@ const withQueueKey = (itemId: string, op: (queueKey: string) => Promise<void>) =
   sync(inFlight ? inFlight.then(() => op(queueKey)) : op(queueKey));
 };
 
-// An edited write whose server row lacks the edit gets it as a PATCH.
-onEditedLanded((row, edits) => {
+// An edited write whose server row lacks the edit gets it as a PATCH. A scan confirm
+// always does: it answers with the body it was sent, even when the row was saved
+// before the edit and nothing was written.
+onEditedLanded((row, edits, path) => {
   const held: Record<string, unknown> = row;
-  const missing = Object.entries(edits).filter(([field, value]) => field in held && held[field] !== value);
+  const missing = Object.entries(edits).filter(
+    ([field, value]) => path === SCAN_CONFIRM_PATH || (field in held && held[field] !== value),
+  );
   if (missing.length > 0) sync(saveFoodEdit(row.id, Object.fromEntries(missing)));
 });
 

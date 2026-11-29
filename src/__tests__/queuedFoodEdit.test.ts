@@ -172,7 +172,7 @@ test('an edit to a write the server had already stored is patched on, not swallo
   expect(pendingCount()).toBe(0);
 });
 
-test('a queued scan confirm sends the edited values', async () => {
+test('a queued scan confirm sends the edited values, then patches them on', async () => {
   const id = useFoodStore.getState().logMeal('Lunch', OATS, 'photo', true, DAY);
   useFoodStore.getState().resolvePending(id, OATS);
   useFoodStore.getState().updateScannedItem(id, { status: 'ready', scanSessionId: 'sess-1', estimatedWeightG: 100 });
@@ -184,7 +184,10 @@ test('a queued scan confirm sends the edited values', async () => {
   mode = 'online';
   await flush();
   await settle();
-  expect(calls).toEqual([expect.objectContaining({ method: 'POST', path: '/api/scan/confirm', body: expect.objectContaining({ ...EDITED, scan_session_id: 'sess-1' }) })]);
+  expect(calls).toEqual([
+    expect.objectContaining({ method: 'POST', path: '/api/scan/confirm', body: expect.objectContaining({ ...EDITED, scan_session_id: 'sess-1' }) }),
+    expect.objectContaining({ method: 'PATCH', path: `${PATH}/${SERVER_ID}`, body: EDITED }),
+  ]);
 });
 
 test('a food that is already synced is still edited with a PATCH, and nothing is queued', async () => {
