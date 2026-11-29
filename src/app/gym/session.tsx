@@ -431,6 +431,10 @@ export default function GymSessionScreen(): JSX.Element {
       else {
         leavingRef.current = false;
         setSaving(false);
+        // Saved: the next Finish needs fresh ticks, even in a mode that opens ticked.
+        setStates((prev) =>
+          Object.fromEntries(all.map((r) => [r.key, { ...(prev[r.key] ?? initialStateFor(r, mode)), checked: false }])),
+        );
         revalidate();
       }
     },

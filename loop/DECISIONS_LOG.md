@@ -13997,3 +13997,7 @@
 - 2026-11-30 05:23 Cut the prompt to five numbered steps because the loop rejected an eight step prompt; the step limit is five per prompt.
 - 2026-11-30 05:23 Message is en only per Isa's English only override; no es or fr work.
 - 2026-11-30 05:23 Summary gym card and Today matching stay parked for later rounds, one task at a time.
+- 2026-11-30 05:24 Round 595: picked tick reset because the last report named it as NEXT and it can resend the same exercises, a data duplication risk.
+- 2026-11-30 05:24 Round 595: log sheet empty save check kept as the next candidate, not parked, because it may save an empty workout.
+- 2026-11-30 05:24 Round 595: CLAUDE.md still asks for en, es and fr strings, which conflicts with the English only override. Not edited by Claude Code; parked as an owner check for Isa to update CLAUDE.md.
+- 2026-11-30 05:24 Round 595: Jev said continue (100%). Kept my choice: the report's own NEXT item is the concrete reason.
