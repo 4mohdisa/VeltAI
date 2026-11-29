@@ -72,6 +72,14 @@ func TestValidBatchAccepted(t *testing.T) {
 	}
 }
 
+func TestFeatureRatedAccepted(t *testing.T) {
+	store := &fakeStore{}
+	rec := post(newMux(store), "user_1", fmt.Sprintf(`{"events":[%s]}`, event("feature_rated", `{"feature":"goals","rating":"up"}`)))
+	if rec.Code != http.StatusAccepted || len(store.events) != 1 || store.events[0].Name != "feature_rated" {
+		t.Fatalf("want feature_rated accepted, got %d, body %s, events %+v", rec.Code, rec.Body, store.events)
+	}
+}
+
 func TestUnknownEventNameRejected(t *testing.T) {
 	store := &fakeStore{}
 	rec := post(newMux(store), "user_1", fmt.Sprintf(`{"events":[%s]}`, event("crush_your_goals", "")))

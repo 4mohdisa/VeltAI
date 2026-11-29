@@ -134,14 +134,14 @@ export const PRIVACY: Section[] = [
       ),
       vList(
         'Usage information, and only if you agree to it. The app records a fixed, closed list of ' +
-          'twenty event names and nothing else — no food names, no quantities, no photographs, no ' +
+          'twenty-one event names and nothing else — no food names, no quantities, no photographs, no ' +
           'health values:',
         [
           'session_started, onboarding_step_viewed, onboarding_completed, food_logged,',
           'scan_started, scan_completed, scan_failed, scan_confirmed, scan_corrected,',
           'scan_discarded, workout_logged, template_created, integration_connected,',
           'paywall_viewed, purchase_started, purchase_completed, purchase_cancelled,',
-          'purchase_restored, trial_started, feature_used',
+          'purchase_restored, trial_started, feature_used, feature_rated',
         ],
         'src/lib/analytics.ts (ALLOWED — events outside this set are dropped, not sent)',
       ),
@@ -376,7 +376,7 @@ export const PRIVACY: Section[] = [
     blocks: [
       v(
         'In the app: first-party product analytics only, sent to our own servers, restricted to the ' +
-          'closed list of twenty event names in the collection section above. No advertising SDK, no ' +
+          'closed list of twenty-one event names in the collection section above. No advertising SDK, no ' +
           'IDFA, no third-party tracker, and no cross-app or cross-site tracking. Analytics can be ' +
           'turned off in Settings.',
         'src/lib/analytics.ts (AnalyticsEventName + ALLOWED), track(); package.json (no ad SDK)',

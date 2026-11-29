@@ -1695,7 +1695,7 @@
             "Fitness information: gym sessions and the exercises and parameters you record, your weekly schedule, and your streaks.",
             "Content you create: food names and quantities, notes, recipes and saved foods, and photographs of meals and nutrition labels when you scan them. A photograph is sent for analysis only after you accept the AI disclosure.",
             "Notifications: if you allow notifications, your device’s push token, so reminders can reach this device. It is removed when you sign out.",
-            "Usage: only if you turn it on. Product analytics is off by default. When it is on, Lume records a fixed list of twenty event names describing which features are used — never what you logged. No food names, no quantities, no photographs, no health values. You can turn it on or off at any time in Settings → Privacy; accepting the AI disclosure also turns it on.",
+            "Usage: only if you turn it on. Product analytics is off by default. When it is on, Lume records a fixed list of twenty-one event names describing which features are used and how you rate them — never what you logged. No food names, no quantities, no photographs, no health values. You can turn it on or off at any time in Settings → Privacy; accepting the AI disclosure also turns it on.",
             "Crash reports: when the app crashes, the error and where in the code it happened, without your account details or anything you logged.",
             "Purchases: whether you hold an active subscription. Payment details are handled by Apple and never reach us."
           ]

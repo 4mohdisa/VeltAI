@@ -57,6 +57,7 @@ var allowedNames = map[string]bool{
 	"purchase_restored":      true,
 	"trial_started":          true,
 	"feature_used":           true,
+	"feature_rated":          true,
 }
 
 // Register attaches the authenticated event-ingest route.

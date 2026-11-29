@@ -14085,3 +14085,7 @@
 - 2026-11-30 05:58 Round 614 is label scan 401 queue, as planned in the notes. Its prompt also runs the tests the 613 report did not run, which is the one allowed follow-up for the automatic flag (Isa's rule 6). The checkpoint stays at round 615.
 - 2026-11-30 05:58 The queueExpired option stays opt-in until label scan is done, then a later step can make it the default.
 - 2026-11-30 05:58 Notes condensed to fit the 600 word limit. Open items kept; finished 613 detail removed.
+- 2026-11-30 06:00 Round 615: queue 401 for logMeal and scan confirm parked and recorded under Blocked on Isa. It depends on the unanswered keep or clear question (asked twice), so it is not retried.
+- 2026-11-30 06:00 Round 615: picked candidate 1 (feature_rated analytics) over Jev's first choice. Reason: Jev's top pick is the blocked task that came back twice; Jev cannot see that the keep or clear answer is still open.
+- 2026-11-30 06:00 Round 615: the full Jest checkpoint moves to round 616 after this step, since the loop's checkpoint is at 615 and this round is a single feature step.
+- 2026-11-30 06:00 Round 615: notes rewritten under 600 words; finished work deleted; repeated blockers merged into one line each.

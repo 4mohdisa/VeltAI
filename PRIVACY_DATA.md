@@ -47,6 +47,7 @@ Receiving services for every event below:
 | `purchase_restored` | none | Lume backend; PostHog if key set | Count restored purchases. |
 | `trial_started` | none | Lume backend; PostHog if key set | Count trial starts (not sent yet, see open items). |
 | `feature_used` | `name` (name: ai_brain, saved_meals, recipes, gym_logging, morning_brief) | Lume backend; PostHog if key set | Learn which features are used. |
+| `feature_rated` | `feature` (name: food_logging, barcode_scan, photo_scan, ai_insights, gym_session, workout_templates, goals, streaks, export, notifications, healthkit), `rating` (name: up, down) | Lume backend; PostHog if key set | Learn which features people find useful. |
 
 Never sent as a property: food names, calories, macros, weights, body
 measurements, workout values, email or free text.

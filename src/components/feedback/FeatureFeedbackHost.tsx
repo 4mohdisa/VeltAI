@@ -7,6 +7,7 @@ import { Keyboard, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { showToast, useToastStore } from '@/components/display/toastStore';
+import { track } from '@/lib/analytics';
 import { api } from '@/lib/api';
 import { radius, shadow, space, zIndex } from '@/lib/design/tokens';
 import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
@@ -38,6 +39,7 @@ export function FeatureFeedbackHost({ bottom, menuOpen }: { bottom: number; menu
   const rate = async (feature: FeatureKey, rating: FeatureRating) => {
     try {
       await api.feedback.post({ kind: 'feature_rating', feature, rating });
+      track('feature_rated', { feature, rating });
       showToast({ message: t('feedback.rating.sent'), tone: 'success' });
     } catch {
       showToast({ message: t('feedback.rating.error'), tone: 'error' });

@@ -87,6 +87,7 @@ immediately after the queue, from the same place, on launch and on foreground.
 | `purchase_restored` | — | `src/lib/billing/purchases.ts` |
 | `trial_started` | — | not currently fired |
 | `feature_used` | `name` | gym logging, recipes, saved meals, AI brain, morning brief |
+| `feature_rated` | `feature`, `rating` | `src/components/feedback/FeatureFeedbackHost.tsx` |
 
 `entry` is one of `camera`, `barcode`, `label`. Quick add is not a scan and
 reports as `food_logged` with `method` instead — counting it as a scan would

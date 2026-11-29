@@ -7,10 +7,12 @@ import { DeviceEventEmitter, Keyboard } from 'react-native';
 
 import { FeatureFeedbackHost } from '@/components/feedback/FeatureFeedbackHost';
 import { showToast, useToastStore } from '@/components/display/toastStore';
+import * as analytics from '@/lib/analytics';
 import { api } from '@/lib/api';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { recordFeatureUse, useFeatureUse } from '@/lib/feedback/featureUse';
 import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { useSettingsStore } from '@/lib/settings/store';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './render/helpers';
 
@@ -155,6 +157,47 @@ test.each([
   expect(post.mock.calls).toEqual([[{ kind: 'feature_rating', feature: 'photo_scan', rating: 'down' }]]);
   expect(useToastStore.getState().current?.message).toBe(message);
   expect(asks(tree)).toBe(false);
+});
+
+describe('feature_rated', () => {
+  const NOTE = 'My private note';
+  // Everything analytics sends for a thumb, with the real analytics module over a mocked API.
+  async function eventsAfterThumb(analyticsOn: boolean, failure?: Error) {
+    useSettingsStore.getState().setAnalyticsEnabled(analyticsOn);
+    await analytics.__resetForTests();
+    const post = jest.spyOn(api.feedback, 'post');
+    if (failure) post.mockRejectedValue(failure);
+    else post.mockResolvedValue({ id: 'f1', note: NOTE } as Awaited<ReturnType<typeof api.feedback.post>>);
+    const sent = jest.spyOn(api.analytics, 'events').mockResolvedValue({ accepted: 1 });
+    recordFeatureUse('photo_scan');
+    await press(await render(), chip.thumbsUp);
+    await analytics.flushAnalytics();
+    return sent.mock.calls.flatMap(([events]) => events);
+  }
+  afterEach(() => useSettingsStore.getState().setAnalyticsEnabled(false));
+
+  test('a thumb tracks exactly the feature and rating, once', async () => {
+    const track = jest.spyOn(analytics, 'track');
+    const events = await eventsAfterThumb(true);
+    expect(track.mock.calls).toEqual([['feature_rated', { feature: 'photo_scan', rating: 'up' }]]);
+    expect(events).toEqual([expect.objectContaining({ name: 'feature_rated' })]);
+    const { app_version: _v, build: _b, git_sha: _g, ...own } = events[0].properties ?? {};
+    expect(own).toEqual({ feature: 'photo_scan', rating: 'up' });
+  });
+
+  test('nothing is sent with analytics off', async () => {
+    expect(await eventsAfterThumb(false)).toEqual([]);
+  });
+
+  test('note text never reaches the event', async () => {
+    const events = await eventsAfterThumb(true);
+    expect(events).toHaveLength(1);
+    expect(JSON.stringify(events)).not.toContain(NOTE);
+  });
+
+  test('a rating that was not saved is not counted', async () => {
+    expect(await eventsAfterThumb(true, new Error('offline'))).toEqual([]);
+  });
 });
 
 test('dismiss hides it and sends nothing', async () => {

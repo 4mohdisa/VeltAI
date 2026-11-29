@@ -29,6 +29,7 @@ import { redact } from '@/debug/buffers';
 import { resetSink, sendToSink, setSinkOptIn } from '@/lib/analyticsSink';
 import { APP_VERSION, BUILD_NUMBER, GIT_SHA } from '@/lib/appVersion';
 import type { ScanEntry } from '@/lib/data/scan';
+import { FEATURE_KEYS, type FeatureKey, type FeatureRating } from '@/lib/feedback/features';
 import type { EntryMethod } from '@/lib/mock/data';
 
 export type AnalyticsEventName =
@@ -51,7 +52,8 @@ export type AnalyticsEventName =
   | 'purchase_cancelled'
   | 'purchase_restored'
   | 'trial_started'
-  | 'feature_used';
+  | 'feature_used'
+  | 'feature_rated';
 
 /** One allowed property: a fixed list of tags, a count, or a flag. Nothing
  *  else can be described, so a food name, a calorie figure, a weight, an email
@@ -97,6 +99,7 @@ export const ALLOWED_EVENTS: Record<AnalyticsEventName, Record<string, PropRule>
   purchase_restored: {},
   trial_started: {},
   feature_used: { name: oneOf('ai_brain', 'saved_meals', 'recipes', 'gym_logging', 'morning_brief') },
+  feature_rated: { feature: oneOf<FeatureKey>(...FEATURE_KEYS), rating: oneOf<FeatureRating>('up', 'down') },
 };
 
 const isAllowedEvent = (name: string): name is AnalyticsEventName =>

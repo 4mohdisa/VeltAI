@@ -34,6 +34,7 @@ const EVENTS: AnalyticsEventName[] = [
   'purchase_restored',
   'trial_started',
   'feature_used',
+  'feature_rated',
 ];
 
 beforeEach(async () => {
@@ -67,6 +68,12 @@ test('a free text string is dropped', () => {
   expect(sanitize('scan_failed', { entry: 'label', reason: 'Server said: 2 eggs, 140 kcal' })).toEqual({
     entry: 'label',
   });
+});
+
+test('feature_rated keeps the feature and rating only, never a note', () => {
+  const rated = { feature: 'goals', rating: 'down' };
+  expect(sanitize('feature_rated', { ...rated, note: 'My private note', user_id: 'u1' })).toEqual(rated);
+  expect(sanitize('feature_rated', { feature: 'My private note', rating: 'My private note' })).toBeUndefined();
 });
 
 test('a negative or decimal count is dropped', () => {
