@@ -13882,3 +13882,18 @@
 - 2026-11-30 04:44 Kept the flow file-only with no Maestro or simulator run: Maestro is not installed and simulator flows run only in row 23 and the soak rows.
 - 2026-11-30 04:44 Kept E2E credentials as environment references: secrets never go in the repo or prompts.
 - 2026-11-30 04:44 Recorded the loop flag as a single follow-up on the previous checkpoint: the checkpoint had no open file work, so the next task moves on to the soak flow.
+- 2026-11-30 04:47 Chose Row 27 close-out: the flow is written and the only remaining step is the owner's 2 hour run, so the row can be marked BUILT with owner check pending.
+- 2026-11-30 04:47 This is the one allowed follow-up for the flagged last report (tests not run). The change is YAML and docs only, so the check is the watcher self-test, not tsc or Jest.
+- 2026-11-30 04:47 Jev suggested ask. Not used, since Isa forbids questions; the row is parked with an owner check instead.
+- 2026-11-30 04:47 Jest worker force exit (log line 6011) not traced now; notes say check only if it recurs in a full run.
+- 2026-11-30 04:47 Possible picker leak (router.replace above tabs) and hardcoded ProfileAvatarButton string parked for row 27 owner soak and row 30.
+- 2026-11-30 04:47 Rejected prompt fixed: the loop limit is 5 numbered steps, so this prompt has 5. The brief's 8 step override is superseded by this loop rejection.
+- 2026-11-30 04:47 Row 28 is English only (Isa override 1), so the es and fr snapshot sets are dropped.
+- 2026-11-30 04:47 Row 28 needs no simulator run: Maestro is not installed, and simulator screenshots go to the row 23 flow.
+- 2026-11-30 04:47 Row 27 treated as closed (BUILT, owner check pending) per the notes; the 2 hour run is an owner check.
+- 2026-11-30 04:47 Jev suggested ask at 61%. Not followed: the brief forbids asking, and open items are parked on Isa's lists.
+- 2026-11-30 04:47 Previous prompt was rejected for asking for more than one screen, so this prompt covers only the Summary tab.
+- 2026-11-30 04:47 Jev suggested asking Isa; not done, because Isa forbids questions. Open items are parked instead.
+- 2026-11-30 04:47 Row 28 is English only (Isa override), so es and fr snapshots are skipped.
+- 2026-11-30 04:47 Row 28 compare script and other screens wait for later rounds to stay within the time box.
+- 2026-11-30 04:47 Maestro and simulator screenshots stay parked until Maestro is installed (owner check).
