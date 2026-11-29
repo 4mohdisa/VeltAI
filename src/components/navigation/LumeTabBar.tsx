@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AddMenu } from './AddMenu';
 import { GlassSurface } from './GlassButtons';
+import { FeatureFeedbackHost } from '@/components/feedback/FeatureFeedbackHost';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { categoryAccent, color, layout, motion, radius, shadow, space, zIndex } from '@/lib/design/tokens';
@@ -254,6 +255,8 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
           </Animated.View>
         </Pressable>
       </View>
+
+      <FeatureFeedbackHost bottom={bottom + PLUS_SIZE + space.sm} menuOpen={menuOpen} />
 
       <AddMenu
         visible={menuOpen}

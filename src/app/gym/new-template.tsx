@@ -24,6 +24,7 @@ import { api } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { color, layout, radius, shadow, space, surface } from '@/lib/design/tokens';
 import type { ExerciseLibraryItem, TemplateInput } from '@/lib/types';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 type Item = { exercise: ExerciseLibraryItem; planned: PlannedValues };
 
@@ -125,6 +126,7 @@ export default function NewTemplateScreen() {
         await api.gym.createTemplate(input);
         track('template_created');
       }
+      recordFeatureUse('workout_templates');
       showToast({ message: editing ? t('gymNewTemplate.updated') : t('gymSession.saved'), tone: 'success' });
       router.back();
     } catch {

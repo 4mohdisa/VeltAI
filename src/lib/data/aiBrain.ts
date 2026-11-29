@@ -12,6 +12,7 @@ import { hasAiConsent } from '@/lib/ai/consent';
 import i18n from '@/lib/i18n';
 import type { AIAnomaly, AIBrainProfile, AIInsight, MorningBrief } from '@/lib/types';
 import { handleUpgradeRequired } from '@/lib/billing/upgradePrompt';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 /** Today's morning brief, or null when there's none / not enough data. Marks it
  *  shown (best-effort) once fetched. Fetches NOTHING until the one-time
@@ -169,6 +170,7 @@ export function useAIQuery(): {
       if (res.state === 'not_enough_data') {
         return i18n.t('aiQuery.notEnoughData');
       }
+      if (res.answer) recordFeatureUse('ai_insights');
       return res.answer ?? '';
     } catch (e) {
       // 402 = the server's entitlement gate refused: present the paywall rather

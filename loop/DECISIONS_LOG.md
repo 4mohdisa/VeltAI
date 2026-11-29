@@ -13714,3 +13714,12 @@
 - 2026-11-30 03:43 Row 22 step 3 is the last step for row 22. The Parked items go to KNOWN_ISSUES.md and the row notes.
 - 2026-11-30 03:43 The KNOWN_ISSUES line for the logging park was missing (the report found none). It is added now.
 - 2026-11-30 03:43 Full Jest checkpoint moves to round 531, after the render tests from round 529 and the quick add change.
+- 2026-11-30 03:45 Chose run over Jev's ask (94%). Isa's brief forbids asking; the open items are parked or on Blocked on Isa, so nothing here needs a question. The reason is in the notes.
+- 2026-11-30 03:45 Row 22 stays BUILT per the time box (closed at round 530). Its table scope (coverage report, screen state matrix, accessibility checks) is not done. Parked here and listed for Isa in KNOWN_ISSUES, not reopened, because Isa set the time box and order.
+- 2026-11-30 03:45 Jev rated the last task 58% clean. Accepted: the report's partial flag was for row 22 scope, which is parked, not a missing step in the quick add itself. No second follow-up round spent on it.
+- 2026-11-30 03:45 Round 531 is one checkpoint plus reconciliation of rows 16 and 18, as Isa's order set. Row 14a chip wiring moves to round 532.
+- 2026-11-30 03:45 Scan model approval (LUME_GEMINI_SCAN_MODEL default) stays on Blocked on Isa; not retried.
+- 2026-11-30 03:46 Kept run over Jev's ask: Isa forbids questions, so the row 22 scope question is parked in OWNER_CHECKS_phase4.md as an owner item, not asked. The loop continues on the next task.
+- 2026-11-30 03:46 Row 22 stays BUILT with its scope gap parked (coverage report, state matrix, parity extension, accessibility). Reason: the row's time box is closed at round 530; Isa can reopen it.
+- 2026-11-30 03:46 Prompt uses 5 numbered steps to clear the loop's step limit in the last rejection.
+- 2026-11-30 03:46 Row 14a chip scope limited to wiring; throttle switch, don't-ask-again, feature_rated and npm run feedback stay parked (one part per round).

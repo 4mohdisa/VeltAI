@@ -7,6 +7,7 @@ import { useUserStore } from '@/lib/data/userStore';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { useToastStore } from '@/components/display/toastStore';
+import { useFeatureUse } from '@/lib/feedback/featureUse';
 import { deleteItem, setHasCompletedOnboarding, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import { resetAnalytics } from '@/lib/analytics';
 import { AI_CONSENT_KEY, __resetAiConsentCache } from '@/lib/ai/consent';
@@ -51,6 +52,7 @@ export async function resetAllStores({ keepOnboarding = false }: { keepOnboardin
   useSettingsStore.getState().reset();
   if (!keepOnboarding) useOnboardingStore.getState().reset();
   useToastStore.getState().dismiss();
+  useFeatureUse.getState().reset();
 
   // Offline queue (in-memory + persisted).
   await resetOfflineQueue().catch(() => {});

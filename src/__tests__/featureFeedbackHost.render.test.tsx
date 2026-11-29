@@ -1,0 +1,167 @@
+// PHASE4_ROWS.md row 14a: the chip above the tab bar after a feature is used
+// (src/components/feedback/FeatureFeedbackHost.tsx), with the real chip,
+// throttle and toast store. The prompt store and the API are mocked; the clock
+// is fixed.
+import { usePathname } from 'expo-router';
+import { DeviceEventEmitter, Keyboard } from 'react-native';
+
+import { FeatureFeedbackHost } from '@/components/feedback/FeatureFeedbackHost';
+import { showToast, useToastStore } from '@/components/display/toastStore';
+import { api } from '@/lib/api';
+import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
+import { recordFeatureUse, useFeatureUse } from '@/lib/feedback/featureUse';
+import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import en from '@/lib/i18n/locales/en.json';
+import { act, allText, findAll, renderScreen } from './render/helpers';
+
+jest.mock('expo-router', () => ({ router: {}, usePathname: jest.fn() }));
+jest.mock('@/lib/feedback/promptStore', () => ({
+  loadFeedbackPromptState: jest.fn(),
+  saveFeedbackPromptState: jest.fn(),
+}));
+
+const NOW = Date.UTC(2026, 10, 30, 9, 0, 0);
+const DAY = 24 * 60 * 60 * 1000;
+const chip = en.feedback.chip;
+const load = jest.mocked(loadFeedbackPromptState);
+const path = jest.mocked(usePathname);
+const ready = (over: Partial<FeedbackPromptState> = {}): FeedbackPromptState => ({
+  ...INITIAL_FEEDBACK_PROMPT_STATE,
+  sessionCount: 2,
+  ...over,
+});
+
+const flush = () => act(async () => new Promise((r) => setImmediate(r)));
+const host = (menuOpen = false) => <FeatureFeedbackHost bottom={90} menuOpen={menuOpen} />;
+
+async function render(menuOpen = false) {
+  const tree = renderScreen(host(menuOpen));
+  await flush();
+  return tree;
+}
+const asks = (tree: ReturnType<typeof renderScreen>) => allText(tree).includes(chip.question);
+
+async function press(tree: ReturnType<typeof renderScreen>, label: string) {
+  const control = findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0];
+  await act(async () => (control.props.onPress as () => void)());
+  await flush();
+}
+
+let now: jest.SpyInstance;
+beforeEach(() => {
+  now = jest.spyOn(Date, 'now').mockReturnValue(NOW);
+  path.mockReturnValue('/food');
+  load.mockReset().mockResolvedValue(ready());
+  jest.mocked(saveFeedbackPromptState).mockReset().mockResolvedValue(true);
+  useFeatureUse.getState().reset();
+  useToastStore.getState().dismiss();
+});
+afterEach(() => jest.restoreAllMocks());
+
+test('nothing shows before a feature is used; the chip names the feature after', async () => {
+  const tree = await render();
+  expect(tree.toJSON()).toBeNull();
+  act(() => recordFeatureUse('food_logging'));
+  await flush();
+  expect(allText(tree)).toContain(`${en.feedback.features.food_logging} · ${chip.question}`);
+});
+
+test('hidden in the first session', async () => {
+  load.mockResolvedValue(ready({ sessionCount: 1 }));
+  recordFeatureUse('food_logging');
+  expect(asks(await render())).toBe(false);
+});
+
+test('the same feature stays throttled for 30 days, then may ask again', async () => {
+  load.mockResolvedValue(ready({ lastPromptAt: NOW, lastPromptByFeature: { goals: NOW } }));
+  const tree = await render();
+  for (const [elapsed, shown] of [[0, false], [30 * DAY - 1, false], [30 * DAY, true]] as const) {
+    now.mockReturnValue(NOW + elapsed);
+    act(() => recordFeatureUse('goals'));
+    await flush();
+    expect(asks(tree)).toBe(shown);
+  }
+});
+
+test('another feature waits out the one prompt a day', async () => {
+  load.mockResolvedValue(ready({ lastPromptAt: NOW, lastPromptByFeature: { goals: NOW } }));
+  const tree = await render();
+  for (const [elapsed, shown] of [[DAY - 1, false], [DAY, true]] as const) {
+    now.mockReturnValue(NOW + elapsed);
+    act(() => recordFeatureUse('streaks'));
+    await flush();
+    expect(asks(tree)).toBe(shown);
+  }
+});
+
+test.each(['/', '/food', '/gym'])('shows on the tab %s', async (tab) => {
+  path.mockReturnValue(tab);
+  recordFeatureUse('food_logging');
+  expect(asks(await render())).toBe(true);
+});
+
+test.each(['/food/add', '/gym/session', '/profile/goals', '/ai-query'])('hidden on %s, shown back on a tab', async (screen) => {
+  path.mockReturnValue(screen);
+  recordFeatureUse('food_logging');
+  const tree = await render();
+  expect(asks(tree)).toBe(false);
+  path.mockReturnValue('/');
+  act(() => tree.update(host()));
+  await flush();
+  expect(asks(tree)).toBe(true);
+});
+
+test('hidden while the add menu is open', async () => {
+  recordFeatureUse('food_logging');
+  expect(asks(await render(true))).toBe(false);
+});
+
+test('waits for a toast to go', async () => {
+  showToast({ message: 'Added' });
+  recordFeatureUse('food_logging');
+  const tree = await render();
+  expect(asks(tree)).toBe(false);
+  act(() => useToastStore.getState().dismiss());
+  await flush();
+  expect(asks(tree)).toBe(true);
+});
+
+test('hidden while the keyboard is up', async () => {
+  const listeners: Record<string, () => void> = {};
+  jest.spyOn(Keyboard, 'addListener').mockImplementation((event, cb) => {
+    listeners[event] = cb as () => void;
+    return DeviceEventEmitter.addListener('unused', () => undefined);
+  });
+  const tree = await render();
+  act(() => listeners.keyboardDidShow());
+  act(() => recordFeatureUse('food_logging'));
+  await flush();
+  expect(asks(tree)).toBe(false);
+  act(() => listeners.keyboardDidHide());
+  await flush();
+  expect(asks(tree)).toBe(true);
+});
+
+test.each([
+  ['sent', undefined, en.feedback.rating.sent],
+  ['not sent', new Error('offline'), en.feedback.rating.error],
+])('a thumb posts the feature and rating only, and says it was %s', async (_label, failure, message) => {
+  const post = jest.spyOn(api.feedback, 'post');
+  if (failure) post.mockRejectedValue(failure);
+  else post.mockResolvedValue({ id: 'f1' });
+  recordFeatureUse('photo_scan');
+  const tree = await render();
+  await press(tree, chip.thumbsDown);
+  expect(post.mock.calls).toEqual([[{ kind: 'feature_rating', feature: 'photo_scan', rating: 'down' }]]);
+  expect(useToastStore.getState().current?.message).toBe(message);
+  expect(asks(tree)).toBe(false);
+});
+
+test('dismiss hides it and sends nothing', async () => {
+  const post = jest.spyOn(api.feedback, 'post');
+  recordFeatureUse('photo_scan');
+  const tree = await render();
+  await press(tree, chip.dismiss);
+  expect(asks(tree)).toBe(false);
+  expect(post).not.toHaveBeenCalled();
+});

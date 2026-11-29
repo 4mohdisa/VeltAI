@@ -28,9 +28,13 @@ const ready = (over: Partial<FeedbackPromptState> = {}): FeedbackPromptState => 
 
 const flush = () => act(async () => new Promise((r) => setImmediate(r)));
 
+const chipFor = (duringAction = false, at = NOW) => (
+  <FeatureFeedbackChip use={{ feature: 'barcode_scan', at }} duringAction={duringAction} onRate={onRate} />
+);
+
 async function render(state: FeedbackPromptState) {
   load.mockResolvedValue(state);
-  const tree = renderScreen(<FeatureFeedbackChip featureKey="barcode_scan" onRate={onRate} />);
+  const tree = renderScreen(chipFor());
   await flush();
   return tree;
 }
@@ -64,7 +68,7 @@ afterEach(() => {
 
 test('shows the question and labelled controls for a feature never prompted', async () => {
   const tree = await render(ready());
-  expect(allText(tree)).toContain(chip.question);
+  expect(allText(tree)).toContain(`${en.feedback.features.barcode_scan} · ${chip.question}`);
   for (const label of [chip.thumbsUp, chip.thumbsDown, chip.dismiss]) {
     expect(control(tree, label)).toBeDefined();
   }
@@ -91,10 +95,55 @@ test.each([
   expect(tree.toJSON()).toBeNull();
 });
 
-test('close saves a prompt record and hides without a rating', async () => {
+test('showing the chip records the prompt once, answered or not', async () => {
+  const tree = await render(ready());
+  expect(save).toHaveBeenCalledTimes(1);
+  expect(save).toHaveBeenCalledWith(savedPrompt);
+  await press(tree, chip.thumbsUp);
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+test.each([
+  ['a first-session user', ready({ sessionCount: 1 })],
+  ['another feature asked about within a day', ready({ lastPromptAt: NOW - DAY + 1, lastPromptByFeature: { goals: NOW - DAY + 1 } })],
+])('hidden for %s, with no prompt recorded', async (_label, state) => {
+  expect((await render(state)).toJSON()).toBeNull();
+  expect(save).not.toHaveBeenCalled();
+});
+
+test('hidden during an action with no prompt recorded, then shown once it ends', async () => {
+  load.mockResolvedValue(ready());
+  const tree = renderScreen(chipFor(true));
+  await flush();
+  expect(tree.toJSON()).toBeNull();
+  expect(save).not.toHaveBeenCalled();
+
+  act(() => tree.update(chipFor(false)));
+  await flush();
+  expect(allText(tree)).toContain(chip.question);
+});
+
+test('a new action hides a shown chip for good', async () => {
+  const tree = await render(ready());
+  load.mockResolvedValue(ready({ lastPromptAt: NOW, lastPromptByFeature: { barcode_scan: NOW } }));
+  act(() => tree.update(chipFor(true)));
+  await flush();
+  expect(tree.toJSON()).toBeNull();
+  act(() => tree.update(chipFor(false)));
+  await flush();
+  expect(tree.toJSON()).toBeNull();
+});
+
+test('hidden once the use is ten minutes old', async () => {
+  load.mockResolvedValue(ready());
+  const tree = renderScreen(chipFor(false, NOW - 10 * 60 * 1000));
+  await flush();
+  expect(tree.toJSON()).toBeNull();
+});
+
+test('close hides without a rating', async () => {
   const tree = await render(ready());
   await press(tree, chip.dismiss);
-  expect(save).toHaveBeenCalledWith(savedPrompt);
   expect(onRate).not.toHaveBeenCalled();
   expect(tree.toJSON()).toBeNull();
 });

@@ -14,6 +14,7 @@ import { hasAiConsent, revokeAiConsent } from '@/lib/ai/consent';
 import { formatLongDate } from '@/lib/formatting';
 import { navigate } from '@/lib/nav';
 import { useSettingsStore } from '@/lib/settings/store';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 /** When the server recorded AI consent, or null if it has none or can't be read. */
 async function readConsentedAt(): Promise<string | null> {
@@ -70,7 +71,8 @@ export default function PrivacyScreen() {
     setExporting(true);
     try {
       const data = await api.profile.export();
-      await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.privacyDetails.exportSubject') });
+      const { action } = await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.privacyDetails.exportSubject') });
+      if (action === Share.sharedAction) recordFeatureUse('export');
     } catch {
       showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {

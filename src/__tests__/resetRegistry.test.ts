@@ -6,6 +6,7 @@ import { useGymStore } from '@/lib/data/gymStore';
 import { useUserStore } from '@/lib/data/userStore';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
+import { useFeatureUse } from '@/lib/feedback/featureUse';
 import { enqueue, loadQueue, pendingCount } from '@/lib/offline/queue';
 import { track, pendingCount as analyticsPending, initAnalytics } from '@/lib/analytics';
 import { getItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
@@ -41,6 +42,8 @@ test('sign-out clears every store, the offline queue, and persisted keys', async
   // Onboarding answers wiped.
   expect(useOnboardingStore.getState().goal).toBeNull();
   expect(useOnboardingStore.getState().age).toBeNull();
+  // The logged meal's feature use is forgotten too.
+  expect(useFeatureUse.getState().last).toBeNull();
   // Offline queue drained (in-memory + persisted).
   expect(pendingCount()).toBe(0);
   await loadQueue();

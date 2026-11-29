@@ -6,6 +6,7 @@ import { Share } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
+import { useFeatureUse } from '@/lib/feedback/featureUse';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -46,6 +47,7 @@ const EXPORT = { exported_for: 'user_1', food_logs: [{ food_name: 'Oats' }] };
 let shareSpy: jest.SpyInstance;
 
 beforeEach(() => {
+  useFeatureUse.getState().reset();
   mockExport.mockReset().mockResolvedValue(EXPORT);
   shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
 });
@@ -81,4 +83,16 @@ test('pressing the row calls the export helper once and shares the returned JSON
   expect(mockExport).toHaveBeenCalledTimes(1);
   expect(shareSpy).toHaveBeenCalledTimes(1);
   expect(shareSpy.mock.calls[0][0]).toEqual({ message: JSON.stringify(EXPORT, null, 2) });
+});
+
+test.each([
+  ['a shared export counts as a use', Share.sharedAction, 'export'],
+  ['a dismissed share sheet does not', Share.dismissedAction, undefined],
+])('%s', async (_label, action, feature) => {
+  shareSpy.mockResolvedValue({ action });
+  const tree = await render();
+  await act(async () => {
+    exportRow(tree).props.onPress();
+  });
+  expect(useFeatureUse.getState().last?.feature).toBe(feature);
 });

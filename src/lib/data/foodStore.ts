@@ -32,6 +32,8 @@ import {
 import type { ScanItemStatus } from '@/lib/types';
 import type { ScanConfidenceFactor } from '@/lib/api';
 import { isDevBuild } from '@/lib/env';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import type { FeatureKey } from '@/lib/feedback/features';
 
 // Items carry a stable id so edits/deletes/pending-scan resolution address a row
 // directly (mock items are id-less; ids are assigned when seeding the store).
@@ -216,6 +218,13 @@ type FoodState = {
   reset: () => void;
 };
 
+const FEATURE_OF_METHOD: Record<EntryMethod, FeatureKey> = {
+  photo: 'photo_scan',
+  barcode: 'barcode_scan',
+  voice: 'food_logging',
+  manual: 'food_logging',
+};
+
 /** Write a new day map and re-mirror the visible day from it. Every mutation
  *  goes through here so `meals` can never drift from `byDate`. */
 function commit(state: { selectedDate: string }, byDate: Record<string, StoredMeal[]>) {
@@ -258,6 +267,8 @@ export const useFoodStore = create<FoodState>((set) => {
 
     logMeal: (slot, item, method, pending = false, date) => {
       const id = nextId('it');
+      // A pending row is a scan still under review; saving it is the use.
+      if (!pending) recordFeatureUse(FEATURE_OF_METHOD[method]);
       set((s) => {
         // An explicit date wins; otherwise the row lands on the day being shown.
         const day = date ?? s.selectedDate;

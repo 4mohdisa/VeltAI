@@ -38,6 +38,7 @@ import { isDevBuild } from '@/lib/env';
 import { navigate } from '@/lib/nav';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 // Restore Purchases (Apple requires this for any app with IAP). Result via toast.
 // Guards against a double tap: the row has no busy state, so without this a
@@ -91,7 +92,8 @@ export default function ProfileScreen() {
     setExporting(true);
     try {
       const data = await api.profile.export();
-      await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.exportTitle') });
+      const { action } = await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.exportTitle') });
+      if (action === Share.sharedAction) recordFeatureUse('export');
     } catch {
       showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {

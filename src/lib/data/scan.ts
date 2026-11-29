@@ -15,6 +15,7 @@ import type { ScanFeedbackRating } from '@/lib/types';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { showToast } from '@/components/display/toastStore';
 import { devWarn, isDevBuild } from '@/lib/env';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 // Active status pollers keyed by the LOCAL review-row id, so save/discard can
 // cancel a still-running poll. Pollers also self-terminate on ready/failed/60s.
@@ -350,6 +351,7 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
       // The sync fallback both completes and confirms in one step (no review).
       track('scan_completed', { entry: scanEntryOf(localId) });
       track('scan_confirmed', { entry: scanEntryOf(localId) });
+      recordFeatureUse('photo_scan');
       scanEntries.delete(localId);
       registerMealCreate(
         localId,
@@ -500,6 +502,7 @@ export function saveScannedItem(itemId: string): void {
   // Apply the final macros + 'confirmed' status locally (now counts toward totals).
   useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed' });
   track('scan_confirmed', { entry: scanEntryOf(itemId) });
+  recordFeatureUse('photo_scan');
   scanEntries.delete(itemId);
 
   // Persist. registerMealCreate swaps the returned server id onto the row and

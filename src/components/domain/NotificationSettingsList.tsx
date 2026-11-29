@@ -15,6 +15,7 @@ import { formatTime } from '@/lib/formatting';
 import { rescheduleToday } from '@/lib/notifications/daily';
 import type { LocalMinutes, NotificationCategory, NotificationSettings, QuietHours } from '@/lib/notifications/types';
 import { hydrateNotificationSettings, useSettingsStore } from '@/lib/settings/store';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 const CATEGORIES: { category: NotificationCategory; icon: string }[] = [
   { category: 'meal_reminder', icon: 'restaurant-outline' },
@@ -44,6 +45,7 @@ export function NotificationSettingsList() {
   // The daily schedule reschedules only when permission is already granted and never prompts.
   const save = (patch: Partial<NotificationSettings>) => {
     setNotifications(patch);
+    recordFeatureUse('notifications');
     void rescheduleToday();
   };
   const toggle = (category: NotificationCategory, on: boolean) =>

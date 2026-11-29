@@ -15,6 +15,7 @@ import { useSettingsStore } from '@/lib/settings/store';
 import type { ActivityLevel, CuisineType, DietaryRequirement } from '@/lib/types';
 import type { EntryMethod, MealSlot, SavedFood } from '@/lib/mock/data';
 import { devWarn } from '@/lib/env';
+import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 const food = () => useFoodStore.getState();
 const gym = () => useGymStore.getState();
@@ -205,6 +206,7 @@ export const logGymSession = (
   gym().logGymSession(session);
   const localId = gym().sessions.find((s) => s.date === 'Today')?.id ?? '';
   track('workout_logged');
+  recordFeatureUse('gym_session');
   // GymSessionInput has no effort/energy field (backend session row is
   // date/name/notes/duration only) — both stay device-local on the store session.
   // The whole create → exercises → complete sequence goes through the offline
@@ -230,6 +232,7 @@ export const logGymSession = (
 export const applyFreeze = (offsetDays = 0) => {
   if (gym().streak.freezesAvailable <= 0) return;
   gym().applyFreeze(offsetDays);
+  recordFeatureUse('streaks');
   sync(api.gym.freeze());
 };
 
@@ -260,6 +263,7 @@ export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: Activit
   });
   useUserStore.getState().setProfile({ goal: profile.goal, activityLevel: profile.activityLevel });
   useSettingsStore.getState().setServerGoals(goalsFromApi(saved));
+  recordFeatureUse('goals');
 }
 
 /**

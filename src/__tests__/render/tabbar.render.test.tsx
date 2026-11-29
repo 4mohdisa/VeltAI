@@ -8,6 +8,7 @@
 // These mount the real component and press it, rather than reading its source.
 import { router } from 'expo-router';
 
+import { FeatureFeedbackHost } from '@/components/feedback/FeatureFeedbackHost';
 import { LumeTabBar, TAB_BAR_CLEARANCE, tabBarBottomOffset } from '@/components/navigation/LumeTabBar';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -186,4 +187,15 @@ describe('clearance maths', () => {
     const flat = { top: 20, bottom: 0, left: 0, right: 0 };
     expect(tabBarBottomOffset(flat)).toBeGreaterThan(0);
   });
+});
+
+test('the feedback chip sits above the bar and knows when the add menu is open', async () => {
+  const { props } = makeProps();
+  const tree = renderScreen(<LumeTabBar {...props} />);
+  await act(async () => {});
+  const host = () => tree.root.findByType(FeatureFeedbackHost).props;
+  expect(host().menuOpen).toBe(false);
+  expect(host().bottom).toBeGreaterThan(tabBarBottomOffset(insets));
+  act(() => pressableWithLabel(tree, 'Add').props.onPress());
+  expect(host().menuOpen).toBe(true);
 });
