@@ -197,8 +197,9 @@ export async function hydrateFoodLog(date?: string): Promise<void> {
     loadQueue().then(() => showQueued(day)),
   ]);
   const queued = new Set([...queuedBefore, ...showQueued(day)]);
-  const merged = mergeMeals(mealsFromLogs(rows), useFoodStore.getState().byDate[day] ?? [], queued);
-  useFoodStore.getState().setDayMeals(day, merged);
+  const { byDate, heldEdits, setDayMeals } = useFoodStore.getState();
+  const edited = rows.map((r) => ({ ...r, ...heldEdits[r.id] }));
+  setDayMeals(day, mergeMeals(mealsFromLogs(edited), byDate[day] ?? [], queued));
 }
 async function hydrateSavedFoods(): Promise<void> {
   const rows = await api.savedFoods.list();

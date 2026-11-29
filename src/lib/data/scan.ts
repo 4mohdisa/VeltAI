@@ -6,7 +6,7 @@ import { api, ApiError, type FoodLog } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH } from './mutations';
 import { barcodeProductFromApi, isServerId, SLOTS } from './mappers';
-import { selectedFoodDate, useFoodStore, type StoredFoodItem } from './foodStore';
+import { findFoodItem, selectedFoodDate, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
 import { aiDetectedItems, type DetectedItem } from '@/lib/mock/ai';
 import { exampleBarcodeProduct, lookupBarcode, type BarcodeProduct } from '@/lib/food/barcode';
@@ -305,7 +305,7 @@ export function updateFoodLogStatus(
       matchedMealName: matched?.name,
       matchedMealWeightG: matchedTotal > 0 ? matchedTotal : undefined,
     });
-    const slot = findScanItem(localId)?.slot ?? slotForNow();
+    const slot = findFoodItem(localId)?.slot ?? slotForNow();
     scanEstimates.set(localId, {
       name: log.food_name,
       weightG: qty,
@@ -356,7 +356,7 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
       recordFeatureUse('photo_scan');
       scanEntries.delete(localId);
       queueMealCreate(localId, queueKey, SCAN_CONFIRM_PATH, {
-        date: findScanItem(localId)?.day ?? selectedFoodDate(),
+        date: findFoodItem(localId)?.day ?? selectedFoodDate(),
         meal_type: slot,
         food_name: r.food_name,
         quantity: r.quantity,
@@ -437,18 +437,6 @@ const warn = (label: string) => (e: unknown) => {
   devWarn(`[scan] ${label}:`, e);
 };
 
-/** Find a scanned row, with the day and slot it lives in (its date and meal_type
- *  for confirm). Any day: the user may have moved on since the scan. */
-function findScanItem(itemId: string): { item: StoredFoodItem; slot: MealSlot; day: string } | null {
-  for (const [day, meals] of Object.entries(useFoodStore.getState().byDate)) {
-    for (const m of meals) {
-      const item = m.items.find((it) => it.id === itemId);
-      if (item) return { item, slot: m.slot, day };
-    }
-  }
-  return null;
-}
-
 /**
  * Persist a reviewed scan row. Scales the stored (per-estimate) macros to the
  * user's chosen weight, records a /correction when the name or weight changed
@@ -459,7 +447,7 @@ function findScanItem(itemId: string): { item: StoredFoodItem; slot: MealSlot; d
  */
 export function saveScannedItem(itemId: string): void {
   stopPoller(itemId); // ready by now, but never leave a poll running
-  const found = findScanItem(itemId);
+  const found = findFoodItem(itemId);
   if (!found) return;
   const { item, slot, day } = found;
 
@@ -503,7 +491,8 @@ export function saveScannedItem(itemId: string): void {
 
   // Apply the final macros + 'confirmed' status locally (now counts toward totals).
   const queueKey = newQueueKey();
-  useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed', queueKey });
+  // The confirm rewrites the server row, so its version no longer holds.
+  useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed', queueKey, version: undefined });
   track('scan_confirmed', { entry: scanEntryOf(itemId) });
   recordFeatureUse('photo_scan');
   scanEntries.delete(itemId);
@@ -535,7 +524,7 @@ export function saveScannedItem(itemId: string): void {
  *  estimate the user explicitly rejected resurrected as a review card on the
  *  next refresh — and, once 'ready', sat in the log forever. */
 export function discardScannedItem(itemId: string): void {
-  const item = findScanItem(itemId)?.item;
+  const item = findFoodItem(itemId)?.item;
   stopPoller(itemId); // cancel an in-flight poll if discarded mid-analysis
   scanEstimates.delete(itemId);
   track('scan_discarded', { entry: scanEntryOf(itemId) });

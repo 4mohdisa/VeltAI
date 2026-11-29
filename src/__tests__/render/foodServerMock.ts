@@ -1,6 +1,8 @@
 // Shared fetch stand-in for the save retry render tests: a server that keeps one
 // row per Idempotency-Key on POST /api/food/logs and ignores the header on every
-// other route (backend/internal/food).
+// other route (backend/internal/food). The rows a test puts in `rows` are listed by
+// GET and edited by PATCH, which refuses a stale version with 409.
+import type { FoodLog, FoodLogPatch } from '@/lib/api';
 
 /** Longer than the client's 15 second request deadline. */
 export const PAST_DEADLINE_MS = 20_000;
@@ -12,31 +14,48 @@ export type FoodServer = {
   posts: Post[];
   /** The rows the server holds. */
   saved: Map<string, unknown>;
+  rows: FoodLog[];
+  patches: FoodLogPatch[];
 };
+
+const answer = (status: number, data: unknown, error: string | null = null) => ({
+  ok: error === null,
+  status,
+  json: async () => ({ data, error }),
+});
+
+function patchRow(server: FoodServer, id: string, { version, ...fields }: FoodLogPatch) {
+  const row = server.rows.find((r) => r.id === id);
+  if (!row) return answer(404, null, 'not found');
+  if (version !== undefined && version !== row.version) return answer(409, null, 'changed since it was read');
+  Object.assign(row, fields, { version: `${row.version}+` });
+  return answer(200, { ...row });
+}
 
 /** Install the server as global fetch. Change `mode` to break or mend it. */
 export function installFoodServer(): FoodServer {
-  const server: FoodServer = { mode: 'ok', posts: [], saved: new Map() };
+  const server: FoodServer = { mode: 'ok', posts: [], saved: new Map(), rows: [], patches: [] };
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string, init: RequestInit) => {
     const path = new URL(url).pathname;
+    if (init.method === 'GET') return answer(200, server.rows.map((r) => ({ ...r })));
     const key = (init.headers as Record<string, string>)['Idempotency-Key'];
     const body: unknown = JSON.parse(String(init.body));
+    if (init.method === 'PATCH') {
+      server.patches.push(body as FoodLogPatch);
+      return patchRow(server, path.split('/').pop() ?? '', body as FoodLogPatch);
+    }
     server.posts.push({ path, key, body });
     if (server.mode === 'down') throw new TypeError('Network request failed');
-    if (server.mode === 'rejects') return { ok: false, status: 400, json: async () => ({ data: null, error: 'bad' }) };
-    if (server.mode === 'expired') return { ok: false, status: 401, json: async () => ({ data: null, error: 'unauthorized' }) };
+    if (server.mode === 'rejects') return answer(400, null, 'bad');
+    if (server.mode === 'expired') return answer(401, null, 'unauthorized');
     const id = path === '/api/food/logs' && key ? key : `row-${server.posts.length}`;
     if (!server.saved.has(id)) server.saved.set(id, body);
     if (server.mode === 'savedThenHangs') return new Promise(() => {});
-    return { ok: true, status: 201, json: async () => ({ data: { id }, error: null }) };
+    return answer(201, { id });
   });
   return server;
 }
 
 /** Answer the next request with this failure, saving nothing. */
 export const answerOnce = (status: number) =>
-  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
-    ok: false,
-    status,
-    json: async () => ({ data: null, error: 'failed' }),
-  }));
+  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => answer(status, null, 'failed'));

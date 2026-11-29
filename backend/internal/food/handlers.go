@@ -257,6 +257,10 @@ func (h *handler) patchLog(w http.ResponseWriter, r *http.Request) {
 	}
 
 	updated, err := h.store.UpdateLog(r.Context(), id, p)
+	if errors.Is(err, ErrConflict) {
+		httpx.Error(w, http.StatusConflict, err.Error())
+		return
+	}
 	if err != nil {
 		httpx.Error(w, http.StatusInternalServerError, "failed to update log")
 		return

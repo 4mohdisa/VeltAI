@@ -22,15 +22,16 @@ func (s *PGStore) ensureProfile(ctx context.Context, userID string) error {
 	return err
 }
 
+// xmin, the id of the transaction that last wrote the row, is its version.
 const logCols = `id, user_id, date, meal_type, food_name, brand, barcode, quantity, unit,
-	calories, protein, carbs, fat, fibre, source, created_at, status, scan_results`
+	calories, protein, carbs, fat, fibre, source, created_at, status, scan_results, xmin::text`
 
 func scanLog(row pgx.Row) (Log, error) {
 	var l Log
 	var d time.Time
 	err := row.Scan(&l.ID, &l.UserID, &d, &l.MealType, &l.FoodName, &l.Brand, &l.Barcode,
 		&l.Quantity, &l.Unit, &l.Calories, &l.Protein, &l.Carbs, &l.Fat, &l.Fibre,
-		&l.Source, &l.CreatedAt, &l.Status, &l.ScanResults)
+		&l.Source, &l.CreatedAt, &l.Status, &l.ScanResults, &l.Version)
 	if err != nil {
 		return Log{}, err
 	}
@@ -131,11 +132,14 @@ func (s *PGStore) UpdateLog(ctx context.Context, id string, p LogPatch) (Log, er
 		fat       = COALESCE($12, fat),
 		fibre     = COALESCE($13, fibre),
 		source    = COALESCE($14, source)
-		WHERE id::text = $1 RETURNING `+logCols,
+		WHERE id::text = $1 AND ($15::text IS NULL OR xmin::text = $15) RETURNING `+logCols,
 		id, p.Date, p.MealType, p.FoodName, p.Brand, p.Barcode, p.Quantity, p.Unit,
-		p.Calories, p.Protein, p.Carbs, p.Fat, p.Fibre, p.Source)
+		p.Calories, p.Protein, p.Carbs, p.Fat, p.Fibre, p.Source, p.Version)
 	l, err := scanLog(row)
 	if errors.Is(err, pgx.ErrNoRows) {
+		if p.Version != nil {
+			return Log{}, ErrConflict
+		}
 		return Log{}, ErrNotFound
 	}
 	return l, err

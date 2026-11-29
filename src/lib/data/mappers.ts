@@ -90,6 +90,7 @@ export function mealsFromLogs(rows: (FoodLog & { queueKey?: string })[]): Stored
         // direction, and is logged in DECISIONS.md.
         ...(r.fibre > 0 ? { fibre: r.fibre } : {}),
         ...(r.queueKey ? { queueKey: r.queueKey } : {}),
+        ...(r.version ? { version: r.version } : {}),
         ...(r.status ? { status: r.status as StoredFoodItem['status'] } : {}),
         ...(sr?.scan_session_id
           ? {
@@ -172,6 +173,7 @@ export function logInputFromItem(
   };
 }
 
+/** Holds only the fields the patch changes. */
 export function logPatchFromItem(patch: {
   name?: string;
   quantityG?: number;
@@ -183,7 +185,7 @@ export function logPatchFromItem(patch: {
   /** A move to another meal (V6). Absent = the row stays where it is. */
   slot?: MealSlot;
 }): Partial<FoodLogInput> {
-  return {
+  const fields: Partial<FoodLogInput> = {
     meal_type: patch.slot,
     food_name: patch.name,
     quantity: patch.quantityG,
@@ -193,6 +195,7 @@ export function logPatchFromItem(patch: {
     fat: patch.fat,
     fibre: patch.fibre,
   };
+  return Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
 }
 
 // --- Goals ----------------------------------------------------------------------

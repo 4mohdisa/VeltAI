@@ -10,7 +10,11 @@ import (
 	"time"
 )
 
-var ErrNotFound = errors.New("not found")
+var (
+	ErrNotFound = errors.New("not found")
+	// ErrConflict means the row changed after the version a patch was based on.
+	ErrConflict = errors.New("changed since it was read")
+)
 
 type Log struct {
 	ID        string    `json:"id"`
@@ -38,6 +42,8 @@ type Log struct {
 	// pipeline's per-region breakdown + confidence (null for non-pipeline rows).
 	Status      string          `json:"status"`
 	ScanResults json.RawMessage `json:"scan_results,omitempty"`
+	// Version changes with every write to the row.
+	Version string `json:"version"`
 }
 
 type LogPatch struct {
@@ -54,6 +60,9 @@ type LogPatch struct {
 	Fat      *float64 `json:"fat"`
 	Fibre    *float64 `json:"fibre"`
 	Source   *string  `json:"source"`
+	// Version, when set, must still be the row's: otherwise UpdateLog writes
+	// nothing and returns ErrConflict.
+	Version *string `json:"version"`
 }
 
 type Summary struct {

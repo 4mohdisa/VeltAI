@@ -1,20 +1,20 @@
-# Lume Loop Notes: Phase 4 (round 620)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts may have up to 8 steps. Every prompt must say: work only on loop/phase4, never switch, push or merge.
+# Lume Loop Notes: Phase 4 (round 623)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions to Isa: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps. Every prompt says: work only on loop/phase4, never switch, push or merge.
 
 ## Isa checks (not blocking)
-Migrations 20261130000001, 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage; consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts promise a free tier.
-Privacy: approve 21 events plus ratings wording, then redeploy web policy.
+Migrations 20261130000001, 20261201000001; Go patch pin; LUME_DB_MAX_CONNS; StoreKit scheme; USDA key; Maestro install; App Store prices; notification storage; consent withdrawal; 2 hour soak; light only; hosting and Clerk LUME_ renames; lume:// scheme; web legal.ts and faq.ts and in-app Terms promise a free tier.
+Privacy: approve 21 events and ratings wording, then redeploy web policy.
 Scan model (URGENT): approve, set LUME_GEMINI_SCAN_MODEL, run one live scan. gemini-2.5-flash shuts down 1 Dec 2026.
 Deploy backend before app (feature_rated makes old backend reject batches).
 
 ## State
-BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-14a, 14b, 15-19, 21, 22, 24, 26, 28-30 (20, 26, 27 owner check pending).
-PARTIAL: 6b, 9, 23, 25, 31. DIFFERENT: none.
+BUILT: 1-8, 2.2, 2b-2d, 6, 6b, 7, 8, 10-14a, 14b, 15-19, 21, 22, 24, 26, 28-31 (20, 26, 27 owner check pending).
+PARTIAL: 9 (blocked on copy), 23, 25, 31. DIFFERENT: 30 (verify in PHASE4_ROWS.md).
 
 ## Blocked on Isa (do not retry)
 - Unsent meals and workouts after expired session: keep or clear across accounts.
 - Integration paging; null context; null byte guard; shared test helper; shared rate limiter; coverage scope; 403 vs 404 (403 kept); RevenueCat header; pool size.
-- Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ wording, Summary gym error.
+- Copy: consent, win back, leaving (row 9), target weight, paywall terms, retention message, web legal and FAQ wording, in-app Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit: device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
 - Confirm: scan body limit 24 MB; scan model; app light only.
 - Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
@@ -24,10 +24,11 @@ PARTIAL: 6b, 9, 23, 25, 31. DIFFERENT: none.
 
 ## Open work
 - 14a parked: Ask me switch, don't ask again, npm run feedback. HealthKit not wired (device steps).
-- 22: coverage report, state matrix, parity extension, accessibility parked.
-- 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete; queued toasts say back online on expired session.
-- 31: successful refresh no replay; yesterday's refused queued workout stays in streak; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; effort not stored in queue; lost reply can show workout twice; rebuild queued gym rows after restart (hydrateGym).
-- Other: act warnings at summaryGymStatus.loading.render.test.tsx:139; pull to refresh disables gym button; worker exit warning intermittent; same-day sheet strings English only; queue.ts console.warn English; secrets scanner misses some keys; scanner skips unreadable files silently.
+- 22 parked: coverage report, state matrix, parity extension, accessibility.
+- 25: concurrent edits (conflict PATCH loses edit: IN PROGRESS round 623); synced edits not queued; in-flight POST lands after delete; queued toasts say back online on expired session.
+- 31: successful refresh no replay; yesterday's refused queued workout stays in streak; gym/session.tsx:655 replace may stack tabs; open screens do not redraw at midnight; already_checked_in not tied to a date; effort not stored in queue; lost reply can show workout twice; rebuild queued gym rows after restart.
+- Other: act warnings at summaryGymStatus.loading.render.test.tsx:139; pull to refresh disables gym button; worker exit warning intermittent; same-day sheet strings English only; queue.ts console.warn English; secrets scanner misses some keys and skips unreadable files; stale free scan comments in label-scan.tsx and scanSeam.test.ts.
+- handleUpgradeRequired ignores RevenueCat paywall result (row 6b).
 
 ## Parked (fix only in its row)
 - 21: search 200 with no results when both sources fail; 429 generic error; OFF values not range checked.
@@ -35,7 +36,7 @@ PARTIAL: 6b, 9, 23, 25, 31. DIFFERENT: none.
 - 8: win back copy; cancelled plan opens winback; refunded plans show paywall.
 - 7: trial copy; Restore during purchase; Subscribe during restore.
 - 9: usage sentence; Apple signature unchecked (flag off).
-- 14a: exception after save would show error and a retry would count twice.
+- 14a: exception after save would show error and retry would count twice; FeatureRatingForm can double send.
 - 19: gym sessions query misleads planner; profile insert repeated on food create.
 - 26: seed guard accepts any localhost port; seed users cannot sign in.
 - Food: scan log delete FK; saved food skips checks; food name uncapped.
@@ -69,11 +70,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
 - Time box: round 574 row 28, round 577 row 30, round 619 row 14a closed by time box.
-- Round 603, 618: 8 step prompts rejected by loop; now 5 steps max per prompt.
+- Round 603, 618, 623: prompts with more than 5 steps rejected by loop; max 5 steps.
 - Round 604: Save anyway kept as a confirm.
 - Round 606: scan model from LUME_GEMINI_SCAN_MODEL; default stays until Isa approves.
 - Round 610: 401 first save kept in queue; sign out clears queue.
 - Round 613-614: queueExpired option (off by default); 400, 403, 422 not queued.
 - Round 615: feature_rated shipped (names and rating only, opt-in).
-- Round 617-619: feature_rated sent from FeatureRatingForm; Jev top pick ignored; prompt rewritten with branch rule.
-- Round 620: 14a BUILT by time box; next task row 6b.
+- Round 620: 14a BUILT by time box. Round 621: 6b BUILT.
+- Round 622: checkpoint, no changes. Next work Row 25.
+- Round 623: Row 25 conflict PATCH picked (5 step prompt). Jev 'ask' not used: Isa forbids questions.

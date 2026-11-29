@@ -14115,3 +14115,11 @@
 - 2026-11-30 06:07 Prompt includes the explicit loop/phase4 branch rule, after round 618 was rejected for lacking it.
 - 2026-11-30 06:07 Prompt uses 5 steps, within the 8 step limit.
 - 2026-11-30 06:07 Owner items (deploy backend before app, privacy wording, scan model) stay on Blocked on Isa. Not repeated in the prompt.
+- 2026-11-30 06:09 622: checkpoint round as the loop note asks: full tsc and full app Jest, no file changes, because a handover just happened and Claude Code now knows only the summary.
+- 2026-11-30 06:09 622: Row 9 leaving copy stays on Blocked on Isa (same blocker twice). Not retried. Next surface after the checkpoint is Row 25.
+- 2026-11-30 06:09 622: Terms free tier wording in en.json added to Blocked on Isa. Legal wording is Isa's to change, not the loop's.
+- 2026-11-30 06:09 Round 623 picks Row 25 conflict PATCH: it is a data loss bug and the smallest open item in the core list.
+- 2026-11-30 06:09 Previous prompt was rejected for 6 steps; this one has 5.
+- 2026-11-30 06:09 Row 9 stays blocked: leaving copy needs Isa's wording.
+- 2026-11-30 06:09 Jev suggested ask; not used because Isa forbids questions. Choosing the smallest run task instead.
+- 2026-11-30 06:09 Row 25 box: rounds counted from 622; park leftovers at round 12 of the box, close at 15.

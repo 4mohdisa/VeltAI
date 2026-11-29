@@ -30,7 +30,7 @@ import {
   type SavedFood,
 } from '@/lib/mock/data';
 import type { ScanItemStatus } from '@/lib/types';
-import type { ScanConfidenceFactor } from '@/lib/api';
+import type { FoodLogPatch, ScanConfidenceFactor } from '@/lib/api';
 import { isDevBuild } from '@/lib/env';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import type { FeatureKey } from '@/lib/feedback/features';
@@ -48,6 +48,8 @@ export type StoredFoodItem = FoodItem & {
   /** The idempotency key this row was saved under. While that key is in the
    *  offline queue the row is waiting to sync (`pending` means a scan skeleton). */
   queueKey?: string;
+  /** The server row's version when this row was last read or saved. */
+  version?: string;
   status?: ScanItemStatus;
   scanSessionId?: string;
   // The server food_logs row behind a scan review card. Local rows learn it
@@ -100,6 +102,7 @@ export type ScannedItemPatch = Partial<
     | 'confidenceLabel'
     | 'confidenceFactors'
     | 'queueKey'
+    | 'version'
   >
 >;
 
@@ -190,6 +193,9 @@ type FoodState = {
   /** Every day fetched or written this session, keyed by ISO date. */
   byDate: Record<string, StoredMeal[]>;
   savedFoods: SavedFood[];
+  /** Edits the server does not have, by row id: being saved, or refused because
+   *  the row had changed (409). Hydration shows them over the server's row. */
+  heldEdits: Record<string, FoodLogPatch | undefined>;
 
   // --- day selection ---
   /** Show a different day. Cached days appear instantly; an unfetched day is
@@ -206,7 +212,7 @@ type FoodState = {
    *  the meal if that slot has none yet. Returns the new item id (for
    *  pending-scan resolution). */
   logMeal: (slot: MealSlot, item: NewFoodItem, method: EntryMethod, pending?: boolean, date?: string) => string;
-  editFoodItem: (itemId: string, patch: Partial<FoodItem>) => void;
+  editFoodItem: (itemId: string, patch: Partial<StoredFoodItem>) => void;
   /** Move a row to another meal on its own day; an emptied meal goes away. */
   moveFoodItem: (itemId: string, slot: MealSlot) => void;
   deleteFoodItem: (itemId: string) => void;
@@ -273,10 +279,11 @@ export const useFoodStore = create<FoodState>((set) => {
     byDate: initial,
     meals: initial[today] ?? [],
     savedFoods: seedSaved(),
+    heldEdits: {},
     reset: () => {
       const fresh = seedByDate();
       const day = localToday();
-      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved() });
+      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved(), heldEdits: {} });
     },
 
     setSelectedDate: (date) =>
@@ -439,3 +446,15 @@ export const useFoodStore = create<FoodState>((set) => {
  *  Screens that call the API directly (quick add, label scan, saved meals,
  *  recipes) use this instead of "today" so a log lands on the day on screen. */
 export const selectedFoodDate = (): string => useFoodStore.getState().selectedDate;
+
+/** Find a food row, with the day and slot it lives in. Any day: the user may have
+ *  moved on since it was logged. */
+export function findFoodItem(itemId: string): { item: StoredFoodItem; slot: MealSlot; day: string } | null {
+  for (const [day, meals] of Object.entries(useFoodStore.getState().byDate)) {
+    for (const m of meals) {
+      const item = m.items.find((it) => it.id === itemId);
+      if (item) return { item, slot: m.slot, day };
+    }
+  }
+  return null;
+}

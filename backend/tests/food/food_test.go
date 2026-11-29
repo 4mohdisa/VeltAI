@@ -91,6 +91,7 @@ func (f *fakeStore) CreateLog(_ context.Context, l food.Log) (food.Log, error) {
 	f.n++
 	l.ID = fmt.Sprintf("log_%d", f.n)
 	l.CreatedAt = time.Now()
+	l.Version = "1"
 	f.logs = append(f.logs, l)
 	return l, nil
 }
@@ -109,6 +110,10 @@ func (f *fakeStore) UpdateLog(_ context.Context, id string, p food.LogPatch) (fo
 		if l.ID != id {
 			continue
 		}
+		if p.Version != nil && *p.Version != l.Version {
+			return food.Log{}, food.ErrConflict
+		}
+		l.Version += "+"
 		if p.Date != nil {
 			l.Date = *p.Date
 		}

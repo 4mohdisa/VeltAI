@@ -374,6 +374,8 @@ export type FoodLog = {
   // per-region breakdown + confidence (present once status is 'ready').
   status?: string;
   scan_results?: ScanResults | null;
+  /** Changes with every write to the row. */
+  version?: string;
 };
 
 // One factor contributing to a scan's confidence score.
@@ -446,7 +448,8 @@ export type FoodLogInput = {
   fibre?: number;
   source?: string;
 };
-export type FoodLogPatch = Partial<FoodLogInput>;
+/** With a `version`, refused with 409 once the row has moved on from it. */
+export type FoodLogPatch = Partial<FoodLogInput> & { version?: string };
 
 export type DailySummary = {
   date: string;

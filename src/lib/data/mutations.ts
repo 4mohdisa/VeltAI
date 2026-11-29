@@ -2,16 +2,16 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, type FoodLogInput, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
+import { api, ApiError, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import i18n from '@/lib/i18n';
 import { amendQueued, discardQueued, newQueueKey, onCreated, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
-import { useFoodStore, type NewFoodItem } from './foodStore';
+import { findFoodItem, useFoodStore, type NewFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
-import { bodyFromOnboarding } from './hooks';
+import { bodyFromOnboarding, hydrateFoodLog } from './hooks';
 import { deriveGoals, goalForDerivation, goalTypeOf, type PlanGoal } from '@/lib/goals/derive';
 import { useSettingsStore } from '@/lib/settings/store';
 import type { ActivityLevel, CuisineType, DietaryRequirement } from '@/lib/types';
@@ -191,9 +191,7 @@ const withServerId = (pending: Map<string, Promise<string | null>>, id: string, 
 /** Run `op` on the food row's queued write, if it has one: once its first save is
  *  decided when that is still in flight, else now. */
 const withQueueKey = (itemId: string, op: (queueKey: string) => Promise<void>) => {
-  const queueKey = Object.values(food().byDate)
-    .flatMap((meals) => meals.flatMap((m) => m.items))
-    .find((it) => it.id === itemId)?.queueKey;
+  const queueKey = findFoodItem(itemId)?.item.queueKey;
   if (!queueKey) return;
   const inFlight = pendingMealCreates.get(itemId);
   sync(inFlight ? inFlight.then(() => op(queueKey)) : op(queueKey));
@@ -274,13 +272,50 @@ export async function saveFoodLog(
   return row;
 }
 
+const heldEdit = (id: string) => food().heldEdits[id];
+const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
+  useFoodStore.setState((s) => ({ heldEdits: { ...s.heldEdits, [id]: edit } }));
+
+// Rows with a PATCH on the wire. An edit made meanwhile waits for its answer, which
+// brings the version it has to carry.
+const savingEdits = new Set<string>();
+
+const sendHeldEdits = async (id: string) => {
+  for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
+    try {
+      const { version } = await api.foodLogs.update(id, { ...edit, version: findFoodItem(id)?.item.version });
+      food().editFoodItem(id, { version });
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 409) {
+        const row = findFoodItem(id);
+        if (!row) return;
+        showToast({ message: i18n.t('preferences.food.saveFailed'), tone: 'error' });
+        sync(hydrateFoodLog(row.day));
+        return;
+      }
+      devWarn('[data] background sync failed:', e);
+    }
+    if (heldEdit(id) === edit) holdEdit(id, undefined);
+  }
+};
+
+/** Save an edit to a server row, with any edit of it still held. One the server
+ *  refuses because the row has changed (409) stays held and on screen over the
+ *  refetched row, until the user saves again. */
+const saveFoodEdit = async (id: string, changes: FoodLogPatch) => {
+  holdEdit(id, { ...heldEdit(id), ...changes });
+  if (savingEdits.has(id)) return;
+  savingEdits.add(id);
+  await sendHeldEdits(id).finally(() => savingEdits.delete(id));
+};
+
 /** `slot` moves the row to another meal (V6) — in the same PATCH as the edit. */
 export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: MealSlot) => {
   const itemId = currentMealId(id);
   const changes = logPatchFromItem({ ...patch, slot });
   food().editFoodItem(itemId, patch);
   if (slot) food().moveFoodItem(itemId, slot);
-  withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.update(serverId, changes));
+  withServerId(pendingMealCreates, itemId, (serverId) => saveFoodEdit(serverId, changes));
   withQueueKey(itemId, (queueKey) => amendQueued(queueKey, changes));
 };
 

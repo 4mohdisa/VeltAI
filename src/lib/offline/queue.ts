@@ -305,13 +305,12 @@ export function whenLanded<T>(m: QueuedMutation, onLanded: (row: T) => void): vo
 }
 
 /** Change the body of a write that has not synced, under the same key. No-op once
- *  it has gone; undefined fields are left as they were. */
+ *  it has gone. */
 export async function amendQueued(idempotencyKey: string, fields: object): Promise<void> {
   const m = queue.find((q) => q.idempotencyKey === idempotencyKey);
   if (!m) return;
-  const changed = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
-  m.body = { ...(m.body as object), ...changed };
-  m.edits = { ...m.edits, ...changed };
+  m.body = { ...(m.body as object), ...fields };
+  m.edits = { ...m.edits, ...fields };
   await persist();
 }
 
