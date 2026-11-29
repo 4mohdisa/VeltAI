@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 597)
+# Lume Loop Notes: Phase 4 (round 598)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge.
 
 ## Isa checks (not blocking)
@@ -8,20 +8,20 @@ OWNER_CHECKS_phase4.md holds the list. Key: migrations 20261130000001 and 202612
 BUILT: 1-5, 2.2, 2b-2d, 6, 7, 8, 10-19, 14a, 14b, 21, 22, 24, 25, 26, 27, 28, 30 (26 and 27 owner check pending).
 PARTIAL: 6b, 9, 20, 31.
 DIFFERENT: 23.
-Round 591: full checkpoint green. Round 595: save leaving session open unticks rows (4 tests). Round 596: checkpoint, no changes.
+Round 597: Today matched by date (done, typecheck and 5 files green). Round 598: Summary split error (in progress).
 
 ## Next
-Round 597: match 'Today' by date, not English label (index.tsx:62, gymStore.ts). Then: Summary hides gym card when only food fails.
-Loop rules: max 5 numbered steps per prompt (loop rejected 6), up to 3 screens or components of one kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
+Round 598: Summary hides gym card when only food fails (split shared error). Then: /gym/session direct open saves without checking today.
+Loop rules: max 5 numbered steps per prompt, up to 3 screens or components of one kind. One follow-up round per partly-done flag. No two closing-check rounds in a row for the same task.
 
 ## Open work
 - 14a: HealthKit not wired. Open: feature_rated analytics, don't-ask-again, Ask me switch, npm run feedback.
 - 20: both scan clients hardcode gemini-2.5-flash (404 live).
 - 22: coverage report, state matrix, parity extension, accessibility parked.
 - 25: concurrent edits untested; conflict PATCH loses edit; synced edits not queued; in-flight POST lands after delete.
-- 31: Today match by label (round 597); Summary hides gym card when only food fails; Summary shares one error for food and gym; gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; open screens do not redraw at midnight; server already_checked_in not tied to a date; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh; /gym/session opened directly saves without checking today.
+- 31: Summary hides gym card when only food fails (round 598); Summary shares one error (same); gym/session.tsx:655 replace may stack tabs; direct open does not re-read today after save; open screens do not redraw at midnight; server already_checked_in not tied to a date; streak restart after a missed day waits for refresh; queued workout row not rebuilt after restart; refused queued workout keeps flag until refresh; /gym/session opened directly saves without checking today; stale label in gym history after midnight; seeded dev 'Today' row has no day.
 - Pull to refresh briefly disables gym button. Worker force exit warning: intermittent, untraced.
-- Translations: same day sheet strings and 'Today' matching are English only.
+- Translations: same day sheet strings are English only.
 
 ## Parked (fix only in its row)
 - 21: search 200 with no results when both sources fail; 429 generic error; OFF values not range checked.
@@ -74,10 +74,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 590: hydrateGym keeps queued workouts and the logged-today flag.
 - Round 592: workout_logged tracked once, in logGymSession only.
 - Round 594: empty gym session refused before save, en only message.
-- Round 595: save leaving the session open unticks every row (explicit unticks, typed sets kept).
-- Round 595: CLAUDE.md conflict parked as owner check (it still asks for en, es, fr).
+- Round 595: save leaving the session open unticks every row. CLAUDE.md conflict parked as owner check.
 - Round 597: Today matched by date, not label. Visible label unchanged.
-- Round 597: prompt kept to 5 steps because the loop rejected 6; brief allows 8. Conflict logged for Isa.
+- Round 598: Summary split error before /gym/session (visible card bug first).
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. No typecheck script: use npx tsc --noEmit. Go fake clock: testing/synctest. backend/.env names missing role lume; Colima on 55432; port 8080 server is stale. No Prettier in the repo. Every prompt must say: work only on loop/phase4, never switch, push or merge.

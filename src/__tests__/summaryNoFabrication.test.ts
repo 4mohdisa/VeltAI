@@ -84,6 +84,6 @@ test('a seeded value is never shown as current while the read is in flight', () 
   // And the loading state must be backed by a real fetch, not the old cosmetic
   // 600ms timer that fetched nothing.
   const hooks = code(src('src/lib/data/hooks.ts'));
-  expect(hooks).toContain('useHydration(hydrateDashboard)');
+  expect(hooks).toMatch(/function useDashboard\(\) \{[^}]*\} = useHydration\(hydrateFoodLog\);[^}]*\} = useHydration\(hydrateGym\);/);
   expect(hooks).not.toContain('useInitialLoad');
 });

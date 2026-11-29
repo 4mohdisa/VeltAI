@@ -22,7 +22,7 @@ const MACROS = {
 
 const mockRefetch = jest.fn();
 const mockStreak = { current: 0, longest: 0, gymLoggedToday: false, lastGymDate: null as string | null };
-const mockDashboard = { isLoading: false, error: null as Error | null };
+const mockDashboard = { isLoading: false, foodError: null as Error | null, gymError: null as Error | null };
 
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
@@ -80,7 +80,8 @@ const hasText = (tree: ReactTestRenderer, text: string) => findAll(tree, (p) => 
 beforeEach(() => {
   mockRefetch.mockClear();
   mockDashboard.isLoading = false;
-  mockDashboard.error = null;
+  mockDashboard.foodError = null;
+  mockDashboard.gymError = null;
 });
 
 test('while the first read is loading, the Log gym session action is not rendered', async () => {
@@ -100,14 +101,16 @@ test('after a successful read with no session today, the Log gym session action 
 });
 
 test('after a failed read, the existing load-failed notice appears', async () => {
-  mockDashboard.error = new Error('Network request failed');
+  mockDashboard.foodError = new Error('Network request failed');
+  mockDashboard.gymError = new Error('Network request failed');
   const tree = await renderSummary();
 
   expect(hasText(tree, en.dashboard.streakLoadError)).toBe(true);
 });
 
 test('after a failed read, the gym card is replaced by its load-failed notice, and Try again refetches', async () => {
-  mockDashboard.error = new Error('Network request failed');
+  mockDashboard.foodError = new Error('Network request failed');
+  mockDashboard.gymError = new Error('Network request failed');
   const tree = await renderSummary();
 
   expect(hasText(tree, en.dashboard.gymSessionNotLogged)).toBe(false);

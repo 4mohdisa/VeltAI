@@ -14007,3 +14007,6 @@
 - 2026-11-30 05:26 Prompt kept to 5 numbered steps because the loop rejected the last prompt for having 6, even though the brief allows 8. Logged as a conflict for Isa.
 - 2026-11-30 05:26 Visible 'Today' label kept as display text; only the matching changes.
 - 2026-11-30 05:26 Pin of the label match in tests may change with one recorded assertion.
+- 2026-11-30 05:28 Round 598: chose the Summary split error because it is a visible card bug that hides good data; /gym/session needs a larger change in the save path.
+- 2026-11-30 05:28 Round 598: kept the prompt to 5 steps because the loop rejects 6 (carried from round 597).
+- 2026-11-30 05:28 Round 598: the Jev next action (run) agrees with this choice; no override.

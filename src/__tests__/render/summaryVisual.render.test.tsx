@@ -21,7 +21,7 @@ import type { EnergyBalance } from '@/lib/types';
 import { findAll, renderScreen } from './helpers';
 
 type Reads = {
-  dashboard: Pick<ReturnType<typeof useDashboard>, 'isLoading' | 'error'> & {
+  dashboard: Pick<ReturnType<typeof useDashboard>, 'isLoading' | 'foodError' | 'gymError'> & {
     data: Pick<ReturnType<typeof useDashboard>['data'], 'streak' | 'macros' | 'plan'>;
   };
   fibre: ReturnType<typeof useFibreConsumed>;
@@ -108,7 +108,7 @@ const weekOfDays = (days: EnergyBalance[]): Reads['energy']['week'] => ({
 });
 
 const DATA: Reads = {
-  dashboard: { data: { streak: mockStreak, macros: mockMacros, plan: mockPlan }, isLoading: false, error: null },
+  dashboard: { data: { streak: mockStreak, macros: mockMacros, plan: mockPlan }, isLoading: false, foodError: null, gymError: null },
   fibre: mockMacros.fibre.consumed,
   energy: { week: weekOfDays(DATES.map(dataDay)), loading: false },
   gym: { sessions: [session('s1', DATES[5], 52), session('s2', DATES[6], null)], loading: false, error: false },
@@ -121,9 +121,10 @@ const LOADING: Reads = {
   gym: { sessions: [], loading: true, error: false },
 };
 
+const OFFLINE = new Error('Network request failed');
 const ERROR: Reads = {
   ...DATA,
-  dashboard: { ...DATA.dashboard, error: new Error('Network request failed') },
+  dashboard: { ...DATA.dashboard, foodError: OFFLINE, gymError: OFFLINE },
   energy: { week: null, loading: false },
   gym: { sessions: [], loading: false, error: true },
 };
@@ -144,7 +145,8 @@ const EMPTY: Reads = {
       plan: [],
     },
     isLoading: false,
-    error: null,
+    foodError: null,
+    gymError: null,
   },
   fibre: null,
   energy: { week: weekOfDays(DATES.map(emptyDay)), loading: false },

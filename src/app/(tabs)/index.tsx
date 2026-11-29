@@ -52,7 +52,8 @@ export default function DashboardScreen() {
   const {
     data: { streak, macros, plan },
     isLoading: dashLoading,
-    error: dashError,
+    foodError,
+    gymError,
     refetch,
   } = useDashboard();
   // null when nothing logged today came from a source that carries fibre.
@@ -110,7 +111,7 @@ export default function DashboardScreen() {
             <View style={{ paddingTop: space.xs }} accessibilityLabel={t('dashboard.streakLoading')}>
               <Skeleton width={96} height={16} />
             </View>
-          ) : dashError ? (
+          ) : gymError ? (
             // The read FAILED, so the store's number is whatever was already
             // there — not this user's current streak. Say so instead of printing it.
             <LoadFailedNotice message={t('dashboard.streakLoadError')} onRetry={refetch} style={{ marginTop: space.xs }} />
@@ -161,7 +162,7 @@ export default function DashboardScreen() {
             {dashLoading ? (
               // Same rule as the streak: the food store's seed is not today's food.
               <Skeleton width="100%" height={MACRO_ROWS_H} />
-            ) : dashError ? (
+            ) : foodError ? (
               <LoadFailedNotice message={t('nutrition.macrosLoadFailed')} onRetry={refetch} />
             ) : (
               <MacroTargetRows
@@ -185,7 +186,7 @@ export default function DashboardScreen() {
             Same rule as the streak: until the first read lands, the gym store
             still holds its seed, so the card is not shown. A failed read cannot
             say whether today is logged, so it never offers a second log. */}
-        {dashLoading ? null : dashError ? (
+        {dashLoading ? null : gymError ? (
           <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
         ) : (
           <GymStatusCard

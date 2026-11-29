@@ -630,27 +630,6 @@ export function useUserProfile(): UserProfile {
 const planForBuild = () => (isDevBuild() ? mockPlan : []);
 const planReasonForBuild = () => (isDevBuild() ? mockPlanReason : null);
 
-/** Everything Summary reads that another screen owns. allSettled, so one
- *  unreachable endpoint cannot stop the others from landing — but the result is
- *  then INSPECTED, because a promise that always resolves would report every
- *  outage as success and put Summary straight back to showing seeded values as
- *  current.
- *
- *  The profile read is deliberately not fatal: the avatar already falls back to a
- *  glyph when there is no name, which is honest on its own. The food and gym
- *  reads are the streak and the macros, so either failing means Summary cannot
- *  claim its numbers are current.
- *
- *  ponytail: ONE error for both sources, so a food-only outage also labels the
- *  streak. Split it per source if that coarseness ever misleads. */
-async function hydrateDashboard(): Promise<void> {
-  const [food, gym] = await Promise.allSettled([hydrateFoodLog(), hydrateGym(), hydrateProfile()]);
-  const failed = [food, gym].find((r) => r.status === 'rejected');
-  if (failed?.status === 'rejected') {
-    throw failed.reason instanceof Error ? failed.reason : new Error('hydration failed');
-  }
-}
-
 /**
  * Summary's data. It reads the gym store (streak) and the food store (macros),
  * which the Gym and Food tabs own — and it used to rely on one of those tabs
@@ -661,6 +640,11 @@ async function hydrateDashboard(): Promise<void> {
  * and `isLoading` is true until those reads actually settle so the screen can say
  * "loading" instead of showing a seed as fact.
  *
+ * The food read is the macros and the gym read is the streak and the gym card, so
+ * each reports its own error: one failing says nothing about the other. The profile
+ * read's error is deliberately unused: the avatar already falls back to a glyph
+ * when there is no name, which is honest on its own.
+ *
  * ponytail: no cache/staleness layer, deliberately — useHydration has none for
  * any other screen either, so visiting Gym or Food after this still refetches
  * exactly as it did before. Add one in useHydration for everyone if it matters.
@@ -669,11 +653,19 @@ export function useDashboard() {
   const profile = useUserStore((s) => s.profile);
   const streak = useGymStore((s) => s.streak);
   const macros = useDailyMacros();
-  const { isLoading, error, refetch } = useHydration(hydrateDashboard);
+  const { isLoading: foodLoading, error: foodError, refetch: refetchFood } = useHydration(hydrateFoodLog);
+  const { isLoading: gymLoading, error: gymError, refetch: refetchGym } = useHydration(hydrateGym);
+  const { refetch: refetchProfile } = useHydration(hydrateProfile);
+  const refetch = useCallback(() => {
+    refetchFood();
+    refetchGym();
+    refetchProfile();
+  }, [refetchFood, refetchGym, refetchProfile]);
   return {
     data: { profile, streak, macros, plan: planForBuild(), planReason: planReasonForBuild() },
-    isLoading,
-    error,
+    isLoading: foodLoading || gymLoading,
+    foodError,
+    gymError,
     refetch,
   };
 }

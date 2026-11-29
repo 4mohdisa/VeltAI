@@ -35,12 +35,12 @@ test('the hook hands callers a real Error instead of a permanent null', () => {
   expect(hooks).not.toMatch(/return \{ isLoading, error: null, refetch \}/);
 });
 
-test("Summary's combined read reports an outage instead of resolving regardless", () => {
-  // allSettled never rejects; without inspecting the results Summary would call
-  // every outage a success and go back to showing its seed as current.
+test("Summary's reads each report an outage instead of resolving regardless", () => {
+  // Without its own error each, Summary would call an outage a success and go
+  // back to showing its seed as current.
   const hooks = code(src('lib/data/hooks.ts'));
-  expect(hooks).toMatch(/const \[food, gym\] = await Promise\.allSettled/);
-  expect(hooks).toMatch(/throw failed\.reason/);
+  expect(hooks).toMatch(/error: foodError, refetch: refetchFood \} = useHydration\(hydrateFoodLog\)/);
+  expect(hooks).toMatch(/error: gymError, refetch: refetchGym \} = useHydration\(hydrateGym\)/);
 });
 
 test('a failed food read no longer hides rows the device already has', () => {
