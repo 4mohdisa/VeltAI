@@ -13874,3 +13874,7 @@
 - 2026-11-30 04:41 Used the 100 MB growth limit from minute 10 already recorded in the decisions. No new value set.
 - 2026-11-30 04:41 The rejected prompt asked for more than one component, so this prompt is limited to one file.
 - 2026-11-30 04:41 Did not use action ask (Isa forbids questions). Jev's ask signal was not followed.
+- 2026-11-30 04:43 Round 567 is the checkpoint the loop asked for: read only, full tsc and full Jest, no file changes. Reason: the last report was flagged partly done and the loop says checkpoint.
+- 2026-11-30 04:43 Jev rated ask at 30 percent and advised a smaller task. Not used: Isa forbids questions, and a read only check is the smallest safe step.
+- 2026-11-30 04:43 Row 27 soak flow (.maestro/row27_soak.yaml) stays the next build step, because the last report says it was not written.
+- 2026-11-30 04:43 Row 27 is PARTIAL, not BUILT. The earlier plan to close it this round is moved after the flow exists.
