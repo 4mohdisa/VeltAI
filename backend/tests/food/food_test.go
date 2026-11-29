@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"slices"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"lume/backend/internal/auth"
@@ -279,6 +280,40 @@ func seedLog(t *testing.T, f *fakeStore, user, date, meal, name string, cal, pro
 		t.Fatal(err)
 	}
 	return l
+}
+
+// Two foods logged a minute apart, either side of local midnight, belong to two
+// days, and the summary for "today" starts again at the local midnight.
+func TestDailyTotalTurnsOverAtLocalMidnight(t *testing.T) {
+	for _, zone := range []string{"Australia/Sydney", "America/Los_Angeles"} {
+		t.Run(zone, func(t *testing.T) {
+			t.Setenv("LUME_TIMEZONE", zone)
+			synctest.Test(t, func(t *testing.T) {
+				mux := newMux(&fakeStore{}, nil)
+				midnight := time.Date(2026, 12, 1, 0, 0, 0, 0, config.Timezone())
+				logAt := func(at time.Time, calories float64) {
+					t.Helper()
+					time.Sleep(time.Until(at))
+					rr := do(t, mux, "POST", "/api/food/logs", "user_1", map[string]any{"food_name": "Egg", "calories": calories})
+					if rr.Code != http.StatusCreated {
+						t.Fatalf("log at %s = %d %s", at, rr.Code, rr.Body)
+					}
+				}
+				wantTotal := func(query, date string, calories float64) {
+					t.Helper()
+					sum := data[food.Summary](t, do(t, mux, "GET", "/api/food/summary"+query, "user_1", nil))
+					if sum.Date != date || sum.Calories != calories {
+						t.Errorf("summary%s = %s %v kcal, want %s %v", query, sum.Date, sum.Calories, date, calories)
+					}
+				}
+				logAt(midnight.Add(-30*time.Second), 100)
+				wantTotal("", "2026-11-30", 100)
+				logAt(midnight.Add(30*time.Second), 40)
+				wantTotal("", "2026-12-01", 40)
+				wantTotal("?date=2026-11-30", "2026-11-30", 100)
+			})
+		})
+	}
 }
 
 func TestCreateLogUsesAuthUser(t *testing.T) {

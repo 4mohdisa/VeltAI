@@ -6,6 +6,7 @@ package auth_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -68,17 +69,57 @@ func getExport(h http.Handler, user string) *httptest.ResponseRecorder {
 }
 
 // TestExportCoversEveryAccountUserTable keeps the export in step with account
-// deletion: every table deletion clears must also be exported.
+// deletion: every table deletion clears must also be exported. The live schema
+// subtest starts from the database instead, so a table the migration parsers
+// miss still fails: every table with a user_id column, or that references
+// profiles through any chain of foreign keys, must be in the export and in the
+// tables the deletion test counts.
 func TestExportCoversEveryAccountUserTable(t *testing.T) {
-	exported := map[string]bool{}
+	exported, deleted := map[string]bool{}, map[string]bool{}
 	for _, name := range auth.ExportTableNames() {
 		exported[name] = true
 	}
 	for _, ut := range account.UserTables {
+		deleted[ut.Table] = true
 		if !exported[ut.Table] {
 			t.Errorf("%s is in account.UserTables but missing from the export", ut.Table)
 		}
 	}
+	for _, c := range childTables {
+		deleted[c.table] = true
+	}
+	t.Run("live schema", func(t *testing.T) {
+		pool := exportPool(t)
+		rows, err := pool.Query(context.Background(), `
+			WITH RECURSIVE owned(rel) AS (
+				SELECT 'public.profiles'::regclass::oid
+				UNION
+				SELECT c.attrelid FROM pg_attribute c JOIN pg_class r ON r.oid = c.attrelid
+				WHERE c.attname = 'user_id' AND NOT c.attisdropped AND r.relkind = 'r' AND r.relnamespace = 'public'::regnamespace
+				UNION
+				SELECT f.conrelid FROM pg_constraint f JOIN owned ON f.confrelid = owned.rel
+				WHERE f.contype = 'f' AND f.connamespace = 'public'::regnamespace
+			)
+			SELECT relname::text FROM owned JOIN pg_class ON pg_class.oid = owned.rel`)
+		if err != nil {
+			t.Fatalf("read schema: %v", err)
+		}
+		inDatabase, err := pgx.CollectRows(rows, pgx.RowTo[string])
+		if err != nil {
+			t.Fatalf("read schema: %v", err)
+		}
+		if len(inDatabase) < 30 {
+			t.Fatalf("only %d user tables found, are the migrations applied?", len(inDatabase))
+		}
+		for _, table := range inDatabase {
+			if !exported[table] {
+				t.Errorf("%s holds user rows but is missing from GET /api/export", table)
+			}
+			if !deleted[table] {
+				t.Errorf("%s holds user rows but the account deletion test does not count it", table)
+			}
+		}
+	})
 }
 
 func TestExportWithoutTokenIs401(t *testing.T) {
@@ -137,6 +178,8 @@ func seedUser(t *testing.T, pool *pgxpool.Pool, id string) {
 	t.Cleanup(func() { _, _ = pool.Exec(context.Background(), `DELETE FROM profiles WHERE id = $1`, id) })
 }
 
+// The caller has a row in every table, so a section that is empty, short or
+// missing fails against the database's own counts.
 func TestPG_ExportHasOnlyCallerRowsAndNoTokens(t *testing.T) {
 	pool := exportPool(t)
 	a := fmt.Sprintf("export_a_%d", os.Getpid())
@@ -144,6 +187,8 @@ func TestPG_ExportHasOnlyCallerRowsAndNoTokens(t *testing.T) {
 	seedUser(t, pool, a)
 	seedUser(t, pool, b)
 	seedOAuthState(t, pool, a)
+	seedRestOfUserTables(t, pool, a)
+	seedChildRows(t, pool, a)
 	if _, err := pool.Exec(context.Background(),
 		`INSERT INTO push_tokens (user_id, token, platform) VALUES ($1, $1 || '_push_secret', 'android')`, a); err != nil {
 		t.Fatalf("seed push token: %v", err)
@@ -163,9 +208,28 @@ func TestPG_ExportHasOnlyCallerRowsAndNoTokens(t *testing.T) {
 	if !strings.Contains(body, `"platform":"android"`) {
 		t.Errorf("export is missing the caller's push token row")
 	}
-	for _, secret := range []string{"access_token", "refresh_token", "_access_secret", "_refresh_secret", a + "_state", a + "_push_secret"} {
+	for _, secret := range []string{"access_token", "refresh_token", "_access_secret", "_refresh_secret", a + "_state", a + "_push_secret", a + "_device"} {
 		if strings.Contains(body, secret) {
 			t.Errorf("export contains token material %q", secret)
+		}
+	}
+
+	var doc struct {
+		Data map[string]json.RawMessage `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &doc); err != nil {
+		t.Fatalf("decode export: %v", err)
+	}
+	for table, want := range rowCounts(t, pool, a, parentIDs(t, pool, a)) {
+		section := table
+		if table == "profiles" {
+			section = "profile"
+		}
+		var got []json.RawMessage
+		if err := json.Unmarshal(doc.Data[section], &got); err != nil {
+			t.Errorf("%s: no list in the export: %v", section, err)
+		} else if len(got) != want || want == 0 {
+			t.Errorf("%s: export has %d rows, the database %d", section, len(got), want)
 		}
 	}
 }

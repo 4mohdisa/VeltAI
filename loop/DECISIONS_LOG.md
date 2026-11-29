@@ -13828,3 +13828,10 @@
 - 2026-11-30 04:27 Row 25 time box ends at round 558. Remaining row 25 items go to Parked, not new rounds, after 558.
 - 2026-11-30 04:27 Row 25 line in PHASE4_ROWS.md is updated to cover rounds 544 to 555, which the last report said was missing.
 - 2026-11-30 04:27 After row 25, the loop moves to row 26 (seed data), then 27, 28, 30 and 31, per the order in the brief.
+- 2026-11-30 04:28 Round 557: pick row 25 gap check, as the last report's NEXT and inside the row 25 time box ending at 558.
+- 2026-11-30 04:28 Row 25 gaps are tested with Jest and Go unit tests only; no simulator flow until row 23.
+- 2026-11-30 04:28 Parked row 25 bugs stay parked; this round adds tests only unless a gap needs a small backend change.
+- 2026-11-30 04:29 Loop rejected last prompt for having 8 numbered steps (max 5); rewrote as 5 steps.
+- 2026-11-30 04:29 Round 558: close row 25 BUILT at the time box after the gap check; open items parked in its notes column.
+- 2026-11-30 04:29 Row 25 gap check limited to 3 new test files plus branches, to stay inside the time box.
+- 2026-11-30 04:29 Next row is 26 (seed data) since rows 23 and 24 are settled and no simulator flow is required until row 23 or the soak rows.

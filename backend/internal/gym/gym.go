@@ -552,7 +552,14 @@ func (h handler) freeze(w http.ResponseWriter, r *http.Request) {
 	// A freeze only bridges today, the day after the last workout. Lexicographic
 	// compares are correct for YYYY-MM-DD; last_gym_date can never move backwards.
 	today := config.Today(r.Context())
-	yesterday := time.Now().In(config.TimezoneOf(r.Context())).AddDate(0, 0, -1).Format(dateLayout)
+	// Yesterday is counted from the date, not the clock: where clocks change at
+	// midnight, the same time yesterday may not exist and lands a day earlier.
+	day, err := time.Parse(dateLayout, today)
+	if err != nil {
+		httpx.Error(w, http.StatusInternalServerError, "clock error")
+		return
+	}
+	yesterday := day.AddDate(0, 0, -1).Format(dateLayout)
 	if *st.LastGymDate >= today {
 		httpx.Error(w, http.StatusBadRequest, "already covered today")
 		return

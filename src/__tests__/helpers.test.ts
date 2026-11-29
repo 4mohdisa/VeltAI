@@ -283,6 +283,35 @@ describe('units', () => {
     expect(formatEnergy(kcal, unit)).toBe(expected);
   });
 
+  // A value typed in the user's unit is stored canonical and shown back in that
+  // unit: it must come back as typed, or an unchanged save drifts every time.
+  test.each<[string, number, number, (shown: number) => number]>([
+    ['lb, every 0.1', 10, 5000, (v) => kgToDisplay(displayToKg(v / 10, 'lb'), 'lb') * 10],
+    ['kg, every 0.1', 10, 3000, (v) => kgToDisplay(displayToKg(v / 10, 'kg'), 'kg') * 10],
+    ['oz, every 0.1', 10, 2000, (v) => gToDisplay(displayToG(v / 10, 'oz'), 'oz') * 10],
+    ['fl oz, every 0.1', 10, 2000, (v) => mlToDisplay(displayToMl(v / 10, 'floz'), 'floz') * 10],
+    ['kJ, every 1', 0, 20000, (v) => kcalToDisplay(displayToKcal(v, 'kJ'), 'kJ')],
+    ['ft and in, every inch', 36, 96, (v) => {
+      const { feet, inches } = cmToFeetInches(feetInchesToCm(0, v));
+      return feet * 12 + inches;
+    }],
+  ])('no drift: %s comes back as typed', (_unit, from, to, roundTrip) => {
+    const drifted = [];
+    for (let v = from; v <= to; v++) if (Math.abs(roundTrip(v) - v) > 1e-6) drifted.push(v);
+    expect(drifted).toEqual([]);
+  });
+
+  test('rounding at the edge: halves go up, and kcal survives a trip through whole kJ', () => {
+    expect(gToDisplay(0.5, 'g')).toBe(1);
+    expect(gToDisplay(0.49, 'g')).toBe(0);
+    expect(kgToDisplay(80.25, 'kg')).toBe(80.3);
+    const drifted = [];
+    for (let kcal = 0; kcal <= 5000; kcal++) {
+      if (kcalToDisplay(displayToKcal(kcalToDisplay(kcal, 'kJ'), 'kJ'), 'kcal') !== kcal) drifted.push(kcal);
+    }
+    expect(drifted).toEqual([]);
+  });
+
   describe('deviceUnitPreferences (Intl.NumberFormat mocked per branch)', () => {
     const mockLocale = (impl: () => { resolvedOptions: () => { locale?: string } }) =>
       jest

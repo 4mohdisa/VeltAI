@@ -17,7 +17,10 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
+
+	"lume/backend/internal/food"
 )
 
 // wantErrorEnvelope fails unless rec is status with data null and an error
@@ -97,4 +100,49 @@ func TestPG_FoodWriteRoutesRejectBadInput(t *testing.T) {
 			t.Fatalf("rows changed: %s, was %s", after, before)
 		}
 	})
+}
+
+// Row 25: text and dates at the edges are stored exactly as sent, or refused
+// with nothing stored. Never cut short, never moved to another day.
+func TestPG_FoodLogEdgeInputsAreStoredExactlyOrRefused(t *testing.T) {
+	store, pool := daysPGStore(t)
+	user := seedOwner(t, pool, fmt.Sprintf("food_edges_%d", os.Getpid()))
+	send := sender(t, newMux(store, nil))
+
+	for _, tc := range []struct {
+		label, name, date string
+		want              int
+	}{
+		{"accents and other scripts", "Crème brûlée 抹茶 شاي ขนม", "2026-11-01", http.StatusCreated},
+		{"emoji with joiners and skin tone", "🍎👍🏽👩‍🍳", "2026-11-02", http.StatusCreated},
+		{"a combining accent, not normalised", "Café", "2026-11-03", http.StatusCreated},
+		{"10,000 characters", strings.Repeat("é", 10000), "2026-11-04", http.StatusCreated},
+		{"29 February in a leap year", "Leap oats", "2028-02-29", http.StatusCreated},
+		{"29 February in a common year", "No such day", "2027-02-29", http.StatusBadRequest},
+		{"a body over the 20 MB cap", strings.Repeat("A", 20<<20), "2026-11-05", http.StatusBadRequest},
+	} {
+		t.Run(tc.label, func(t *testing.T) {
+			body, err := json.Marshal(map[string]any{"food_name": tc.name, "date": tc.date, "calories": 10})
+			if err != nil {
+				t.Fatal(err)
+			}
+			rec := send(http.MethodPost, "/api/food/logs", user, string(body))
+			if rec.Code != tc.want {
+				t.Fatalf("POST = %d, want %d", rec.Code, tc.want)
+			}
+			if tc.want != http.StatusCreated {
+				wantErrorEnvelope(t, rec, tc.want, "")
+				var n int
+				if err := pool.QueryRow(context.Background(),
+					`SELECT count(*) FROM food_logs WHERE user_id = $1 AND left(food_name, 20) = left($2, 20)`, user, tc.name).Scan(&n); err != nil || n != 0 {
+					t.Fatalf("refused, but %d rows stored (err %v)", n, err)
+				}
+				return
+			}
+			logs := data[[]food.Log](t, send(http.MethodGet, "/api/food/logs?date="+tc.date, user, ""))
+			if len(logs) != 1 || logs[0].FoodName != tc.name || logs[0].Date != tc.date {
+				t.Fatalf("read back %d rows, not the one row as sent", len(logs))
+			}
+		})
+	}
 }

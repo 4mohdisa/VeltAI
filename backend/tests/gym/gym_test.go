@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"sort"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"lume/backend/internal/auth"
@@ -388,6 +389,76 @@ func TestStreakIncrementAndReset(t *testing.T) {
 	got := getStreak(t, mux, "user_1")
 	if got.CurrentStreak != 1 || got.LongestStreak != 3 || got.FreezeUsed || *got.LastGymDate != "2026-07-06" {
 		t.Fatalf("after gap streak = %+v", got)
+	}
+}
+
+// clockAt moves a synctest bubble's fake clock to a local wall time.
+func clockAt(t *testing.T, local string) {
+	t.Helper()
+	at, err := time.ParseInLocation("2006-01-02 15:04", local, config.Timezone())
+	if err != nil {
+		t.Fatalf("parse %s: %v", local, err)
+	}
+	time.Sleep(time.Until(at))
+}
+
+// A day that is 23 or 25 hours long, or that has a 29 February in front of it,
+// is still one day: training late on each of three local days makes a streak of
+// three, and the day after is still the future.
+func TestStreakCountsCalendarDaysNotHours(t *testing.T) {
+	cases := []struct {
+		name, zone string
+		days       [3]string
+		tomorrow   string
+	}{
+		{"clocks go forward", "Australia/Sydney", [3]string{"2026-10-03", "2026-10-04", "2026-10-05"}, "2026-10-06"},
+		{"clocks go back", "Australia/Sydney", [3]string{"2026-04-04", "2026-04-05", "2026-04-06"}, "2026-04-07"},
+		{"clocks go forward at midnight", "America/Santiago", [3]string{"2026-09-05", "2026-09-06", "2026-09-07"}, "2026-09-08"},
+		{"leap day", "Australia/Sydney", [3]string{"2028-02-28", "2028-02-29", "2028-03-01"}, "2028-03-02"},
+		{"no leap day", "Australia/Sydney", [3]string{"2027-02-27", "2027-02-28", "2027-03-01"}, "2027-03-02"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("LUME_TIMEZONE", tc.zone)
+			synctest.Test(t, func(t *testing.T) {
+				mux := serve(newFake())
+				for i, d := range tc.days {
+					clockAt(t, d+" 23:30")
+					createSession(t, mux, "user_1", d)
+					if st := getStreak(t, mux, "user_1"); st.CurrentStreak != i+1 || *st.LastGymDate != d {
+						t.Fatalf("after %s streak = %+v, want %d", d, st, i+1)
+					}
+				}
+				wantStatus(t, do(t, mux, "user_1", "POST", "/api/gym/sessions", map[string]any{"date": tc.tomorrow}), http.StatusBadRequest)
+			})
+		})
+	}
+}
+
+// A freeze covers the day after the last workout and no later, also just after
+// midnight when yesterday was short, long or started at 01:00.
+func TestFreezeAfterAClockChangeUsesTheCalendarDay(t *testing.T) {
+	cases := []struct {
+		name, zone, now, yesterday, dayBefore string
+	}{
+		{"clocks went forward", "Australia/Sydney", "2026-10-05 00:30", "2026-10-04", "2026-10-03"},
+		{"clocks went back", "Australia/Sydney", "2026-04-06 00:30", "2026-04-05", "2026-04-04"},
+		{"yesterday started at 01:00", "America/Santiago", "2026-09-07 00:30", "2026-09-06", "2026-09-05"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("LUME_TIMEZONE", tc.zone)
+			synctest.Test(t, func(t *testing.T) {
+				clockAt(t, tc.now)
+				for last, want := range map[string]int{tc.yesterday: http.StatusOK, tc.dayBefore: http.StatusBadRequest} {
+					f := newFake()
+					f.streaks["user_1"] = gym.Streak{CurrentStreak: 5, LongestStreak: 5, LastGymDate: &last}
+					if w := do(t, serve(f), "user_1", "POST", "/api/gym/streak/freeze", nil); w.Code != want {
+						t.Errorf("last workout %s: freeze = %d, want %d (body %s)", last, w.Code, want, w.Body)
+					}
+				}
+			})
+		})
 	}
 }
 
