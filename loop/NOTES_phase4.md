@@ -4,14 +4,12 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001 and 20261201000001. Pin Dockerfile Go patch. Choose LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the scheme. Approve LUME_GEMINI_SCAN_MODEL. Provide USDA_API_KEY and a daily budget. Maestro install and sign in steps in OWNER_CHECKS_phase4.md.
 
-## State (round 553 prompt sent)
-BUILT: 1-6 (6b partial), 7-19 except 20, 14a, 21, 22, 24, 29. PARTIAL: 6b, 20, 25, 31. DIFFERENT: 23, 26-28, 30.
-Round 550 full checkpoint green: tsc 0; Jest 358 suites, 2,327 tests pass.
-Round 552 done: pipeline scans send the local date (api.ts).
+## State (round 554 prompt resent after loop rejection)
+BUILT: 1-6 (6b partial), 7-19 except 20, 14a, 21, 22, 24, 25 (steps 1-2 done), 29. PARTIAL: 6b, 20, 25, 31. DIFFERENT: 23, 26-28, 30.
+Round 553 done: queued quick add and label scan stay on Food tab after refresh. Full Jest 359 suites, 2,342 tests green.
 
 ## Next
-Round 553: row 25 step 2, queued quick add and label scan visible on Food tab after refresh (api.ts shared, full Jest once).
-Row 25 time box 544 to 558, Parked at 556. Remaining steps, in order: scan confirm offline queue; DST and day boundaries for streaks and totals; unit rounding; unicode and large input cap; export and deletion completeness.
+Round 554: row 25 step 3, scan confirm through the offline queue (5-step prompt). Row 25 time box 544 to 558, Parked at 556. Then: queued food edits (local only), DST and day boundaries for streaks and totals, unit rounding, unicode and large input cap, export and deletion completeness.
 
 ## Row 23 (DIFFERENT, time box closed)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
@@ -27,7 +25,7 @@ Open: feature_rated analytics event; don't-ask-again; Ask me switch; npm run fee
 ## Row 20 (PARTIAL) Both scan clients hardcode gemini-2.5-flash (404 live). Parked after two follow-ups.
 
 ## Parked (fix only in its row)
-- 25: scan confirm not queued offline; direct scan can save after its row is removed; new food log with final 401 not queued; quick add, label scan, saved meals, recipes use old day after midnight; duplicate row if refresh beats server id; queue.ts English messages; label scan omits fibre and treats ml as grams; queued items vanish after refresh until synced (step 2 now); Save all items with a different day untested; pipeline scan sends no meal_type; pipeline scan made on a past day sends today's date.
+- 25: scan confirm (step 3 now); edits to a queued food are local only, original values return after restart; in-flight POST still lands after delete; label scan omits fibre and treats ml as grams; pipeline scan on a past day sends today's date and no meal_type; pipeline scan not queued; Save all items with a different day untested; queue.ts English messages.
 - 22: '+' logs unknown calories as 0; AFCD missing macros become 0; VoiceOver reads dash as nothing.
 - 20: wire LUME_GEMINI_SCAN_MODEL in both clients; Gemini null or {} accepted; Claude client uses legacy model; AI_COSTS.md limit 40 vs code 20.
 - 21: search 200 with no outside results when both sources fail; 429 shows generic barcode error; OFF values not range checked.
@@ -51,7 +49,7 @@ Open: feature_rated analytics event; don't-ask-again; Ask me switch; npm run fee
 - Tests: 4 refetch and lifecycle gaps; react-test-renderer noise. Docs: Dockerfile golang:1.26-bookworm unpinned.
 
 ## Blocked on Isa (do not retry)
-Migration approvals (food delete, recipe order); integration paging; null context fix; null byte 400 guard; shared test helper; shared rate limiter or redirect guard; coverage scope; 403 vs 404 (403 kept); RevenueCat shared header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, Terms free tier, retention usage message. Apple and RevenueCat: Retention access, sandbox, Apple sheet, 7c key, product IDs. Push and HealthKit: categories, switches, purpose strings, device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account. Confirm: scan body limit 24 MB; scan model approval. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4, high npm findings. Throttle ruling: chip and Settings share one limit. Row 22 scope: keep BUILT or reopen. Live Gemini scan model 404: replacement approval (launch risk).
+Migration approvals (food delete, recipe order); integration paging; null context fix; null byte 400 guard; shared test helper; shared rate limiter or redirect guard; coverage scope; 403 vs 404 (403 kept); RevenueCat shared header; pool size. Copy: consent, win back, leaving, target weight, paywall terms, Terms free tier, retention usage message. Apple and RevenueCat: Retention access, sandbox, Apple sheet, 7c key, product IDs. Push and HealthKit: categories, switches, purpose strings, device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account. Confirm: scan body limit 24 MB; scan model approval. Dependencies: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4, high npm findings. Throttle ruling: chip and Settings share one limit. Row 22 scope: keep BUILT or reopen. Live Gemini scan model 404: replacement approval (launch risk). Server must return idempotency key on GET /api/food/logs so a lost answer does not show a food twice until resend (backend/internal/food/food.go).
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations are never edited.
@@ -74,9 +72,9 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 537: row 23 follow-up spent. Round 540: row 24 BUILT with mocks.
 - Rounds 545, 547: quick add and label scan use runOrQueue with one key. Round 548: one component per round.
 - Round 549: scan save uses the scan row's own day; direct save falls back to the selected day.
-- Round 550: full checkpoint run, green.
-- Round 552: pipeline requests send the local date (api.ts, scanSeam and apiSurface tests).
-- Round 553: step chosen as queued items visible after refresh. Full Jest once as checkpoint (api.ts shared).
+- Round 550: full checkpoint run, green. Round 552: pipeline requests send the local date.
+- Round 553: queued items visible after refresh; full Jest once, green.
+- Round 554: row 25 step 3 chosen; prompt rewritten to 5 steps after loop rejection (loop limit 5 overrides brief's 8). Time box ends at round 558.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only. Use Node 22 (nvm use 22). govulncheck: run from backend/ only. npm ci removes the local expo-modules-jsi patch: reapply before a simulator build. Tests rendering skeletons must mock LoadingSkeleton. Live AI needs LUME_TEST_LIVE_AI=1. No typecheck script: use npx tsc --noEmit.

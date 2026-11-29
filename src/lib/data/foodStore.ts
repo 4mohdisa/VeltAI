@@ -99,6 +99,7 @@ export type ScannedItemPatch = Partial<
     | 'matchedMealWeightG'
     | 'confidenceLabel'
     | 'confidenceFactors'
+    | 'queueKey'
   >
 >;
 
@@ -416,7 +417,7 @@ export const useFoodStore = create<FoodState>((set) => {
         commit(
           s,
           mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals.some((m) => m.items.some((it) => it.id === serverId))
+            itemId !== serverId && meals.some((m) => m.items.some((it) => it.id === serverId))
               ? withoutItem(meals, itemId)
               : meals.map((m) => ({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, id: serverId } : it)) })),
           ),

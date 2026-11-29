@@ -115,13 +115,6 @@ const cases: Case[] = [
     body: { images: [{ image_base64: 'a', angle: 'top' }, { image_base64: 'b', angle: 'side', mime_type: 'image/png' }], date: todayISO() },
   },
   {
-    name: 'scan.confirm',
-    call: () => api.scan.confirm({ food_name: 'toast', scan_session_id: 'ss1' }),
-    method: 'POST',
-    path: '/api/scan/confirm',
-    body: { food_name: 'toast', scan_session_id: 'ss1' },
-  },
-  {
     name: 'scan.label',
     call: () => api.scan.label('b64'),
     method: 'POST',

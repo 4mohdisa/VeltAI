@@ -13813,3 +13813,10 @@
 - 2026-11-30 04:14 Chose step 2 as the reviewer's recommended task: queued items vanish after refresh, which invites duplicate logging. Reason: user-visible data loss risk, small change.
 - 2026-11-30 04:14 Kept Jev's 'run' signal. Reason: the task is small, one shared file, and row 25 time box runs to round 558.
 - 2026-11-30 04:14 Full Jest allowed once as the checkpoint because api.ts is shared. Reason: the brief requires a full run for shared files.
+- 2026-11-30 04:20 Round 554: chose row 25 step 3 (scan confirm queue) because it is the next listed step and the row's time box runs to round 558.
+- 2026-11-30 04:20 Round 554: the step 3 round is the last planned round for row 25. Its remaining steps move to Parked at round 556 unless the step is clean.
+- 2026-11-30 04:20 Round 553 report flagged as partly done only for the unrun Go tests. Go is not touched, so no follow-up is needed.
+- 2026-11-30 04:20 Round 554 prompt rewritten to 5 numbered steps because the loop rejected the previous prompt for exceeding its maximum of 5; the brief's 8-step allowance is overridden by the loop limit.
+- 2026-11-30 04:20 Kept row 25 step 3 as the next task; it is within the row 25 time box (544 to 558), with Parked at 556.
+- 2026-11-30 04:20 Did not retry the server idempotency key (Blocked on Isa); the prompt tells Claude Code to leave food.go alone.
+- 2026-11-30 04:20 Queued food edits deferred to the next round, since step 3 was partly met and the brief allows one follow-up only.

@@ -4,7 +4,7 @@
 // mock resolution is the offline experience (capture-first UX keeps working).
 import { api, ApiError, type FoodLog } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { deleteFoodItem, logMeal, registerMealCreate } from './mutations';
+import { deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH } from './mutations';
 import { barcodeProductFromApi, isServerId, SLOTS } from './mappers';
 import { selectedFoodDate, useFoodStore, type StoredFoodItem } from './foodStore';
 import { startScanPoller } from './scanPoller';
@@ -15,6 +15,7 @@ import type { ScanFeedbackRating } from '@/lib/types';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { showToast } from '@/components/display/toastStore';
 import { devWarn, isDevBuild } from '@/lib/env';
+import { newQueueKey } from '@/lib/offline/queue';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 // Active status pollers keyed by the LOCAL review-row id, so save/discard can
@@ -347,28 +348,26 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
         fat: r.fat,
         confidence: r.confidence,
       });
-      store.updateScannedItem(localId, { status: 'confirmed', scanSessionId: r.scan_session_id });
+      const queueKey = newQueueKey();
+      store.updateScannedItem(localId, { status: 'confirmed', scanSessionId: r.scan_session_id, queueKey });
       // The sync fallback both completes and confirms in one step (no review).
       track('scan_completed', { entry: scanEntryOf(localId) });
       track('scan_confirmed', { entry: scanEntryOf(localId) });
       recordFeatureUse('photo_scan');
       scanEntries.delete(localId);
-      registerMealCreate(
-        localId,
-        api.scan.confirm({
-          date: findScanItem(localId)?.day ?? selectedFoodDate(),
-          meal_type: slot,
-          food_name: r.food_name,
-          quantity: r.quantity,
-          unit: r.unit || 'g',
-          calories: r.calories,
-          protein: r.protein,
-          carbs: r.carbs,
-          fat: r.fat,
-          fibre: r.fibre,
-          scan_session_id: r.scan_session_id,
-        }),
-      );
+      queueMealCreate(localId, queueKey, SCAN_CONFIRM_PATH, {
+        date: findScanItem(localId)?.day ?? selectedFoodDate(),
+        meal_type: slot,
+        food_name: r.food_name,
+        quantity: r.quantity,
+        unit: r.unit || 'g',
+        calories: r.calories,
+        protein: r.protein,
+        carbs: r.carbs,
+        fat: r.fat,
+        fibre: r.fibre,
+        scan_session_id: r.scan_session_id,
+      });
     })
     .catch((e: unknown) => {
       if (scanRefused(localId, e)) return;
@@ -454,7 +453,7 @@ function findScanItem(itemId: string): { item: StoredFoodItem; slot: MealSlot; d
  * Persist a reviewed scan row. Scales the stored (per-estimate) macros to the
  * user's chosen weight, records a /correction when the name or weight changed
  * from the AI estimate (best-effort), then /confirm persists it and the row
- * flips to 'confirmed' (registerMealCreate swaps the server id onto the row).
+ * flips to 'confirmed' (queueMealCreate swaps the server id onto the row).
  * All API calls are best-effort — the local row is updated regardless so the
  * app works with no backend.
  */
@@ -503,28 +502,26 @@ export function saveScannedItem(itemId: string): void {
   }
 
   // Apply the final macros + 'confirmed' status locally (now counts toward totals).
-  useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed' });
+  const queueKey = newQueueKey();
+  useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed', queueKey });
   track('scan_confirmed', { entry: scanEntryOf(itemId) });
   recordFeatureUse('photo_scan');
   scanEntries.delete(itemId);
 
-  // Persist. registerMealCreate swaps the returned server id onto the row and
-  // swallows failures with a warn (never clobbers the local row).
-  registerMealCreate(
-    itemId,
-    api.scan.confirm({
-      date: day,
-      meal_type: slot,
-      food_name: item.name,
-      quantity: item.quantityG,
-      unit: 'g',
-      calories: scaled.calories,
-      protein: scaled.protein,
-      carbs: scaled.carbs,
-      fat: scaled.fat,
-      scan_session_id: item.scanSessionId,
-    }),
-  );
+  // Persist. Offline the confirm is queued; a refusal only warns (never clobbers
+  // the local row).
+  queueMealCreate(itemId, queueKey, SCAN_CONFIRM_PATH, {
+    date: day,
+    meal_type: slot,
+    food_name: item.name,
+    quantity: item.quantityG,
+    unit: 'g',
+    calories: scaled.calories,
+    protein: scaled.protein,
+    carbs: scaled.carbs,
+    fat: scaled.fat,
+    scan_session_id: item.scanSessionId,
+  });
 
   scanEstimates.delete(itemId);
 }

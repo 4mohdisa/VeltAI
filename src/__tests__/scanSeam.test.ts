@@ -3,16 +3,19 @@
 // Hermetic: the API client and the poller are jest.fn()s; no network, no timers
 // beyond a microtask flush (and fake timers for the mock no-image path).
 /* eslint-disable import/first -- jest.mock must be hoisted above the imports it replaces */
+const mockConfirm = jest.fn();
 jest.mock('@/lib/api', () => ({
   // ApiError must be the REAL class: scan.ts branches on `instanceof ApiError`
   // (the 402 entitlement path), and a mock without it makes that check throw.
   ApiError: jest.requireActual('@/lib/api').ApiError,
+  isTransient: jest.requireActual('@/lib/api').isTransient,
+  // The confirm reaches the server through the offline queue.
+  replayQueuedPost: (_path: string, body: unknown) => mockConfirm(body),
   api: {
     scan: {
       pipeline: jest.fn(),
       pipelineMulti: jest.fn(),
       analyze: jest.fn(),
-      confirm: jest.fn(),
       correction: jest.fn(),
       feedback: jest.fn(),
     },
@@ -42,7 +45,7 @@ import { aiDetectedItems } from '@/lib/mock/ai';
 const pipelineMock = api.scan.pipeline as jest.Mock;
 const pipelineMultiMock = api.scan.pipelineMulti as jest.Mock;
 const analyzeMock = api.scan.analyze as jest.Mock;
-const confirmMock = api.scan.confirm as jest.Mock;
+const confirmMock = mockConfirm;
 const correctionMock = api.scan.correction as jest.Mock;
 const pollerMock = startScanPoller as jest.Mock;
 

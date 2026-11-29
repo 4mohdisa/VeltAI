@@ -23,7 +23,7 @@ import {
   type FoodSearchHit,
 } from './mappers';
 import { addDays, isoDate } from './foodDays';
-import { FOOD_LOGS_PATH, hasPendingCreate, swapMealItemId } from './mutations';
+import { FOOD_LOGS_PATH, hasPendingCreate, SCAN_CONFIRM_PATH, swapMealItemId } from './mutations';
 import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
 import { useGymStore, type LoggedDay, type Streak } from './gymStore';
@@ -122,17 +122,22 @@ const keepAcrossHydration = (it: { id: string; pending?: boolean; status?: strin
  *  disagreed about the same meal.
  */
 function mergeMeals(server: StoredMeal[], prev: StoredMeal[], queued: ReadonlySet<string>): StoredMeal[] {
-  const serverIds = new Set(server.flatMap((m) => m.items.map((it) => it.id)));
-  // Queued when the fetch began or since. One that landed meanwhile has its
-  // server id, and may or may not be in an answer sent before it landed.
-  const isQueued = (it: StoredFoodItem) => it.queueKey !== undefined && queued.has(it.queueKey) && !serverIds.has(it.id);
+  // Queued when the fetch began or since. The server's copy, if it has one, may
+  // predate the write (a scan still 'ready'), so the local copy wins.
+  const isQueued = (it: StoredFoodItem) => it.queueKey !== undefined && queued.has(it.queueKey);
   const kept = prev
     .map((m) => ({ ...m, items: m.items.filter((it) => keepAcrossHydration(it) || isQueued(it)) }))
     .filter((m) => m.items.length > 0);
   if (kept.length === 0) return server;
+  const keptIds = new Set(kept.flatMap((m) => m.items.map((it) => it.id)));
   const keptSessions = new Set(kept.flatMap((m) => m.items.flatMap((it) => it.scanSessionId ?? [])));
   return addItems(
-    server.map((m) => ({ ...m, items: m.items.filter((it) => !it.scanSessionId || !keptSessions.has(it.scanSessionId)) })),
+    server
+      .map((m) => ({
+        ...m,
+        items: m.items.filter((it) => !keptIds.has(it.id) && !(it.scanSessionId && keptSessions.has(it.scanSessionId))),
+      }))
+      .filter((m) => m.items.length > 0),
     kept,
   );
 }
@@ -158,7 +163,7 @@ function addItems(base: StoredMeal[], extra: StoredMeal[]): StoredMeal[] {
  *  there carries its queue key), and return their keys. A row rebuilt here takes
  *  its server id when its write lands. */
 function showQueued(day: string): string[] {
-  const queued = queuedWrites(FOOD_LOGS_PATH).filter((m) => (m.body as FoodLogInput).date === day);
+  const queued = queuedWrites(FOOD_LOGS_PATH, SCAN_CONFIRM_PATH).filter((m) => (m.body as FoodLogInput).date === day);
   const meals = useFoodStore.getState().byDate[day] ?? [];
   const shown = new Set(meals.flatMap((m) => m.items.map((it) => it.queueKey)));
   const missing = queued.filter((m) => !shown.has(m.idempotencyKey));

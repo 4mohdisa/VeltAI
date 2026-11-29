@@ -3,8 +3,8 @@
 // and labelScan.render.test.tsx. Call sites (grepped, not assumed):
 //   api.scan.pipeline      — src/lib/data/scan.ts:144  (via startPhotoScan)
 //   api.scan.pipelineMulti — src/lib/data/scan.ts:206  (via startMultiPhotoScan)
-//   api.scan.confirm       — src/lib/data/scan.ts:468  (via saveScannedItem)
-//                             and src/lib/data/scan.ts:337 (via fallbackSyncScan)
+//   /api/scan/confirm      — src/lib/data/scan.ts, through the offline queue
+//                             (via saveScannedItem and fallbackSyncScan)
 //   api.scan.feedback      — src/lib/data/scan.ts:531  (via submitScanFeedback)
 //   api.scan.analyze       — src/lib/data/scan.ts:318  (via fallbackSyncScan,
 //                             reached when pipeline rejects with a non-
@@ -46,13 +46,14 @@ const mockFeedback = jest.fn();
 const mockAnalyze = jest.fn();
 jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
+  // The confirm reaches the server through the offline queue.
+  replayQueuedPost: (_path: string, body: unknown) => mockConfirm(body),
   api: {
     ...jest.requireActual('@/lib/api').api,
     scan: {
       ...jest.requireActual('@/lib/api').api?.scan,
       pipeline: (...args: unknown[]) => mockPipeline(...args),
       pipelineMulti: (...args: unknown[]) => mockPipelineMulti(...args),
-      confirm: (...args: unknown[]) => mockConfirm(...args),
       feedback: (...args: unknown[]) => mockFeedback(...args),
       analyze: (...args: unknown[]) => mockAnalyze(...args),
     },

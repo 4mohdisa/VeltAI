@@ -264,9 +264,9 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
   return { flushed, remaining: queue.length };
 }
 
-/** The queued writes to `path`, oldest first. Call loadQueue first. */
-export function queuedWrites(path: string): QueuedMutation[] {
-  return queue.filter((m) => m.path === path);
+/** The queued writes to any of `paths`, oldest first. Call loadQueue first. */
+export function queuedWrites(...paths: string[]): QueuedMutation[] {
+  return queue.filter((m) => paths.includes(m.path));
 }
 
 /** Run `onLanded` with the server row when this queued write goes through. */

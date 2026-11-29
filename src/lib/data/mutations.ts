@@ -2,7 +2,7 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, type FoodLogInput, type GymExerciseInput } from '@/lib/api';
+import { api, type FoodLogInput, type GymExerciseInput, type ScanConfirmInput } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { discardQueued, newQueueKey, runOrQueue, runOrQueueSequence } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, todayISO } from './mappers';
@@ -65,11 +65,11 @@ const trackCreate = (pending: Map<string, Promise<string | null>>, localId: stri
   );
 
 /** Register a meal-item create round-trip: swaps the server id onto the local row
- *  on success and lets racing edits/deletes await it. Also used by scan.ts for
- *  the confirm call — its failure only warns and never propagates to the caller.
- *  A null row means "queued for replay" (see logMeal): the local id stands until
+ *  on success and lets racing edits/deletes await it. A failure only warns and
+ *  never propagates to the caller.
+ *  A null row means "queued for replay" (see queueMealCreate): the local id stands until
  *  the flush lands, and hydration keeps the row because hasPendingCreate is true. */
-export const registerMealCreate = (localId: string, create: Promise<{ id: string } | null>) =>
+const registerMealCreate = (localId: string, create: Promise<{ id: string } | null>) =>
   trackCreate(
     pendingMealCreates,
     localId,
@@ -122,6 +122,24 @@ const withServerId = (pending: Map<string, Promise<string | null>>, id: string, 
 
 // --- Food log ---
 export const FOOD_LOGS_PATH = '/api/food/logs';
+/** Ignores the idempotency key: the scan session is what keeps a replay to one row. */
+export const SCAN_CONFIRM_PATH = '/api/scan/confirm';
+
+/**
+ * Save a row already in the store, under the queue key it carries.
+ *
+ * Through the offline queue, NOT a plain POST: the food store has no
+ * cross-restart persistence, so a write the backend refuses (offline, 5xx from a
+ * proxy/restarting server, 429) would otherwise exist only in this session and be
+ * gone at next launch. Queued it carries an Idempotency-Key, so the replay can
+ * never produce a second row; onLanded swaps the server id onto the optimistic
+ * row when it finally goes through.
+ */
+export const queueMealCreate = (id: string, queueKey: string, path: string, body: FoodLogInput | ScanConfirmInput) =>
+  registerMealCreate(
+    id,
+    runOrQueue<{ id: string }>(path, body, (row) => swapMealItemId(id, row.id), queueKey),
+  );
 
 export const logMeal = (
   slot: MealSlot,
@@ -140,21 +158,7 @@ export const logMeal = (
   // (and emit scan_* analytics instead of food_logged).
   if (!pending) {
     track('food_logged', { method });
-    // Through the offline queue, NOT a plain POST: the food store
-    // has no cross-restart persistence, so a write the backend refuses (offline,
-    // 5xx from a proxy/restarting server, 429) would otherwise exist only in this
-    // session and be gone at next launch. Queued it carries an Idempotency-Key,
-    // so the replay can never produce a second row; onLanded swaps the server id
-    // onto the optimistic row when it finally goes through.
-    registerMealCreate(
-      id,
-      runOrQueue<{ id: string }>(
-        FOOD_LOGS_PATH,
-        logInputFromItem(slot, item, method, day),
-        (row) => swapMealItemId(id, row.id),
-        queueKey,
-      ),
-    );
+    queueMealCreate(id, queueKey, FOOD_LOGS_PATH, logInputFromItem(slot, item, method, day));
   }
   return id;
 };

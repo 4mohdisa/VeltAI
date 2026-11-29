@@ -41,7 +41,6 @@ test.each<[EntryMethod, string]>([
 });
 
 test('a scan records on save, not while it is under review', () => {
-  jest.spyOn(api.scan, 'confirm').mockResolvedValue({} as never);
   const id = useFoodStore.getState().logMeal('Lunch', MEAL, 'photo', true);
   expect(last()).toBeNull();
   saveScannedItem(id);

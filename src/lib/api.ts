@@ -531,7 +531,6 @@ export type ScanConfirmInput = {
   fibre?: number;
   scan_session_id?: string; // links the confirmed log back to its scan session
 };
-export type ScanConfirmed = ScanConfirmInput & { id: string; source: string; user_id: string };
 
 // POST /api/scan/correction — records what the user changed from the scan's
 // estimate; the backend logs it and updates EWMA portion calibration.
@@ -1156,7 +1155,6 @@ export const api = {
     // Multi-angle variant (1–3 shots with angle hints); same async contract.
     pipelineMulti: (images: ScanAngleImage[]) =>
       req.post<ScanPipelineStart>('/api/scan/pipeline', { images, date: todayISO() }),
-    confirm: (input: ScanConfirmInput) => req.post<ScanConfirmed>('/api/scan/confirm', input),
     // Nutrition-label OCR → per-100g values. 503 when GEMINI_API_KEY unset.
     label: (imageBase64: string, mimeType = 'image/jpeg') =>
       req.post<ScanLabelResult>('/api/scan/label', { image_base64: imageBase64, mime_type: mimeType }),

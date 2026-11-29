@@ -9,6 +9,7 @@ import type {
   GymStreak,
   SavedFood as ApiSavedFood,
   SavedFoodInput,
+  ScanConfirmInput,
   SubscriptionStatus,
 } from '@/lib/api';
 import type { StoredFoodItem, StoredMeal } from './foodStore';
@@ -92,7 +93,7 @@ export function mealsFromLogs(rows: (FoodLog & { queueKey?: string })[]): Stored
         ...(sr?.scan_session_id
           ? {
               scanSessionId: sr.scan_session_id,
-              serverLogId: r.id,
+              ...(r.queueKey ? {} : { serverLogId: r.id }),
               estimatedWeightG: r.quantity ?? 0,
               ...(typeof score === 'number' ? { confidence: score / 100 } : {}),
               ...(sr.confidence?.label ? { confidenceLabel: sr.confidence.label } : {}),
@@ -118,10 +119,10 @@ export function mealsFromLogs(rows: (FoodLog & { queueKey?: string })[]): Stored
   return meals;
 }
 
-/** A queued POST /api/food/logs as the row it will become, so mealsFromLogs can
- *  show it before the server has it. */
+/** A queued food log or scan confirm as the row it will become, so mealsFromLogs
+ *  can show it before the server has it. */
 export function logFromQueued(m: QueuedMutation): FoodLog & { queueKey: string } {
-  const body = m.body as FoodLogInput;
+  const body = m.body as FoodLogInput & ScanConfirmInput;
   return {
     id: `queued_${m.idempotencyKey}`,
     queueKey: m.idempotencyKey,
@@ -138,7 +139,8 @@ export function logFromQueued(m: QueuedMutation): FoodLog & { queueKey: string }
     carbs: body.carbs ?? 0,
     fat: body.fat ?? 0,
     fibre: body.fibre ?? 0,
-    source: body.source ?? null,
+    source: body.source ?? (body.scan_session_id ? 'scan' : null),
+    ...(body.scan_session_id ? { scan_results: { scan_session_id: body.scan_session_id } } : {}),
     created_at: new Date(m.createdAt).toISOString(),
   };
 }
