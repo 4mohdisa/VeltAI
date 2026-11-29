@@ -186,6 +186,7 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
               return (
                 <Pressable
                   key={route.key}
+                  testID={`tab-${tab.name}`}
                   onPress={onPress}
                   onLongPress={onLongPress}
                   haptic={false}

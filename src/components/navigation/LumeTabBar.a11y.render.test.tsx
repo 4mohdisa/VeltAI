@@ -35,6 +35,8 @@ describe('LumeTabBar VoiceOver: role, label and selected state', () => {
     for (const label of ['Summary', 'Food', 'Gym']) {
       expect(tabWithLabel(tree, label)).toBeTruthy();
     }
+    // .maestro/row23_tabs.yaml taps the tabs by these ids.
+    expect(['Summary', 'Food', 'Gym'].map((label) => tabWithLabel(tree, label).props.testID)).toEqual(['tab-index', 'tab-food', 'tab-gym']);
     expect(tabWithLabel(tree, 'Summary').props.accessibilityState).toEqual({ selected: true });
     expect(tabWithLabel(tree, 'Food').props.accessibilityState).toEqual({ selected: false });
     expect(tabWithLabel(tree, 'Gym').props.accessibilityState).toEqual({ selected: false });

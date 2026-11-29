@@ -188,3 +188,8 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Row 21: food data API tests
 
 - [ ] **Live USDA and Open Food Facts calls (owner check pending).** Needs `USDA_API_KEY` in the environment and a daily call budget; the tests use fixtures only, so no live answer has been checked.
+
+## Row 23: Maestro end to end (step 1)
+
+- [ ] Install Maestro (not on this Mac): `curl -fsSL "https://get.maestro.mobile.dev" | bash`
+- [ ] Sign in by hand on the simulator (E2E_EMAIL and E2E_PASSWORD are set, but sign in is a one-time email code), run `.maestro/row23_tabs.yaml`, then log one food and screenshot the feedback chip to /tmp/lume_r536.

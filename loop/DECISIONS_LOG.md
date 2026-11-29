@@ -13736,3 +13736,12 @@
 - 2026-11-30 03:52 Jev said ask (92% run). Kept run: Isa forbids questions, the Settings rating throttle stays parked for his ruling.
 - 2026-11-30 03:52 Row 14a note corrected in PHASE4_ROWS.md (chip is wired, HealthKit is not), because the report flagged the stale note.
 - 2026-11-30 03:52 The checkpoint is limited to one follow-up round, per override 6.
+- 2026-11-30 03:53 Chose row 23 step 1 (simulator and Maestro first pass) because Isa's override puts simulator flows in row 23 and the rows before it are built.
+- 2026-11-30 03:53 Kept Jev's advice to run. The next action is run at 87% and the handover shows green gates.
+- 2026-11-30 03:53 Row 14a stays BUILT by time box, but the four open items (feature_rated event, Ask me switch, don't ask again, npm run feedback) are moved to Parked, because the latest report confirmed they are not in src or package.json.
+- 2026-11-30 03:53 Row 11 stays BUILT by time box. The Settings switch, purpose strings and real HealthKit provider are parked for row 11 and an owner device check.
+- 2026-11-30 03:53 Settings rating limit shared with the chip remains parked as Isa's ruling; the chip's rule stands in the meantime.
+- 2026-11-30 03:54 Rewrote the rejected prompt to 5 numbered steps (the loop limit) and added the loop/phase4-only rule.
+- 2026-11-30 03:54 Chose row 23 step 1 because the notes name it as next and the time box runs from round 536.
+- 2026-11-30 03:54 Kept Jev's run signal: no reason to ask or stop, and Isa forbids questions.
+- 2026-11-30 03:54 Parked nothing new this round; Maestro install and account gaps go to OWNER_CHECKS_phase4.md if found.

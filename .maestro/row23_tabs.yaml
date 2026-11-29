@@ -1,0 +1,28 @@
+# Row 23: open every tab in LumeTabBar, with a screenshot after each.
+#   maestro test .maestro/row23_tabs.yaml
+# The app must already be signed in: sign in is a one-time email code.
+# Screenshots go to /tmp/lume_r536/, never into the repo.
+appId: fit.lume.app
+---
+- launchApp
+
+- tapOn:
+    id: "tab-index"
+- assertVisible:
+    id: "tab-index"
+    selected: true
+- takeScreenshot: /tmp/lume_r536/tab_summary
+
+- tapOn:
+    id: "tab-food"
+- assertVisible:
+    id: "tab-food"
+    selected: true
+- takeScreenshot: /tmp/lume_r536/tab_food
+
+- tapOn:
+    id: "tab-gym"
+- assertVisible:
+    id: "tab-gym"
+    selected: true
+- takeScreenshot: /tmp/lume_r536/tab_gym
