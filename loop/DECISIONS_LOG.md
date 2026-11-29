@@ -13591,3 +13591,7 @@
 - 2026-11-30 02:55 Did not stop for the expired handover login. This session's last prompt ran normally with no real authentication error, and the brief says to stop for auth only on a real error from a prompt in this session. Handovers may fail until Isa runs claude auth login.
 - 2026-11-30 02:55 Plugin expo is enabled but not installed. Not needed for row 7, so ignored for now. Logged for Isa in OWNER_CHECKS if it blocks a later round.
 - 2026-11-30 02:55 Chip wiring and the leaving_reason export leak stay parked under row 14a. Row 14a is already BUILT, so they are not a new round.
+- 2026-11-30 02:57 Chose the StoreKit file over the Jest checkpoint: the checkpoint is due soon and the file is the next launch feature in row 7.
+- 2026-11-30 02:57 StoreKit file goes in storekit/ at repo root, not ios/, because ios/ is protected; Isa wires the scheme (owner check).
+- 2026-11-30 02:57 Product identifiers come from existing code, not invented, so the test can pin them.
+- 2026-11-30 02:57 Restore cancel detection (code 1) accepted as done; Profile and Subscription restore parked as untested.

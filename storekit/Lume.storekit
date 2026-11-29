@@ -1,0 +1,90 @@
+{
+  "identifier" : "7A1F3C52",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_AU",
+    "_storefront" : "AUS",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "5D2E8B41",
+      "localizations" : [
+
+      ],
+      "name" : "Lume Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "9.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "1C9B04E6",
+          "introductoryOffer" : {
+            "internalID" : "2F6D7A83",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Every Lume feature, renewed each month.",
+              "displayName" : "Monthly",
+              "locale" : "en_AU"
+            }
+          ],
+          "productID" : "lume_pro_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Lume Pro Monthly",
+          "subscriptionGroupID" : "5D2E8B41",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "59.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "3E80B5D7",
+          "introductoryOffer" : {
+            "internalID" : "4B17C9F2",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Every Lume feature, renewed each year.",
+              "displayName" : "Annual",
+              "locale" : "en_AU"
+            }
+          ],
+          "productID" : "lume_pro_annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Lume Pro Annual",
+          "subscriptionGroupID" : "5D2E8B41",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

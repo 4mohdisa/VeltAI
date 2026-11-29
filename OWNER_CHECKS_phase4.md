@@ -106,6 +106,7 @@ Steps only Isa can do. Each says what, where and why.
 - [ ] Row 2b: run the sign up and onboarding Maestro flow, shared with Row 23.
 - [ ] Row 7: set the RevenueCat iOS public key in the environment (EXPO_PUBLIC_REVENUECAT_IOS_KEY, never in the repo) for device and simulator runs; without it the purchases wrapper reports not configured.
 - [ ] Row 7: a StoreKit configuration file is needed later so Simulator purchases can run (step 7b or later).
+- [ ] Row 7: select `storekit/Lume.storekit` in the Xcode scheme (Edit Scheme, Run, Options, StoreKit Configuration; steps in `storekit/README.md`), because `ios/` is protected.
 - [ ] Row 8 simulator flow, `.maestro/row8_subscription_states.yaml` (written, not run):
   1. Install Maestro: `curl -fsSL "https://get.maestro.mobile.dev" | bash` (it is not installed on this Mac).
   2. Sign in by hand on the iPhone 17 Pro (iOS 26.5) simulator with the E2E test account. Sign in is a one-time email code, so the flow cannot enter it; an E2E address with `+clerk_test` in it would let a flow use Clerk's development test code.
