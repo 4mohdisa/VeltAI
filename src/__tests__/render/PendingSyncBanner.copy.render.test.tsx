@@ -10,6 +10,7 @@ import { allText, findAll, renderScreen } from './helpers';
 
 let mockDepth = 0;
 jest.mock('@/lib/offline/queue', () => ({
+  ...jest.requireActual('@/lib/offline/queue'),
   subscribe: (listener: (count: number) => void) => {
     listener(mockDepth);
     return () => undefined;

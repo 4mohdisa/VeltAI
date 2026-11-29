@@ -14330,3 +14330,6 @@
 - 2026-11-30 07:37 Round 679 picks the sign out poller stop: it is the NEXT item in the last report and it is a data leak between accounts, which outranks the weekly totals reload.
 - 2026-11-30 07:37 The loop flag on round 678 is treated as closed: tsc and full Jest passed in that report, and the flag's 'not run' note refers to Go and the simulator, which are not needed for this task. Go is queued as a checkpoint candidate.
 - 2026-11-30 07:37 Prompt kept to 5 numbered steps (loop rule) and one task, so it can finish in one round.
+- 2026-11-30 07:38 Chose the full Jest checkpoint: resetRegistry now imports scan.ts, so the whole suite must prove the cross-account fix did not break other tests. Reason: the report's NEXT and a cross-account risk.
+- 2026-11-30 07:38 Did not start a second follow-up on the sign out change: the report had no failures and tsc, lint and the 32 files passed. Flag treated as closed.
+- 2026-11-30 07:38 The loop note says the same blocker came back twice. Recorded under Blocked on Isa as 'do not retry': unsent saves after an expired session. No retry this round.
