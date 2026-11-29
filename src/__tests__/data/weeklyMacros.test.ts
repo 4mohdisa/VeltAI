@@ -37,3 +37,18 @@ test("returns the last 7 days oldest first, each day's macros summed from its ow
     expect(days[i]).toEqual({ date: dates[i], protein: 0, carbs: 0, fat: 0, fibre: 0 });
   }
 });
+
+// The day totals' rule (countsInTotals): a scan counts once the user has confirmed it.
+test.each([
+  ['a plain food with no status', 'food-plain', undefined, true],
+  ['a confirmed scan', 'scan-confirmed', 'confirmed', true],
+  ['a scan still under review', 'scan-ready', 'ready', false],
+  ['a failed scan', 'scan-failed', 'failed', false],
+])('%s: counted in the week as it is in the day', async (_name, id, status, counted) => {
+  const other = { id: `${id}-other`, ...row(5, 10, 2, 1) };
+  listMock.mockImplementation(({ date }: { date: string }) =>
+    Promise.resolve(date === dates[6] ? [{ id, status, ...row(10, 20, 5, 2) }, other] : []),
+  );
+  const days = await fetchWeeklyMacros();
+  expect(days[6]).toEqual({ date: dates[6], ...(counted ? row(15, 30, 7, 3) : row(5, 10, 2, 1)) });
+});

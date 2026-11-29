@@ -441,17 +441,20 @@ export function fetchWeekLogs(dates: string[] = lastSevenDays()): Promise<FoodLo
 }
 
 /** Each day's rows summed into that day's totals, with the deletes and edits still
- *  waiting to be sent. A day with no rows sums to zero rather than being omitted. Exported so it can be tested directly, the
- *  same way hydrateFoodLog/hydrateGym are. */
+ *  waiting to be sent and without scans still under review (countsInTotals). A day with
+ *  no rows sums to zero rather than being omitted. Exported so it can be tested
+ *  directly, the same way hydrateFoodLog/hydrateGym are. */
 export async function fetchWeeklyMacros(): Promise<WeeklyMacroDay[]> {
   const dates = lastSevenDays();
   const [rowsByDay] = await Promise.all([fetchWeekLogs(dates), loadQueue().then(showQueuedChanges)]);
   return dates.map((date, i) => ({
     date,
-    ...withLocalChanges(rowsByDay[i]).reduce(
-      (a, r) => ({ protein: a.protein + r.protein, carbs: a.carbs + r.carbs, fat: a.fat + r.fat, fibre: a.fibre + r.fibre }),
-      { protein: 0, carbs: 0, fat: 0, fibre: 0 },
-    ),
+    ...withLocalChanges(rowsByDay[i])
+      .filter((r) => countsInTotals({ status: r.status as StoredFoodItem['status'] }))
+      .reduce(
+        (a, r) => ({ protein: a.protein + r.protein, carbs: a.carbs + r.carbs, fat: a.fat + r.fat, fibre: a.fibre + r.fibre }),
+        { protein: 0, carbs: 0, fat: 0, fibre: 0 },
+      ),
   }));
 }
 

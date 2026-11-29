@@ -14295,3 +14295,10 @@
 - 2026-11-30 07:27 Round 670: the automatic flag on round 669 (full Jest and scanSeam/photoScan not run) is the one follow-up allowed for this task, so this round runs the checkpoint the notes already planned. Reason: the flag rule requires the full type check and Jest before more work.
 - 2026-11-30 07:27 Round 670: midnight redraw and queue property tests wait until the checkpoint is green. Reason: a red base makes new bug fixes hard to trust.
 - 2026-11-30 07:27 Round 670: the weekly macros work from round 669 is accepted; the checkpoint covers it. Reason: its tests already pass in isolation.
+- 2026-11-30 07:28 Chose weekly macros scan exclusion: the latest report's NEXT and the open list both name it; it is small and has no dependence on scanSeam or photoScan tests.
+- 2026-11-30 07:28 Jev's 79% run and 86% clean-finish signals agree with running the task; no override needed.
+- 2026-11-30 07:28 Did not run the full Jest suite this round: round 670 checkpoint was green (386 suites, 2,695 tests), so only changed files run.
+- 2026-11-30 07:28 Recorded the repeated Isa blocker (scan model shutdown and hosted migration) under Blocked on Isa; not retried.
+- 2026-11-30 07:28 Round 672: weekly macro scan exclusion chosen. It is the NEXT item in the latest report, is small, and reuses countsInTotals. Jev ran 80% agreed, so no second look.
+- 2026-11-30 07:28 Targeted Jest only this round; full checkpoint after the next flagged round or by round 675.
+- 2026-11-30 07:28 Prompt kept to 5 numbered steps to fit the loop limit from the rejected prompt.
