@@ -7,17 +7,17 @@ OWNER: apply supabase/migrations/20261130000001_feedback_feature_rating.sql to h
 OWNER: select storekit/Lume.storekit in the Xcode scheme; match lume_pro_monthly and lume_pro_annual to RevenueCat sandbox products.
 OWNER: Maestro sign in steps (row 8) in OWNER_CHECKS_phase4.md.
 
-## State (round 510)
-BUILT: 1-5, 6 (6b partial), 7, 8, 10-18, 14a, 14b (leftovers parked), 29, 2.2, 2b-2d. Phase 3 rows 6, 13, 14, 15 BUILT.
-PARTIAL: 6b, 9, 31. DIFFERENT: 19-28, 30.
-Round 510: row 9 Apple request fixture (in progress).
-Round 511: set row 9 BUILT, usage message parked as Isa copy.
+## State (round 512)
+BUILT: 1-5, 6 (6b partial), 7, 8, 9, 10-18, 14a, 14b (leftovers parked), 29, 2.2, 2b-2d. Phase 3 rows 6, 13, 14, 15 BUILT.
+PARTIAL: 6b, 31. DIFFERENT: 19-28, 30.
+Round 511: row 9 BUILT, usage message parked as Isa copy.
+Round 512: clearing 2 secrets scan findings in injection_pg_test.go (verify gate).
 
 ## Parked (fix only in its row)
 - 14a: chip not wired after feature use; feature_rated analytics; no don't-ask-again; Ask me switch; npm run feedback; Settings ratings throttle ruling (Isa).
 - Row 8: win back copy (Isa); running cancelled plan opens winback.tsx (accepts expired); failed payment with no grace shows See plans; refunded and past-end plans show RevenueCat paywall; returning subscriber sees onboarding wording; banner Manage link lacks iOS check; resubscribe saves paywall as last onboarding step; restore cancel error untested; paywall Restore pressable during purchase.
 - Row 7: trial copy.
-- Row 9: usage message sentence (Isa copy); leaving_reason constant shared between leaving.tsx and MyFeedback.tsx; retention.Messages random map order; Apple payload appAppleId check (low risk, flag off); seed_heavy needed for summary p95 test.
+- Row 9: usage message sentence (Isa copy); leaving_reason constant shared between leaving.tsx and MyFeedback.tsx; retention.Messages random map order; Apple payload signature and appAppleId not checked (flag off, needs signed test request); seed_heavy needed for summary p95 test.
 - Docs (30): CONFIG.md:87 prices; TESTFLIGHT.md and docs/ENV_SHEET.md say one product (there are two); CONFIG.md veltai:// unchecked; OWNER_CHECKS_phase4.md says StoreKit file still needed. Reconcile rows 16 and 18 status in PHASE4_ROWS.md.
 - Debug: null context; retry drops fields.
 - Food: scan log delete FK; portion pref wipes meal type; saved food skips nutrition checks.
@@ -70,14 +70,15 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Auth fixed 30 Nov 2026. Stop for auth only on a real auth error from a prompt this session.
 - Round 500: 14a follow-up used; set BUILT with leftovers parked. Round 509: 14a and 14b set BUILT.
 - Round 508: full Jest checkpoint done.
-- Round 509: row 9 chosen (Jev said ask 61%; rules forbid asking).
-- Round 510: row 9 fixture step chosen (Jev said ask 52%; rules forbid asking).
+- Round 509-510: row 9 chosen; Jev said ask, rules forbid asking.
+- Round 511: row 9 BUILT, usage copy parked.
+- Round 512: secrets scan fix chosen before row 19 because npm run verify is red.
 
 ## Gotchas
 Jest: full paths, --ci, output redirected, never -u. en.json and detail.tsx fail Prettier at HEAD: never --write. Go TestPG: LUME_TEST_DATABASE_URL on command line only (postgres://localhost:5432/lume_test_local?sslmode=disable). Shell may run Node 24: use Node 22. govulncheck: run from backend/ only. npm lockfile: back up before update. npm ci removes the local expo-modules-jsi patch (JavaScriptRuntime.swift): reapply before any simulator build. Tests rendering skeletons must mock LoadingSkeleton.
 
 ## Round log (condensed)
-182-203: rows 16, 17 BUILT. 204, 209 checkpoints green. 205-208, 480-493: row 18 and 18a-c, 4a-c. 210-479: auth failures and expiry. 494-496: npm audit, safe update. 497-500: 14a. 501-505: row 7, StoreKit file. 506-507: row 8. 508: checkpoint green. 509: row 9 inventory, response time test.
+182-203: rows 16, 17 BUILT. 204, 209 checkpoints green. 205-208, 480-493: row 18 and 18a-c, 4a-c. 210-479: auth failures and expiry. 494-496: npm audit, safe update. 497-500: 14a. 501-505: row 7, StoreKit file. 506-507: row 8. 508: checkpoint green. 509-510: row 9 inventory, response time test, Apple request fixture. 511: row 9 BUILT.
 
 ## Next
-Round 510: row 9 Apple request fixture. Round 511: row 9 to BUILT with usage copy parked. Then row 19, rows 20 to 30, row 31 last. Row 30 picks up the docs conflicts and the row 16 and 18 reconcile.
+Round 512: secrets scan findings cleared (injection_pg_test.go). Round 513 onward: row 19 (load and performance), rows 20 to 30, row 31 last. Row 30 picks up the docs conflicts and the row 16 and 18 reconcile. Full Jest checkpoint due before row 19 closes.

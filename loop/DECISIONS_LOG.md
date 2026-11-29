@@ -13627,3 +13627,7 @@
 - 2026-11-30 03:12 Jev said ask 52%, but the rules forbid asking. Kept run.
 - 2026-11-30 03:12 Next round sets row 9 BUILT with the usage message parked as Isa copy (time box reached, round 12 or later).
 - 2026-11-30 03:12 Summary p95 skip (seed_heavy) left for row 30 docs unless it blocks the test run.
+- 2026-11-30 03:14 Round 511: row 9 set BUILT. Usage message sentence is Isa copy, parked, not a reason to keep it PARTIAL (time box: round 15 reached).
+- 2026-11-30 03:14 Round 512: the secrets scan failure breaks npm run verify, which row 29 claims is green. Fixing it first, it is a small change in a test file.
+- 2026-11-30 03:14 Jev said ask 66%. Rules forbid asking, so no question sent to Isa.
+- 2026-11-30 03:14 No automatic flag on the last report this round, so no follow-up rule applied.
