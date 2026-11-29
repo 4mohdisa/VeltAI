@@ -7,7 +7,7 @@
 // that update the store optimistically and fire the API call in the background.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { api, ApiError, type FoodLog, type Goals, type Onboarding, type SubscriptionStatus } from '@/lib/api';
+import { api, ApiError, type FoodLog, type Goals, type Onboarding } from '@/lib/api';
 import { goalTypeOf } from '@/lib/goals/derive';
 import {
   entitlementFromApi,
@@ -472,19 +472,17 @@ export function useGoals(): Async<MacroGoals> {
   return { data: useEffectiveGoals(), isLoading, error, refetch };
 }
 
-/** Fetch the server's own entitlement record and store it. On any failure
- *  (network, 5xx) this leaves serverEntitlement exactly as it was — the
- *  Subscription screen keeps showing RevenueCat's own view rather than
- *  flipping to a fabricated "not subscribed" on a transient error. */
-export async function hydrateSubscription(): Promise<void> {
-  let s: SubscriptionStatus;
-  try {
-    s = await api.subscription.get();
-  } catch {
-    return;
-  }
-  useSettingsStore.getState().setServerEntitlement(entitlementFromApi(s));
+/** Fetch the server's own entitlement record and store it. Throws on failure,
+ *  for an action whose caller tells the user. */
+export async function refetchSubscription(): Promise<void> {
+  useSettingsStore.getState().setServerEntitlement(entitlementFromApi(await api.subscription.get()));
 }
+
+/** The background read. On any failure (network, 5xx) this leaves
+ *  serverEntitlement exactly as it was — the Subscription screen keeps showing
+ *  RevenueCat's own view rather than flipping to a fabricated "not subscribed"
+ *  on a transient error. */
+export const hydrateSubscription = (): Promise<void> => refetchSubscription().catch(() => {});
 
 /** The server's cross-check on entitlement (GET /api/subscription), for
  *  screens that must not rely on the RevenueCat SDK alone — see

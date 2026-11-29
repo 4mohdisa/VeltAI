@@ -1,6 +1,7 @@
-// Row 9, Settings side: the "Thinking of leaving" row on the main Settings list
-// (src/app/profile/index.tsx). Typed routes lack /profile/leaving, so the row
-// opens it through navigate().
+// Rows 8 and 9, Settings side: the Subscription and "Thinking of leaving" rows on
+// the main Settings list (src/app/profile/index.tsx). Typed routes lack
+// /profile/leaving, so that row opens it through navigate().
+import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
@@ -57,16 +58,22 @@ async function render() {
   return tree;
 }
 
-test('pressing Thinking of leaving opens /profile/leaving', async () => {
+async function pressRow(label: string) {
   const tree = await render();
-  const row = findAll(
-    tree,
-    (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.subscription.leaving.settingsRow,
-  )[0];
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === label)[0];
   expect(row).toBeDefined();
   await act(async () => {
     row.props.onPress();
   });
+}
+
+test('pressing Thinking of leaving opens /profile/leaving', async () => {
+  await pressRow(en.subscription.leaving.settingsRow);
   expect(navigate).toHaveBeenCalledTimes(1);
   expect(navigate).toHaveBeenCalledWith('/profile/leaving');
+});
+
+test('pressing Subscription opens /profile/subscription', async () => {
+  await pressRow(en.settings.subscription);
+  expect(router.push).toHaveBeenCalledWith('/profile/subscription');
 });

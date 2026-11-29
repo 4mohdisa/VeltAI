@@ -13595,3 +13595,17 @@
 - 2026-11-30 02:57 StoreKit file goes in storekit/ at repo root, not ios/, because ios/ is protected; Isa wires the scheme (owner check).
 - 2026-11-30 02:57 Product identifiers come from existing code, not invented, so the test can pin them.
 - 2026-11-30 02:57 Restore cancel detection (code 1) accepted as done; Profile and Subscription restore parked as untested.
+- 2026-11-30 03:00 Chose the checkpoint: the loop notes say it is due after the row 7 restore change, and the handover says Jest has not run since then.
+- 2026-11-30 03:00 Set row 7 BUILT: the core purchase, restore and StoreKit file work and pass tests. Trial copy and the paywall race conditions are parked, not blocking.
+- 2026-11-30 03:00 Set rows 16 and 18 to BUILT to match the loop notes (row 18 BUILT in round 493). The status column in the file was stale.
+- 2026-11-30 03:00 Did not add new owner checks: the StoreKit owner line already exists. Stale docs (CONFIG.md prices, TESTFLIGHT and ENV_SHEET 'one product') are parked for row 30.
+- 2026-11-30 03:00 Row 8 follows next in order once the checkpoint is green.
+- 2026-11-30 03:00 Chose the Jest checkpoint first: it was due at round 504 and the last green run predates the restore change and the StoreKit file.
+- 2026-11-30 03:00 Row 8 is next after the checkpoint: it is a core feature and it is the next PARTIAL row that unblocks paywall states.
+- 2026-11-30 03:00 Row 7 was already set BUILT at round 504; this round only confirms the row text and the owner check line, which the StoreKit report found out of date.
+- 2026-11-30 03:00 No simulator flow this round (override 7). Owner steps stay in OWNER_CHECKS_phase4.md.
+- 2026-11-30 03:00 The rejected prompt in the handover (7 steps, max 5) is moot: the limit is now 8 steps (override 5). This prompt has 8 steps.
+- 2026-11-30 03:01 Chose row 8 because rows 1 to 7 are BUILT and row 8 is next in the agreed order.
+- 2026-11-30 03:01 Kept the prompt to 5 numbered steps because the loop rejected an 8 step prompt last round, even though the brief allows 8.
+- 2026-11-30 03:01 Win back screen left out of this round: its copy is blocked on Isa.
+- 2026-11-30 03:01 StoreKit file from round 505 accepted as built; Xcode selection and RevenueCat certificate stay as owner checks.

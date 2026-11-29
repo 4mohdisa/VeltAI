@@ -10,14 +10,16 @@
 // Restore Purchases is busy while the store restore runs. Manage subscription
 // is an Apple page, so it shows on iOS only. An expired plan (Row 8) says
 // what ended and what the user keeps; Apple's page cannot restart it, so
-// Manage subscription is hidden. Expired and cancelled plans show one
-// Resubscribe, which opens the win back screen.
+// Manage subscription is hidden. An expired plan shows one Resubscribe, which
+// opens the app's paywall; a cancelled plan still running opens win back.
+// Until the store or the server answers, the screen claims and offers nothing.
 import { Linking, Platform } from 'react-native';
 import { router } from 'expo-router';
 import { showToast } from '@/components/display/toastStore';
 import { APPLE_SUBSCRIPTIONS_URL } from '@/lib/billing/subscriptionLinks';
 import { __setPurchasesModule, setDevEntitled, type CustomerInfo, type PurchasesModule } from '@/lib/billing/purchases';
 import en from '@/lib/i18n/locales/en.json';
+import { paywallHref } from '@/lib/nav';
 import { useSettingsStore } from '@/lib/settings/store';
 import SubscriptionScreen from '@/app/profile/subscription';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -35,6 +37,17 @@ const METRICS: Metrics = {
 
 const json = (data: unknown) => Promise.resolve({ ok: true, status: 200, json: async () => ({ data, error: null }) });
 const ACTIVE = { status: 'active', is_active: true, platform: 'ios', plan_interval: 'year', expires_at: null };
+
+const NOT_ENTITLED: CustomerInfo = { entitlements: { active: {} } };
+const fakeStore = (over: Partial<PurchasesModule>): PurchasesModule => ({
+  configure: () => {},
+  logIn: async () => ({ customerInfo: NOT_ENTITLED }),
+  logOut: async () => NOT_ENTITLED,
+  getCustomerInfo: async () => NOT_ENTITLED,
+  restorePurchases: async () => NOT_ENTITLED,
+  addCustomerInfoUpdateListener: () => {},
+  ...over,
+});
 
 const settle = async () => {
   await act(async () => {
@@ -159,19 +172,13 @@ describe('Manage subscription', () => {
   });
 
   test('Restore Purchases is busy while the store restore runs, then idle again', async () => {
-    const info: CustomerInfo = { entitlements: { active: {} } };
     let finish!: () => void;
-    const store: PurchasesModule = {
-      configure: () => {},
-      logIn: async () => ({ customerInfo: info }),
-      logOut: async () => info,
-      getCustomerInfo: async () => info,
+    const store = fakeStore({
       restorePurchases: () =>
         new Promise((r) => {
-          finish = () => r(info);
+          finish = () => r(NOT_ENTITLED);
         }),
-      addCustomerInfoUpdateListener: () => {},
-    };
+    });
     __setPurchasesModule(store);
     try {
       const tree = await renderEntitled();
@@ -188,6 +195,35 @@ describe('Manage subscription', () => {
   });
 });
 
+describe('While the store is still answering', () => {
+  const renderChecking = async (server: () => Promise<unknown>) => {
+    __setPurchasesModule(fakeStore({ getCustomerInfo: () => new Promise(() => {}) }));
+    (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) =>
+      url.includes('/api/subscription') ? server() : json({}),
+    );
+    const tree = render();
+    await settle();
+    return tree;
+  };
+  afterEach(() => __setPurchasesModule(null));
+
+  test('with no server record it shows Checking and offers neither plans nor Manage', async () => {
+    const tree = await renderChecking(() => json({ ...ACTIVE, status: 'none', is_active: false }));
+    expect(allText(tree)).toContain(en.subscription.checking);
+    expect(allText(tree)).not.toContain(en.subscription.inactiveBody);
+    expect(buttonWithTitle(tree, en.subscription.seePlans)).toBeUndefined();
+    expect(buttonWithTitle(tree, en.subscription.manage)).toBeUndefined();
+    expect(buttonWithTitle(tree, en.profile.restorePurchases)).toBeDefined();
+  });
+
+  test("the server's record shows without waiting for the store", async () => {
+    const tree = await renderChecking(() => json(ACTIVE));
+    expect(allText(tree)).not.toContain(en.subscription.checking);
+    expect(allText(tree)).toContain(en.subscription.activeBody);
+    expect(buttonWithTitle(tree, en.subscription.manage)).toBeDefined();
+  });
+});
+
 describe('Expired plan', () => {
   const buttonsWithTitle = (tree: ReturnType<typeof render>, title: string) =>
     tree.root.findAll((n) => n.props.title === title && typeof n.props.onPress === 'function');
@@ -201,7 +237,7 @@ describe('Expired plan', () => {
     return tree;
   };
 
-  test('says the plan ended and the data stays, and Resubscribe opens the win back screen', async () => {
+  test('says the plan ended and the data stays, and Resubscribe opens the paywall with no refusal message', async () => {
     const tree = await renderStatus('expired', false);
     expect(allText(tree)).toContain(en.subscription.expired.body);
     expect(buttonWithTitle(tree, en.subscription.manage)).toBeUndefined();
@@ -210,25 +246,35 @@ describe('Expired plan', () => {
     await act(async () => {
       (buttonWithTitle(tree, en.subscription.expired.resubscribe)!.props.onPress as () => void)();
     });
-    expect(router.push).toHaveBeenCalledWith('/profile/winback');
+    expect(router.push).toHaveBeenCalledWith(paywallHref());
   });
 
   test.each([
-    ['expired', false, true],
-    ['cancelled', true, true],
-    ['active', true, false],
-    ['trialing', true, false],
-    ['none', false, false],
-  ] as const)('a %s plan shows the win back link: %s', async (status, isActive, shown) => {
+    ['expired', false, paywallHref()],
+    ['cancelled', false, paywallHref()],
+    ['cancelled', true, '/profile/winback'],
+    ['active', true, null],
+    ['trialing', true, null],
+    ['past_due', true, null],
+    ['none', false, null],
+  ] as const)('a %s plan (active: %s) routes Resubscribe to %s', async (status, isActive, href) => {
     const tree = await renderStatus(status, isActive);
     expect(screenTitle(tree)).toBe(en.settings.subscription);
     const links = buttonsWithTitle(tree, en.subscription.expired.resubscribe);
-    expect(links).toHaveLength(shown ? 1 : 0);
-    if (!shown) return;
+    expect(links).toHaveLength(href ? 1 : 0);
+    if (!href) return;
     await act(async () => {
       (links[0].props.onPress as () => void)();
     });
-    expect(router.push).toHaveBeenCalledWith('/profile/winback');
+    expect(router.push).toHaveBeenCalledWith(href);
+  });
+
+  test('a cancelled plan past its period end shows the expired state and one action', async () => {
+    const tree = await renderStatus('cancelled', false);
+    expect(allText(tree)).toContain(en.subscription.expired.badge);
+    expect(allText(tree)).toContain(en.subscription.expired.body);
+    expect(buttonWithTitle(tree, en.subscription.seePlans)).toBeUndefined();
+    expect(buttonWithTitle(tree, en.subscription.manage)).toBeUndefined();
   });
 
   test.each(['active', 'trialing'])('a %s plan keeps Manage subscription and shows no expired state', async (status) => {

@@ -15,7 +15,7 @@ let mockEntitlement: ServerEntitlement = null;
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
   useServerEntitlement: () => mockEntitlement,
-  hydrateSubscription: jest.fn().mockResolvedValue(undefined),
+  refetchSubscription: jest.fn().mockResolvedValue(undefined),
 }));
 jest.mock('@/lib/purchases/revenuecat', () => {
   throw new Error('the banner must not load the purchases wrapper');

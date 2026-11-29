@@ -62,6 +62,7 @@ const ENGLISH_ONLY = new Set([
   'subscription.billingProblem.message',
   'subscription.billingProblem.manage',
   'subscription.billingProblem.tryAgain',
+  'subscription.billingProblem.tryAgainFailed',
   'subscription.expired.badge',
   'subscription.expired.body',
   'subscription.expired.resubscribe',
