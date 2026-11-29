@@ -14110,3 +14110,8 @@
 - 2026-11-30 06:05 Round 619: kept feature_rated send as the next step (candidate 1); it is the open item in the last report and small.
 - 2026-11-30 06:05 Round 619: Jev top pick (ask) ignored; asking is forbidden by Isa.
 - 2026-11-30 06:05 Round 619: the rewritten prompt keeps the 5 step limit and the report format.
+- 2026-11-30 06:07 Row 14a set to BUILT by the time box (round 619). Core rating flow and analytics work; the switch, don't-ask-again and npm run feedback are parked.
+- 2026-11-30 06:07 Row 6b chosen as the earliest PARTIAL row in the features block (rows 3 to 14b come before 15 to 30).
+- 2026-11-30 06:07 Prompt includes the explicit loop/phase4 branch rule, after round 618 was rejected for lacking it.
+- 2026-11-30 06:07 Prompt uses 5 steps, within the 8 step limit.
+- 2026-11-30 06:07 Owner items (deploy backend before app, privacy wording, scan model) stay on Blocked on Isa. Not repeated in the prompt.

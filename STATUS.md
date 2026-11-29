@@ -26,13 +26,12 @@ Ask-Lume; first-party analytics with a persistent opt-out; account deletion
 (Clerk identity + cascading data delete); data export; offline queue with
 idempotency; Strava/WHOOP import logic incl. cross-source dedupe.
 
-**Free vs Pro (server-enforced, `backend/internal/entitlement`):** FREE =
-manual/search/barcode logging, all gym features, your own data, dashboards,
-energy balance, export, account management and deletion, plus
-`LUME_FREE_SCANS_PER_DAY` (default 3) AI scans a day. PRO = unlimited AI scans,
-AI insights / morning brief / Ask-Lume / brain rebuild, and the Strava + WHOOP
-integrations. Enforced by one policy table wrapping the authed mux, returning
-402 with an upgrade payload that the client turns into the paywall.
+**Subscription (server-enforced, `backend/internal/entitlement`):** there is no
+free tier. Every feature route needs a trial or an active subscription. Open to
+any account: webhooks and the OAuth callback, subscription status, AI consent
+read and withdraw, revoking an integration, removing a push token, data export,
+account deletion and feedback. Enforced by one policy table wrapping the authed
+mux, returning 402 with a reason that the client shows before the paywall.
 
 **Stubbed / deliberately absent:** Apple Health (the fake UI was removed in the
 Phase 14 audit — the guarded no-op seam `src/lib/health/appleHealth.ts` is

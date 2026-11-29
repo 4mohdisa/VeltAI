@@ -16,7 +16,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 
-import { EXPIRED } from '@/app/profile/subscription';
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { Button } from '@/components/forms';
 import { LoadFailedNotice, showToast } from '@/components/display';
@@ -33,6 +32,7 @@ import { useUserStore } from '@/lib/data/userStore';
 import { track } from '@/lib/analytics';
 import { navigate, WINBACK_REASON } from '@/lib/nav';
 import { isBillingEnabled, TRIAL_DAYS } from '@/lib/billing/purchases';
+import { refusalKey } from '@/lib/billing/upgradePrompt';
 import {
   getEntitlementState,
   getOfferings,
@@ -72,15 +72,8 @@ async function subscriptionConfirmed(): Promise<boolean> {
   return false;
 }
 
-// The 402 gate's refusal reasons (backend/internal/entitlement/state.go).
-const REFUSAL_REASONS = ['trial_ended', EXPIRED, 'billing_failed', 'cancelled_ended', 'refunded', 'not_subscribed'];
-
-/** The i18n key for a 402 refusal; an unknown or missing reason uses storeError. */
-function refusalKey(reason: string | undefined): string {
-  return reason && REFUSAL_REASONS.includes(reason)
-    ? `onboarding.paywall.refusal.${reason}`
-    : 'onboarding.paywall.storeError';
-}
+/** Why the gate refused; an unknown or missing reason uses storeError. */
+const refusalOrStoreError = (reason: string | undefined): string => refusalKey(reason) ?? 'onboarding.paywall.storeError';
 
 type Plans = { status: 'loading' } | { status: 'error' } | { status: 'ready'; packages: PurchasablePackage[] };
 
@@ -130,7 +123,7 @@ export default function PaywallScreen() {
 
   // The win back screen's reason is an offer to return, not a refusal.
   useEffect(() => {
-    if (reason && reason !== WINBACK_REASON) showToast({ message: t(refusalKey(reason)), tone: 'error' });
+    if (reason && reason !== WINBACK_REASON) showToast({ message: t(refusalOrStoreError(reason)), tone: 'error' });
   }, [reason, t]);
 
   const features: string[] = [
@@ -196,7 +189,7 @@ export default function PaywallScreen() {
       // shows translated copy. The server's message is English-only and is
       // kept in the dev log above.
       const message =
-        e instanceof ApiError && e.status === 402 ? t(refusalKey(e.reason)) : t('onboarding.paywall.submitFailed');
+        e instanceof ApiError && e.status === 402 ? t(refusalOrStoreError(e.reason)) : t('onboarding.paywall.submitFailed');
       showToast({ message, tone: 'error' });
       setSubmitting(false);
     }
