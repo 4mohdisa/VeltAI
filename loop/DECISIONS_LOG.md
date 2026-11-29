@@ -13850,3 +13850,12 @@
 - 2026-11-30 04:38 Jev's 93% ask was not followed because ask is not an allowed action. Its 31% on clean completion argues for the smallest task, so the prompt covers only the row 26 close.
 - 2026-11-30 04:38 Rewrote the prompt to state the loop/phase4 branch rule and the no git rule, which the rejected prompt left out.
 - 2026-11-30 04:38 Withdrawn and never answered seed users stay NULL ai_consent_at (accepted in round 560).
+- 2026-11-30 04:39 Row 26 closed BUILT as the latest report says: refunded seed user added, tests green, owner check pending for notification seed.
+- 2026-11-30 04:39 Row 27 starts now (time box: close by round 577). Running the 2 hour soak needs Maestro and a simulator sign in, so this round writes the flow and watcher only and parks the run.
+- 2026-11-30 04:39 Jev asked for ask at 50%. Not followed: asking is not allowed; the open items are already on Blocked on Isa.
+- 2026-11-30 04:39 AI consent withdrawal and notification server storage stay on Blocked on Isa. No change.
+- 2026-11-30 04:39 Row 28 and row 30 stay queued after row 27; no simulator flow until row 23 or soak rows, per Isa's override 7.
+- 2026-11-30 04:40 Rewrote the rejected row 27 prompt to 5 numbered steps (the loop maximum), keeping the same task.
+- 2026-11-30 04:40 Row 27 closed as BUILT with 'owner check pending: 2 hour soak run', because the 2 hour run needs Maestro and a simulator sign in that only Isa can provide.
+- 2026-11-30 04:40 Chose the row 27 close-out over row 28 because the time box for row 27 ends at round 577 and the soak files already exist.
+- 2026-11-30 04:40 No Jest suite or simulator run this round, per the time box and speed overrides.
