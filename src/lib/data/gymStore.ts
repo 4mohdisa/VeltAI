@@ -27,25 +27,39 @@ export type Streak = {
   /** The day the active freeze covers (server `last_freeze_date`); null or
    *  absent when there is none. */
   freezeDate?: string | null;
+  /** The figures before this device counted `lastGymDate` in; absent when they are
+   *  the server's own. */
+  uncounted?: Pick<Streak, 'current' | 'longest' | 'totalGymDays' | 'lastGymDate'>;
 };
 
 /** The streak as of now: a flag set on an earlier day no longer counts as today's. */
 export const currentStreak = (streak: Streak): Streak =>
   streak.gymLoggedToday && streak.lastGymDate !== todayISO() ? { ...streak, gymLoggedToday: false } : streak;
 
+/** The streak with today marked logged, its counts untouched. */
+export const markToday = (streak: Streak): Streak => {
+  if (currentStreak(streak).gymLoggedToday) return streak;
+  const { current, longest, totalGymDays, lastGymDate } = streak;
+  return { ...streak, gymLoggedToday: true, lastGymDate: todayISO(), uncounted: { current, longest, totalGymDays, lastGymDate } };
+};
+
 /** The streak with today counted in, once. */
 export const countToday = (streak: Streak): Streak => {
   if (currentStreak(streak).gymLoggedToday) return streak;
   const current = streak.current + 1;
   return {
-    ...streak,
-    gymLoggedToday: true,
-    lastGymDate: todayISO(),
+    ...markToday(streak),
     current,
     longest: Math.max(streak.longest, current),
     totalGymDays: streak.totalGymDays + 1,
   };
 };
+
+/** The streak without `day`, if this device is what counted it. */
+const uncountDay = (streak: Streak, day: string): Streak =>
+  streak.uncounted && streak.lastGymDate === day
+    ? { ...streak, ...streak.uncounted, gymLoggedToday: false, uncounted: undefined }
+    : streak;
 
 /** A session logged on THIS device, by ISO date. `minutes` is null when no
  *  duration was given — never 0, which would read as a zero-minute workout. */
@@ -85,6 +99,9 @@ type GymState = {
    *  history. `energy` (1–5) is device-local only — the backend session row has
    *  no field for it. */
   logGymSession: (session?: NewGymSession) => void;
+  /** Take back a session the server refused. Its day stays logged while another
+   *  session holds it: one in the store, or (`dayQueued`) one still queued. */
+  removeSession: (id: string, day: string, dayQueued: boolean) => void;
   /** Spend a freeze token to protect the day `offsetDays` from today (0 = today). */
   applyFreeze: (offsetDays?: number) => void;
 
@@ -127,6 +144,20 @@ export const useGymStore = create<GymState>((set) => ({
         streak: countToday(s.streak),
         loggedDays: [...s.loggedDays.filter((d) => d.date !== today), { date: today, minutes: session?.durationMin ?? null }],
         sessions: [newTodaySession(session), ...s.sessions.filter((x) => x.day !== today)],
+      };
+    }),
+
+  removeSession: (id, day, dayQueued) =>
+    set((s) => {
+      const sessions = s.sessions.filter((x) => x.id !== id);
+      const first = sessions.findLast((x) => x.day === day);
+      return {
+        sessions,
+        loggedDays: s.loggedDays.flatMap((d) => {
+          if (d.date !== day) return [d];
+          return first ? [{ date: day, minutes: first.durationMin }] : [];
+        }),
+        streak: first || dayQueued ? s.streak : uncountDay(s.streak, day),
       };
     }),
 

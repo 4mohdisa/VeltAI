@@ -4,10 +4,10 @@
 // background; failures are logged and the local state stands.
 import { api, type FoodLogInput, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { amendQueued, discardQueued, newQueueKey, onEditedLanded, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
+import { amendQueued, discardQueued, newQueueKey, onEditedLanded, onRefused, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { useFoodStore, type NewFoodItem } from './foodStore';
-import { currentStreak, newTodaySession, useGymStore } from './gymStore';
+import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
 import { bodyFromOnboarding } from './hooks';
 import { deriveGoals, goalForDerivation, goalTypeOf, type PlanGoal } from '@/lib/goals/derive';
@@ -119,6 +119,19 @@ export const unsyncedGymSessionCreates = (): GymSessionCreate[] => {
   return [...gymSessionCreates.values()].filter((c) => c.inFlight || queued.has(c.body));
 };
 
+/** True while a gym session for this day waits in the queue. */
+export const gymSessionQueuedFor = (day: string): boolean =>
+  queuedWrites(GYM_SESSIONS_PATH).some((m) => (m.body as GymSessionInput).date === day);
+
+// A queued gym session the server refused never happened there, so it leaves the
+// store too. With a server id it was saved, and only an exercise was refused.
+onRefused((m) => {
+  if (m.path !== GYM_SESSIONS_PATH || m.serverId) return;
+  const { date } = m.body as GymSessionInput;
+  gymSessionCreates.delete(m.idempotencyKey);
+  gym().removeSession(m.idempotencyKey, date, gymSessionQueuedFor(date));
+});
+
 /** Put back the queued gym sessions a restart dropped from the store: each one's row
  *  under its own local id, its calendar day, and today's logged flag. The streak's
  *  counts stay the server's. Call loadQueue first. */
@@ -138,7 +151,7 @@ export const showQueuedGymSessions = (): void => {
   useGymStore.setState({
     sessions: [...sessionsFromApi(rows).reverse(), ...sessions],
     loggedDays: days,
-    ...(rows.some((r) => r.date === today) ? { streak: { ...streak, gymLoggedToday: true, lastGymDate: today } } : {}),
+    ...(rows.some((r) => r.date === today) ? { streak: markToday(streak) } : {}),
   });
   missing.forEach((m, i) => {
     if (m.serverId) return;

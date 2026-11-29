@@ -59,6 +59,9 @@ const landedCallbacks = new Map<string, (row: unknown) => void>();
 // What to do with the server row of a write that was edited while queued.
 let editedLanded: (row: { id: string }, edits: Record<string, unknown>) => void = () => undefined;
 
+// What to do with a queued write the server refused for good.
+let refused: (m: QueuedMutation) => void = () => undefined;
+
 let seq = 0;
 /** A fresh idempotency key (or queue id). */
 export function newQueueKey(): string {
@@ -245,6 +248,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
       // behind it can still sync, and tell the user instead of pretending.
       landedCallbacks.delete(m.id);
       remove(m);
+      refused(m);
       dropped++;
       await persist();
       notify();
@@ -298,6 +302,12 @@ export async function amendQueued(idempotencyKey: string, fields: object): Promi
  *  can arrive while the write is on the wire. */
 export function onEditedLanded(handler: typeof editedLanded): void {
   editedLanded = handler;
+}
+
+/** Called with every queued write dropped because the server refused it. One with
+ *  a `serverId` was created; only a later step of it was refused. */
+export function onRefused(handler: typeof refused): void {
+  refused = handler;
 }
 
 /** Drop a write the user took back before it synced. No-op once it has gone.

@@ -7,7 +7,7 @@
 // that update the store optimistically and fire the API call in the background.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type GymSessionInput, type Onboarding } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type Onboarding } from '@/lib/api';
 import { goalTypeOf } from '@/lib/goals/derive';
 import {
   entitlementFromApi,
@@ -25,7 +25,7 @@ import {
 import { addDays, isoDate } from './foodDays';
 import {
   FOOD_LOGS_PATH,
-  GYM_SESSIONS_PATH,
+  gymSessionQueuedFor,
   hasPendingCreate,
   SCAN_CONFIRM_PATH,
   showQueuedGymSessions,
@@ -226,9 +226,7 @@ export async function hydrateGym(): Promise<void> {
   const unsynced = useGymStore.getState().sessions.filter((x) => dates.has(x.id));
   const today = todayISO();
   // The queue also covers a workout whose create landed but not its exercises.
-  const unsyncedToday =
-    unsynced.some((x) => dates.get(x.id) === today) ||
-    queuedWrites(GYM_SESSIONS_PATH).some((m) => (m.body as GymSessionInput).date === today);
+  const unsyncedToday = unsynced.some((x) => dates.get(x.id) === today) || gymSessionQueuedFor(today);
   const serverIds = new Set(rows.map((r) => r.id));
   const streak = streakFromApi(streakRow);
   useGymStore.setState({

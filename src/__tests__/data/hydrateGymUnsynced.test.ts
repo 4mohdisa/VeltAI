@@ -120,7 +120,7 @@ test('once the queued workout syncs, its row and the flag match the server', asy
   expect(gym().streak).toMatchObject({ current: 4, totalGymDays: 13 });
 });
 
-test('a queued workout the server refuses is gone at the next refresh, and so is the flag', async () => {
+test('a queued workout the server refuses stays gone at the next refresh, and so does the flag', async () => {
   await saveWorkout();
   await hydrateGym();
   server.create = rejected;

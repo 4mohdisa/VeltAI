@@ -14043,3 +14043,7 @@
 - 2026-11-30 05:38 Round 604: chose run over ask (Jev 83% ask). Isa forbids asking, so the Save anyway question is settled without him: keep it as a confirm (existing round 583 behaviour, consistent with confirm-not-block) and record it in decisions.
 - 2026-11-30 05:38 Offline direct-open finish is parked as an owner note in OWNER_CHECKS_phase4.md; it needs a new queue path, too large for one step.
 - 2026-11-30 05:38 Chose the smallest candidate (Jev last task clean 46%): one hydrateGym step, one test file, no backend change.
+- 2026-11-30 05:42 Chose candidate 1 because Jev put 84% on it and it is the NEXT item from the last report; it is the smallest step that closes a visible bug.
+- 2026-11-30 05:42 Asked for the full Jest run this round because the flag says tests were not run; one follow-up round only, so the step is in the same prompt.
+- 2026-11-30 05:42 Kept the rule that unsynced rows match by queue key; no change to the server replay contract.
+- 2026-11-30 05:42 Left the offline direct-open Finish gap as an owner note (already in OWNER_CHECKS_phase4.md), not a new round.
