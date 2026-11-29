@@ -366,3 +366,25 @@ Critical and high findings still open:
 | `query-string` | high | no safe fix without a breaking change: npm offers only `expo-router@58.0.33` |
 | `source-map-js` | high | rejected with the rest of the `npm audit fix` result (see above); a targeted lockfile update can fix it |
 | `zod` | high | remained after the trial targeted update, which did not include it; npm offers 4.6.7, a new major for this transitive package |
+
+### npm lockfile update, 30 Nov 2026 (Row 18c follow-up)
+
+Applied on Node 22.23.5: `npm update --package-lock-only shell-quote @xmldom/xmldom brace-expansion browserslist compression image-size js-yaml nanoid node-forge source-map-js`. `package.json` is unchanged. 22 entries in `package-lock.json` changed, none added or removed. No direct dependency, and no `expo`, `expo-router`, `react-native` or `@clerk/*` version moved. After `npm ci`: `npx tsc --noEmit` has 0 errors and `npx jest --ci` (Jest 29.7.0) passes 350 suites, 2190 tests and 4 snapshots.
+
+| | before | after |
+|---|---|---|
+| critical | 1 | 0 |
+| high | 14 | 6 |
+| moderate | 34 | 33 |
+| total | 49 | 39 |
+
+High findings still open:
+
+| package | why it is open |
+|---|---|
+| `@expo/cli` | it comes with `expo`; the fix seen in the `npm audit fix` attempt moved it along with `expo`, which was out of scope |
+| `decode-uri-component` | no safe fix without a breaking change: npm offers only `expo-router@58.0.33` |
+| `expo-router` | same, through `query-string` |
+| `query-string` | same, through `decode-uri-component` |
+| `image-size` | the update command did not move it from 1.2.1; the affected range is 0.6.3 to 2.0.2, and it comes in through `metro` |
+| `zod` | not in this update; the fix is 4.6.6 or later, a new major for the installed 3.25.76 |
