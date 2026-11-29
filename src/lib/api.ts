@@ -114,6 +114,10 @@ export class ApiError extends Error {
   }
 }
 
+/** ApiError code for a 2xx whose body could not be read (cut off, or a captive
+ *  portal's page): the server may or may not have done the work. */
+export const INVALID_RESPONSE = 'invalid_response';
+
 /** The backend's error field is normally a string; the entitlement gate and the
  *  daily AI limit send a structured object so the client can branch. Normalise
  *  both shapes. */
@@ -276,7 +280,11 @@ async function requestInner<T>(method: string, path: string, body?: unknown, ext
     if (!res.ok || (envelope?.error != null && envelope.error !== '')) {
       throw parseApiError(res.status, envelope?.error);
     }
-    if (envelope === undefined) throw new ApiError(res.status, 'invalid response envelope');
+    // Valid JSON that is not our envelope (null, a bare string, {}) is no more an
+    // answer than HTML is: without this it crashed, or passed for a success.
+    if (typeof envelope !== 'object' || envelope === null || !('data' in envelope)) {
+      throw new ApiError(res.status, 'invalid response envelope', { code: INVALID_RESPONSE });
+    }
     return { data: envelope.data, status: res.status };
   }
 }

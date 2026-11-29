@@ -17,7 +17,7 @@
 // invalidated by a reinstall). persist() therefore checks, because a queue that
 // silently failed to persist loses every queued write on the next launch.
 import { getItem, setItem } from '@/lib/storage/secureStore';
-import { ApiError, replayQueuedPost, isTransient } from '@/lib/api';
+import { ApiError, INVALID_RESPONSE, replayQueuedPost, isTransient } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 
 const STORAGE_KEY = 'lume.offline.queue';
@@ -114,6 +114,10 @@ export async function enqueue(path: string, body: unknown, idempotencyKey?: stri
   return m;
 }
 
+/** Worth another try. An unreadable 2xx counts here, unlike in isTransient: the
+ *  write may not have landed, and the idempotency key makes a replay safe. */
+const canReplay = (e: unknown): boolean => isTransient(e) || (e instanceof ApiError && e.code === INVALID_RESPONSE);
+
 /**
  * Run a unit from wherever it left off: the create (at most once), then each
  * remaining step against the id the create returned. Every step shares the unit's
@@ -154,7 +158,7 @@ export async function runOrQueue<T>(path: string, body: unknown, onLanded?: (row
   try {
     return await replayQueuedPost<T>(path, body, key);
   } catch (e) {
-    if (isTransient(e)) {
+    if (canReplay(e)) {
       const m = await enqueue(path, body, key);
       if (onLanded) landedCallbacks.set(m.id, onLanded as (row: unknown) => void);
       return null;
@@ -179,7 +183,7 @@ export async function runOrQueueSequence<T>(
   try {
     return (await runUnit(m)) as T;
   } catch (e) {
-    if (!isTransient(e)) throw e;
+    if (!canReplay(e)) throw e;
     await loadQueue();
     queue.push(m); // carries whatever progress runUnit made
     if (onLanded) landedCallbacks.set(m.id, onLanded as (row: unknown) => void);
@@ -217,7 +221,10 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     try {
       created = await runUnit(m);
     } catch (e) {
-      if (isTransient(e)) break; // offline / server down — retry next flush
+      if (canReplay(e)) break; // offline / server down — retry next flush
+      // An expired session says nothing about the write: keep it for the flush
+      // after the refresh. A real sign-out empties the queue (resetRegistry).
+      if (e instanceof ApiError && e.status === 401) break;
       // Permanent rejection: drop the poison mutation so everything queued
       // behind it can still sync, and tell the user instead of pretending.
       landedCallbacks.delete(m.id);
@@ -230,7 +237,8 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     const landed = landedCallbacks.get(m.id);
     if (landed) {
       landedCallbacks.delete(m.id);
-      landed(created);
+      // No id to swap in (a partial answer): the local row keeps its own.
+      if ((created as { id?: string } | null)?.id) landed(created);
     }
     queue.shift();
     flushed++;

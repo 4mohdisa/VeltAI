@@ -22,6 +22,7 @@ import { configurePurchases } from '@/lib/billing/purchases';
 import { ToastHost } from '@/components/display/ToastHost';
 import { color, motion, sheet } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
+import { useFoodStore } from '@/lib/data/foodStore';
 import { flush as flushOfflineQueue, loadQueue } from '@/lib/offline/queue';
 import { flushAnalytics, initAnalytics, track } from '@/lib/analytics';
 import { startDailySchedule } from '@/lib/notifications/daily';
@@ -143,7 +144,9 @@ export default function RootLayout() {
         .then(() => flushAnalytics());
     sync();
     const sub = RNAppState.addEventListener('change', (next) => {
-      if (next === 'active') sync();
+      if (next !== 'active') return;
+      useFoodStore.getState().followToday(); // the date may have changed in the background
+      sync();
     });
     // Reminders: once now and on every foreground, at most once per local day.
     const stopDailySchedule = startDailySchedule();

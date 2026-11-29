@@ -177,6 +177,9 @@ export type NewFoodItem = Omit<FoodItem, 'confidence'> & { confidence?: number }
 type FoodState = {
   /** The day the UI is showing, ISO YYYY-MM-DD. Defaults to today. */
   selectedDate: string;
+  /** What "today" was when that day was chosen: equal to selectedDate while the
+   *  UI is showing today (see followToday). */
+  selectedOn: string;
   /** Rows for `selectedDate` — a mirror of byDate[selectedDate], never edited
    *  directly. Read it anywhere you mean "the day on screen". */
   meals: StoredMeal[];
@@ -188,6 +191,9 @@ type FoodState = {
   /** Show a different day. Cached days appear instantly; an unfetched day is
    *  empty until its hydration lands. */
   setSelectedDate: (date: string) => void;
+  /** Midnight or a time zone change moved "today": a UI that was showing today
+   *  moves with it. A day the user chose stays. */
+  followToday: () => void;
   /** Replace one day's rows wholesale (used by hydration). */
   setDayMeals: (date: string, meals: StoredMeal[]) => void;
 
@@ -200,6 +206,8 @@ type FoodState = {
   /** Move a row to another meal on its own day; an emptied meal goes away. */
   moveFoodItem: (itemId: string, slot: MealSlot) => void;
   deleteFoodItem: (itemId: string) => void;
+  /** A create landed: give the row its server id, on whatever day holds it. */
+  replaceItemId: (itemId: string, serverId: string) => void;
   resolvePending: (itemId: string, item: NewFoodItem) => void;
 
   // --- scan review lifecycle ---
@@ -250,17 +258,25 @@ export const useFoodStore = create<FoodState>((set) => {
   const today = localToday();
   return {
     selectedDate: today,
+    selectedOn: today,
     byDate: initial,
     meals: initial[today] ?? [],
     savedFoods: seedSaved(),
     reset: () => {
       const fresh = seedByDate();
       const day = localToday();
-      return set({ selectedDate: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved() });
+      return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved() });
     },
 
     setSelectedDate: (date) =>
-      set((s) => ({ selectedDate: date, meals: s.byDate[date] ?? [] })),
+      set((s) => ({ selectedDate: date, selectedOn: localToday(), meals: s.byDate[date] ?? [] })),
+
+    followToday: () =>
+      set((s) => {
+        const day = localToday();
+        if (s.selectedDate !== s.selectedOn || s.selectedOn === day) return s;
+        return { selectedDate: day, selectedOn: day, meals: s.byDate[day] ?? [] };
+      }),
 
     setDayMeals: (date, meals) =>
       set((s) => commit(s, { ...s.byDate, [date]: meals })),
@@ -388,6 +404,16 @@ export const useFoodStore = create<FoodState>((set) => {
             meals
               .map((m) => recompute({ ...m, items: m.items.filter((it) => it.id !== itemId) }))
               .filter((m) => m.items.length > 0),
+          ),
+        ),
+      ),
+
+    replaceItemId: (itemId, serverId) =>
+      set((s) =>
+        commit(
+          s,
+          mapDayWithItem(s.byDate, itemId, (meals) =>
+            meals.map((m) => ({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, id: serverId } : it)) })),
           ),
         ),
       ),

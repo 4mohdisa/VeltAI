@@ -4,13 +4,13 @@ Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never pus
 ## ACTION FOR ISA
 Not blocking. Before deploy: apply migrations 20261130000001_feedback_feature_rating.sql and 20261201000001_food_logs_user_food_name_idx.sql (quiet time). Pin Dockerfile Go patch. Choose LUME_DB_MAX_CONNS (default 10). Select storekit/Lume.storekit in the Xcode scheme. Approve LUME_GEMINI_SCAN_MODEL. Provide USDA_API_KEY and a daily budget for live food calls. Maestro install and sign in steps in OWNER_CHECKS_phase4.md.
 
-## State (round 539)
+## State (round 540)
 BUILT: 1-6 (6b partial), 7, 8, 9, 10-19, 14a, 21, 22, 29. PARTIAL: 6b, 20, 31. DIFFERENT: 23-28, 30.
-Last checkpoint 534: tsc 0; Jest 354 suites, 2,290 tests pass.
-Round 539: checkpoint (tsc and full Jest, no file changes). Result pending.
+Checkpoint 539 green: tsc 0; Jest 354 suites, 2,290 tests pass.
+Round 540: row 24 chosen (mocked failure injection, no simulator). Result pending.
 
 ## Next
-Round 540: act on the round 539 checkpoint. If green, row 24 failure injection with mocks, no simulator.
+Round 541: act on row 24 result. Then row 25 (data integrity) unless row 24 is partial, in which case one follow-up only.
 
 ## Row 23 (DIFFERENT, time box 536 to 550)
 Done: .maestro/row23_tabs.yaml; testIDs tab-index, tab-food, tab-gym.
@@ -82,7 +82,8 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Isa forbids asking; open items are parked.
 - Round 537: one follow-up allowed for row 23, now spent.
-- Round 539: checkpoint chosen over row 24. Reason: the last full Jest run predates the row 22 and 14a changes, so the baseline must be verified first.
+- Round 539: checkpoint chosen over row 24. Reason: baseline had to be verified first. Green.
+- Round 540: row 24 with mocks. Row 23 still blocked on Maestro.
 - Prompts max 5 numbered steps (loop script limit).
 
 ## Gotchas

@@ -27,15 +27,14 @@ const sync = (p: Promise<unknown>) =>
   });
 
 // After a successful create, swap the optimistic local id for the server row id
-// so later edits/deletes address the real row.
-const swapMealItemId = (localId: string, serverId: string) =>
-  useFoodStore.setState((s) => ({
-    meals: s.meals.map((m) =>
-      m.items.some((it) => it.id === localId)
-        ? { ...m, items: m.items.map((it) => (it.id === localId ? { ...it, id: serverId } : it)) }
-        : m,
-    ),
-  }));
+// so later edits/deletes address the real row. A screen opened before the swap
+// still holds the local id, so it is remembered for editFoodItem/deleteFoodItem.
+const landedMealIds = new Map<string, string>();
+const currentMealId = (id: string) => landedMealIds.get(id) ?? id;
+const swapMealItemId = (localId: string, serverId: string) => {
+  landedMealIds.set(localId, serverId);
+  food().replaceItemId(localId, serverId);
+};
 
 const swapSavedId = (localId: string, serverId: string) =>
   useFoodStore.setState((s) => ({
@@ -75,7 +74,7 @@ export const registerMealCreate = (localId: string, create: Promise<{ id: string
     pendingMealCreates,
     localId,
     create.then((row) => {
-      if (!row) return null;
+      if (!row?.id) return null;
       swapMealItemId(localId, row.id);
       return row.id;
     }),
@@ -131,6 +130,7 @@ export const logMeal = (
   // logging while browsing a past day lands on that day, not on today.
   date?: string,
 ): string => {
+  food().followToday();
   const day = date ?? food().selectedDate;
   const id = food().logMeal(slot, item, method, pending, day);
   // Pending rows are scan placeholders — the scan confirm endpoint persists those
@@ -154,7 +154,8 @@ export const logMeal = (
 };
 
 /** `slot` moves the row to another meal (V6) — in the same PATCH as the edit. */
-export const editFoodItem = (itemId: string, patch: Partial<NewFoodItem>, slot?: MealSlot) => {
+export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: MealSlot) => {
+  const itemId = currentMealId(id);
   food().editFoodItem(itemId, patch);
   if (slot) food().moveFoodItem(itemId, slot);
   withServerId(pendingMealCreates, itemId, (serverId) =>
@@ -162,7 +163,8 @@ export const editFoodItem = (itemId: string, patch: Partial<NewFoodItem>, slot?:
   );
 };
 
-export const deleteFoodItem = (itemId: string) => {
+export const deleteFoodItem = (id: string) => {
+  const itemId = currentMealId(id);
   food().deleteFoodItem(itemId);
   withServerId(pendingMealCreates, itemId, (serverId) => api.foodLogs.delete(serverId));
 };

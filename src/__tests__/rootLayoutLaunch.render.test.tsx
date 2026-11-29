@@ -101,3 +101,21 @@ test('a failed recordLaunch never blocks the app', async () => {
   expect(recordLaunch).toHaveBeenCalledTimes(1);
   expect(rendered(tree)).toBe(true);
 });
+
+// Row 24: a phone left open overnight must not keep logging to yesterday.
+test('coming back to the foreground moves the Food tab on to the new day', async () => {
+  current = launch();
+  current.recordLaunch.mockResolvedValue(undefined);
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- the fresh launch's own copies
+  const { AppState } = require('react-native');
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- the fresh launch's own copies
+  const { useFoodStore } = require('@/lib/data/foodStore');
+  const listen = jest.spyOn(AppState, 'addEventListener').mockReturnValue({ remove: () => undefined });
+  const today: string = useFoodStore.getState().selectedDate;
+  current.render(<current.RootLayout />);
+  await flush();
+
+  useFoodStore.setState({ selectedDate: '2020-01-01', selectedOn: '2020-01-01' });
+  listen.mock.calls.forEach(([, onChange]) => (onChange as (state: string) => void)('active'));
+  expect(useFoodStore.getState().selectedDate).toBe(today);
+});
