@@ -14213,3 +14213,9 @@
 - 2026-11-30 06:43 Round 647: one follow-up allowed per flagged task; the 404 fix round 646 report had no flag, so it counts as clean.
 - 2026-11-30 06:43 Round 647: no stop. Exit rule for row 31 (10 clean rounds) is not met; Jev stop signal (5%) is advisory only.
 - 2026-11-30 06:43 Round 647: Gemini scan model deadline (1 Dec) stays on Blocked on Isa; no prompt touches it.
+- 2026-11-30 06:45 Round 648: scan confirm version picked over midnight redraw. It is small, the app side already stores it, and it closes the last unversioned first edit named in the round 647 report.
+- 2026-11-30 06:45 Round 648: Jev ranked run at 76% and the same task was the top candidate, so I kept my pick. No new reason beyond the one above.
+- 2026-11-30 06:45 Round 648: condensed the notes to stay under 600 words. The full parked list lives in KNOWN_ISSUES.md; decisions are kept in full in compressed form.
+- 2026-11-30 06:45 Loop rejected the last prompt (8 steps, max 5, two screens). Rewrote it as one fix with 5 steps. Same task, so it is not a flagged follow-up.
+- 2026-11-30 06:45 Kept the scan confirm version task first: it was in progress and closes the last unversioned first edit (rounds 646 to 648 pattern).
+- 2026-11-30 06:45 Used no simulator run and no full suite: row 23 covers the simulator, and checkpoint suites are due later.

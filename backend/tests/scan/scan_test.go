@@ -104,7 +104,7 @@ func (f *fakeStore) CreateSession(_ context.Context, sess scan.Session) (string,
 	return id, nil
 }
 
-func (f *fakeStore) SaveConfirmed(_ context.Context, log scan.ConfirmedLog) (string, error) {
+func (f *fakeStore) SaveConfirmed(_ context.Context, log scan.ConfirmedLog) (string, string, error) {
 	f.saved = log
 	id := "log_123"
 
@@ -138,7 +138,7 @@ func (f *fakeStore) SaveConfirmed(_ context.Context, log scan.ConfirmedLog) (str
 		f.needsRebuild[log.UserID] = true
 	}
 
-	return id, nil
+	return id, "1", nil
 }
 
 // upsertPortionPref mirrors scan.go's real upsertPortionPref: a running

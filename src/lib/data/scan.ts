@@ -491,7 +491,8 @@ export function saveScannedItem(itemId: string): void {
 
   // Apply the final macros + 'confirmed' status locally (now counts toward totals).
   const queueKey = newQueueKey();
-  // The confirm rewrites the server row, so its version no longer holds.
+  // The confirm rewrites the server row, so its version no longer holds. The answer
+  // brings the new one (queueMealCreate).
   useFoodStore.getState().updateScannedItem(itemId, { ...scaled, status: 'confirmed', queueKey, version: undefined });
   track('scan_confirmed', { entry: scanEntryOf(itemId) });
   recordFeatureUse('photo_scan');

@@ -45,11 +45,11 @@ func TestPG_ReplayedConfirmDoesNotInsertASecondRow(t *testing.T) {
 		Calories: 600, Protein: 20, Carbs: 80, Fat: 18, Fibre: 4,
 		ScanSessionID: &sessID,
 	}
-	first, err := store.SaveConfirmed(ctx, confirm)
+	first, _, err := store.SaveConfirmed(ctx, confirm)
 	if err != nil {
 		t.Fatalf("first SaveConfirmed: %v", err)
 	}
-	second, err := store.SaveConfirmed(ctx, confirm) // the replay
+	second, _, err := store.SaveConfirmed(ctx, confirm) // the replay
 	if err != nil {
 		t.Fatalf("replayed SaveConfirmed: %v", err)
 	}

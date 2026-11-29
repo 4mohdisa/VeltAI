@@ -90,7 +90,7 @@ func TestPG_ConfirmClaimsThePipelineRow(t *testing.T) {
 
 	// The user reviews and saves, correcting the estimate down to 480 kcal.
 	qty, unit := 280.0, "g"
-	confirmedID, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
+	confirmedID, _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
 		UserID: user, Date: testDate, FoodName: "Chicken rice",
 		Quantity: &qty, Unit: &unit,
 		Calories: 480, Protein: 38, Carbs: 50, Fat: 11, Fibre: 3,
@@ -132,7 +132,7 @@ func TestPG_LateFinishDoesNotClobberAConfirmedRow(t *testing.T) {
 	sessID, _ := store.CreatePipelineSession(ctx, user, logID)
 
 	qty := 250.0
-	if _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
+	if _, _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
 		UserID: user, Date: testDate, FoodName: "User's answer",
 		Quantity: &qty, Calories: 400, ScanSessionID: &sessID,
 	}); err != nil {
@@ -172,7 +172,7 @@ func TestPG_RefreshDoesNotChangeTheDayTotal(t *testing.T) {
 	_ = store.FinishScanLog(ctx, logID, "ready", "Pasta", 400, 700, 20, 90, 25, 5, []byte(`{}`))
 
 	qty := 400.0
-	if _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
+	if _, _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
 		UserID: user, Date: testDate, FoodName: "Pasta",
 		Quantity: &qty, Calories: 700, ScanSessionID: &sessID,
 	}); err != nil {
@@ -195,7 +195,7 @@ func TestPG_ConfirmWithoutSessionStillInserts(t *testing.T) {
 	ctx := context.Background()
 
 	qty := 100.0
-	if _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
+	if _, _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
 		UserID: user, Date: testDate, FoodName: "Apple", Quantity: &qty, Calories: 95,
 	}); err != nil {
 		t.Fatalf("SaveConfirmed: %v", err)
@@ -225,7 +225,7 @@ func TestPG_ConfirmWithDanglingSessionInserts(t *testing.T) {
 	}
 
 	qty := 200.0
-	if _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
+	if _, _, err := store.SaveConfirmed(ctx, scan.ConfirmedLog{
 		UserID: user, Date: testDate, FoodName: "Soup",
 		Quantity: &qty, Calories: 150, ScanSessionID: &sessID,
 	}); err != nil {

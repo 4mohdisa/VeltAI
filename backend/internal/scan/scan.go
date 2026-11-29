@@ -125,7 +125,9 @@ type Store interface {
 	// and returns its id.
 	CreateSession(ctx context.Context, s Session) (id string, err error)
 
-	SaveConfirmed(ctx context.Context, log ConfirmedLog) (id string, err error)
+	// SaveConfirmed returns the saved food_logs row's id and version: its xmin,
+	// as in the food package.
+	SaveConfirmed(ctx context.Context, log ConfirmedLog) (id, version string, err error)
 
 	// SaveCorrection inserts a scan_corrections row and, when the weight
 	// fields make it meaningful, updates the food's EWMA calibration factor
@@ -180,29 +182,28 @@ func (s *PGStore) CreateSession(ctx context.Context, sess Session) (string, erro
 // re-claim a row that is already 'confirmed' and cannot overwrite an unrelated
 // manual entry. FinishScanLog carries the mirror-image predicate.
 //
-// Returns ("", false) when there is nothing to claim — no session, a session
+// Returns claimed false when there is nothing to claim — no session, a session
 // with no food_log, a row another user owns, or a row the user already
 // discarded — and the caller inserts as before.
-func (s *PGStore) claimPipelineLog(ctx context.Context, log ConfirmedLog) (string, bool) {
+func (s *PGStore) claimPipelineLog(ctx context.Context, log ConfirmedLog) (id, version string, claimed bool) {
 	if log.ScanSessionID == nil || *log.ScanSessionID == "" {
-		return "", false
+		return "", "", false
 	}
 	var logID *string
 	if err := s.q.QueryRow(ctx,
 		`SELECT food_log_id::text FROM scan_sessions WHERE id::text = $1 AND user_id = $2`,
 		*log.ScanSessionID, log.UserID).Scan(&logID); err != nil || logID == nil {
-		return "", false
+		return "", "", false
 	}
-	var id string
 	err := s.q.QueryRow(ctx, `
 		UPDATE food_logs
 		SET status = 'confirmed', meal_type = COALESCE($3, meal_type), food_name = $4,
 		    quantity = $5, unit = $6, calories = $7, protein = $8, carbs = $9,
 		    fat = $10, fibre = $11, date = $12::date
 		WHERE id::text = $1 AND user_id = $2 AND status IN ('analyzing', 'ready')
-		RETURNING id::text`,
+		RETURNING id::text, xmin::text`,
 		*logID, log.UserID, log.MealType, log.FoodName, log.Quantity, log.Unit,
-		log.Calories, log.Protein, log.Carbs, log.Fat, log.Fibre, log.Date).Scan(&id)
+		log.Calories, log.Protein, log.Carbs, log.Fat, log.Fibre, log.Date).Scan(&id, &version)
 	if err != nil {
 		// The claim matched nothing. If that is because a previous confirm
 		// ALREADY claimed this row, this is a replay (retry, double-tap,
@@ -210,41 +211,39 @@ func (s *PGStore) claimPipelineLog(ctx context.Context, log ConfirmedLog) (strin
 		// to the INSERT branch, which would write the double-count's second
 		// row all over again (audit 2026-08-06). A 'discarded' row still
 		// falls through — confirming after an explicit discard is a new log.
-		var confirmedID string
 		if e := s.q.QueryRow(ctx,
-			`SELECT id::text FROM food_logs WHERE id::text = $1 AND user_id = $2 AND status = 'confirmed'`,
-			*logID, log.UserID).Scan(&confirmedID); e == nil {
-			return confirmedID, true
+			`SELECT id::text, xmin::text FROM food_logs WHERE id::text = $1 AND user_id = $2 AND status = 'confirmed'`,
+			*logID, log.UserID).Scan(&id, &version); e == nil {
+			return id, version, true
 		}
-		return "", false
+		return "", "", false
 	}
-	return id, true
+	return id, version, true
 }
 
-func (s *PGStore) SaveConfirmed(ctx context.Context, log ConfirmedLog) (string, error) {
+func (s *PGStore) SaveConfirmed(ctx context.Context, log ConfirmedLog) (id, version string, err error) {
 	// Ensure the profile row exists before hitting the FK (Clerk webhook may lag).
 	if _, err := s.q.Exec(ctx,
 		`INSERT INTO profiles (id) VALUES ($1) ON CONFLICT DO NOTHING`, log.UserID); err != nil {
-		return "", err
+		return "", "", err
 	}
 
 	// Claim the pipeline's own row when this confirm belongs to one. The
 	// session already points at it, so no re-link is needed on this path.
-	if id, claimed := s.claimPipelineLog(ctx, log); claimed {
+	if id, version, claimed := s.claimPipelineLog(ctx, log); claimed {
 		s.confirmLearningHooks(ctx, log)
-		return id, nil
+		return id, version, nil
 	}
 
-	var id string
-	err := s.q.QueryRow(ctx,
+	err = s.q.QueryRow(ctx,
 		`INSERT INTO food_logs (user_id, date, meal_type, food_name, quantity, unit,
 		                        calories, protein, carbs, fat, fibre, source)
 		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'scan')
-		 RETURNING id`,
+		 RETURNING id, xmin::text`,
 		log.UserID, log.Date, log.MealType, log.FoodName, log.Quantity, log.Unit,
-		log.Calories, log.Protein, log.Carbs, log.Fat, log.Fibre).Scan(&id)
+		log.Calories, log.Protein, log.Carbs, log.Fat, log.Fibre).Scan(&id, &version)
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
 
 	if log.ScanSessionID != nil && *log.ScanSessionID != "" {
@@ -263,7 +262,7 @@ func (s *PGStore) SaveConfirmed(ctx context.Context, log ConfirmedLog) (string, 
 
 	s.confirmLearningHooks(ctx, log)
 
-	return id, nil
+	return id, version, nil
 }
 
 // confirmLearningHooks records what a confirm teaches us about the user. Both
@@ -763,16 +762,17 @@ func Register(mux *http.ServeMux, ocr OCR, store Store, quota *aiquota.Quota) {
 				return
 			}
 		}
-		id, err := store.SaveConfirmed(r.Context(), log)
+		id, version, err := store.SaveConfirmed(r.Context(), log)
 		if err != nil {
 			httpx.Error(w, http.StatusInternalServerError, "failed to save log")
 			return
 		}
 		httpx.JSON(w, http.StatusCreated, struct {
-			ID     string `json:"id"`
-			Source string `json:"source"`
+			ID      string `json:"id"`
+			Version string `json:"version"`
+			Source  string `json:"source"`
 			ConfirmedLog
-		}{ID: id, Source: "scan", ConfirmedLog: log})
+		}{ID: id, Version: version, Source: "scan", ConfirmedLog: log})
 	})
 
 	mux.HandleFunc("POST /api/scan/correction", func(w http.ResponseWriter, r *http.Request) {

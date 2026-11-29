@@ -320,3 +320,57 @@ test('a saved scan drops the version its confirm makes stale', async () => {
   expect(items()).toEqual([expect.objectContaining({ status: 'confirmed', version: undefined })]);
   await settle();
 });
+
+describe('the first edit of a saved scan', () => {
+  const ready = { status: 'ready', scanSessionId: 's1', estimatedWeightG: 100 } as const;
+  /** A review card read from the server, under its row's id. */
+  const serverCard = () => {
+    useFoodStore.getState().updateScannedItem(ID, ready);
+    return ID;
+  };
+  /** A review card made in this session, under a local id. */
+  const localCard = () => {
+    useFoodStore.getState().reset();
+    const id = logMeal('Lunch', { ...OATS, quantityG: 100 }, 'photo', true, DAY);
+    useFoodStore.getState().updateScannedItem(id, ready);
+    return id;
+  };
+  const saveThenEdit = async (id: string, version?: string) => {
+    Object.assign(server.rows[0], { version: '2' });
+    createAnswers({ id: ID, version });
+    saveScannedItem(id);
+    await settle();
+    expect(items()).toEqual([expect.objectContaining({ id: ID, version })]);
+    editFoodItem(id, { calories: 300 });
+    await settle();
+    expect(server.rows[0]).toMatchObject({ calories: 300 });
+    expect(toast()).toBeNull();
+  };
+
+  const cards: [string, () => string][] = [
+    ['server', serverCard],
+    ['local', localCard],
+  ];
+
+  test.each(cards)('carries the version its confirm answered with: a %s card', async (_case, card) => {
+    await saveThenEdit(card(), '2');
+    expect(server.patches).toEqual([{ calories: 300, version: '2' }]);
+  });
+
+  test.each(cards)('carries none when the answer has none (an older backend): a %s card', async (_case, card) => {
+    await saveThenEdit(card());
+    expect(server.patches).toEqual([{ calories: 300 }]);
+  });
+
+  test('is refused once the row has changed elsewhere', async () => {
+    const id = serverCard();
+    createAnswers({ id: ID, version: '1' });
+    saveScannedItem(id);
+    await settle();
+    editElsewhere();
+    editFoodItem(id, { calories: 300 });
+    await settle();
+    expect(server.rows[0]).toMatchObject({ calories: 200, protein: 20 });
+    expect(toast()).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+  });
+});
