@@ -94,7 +94,8 @@ in git — this file is not a changelog.
 
 ## Product
 
-- **The Veltai → Lumo rename is not done**: bundle id, slug and scheme are an App Store identity change, and the Clerk scheme allowlist and SSO redirects derive from `scheme: "veltai"`. A human must decide. The complete list of every affected file is in SUBMISSION_READINESS.md §4, split by whether a change is destructive, user-visible, or plumbing. The OAuth deep link no longer hardcodes a *third* scheme (`lumo://`) — both sides now derive from `app.json`, pinned by a test.
+- **The app is named Lume and its scheme is `lume`** (`app.json`: slug `lume`, bundle id `fit.lume.app`). The backend's OAuth return link uses `LUME_APP_SCHEME`, whose default `lume` is pinned to `app.json` by a test (`src/__tests__/noFabricatedData.test.ts`). Whether the Clerk dashboards allow `lume://` is an owner check.
+- **Superseded (30 Nov 2026), see the rewritten line above.** **The Veltai → Lumo rename is not done**: bundle id, slug and scheme are an App Store identity change, and the Clerk scheme allowlist and SSO redirects derive from `scheme: "veltai"`. A human must decide. The complete list of every affected file is in SUBMISSION_READINESS.md §4, split by whether a change is destructive, user-visible, or plumbing. The OAuth deep link no longer hardcodes a *third* scheme (`lumo://`) — both sides now derive from `app.json`, pinned by a test.
 - The app is fully navigable keyless in a dev build (mock-seeded stores) — that is the Expo Go development mode, protected by the release-build guard above.
 - `LICENSE` is Expo scaffolding boilerplate and does not license this codebase; the default is all rights reserved until the owner picks one.
 
@@ -106,7 +107,8 @@ in git — this file is not a changelog.
 - **Superseded (30 Nov 2026), see the first two points of this section.** **Never gated, permanently**: manual/search/barcode logging, reading your own data, account management, data export, account deletion. Gated: AI scans beyond the daily free allowance, AI insights/brief/query/rebuild, and the Strava/WHOOP integrations — everything with real marginal cost.
 - **Superseded (30 Nov 2026), see the first two points of this section.** The gate **fails closed**: an unverifiable entitlement returns 503 (not 402 — the user may well be paying and we could not check), a missing identity 401, a misconfigured gate 503. Free-tier limits are env-tunable (`LUMO_FREE_SCANS_PER_DAY`, `LUMO_GATING_ENABLED`) so generosity changes without a redeploy.
 - **Superseded (30 Nov 2026), see the first two points of this section.** The free scan quota counts existing `scan_sessions` rows for the day rather than a new counter table — every paid Gemini call already writes exactly one, so there is no second source of truth to drift.
-- **Rate limiting sits after auth and before entitlement**: it keys on the verified user id, and rejecting a flood in memory avoids running a subscription + scan-count DB lookup per request. Per-process by design (documented ceiling).
+- **Rate limiting runs after auth and before entitlement**: it keys on the verified user id, so a flood costs one counter write rather than a subscription lookup. Counting is shared in Postgres through `ratelimit.NewShared` (`backend/cmd/server/main.go`), so every instance uses one budget.
+- **Superseded (30 Nov 2026), see the rewritten line above.** **Rate limiting sits after auth and before entitlement**: it keys on the verified user id, and rejecting a flood in memory avoids running a subscription + scan-count DB lookup per request. Per-process by design (documented ceiling).
 - **`TRIAL_DAYS` (7) is the single source of truth** for every trial mention; the RevenueCat dashboard must match it, because the store is what actually charges. A mismatch is a 3.1.2 rejection and a chargeback risk.
 
 ## Untrusted input

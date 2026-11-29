@@ -14184,3 +14184,7 @@
 - 2026-11-30 06:33 Round 640: follow-up to the automatic flag (tests not run). One round only, per the speed override. Chose the Row 30 docs fix because the DECISIONS.md entitlement wording could make someone misconfigure access.
 - 2026-11-30 06:33 Round 640: the Go gating test is the only test run. Full Jest waits for the next checkpoint so the flag is not answered with a long suite.
 - 2026-11-30 06:33 Round 640: Jev run 42% for run, no stop. Kept run. The prompt is 5 steps to match the loop validator limit.
+- 2026-11-30 06:34 Chose Row 30 close-out: steps 1 to 6 are done and only two stale DECISIONS.md lines block it. Smallest task, and it clears the NEXT item in the last report.
+- 2026-11-30 06:34 Jev ranked ask 52%, stop 38%, run 10%. Not stopping: exit rule is not met (row 31 needs 10 clean rounds), and every gate is still open. Asking is not allowed. Continuing.
+- 2026-11-30 06:34 Parked the LUMO_ names in 11 older docs under row 30 rather than fixing them now. The rename is a naming cleanup, not a launch blocker.
+- 2026-11-30 06:34 Full checkpoint (Jest and Go) deferred to the next checkpoint round. This round is docs only, so no test run is needed.

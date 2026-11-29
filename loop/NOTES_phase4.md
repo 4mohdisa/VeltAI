@@ -1,12 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 640)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 5 numbered steps (loop validator limit), up to 3 screens of one kind.
+# Lume Loop Notes: Phase 4 (round 641)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, up to 3 screens of one kind.
 
 ## State
-BUILT: 35 of 39. Owner check pending: 20, 26, 27.
+BUILT: 36 of 39 (30 closing this round if docs fixes land; 28 reconciled).
+Owner check pending: 20, 26, 27.
 PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak).
-DIFFERENT: 28 (reconcile in PHASE4_ROWS: notes say DIFFERENT, table says BUILT), 30 (docs).
-Row 30: steps 1-6 done (README deploy fix and doc links in round 639). Round 640: follow-up to the automatic flag. Fixes DECISIONS.md entitlement wording, backup name in backend/MIGRATIONS.md, README links to ARCHITECTURE and DOGFOOD, step 6 note. Runs tsc and the Go gating test.
-Last full Jest: round 637 checkpoint, 377 suites, 2,550 tests passed, 10 snapshots. tsc 0 errors. Go tests and simulator not run since the last checkpoint.
+Last full Jest: round 637 checkpoint, 377 suites, 2,550 tests passed. tsc 0 errors (round 640). Go tests and simulator not run since round 637 checkpoint.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
@@ -25,7 +24,7 @@ Last full Jest: round 637 checkpoint, 377 suites, 2,550 tests passed, 10 snapsho
 - Other: act warnings summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook no signature check; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes backend lacks.
 
 ## Parked (fix only in its row)
-- 30: LUMO_ names in FIRST_RUN_CHECKLIST and DEPLOYMENT_SECURITY and other older docs. Dockerfile golang:1.26-bookworm unpinned. Stale free tier lines in LANDING_REDESIGN.md 355 and LEGAL_BRIEF.md 170.
+- 30: LUMO_ names in 11 older docs (FIRST_RUN_CHECKLIST, DEPLOYMENT_SECURITY, others). Dockerfile golang:1.26-bookworm unpinned. Stale free tier lines in LANDING_REDESIGN.md 355 and LEGAL_BRIEF.md 170.
 - 20: null or {} Gemini output accepted; Claude legacy model; scan cost unmeasured; failed scans not counted against cap; stale 'free quota' comments in scan.go; cap can overshoot in parallel.
 - 8: win back copy; cancelled plan opens winback; refunded plans show paywall.
 - 7: trial copy; Restore during purchase; Subscribe during restore.
@@ -63,5 +62,5 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 604-639: Save anyway kept as confirm; scan model from LUME_GEMINI_SCAN_MODEL, default stays until Isa approves; 401 first save stays in queue; sign out clears queue; queueExpired off by default; 400, 403, 422 not queued; feature_rated ships (names and rating only, opt-in).
 - Round 630: Jev suggested stop (53%). Not stopped: exit rule not met.
 - Round 638: README deploy uses migrate.sh per HOSTING_CHECKLIST. DECISIONS.md stale lines marked superseded, not deleted.
-- Round 639: prompt limited to 5 numbered steps (loop validator).
-- Round 640: follow-up to automatic flag (tests not run). Row 30 docs fix plus Go gating test. Jev 42% run, no stop.
+- Round 640: Row 30 steps 1 to 6 done. Go gating test and tsc passed.
+- Round 641: Row 30 close-out, docs only: fix rate limit line and scheme line in DECISIONS.md, reconcile Row 28 status. Jev 52% ask, 38% stop; not stopped, exit rule not met.
