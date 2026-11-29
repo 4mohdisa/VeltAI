@@ -13943,3 +13943,17 @@
 - 2026-11-30 05:04 Round 582 is the checkpoint the handover asked for: full tsc and full Jest, no file changes, because the last full app run was round 574.
 - 2026-11-30 05:04 Two sessions on one day: keep the backend as it is (it accepts a second session, which the app's full workout path relies on). The sheet guard stays. Parked for Isa's ruling; not asked.
 - 2026-11-30 05:04 gym/session.tsx same day check is next after the checkpoint, read only first.
+- 2026-11-30 05:05 Round 583: chose the same day confirm on /gym/session because it is the recommended open bug and it is a small change.
+- 2026-11-30 05:05 Confirm, do not block: backend accepts two workouts a day and the rule is still with Isa.
+- 2026-11-30 05:05 Claude Code asked for en, es and fr strings. Overridden: English only at launch, so new strings go in en only.
+- 2026-11-30 05:05 Jev said ask (61%). Not followed: Isa forbids questions, so I park it and carry on. Jev confidence is low, so the task is kept small.
+- 2026-11-30 05:05 Empty session save, second session row id and double workout_logged event deferred to later rounds in row 31.
+- 2026-11-30 05:06 Loop rejected round 583 prompt with 8 steps; rewrote with 5 steps per the loop limit, even though the brief allows 8.
+- 2026-11-30 05:06 Same day gym save uses a confirm sheet, not a block, because mutations.ts states full workouts always write on purpose.
+- 2026-11-30 05:06 Second session id reuse fixed in the same round because it can point later edits at the wrong row.
+- 2026-11-30 05:06 Empty session save and duplicate analytics deferred to the next rounds to keep this round small.
+- 2026-11-30 05:06 No Jev signal used to change the pick; the next task is the one already flagged as recommended in the last report.
+- 2026-11-30 05:06 Round 585: previous prompt rejected for covering more than one screen. Round 585 keeps only the session.tsx same day confirm; the mutations.ts reuse fix moves to round 586.
+- 2026-11-30 05:06 Same day save is a confirm sheet, not a block, matching round 584's decision and mutations.ts:251's rule that full workouts always write.
+- 2026-11-30 05:06 Strings en only, es and fr untouched, per Isa's English only override.
+- 2026-11-30 05:06 No simulator flow this round; simulator flows run in row 23 and the soak rows.

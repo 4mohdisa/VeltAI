@@ -15,6 +15,7 @@ import { ExercisePicker, ParameterForm, type PlannedValues } from '@/components/
 import { NumberEntryBar, type NumberEntryMode } from '@/components/common/NumberEntryBar';
 import { Card, EmptyState, LoadFailedNotice, Skeleton, showToast } from '@/components/display';
 import { Button, SliderField } from '@/components/forms';
+import { BottomSheet } from '@/components/navigation/BottomSheet';
 import { Screen } from '@/components/navigation/Screen';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
@@ -207,6 +208,8 @@ export default function GymSessionScreen(): JSX.Element {
   // 'picker' is "Something else" — the library opens over the check-in.
   const [pickerVisible, setPickerVisible] = useState(mode === 'picker');
   const [saving, setSaving] = useState(false);
+  // Set while the "already logged today" sheet is open: the toast its save will show.
+  const [confirmMessage, setConfirmMessage] = useState<string | null>(null);
   // Which value the docked bar is editing, and its raw entry string. One at a
   // time, as the design does.
   const [pad, setPad] = useState<PadTarget | null>(null);
@@ -397,7 +400,7 @@ export default function GymSessionScreen(): JSX.Element {
     if (pad?.rowKey === row.key) setPad(null);
   };
 
-  const finishWorkout = useCallback(
+  const saveWorkout = useCallback(
     async (successMessage: string) => {
       if (leavingRef.current) return;
       leavingRef.current = true;
@@ -431,6 +434,22 @@ export default function GymSessionScreen(): JSX.Element {
     [plannedRows, extras, states, today, mode],
   );
 
+  // A second workout on a logged day is allowed, but only once the user confirms it.
+  const finishWorkout = useCallback(
+    (successMessage: string) => {
+      if (today?.already_checked_in) setConfirmMessage(successMessage);
+      else void saveWorkout(successMessage);
+    },
+    [today, saveWorkout],
+  );
+
+  const closeConfirm = () => setConfirmMessage(null);
+  const saveAnyway = () => {
+    if (confirmMessage === null) return;
+    closeConfirm();
+    void saveWorkout(confirmMessage);
+  };
+
   // Intercept every back path (header tap, swipe, hardware back) once something is
   // logged, so an accidental exit offers to save. addListener (not setState) keeps
   // this effect side-effect-free per the set-state-in-effect rule.
@@ -447,7 +466,7 @@ export default function GymSessionScreen(): JSX.Element {
             navigation.dispatch(e.data.action);
           },
         },
-        { text: t('gymSession.save'), onPress: () => void finishWorkout(t('gymSession.progressSaved')) },
+        { text: t('gymSession.save'), onPress: () => finishWorkout(t('gymSession.progressSaved')) },
         // Abort and resume the workout — without this the user is forced to either
         // discard or exit-with-save (AUDIT_REPORT.md M2).
         { text: t('gymSession.keepEditing'), style: 'cancel' },
@@ -604,7 +623,7 @@ export default function GymSessionScreen(): JSX.Element {
           hasExercises && !pad ? (
             <Button
               title={t('gymSession.finish')}
-              onPress={() => void finishWorkout(t('gymSession.saved'))}
+              onPress={() => finishWorkout(t('gymSession.saved'))}
               loading={saving}
               disabled={saving}
             />
@@ -656,6 +675,16 @@ export default function GymSessionScreen(): JSX.Element {
           }}
           onPick={onPickExtra}
         />
+
+        <BottomSheet visible={confirmMessage !== null} onClose={closeConfirm} title={t('gymSession.alreadyLoggedTitle')}>
+          <Text variant="body" color={color.secondaryLabel}>
+            {t('gymSession.alreadyLoggedBody')}
+          </Text>
+          <View style={{ gap: space.sm }}>
+            <Button title={t('gymSession.saveAnyway')} onPress={saveAnyway} />
+            <Button title={t('common.cancel')} variant="secondary" onPress={closeConfirm} />
+          </View>
+        </BottomSheet>
       </Screen>
 
       {pad ? (
