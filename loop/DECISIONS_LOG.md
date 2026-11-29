@@ -14333,3 +14333,9 @@
 - 2026-11-30 07:38 Chose the full Jest checkpoint: resetRegistry now imports scan.ts, so the whole suite must prove the cross-account fix did not break other tests. Reason: the report's NEXT and a cross-account risk.
 - 2026-11-30 07:38 Did not start a second follow-up on the sign out change: the report had no failures and tsc, lint and the 32 files passed. Flag treated as closed.
 - 2026-11-30 07:38 The loop note says the same blocker came back twice. Recorded under Blocked on Isa as 'do not retry': unsent saves after an expired session. No retry this round.
+- 2026-11-30 07:40 Round 681: the last flag was about the first Jest run; the second run was 388/388 suites green, so the flag is closed with no follow-up.
+- 2026-11-30 07:40 Chose the scan delete under the wrong account over weekly reload: it is a cross-account data risk, and the handover and report both list it as NEXT.
+- 2026-11-30 07:40 Weekly reload, Go checkpoint and midnight redraw stay on the open list in the order set in round 680.
+- 2026-11-30 07:40 Round 682 is a checkpoint (tsc and full Jest, no file changes) because the last report flagged the full suite after the mock change and no full run has happened since round 680.
+- 2026-11-30 07:40 The loop rejected the last prompt for having 8 steps (limit 5). This prompt has 5 numbered steps, which meets the loop limit and the brief's limit of 8.
+- 2026-11-30 07:40 Simulator and Go are not run this round: the task is one checkpoint only.

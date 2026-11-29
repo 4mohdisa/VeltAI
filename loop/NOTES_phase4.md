@@ -1,15 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 680)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts have at most 8 numbered steps (brief rule). One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 682)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop limit). One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
 
 ## State
-BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro and sign in), 31 (soak). Row 28 BUILT by time box.
-Round 678 checkpoint green: tsc 0, full Jest 387 suites, 2,719 tests. Full Go suite: round 642. Simulator not run since before row 23.
-Round 679: scan pollers stop at sign out (resetScans in scan.ts, called from resetAllStores). 3 new tests, 355 related tests pass.
+BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
+Round 680: full Jest green (388 suites, 2,722 tests). Round 681: test mock fix only. Full Go last run round 642. Simulator not run since before row 23.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Approve, set LUME_GEMINI_SCAN_MODEL, run one live scan.
 - Apply 20261201000002 to hosted Supabase (until then scan food delete returns 500).
-- Keep or clear unsent saves after an expired session (includes queued edits and deletes). Repeated blocker: do not retry.
+- Keep or clear unsent saves after an expired session.
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
@@ -18,22 +17,15 @@ Round 679: scan pollers stop at sign out (resetScans in scan.ts, called from res
 - Design calls in OWNER_CHECKS_phase4.md (queue keys, idempotency, pool size, migrations, privacy wording).
 - Deploy backend before app.
 
-## Open work (row 31 unless noted)
-- Round 680 (now): full Jest checkpoint after the sign out change.
-- Then weekly totals: reload on food change while open; queued deletes still counted.
-- Then swiped scan sends no discard signal (decided: no discard, calibration only).
-- Then midnight redraw of the food day.
-- Then property based tests on queue logic.
-- Then full Go suite checkpoint (last run round 642).
-- Lost reply on an add counts twice until replay (day view lacks queue key). Add sent during week load can be missing. Add on first try, not yet queued, is missing from week.
-- Scan removed, pipeline times out but server took it: row unknown to app. Removed scan refused by paywall or limit still shows that message.
-- After sign out, a late direct scan failure can show a paywall or limit message to the next account.
-- Refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; lost reply shows workout twice; queued create replayed after another device edit takes newer version.
-- Scan confirm has no version check; server 4xx on confirm drops unsent changes; sheet on a row with no version saves with current version; scan review rename sheet not version pinned.
-- Meal reminder times (notifications/daily.ts) ignore queued changes and the review rule.
-- 25: gym and recipes no version check; label scan drops fibre and treats ml as g; deleted queued scan leaves review card; in-flight POST after delete.
-- 21: Retry-After unread; Retry during limit shows same message; 429 only in release; search with both sources down looks like no results; AU table turns missing macros into 0; OFF values not range checked.
-- Other: act warnings in summaryGymStatus test; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradeRequired ignores paywall result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly call routes the backend lacks; 53 console output blocks in Jest (not failures).
+## Open work (row 31, in order)
+1. Checkpoint round 682: full tsc and full Jest, no file changes.
+2. Scan removed then sign out before its answer: delete must not go under the next session.
+3. Weekly totals reload on food change while open; queued deletes still counted.
+4. Swiped scan calibration (decided: no discard, calibration only).
+5. Midnight redraw of the food day.
+6. Property based tests on queue logic.
+7. Full Go suite checkpoint.
+From reading, later: lost reply on an add counts twice until replay; add during week load can go missing; pipeline timeout where server took the scan; late direct scan failure after sign out can show paywall to next account; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; queued create replayed after another device edit; scan confirm no version check; server 4xx on confirm drops unsent changes; scan rename sheet not version pinned; meal reminders ignore queued changes; 25: gym and recipes no version check, label scan drops fibre and treats ml as g, in-flight POST after delete; 21: Retry-After unread, 429 only in release, search with both sources down looks like no results, AU table missing macros as 0, OFF values not range checked; other: act warnings, pull to refresh disables gym button, secrets scanner misses keys, queue.ts console.warn, handleUpgradePaywall ignores result, Retention Apple webhook unsigned, authz table says signed wrongly, getAnomalies and dismissAnomaly routes missing, 53 console blocks in Jest (not failures).
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
 - 17/30: backend/MIGRATIONS.md does not list 20260719000001, 20260911000001, 20261130000001.
@@ -61,15 +53,18 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Soak exit read as row 31 (10 clean rounds).
 - Rounds 604-669: queue and scan decisions as in KNOWN_ISSUES.md.
 - Round 672: weekly macros exclude scans under review.
-- Round 673/674: weekly queued adds and confirms counted once each via shared queuedCreates helper.
+- Rounds 673/674: weekly queued adds and confirms counted once each via shared queuedCreates helper.
 - Round 677: direct scan removed before answer: no save, no AI call; no discard sent.
 - Round 678: removed direct scan not saved under the selected day.
 - Round 679: poller stop at sign out chosen over weekly reload: cross-account data leak.
-- Round 680: full Jest checkpoint chosen (resetRegistry now imports scan.ts). Sign out flag treated as closed.
+- Round 680: full Jest checkpoint green after test mock fix (test only, no source change).
+- Round 681: scan delete under wrong account chosen over weekly reload: cross-account risk.
+- Round 682: checkpoint (tsc and full Jest, no file changes) because no full run since round 680.
+- Loop limit of 5 numbered steps applied to this prompt (last prompt rejected for 8).
 - Rounds 630, 641: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message. Use a new food id per test where saves are remembered.
 
 ## Next
-Round 680: full Jest checkpoint. Then weekly reload, swiped scan calibration, midnight redraw, queue property tests, Go checkpoint.
+Round 682: checkpoint. Then scan removed then sign out, weekly reload, swiped scan calibration, midnight redraw, queue property tests, Go checkpoint.
