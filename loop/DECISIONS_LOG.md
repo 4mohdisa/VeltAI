@@ -13577,3 +13577,8 @@
 - 2026-11-30 02:48 Round 499: handover auth failure is not a Claude Code prompt auth error, so the loop continues (per brief rule on auth).
 - 2026-11-30 02:48 Round 499: asked Claude Code to locate the screen by grep rather than name a path, because the path was not in the notes.
 - 2026-11-30 02:48 Round 499: 14a strings en only, per Isa override 1.
+- 2026-11-30 02:53 Round 500: chose the 14a follow-up over row 7. The loop flagged the last report as partly done, so this is the single allowed follow-up for 14a (SPEED override 6).
+- 2026-11-30 02:53 Round 500: the 14a prompt has 5 numbered steps and one screen (the Help and feedback screen), within the loop limit.
+- 2026-11-30 02:53 Round 500: the migration stays on lume_test_local. Hosted apply is an owner step, recorded in OWNER_CHECKS_phase4.md.
+- 2026-11-30 02:53 Round 500: leaving_reason raw feedback rows in the export parked under row 14a and privacy (not a blocker).
+- 2026-11-30 02:53 Round 500: Jev said ask 54%. Not used: the loop never asks Isa. Took the smaller task because risk was 1.3.

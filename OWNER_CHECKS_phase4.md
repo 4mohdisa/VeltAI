@@ -172,4 +172,4 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 
 ## Row 14a: next deploy
 
-- [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` before deploying the backend.** Without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
+- [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` to hosted Supabase before deploying the backend.** The deploy order matters: without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
