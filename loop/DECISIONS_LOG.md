@@ -13940,3 +13940,6 @@
 - 2026-11-30 05:01 Round 581: the log sheet fix is the next row 31 item, as the last report's NEXT says. It is a small, same-kind fix.
 - 2026-11-30 05:01 Backend double session check is read only this round, so the answer decides the severity without a backend change.
 - 2026-11-30 05:01 Pull to refresh disabling the button and Try again placement are parked, not done, to keep the round small.
+- 2026-11-30 05:04 Round 582 is the checkpoint the handover asked for: full tsc and full Jest, no file changes, because the last full app run was round 574.
+- 2026-11-30 05:04 Two sessions on one day: keep the backend as it is (it accepts a second session, which the app's full workout path relies on). The sheet guard stays. Parked for Isa's ruling; not asked.
+- 2026-11-30 05:04 gym/session.tsx same day check is next after the checkpoint, read only first.
