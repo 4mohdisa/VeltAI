@@ -1,6 +1,14 @@
 // Barcode lookup — Open Food Facts (mocked for now). This path is DELIBERATELY
 // separate from the Gemini food-photo scan: a barcode is a database lookup, not
 // an AI call, so it has its own handler and incurs NO AI cost.
+/** Per 100 g. null is a figure the source does not have, never a measured 0. */
+export type FoodPer100 = {
+  calories: number | null;
+  protein: number | null;
+  carbs: number | null;
+  fat: number | null;
+};
+
 export type BarcodeProduct = {
   name: string;
   brand?: string;
@@ -10,6 +18,8 @@ export type BarcodeProduct = {
   fatPer100: number;
   /** Per 100 g. null when Open Food Facts had no fibre figure for this product. */
   fibrePer100?: number | null;
+  /** The four figures above with unknown ones null. Absent in the mock database. */
+  per100?: FoodPer100;
   servingOptions: number[];
 };
 

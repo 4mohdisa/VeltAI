@@ -11,6 +11,7 @@ import { api, ApiError, type FoodLog, type Goals, type Onboarding } from '@/lib/
 import { goalTypeOf } from '@/lib/goals/derive';
 import {
   entitlementFromApi,
+  foodResultFromApi,
   goalsFromApi,
   isServerId,
   mealsFromLogs,
@@ -18,6 +19,7 @@ import {
   sessionsFromApi,
   streakFromApi,
   todayISO,
+  type FoodSearchHit,
 } from './mappers';
 import { addDays, isoDate } from './foodDays';
 import { hasPendingCreate } from './mutations';
@@ -219,7 +221,7 @@ const catalogMatches = (q: string): FoodResult[] =>
  * unreachable so the screen stays usable without keys.
  */
 export type FoodSearchState = {
-  results: FoodResult[];
+  results: FoodSearchHit[];
   recents: FoodResult[];
   isLoading: boolean;
   error: Error | null;
@@ -227,7 +229,7 @@ export type FoodSearchState = {
 };
 
 export function useFoodSearch(query: string): FoodSearchState {
-  const [results, setResults] = useState<FoodResult[]>([]);
+  const [results, setResults] = useState<FoodSearchHit[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -252,17 +254,7 @@ export function useFoodSearch(query: string): FoodSearchState {
         .search(q)
         .then((rows) => {
           if (!alive) return;
-          setResults(
-            rows.map((r) => ({
-              name: r.food_name,
-              brand: r.brand || undefined,
-              kcalPer100: r.calories,
-              protein: r.protein,
-              carbs: r.carbs,
-              fat: r.fat,
-              fibre: r.fibre,
-            })),
-          );
+          setResults(rows.map(foodResultFromApi));
           setError(null);
         })
         .catch((e: unknown) => {

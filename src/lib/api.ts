@@ -460,6 +460,8 @@ export type FoodSearchResult = {
    *  omits fiber_100g for most products; a USDA row only has nutrient 1079 when
    *  it was measured). A real measured 0 comes through as 0. */
   fibre: number | null;
+  /** The figures above the source does not have; each of them reads 0. */
+  missing?: ('calories' | 'protein' | 'carbs' | 'fat')[];
   serving_size: number; // 0 when unknown
   serving_unit: string;
   source: string; // 'off' | 'usda'

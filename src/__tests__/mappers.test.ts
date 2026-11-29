@@ -8,6 +8,7 @@ import {
   savedFoodFromApi,
   subscriptionFromApi,
   barcodeProductFromApi,
+  foodResultFromApi,
 } from '@/lib/data/mappers';
 import type { FoodLog, GymStreak, GymSession, SavedFood, SubscriptionStatus, FoodSearchResult } from '@/lib/api';
 
@@ -172,4 +173,39 @@ test('barcodeProductFromApi builds serving options', () => {
   expect(p.name).toBe('Cola');
   expect(p.kcalPer100).toBe(42);
   expect(p.servingOptions).toContain(330);
+});
+
+describe('figures the food source does not have', () => {
+  const row = (o: Partial<FoodSearchResult> = {}): FoodSearchResult => ({
+    food_name: 'Cola', brand: '', barcode: '123', calories: 42, protein: 1, carbs: 11, fat: 2, fibre: null,
+    serving_size: 330, serving_unit: 'ml', source: 'off', ...o,
+  });
+  const all = { calories: 42, protein: 1, carbs: 11, fat: 2 };
+
+  test.each<[string, FoodSearchResult, object]>([
+    ['missing calories are null', row({ calories: 0, missing: ['calories'] }), { ...all, calories: null }],
+    ['missing protein is null', row({ protein: 0, missing: ['protein'] }), { ...all, protein: null }],
+    [
+      'every figure missing is null',
+      row({ calories: 0, protein: 0, carbs: 0, fat: 0, missing: ['calories', 'protein', 'carbs', 'fat'] }),
+      { calories: null, protein: null, carbs: null, fat: null },
+    ],
+    ['an empty list keeps the numbers', row({ missing: [] }), all],
+    ['no list keeps the numbers', row(), all],
+    ['a measured 0 stays 0', row({ protein: 0 }), { ...all, protein: 0 }],
+    ['a kilojoule-only product keeps the kcal the server converted', row({ calories: 43 }), { ...all, calories: 43 }],
+  ])('%s, from a search and from a barcode', (_label, r, want) => {
+    expect(foodResultFromApi(r).per100).toEqual(want);
+    expect(barcodeProductFromApi(r).per100).toEqual(want);
+  });
+
+  test('the fields the screens read today do not change', () => {
+    const r = row({ calories: 0, missing: ['calories'] });
+    expect(foodResultFromApi(r)).toMatchObject({
+      name: 'Cola', brand: undefined, kcalPer100: 0, protein: 1, carbs: 11, fat: 2, fibre: null,
+    });
+    expect(barcodeProductFromApi(r)).toMatchObject({
+      name: 'Cola', kcalPer100: 0, proteinPer100: 1, carbsPer100: 11, fatPer100: 2, fibrePer100: null,
+    });
+  });
 });

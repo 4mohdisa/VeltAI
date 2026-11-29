@@ -13,8 +13,8 @@ import type {
 } from '@/lib/api';
 import type { StoredFoodItem, StoredMeal } from './foodStore';
 import type { Streak } from './gymStore';
-import type { EntryMethod, GymSession, MealSlot, SavedFood } from '@/lib/mock/data';
-import type { BarcodeProduct } from '@/lib/food/barcode';
+import type { EntryMethod, FoodResult, GymSession, MealSlot, SavedFood } from '@/lib/mock/data';
+import type { BarcodeProduct, FoodPer100 } from '@/lib/food/barcode';
 import type { MacroGoals, ServerEntitlement } from '@/lib/settings/store';
 import { formatRelativeDate } from '@/lib/formatting';
 
@@ -239,6 +239,26 @@ export const streakFromApi = (row: GymStreak): Streak => ({
 
 // --- Barcode / search --------------------------------------------------------------
 
+/** A search or barcode row's figures, null where the source has none. */
+const per100FromApi = (r: FoodSearchResult): FoodPer100 => {
+  const known = (key: keyof FoodPer100): number | null => (r.missing?.includes(key) ? null : r[key]);
+  return { calories: known('calories'), protein: known('protein'), carbs: known('carbs'), fat: known('fat') };
+};
+
+/** A search hit from the API, with the figures its source does not have. */
+export type FoodSearchHit = FoodResult & { per100?: FoodPer100 };
+
+export const foodResultFromApi = (r: FoodSearchResult): FoodSearchHit => ({
+  name: r.food_name,
+  brand: r.brand || undefined,
+  kcalPer100: r.calories,
+  protein: r.protein,
+  carbs: r.carbs,
+  fat: r.fat,
+  fibre: r.fibre,
+  per100: per100FromApi(r),
+});
+
 /** Search results are normalized per-100g server-side ('' / 0 = unknown). */
 export const barcodeProductFromApi = (r: FoodSearchResult): BarcodeProduct => ({
   name: r.food_name,
@@ -248,6 +268,7 @@ export const barcodeProductFromApi = (r: FoodSearchResult): BarcodeProduct => ({
   carbsPer100: r.carbs,
   fatPer100: r.fat,
   fibrePer100: r.fibre,
+  per100: per100FromApi(r),
   servingOptions:
     r.serving_size > 0
       ? [r.serving_size, 100, 150, 200].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b)

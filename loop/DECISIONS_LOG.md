@@ -13668,3 +13668,12 @@
 - 2026-11-30 03:33 Kept run over Jev's ask (84%). Isa's rule is never ask; the scan model default was decided in round 518; the next row needs no answer from Isa.
 - 2026-11-30 03:33 Prompt kept to 5 numbered steps after the loop rejected the 8 step prompt.
 - 2026-11-30 03:33 Rows 16 and 18 set to BUILT, following the loop notes (round 519). The 30 Nov handover says DIFFERENT and is stale.
+- 2026-11-30 03:36 Row 21 stays BUILT for its tests; the app reading 'missing' is a bounded follow-up, not a reopen, because a 0 kcal log for a food that has calories is a user-facing data error.
+- 2026-11-30 03:36 One follow-up step set (5 steps max, per the loop limit), kept to search and barcode results only.
+- 2026-11-30 03:36 Simulator flow deferred to row 23 per Isa's override 7.
+- 2026-11-30 03:36 Parked the spotted AFCD zero, USDA Atwater codes, 429 message, OFF range check and optFloat comment: they belong to later rows or polish, not this round.
+- 2026-11-30 03:36 Chose candidate 1 because the backend side is done and the app still shows 0 kcal for unknown foods, which can mislead logging.
+- 2026-11-30 03:36 Kept this run over the Jev ask (risk 1.1, confidence 0.26, low). Isa's rule is never ask, and the task is bounded to one module.
+- 2026-11-30 03:36 Kept to one module and one test file to respect the loop rejection (more than one screen or component).
+- 2026-11-30 03:36 Screen display of the missing value is parked for row 22 because it needs a screen change.
+- 2026-11-30 03:36 Row 16 and 18 status conflict is parked for a reconciliation pass (a documentation task, after row 21).
