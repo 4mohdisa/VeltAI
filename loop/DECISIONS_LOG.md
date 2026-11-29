@@ -14310,3 +14310,8 @@
 - 2026-11-30 07:30 Chose the weekly queued adds and confirms task, which the notes list as in progress for round 673; the handover's scan removed task waits for the next round.
 - 2026-11-30 07:30 Queued deletes are left out of this round, as the notes allow, to keep the change small.
 - 2026-11-30 07:30 Targeted Jest and tsc only, per the time box and the checkpoint schedule (full Jest by round 675).
+- 2026-11-30 07:31 Round 675 is the one allowed follow-up for the flagged round 674 report (weekly macros). It only runs checks and fixes failures, no new features.
+- 2026-11-30 07:31 Scan removed before answer is next (round 676), then weekly reload, then midnight redraw, then queue property tests, as in the notes.
+- 2026-11-30 07:31 Jev ranks run at 88%, and this matches the choice. No reason to override.
+- 2026-11-30 07:31 Blocked on Isa items unchanged. The scan model shutdown on 1 Dec is listed as urgent and cannot be done by the loop.
+- 2026-11-30 07:31 Jev risk 1.6 of 2 noted. No stop: the exit rule is not met and nothing points at hosted production.
