@@ -14864,3 +14864,6 @@
 - 2026-12-01 03:54 Last report's automatic flag ('type check or tests failed or were not run') treated as a false positive: the report shows tsc 0 errors and 435 tests passing, so no follow-up round was spent on it.
 - 2026-12-01 03:54 No shared helper in session.ts: Isa has not approved it, so each hook keeps the same block as the earlier fixes.
 - 2026-12-01 03:54 Full Jest parked until the first bug hunt checkpoint, as in the previous notes.
+- 2026-12-01 03:58 Chose the checkpoint over Jev's aiBrain.ts pick (90%): the loop note makes this round a full type check and full app Jest run, and shared hooks changed in round 796 with no full run since round 783.
+- 2026-12-01 03:58 Recorded the round 796 automatic flag as a false positive, not retried: the report shows tsc 0 errors and 627 tests passing across 76 suites. It is listed below only because the loop note asks for it.
+- 2026-12-01 03:58 aiBrain.ts item 11 moves to round 798, after the checkpoint result is known, because a red full run would change what to fix first.
