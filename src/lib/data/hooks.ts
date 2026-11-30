@@ -197,11 +197,14 @@ function withLocalChanges(rows: FoodLog[]): FoodLog[] {
   return rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
 }
 
-/** Put what a read answers in the stores, unless its user has signed out by then. */
-async function storeInSession<T>(read: Promise<T>, store: (answer: T) => void): Promise<void> {
+/** Put what a request answers in the stores, unless its user has signed out by then.
+ *  False when it was dropped. */
+export async function storeInSession<T>(request: Promise<T>, store: (answer: T) => void): Promise<boolean> {
   const startedIn = queueSession();
-  const answer = await read;
-  if (queueSession() === startedIn) store(answer);
+  const answer = await request;
+  if (queueSession() !== startedIn) return false;
+  store(answer);
+  return true;
 }
 
 // Module-level hydrators (stable identities for useHydration's deps).

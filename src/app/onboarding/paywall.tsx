@@ -24,8 +24,8 @@ import { OptionCard } from '@/components/onboarding/OptionCard';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { api, ApiError, sleep, type Onboarding } from '@/lib/api';
-import { bodyFromOnboarding } from '@/lib/data/hooks';
+import { api, ApiError, sleep, type Onboarding, type SubscriptionStatus } from '@/lib/api';
+import { bodyFromOnboarding, storeInSession } from '@/lib/data/hooks';
 import { entitlementFromApi } from '@/lib/data/mappers';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useUserStore } from '@/lib/data/userStore';
@@ -60,16 +60,13 @@ function nullUnlessExpired(e: unknown): null {
   return null;
 }
 
-async function subscriptionConfirmed(): Promise<boolean> {
+async function activeSubscription(): Promise<SubscriptionStatus | null> {
   for (let attempt = 0; attempt < CONFIRM_ATTEMPTS; attempt++) {
     if (attempt > 0) await sleep(CONFIRM_DELAY_MS);
     const sub = await api.subscription.get().catch(nullUnlessExpired);
-    if (sub?.is_active) {
-      useSettingsStore.getState().setServerEntitlement(entitlementFromApi(sub));
-      return true;
-    }
+    if (sub?.is_active) return sub;
   }
-  return false;
+  return null;
 }
 
 /** Why the gate refused; an unknown or missing reason uses storeError. */
@@ -157,11 +154,21 @@ export default function PaywallScreen() {
       // A returning user who resubscribes already has a server record: sign-out
       // emptied the answers here, or they are the ones the server already holds.
       // Enter the app on that record rather than posting again.
-      if ((problem || session.completed) && (await api.onboarding.get().catch(nullUnlessExpired))?.completed) {
-        markCompleted();
-        await setHasCompletedOnboarding(true);
-        router.replace('/(tabs)');
-        return;
+      if (problem || session.completed) {
+        let onRecord = false;
+        const stored = await storeInSession(api.onboarding.get().catch(nullUnlessExpired), (record) => {
+          onRecord = record?.completed === true;
+          if (onRecord) markCompleted();
+        });
+        if (!stored) {
+          setSubmitting(false);
+          return;
+        }
+        if (onRecord) {
+          await setHasCompletedOnboarding(true);
+          router.replace('/(tabs)');
+          return;
+        }
       }
       if (problem) {
         showToast({ message: problem, tone: 'error' });
@@ -169,14 +176,19 @@ export default function PaywallScreen() {
         return;
       }
       const payload = onboardingPayload(session);
-      await api.onboarding.post(payload);
-      // Write the answers into the user store immediately. hydrateProfile picks
-      // them up from the server on later launches, but without this the user
-      // spends their whole first session on a 1,200 kcal / 0 g protein target,
-      // because deriveGoals reads THIS store and nothing else populated it.
-      useUserStore.getState().setProfile(bodyFromOnboarding(payload as unknown as Onboarding));
-      track('onboarding_completed');
-      markCompleted();
+      const stored = await storeInSession(api.onboarding.post(payload), () => {
+        // Write the answers into the user store immediately. hydrateProfile picks
+        // them up from the server on later launches, but without this the user
+        // spends their whole first session on a 1,200 kcal / 0 g protein target,
+        // because deriveGoals reads THIS store and nothing else populated it.
+        useUserStore.getState().setProfile(bodyFromOnboarding(payload as unknown as Onboarding));
+        track('onboarding_completed');
+        markCompleted();
+      });
+      if (!stored) {
+        setSubmitting(false);
+        return;
+      }
       await setHasCompletedOnboarding(true);
       navigate('/onboarding/done');
     } catch (e) {
@@ -198,12 +210,20 @@ export default function PaywallScreen() {
   // Save only once the backend confirms a trial or an active plan; until then
   // the answers stay on the device.
   const completeIfSubscribed = async () => {
-    let confirmed: boolean;
+    let stored: boolean;
+    let confirmed = false;
     try {
-      confirmed = await subscriptionConfirmed();
+      stored = await storeInSession(activeSubscription(), (sub) => {
+        confirmed = sub !== null;
+        if (sub) useSettingsStore.getState().setServerEntitlement(entitlementFromApi(sub));
+      });
     } catch {
-      // subscriptionConfirmed only throws on a 401.
+      // activeSubscription only throws on a 401.
       endExpiredSession();
+      return;
+    }
+    if (!stored) {
+      setSubmitting(false);
       return;
     }
     if (!confirmed) {
