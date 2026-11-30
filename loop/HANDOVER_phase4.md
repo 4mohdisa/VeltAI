@@ -1,50 +1,44 @@
-HANDOVER, loop/phase4, after round 749
+HANDOVER, loop/phase4, after the leaving Send button fix
 
 ROWS
-From the earlier handover, not rechecked: 36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27.
+From PHASE4_ROWS.md and the earlier handover, statuses not rechecked: 36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27.
 
 IN PROGRESS
-Row 31 item 5: late read and shape guards. Gym reads done; energyRange, energy.ts, aiBrain remain.
+None half-done. Row 31 item 5 guards built for gym, energyRange, energy, aiBrain, leaving, feedback, rating prompt. Part 2 (energyRange) was assigned again in 764 though done in 751; don't redo.
 
-DONE (row 31, 736 to 749)
-- Notification settings survive failed Keychain reads.
-- Daily reminders: skip unread settings, rerun after a change, stop and clear at sign-out.
-- Launch Keychain reads limited to 1 second; late token restores the session.
-- First food edits and deletes queue on no answer, 401, 408, 429, 5xx or unreadable 2xx.
-- Replay no longer causes self conflicts; late refresh no longer restores old values.
-- Gym reads drop late or wrong-shaped answers.
+DONE SINCE 749
+- Late answers (sign-out, account switch) and wrong shapes count as failed reads.
+- Late feedback, rating and leaving replies dropped. Rating prompt and leaving also reject replies without a text id.
+- Dropped leaving reply returns Send to ready (no row 31 line).
 
 CHECKED
-Last full run, round 746 (repeat of 745): tsc 0; Jest 419 suites, 3,231 tests. Round 749: tsc 0; 329 suites, 2,183 tests. Rounds 747 to 749 have had no full run. Go, simulator, device not run.
+Last full run, round 762: tsc 0; Jest 422 suites, 3,532 tests. Since then only touched tests, tsc, ESLint: clean. Go, simulator, device not run. Full checkpoint planned for 770.
 
 FILES
-src/lib/settings/store.ts; src/lib/notifications/daily.ts; src/lib/storage/launchRead.ts; src/lib/auth/{tokenCache,ClerkBridge}; src/lib/data/{session,gymShapes,gymRange,gymSchedule,hooks,mutations}.ts; src/lib/offline/queue.ts.
+src/lib/data/{session,gymShapes,aiShapes,energyRange,energy,aiBrain,gymSchedule}.ts; src/lib/api.ts (getMorningBrief); src/app/profile/{leaving,feedback}.tsx; src/components/feedback/{FeatureFeedbackHost,FeatureRatingForm}.tsx; loop/NOTES_phase4.md (do not edit).
 
 DECISIONS
-- isRetryable alone decides what edits and deletes queue; other 4xx dropped. Round 747 replaced round 744's rule.
-- Queued edits and deletes replay independently, so one failing holds nothing up.
-- PATCH sends no Idempotency-Key; version and saved tries recognise own saves.
-- storeInSession moved to session.ts to avoid a circular import.
-- Wrong-shaped or late answers count as failed reads, never as empty.
+- readInSession for reads (useApi already uses it; pass a shape); storeInSession for sends.
+- energyRange: one failed week still shows the other; failed plus empty is an error; whole pair guarded.
+- Malformed morning brief throws in api.ts; mapping hid it as empty.
+- Consent read guarded so one account's consent never fetches another's brief.
+- Rating form's device-storage read unguarded: guarding could leave it disabled.
 
 GOTCHAS
-Node 22; jest --ci, never -u; no git. _layout.tsx off limits. launchOffline holds a known bug as test.failing. Use timeZoneEnvironment.js for Adelaide. hooks.ts has no shape check; use readInSession. zsh does not split unquoted variables.
+Node 22; jest --ci, never -u; no git; _layout.tsx off limits. launchOffline known bug is test.failing. Complete fixtures to server shape. LUME_TEST_DATABASE_URL unset in shell when last checked; Go needs it. Row 31 and my reports say 767 for the reason send; a later task says 768.
 
 ISA
-- Apply 20261201000002 to hosted Supabase before shipping: otherwise photo scan deletes stay hidden, still counted, retrying.
-- Offline launch: Clerk cache and _layout.tsx approval.
-- Real iPhone Keychain check.
-- From earlier handover: rotate Gemini key; deploy backend discard change; review "owner review pending" lines in DECISIONS.md.
+Apply 20261201000002 to hosted Supabase; offline launch and _layout.tsx approval; iPhone Keychain check; rotate Gemini key; deploy backend discard change; DECISIONS.md reviews.
 
 NOT FIXED
-- Always-failing edits or deletes retry silently.
-- Failed Keychain deletes ignored; settings could reach next account.
-- Analytics buffer overwritten after failed read (not rechecked).
-- Late session restore tried once; manual sign in afterwards untested.
-- Signed-out foreground schedules default reminders.
-- Mounted screens keep loaded data through account switch.
-- Sheet opened before own edit lands can undo it.
-- Leaving and feedback screens lack shape checks.
+- Help and feedback sends lack shape checks; isSaved duplicated (leaving, FeatureFeedbackHost).
+- Brain card ignores isError; Today card hides energy failure.
+- Mounted screens keep old account data.
+- Recent week failing: older week's last day acts as latest (decided).
+- Unknown feedback category has blank title.
+- getAnomalies hides failures.
+- gymShapes.ts needs rename.
+- Earlier items: NOTES_phase4.md.
 
 NEXT
-Full checkpoint (747 to 749), then item 5 part 2: energyRange.ts with readInSession.
+Share isSaved and shape-check feedback sends; bug hunt rounds. Last round found a bug, so clean count is 0 of 10.
