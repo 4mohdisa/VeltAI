@@ -14822,3 +14822,6 @@
 - 2026-12-01 03:37 Chose item (a) step 2: it is the step in progress, one component, five steps. Jev gives low completion odds (26%), but the step is already scoped to one file pair and the earlier rejection was for size, so a smaller split is not needed.
 - 2026-12-01 03:37 Rewrote the rejected prompt to add the loop/phase4 branch rule, a check of .git/HEAD before edits, the no-git rule and the protected files list.
 - 2026-12-01 03:37 Kept the one follow-up rule for item (a): the flag for round 781 is used; no more follow-ups on item (a).
+- 2026-12-01 03:38 Chose the closing checks for (a) because the 786 report left them undone and the flag rule allows one closing round for this task, with no follow-up.
+- 2026-12-01 03:38 Chose (c) next, after this round, as the plan says, so the work stays in order.
+- 2026-12-01 03:38 Kept the full Jest run off this round: it is a shared-change checkpoint only at 790 or later, per the time box.
