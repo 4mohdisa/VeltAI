@@ -20,8 +20,8 @@ import { Text } from '@/components/primitives/Text';
 import { api, type RetentionSummary } from '@/lib/api';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import { useApi } from '@/lib/data/gymSchedule';
-import { isNumber, isText, withFields } from '@/lib/data/gymShapes';
-import { storeInSession } from '@/lib/data/session';
+import { isNumber, withFields } from '@/lib/data/gymShapes';
+import { isSaved, storeInSession } from '@/lib/data/session';
 import { color, space } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
 
@@ -39,8 +39,6 @@ const isSummary = withFields({
   workouts_last_30_days: isNumber,
   current_streak_days: isNumber,
 });
-
-const isSaved = withFields({ id: isText });
 
 function Usage({ summary }: { summary: RetentionSummary }) {
   const { t } = useTranslation();

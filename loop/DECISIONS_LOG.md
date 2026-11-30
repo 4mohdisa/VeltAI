@@ -14765,3 +14765,7 @@
 - 2026-12-01 03:23 Round 771 rejected for more than one component: split isSaved sharing so this round touches FeatureFeedbackHost only; leaving.tsx follows next round.
 - 2026-12-01 03:23 Keep the shape check for Help and feedback sends for round 772, as planned.
 - 2026-12-01 03:23 Notes compressed under 600 words; all open items kept, finished items removed.
+- 2026-12-01 03:24 Chose the leaving.tsx move as the one allowed follow-up for the task flagged in round 772 (override 6), since the flagged report left that copy of isSaved in place.
+- 2026-12-01 03:24 Kept the shape check for help and feedback sends as the next task so this round stays one component.
+- 2026-12-01 03:24 Compressed the notes to under 600 words; merged repeats and removed finished rounds, keeping every open item and decision.
+- 2026-12-01 03:24 Kept Jev signals advisory; not mentioned in the prompt.
