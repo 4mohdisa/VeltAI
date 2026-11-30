@@ -5,7 +5,7 @@
 // optional. A soft reconciliation hint shows when macros don't sum to calories —
 // never a hard block. All values are stored canonical (kcal + grams); the energy
 // unit only affects how calories are shown/entered.
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -24,6 +24,7 @@ import { useLargeText } from '@/lib/design/dynamicType';
 import { useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { TRAINING_DAYS } from '@/components/onboarding/trainingDays';
 import type { ActivityLevel } from '@/lib/types';
@@ -46,7 +47,14 @@ const FIGURE_WIDTH = 126;
 /** Placeholder height for the targets card while the recommendation loads; no token is a card height. */
 const TARGETS_CARD_H = 360;
 
+// What is typed belongs to the session it was typed in: a new one starts afresh, and an
+// edit that ends after it is not saved.
 export default function GoalsScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <Goals key={session} session={session} />;
+}
+
+function Goals({ session }: { session: number }) {
   const { t } = useTranslation();
   const energyUnit = useUnitPreferences().energy;
   const large = useLargeText(); // §7.2: stack grams/% fields at large text
@@ -105,7 +113,7 @@ export default function GoalsScreen() {
     value: drafts[key] ?? storeValue,
     onChangeText: (v: string) => setDrafts((d) => ({ ...d, [key]: v })),
     onEndEditing: (e: { nativeEvent: { text: string } }) => {
-      commit(e.nativeEvent.text);
+      if (queueSession() === session) commit(e.nativeEvent.text);
       setDrafts(({ [key]: _committed, ...rest }) => rest); // re-sync to the (clamped) store value
     },
   });

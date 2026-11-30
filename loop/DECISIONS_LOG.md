@@ -15147,3 +15147,7 @@
 - 2026-12-01 05:43 Kept the change to the one component and its new render test, to stay within one component per prompt.
 - 2026-12-01 05:43 Did not run the simulator or Maestro: per the row 23 and soak rule.
 - 2026-12-01 05:43 Kept the full checkpoint at 862 as planned, not at 859.
+- 2026-12-01 05:45 Round 859 flag (tests failed or not run): the targeted checks in the report ran and passed (tsc 0, eslint clean, 3 suites and 61 tests). The flag points at the full Jest run, which is due at checkpoint 862. No follow-up round, so no two closing-check rounds in a row.
+- 2026-12-01 05:45 Chose goals.tsx over SavedMealsList: goals is already on the planned list. SavedMealsList goes next if 860 is clean.
+- 2026-12-01 05:45 Prompt limit updated to Isa's override of 26 Nov: up to 8 numbered steps and up to 3 screens or components of one kind (notes said 1 screen and 5 steps).
+- 2026-12-01 05:45 The RecipesList leftover (toast survives if the user leaves right after logging) is parked: the complete fix belongs where the account changes, which needs Isa's OK for a shared helper.
