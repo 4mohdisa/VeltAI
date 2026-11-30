@@ -14442,3 +14442,10 @@
 - 2026-12-01 00:43 Parked queue bugs are not fixed in this row; failing cases go to KNOWN_ISSUES.md and the property is narrowed to invariants that hold.
 - 2026-12-01 00:43 No full Jest run this round; tsc plus queue related files only, per the testing rules. Full suite is due at the next checkpoint.
 - 2026-12-01 00:43 Jev suggested run (87%); the choice matches it.
+- 2026-12-01 00:48 Chose the checkpoint because the flagged report did not run the full suite; the flag is handled by one follow-up round, not two closing checks.
+- 2026-12-01 00:48 Did not ask Isa about sign out behaviour: Isa's earlier decision already says keep unsent saves after an expired session for the same account, so the fix goes to the bug hunt next.
+- 2026-12-01 00:48 Jev's ask suggestion was not followed: the loop never asks, and the round is a mechanical checkpoint.
+- 2026-12-01 00:49 Kept round 704 as the planned full tsc and Jest checkpoint; the last report said the full suite was not run.
+- 2026-12-01 00:49 Rewrote the prompt to 5 numbered steps to meet the loop limit; the checkpoint content is unchanged.
+- 2026-12-01 00:49 Left the same account save fix for round 705 so this round stays a clean checkpoint.
+- 2026-12-01 00:49 Jev suggested run (68%); the choice matches it.
