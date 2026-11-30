@@ -243,7 +243,7 @@ describe('claim 5 · timezone anchoring', () => {
     const src = read('lib/data/energy.ts');
     expect(src).toContain('const day = date ?? todayISO();');
     expect(src).toContain('api.energy.getBalance(day)');
-    expect(src).toContain('const end = todayISO();');
+    expect(src).toContain('useEnergyWeek(end: string = todayISO())');
     expect(src).toContain('api.energy.getWeek(end)');
   });
 

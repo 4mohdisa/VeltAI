@@ -14387,3 +14387,7 @@
 - 2026-12-01 00:22 Chose Gym midnight as the next task because the Summary follow-up report is clean and the notes say Gym comes next.
 - 2026-12-01 00:22 Kept Training, gym session and Today card out of this round to stay within one screen per round.
 - 2026-12-01 00:22 Did not run the full Jest suite because this is not a checkpoint round.
+- 2026-12-01 00:25 Chose the Food calendar midnight fix: it is the next screen in the agreed midnight order (Gym done in round 694, the report was clean and not flagged).
+- 2026-12-01 00:25 Queue property tests and the React Compiler Jest setup stay queued after the calendar, as the notes' open work order says.
+- 2026-12-01 00:25 Kept the prompt to 5 numbered steps, because the harness rejected 8 earlier.
+- 2026-12-01 00:25 No follow-up round is needed: the Gym report was not flagged as partly done.

@@ -6,7 +6,7 @@
 // A failed fetch shows an error with Retry instead of a dotless month, which
 // would claim nothing was logged. Future days are inert — the log records what
 // was eaten.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PixelRatio, StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { router } from 'expo-router';
@@ -18,7 +18,8 @@ import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { useFoodStore } from '@/lib/data/foodStore';
-import { addMonths, fromIso, isoDate, monthGrid, useLoggedDays } from '@/lib/data/foodDays';
+import { addMonths, fromIso, monthGrid, useLoggedDays } from '@/lib/data/foodDays';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { formatMonthYear, formatWeekdayDate } from '@/lib/formatting';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { categoryAccent, color, layout, motion, opacity, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
@@ -27,10 +28,24 @@ export default function FoodCalendarScreen() {
   const { t } = useTranslation();
   const selectedDate = useFoodStore((s) => s.selectedDate);
   const setSelectedDate = useFoodStore((s) => s.setSelectedDate);
+  const today = useLocalDay();
+  const followToday = useFoodStore((s) => s.followToday);
+  useEffect(followToday, [followToday, today]);
   const { data: loggedDays, error, refetch } = useLoggedDays();
-  // Which month the grid is showing — starts on the selected day's month.
-  const [month, setMonth] = useState(selectedDate);
-  const today = isoDate(new Date());
+  // The dots run up to today, so a new day is a new read.
+  const readOn = useRef(today);
+  useEffect(() => {
+    if (readOn.current === today) return;
+    readOn.current = today;
+    refetch();
+  }, [today, refetch]);
+  // Which month the grid is showing, as any ISO day inside it (null = the selected day's month).
+  const [pagedMonth, setPagedMonth] = useState<string | null>(null);
+  const month = pagedMonth ?? selectedDate;
+  const pageBy = (months: number) => {
+    const next = addMonths(month, months);
+    setPagedMonth(next.slice(0, 7) === selectedDate.slice(0, 7) ? null : next);
+  };
 
   const pick = (iso: string) => {
     setSelectedDate(iso);
@@ -53,11 +68,11 @@ export default function FoodCalendarScreen() {
     <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => router.back()}>
       <View style={{ marginBottom: -space.xl /* Leaves the 34pt safe-area inset as the design's 34pt bottom. */ }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.sm }}>
-          <MonthArrow direction="back" onPress={() => setMonth(addMonths(month, -1))} />
+          <MonthArrow direction="back" onPress={() => pageBy(-1)} />
           <Text variant="bodyBold" color={color.label} accessibilityRole="header">
             {monthLabel}
           </Text>
-          <MonthArrow direction="forward" disabled={nextDisabled} onPress={() => setMonth(addMonths(month, 1))} />
+          <MonthArrow direction="forward" disabled={nextDisabled} onPress={() => pageBy(1)} />
         </View>
 
         <View style={{ flexDirection: 'row', alignItems: 'center', height: 26, gap: 2 }}>
