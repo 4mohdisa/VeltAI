@@ -14662,3 +14662,10 @@
 - 2026-12-01 02:50 Split row 31 item 5 into part 1 (gymRange, gymSchedule) and part 2 (energyRange, aiBrain) so each prompt stays in one family.
 - 2026-12-01 02:50 Round 750 stays a full checkpoint (tsc and full Jest covering 747 to 749), as planned; not moved.
 - 2026-12-01 02:50 Jev ask suggestion not taken: exit rule not met and Isa forbids ask.
+- 2026-12-01 02:56 Chose the checkpoint: rounds 747 to 749 have had no full run, and the notes say the next checkpoint is 750.
+- 2026-12-01 02:56 Jev run 64% considered. Stop not taken: the exit rule is not met. Ask not taken: Isa forbids questions.
+- 2026-12-01 02:56 Checkpoint limited to files changed in 747 to 749 so no unrelated scope opens up.
+- 2026-12-01 02:56 Item 5 part 2 (energyRange, aiBrain) waits for the next round as the notes planned.
+- 2026-12-01 02:56 Loop limit is 5 numbered steps per prompt. The brief's 8-step allowance is overridden here because the loop rejected round 750's 8-step prompt.
+- 2026-12-01 02:56 Round 750 is a checkpoint (full tsc and Jest) covering rounds 747 to 749, as the previous plan said. Checkpoint fixes stay limited to those rounds' files.
+- 2026-12-01 02:56 Claude Code runs no git commands; the loop commits and pushes.
