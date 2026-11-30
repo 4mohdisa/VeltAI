@@ -38,6 +38,7 @@ import { Text } from '@/components/primitives/Text';
 import { accent, categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
 import { burnOf, dayMonth, mean, netOf, useEnergyRange, weekdayLetter, weekdayShort } from '@/lib/data/energyRange';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { useUnitPreferences } from '@/lib/settings/store';
 import type { EnergyBalance } from '@/lib/types';
 import { formatEnergy, kcalToDisplay } from '@/lib/units';
@@ -63,7 +64,7 @@ type Mode = 'balance' | 'net';
 
 export default function WeekDetailScreen(): JSX.Element {
   const { t } = useTranslation();
-  const { days, loading, isError, refetch } = useEnergyRange();
+  const { days, loading, isError, refetch } = useEnergyRange(useLocalDay());
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>

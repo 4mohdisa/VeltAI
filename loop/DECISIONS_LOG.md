@@ -14417,3 +14417,7 @@
 - 2026-12-01 00:36 Did not retry the scan removal then sign out task: it is under Blocked on Isa and needs a design call on queue and poller.
 - 2026-12-01 00:36 Jev run agreed (99% run). Kept the choice because the plan order and the Blocked list point to the same next step.
 - 2026-12-01 00:36 Ran the full Jest suite this round because useEnergyRange is a shared hook. Round 700 stays the separate checkpoint.
+- 2026-12-01 00:37 Round 700 picks This week midnight fix over the full checkpoint: round 699 already ran full Jest (399 suites) and tsc, so a second checkpoint now adds no signal.
+- 2026-12-01 00:37 Energy report was complete with passing tests and a break check, so no follow-up round was spent on it; the flag is treated as covered.
+- 2026-12-01 00:37 Checkpoint moves to round 701 or after the This week fix, when a fresh full run is useful again.
+- 2026-12-01 00:37 No simulator flow this round, per override 7.

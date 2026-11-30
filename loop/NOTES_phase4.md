@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 699)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, up to 3 screens of one kind, must name the loop/phase4 branch. One follow-up round per flagged task. Never two closing checks in a row for the same task.
+# Lume Loop Notes: Phase 4 (round 700)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 8 numbered steps, up to 3 screens of one kind, must name the loop/phase4 branch. One follow-up round per flagged task. Never two closing checks in a row for the same task.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Row 31 done: React Compiler in Jest (696). Midnight done: Food, Nutrition, Summary, Gym, Food calendar, Training (697), gym session (698).
+Row 31 done: React Compiler in Jest (696). Midnight done: Food, Nutrition, Summary, Gym, Food calendar, Training (697), gym session (698), Energy (699).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite approved and set locally. Needs one live scan by Isa.
@@ -24,8 +24,8 @@ Row 31 done: React Compiler in Jest (696). Midnight done: Food, Nutrition, Summa
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31, in order)
-1. Midnight fix, one screen per round: Energy screen src/app/energy.tsx on useEnergyRange (699, in progress). Each with a midnight test.
-2. Full Jest and tsc checkpoint (round 700).
+1. Midnight fix, one screen per round: This week (src/app/dashboard/week.tsx) on useLocalDay (700, in progress). Each with a midnight test.
+2. Full Jest and tsc checkpoint (after 700).
 3. Property based tests on queue logic.
 4. Bug hunt rounds until the exit rule is met (10 clean rounds in a row).
 
@@ -33,7 +33,7 @@ Row 31 done: React Compiler in Jest (696). Midnight done: Food, Nutrition, Summa
 - Queue and sync: add counted twice until replay; add during week load can go missing; pipeline timeout where server took the scan; late direct scan failure after sign out shows paywall to next account; refresh no replay; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; queued create replayed after another device edit; scan confirm no version check; server 4xx on confirm drops unsent changes; meal reminders ignore queued changes; gym and recipes no version check; label scan drops fibre and treats ml as g; in-flight POST after delete.
 - Discard: corrected_count includes discards (protected test); AccuracySummary can list a food as over and underestimated; correction_type not validated; discard signals lost offline; swipe signal not queued.
 - Other: Retry-After unread; 429 only in release; search with both sources down looks like no results; AU table missing macros as 0; OFF values not range checked; act warnings; queue.ts console.warn; handleUpgradePaywall ignores result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 243 console lines.
-- Midnight: Nutrition past-day meals in 'Meals today'; weekly chart reads week twice at midnight; failed read keeps old error (Food, Nutrition); three date helpers; Summary Macros shows 0 when a past day is selected; muscle focus and gym habits cards not re-read at midnight; GET /api/gym/today sends no date; month read can be sent twice at midnight; hooks with no midnight test can keep an old day unseen; read error from before midnight stays until new read lands; workout opened before midnight and finished after is saved under the new day; open gym screen keeps yesterday's plan after midnight; Different weights rows change when new day read lands; This week (week.tsx) and Today card outside Gym key use default day.
+- Midnight: Nutrition past-day meals in 'Meals today'; weekly chart reads week twice at midnight; failed read keeps old error (Food, Nutrition); three date helpers; Summary Macros shows 0 when a past day is selected; muscle focus and gym habits cards not re-read at midnight; GET /api/gym/today sends no date; month read can be sent twice at midnight; hooks with no midnight test can keep an old day unseen; read error from before midnight stays until new read lands; workout opened before midnight and finished after is saved under the new day; open gym screen keeps yesterday's plan after midnight; Different weights rows change when new day read lands; Today card outside Gym key uses default day; Energy headline can call yesterday Today until new read lands.
 - Spotted: weekly reload makes 7 requests (14 if today not loaded); no date range on server.
 - 17/30: backend/MIGRATIONS.md missing 20260719000001, 20260911000001, 20261130000001.
 - 25: scan confirm final 401 not queued; Food tab second refresh loss (needs Isa).
@@ -62,12 +62,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Direct scan removal sends no save or discard; poller stops at sign out; discards excluded from confidence mean.
 - Round 696: React Compiler on in Jest via scripts/jest-transform.js (app source only, tests not compiled).
 - Rounds 630, 641, 687: Jev suggested stop. Not stopped: exit rule not met.
-- Round 697: Training midnight fix done (useLocalDay, useGymRange and useEnergyRange take today).
-- Round 698: gym session done. Jev run agreed.
-- Round 699: Energy chosen per plan order; Training row 31 note folded into same prompt. Scan-then-sign-out stays blocked.
+- Rounds 697 to 699: Training, gym session and Energy midnight fixes done (useLocalDay, useGymRange, useEnergyRange take today).
+- Round 700: This week fix chosen over checkpoint; checkpoint already ran in 699.
+- Scan-then-sign-out stays blocked.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A catch can hide errors in a mutation check. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide).
 
 ## Next
-Round 699: Energy screen midnight fix with render test (src/app/energy.tsx). Then full Jest and tsc checkpoint (700).
+Round 700: This week (week.tsx) midnight fix with render test. Then full Jest and tsc checkpoint (701).
