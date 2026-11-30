@@ -1,46 +1,46 @@
-HANDOVER, loop/phase4, after round 717
+HANDOVER, loop/phase4, after round 734
 
 ROWS
-36 of 39 BUILT as handed over; none rechecked or changed. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27. Row 28 BUILT by time box.
+As handed over, not rechecked: 36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27. Row 28 BUILT by time box.
 
 IN PROGRESS
-Nothing half done.
+Offline launch (row 31), reproduced, not fixed. Clerk retries 37 seconds (blank app), then reports signed out; the gate opens onboarding. `__experimental_resourceCache` on ClerkProvider in src/app/_layout.tsx made the test pass; reverted, as that file was out of scope. launchOffline.render.test.tsx holds it as test.failing; drop `.failing` with the fix.
 
-DONE (Row 31, rounds 703-717)
-- Queue property and fault tests.
-- Unsent saves outlive sign out or expiry, same account only, including first tries on the wire.
-- 401 edits, deletes and scan confirms queue; refused confirms return to review.
-- API client never resends a 401 as another account.
-- Late answers dropped: hooks.ts reads, paywall, launch gate, session check, refresh.
-- Onboarding answers bound to one account.
+DONE (row 31, rounds 718-732)
+- Corrupt onboarding value no longer hangs launch.
+- Gate, signup and paywall dispatch COLD_START, SIGNED_IN, ONBOARDING_COMPLETED.
+- On a null token, the idle check and the refresh after a 401 ask the server; only its 401 ends the session.
+- Launch links open the gate first.
+- Edit-then-409 fixed.
+- Failed Keychain reads never overwrite answers, queue or feedback state.
+- Clerk token cache survives failed reads.
 
 CHECKED
-Round 717: tsc 0; full Jest 410 suites, 2,990 tests. Not run: simulator, real Clerk, lint, Go.
+Round 733: tsc 0; Jest 413 suites, 3,101 tests. Round 734: tsc 0, its own file only. Not run: Go, simulator, real Clerk, device.
 
 FILES
-src/lib/offline/queue.ts; src/lib/data/{mutations,hooks,scan}.ts; src/lib/api.ts; src/lib/auth/{ClerkBridge,appState,resetRegistry}; src/lib/stores/onboarding.ts; src/app/index.tsx; src/app/onboarding/paywall.tsx; src/__tests__/queue*Properties.test.ts, helpers/{faultyServer,seededPick}.ts.
+src/lib/auth/{ClerkBridge,appState,machine,clerkEnv}; src/app/{index,_layout,+native-intent}.tsx; src/lib/offline/queue.ts; src/lib/data/mutations.ts; src/lib/stores/onboarding.ts; src/lib/storage/secureStore.ts; AUTH_DISPATCH_DESIGN.md; OFFLINE_EDIT_409_DESIGN.md.
 
 DECISIONS
-- DECISIONS.md, round 705: another account's sign in removes earlier unsent writes; account deletion clears all; ownerless writes drop.
-- Reuse storeInSession (hooks.ts), beginWrite/keepWrite (queue.ts).
-- signup.tsx lacks the check: the account may not be recorded yet.
-- Direct edit/delete on 429/5xx not queued (500 pinned).
+- ClerkBridge never dispatches SIGNED_IN; screens own routing.
+- readItem rejects on failure; getItem answers null.
+- AUTH_DISPATCH_DESIGN.md was missing in round 722, so wiring preceded the design.
 
 GOTCHAS
-Node 22; jest --ci, never -u; zsh does not split variables. Queue is src/lib/offline. Render tests must be *.render.test.tsx. No fast-check.
+Node 22; jest --ci, never -u. Offline, Clerk's getToken gives null. Set fetch after requires in render tests. Reset expo-router storeRef per launch.
 
 ISA
-Confirm: write failing after another sign in is dropped. Earlier: rotate Gemini test key, clear that transcript; apply 20261201000002 to hosted Supabase; deploy backend discard change. Scan model shutdown, 1 Dec, unchecked.
+Review eight "owner review pending" lines in DECISIONS.md. Accept an experimental Clerk cache holding profile and session in the Keychain? Earlier: rotate Gemini key; apply 20261201000002 to hosted Supabase; deploy backend discard change.
 
 NOT FIXED
-- Nothing dispatches SIGNED_IN/COLD_START/ONBOARDING_COMPLETED, so mid-use 401 and 30 minute check do nothing in the machine. DECISIONS.md forbids ClerkBridge dispatching SIGNED_IN.
-- Lost-answer edit then next edit: self 409.
-- Corrupt lume.onboarding seems to hang launch.
-- Refused add stays shown; Save all prompts and counts early; workout_logged may count under next account.
-- Saved foods and freezes never queue; plan/preferences messages after sign out.
-- PRIVACY_DATA.md unchecked for Keychain saves; ARCHITECTURE.md and two test titles stale.
-- Unchecked: gymRange, energyRange, gymSchedule, aiBrain late answers.
-- Also the previous handover's list and KNOWN_ISSUES.md.
+- Notification settings overwritten after a failed read; analytics buffer too.
+- Keychain unreadable over a second at launch starts signed out.
+- Signing in after an offline launch may loop (untested).
+- Unreadable 2xx or late 5xx edits not queued.
+- Links before the gate answers, or while signed out, unguarded.
+- Server rejecting a token Clerk accepts never ends the session; gate trusts the local flag; refresh moves onboarding to signedIn.
+- Unknown onboarding values accepted.
+- PRIVACY_DATA.md, ARCHITECTURE.md unchecked or stale. See KNOWN_ISSUES.md.
 
 NEXT
-Decide how the machine learns of sign in.
+Once _layout.tsx is allowed, add the cache; test reconnect, sign out, offline request waits, failed reads. Otherwise, notification settings.
