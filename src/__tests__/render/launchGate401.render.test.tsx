@@ -12,6 +12,7 @@ import { showToast } from '@/components/display/toastStore';
 import { AppStateProvider } from '@/lib/auth/appState';
 import { registerSignOutExecutor } from '@/lib/auth/signOutSeam';
 import en from '@/lib/i18n/locales/en.json';
+import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, allText, renderScreen } from './helpers';
 
@@ -119,4 +120,21 @@ test('a user who has not finished onboarding resumes at the saved step', async (
   expect(await destination()).toBe(RESUME_STEP);
   expect(showToast).not.toHaveBeenCalled();
   expect(mockSignOut).not.toHaveBeenCalled();
+});
+
+test('a 401 that comes after another account signed in leaves its session alone, and asks for it', async () => {
+  await __resetForTests();
+  await setQueueAccount('user-a');
+  mockGet.mockImplementationOnce(async () => {
+    await Promise.resolve(); // on the wire
+    await setQueueAccount('user-b');
+    throw Object.assign(new Error('invalid token'), { status: 401 });
+  });
+  mockGet.mockResolvedValueOnce({ completed: true });
+
+  expect(await destination()).toBe('/(tabs)');
+  expect(mockGet).toHaveBeenCalledTimes(2);
+  expect(mockSignOut).not.toHaveBeenCalled();
+  expect(showToast).not.toHaveBeenCalled();
+  expect(router.replace).not.toHaveBeenCalled();
 });

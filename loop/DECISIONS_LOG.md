@@ -14496,3 +14496,6 @@
 - 2026-12-01 01:24 Round 714: paywall answer check chosen first. It is the recommended next step in the round 713 report, it is a cross account leak, and it is small. Chosen over the edit then 409 design, which needs a design round first.
 - 2026-12-01 01:24 Continue the loop. Stop rule not met (row 31 has 0 of 10 clean rounds). Jev's stop suggestions noted, not followed.
 - 2026-12-01 01:24 Prompt kept to 5 numbered steps, branch named, report format appended.
+- 2026-12-01 01:27 Round 715 picks the late 401 check: it is a cross account risk (could sign the new account out), it is small, and it reuses storeInSession's account check. Chosen over the 409 design for the same reason as rounds 713 and 714.
+- 2026-12-01 01:27 Round 714 paywall answer check accepted as done (18 new tests, tsc 0, full Jest 410 suites, 2,928 tests green).
+- 2026-12-01 01:27 Jev advised run (66%). Kept run. Exit rule not met, so no stop.

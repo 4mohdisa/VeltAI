@@ -1,5 +1,5 @@
 // PHASE4_ROWS.md row 31: a read answered after its user signed out, or after another
-// account signed in, reaches no shared store. The food log's own read is in
+// account signed in, reaches no shared store, and one that fails then is no error. The food log's own read is in
 // foodLogSignOut.test.ts. Real stores, API client and queue; fetch is mocked,
 // secure-store is the in-memory jest mock.
 import { resetAllStores } from '@/lib/auth/resetRegistry';
@@ -43,6 +43,7 @@ const READS: [name: string, read: () => Promise<void>, shown: () => unknown][] =
 
 /** The requests on the wire, held until `answerAll`. */
 let held: (() => void)[];
+let status: number;
 const settle = () => new Promise((r) => setImmediate(r));
 
 async function onWire(): Promise<void> {
@@ -59,10 +60,11 @@ beforeEach(async () => {
   await __resetForTests();
   await setQueueAccount('user-a');
   held = [];
+  status = 200;
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) => {
     const data = ANSWERS.find(([path]) => new URL(url).pathname.startsWith(path))?.[1];
     return new Promise((resolve) =>
-      held.push(() => resolve({ ok: true, status: 200, json: async () => ({ data, error: null }) })),
+      held.push(() => resolve({ ok: status === 200, status, json: async () => ({ data, error: status === 200 ? null : 'failed' }) })),
     );
   });
 });
@@ -98,4 +100,23 @@ describe.each(READS)('%s', (_name, read, shown) => {
     await answerAll(reading);
     expect(shown()).toEqual(before);
   });
+
+  test('refused with a 401 after another account signed in is no error', async () => {
+    status = 401;
+    const reading = read();
+    await onWire();
+    await resetAllStores();
+    await setQueueAccount(null);
+    await setQueueAccount('user-b');
+    await expect(answerAll(reading)).resolves.toBeUndefined();
+  });
+});
+
+test('a read refused with a 401 for the signed in account is an error', async () => {
+  status = 401;
+  const reading = hydrateGoals();
+  const refused = expect(reading).rejects.toMatchObject({ status: 401 });
+  await onWire();
+  held.splice(0).forEach((answer) => answer());
+  await refused;
 });

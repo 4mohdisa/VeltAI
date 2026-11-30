@@ -24,6 +24,7 @@ import { color } from '@/lib/design/tokens';
 import { api, type ApiError } from '@/lib/api';
 import { useAppState } from '@/lib/auth/appState';
 import { classifyConnectivity } from '@/lib/auth/machine';
+import { storeInSession } from '@/lib/data/hooks';
 import { isClerkEnabled } from '@/lib/auth/clerkEnv';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { getHasCompletedOnboarding } from '@/lib/storage/secureStore';
@@ -77,8 +78,16 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
       const locallyCompleted = store.completed || (await getHasCompletedOnboarding());
 
       try {
-        const onboarding = await api.onboarding.get();
-        if (onboarding.completed || locallyCompleted) {
+        let onRecord = false;
+        const answered = await storeInSession(api.onboarding.get(), (onboarding) => {
+          onRecord = onboarding.completed;
+        });
+        // Another account's answer, or refusal: ask again as the one here now.
+        if (!answered) {
+          if (active) void decide();
+          return;
+        }
+        if (onRecord || locallyCompleted) {
           if (!locallyCompleted) store.markCompleted();
           if (active) setDestination('/(tabs)');
           return;

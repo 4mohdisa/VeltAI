@@ -198,11 +198,19 @@ function withLocalChanges(rows: FoodLog[]): FoodLog[] {
 }
 
 /** Put what a request answers in the stores, unless its user has signed out by then.
- *  False when it was dropped. */
+ *  False when it was dropped, a failure included: a 401 of a session that is over says
+ *  nothing about the next one. */
 export async function storeInSession<T>(request: Promise<T>, store: (answer: T) => void): Promise<boolean> {
   const startedIn = queueSession();
-  const answer = await request;
-  if (queueSession() !== startedIn) return false;
+  const left = () => queueSession() !== startedIn;
+  let answer: T;
+  try {
+    answer = await request;
+  } catch (e) {
+    if (left()) return false;
+    throw e;
+  }
+  if (left()) return false;
   store(answer);
   return true;
 }

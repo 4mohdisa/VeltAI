@@ -1,13 +1,16 @@
 // PHASE4_ROWS.md row 31: the paywall waits on the server for the subscription, the stored
 // onboarding record and the onboarding post. An answer that comes after a sign-out, or
-// after another account signed in, is stored nowhere and opens nothing. Real screen,
-// stores and session check; the API is mocked and each answer is held.
+// after another account signed in, is stored nowhere and opens nothing. A late
+// failure says nothing, and a late 401 does not sign the new account out. Real screen,
+// auth runtime, stores and session check; the API is mocked and each answer is held.
 import { router } from 'expo-router';
 
 import PaywallScreen from '@/app/onboarding/paywall';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
+import { ApiError } from '@/lib/api';
+import { registerSignOutExecutor } from '@/lib/auth/signOutSeam';
 import { useUserStore } from '@/lib/data/userStore';
 import en from '@/lib/i18n/locales/en.json';
 import { navigate } from '@/lib/nav';
@@ -58,12 +61,15 @@ jest.mock('@/lib/api', () => ({
 }));
 
 const ACTIVE = { status: 'active', is_active: true, platform: 'ios', plan_interval: 'month', expires_at: null };
+const mockSignOut = jest.fn(async () => undefined);
 const settle = () => act(async () => new Promise((r) => setImmediate(r)));
 
-/** Hold the request, and return what answers it. */
+/** Hold the request, and return what answers it, or fails it with an error. */
 function hold(request: jest.Mock, answer: unknown): () => Promise<void> {
   let respond: () => void = () => undefined;
-  request.mockImplementationOnce(() => new Promise((resolve) => (respond = () => resolve(answer))));
+  request.mockImplementationOnce(
+    () => new Promise((resolve, reject) => (respond = () => (answer instanceof Error ? reject(answer) : resolve(answer)))),
+  );
   return async () => {
     respond();
     await settle();
@@ -114,10 +120,13 @@ async function expectDropped(leave: () => Promise<void>, answer: () => Promise<v
   expect(navigate).not.toHaveBeenCalled();
   expect(router.replace).not.toHaveBeenCalled();
   expect(track).not.toHaveBeenCalledWith('onboarding_completed');
+  expect(mockSignOut).not.toHaveBeenCalled();
 }
 
+afterAll(() => registerSignOutExecutor(null));
 beforeEach(async () => {
   jest.clearAllMocks();
+  registerSignOutExecutor(mockSignOut);
   await resetAllStores();
   await __resetForTests();
   await setQueueAccount('user-a');
@@ -190,5 +199,30 @@ describe('the record of a returning user', () => {
     const answer = hold(mockRecord, { completed: false });
     await subscribe();
     await expectDropped(leave, answer);
+  });
+});
+
+describe.each([
+  ['the subscription', mockSubscription, answerOnboarding],
+  ['the onboarding answers', mockPost, answerOnboarding],
+  ['the record of a returning user', mockRecord, () => undefined],
+])('a failure of %s', (_request, request, prepare) => {
+  test('with a 401 for the signed in account ends the session', async () => {
+    prepare();
+    const fail = hold(request, new ApiError(401, 'invalid token'));
+    await subscribe();
+    await fail();
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
+    expect(showToast).toHaveBeenCalledWith({ message: en.onboarding.sessionExpired, tone: 'info' });
+    expect(router.replace).toHaveBeenCalledWith('/onboarding/signup?mode=signin');
+  });
+
+  describe.each(LEAVES)('after %s', (_case, leave) => {
+    test.each([401, 402, 503])('with a %i does nothing', async (status) => {
+      prepare();
+      const fail = hold(request, new ApiError(status, 'failed'));
+      await subscribe();
+      await expectDropped(leave, fail);
+    });
   });
 });
