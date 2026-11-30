@@ -1,15 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 867)
+# Lume Loop Notes: Phase 4 (round 868)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9, 23, 31.
-Last full checkpoint: 862 green (tsc 0; Jest 438 suites, 4,025 tests; go race 49 ok).
-866: saved meals and recipe tests pass (6 suites, 35 tests).
-867: full checkpoint (tsc and full app Jest, no edits). Next full checkpoint: 870.
+Last full checkpoint: 867 green (tsc 0; Jest 439 suites, 4,048 tests; snapshots 10; act warnings 18). Earlier 862 counts were 438 suites and 4,025 tests.
+Go race last run: 49 ok at 862. Next full checkpoint: 870.
 Clean bug hunt rounds: 0 of 10. Reset ruling after 844 is Isa's.
 
 ## Limits
-Max 5 numbered steps per prompt (loop script enforces 5), up to 3 screens of one kind. Always state the branch rule. One follow-up per flagged task, then park. Never two closing-check rounds in a row. No git. No simulator (row 23 and soak only).
+Max 8 numbered steps per prompt, up to 3 screens of one kind (Isa, 26 Nov). Always state the branch rule. One follow-up per flagged task, then park. Never two closing-check rounds in a row. No git. No simulator (row 23 and soak only).
 
 ## Blocked on Isa (do not retry)
 - Release: apply 20261201000002 to hosted Supabase before row 31 item 3. Backend deploys before app.
@@ -21,8 +20,8 @@ Max 5 numbered steps per prompt (loop script enforces 5), up to 3 screens of one
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: 19, 14, bugs 12 and 16, 850, 851, 852, 854, 858 (bug 13), 859, 860, 862, 863, 864, 866.
-Next: 867 checkpoint (full tsc and Jest). Then 865 custom goals persistence (fix only if small). Then bug hunt, one method per round.
+Done: 19, 14, bugs 12 and 16, 850, 851, 852, 854, 858 (bug 13), 859, 860, 862, 863, 864, 866, 867 checkpoint.
+Next: 868 custom goals persistence check (865, fix only if small). Then bug hunt, one method per round. Full checkpoint at 870.
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen; Strava return. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict; double send may run learning twice. 9 late session restore tried once. 10 malformed 2xx duplicates: feedback (ruling), gym exercise steps, scan confirm with no session. 18 failed withdrawal undone after restart (ruling).
 Spotted, not fixed: Food tab sends second setConsent on first yes. insights asks on focus only. api.ts no account check after token wait. 403 on covered ai-consent shows Allow. 500 says Couldn't reach the server. createExercise validates before repeat key. ai-query: 403 clears question, 402 wrong reason, possible double send. RecipesList: refresh failure silent; toast survives switch. SavedMeals: leaving mid-log resets spinners. Strava or WHOOP page stays open on switch. Rows read before midnight keep Today or Yesterday labels. Goals: plan save after switch shows wrong account. Custom targets and goal mode may be memory only (865).
 

@@ -15179,3 +15179,7 @@
 - 2026-12-01 05:52 Prompt cut to 5 numbered steps and given the branch rule, after the loop rejected the last prompt.
 - 2026-12-01 05:52 Custom goals check (865) moves to round 868, since this round must change nothing.
 - 2026-12-01 05:52 Jest run uses --ci with no snapshot updates, per the standing rule.
+- 2026-12-01 05:53 Chose 865 check: it is the next item in the notes and a concrete data-loss risk; the fix is limited to small changes only.
+- 2026-12-01 05:53 Not a closing check round: it is a feature check, so the rule against two closing checks in a row does not apply.
+- 2026-12-01 05:53 Full Jest kept for the 870 checkpoint, per the notes; targeted tests only this round.
+- 2026-12-01 05:53 Round 867 report recorded: tsc 0, Jest 439 suites and 4,048 tests passing; counts differ from the notes (438 and 4,025) because of the saved meals file added at 863.
