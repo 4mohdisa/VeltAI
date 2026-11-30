@@ -14574,3 +14574,8 @@
 - 2026-12-01 02:09 Chose item 3 over item 2: the last report flags it as affecting anyone who opens the app offline, which likely matters more than a settings save after a failed read. Jev ranked run at 78%, so no second look needed.
 - 2026-12-01 02:09 Round 733 full tsc and Jest are already done per the latest report (413 suites, 3,101 tests green), so the Clerk follow up is closed.
 - 2026-12-01 02:09 This round runs only changed tests; the full checkpoint moves to round 735 because the 734 slot is used by item 3.
+- 2026-12-01 02:14 Chose the checkpoint because the loop flagged the last report as partly done and the loop note requires a full tsc and Jest run with no file changes.
+- 2026-12-01 02:14 Did not allow the Clerk experimental cache in src/app/_layout.tsx. It keeps the Clerk profile and session in the Keychain, which is a privacy and security call only Isa can make. Parked in OWNER_CHECKS_phase4.md; test stays test.failing.
+- 2026-12-01 02:14 Did not use action ask. Isa forbids questions, so the Clerk cache question goes to OWNER_CHECKS_phase4.md.
+- 2026-12-01 02:14 Did not stop: the exit rule is not met and every gate is not green yet.
+- 2026-12-01 02:14 Jev's ask and stop suggestions not taken, for the same reasons as before.
