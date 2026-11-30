@@ -42,18 +42,17 @@ function parse(stored: string | null): Consent | null {
   }
 }
 
-/** Stores the answer once the server has it. False when its user has left by then, and
- *  nothing is stored; a failure is dropped with it. */
-async function record(request: Promise<unknown>, isGiven: boolean): Promise<boolean> {
-  let saving: Promise<unknown> | undefined;
+/** Stores the answer once the server has it: whether the device record was saved. Undefined
+ *  when its user has left by then, and nothing is stored; a failure is dropped with it. */
+async function record(request: Promise<unknown>, isGiven: boolean): Promise<boolean | undefined> {
+  let saving: Promise<boolean> | undefined;
   await storeInSession(request, () => {
     const owner = currentOwner();
     if (owner === undefined) return;
     cached = { owner, isGiven, at: new Date().toISOString(), version: CONSENT_VERSION };
     saving = setItem(AI_CONSENT_KEY, JSON.stringify(cached));
   });
-  await saving;
-  return saving !== undefined;
+  return saving;
 }
 
 export async function hasAiConsent(): Promise<boolean> {
@@ -78,17 +77,25 @@ export async function hasAiConsent(): Promise<boolean> {
 /** Withdraw consent (Settings → Privacy — guideline 5.1.2 requires a way out).
  *  Server record FIRST: it is what gates the backend's own 6-hour sweep, so
  *  clearing only the device flag would stop the UI while the server kept
- *  sending. Throws when the server cannot be reached — the caller surfaces it
- *  rather than pretending the withdrawal took effect. */
-export async function revokeAiConsent(): Promise<void> {
-  await record(api.ai.revokeConsent(), false);
+ *  sending. Throws when the server cannot be reached or the device record is
+ *  not saved (a restart would consent again) — the caller surfaces it rather than
+ *  pretending the withdrawal took effect. False when the user who
+ *  withdrew has left before it is stored; a failure is dropped with it. */
+export async function revokeAiConsent(): Promise<boolean> {
+  let isStored = false;
+  // In the session to the end: the account can change while the device record is saved.
+  await storeInSession(record(api.ai.revokeConsent(), false), (isSaved) => {
+    if (isSaved === false) throw new Error('withdrawal not saved');
+    isStored = isSaved === true;
+  });
+  return isStored;
 }
 
 /** The consent screen's accept: the server record FIRST, so a failure throws
  *  and the screen can offer a retry instead of a device flag the server would
  *  still refuse. False when the user who answered has left by then. */
-export function acceptAiConsent(): Promise<boolean> {
-  return record(api.ai.setConsent(), true);
+export async function acceptAiConsent(): Promise<boolean> {
+  return (await record(api.ai.setConsent(), true)) !== undefined;
 }
 
 /** Sign-out / tests: forget the in-memory cache (the persisted key is removed

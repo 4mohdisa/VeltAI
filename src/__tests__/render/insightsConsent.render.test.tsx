@@ -130,7 +130,7 @@ test('consent withdrawn while the screen is open: the gate on return to it', asy
   expectInsights(tree);
 
   await setInFront(false);
-  await act(() => revokeAiConsent());
+  await act(async () => void (await revokeAiConsent()));
   expect(router.replace).not.toHaveBeenCalled();
   await setInFront(true);
   expectGate(tree);

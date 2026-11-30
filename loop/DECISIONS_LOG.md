@@ -14929,3 +14929,8 @@
 - 2026-12-01 04:32 Round 812 picks the aiBrain.reads teardown over privacy.tsx. Reason: an open handle makes every later full run unreliable, and the fix is one file. privacy.tsx moves to round 813.
 - 2026-12-01 04:32 Jev signal gave no specific pick (run 80%). Kept the local choice for the reason above.
 - 2026-12-01 04:32 No shared helper for the teardown. Reuse the file's existing pattern.
+- 2026-12-01 04:36 Chose privacy.tsx next because the handover and notes both name it as round 813 and it is item 18 on the open list.
+- 2026-12-01 04:36 Kept the no shared switch helper rule; privacy.tsx follows the existing per-hook pattern.
+- 2026-12-01 04:36 Limited the round to one screen plus its helper, within the 5-step limit.
+- 2026-12-01 04:36 Did not use the Jev signal in the prompt; it is advisory only.
+- 2026-12-01 04:36 Treated the aiBrain.reads.test.ts teardown as done per the report (type check, lint, 102 tests, no worker exit warning).

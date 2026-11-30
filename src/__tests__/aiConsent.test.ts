@@ -11,6 +11,11 @@ import { deleteItem, getItem, setItem } from '@/lib/storage/secureStore';
 
 jest.mock('@/lib/api', () => ({ api: { ai: { setConsent: jest.fn(), revokeConsent: jest.fn() } } }));
 
+jest.mock('@/lib/storage/secureStore', () => {
+  const actual = jest.requireActual<typeof import('@/lib/storage/secureStore')>('@/lib/storage/secureStore');
+  return { ...actual, setItem: jest.fn(actual.setItem) };
+});
+
 let mockClerkKey = 'pk_test_fake';
 jest.mock('@/lib/auth/clerkEnv', () => ({
   get CLERK_PUBLISHABLE_KEY() {
@@ -32,12 +37,18 @@ async function signOut(): Promise<void> {
 
 beforeEach(async () => {
   mockClerkKey = 'pk_test_fake';
+  jest.mocked(setItem).mockClear();
   setConsent.mockReset().mockResolvedValue({ consented: true });
   revokeConsent.mockReset().mockResolvedValue({ consented: false });
   await deleteItem(AI_CONSENT_KEY);
   __resetAiConsentCache();
   await setQueueAccount('user-a');
 });
+
+const LEAVING: [string, () => Promise<void>][] = [
+  ['signed out', signOut],
+  ['been replaced by B', () => setQueueAccount('user-b')],
+];
 
 describe('accept', () => {
   test('records the server consent, then the device record: owner, choice, time and version', async () => {
@@ -60,10 +71,7 @@ describe('accept', () => {
     expect(await hasAiConsent()).toBe(false);
   });
 
-  test.each<[string, () => Promise<void>]>([
-    ['signed out', signOut],
-    ['been replaced by B', () => setQueueAccount('user-b')],
-  ])('answered after A has %s, it stores nothing', async (_label, leave) => {
+  test.each(LEAVING)('answered after A has %s, it stores nothing', async (_label, leave) => {
     let land: () => void = () => undefined;
     setConsent.mockReturnValueOnce(new Promise<void>((resolve) => (land = resolve)));
     const accepting = acceptAiConsent();
@@ -78,7 +86,7 @@ describe('accept', () => {
 describe('withdraw', () => {
   test('clears the consent, in memory and after a restart', async () => {
     await acceptAiConsent();
-    await revokeAiConsent();
+    expect(await revokeAiConsent()).toBe(true);
     expect(revokeConsent).toHaveBeenCalledTimes(1);
     expect(await stored()).toMatchObject({ owner: 'user-a', isGiven: false });
     expect(await hasAiConsent()).toBe(false);
@@ -91,6 +99,42 @@ describe('withdraw', () => {
     revokeConsent.mockRejectedValue(new Error('offline'));
     await expect(revokeAiConsent()).rejects.toThrow('offline');
     expect(await hasAiConsent()).toBe(true);
+  });
+
+  test.each(LEAVING)('answered after A has %s, it is not stored', async (_label, leave) => {
+    await acceptAiConsent();
+    let land: () => void = () => undefined;
+    revokeConsent.mockReturnValueOnce(new Promise<void>((resolve) => (land = resolve)));
+    const withdrawing = revokeAiConsent();
+    await leave();
+    land();
+    expect(await withdrawing).toBe(false);
+    expect((await stored())?.isGiven).not.toBe(false);
+  });
+
+  test.each(LEAVING)('failed after A has %s, it is dropped and does not throw', async (_label, leave) => {
+    let fail: (e: Error) => void = () => undefined;
+    revokeConsent.mockReturnValueOnce(new Promise<void>((_resolve, reject) => (fail = reject)));
+    const withdrawing = revokeAiConsent();
+    await leave();
+    fail(new Error('offline'));
+    expect(await withdrawing).toBe(false);
+  });
+
+  test('a device record that is not saved throws, so it is not told as withdrawn', async () => {
+    jest.mocked(setItem).mockResolvedValueOnce(false);
+    await expect(revokeAiConsent()).rejects.toThrow('withdrawal not saved');
+  });
+
+  test.each([true, false])('replaced by B while the device record is saved (%s), it is not reported', async (isSaved) => {
+    let save: (isSaved: boolean) => void = () => undefined;
+    jest.mocked(setItem).mockReturnValueOnce(new Promise((resolve) => (save = resolve)));
+    const withdrawing = revokeAiConsent();
+    await new Promise((r) => setImmediate(r));
+    expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, expect.stringContaining('"isGiven":false'));
+    await setQueueAccount('user-b');
+    save(isSaved);
+    expect(await withdrawing).toBe(false);
   });
 });
 

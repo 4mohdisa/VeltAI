@@ -1,7 +1,7 @@
 // E9 · Privacy
 // Privacy policy + terms (the in-app documents — no account or network
 // needed); product analytics opt-out; data export via the share sheet.
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { Share } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { api } from '@/lib/api';
 import { hasAiConsent, revokeAiConsent } from '@/lib/ai/consent';
 import { formatLongDate } from '@/lib/formatting';
 import { navigate } from '@/lib/nav';
+import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
@@ -34,15 +35,38 @@ export default function PrivacyScreen() {
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
 
-  // Read again on focus, so the switch is current after the consent screen.
+  const [isSignedOut, setIsSignedOut] = useState(false);
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [askedAs, setAskedAs] = useState(account);
+  if (askedAs !== account) {
+    setAskedAs(account);
+    setAiConsent(null);
+    setConsentedAt(null);
+    setRevoking(false);
+    setIsSignedOut(account === undefined);
+  }
+
+  // Read again on focus, so the switch is current after the consent screen, and when the
+  // account changes. Nothing is read once signed out.
   useFocusEffect(
     useCallback(() => {
+      if (isSignedOut) return;
+      let active = true;
+      // Read here so the React Compiler makes a new effect, and a new read, per account.
+      const isCurrent = () => active && queueAccount() === account;
       // A failed read keeps the withdraw control reachable rather than hiding it.
-      hasAiConsent()
-        .then(setAiConsent)
-        .catch(() => setAiConsent(true));
-      void readConsentedAt().then(setConsentedAt);
-    }, []),
+      void hasAiConsent()
+        .catch(() => true)
+        .then((ok) => {
+          if (isCurrent()) setAiConsent(ok);
+        });
+      void readConsentedAt().then((at) => {
+        if (isCurrent()) setConsentedAt(at);
+      });
+      return () => {
+        active = false;
+      };
+    }, [account, isSignedOut]),
   );
 
   // 5.1.2(i): the disclosure copy has always pointed here for withdrawal —
@@ -51,14 +75,16 @@ export default function PrivacyScreen() {
     if (revoking) return;
     setRevoking(true);
     try {
-      await revokeAiConsent();
+      const isWithdrawn = await revokeAiConsent();
+      if (!isWithdrawn) return;
       setAiConsent(false);
       setConsentedAt(null);
       showToast({ message: t('settings.privacyDetails.aiTurnedOff'), tone: 'success' });
     } catch {
       showToast({ message: t('settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
     } finally {
-      setRevoking(false);
+      // Another account's own withdrawal may be running by now.
+      if (queueAccount() === account) setRevoking(false);
     }
   };
 
