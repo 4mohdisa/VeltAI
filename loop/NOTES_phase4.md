@@ -1,10 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 725)
+# Lume Loop Notes: Phase 4 (round 726)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, ONE task per prompt, must state the branch rule.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 724: full Jest (412 suites, 3,053 tests) and lint green, tsc 0. ClerkBridge change clean.
+Round 725: deep link launch gate fix built (new +native-intent.tsx, 10 render tests). Full gates not run. Round 726 is its one follow up.
+Round 724: full Jest (412 suites, 3,053 tests) and lint green, tsc 0.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -14,7 +15,7 @@ Round 724: full Jest (412 suites, 3,053 tests) and lint green, tsc 0. ClerkBridg
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
-- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (rounds 709, 710); onboarding answers cleared on sign in (round 716); wiring and offline rule from round 722 (AUTH_DISPATCH_DESIGN.md and the seven DECISIONS.md lines marked owner review pending).
+- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (rounds 709, 710); onboarding answers cleared on sign in (round 716); wiring and offline rule from round 722 (AUTH_DISPATCH_DESIGN.md and the seven DECISIONS.md lines marked owner review pending); launch links may drop the screen they name (round 725).
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md: queue keys, idempotency, pool size, migrations, privacy wording.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns. Check PRIVACY_DATA.md wording.
@@ -25,12 +26,13 @@ Round 724: full Jest (412 suites, 3,053 tests) and lint green, tsc 0. ClerkBridg
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31)
-1. Round 725: deep link at cold start vs launch gate (machine may stay in unknown).
+1. Round 726: follow up on 725 (full Jest, tsc, lint). One round only.
 2. Edit saved but answer lost, then next edit gets 409 against itself. Needs stored record of each try sent. Design first, then a round.
 3. Keychain read that fails once reads as no answers, so next save overwrites good ones.
 4. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
-5. Spotted: server rejecting a token Clerk accepts never ends the session (401 path). Launch gate opens tabs on local completed flag even when server says not completed. User still in onboarding becomes signedIn after a successful refresh.
-6. Owner check: sign in on a device with real Clerk, revoked session, return after 30 minutes in airplane mode.
+5. Spotted: server rejecting a token Clerk accepts never ends the session (401 path). Launch gate trusts local completed flag over the server. User still in onboarding becomes signedIn after a successful refresh.
+6. Spotted from 725: a link to the running app that arrives before the gate answers may open its screen while unknown (untested). Protected screens have no guard for links to a running app. Strava return has no screen while running.
+7. Owner check: sign in on a device with real Clerk, revoked session, return after 30 minutes in airplane mode.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 - Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Two sign out test titles out of date. Saved food changes and streak freezes never use the queue. Nothing dispatches SIGNED_IN, COLD_START or ONBOARDING_COMPLETED in the machine by design (DECISIONS.md).
@@ -73,6 +75,8 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 722 as built (owner review pending): SIGNED_IN, COLD_START, ONBOARDING_COMPLETED dispatched; machine does not route on them; offline null token does not end a session, only a server 401 does.
 - Round 723: null token during refresh does not end the session; only a server 401 does. Shared isLive check in ClerkBridge.
 - Round 724: follow up for 723 done, green. Flag rule: one follow up per flagged task.
+- Round 725 as built (owner review pending): launch links go to the gate first and may drop the screen they name. Links to a running app keep their screen.
+- Round 726: follow up on 725 is the one allowed follow up for its flag.
 - Jev suggested stop at 630, 641, 687, 704, 714, 718; ask at 719 to 721. Not stopped: exit rule not met. Ask forbidden by Isa; design calls made here.
 - Round 720: one-task checkpoint after a prompt covered more than one component.
 - Scan-then-sign-out stays blocked.
@@ -82,4 +86,4 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --ci. Full Jest after shared changes. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. New food id per test where saves are remembered. Timezone env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Never print env values. Render tests must be *.render.test.tsx. No fast-check.
 
 ## Next
-Round 725: deep link launch gate check. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).
+Round 726: follow up on 725 (gates). Then edit-then-409 design (round 727). Bug hunt methods continue (Maestro, diff review, verify, read code).

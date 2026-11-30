@@ -24,6 +24,7 @@ in git — this file is not a changelog.
 - Round 722 as built, owner review pending: the deletion purge does not echo back: `ClerkBridge` consumes an app sign-out, and reports any other end as `SESSION_ENDED`.
 - Round 722 as built, owner review pending: an expired session keeps the onboarding answers (against "`resetAllStores()` purges every zustand store").
 - Round 722 as built, owner review pending: the paywall is the app's own, not the hosted one, and dismissing it does not complete onboarding (against the Billing section).
+- Round 725 as built, owner review pending: a link that launches the app opens the launch gate and the screen it names is not opened (`src/app/+native-intent.tsx`); a link to the running app is unchanged.
 - Email auth is **email-code (OTP)**, not passwords — fewer screens, no reset flow, doubles as verification.
 - Machine-initiated sign-outs also end the Clerk session via `signOutSeam`; `resetAllStores()` purges every zustand store, the analytics buffer and the AI-consent key. Unsent writes in the offline queue wait for the same account (see Unsent saves, round 705); a deleted account's go.
 - Dev/release posture (`isDevBuild()` in `src/lib/env.ts`): no Clerk key in a DEV build → local dev auth mode, fully navigable; no key in a RELEASE build → hard configuration-error screen, never a silent authenticated session.

@@ -16,7 +16,7 @@ Read it next to the Auth section of `DECISIONS.md`.
 
 **Offline rule.** On the checks below, a null Clerk token does not end a session, because Clerk answers null for a live session offline. `isLive` in `ClerkBridge` then asks `GET /api/onboarding`. Only a 401 ends the session. No network, a 5xx, a 402 and a success all keep it.
 
-**Launch link rule.** A link that launches the app opens the launch gate, not the screen it names (`src/app/+native-intent.tsx`, round 724). A link to the running app opens its screen.
+**Launch link rule.** A link that launches the app opens the launch gate, not the screen it names (`src/app/+native-intent.tsx`, round 725). A link to the running app opens its screen.
 
 ## Events
 

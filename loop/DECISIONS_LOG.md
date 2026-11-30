@@ -14539,3 +14539,6 @@
 - 2026-12-01 01:49 Round 724 was the one allowed follow up for round 723 (flag rule). Round 725 moves to the next task, so no second closing check on ClerkBridge.
 - 2026-12-01 01:49 Chose the deep link check because it is small, concrete and can be settled with one test, unlike the design-first item 3.
 - 2026-12-01 01:49 Jev risk 1.2 and next action run 87% agree with continuing. Exit rule not met, so no stop.
+- 2026-12-01 01:51 Round 726 is the one allowed follow-up for round 725's flag (rule from round 724 and Isa's override 6). Full gates run now; no closing checks repeated.
+- 2026-12-01 01:51 Next design task after this is the edit-then-409 design, since it is the top open item in Row 31.
+- 2026-12-01 01:51 Deep link launch behaviour (launch links go to the gate, may drop the named screen) stays built and goes to Isa's owner review list. No design call needed from Isa to continue.
