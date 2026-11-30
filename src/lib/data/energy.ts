@@ -1,12 +1,14 @@
 // Energy-balance data hooks — the seam between the dashboard card / energy screen
-// and GET /api/energy-balance[/week]. Both degrade to null on any failure (no
-// throws), so the UI renders its empty state with or without a backend. loading
+// and GET /api/energy-balance[/week]. Both degrade to null on any failure, a late
+// or wrong-shaped answer included (no throws), so the UI renders its empty state with or without a backend. loading
 // starts true and only clears asynchronously (in .finally), so there's no
 // synchronous setState inside a useEffect body.
 import { useCallback, useEffect, useState } from 'react';
 
 import { api } from '@/lib/api';
+import { isEnergyDay, isEnergyWeek } from './gymShapes';
 import { todayISO } from './mappers';
+import { readInSession } from './session';
 import type { EnergyBalance, WeeklyEnergyBalance } from '@/lib/types';
 
 // One fetch per key (the date), plus a re-run per refetch. fetcher must be a
@@ -44,8 +46,8 @@ function useApi<T>(fetcher: (key: string) => Promise<T>, key: string): {
   return { data, loading, refetch };
 }
 
-const fetchBalance = (day: string) => api.energy.getBalance(day);
-const fetchWeek = (end: string) => api.energy.getWeek(end);
+const fetchBalance = (day: string) => readInSession(api.energy.getBalance(day), isEnergyDay);
+const fetchWeek = (end: string) => readInSession(api.energy.getWeek(end), isEnergyWeek);
 
 export function useEnergyBalance(date?: string): {
   balance: EnergyBalance | null;

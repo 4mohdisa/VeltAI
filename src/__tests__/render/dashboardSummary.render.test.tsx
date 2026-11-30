@@ -12,6 +12,7 @@ import type { ReactTestRenderer } from 'react-test-renderer';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { todayISO } from '@/lib/data/mappers';
+import en from '@/lib/i18n/locales/en.json';
 import DashboardScreen from '@/app/(tabs)/index';
 import { act, renderScreen } from './helpers';
 
@@ -69,6 +70,8 @@ const WEEK = {
   weekly_net: -300,
 };
 
+let weekAnswer: unknown;
+
 const settle = async () => {
   await act(async () => {
     await new Promise((r) => setImmediate(r));
@@ -78,8 +81,9 @@ const settle = async () => {
 beforeEach(() => {
   useGymStore.getState().reset();
   useFoodStore.getState().reset();
+  weekAnswer = WEEK;
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) => {
-    if (url.includes('/api/energy-balance/week')) return json(WEEK);
+    if (url.includes('/api/energy-balance/week')) return json(weekAnswer);
     if (url.includes('/api/gym/streak')) return json(STREAK);
     if (url.includes('/api/gym/sessions')) return json(SESSIONS);
     if (url.includes('/api/food/logs')) return json([]);
@@ -111,4 +115,25 @@ test('Summary renders the real energy window, gym streak and today session — n
   expect(text).toContain('Logged today');
   expect(text).toContain('42 min');
   expect(text).toContain('0h 42m trained');
+});
+
+test.each<[string, unknown]>([
+  ['a list', [WEEK]],
+  ['no days field', {}],
+  ['a day with no intake', { ...WEEK, days: [{ ...WEEK.days[0], calories_in: undefined }] }],
+])('an energy window of the wrong shape, %s, shows the load failures and not the empty states', async (_label, answer) => {
+  weekAnswer = answer;
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <DashboardScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  await settle();
+
+  const text = allTextSafe(tree);
+  expect(text).toContain(en.dashboard.energyBalance.loadFailed);
+  expect(text).toContain(en.dashboard.weekCardLoadFailed);
+  expect(text).not.toContain(en.dashboard.energyBalance.noDataToday);
+  expect(text).not.toContain(en.dashboard.weekCardNoDays);
 });

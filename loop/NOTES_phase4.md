@@ -1,5 +1,5 @@
-# Lume Loop Notes: Phase 4 (round 752)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, branch rule, report format.
+# Lume Loop Notes: Phase 4 (round 753)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, branch rule, report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
@@ -27,7 +27,7 @@ Clean bug hunt rounds: 0 of 10. Last full checkpoint: 750 (tsc 0, Jest 420 suite
 ## Open work (row 31)
 1. Offline launch: waits for Clerk cache approval.
 2-4. DONE (736-745, 747, 748).
-5. Part 1 gym reads done (749). Part 2: energyRange.ts done (751), follow-up test run (752). Next: energy.ts (useEnergyBalance, useEnergyWeek) with shape check, then aiBrain. Leaving and feedback screens need shape checks.
+5. Gym reads done (749). energyRange.ts done (751, tests 752). Part 3 now: energy.ts (useEnergyBalance, useEnergyWeek) late read and shape guards, tests also for dashboardSummary.render, summaryMidnight.render, todayCardMidnight.render, phase14Regression. Then aiBrain. Leaving and feedback screens need shape checks.
 6. Server 401 on a token Clerk accepts never ends session. Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
 7. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
 8. Analytics buffer overwritten after failed read.
@@ -36,11 +36,11 @@ Clean bug hunt rounds: 0 of 10. Last full checkpoint: 750 (tsc 0, Jest 420 suite
 11. Onboarding restarts at Welcome after failed read.
 12. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 13. Late session restore tried once; no network keeps app signed out until relaunch. Hand sign in after slow token read untested.
-Also: always-failing edit or delete stays queued with no user message. Late refresh re-reads once only. Sheet opened before own edit can undo it.
+Also: always-failing edit or delete stays queued with no user message. Late refresh re-reads once only. Sheet opened before own edit can undo it. Recent week fails, earlier week succeeds: energy and week screens use last week's final day; training screen shows no error. Needs Isa's decision, leave as is.
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. continueAfterAuth in signup.tsx has no late 401 check. Scan confirm: Save all opens rating prompt before confirm answered. Queue: add counted twice until replay; pipeline timeout where server took scan; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g. Discard: corrected_count includes discards (protected test). Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 3 migrations; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap. Clearing reminders that fails is swallowed. Failed cancel of a run's own reminders in device.ts ignored. Foreground while signed out schedules default reminders if permission granted (existing test relies on it). Daily run: launch run started before Clerk reports the user can repeat after quick sign in and out. Mounted screens keep loaded data through account switch. Recent week fails, earlier week succeeds: energy and week screens use last week's final day as latest; training screen gets no energy days and no error. Showing the surviving week is tested behaviour, needs Isa's decision.
+Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. continueAfterAuth in signup.tsx has no late 401 check. Scan confirm: Save all opens rating prompt before confirm answered. Queue: add counted twice until replay; pipeline timeout where server took scan; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g. Discard: corrected_count includes discards (protected test). Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 3 migrations; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap. Clearing reminders that fails is swallowed. Failed cancel of a run's own reminders in device.ts ignored. Foreground while signed out schedules default reminders if permission granted (existing test relies on it). Daily run: launch run started before Clerk reports the user can repeat after quick sign in and out. Mounted screens keep loaded data through account switch. Late refresh re-reads once only. Queued edit before food on screen costs one extra read. gymShapes.ts holds the energy shape: rename to energyShapes.ts once energy.ts is done.
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -63,15 +63,14 @@ Sign out: workout after another sign in counts under that account (queue.ts). Pl
 - storeInSession lives in session.ts to avoid circular import; hooks.ts still exports it.
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - Offline launch Clerk cache parked until Isa approves.
-- Loop prompt limit: max 5 numbered steps.
 - React Compiler on in Jest for app source only.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest after shared changes. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. No fast-check. Never print env values. Offline, Clerk getToken returns null. Set fetch after requires in render tests. Reset expo-router storeRef per launch. hooks.ts has no shape check; use readInSession. zsh does not split unquoted variables. No git commands by Claude Code. gymShapes.ts now holds the energy shape too; rename once energy.ts is done.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest after shared changes. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. No fast-check. Never print env values. Offline, Clerk getToken returns null. Set fetch after requires in render tests. Reset expo-router storeRef per launch. hooks.ts has no shape check; use readInSession. zsh does not split unquoted variables. No git commands by Claude Code.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 752: follow-up run of the energy, week and training tests (flagged). Round 753: energy.ts guards (useEnergyBalance, useEnergyWeek). Then aiBrain. Then 6 to 13. Full checkpoint at 760. Bug hunt starts after row 31 items are done.
-Spotted, not fixed: late refresh re-reads once only; queued edit before food on screen costs one extra read; sheet opened before own edit can undo it; always-failing edit or delete retries silently; failed Keychain deletes ignored; analytics buffer overwritten after failed read (not rechecked); signed-out foreground schedules default reminders.
+Round 753: energy.ts guards (useEnergyBalance, useEnergyWeek) and their tests, plus the four files not run in 752. Then aiBrain. Then items 6 to 13. Full checkpoint at 760. Bug hunt starts after row 31 items are done.
+Spotted, not fixed: always-failing edit or delete retries silently; failed Keychain deletes ignored; analytics buffer overwritten after failed read (not rechecked); signed-out foreground schedules default reminders.

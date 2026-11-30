@@ -14677,3 +14677,8 @@
 - 2026-12-01 02:59 Chose the follow-up for the flagged report first: the last report said the other energy, week and training tests were not run. This is the one allowed follow-up for that task, and it is a test run, not a closing check.
 - 2026-12-01 02:59 Kept the energy.ts guards for the next round; they depend on this check passing first.
 - 2026-12-01 02:59 Left the recent-week-fails question parked: showing the surviving week is existing tested behaviour, so changing it needs Isa's decision.
+- 2026-12-01 03:00 Chose item 5 part 3 because round 752 left it as the next step and it is the smallest open change in row 31.
+- 2026-12-01 03:00 Kept the energy shape in gymShapes.ts unrenamed this round to keep the change small; rename after energy.ts passes.
+- 2026-12-01 03:00 Recent week failing with earlier week succeeding stays as tested behaviour; needs Isa's decision, not changed.
+- 2026-12-01 03:00 Trimmed the notes to under 600 words as the loop note requested, merging repeated items and removing finished work.
+- 2026-12-01 03:00 Used 4 numbered steps, inside the Isa override limit of 8.

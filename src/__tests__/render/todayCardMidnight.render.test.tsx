@@ -27,6 +27,17 @@ const TODAY = {
 };
 /** What each day's reads answer. */
 const BURNED: Record<string, number> = { [DAY]: 210, [NEXT]: 180 };
+const energyDay = (date: string) => ({
+  date,
+  calories_in: 1500,
+  calories_out_bmr: 1600,
+  calories_out_exercise: BURNED[date],
+  calories_out_total: 1600 + BURNED[date],
+  net_balance: -100 - BURNED[date],
+  target: 2000,
+  variance: -500,
+  status: 'deficit',
+});
 const MINUTES: Record<string, number> = { [DAY]: 42, [NEXT]: 55 };
 const session = (to: string) => ({
   id: 's1',
@@ -46,7 +57,7 @@ let tree: ReturnType<typeof renderScreen>;
 function answer(url: string): unknown {
   const { pathname, searchParams } = new URL(url);
   if (pathname === '/api/gym/today') return TODAY;
-  if (pathname === '/api/energy-balance') return { calories_out_exercise: BURNED[searchParams.get('date') ?? ''] };
+  if (pathname === '/api/energy-balance') return energyDay(searchParams.get('date') ?? '');
   return [session(searchParams.get('to') ?? '')];
 }
 const pass = (ms: number) =>
