@@ -14533,3 +14533,6 @@
 - 2026-12-01 01:46 Round 723: the null token fix follows the offline rule Claude Code chose (only a server 401 ends a session). It is the only open item in the auth path that can sign someone out offline.
 - 2026-12-01 01:46 Round 723: Jev's ask suggestion overridden. The choice is to review and continue, not to stop, because exit rule not met and the risk is contained to one test-covered fix.
 - 2026-12-01 01:46 Round 723: the loop notes said AUTH_DISPATCH_DESIGN.md existed; corrected, it is created in this round.
+- 2026-12-01 01:48 Round 724 is the one allowed follow up for the automatic flag on round 723 (full Jest and lint only), because the ClerkBridge change is shared and was not run in full.
+- 2026-12-01 01:48 Chose the follow up over the deep link check because an unverified shared change should be cleared before new auth work builds on it.
+- 2026-12-01 01:48 Did not use ask: Isa forbids questions; the Jev stop and ask signals were read as advisory only.
