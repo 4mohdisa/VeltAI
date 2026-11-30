@@ -14625,3 +14625,7 @@
 - 2026-12-01 02:36 Kept item 3 as the pick: it is the open follow up to round 742 and the latest report's NEXT.
 - 2026-12-01 02:36 Ran only the daily tests and lint this round; the full suite waits for checkpoint 745.
 - 2026-12-01 02:36 Jev suggested run at 98%. Taken: run. Its ask and stop options were not taken, as before.
+- 2026-12-01 02:37 Chose item 4 because the notes set it as the next step after 743, and the 743 report's suggestion of item 11 is a later item in the order.
+- 2026-12-01 02:37 Treated the automatic flag on 743 as closed: the report shows tsc 0 errors and the changed Jest file passing, which matches the closing rule.
+- 2026-12-01 02:37 Full Jest stays on the 745 checkpoint, not this round.
+- 2026-12-01 02:37 Kept the clearReminders swallowed-error and the foreground default reminder issues in Parked, not fixed here.

@@ -8,7 +8,7 @@ import { useToastStore } from '@/components/display/toastStore';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
-import { deleteFoodItem, editFoodItem } from '@/lib/data/mutations';
+import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, __resetMemoryForTests, flush, loadQueue, pendingCount, queuedWrites, setQueueAccount } from '@/lib/offline/queue';
@@ -194,6 +194,146 @@ describe('an edit with no network', () => {
     expect(server.rows[0]).toMatchObject({ calories: 300 });
     expect(pendingCount()).toBe(0);
   });
+});
+
+const LATE_MS = 14_000; // just inside the request deadline
+const html = { json: async () => JSON.parse('<html>') as unknown };
+const UNSURE: [string, object][] = [
+  ['a 2xx that is not JSON', { ok: true, status: 200, ...html }],
+  ['a 2xx cut off after null', { ok: true, status: 200, json: async () => null }],
+  ['a 500', { ok: false, status: 500, json: async () => ({ data: null, error: 'failed' }) }],
+  ['a 502 page from a proxy', { ok: false, status: 502, ...html }],
+  ['a 503', { ok: false, status: 503, ...html }],
+];
+
+describe.each(UNSURE)('an edit answered late by %s', (_label, response) => {
+  const wait = (ms = 0) => jest.advanceTimersByTimeAsync(ms);
+  /** Edit, and get that answer, with the edit saved by the server or not. */
+  async function editUnsure(patch: Parameters<typeof editFoodItem>[1], isSaved: boolean) {
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementationOnce(async (...request: unknown[]) => {
+      if (isSaved) await serve(...request);
+      await new Promise((r) => setTimeout(r, LATE_MS));
+      return response;
+    });
+    editFoodItem(ID, patch);
+    await wait(LATE_MS);
+    server.patches.length = 0;
+  }
+  async function replayNow() {
+    await flush();
+    await wait();
+  }
+
+  beforeEach(() => jest.useFakeTimers());
+
+  test('is queued under its key and version, for the account that made it, and stays on screen', async () => {
+    await setQueueAccount('user-a');
+    await editUnsure({ calories: 300 }, false);
+    expect(queuedWrites(EDIT_PATH)).toEqual([
+      expect.objectContaining({ idempotencyKey: ID, account: 'user-a', body: { calories: 300 }, version: '1' }),
+    ]);
+    await hydrateFoodLog(DAY);
+    expect(items()).toEqual([expect.objectContaining({ calories: 300 })]);
+    expect(toast()).toBeNull();
+  });
+
+  test.each([false, true])('lands by its replay (saved the first time: %s)', async (isSaved) => {
+    await editUnsure({ calories: 300 }, isSaved);
+    await replayNow();
+    expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+    expect(server.rows[0]).toMatchObject({ calories: 300, version: '1+' });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test.each([false, true])('does not conflict with the next edit, after its replay (saved the first time: %s)', async (isSaved) => {
+    await editUnsure({ calories: 300 }, isSaved);
+    await replayNow();
+    editFoodItem(ID, { name: 'Big oats' });
+    await wait();
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats', version: '1++' });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('does not conflict with an edit made before its replay', async () => {
+    await editUnsure({ calories: 300 }, true);
+    editFoodItem(ID, { name: 'Big oats' });
+    await wait();
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats', version: '1++' });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('still conflicts with a change made elsewhere', async () => {
+    await editUnsure({ calories: 300 }, true);
+    editElsewhere();
+    await replayNow();
+    expect(server.rows[0]).toMatchObject({ protein: 20, version: '9' });
+    expect(server.patches).toHaveLength(1);
+    expect(pendingCount()).toBe(0);
+  });
+
+  test('survives a restart', async () => {
+    await editUnsure({ calories: 300 }, true);
+    await restart();
+    expect(held()).toEqual({ calories: 300 });
+    await replayNow();
+    expect(server.rows[0]).toMatchObject({ calories: 300 });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('is sent by no other account', async () => {
+    await setQueueAccount('user-a');
+    await editUnsure({ calories: 300 }, false);
+    await resetAllStores();
+    await setQueueAccount('user-b');
+    await replayNow();
+    expect(server.patches).toEqual([]);
+    await setQueueAccount('user-a');
+    expect(pendingCount()).toBe(0);
+  });
+
+  test('while signed out waits for the same account', async () => {
+    await setQueueAccount('user-a');
+    const answered = editUnsure({ calories: 300 }, false);
+    await resetAllStores();
+    await setQueueAccount(null);
+    await answered;
+    expect(pendingCount()).toBe(0);
+    await setQueueAccount('user-a');
+    await replayNow();
+    expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+  });
+
+  test('after another account signed in is dropped', async () => {
+    await setQueueAccount('user-a');
+    const answered = editUnsure({ calories: 300 }, false);
+    await resetAllStores();
+    await setQueueAccount('user-b');
+    await answered;
+    await setQueueAccount('user-a');
+    expect(pendingCount()).toBe(0);
+  });
+});
+
+test('an edit the server keeps failing does not hold up the writes behind it', async () => {
+  const fetchMock = globalThis.fetch as unknown as jest.Mock;
+  const serve = fetchMock.getMockImplementation()!;
+  fetchMock.mockImplementation(async (url: string, init: RequestInit) =>
+    init.method === 'PATCH' ? { ok: false, status: 500, ...html } : serve(url, init),
+  );
+  editFoodItem(ID, { calories: 300 });
+  await settle();
+  server.mode = 'down';
+  logMeal('Lunch', { name: 'Soup', quantityG: 100, calories: 90, protein: 3, carbs: 12, fat: 2 }, 'manual', false, DAY);
+  await settle();
+  server.mode = 'ok';
+  expect(pendingCount()).toBe(2);
+  server.posts.length = 0;
+  await replay();
+  expect(server.posts).toHaveLength(1);
+  expect(queuedWrites(EDIT_PATH).map((m) => m.body)).toEqual([{ calories: 300 }]);
+  expect(pendingCount()).toBe(1);
 });
 
 describe('several edits to one row', () => {
@@ -410,8 +550,19 @@ test('an edit saved with its answer lost at sign-out is not a conflict with the 
   expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
 });
 
-test.each([400, 403, 422, 500])('a %i is not queued', async (status) => {
+test.each([400, 403, 408, 422, 429])('a %i is not queued', async (status) => {
   answerOnce(status);
+  editFoodItem(ID, { calories: 300 });
+  await settle();
+  expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+});
+
+test('a readable 2xx that carries an error is not queued', async () => {
+  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ data: null, error: 'failed' }),
+  }));
   editFoodItem(ID, { calories: 300 });
   await settle();
   expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);

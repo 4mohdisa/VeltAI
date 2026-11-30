@@ -529,7 +529,10 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
         showToast({ message: i18n.t('food.noLongerInLogMessage'), tone: 'error' });
         return;
       }
-      const keeps = run.wasQueued ? isRetryable(e) : !(e instanceof ApiError) || isSessionExpired(e);
+      // A 4xx means a first try did not land, so it is not queued. A queued one outlasts a
+      // busy server's (429).
+      const isRefused = e instanceof ApiError && e.status >= 400 && e.status < 500 && !isSessionExpired(e);
+      const keeps = isRetryable(e) && (run.wasQueued || !isRefused);
       if (keeps && !queuedEdit(id)) {
         await keepWrite(run.by, FOOD_EDIT_PATH, heldEdit(id) ?? edit, id, sent);
         await rebaseQueued(id, { tries });
@@ -546,8 +549,9 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
  *  refetched row, until the user saves again, unless what changed it is an earlier try
  *  whose answer was lost: then it is sent again on the version that try gave the row.
  *  One for a food the server no longer
- *  has (404) is dropped with its row. One that got no answer, or met an expired
- *  session, is queued, and stays held until the queue has sent it. */
+ *  has (404) is dropped with its row. One that got no answer, an unreadable 2xx
+ *  or a 5xx may have landed: it is queued, as is one that met an expired session, and
+ *  stays held until the queue has sent it. */
 const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Promise<void> => {
   // A queued edit read late may have fields the held one does not.
   const queued = queuedEdit(id)?.body as FoodLogPatch | undefined;
@@ -567,7 +571,7 @@ const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Pro
   return run.done;
 };
 
-onReplay(FOOD_EDIT_PATH, (m) => saveFoodEdit(m.idempotencyKey, m.body as FoodLogPatch));
+onReplay(FOOD_EDIT_PATH, (m) => saveFoodEdit(m.idempotencyKey, m.body as FoodLogPatch), { independent: true });
 
 /** A write that carries the whole row replaces the edits made before it: drop the
  *  held ones, and ignore a late answer, whose version or refusal is out of date. */

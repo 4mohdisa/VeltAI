@@ -40,4 +40,4 @@ Smallest, no deploy; any doubt stays a conflict.
 - **Duplicate write:** a PATCH repeats values and the resend carries v2. Its learning hooks may run twice.
 - **Queue size:** about 200 bytes a try (estimate).
 - **Keychain:** a refused write leaves tries in memory. A kill during an unqueued first send still loses the edit.
-- **Not covered:** a first try answered by an unreadable 2xx or a late 5xx is not queued, so its next edit can still conflict.
+- **Covered since round 744:** a first try answered by an unreadable 2xx or a 5xx is queued like one with no answer.
