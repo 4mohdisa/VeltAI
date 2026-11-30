@@ -1245,3 +1245,4 @@ No code changed for this decision.
   - `resetRegistry.test.ts`: the sign-out test keeps its assertion that the queue is empty, now for a write with no account id. The new tests expect an owned write to be hidden at sign-out, back for the same account and gone for another.
   - `data/foodOfflineEdit.test.ts` and `data/foodOfflineDelete.test.ts`: "sign-out clears it" expected nothing to be sent afterwards. Now nothing is sent while signed out, the same account sends it once, and another account never does. For the delete, a refresh shows both foods to another account, and keeps the food hidden for the same one.
   - `queueProperties.test.ts`: sign-out no longer empties the model's queue. The pending count is 0 while signed out, sign-in as another account empties it, and a request sent by an account that did not queue it fails the test.
+- Round 727: edit-then-409 design written in OFFLINE_EDIT_409_DESIGN.md; build in round 728.

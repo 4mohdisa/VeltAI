@@ -14542,3 +14542,8 @@
 - 2026-12-01 01:51 Round 726 is the one allowed follow-up for round 725's flag (rule from round 724 and Isa's override 6). Full gates run now; no closing checks repeated.
 - 2026-12-01 01:51 Next design task after this is the edit-then-409 design, since it is the top open item in Row 31.
 - 2026-12-01 01:51 Deep link launch behaviour (launch links go to the gate, may drop the named screen) stays built and goes to Isa's owner review list. No design call needed from Isa to continue.
+- 2026-12-01 01:52 Round 726 flag closed: tsc 0 and full Jest (413 suites, 3,063 tests) ran green in the report, so the one allowed follow up for 725 is used and no second round is spent on it.
+- 2026-12-01 01:52 Jev ask at 58% not taken: Isa forbids ask, so the design call is made here with a run.
+- 2026-12-01 01:52 Jev risk 1.4 accepted: round 727 is design only and changes no code.
+- 2026-12-01 01:52 Edit-then-409 chosen as next: it is the top open item in row 31 and it blocks a user's second edit.
+- 2026-12-01 01:52 Notes rewritten under 600 words as the loop asked: repeated items merged, finished work removed, decisions compressed without dropping their rules.
