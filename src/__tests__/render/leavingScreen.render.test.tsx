@@ -1,7 +1,7 @@
 // Thinking of leaving (src/app/profile/leaving.tsx, Row 9). The summary comes
 // from api.retention.summary (mocked here): a skeleton while it loads, an error
-// with Try again, an empty state for a user with nothing logged, and the three
-// counts otherwise. One reason at a time, Keep my plan goes back. Sending the
+// with Try again for a failed, wrong-shaped or late answer, an empty state for a
+// user with nothing logged, and the three counts otherwise. One reason at a time, Keep my plan goes back. Sending the
 // reason and Manage subscription are covered in leavingSendReason.render.test.tsx.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -9,9 +9,10 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import LeavingScreen from '@/app/profile/leaving';
 import type { RetentionSummary } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
+import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
-const mockSummary = jest.fn<Promise<RetentionSummary>, []>();
+const mockSummary = jest.fn<Promise<unknown>, []>();
 jest.mock('@/lib/api', () => ({ api: { retention: { summary: () => mockSummary() } } }));
 // Skeleton needs reanimated's useReducedMotion, which this render environment
 // lacks (same stand-in as gymStreakStripFootnote.render.test.tsx).
@@ -50,7 +51,9 @@ const tap = (tree: Tree, label: string) =>
     chip(tree, label).props.onPress();
   });
 
-beforeEach(() => {
+beforeEach(async () => {
+  await __resetForTests();
+  await setQueueAccount('user-a');
   mockSummary.mockReset().mockResolvedValue(SUMMARY);
 });
 
@@ -87,6 +90,58 @@ test('a failed load shows an error, and Try again loads the counts', async () =>
   await settle();
   expect(mockSummary).toHaveBeenCalledTimes(2);
   expect(allText(tree)).toContain(L.meals);
+  expect(allText(tree)).not.toContain(en.errorState.title);
+});
+
+test.each<[string, unknown]>([
+  ['null', null],
+  ['a list', [SUMMARY]],
+  ['an empty object', {}],
+  ['no meals', { ...SUMMARY, meals_last_30_days: undefined }],
+  ['workouts that are null', { ...SUMMARY, workouts_last_30_days: null }],
+  ['a streak that is text', { ...SUMMARY, current_streak_days: '6' }],
+])('an answer of the wrong shape, %s, shows an error and not the empty state', async (_label, answer) => {
+  mockSummary.mockResolvedValue(answer);
+  const text = allText(await render());
+  expect(text).toContain(en.errorState.title);
+  expect(text).not.toContain(L.emptyTitle);
+  expect(text).not.toContain(L.meals);
+});
+
+function hold() {
+  let answer: (summary: RetentionSummary) => void = () => undefined;
+  mockSummary.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+  return (summary: RetentionSummary) => {
+    answer(summary);
+    return settle();
+  };
+}
+
+describe.each<[string, () => Promise<unknown>]>([
+  ['sign out', async () => closeQueueSession()],
+  ['account switch', () => setQueueAccount('user-b')],
+])('a late answer, after a %s', (_label, leave) => {
+  test.each<[string, RetentionSummary]>([
+    ['counts', SUMMARY],
+    ['nothing logged', { meals_last_30_days: 0, workouts_last_30_days: 0, current_streak_days: 0 }],
+  ])('%s: dropped, as an error', async (_kind, summary) => {
+    const answer = hold();
+    const tree = await render();
+    await leave();
+    await answer(summary);
+    const text = allText(tree);
+    expect(text).toContain(en.errorState.title);
+    expect(text).not.toContain(L.emptyTitle);
+    expect(text).not.toContain(L.meals);
+  });
+});
+
+test('an answer that comes later in the same account is shown', async () => {
+  const answer = hold();
+  const tree = await render();
+  await setQueueAccount('user-a');
+  await answer(SUMMARY);
+  expect(allText(tree)).toContain('1,234');
   expect(allText(tree)).not.toContain(en.errorState.title);
 });
 

@@ -14704,3 +14704,13 @@
 - 2026-12-01 03:08 Rewrote the rejected round 758 prompt. It now states the loop/phase4 branch rule, forbids git commands and gives a stop-and-report path if the branch is wrong.
 - 2026-12-01 03:08 Kept the prompt at 5 numbered steps (loop cap). No code edits this round, so the checkpoint cannot break anything.
 - 2026-12-01 03:08 Jev's low-confidence run signal agrees with a small, no-edit task. Jev is advisory only, so the choice rests on the scheduled checkpoint.
+- 2026-12-01 03:09 Chose leaving and feedback shape checks: item 5 scope and listed as not fixed in the handover.
+- 2026-12-01 03:09 Corrected stale note: energyRange.ts guards were finished in round 751, so the next task is not item 5 part 2.
+- 2026-12-01 03:09 Brain profile card and Today energy error states kept as candidates; the brain card needs a design call on what to show, so it is later.
+- 2026-12-01 03:09 Round 758 checkpoint recorded as clean: tsc 0, Jest 422 suites, 3,490 tests. Next full checkpoint at round 760.
+- 2026-12-01 03:09 Jev suggested ask 31%; not used, because the task is clear from the handover and the scope is in row 31.
+- 2026-12-01 03:09 Rewrote the rejected round 759 prompt to cover one screen only (the leaving screen), because the loop rejected a prompt covering more than one screen.
+- 2026-12-01 03:09 Kept the prompt to 5 numbered steps to match the loop cap in the notes.
+- 2026-12-01 03:09 Deferred the feedback screen to a later round to keep one screen per prompt.
+- 2026-12-01 03:09 Chose the leaving screen first because it is the next listed item and the handover says it lacks shape checks.
+- 2026-12-01 03:09 Round 760 stays a full checkpoint with no edits, as scheduled.

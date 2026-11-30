@@ -20,6 +20,7 @@ import { Text } from '@/components/primitives/Text';
 import { api, type RetentionSummary } from '@/lib/api';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import { useApi } from '@/lib/data/gymSchedule';
+import { isNumber, withFields } from '@/lib/data/gymShapes';
 import { color, space } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
 
@@ -31,6 +32,12 @@ const LEAVING_REASONS = [
   'not_working',
   'other',
 ] as const;
+
+const isSummary = withFields({
+  meals_last_30_days: isNumber,
+  workouts_last_30_days: isNumber,
+  current_streak_days: isNumber,
+});
 
 function Usage({ summary }: { summary: RetentionSummary }) {
   const { t } = useTranslation();
@@ -55,7 +62,12 @@ function Usage({ summary }: { summary: RetentionSummary }) {
 
 export default function LeavingScreen() {
   const { t } = useTranslation();
-  const { data, loading, isError, refetch } = useApi<RetentionSummary | null>(() => api.retention.summary(), null);
+  const { data, loading, isError, refetch } = useApi<RetentionSummary | null>(
+    () => api.retention.summary(),
+    null,
+    [],
+    isSummary,
+  );
   const [reason, setReason] = useState('');
   const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent'>('idle');
 
