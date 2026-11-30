@@ -431,8 +431,8 @@ const warn = (label: string) => (e: unknown) => {
  * user's chosen weight, records a /correction when the name or weight changed
  * from the AI estimate (best-effort), then /confirm persists it and the row
  * flips to 'confirmed' (queueMealCreate swaps the server id onto the row).
- * All API calls are best-effort — the local row is updated regardless so the
- * app works with no backend.
+ * The row is updated before the answer, so the app works with no backend; only a
+ * refused confirm puts it back under review.
  */
 export function saveScannedItem(itemId: string): void {
   stopPoller(itemId); // ready by now, but never leave a poll running
@@ -488,8 +488,8 @@ export function saveScannedItem(itemId: string): void {
   recordFeatureUse('photo_scan');
   scanEntries.delete(itemId);
 
-  // Persist. Offline the confirm is queued; a refusal only warns (never clobbers
-  // the local row).
+  // Persist. Offline, or with an expired session, the confirm is queued; a refusal puts
+  // the row back under review.
   queueMealCreate(itemId, queueKey, SCAN_CONFIRM_PATH, {
     date: day,
     meal_type: slot,

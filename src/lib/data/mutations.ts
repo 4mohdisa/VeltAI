@@ -225,6 +225,11 @@ onRefused((m, replayed) => {
     sync(hydrateFoodLog(day));
     return;
   }
+  if (m.path === SCAN_CONFIRM_PATH) {
+    reviewAgain(m.idempotencyKey);
+    sync(hydrateFoodLog((m.body as ScanConfirmInput).date));
+    return;
+  }
   if (m.path !== GYM_SESSIONS_PATH || m.serverId) return;
   const { date } = m.body as GymSessionInput;
   gymSessionCreates.delete(m.idempotencyKey);
@@ -322,6 +327,19 @@ type FoodDelete = { id: string; day?: string };
 /** Ignores the idempotency key: the scan session is what keeps a replay to one row. */
 export const SCAN_CONFIRM_PATH = '/api/scan/confirm';
 
+/** The server refused the confirm a scan was saved with, so it is under review again, as
+ *  it is on screen. True when it was still there. */
+const reviewAgain = (queueKey: string): boolean => {
+  const item = Object.values(food().byDate)
+    .flatMap((meals) => meals.flatMap((m) => m.items))
+    .find((it) => it.queueKey === queueKey && it.status === 'confirmed');
+  if (!item) return false;
+  pendingMealCreates.delete(item.id);
+  // Its macros are for the weight it has now, so the next save must not scale them.
+  food().updateScannedItem(item.id, { status: 'ready', queueKey: undefined, estimatedWeightG: item.quantityG });
+  return true;
+};
+
 /**
  * Save a row already in the store, under the queue key it carries.
  *
@@ -330,18 +348,28 @@ export const SCAN_CONFIRM_PATH = '/api/scan/confirm';
  * proxy/restarting server, 429) would otherwise exist only in this session and be
  * gone at next launch. Queued it carries an Idempotency-Key, so the replay can
  * never produce a second row; onLanded swaps the server id onto the optimistic
- * row when it finally goes through. `onExpired` is runOrQueue's.
+ * row when it finally goes through. An expired session queues it too, and says so.
  */
 export const queueMealCreate = (
   id: string,
   queueKey: string,
   path: string,
   body: FoodLogInput | ScanConfirmInput,
-  onExpired?: () => void,
 ) =>
   registerMealCreate(
     id,
-    runOrQueue<CreatedMeal>(path, body, (row) => swapMealItemId(id, row), queueKey, onExpired),
+    runOrQueue<CreatedMeal>(
+      path,
+      body,
+      (row) => swapMealItemId(id, row),
+      queueKey,
+      () => showToast(sessionExpiredToast()),
+    ).catch((e: unknown) => {
+      if (path === SCAN_CONFIRM_PATH && reviewAgain(queueKey)) {
+        showToast({ message: i18n.t('preferences.food.saveFailed'), tone: 'error' });
+      }
+      throw e;
+    }),
   );
 
 export const logMeal = (
@@ -361,9 +389,7 @@ export const logMeal = (
   // (and emit scan_* analytics instead of food_logged).
   if (!pending) {
     track('food_logged', { method });
-    queueMealCreate(id, queueKey, FOOD_LOGS_PATH, logInputFromItem(slot, item, method, day), () =>
-      showToast(sessionExpiredToast()),
-    );
+    queueMealCreate(id, queueKey, FOOD_LOGS_PATH, logInputFromItem(slot, item, method, day));
   }
   return id;
 };

@@ -136,17 +136,25 @@ function parseApiError(status: number, error: unknown): ApiError {
 }
 
 // --- Auth seam ---------------------------------------------------------------
-// The ClerkBridge (src/lib/auth/ClerkBridge.tsx) registers all three when a
+// The ClerkBridge (src/lib/auth/ClerkBridge.tsx) registers all four when a
 // Clerk key is configured:
 //   setAuthTokenProvider(getToken)                 — attaches the bearer token
 //   setTokenRefreshHandler(getToken skipCache)     — one forced refresh on 401
 //   setUnauthorizedHandler(dispatch UNAUTHORIZED)  — machine sign-out path
+//   setTokenAccount(userId)                        — whose token that is
 // With no key (local dev auth mode) none are set: no Authorization header goes
 // out and a 401 simply throws.
 
 let tokenProvider: (() => Promise<string | null>) | null = null;
 let unauthorizedHandler: (() => void) | null = null;
 let tokenRefreshHandler: (() => Promise<string | null>) | null = null;
+let tokenAccount: string | null = null;
+
+/** The user the token provider answers for, or null. A request that outlives their
+ *  session is never sent again as the next one. */
+export function setTokenAccount(userId: string | null): void {
+  tokenAccount = userId;
+}
 
 export function setAuthTokenProvider(fn: () => Promise<string | null>): void {
   tokenProvider = fn;
@@ -237,6 +245,7 @@ async function request<T>(method: string, path: string, body?: unknown, extraHea
 }
 
 async function requestInner<T>(method: string, path: string, body?: unknown, extraHeaders?: Record<string, string>): Promise<{ data: T; status: number }> {
+  const sender = tokenAccount;
   const token = tokenProvider ? await withTokenDeadline(tokenProvider()) : null;
   // Retry ONLY idempotent GETs (network failure/timeout or 5xx), with backoff.
   // A write is never retried here: without server-side dedup a replayed POST is
@@ -255,15 +264,16 @@ async function requestInner<T>(method: string, path: string, body?: unknown, ext
 
     // 401 → ONE forced token refresh + retry; only a second 401 (or a failed
     // refresh) signs the user out (Phase 13 machine: expired → refresh → signOut).
-    if (res.status === 401 && tokenRefreshHandler) {
+    const rejected = () => res.status === 401 && tokenAccount === sender;
+    if (rejected() && tokenRefreshHandler) {
       // Bounded for the same reason as the initial token fetch above: a hung
       // refresh would strand the request past its deadline.
       const fresh = await withTokenDeadline(tokenRefreshHandler());
-      if (fresh) {
+      if (fresh && rejected()) {
         res = await issue(method, path, body, extraHeaders, fresh);
       }
     }
-    if (res.status === 401) unauthorizedHandler?.(); // machine sign-out path; still throws below
+    if (rejected()) unauthorizedHandler?.(); // machine sign-out path; still throws below
 
     if (res.status >= 500 && attempt < retries) {
       await sleep(RETRY_BASE_MS * 3 ** attempt);

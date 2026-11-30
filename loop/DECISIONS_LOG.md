@@ -14478,3 +14478,7 @@
 - 2026-12-01 01:03 Kept it to one round, so the at most one follow up rule is met and the loop moves on to the bug hunt from round 710.
 - 2026-12-01 01:03 Left ARCHITECTURE.md and the sign in or out test titles for KNOWN_ISSUES.md, because the last report put them outside the scope of a save fix.
 - 2026-12-01 01:03 Kept the 401 confirm drop in scan.ts and the hydrateFoodLog session check parked, as the notes list them as separate sign out items.
+- 2026-12-01 01:08 Round 709 closed: writes that fail after sign out are kept under the account that began them. A write that fails after another account signs in is dropped, following the round 705 rule. Recorded for Isa to confirm, not a question.
+- 2026-12-01 01:08 Round 710 uses the read code method and picks the bug the round 709 report recommended. It is small and in row 31.
+- 2026-12-01 01:08 Exit rule not met (0 of 10 clean rounds), so no stop. Jev's ask/stop split was advisory only.
+- 2026-12-01 01:08 Maestro random runs are deferred: the simulator is not needed for a code read round.

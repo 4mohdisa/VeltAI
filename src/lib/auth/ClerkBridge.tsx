@@ -15,7 +15,7 @@
 import { useEffect, useRef } from 'react';
 import { useAuth } from '@clerk/clerk-expo';
 
-import { setAuthTokenProvider, setTokenRefreshHandler, setUnauthorizedHandler } from '@/lib/api';
+import { setAuthTokenProvider, setTokenAccount, setTokenRefreshHandler, setUnauthorizedHandler } from '@/lib/api';
 import { onAuthUserChanged } from '@/lib/billing/purchases';
 import { restorePushToken } from '@/lib/notifications/pushToken';
 import { flush, setQueueAccount } from '@/lib/offline/queue';
@@ -54,6 +54,7 @@ export function ClerkBridge(): null {
     if (!isLoaded) return;
     const was = prevSignedIn.current;
     prevSignedIn.current = isSignedIn;
+    setTokenAccount(userId ?? null);
 
     if (isSignedIn) {
       consumeAppSignOut(); // a flag left by an earlier sign-out no longer applies
