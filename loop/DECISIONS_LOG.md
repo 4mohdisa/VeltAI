@@ -14885,3 +14885,7 @@
 - 2026-12-01 04:05 Legacy consent with no owner counts as not given, so the next launch asks again rather than assuming consent.
 - 2026-12-01 04:05 Callers are not edited this round to keep the change to one module group; their signatures stay the same.
 - 2026-12-01 04:05 Jev signal (run 82%) agrees with the choice; no reason to override.
+- 2026-12-01 04:09 Kept the follow-up checkpoint over Jev's item 11 pick: the consent change alters the stored shape that gates AI routes and was checked only on 7 suites, so the full Jest run comes first. This is the one allowed follow-up for that task under the speed override.
+- 2026-12-01 04:09 Item 11 for useWeeklyMacros and useHydration moves to round 803, after this checkpoint.
+- 2026-12-01 04:09 Full Jest and tsc are the checkpoint, not a closing check (grep, lint or console trace), so they do not count against the two-closing-check limit.
+- 2026-12-01 04:09 No new decision on design calls: the consent re-ask for existing users stays as the report describes (an unowned old value counts as not given).

@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 801)
+# Lume Loop Notes: Phase 4 (round 802)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
 Round 797 checkpoint green: tsc 0, Jest 427 suites, 3,654 tests.
+Round 801: consent.ts keyed to account done (22 tests, 7 suites run). Flagged: full Jest not run.
+Round 802: one follow-up for item 14 (full Jest, tsc, ESLint).
 Clean bug hunt rounds: 0 of 10.
-Prompt rule: one module group, or one screen or one component group per round, max 5 numbered steps. Name loop/phase4. Rejected prompt in round 800 asked for more than one screen or component.
-Round 800: aiBrain.ts done (92 tests green). Consent per device reported, not yet fixed.
-Round 801: item 14 consent.ts keyed to account (in progress; check report).
+Prompt rule: one module group, or one screen or one component group per round, max 8 numbered steps (speed override). Name loop/phase4.
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -22,6 +22,7 @@ Round 801: item 14 consent.ts keyed to account (in progress; check report).
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns.
 - Owner checks: real iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane mode return.
+- AI consent: existing users asked once more after the account keyed update (no owner on old value).
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -29,6 +30,7 @@ Round 801: item 14 consent.ts keyed to account (in progress; check report).
 - Onboarding: target optional; calorie floor 1500 (1200 female). 402 opens /onboarding/paywall.
 - Deletion: Clerk first, then rows; Clerk 404 counts as deleted.
 - AI consent gated on server. Live AI only in row 20, LUME_TEST_LIVE_AI=1, max 30 a day.
+- AI consent per account: record holds owner, choice, time, version. Old '1', missing or other owner = not given. Local dev mode owner 'local'.
 - Only src/lib/billing/purchases.ts imports RevenueCat. Trial only when store says eligible. No price text in Apple messages. Retention flag off.
 - No food, body or workout values in analytics. Analytics and notifications off by default.
 - Health null when not granted. Snapshots by hand, never -u. Rows 16-17: rollback is forward fix only.
@@ -39,7 +41,6 @@ Round 801: item 14 consent.ts keyed to account (in progress; check report).
 - Prompt is recorded when the chip shows. Host returns false only for a failed send.
 - Direct account switch (session.ts): stores empty for food, gym, user, settings; signed-out entries kept.
 - Account switch pattern: hooks clear data and error, set loading and read again. Done in energy.ts, energyRange.ts, gymRange.ts, gymSchedule.ts, aiBrain.ts. Next: useWeeklyMacros and useHydration (hooks.ts). No shared helper yet (needs Isa's approval).
-- AI consent per account: old device value with no owner counts as not given (round 801 in progress).
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - Jev signals: advisory only; not mentioned to Claude Code.
 
@@ -54,10 +55,10 @@ Round 801: item 14 consent.ts keyed to account (in progress; check report).
 8. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 9. Late session restore tried once; no network keeps app signed out until relaunch.
 10. Malformed 2xx reply to a saved send invites duplicate (chip and three forms).
-11. Mounted hooks keep old account data. Done: energy, energyRange, gymRange, gymSchedule, aiBrain. Next: useWeeklyMacros, useHydration (hooks.ts).
-12. Direct switch skips rest of resetAllStores: analytics, notification settings, reminders, feature use, scan pollers may carry over. Not tested for a normal path.
-13. Feedback and leaving screens: text or reason from A stays after direct switch. Only loaded data clears.
-14. AI consent per device, not per account (round 801, in progress).
+11. Mounted hooks keep old account data. Done: energy, energyRange, gymRange, gymSchedule, aiBrain. Next (round 803): useWeeklyMacros, useHydration (hooks.ts).
+12. Direct switch skips rest of resetAllStores: analytics, notification settings, reminders, feature use, scan pollers may carry over.
+13. Feedback and leaving screens: text or reason from A stays after direct switch.
+14. AI consent: keyed to account (round 801). Still open: food.tsx asks once on mount and keeps the answer; insights.tsx and privacy.tsx keep loaded answer; consent save failing after user left ends without error.
 15. useAIQuery 'unavailable' state stays after a switch until next question.
 16. Signing out changes session before Clerk ends it: a mounted card may read as the leaving user once.
 
@@ -71,4 +72,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 801: item 14 consent.ts keyed to account (check report). If green, round 802: item 11 hooks.ts (useWeeklyMacros, useHydration). If red, fix the first failing suite. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 802: item 14 follow-up. Full tsc and full Jest with --ci, fix only consent-caused failures. If green, round 803: item 11 hooks.ts (useWeeklyMacros, useHydration). If red outside consent, record BLOCKED and move to item 11. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
