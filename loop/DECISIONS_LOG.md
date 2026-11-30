@@ -14465,3 +14465,12 @@
 - 2026-12-01 00:58 Chose bug hunt round 1 over the on-the-wire follow-up because the notes put bug hunt first; the follow-up stays next and is scoped to one round.
 - 2026-12-01 00:58 Scoped the bug hunt to two files so the round stays small and readable.
 - 2026-12-01 00:58 Privacy wording and out-of-date test titles are parked to later rounds in Row 30 and Row 31 notes, not fixed in this round.
+- 2026-12-01 01:01 Chose the full checkpoint: shared queue and mutation code changed in round 707 and the suite has not run. It also meets the one follow-up rule for the flagged report.
+- 2026-12-01 01:01 Deferred the on the wire fix: it is larger, existing tests pin current behaviour, and it needs its own round after the checkpoint is green.
+- 2026-12-01 01:01 Round 707 is not counted as clean: it found five bugs, so the clean count stays at 0 of 10.
+- 2026-12-01 01:01 Jev suggested run (63%); agreed, since the checkpoint is the cheapest way to confirm the fixes.
+- 2026-12-01 01:02 Chose the round 708 checkpoint because the round 707 fixes changed shared code and the full Jest run is still due.
+- 2026-12-01 01:02 Jev suggested run (52%). Kept run. Jev's stop and ask shares are not enough to stop, since the exit rule is not met and every gate is not yet green.
+- 2026-12-01 01:02 Prompt kept to 5 numbered steps because the loop rejected the last prompt for having 8.
+- 2026-12-01 01:02 No follow up on round 707 beyond this checkpoint. The on the wire fix is planned as round 709, one round only.
+- 2026-12-01 01:02 Notes rewritten under 600 words. Full parked list stays in KNOWN_ISSUES.md.
