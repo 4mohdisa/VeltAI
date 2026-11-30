@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 740, prompt rewritten)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop script limit), one task, state branch rule, end with report format.
+# Lume Loop Notes: Phase 4 (round 741)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, one task, state branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Checkpoints passed: 738. Round 740: checkpoint prompt rejected (8 steps), rewritten to 5, rerunning. Next checkpoint: 745.
+Clean bug hunt rounds: 0 of 10. Checkpoints passed: 738, 740 (rerun). Next checkpoint: 745.
 Offline launch (row 31): reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache approval. launchOffline.render.test.tsx holds it as test.failing.
 
 ## Blocked on Isa (do not retry)
@@ -28,27 +28,27 @@ Offline launch (row 31): reproduced, not fixed. Needs _layout.tsx and Isa's Cler
 
 ## Open work (row 31), in order
 1. Offline launch: waits for Clerk cache answer. If approved: add cache, test reconnect, sign out clearing, offline wait, failed Keychain read.
-2. DONE: 736 notification settings after failed read; 737 daily.ts reminders after failed read; 738 checkpoint; 739 launch Keychain read over 1 s starts signed out, token kept (launchRead.ts, tokenCache.ts).
-3. Round 740: checkpoint rerun (tsc and full Jest), rewritten prompt.
-4. NEXT (741): 2c. Settings change during a running daily run joins it; reminders may not reflect it until a later day (daily.ts).
-5. 2d. Sign out after settings read but before scheduling can schedule default reminders and save day key (daily.ts).
-6. Edit answered by unreadable 2xx or late 5xx not queued; next edit can conflict.
-7. After 429 or 5xx drops a first edit, value stays on screen until refresh.
-8. Replay before food on screen, answer lost: next edit can conflict.
-9. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Wrong but right-type saved value accepted.
-10. Server rejecting a token Clerk accepts never ends session (401). Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
-11. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
-12. Analytics buffer overwritten after failed read.
-13. Failed Keychain delete at sign out ignored; notification settings (incl. promo opt in) could reach next account.
-14. Memory-only saves lost if Keychain unreadable until app closes. Taking back a save while queue unread can return.
-15. Onboarding restart at Welcome after failed read.
-16. Owner check: real Clerk sign in, revoked session, return after 30 min airplane mode.
-17. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
+2. DONE: 736 notification settings after failed read; 737 daily.ts reminders after failed read; 738 checkpoint; 739 launch Keychain read over 1 s; 740 checkpoint rerun (tsc 0, Jest 417 suites, 3,142 tests).
+3. NEXT (741): item 4 (2c). Settings change during a running daily run joins it; reminders may not reflect it until a later day (daily.ts). Use shared mock src/__tests__/mocks/timeZoneEnvironment.js.
+4. 2d. Sign out after settings read but before scheduling can schedule default reminders and save day key (daily.ts).
+5. Edit answered by unreadable 2xx or late 5xx not queued; next edit can conflict.
+6. After 429 or 5xx drops a first edit, value stays on screen until refresh.
+7. Replay before food on screen, answer lost: next edit can conflict.
+8. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Wrong but right-type saved value accepted.
+9. Server rejecting a token Clerk accepts never ends session (401). Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
+10. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
+11. Analytics buffer overwritten after failed read.
+12. Failed Keychain delete at sign out ignored; notification settings (incl. promo opt in) could reach next account.
+13. Memory-only saves lost if Keychain unreadable until app closes. Taking back a save while queue unread can return.
+14. Onboarding restart at Welcome after failed read.
+15. Owner check: real Clerk sign in, revoked session, return after 30 min airplane mode.
+16. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
+17. Late session restore tried once; no network keeps app signed out until relaunch. Signing in by hand after slow token read untested.
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 Row 31 needs one line per fix in PHASE4_ROWS.md.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. continueAfterAuth in signup.tsx has no late 401 check. Scan confirm: Save all opens rating prompt before confirm answered. Queue: add counted twice until replay; pipeline timeout where server took scan; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g. Discard: corrected_count includes discards (protected test). Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 3 migrations; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap.
+Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. continueAfterAuth in signup.tsx has no late 401 check. Scan confirm: Save all opens rating prompt before confirm answered. Queue: add counted twice until replay; pipeline timeout where server took scan; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g. Discard: corrected_count includes discards (protected test). Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 3 migrations; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap. Correction 737: daily.failedRead.test.ts mocks Adelaide inline, not the shared mock (fixed in 741 if no logic change).
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -68,7 +68,7 @@ Sign out: workout after another sign in counts under that account (queue.ts). Pl
 - Launch links go to the gate first and may drop the screen they name. Links to a running app keep their screen.
 - Self 409: fetch row; if it matches a recorded try, adopt and resend once; else real conflict.
 - Flag rule: one follow up per flagged task; never two closing-check rounds in a row. A report showing tsc and Jest passed closes the flag.
-- Checkpoints: 720, 726, 729, 731, 734, 735, 738 passed; 740 rerun; next 745.
+- Checkpoints: 720, 726, 729, 731, 734, 735, 738, 740 passed; next 745.
 - Offline launch Clerk cache parked until Isa approves.
 - Jev ask and stop suggestions not taken: exit rule not met, and Isa forbids ask.
 - React Compiler on in Jest for app source only.
@@ -80,4 +80,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 740: checkpoint (tsc and full Jest), rewritten to 5 steps. Round 741: item 4 (2c), then 2d, then items 6 onward. Bug hunt rounds start after row 31 items are done.
+Round 741: item 4 (2c), daily.ts. Round 742: item 5 (2d). Then items 5 onward. Checkpoint 745 (tsc and full Jest). Bug hunt rounds start after row 31 items are done.

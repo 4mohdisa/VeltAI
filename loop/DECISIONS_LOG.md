@@ -14609,3 +14609,8 @@
 - 2026-12-01 02:29 Kept round 740 as a gate only checkpoint, since the last report was a feature fix and no closing check ran twice in a row for one task.
 - 2026-12-01 02:29 Kept the next checkpoint at 745 and the row 31 order unchanged.
 - 2026-12-01 02:29 Kept all owner checks and blocked items parked; none needed a new decision from Isa.
+- 2026-12-01 02:30 Round 740 flag closed: the report showed tsc and full Jest passed, so the one follow up rule is satisfied and no further closing check is due.
+- 2026-12-01 02:30 Chose item 4 (2c) first, as ordered in the notes, over items 5 and 6.
+- 2026-12-01 02:30 Kept the prompt to one task with 5 steps, under the limit.
+- 2026-12-01 02:30 Asked the round to switch the Adelaide mock in daily.failedRead.test.ts to the shared mock only if no logic changes, to fix the round 737 correction.
+- 2026-12-01 02:30 Jev suggested ask 6 percent. Not taken: Isa forbids questions, and the exit rule is not met.

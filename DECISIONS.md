@@ -1248,3 +1248,4 @@ No code changed for this decision.
 - Round 727: edit-then-409 design written in OFFLINE_EDIT_409_DESIGN.md; build in round 728.
 - Round 728: `queueFaultProperties.test.ts` excused every edit that met a 409 after a lost answer. It now excuses only one whose row was changed elsewhere, because the app recognises its own lost try and the edit must land.
 - Round 730: `readItem` (`secureStore.ts`) rejects when the Keychain read failed, and `getItem` still answers null for both, because only a caller that writes back over what it read needs the difference. Unread data is never written over, except by a deliberate clear (sign-out, account deletion).
+- Round 741: `daily.failedRead.test.ts` takes its Adelaide zone from the shared `timeZoneEnvironment.js` instead of a mocked `deviceTimeZone`; no assertion changed.

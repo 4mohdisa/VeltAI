@@ -39,37 +39,47 @@ export async function ensureDailySchedule(input: DailyScheduleInput): Promise<st
 }
 
 let running: Promise<void> | null = null;
+// Asked to reschedule, and no run has started since.
+let isChanged = false;
 
-/** Loads the saved settings and day key, then runs ensureDailySchedule. The day
- *  key is saved only after a successful run, so a failed schedule, or settings that
- *  could not be read, retries on the next call. Overlapping calls share one run. Never throws. */
+/** Loads the saved settings and day key, then runs ensureDailySchedule. The day key
+ *  is saved only when no change came meanwhile. */
+async function runOnce(): Promise<void> {
+  if (isChanged) {
+    isChanged = false;
+    await deleteItem(STORAGE_KEYS.notificationDayKey);
+  }
+  if (!(await hydrateNotificationSettings())) return;
+  const timeZone = notificationTimeZone();
+  // A failed read (offline, signed out) falls back to the default meal times.
+  const logs = await fetchWeekLogs().then((days) => days.flat(), () => []);
+  const key = await ensureDailySchedule({
+    now: new Date(),
+    timeZone,
+    settings: useSettingsStore.getState().notifications,
+    mealLogTimes: localMealTimes(logs, timeZone),
+    lastDayKey: await getItem(STORAGE_KEYS.notificationDayKey),
+  });
+  if (!isChanged) await setItem(STORAGE_KEYS.notificationDayKey, key);
+}
+
+/** Runs once, and again for a change made during a run. The day key is saved only after
+ *  a successful run, so a failed schedule, or settings that could not be read, retries on
+ *  the next call. Overlapping calls share one run. Never throws. */
 export function runDailySchedule(): Promise<void> {
   running ??= (async () => {
-    if (!(await hydrateNotificationSettings())) return;
-    const timeZone = notificationTimeZone();
-    // A failed read (offline, signed out) falls back to the default meal times.
-    const logs = await fetchWeekLogs().then((days) => days.flat(), () => []);
-    const key = await ensureDailySchedule({
-      now: new Date(),
-      timeZone,
-      settings: useSettingsStore.getState().notifications,
-      mealLogTimes: localMealTimes(logs, timeZone),
-      lastDayKey: await getItem(STORAGE_KEYS.notificationDayKey),
-    });
-    await setItem(STORAGE_KEYS.notificationDayKey, key);
-  })()
-    .catch(() => undefined)
-    .finally(() => {
-      running = null;
-    });
+    do {
+      await runOnce().catch(() => undefined);
+    } while (isChanged);
+    running = null;
+  })();
   return running;
 }
 
-/** Reschedules today even if today already ran, e.g. after a settings change.
- *  ponytail: joins a run already in flight, which may predate the change; the next foreground catches up. */
-export async function rescheduleToday(): Promise<void> {
-  await deleteItem(STORAGE_KEYS.notificationDayKey);
-  await runDailySchedule();
+/** Reschedules today even if today already ran, e.g. after a settings change. */
+export function rescheduleToday(): Promise<void> {
+  isChanged = true;
+  return runDailySchedule();
 }
 
 /** Runs runDailySchedule now and each time the app becomes active. Returns the unsubscribe. */

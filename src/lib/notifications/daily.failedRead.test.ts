@@ -1,3 +1,7 @@
+/**
+ * @jest-environment ./src/__tests__/mocks/timeZoneEnvironment.js
+ * @jest-environment-options {"timeZone": "Australia/Adelaide"}
+ */
 // PHASE4_ROWS.md row 31: while the notification settings cannot be read, a daily run
 // schedules nothing and saves no day key, so the next foreground tries again. Fake
 // clock in Adelaide, mocked AppState, device.ts and food log read; the Keychain is a map.
@@ -44,7 +48,6 @@ jest.mock('./device', () => ({
   notificationPermission: jest.fn(),
   applySchedule: jest.fn(async () => undefined),
 }));
-jest.mock('@/lib/api', () => ({ deviceTimeZone: () => 'Australia/Adelaide' }));
 jest.mock('@/lib/data/hooks', () => ({ fetchWeekLogs: jest.fn(async () => []) }));
 
 const schedule = jest.mocked(applySchedule);
