@@ -209,6 +209,43 @@ describe('the reply to a thumb', () => {
   });
 });
 
+describe('after a malformed reply to a thumb', () => {
+  async function thumb(reply: unknown, beforeReply: () => Promise<unknown> = async () => undefined) {
+    let land: (reply: unknown) => void = () => undefined;
+    const post = jest.spyOn(api.feedback, 'post').mockReturnValueOnce(new Promise((r) => (land = r as typeof land)));
+    recordFeatureUse('photo_scan');
+    const tree = await render();
+    await press(tree, chip.thumbsUp);
+    await beforeReply();
+    land(reply);
+    await flush();
+    const toast = useToastStore.getState().current?.message;
+    act(() => useToastStore.getState().dismiss());
+    act(() => recordFeatureUse('photo_scan'));
+    await flush();
+    return { tree, post, toast };
+  }
+
+  test('in the same account: the same rating can be sent again', async () => {
+    const { tree, post, toast } = await thumb({});
+    expect(toast).toBe(en.feedback.rating.error);
+    post.mockResolvedValueOnce({ id: 'f1' });
+    await press(tree, chip.thumbsUp);
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
+    expect(useToastStore.getState().current?.message).toBe(en.feedback.rating.sent);
+  });
+
+  test.each<[string, unknown]>([
+    ['no id', {}],
+    ['a numeric id', { id: 1 }],
+  ])('with %s, after a sign out: dropped, and the chip can ask again', async (_label, reply) => {
+    const { tree, toast } = await thumb(reply, closeQueueSession);
+    expect(toast).toBeUndefined();
+    expect(asks(tree)).toBe(true);
+  });
+});
+
 describe('feature_rated', () => {
   const NOTE = 'My private note';
   // Everything analytics sends for a thumb, with the real analytics module over a mocked API.

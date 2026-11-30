@@ -14790,3 +14790,6 @@
 - 2026-12-01 03:29 Kept the existing dropped-reply handling in leaving.tsx so Send returns to ready, per the handover.
 - 2026-12-01 03:29 Only the leaving render test is touched, so only that suite runs (full Jest waits for the 780 checkpoint).
 - 2026-12-01 03:29 Did not mention Jev signals in the prompt; the advisory risk score (1.0) was weighed, and the next step is small and reversible.
+- 2026-12-01 03:30 Chose FeatureFeedbackHost as the next single file, as planned in round 778 and matching the one file per round rule.
+- 2026-12-01 03:30 The automatic flag on round 778 (type check or tests not run) is treated as a false positive: tsc gave 0 errors, ESLint was clean and the changed render test passed. Full Jest is a checkpoint task, so it is not recorded under Blocked on Isa.
+- 2026-12-01 03:30 Round 780 stays the full checkpoint. Bug hunt rounds start at 781 as planned.

@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { showToast, useToastStore } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { api } from '@/lib/api';
-import { isSaved, storeInSession } from '@/lib/data/session';
+import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { radius, shadow, space, zIndex } from '@/lib/design/tokens';
 import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
 import { useFeatureUse } from '@/lib/feedback/featureUse';
@@ -39,8 +39,8 @@ export function FeatureFeedbackHost({ bottom, menuOpen }: { bottom: number; menu
 
   const rate = async (feature: FeatureKey, rating: FeatureRating) => {
     try {
-      await storeInSession(api.feedback.post({ kind: 'feature_rating', feature, rating }), (reply) => {
-        if (!isSaved(reply)) throw new Error('unexpected answer');
+      const request = api.feedback.post({ kind: 'feature_rating', feature, rating });
+      await storeInSession(readInSession(request, isSaved), () => {
         track('feature_rated', { feature, rating });
         showToast({ message: t('feedback.rating.sent'), tone: 'success' });
       });
