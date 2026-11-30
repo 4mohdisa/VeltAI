@@ -41,6 +41,7 @@ import { formatDuration, formatNumber, formatRelativeDate } from '@/lib/formatti
 import { mean, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { weekOf } from '@/lib/data/foodDays';
 import { minutesByDate, sessionsOn, useGymRange } from '@/lib/data/gymRange';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import type { EnergyBalance } from '@/lib/types';
 import type { GymSession } from '@/lib/api';
 
@@ -63,8 +64,9 @@ function sessionSummary(sessions: GymSession[]): string {
 
 export default function TrainingDetailScreen(): JSX.Element {
   const { t } = useTranslation();
-  const { sessions, dates, loading, error, refetch } = useGymRange(RANGE_DAYS);
-  const energy = useEnergyRange();
+  const today = useLocalDay();
+  const { sessions, dates, loading, error, refetch } = useGymRange(RANGE_DAYS, today);
+  const energy = useEnergyRange(today);
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>

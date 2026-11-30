@@ -14396,3 +14396,11 @@
 - 2026-12-01 00:28 Jest 29.7.0 pin kept; no new dependency unless babel-plugin-react-compiler is missing, and then the app's version is matched.
 - 2026-12-01 00:28 Prompt kept to 5 steps, within the 8 step limit in override 5.
 - 2026-12-01 00:28 Row 31 stays PARTIAL until its exit rule (10 clean rounds with green gates) is met.
+- 2026-12-01 00:32 Chose the midnight follow-up over the full checkpoint: the last round already ran the full checkpoint, and the rule forbids two closing checks in a row.
+- 2026-12-01 00:32 Jev suggested run at 96%; agreed, because row 31 exit rule is not met.
+- 2026-12-01 00:32 Limited the round to three screens or hooks of one kind (midnight day fix), as allowed by override 5.
+- 2026-12-01 00:32 Full Jest deferred to the next round; this round runs changed and hook-importing tests only, to keep one closing check per round.
+- 2026-12-01 00:32 Rejected prompt rewritten: one screen (Training), 5 steps max, loop/phase4 branch rule added, per the loop note.
+- 2026-12-01 00:32 Midnight fix split into three single-screen rounds (Training, gym session, Today energy card), then the full Jest and tsc checkpoint, so each prompt stays small.
+- 2026-12-01 00:32 Checkpoint moves from round 698 to after the third midnight fix, since round 697 is re-run as this prompt.
+- 2026-12-01 00:32 Jev run 98% agreed on continuing; no stop or ask needed.

@@ -92,11 +92,11 @@ export type EnergyRange = {
   refetch: () => void;
 };
 
-/** 14 real days of energy balance: the current week plus the one before it. */
-export function useEnergyRange(): EnergyRange {
+/** 14 real days of energy balance up to `end`: its week plus the one before it. */
+export function useEnergyRange(end: string = todayISO()): EnergyRange {
   // Device-local calendar, same anchor useEnergyWeek uses — food writes are
-  // stamped with todayISO(), so the window has to ask for the same day.
-  const end = todayISO();
+  // stamped with todayISO(), so the window has to ask for the same day. A screen
+  // that stays open past midnight passes its day, as for useEnergyWeek.
   const [days, setDays] = useState<EnergyBalance[]>([]);
   const [loading, setLoading] = useState(true);
   const [isError, setIsError] = useState(false);
