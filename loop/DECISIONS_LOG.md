@@ -14429,3 +14429,11 @@
 - 2026-12-01 00:39 Kept TodayCard as the next task: Jev ranked it first (94%) and the last report names it as NEXT.
 - 2026-12-01 00:39 Did not run the full Jest suite this round; the checkpoint stays at round 702 as planned.
 - 2026-12-01 00:39 Kept the rule of one follow-up per flagged task; This week leftovers stay parked.
+- 2026-12-01 00:41 Chose the checkpoint (702) as the one follow up for the flagged round 701 task, per the 1 follow up rule. It is the stated NEXT in the report and the only check that closes the flag without a second implementation round.
+- 2026-12-01 00:41 Did not take the spotted gym today refetch or the energy read failure fix now: both are new work and the flagged task gets only one follow up. Both go to Parked under row 31 midnight.
+- 2026-12-01 00:41 Jev ranked the checkpoint first at 94% for the run action; kept it, matching the plan in notes.
+- 2026-12-01 00:41 The loop flag says partly done; kept row 31 PARTIAL because the exit rule is not met yet.
+- 2026-12-01 00:41 Rewrote the rejected round 702 prompt to 5 numbered steps; the loop limit (5) overrides the brief's 8 for this session.
+- 2026-12-01 00:41 Kept round 702 as checkpoint only (tsc and full Jest), per the notes' plan and the rule that full suites run on a checkpoint round.
+- 2026-12-01 00:41 Dropped the ESLint step from the rewrite: it would be a second closing check on the TodayCard task, which the rules forbid.
+- 2026-12-01 00:41 Property tests on queue logic move to round 703, one row step per round.
