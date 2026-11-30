@@ -1,7 +1,8 @@
 // Thinking of leaving (src/app/profile/leaving.tsx, Row 9). The summary comes
 // from api.retention.summary (mocked here): a skeleton while it loads, an error
 // with Try again for a failed or wrong-shaped answer, an empty state for a user with
-// nothing logged, and the three counts otherwise. A late answer is dropped. One reason at a time, Keep my plan goes back. Sending the
+// nothing logged, and the three counts otherwise. A late answer is dropped, and
+// an account's counts and reason go with its session. One reason at a time, Keep my plan goes back. Sending the
 // reason and Manage subscription are covered in leavingSendReason.render.test.tsx.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -145,6 +146,33 @@ test('an answer that comes later in the same account is shown', async () => {
   await answer(SUMMARY);
   expect(allText(tree)).toContain('1,234');
   expect(allText(tree)).not.toContain(en.errorState.title);
+});
+
+test.each<[string, () => Promise<void>]>([
+  ['a switch to B', () => setQueueAccount('user-b')],
+  [
+    'a sign-out, then a sign-in as B',
+    async () => {
+      await closeQueueSession();
+      await setQueueAccount(null);
+      await setQueueAccount('user-b');
+    },
+  ],
+])("after %s, A's reason and counts are gone, and B's are shown", async (_label, leave) => {
+  const tree = await render();
+  await tap(tree, L.reasons.too_expensive);
+  expect(checkedReasons(tree)).toEqual([L.reasons.too_expensive]);
+  expect(allText(tree)).toContain('1,234');
+
+  const answer = hold();
+  await act(leave);
+  expect(checkedReasons(tree)).toEqual([]);
+  expect(buttonWithTitle(tree, L.send)!.props.disabled).toBe(true);
+  expect(allText(tree)).not.toContain('1,234');
+
+  await answer({ ...SUMMARY, meals_last_30_days: 77 });
+  expect(allText(tree)).toContain('77');
+  expect(allText(tree)).not.toContain('1,234');
 });
 
 test('the reason survey allows one choice at a time', async () => {

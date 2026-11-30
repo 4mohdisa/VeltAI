@@ -142,6 +142,15 @@ test('a late reply in the same account thanks the user', async () => {
   expect(send(tree).props.loading).toBe(false);
 });
 
+const isPicked = (tree: Tree, label: string) =>
+  findAll(tree, (p) => p.accessibilityLabel === label && p.accessibilityRole === 'checkbox')[0].props.accessibilityState.checked;
+
+function expectFresh(tree: Tree) {
+  expect(isPicked(tree, L.reasons.other)).toBe(false);
+  expect(send(tree).props.disabled).toBe(true);
+  expect(send(tree).props.loading).toBe(false);
+}
+
 describe.each([
   ['sign out', closeQueueSession],
   ['switch of account', () => setQueueAccount('user-b')],
@@ -150,12 +159,20 @@ describe.each([
     ['a saved reason', () => ({ id: 'f1' })],
     ['a failure', () => Promise.reject(new Error('offline'))],
     ['a malformed reply', () => ({})],
-  ])('%s is dropped: no message, and Send is ready again', async (_kind, reply) => {
+  ])('%s is dropped: no message, and the survey starts afresh', async (_kind, reply) => {
     const land = await sendAndHold();
     await act(leave);
     const tree = await land(reply());
     expect(showToast).not.toHaveBeenCalled();
-    expect(send(tree).props.loading).toBe(false);
+    expectFresh(tree);
+  });
+
+  test('that came once the reason was sent: the next user can send one', async () => {
+    const tree = await (await sendAndHold())({ id: 'f1' });
+    await act(leave);
+    await settle();
+    expectFresh(tree);
+    await pick(tree, L.reasons.other);
     expect(send(tree).props.disabled).toBe(false);
   });
 });
@@ -171,9 +188,6 @@ test.each<[string, unknown]>([
   expect(send(tree).props.disabled).toBe(false);
   expect(send(tree).props.loading).toBe(false);
 });
-
-const isPicked = (tree: Tree, label: string) =>
-  findAll(tree, (p) => p.accessibilityLabel === label && p.accessibilityRole === 'checkbox')[0].props.accessibilityState.checked;
 
 test('after a malformed reply in the same account, the same reason can be sent again', async () => {
   const tree = await (await sendAndHold())({});
@@ -195,14 +209,12 @@ test.each<[string, unknown]>([
   ['text', 'f1'],
   ['null', null],
   ['no body', undefined],
-])('a malformed reply, %s, after a sign out is dropped: the reason is kept and Send is ready again', async (_label, reply) => {
+])('a malformed reply, %s, after a sign out is dropped, and the survey starts afresh', async (_label, reply) => {
   const land = await sendAndHold();
   await act(closeQueueSession);
   const tree = await land(reply);
   expect(showToast).not.toHaveBeenCalled();
-  expect(isPicked(tree, L.reasons.other)).toBe(true);
-  expect(send(tree).props.disabled).toBe(false);
-  expect(send(tree).props.loading).toBe(false);
+  expectFresh(tree);
 });
 
 test('Manage subscription opens Apple’s page, and says so when it cannot', async () => {

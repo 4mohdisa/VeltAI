@@ -15090,3 +15090,10 @@
 - 2026-12-01 05:20 Full Jest stays at the round 855 checkpoint; this round runs four files only.
 - 2026-12-01 05:20 Lost unsent feedback text after a session change is kept as designed (the old test pinned the opposite; changed under the clean code and switch rules). Not re-raised.
 - 2026-12-01 05:20 Duplicate feedback send after a session ends stays parked under the feedback dedup ruling from Isa.
+- 2026-12-01 05:21 Chose the leaving screen (Jev's pick) now that the feedback flagged task has had its one follow-up (round 847 gate green).
+- 2026-12-01 05:21 Kept the step count at 6 and one screen, the same kind as the feedback fix.
+- 2026-12-01 05:21 Asked Claude Code to reuse the existing session key helper so no account switch helper is duplicated (Isa has not approved a shared one).
+- 2026-12-01 05:21 Round 848 prompt rewritten to 5 numbered steps after the loop rejected the 6-step version; same task, same scope.
+- 2026-12-01 05:21 Kept the leaving screen as the pick (Jev agrees); bug 16 is next after this round passes.
+- 2026-12-01 05:21 Item 10 gap 2 stays blocked on Isa's queue.ts OK; not offered as a task.
+- 2026-12-01 05:21 Notes compressed to under 600 words; open items kept, finished work removed.

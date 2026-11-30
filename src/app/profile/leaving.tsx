@@ -3,7 +3,7 @@
 // one-choice reason survey sent through POST /api/feedback (the reason key only),
 // Keep my plan and Manage subscription. Nothing on this screen is sent to analytics.
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -24,6 +24,7 @@ import { isNumber, withFields } from '@/lib/data/gymShapes';
 import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { color, space } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 const LEAVING_REASONS = [
   'too_expensive',
@@ -61,7 +62,14 @@ function Usage({ summary }: { summary: RetentionSummary }) {
   );
 }
 
+// The reason chosen and sent belongs to the session it was chosen in: a new one starts
+// afresh, and a reply that comes after it counts for nothing.
 export default function LeavingScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <Leaving key={session} />;
+}
+
+function Leaving() {
   const { t } = useTranslation();
   const { data, loading, isError, refetch } = useApi<RetentionSummary | null>(
     () => api.retention.summary(),
@@ -77,11 +85,10 @@ export default function LeavingScreen() {
     setSendState('sending');
     try {
       const request = api.feedback.post({ category: 'account', message: `leaving_reason:${reason}` });
-      const isShown = await storeInSession(readInSession(request, isSaved), () => {
+      await storeInSession(readInSession(request, isSaved), () => {
         setSendState('sent');
         showToast({ message: t('subscription.leaving.sent'), tone: 'success' });
       });
-      if (!isShown) setSendState('idle');
     } catch {
       setSendState('idle');
       showToast({ message: t('subscription.leaving.sendFailed'), tone: 'error' });
