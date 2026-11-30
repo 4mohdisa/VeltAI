@@ -37,6 +37,7 @@ import { Text } from '@/components/primitives/Text';
 import { accent, categoryAccent, color, layout, radius, space } from '@/lib/design/tokens';
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
 import { burnOf, mean, netOf, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy, kcalToDisplay } from '@/lib/units';
 import type { EnergyBalance } from '@/lib/types';
@@ -62,7 +63,7 @@ const signed = (n: number) => `${n < 0 ? '-' : '+'}${formatNumber(Math.abs(n))}`
 
 export default function EnergyScreen(): JSX.Element {
   const { t } = useTranslation();
-  const { days, loading, isError, refetch } = useEnergyRange();
+  const { days, loading, isError, refetch } = useEnergyRange(useLocalDay());
   const latest = days.length > 0 ? days[days.length - 1] : null;
 
   return (

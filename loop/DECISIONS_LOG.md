@@ -14412,3 +14412,8 @@
 - 2026-12-01 00:34 Kept the gym session midnight fix as round 698, as the plan in the notes says. Energy follows at 699.
 - 2026-12-01 00:34 Did not pick the scan removal and sign out task: it is on Blocked on Isa and needs a design call.
 - 2026-12-01 00:34 Jev ran at 99% for run, so no change of pick.
+- 2026-12-01 00:36 Chose the Energy screen midnight fix because the plan order in the notes puts it next (round 699), and it is a core fix that does not depend on the blocked scan work.
+- 2026-12-01 00:36 Folded the missing Training row 31 note into step 5 of the same prompt, since it is one doc line and was flagged as missing in the last report.
+- 2026-12-01 00:36 Did not retry the scan removal then sign out task: it is under Blocked on Isa and needs a design call on queue and poller.
+- 2026-12-01 00:36 Jev run agreed (99% run). Kept the choice because the plan order and the Blocked list point to the same next step.
+- 2026-12-01 00:36 Ran the full Jest suite this round because useEnergyRange is a shared hook. Round 700 stays the separate checkpoint.
