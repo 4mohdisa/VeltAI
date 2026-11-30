@@ -222,3 +222,21 @@ test('a queued add that lands while the week is read counts once', async () => {
   });
   expect(await dayTotals(TODAY)).toEqual(PASTA);
 });
+
+test('a queued delete of a food from before the week changes nothing', async () => {
+  const before = addDays(TODAY, -7);
+  const [old] = await logged(serverRow(before, OATS), serverRow(TODAY, PASTA));
+  await offline(() => deleteFoodItem(old));
+  expect(pendingCount()).toBe(1);
+  expect((await fetchWeeklyMacros()).filter((d) => d.protein > 0)).toEqual([{ date: TODAY, ...PASTA }]);
+});
+
+test('a food deleted twice while offline is left out once', async () => {
+  const [pasta] = await logged(serverRow(TODAY, PASTA), serverRow(TODAY, OATS));
+  await offline(() => {
+    deleteFoodItem(pasta);
+    deleteFoodItem(pasta);
+  });
+  expect(pendingCount()).toBe(1);
+  expect(await dayTotals(TODAY)).toEqual(OATS);
+});

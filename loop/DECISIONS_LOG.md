@@ -14339,3 +14339,7 @@
 - 2026-11-30 07:40 Round 682 is a checkpoint (tsc and full Jest, no file changes) because the last report flagged the full suite after the mock change and no full run has happened since round 680.
 - 2026-11-30 07:40 The loop rejected the last prompt for having 8 steps (limit 5). This prompt has 5 numbered steps, which meets the loop limit and the brief's limit of 8.
 - 2026-11-30 07:40 Simulator and Go are not run this round: the task is one checkpoint only.
+- 2026-12-01 00:00 Round 682 checkpoint accepted as done: tsc 0 errors, full Jest 388 suites and 2,722 tests green, no file changes, matching the second run.
+- 2026-12-01 00:00 Scan removed before the pipeline answers parked under Blocked on Isa, per the loop note (same blocker twice). Not an Isa decision; revisit after row 31 item 7.
+- 2026-12-01 00:00 Next surface chosen: weekly totals reload and queued deletes (row 31 item 3), because it does not depend on the parked scan task.
+- 2026-12-01 00:00 Round 683 uses only the changed-file Jest run and tsc, not a full suite, under the speed override.

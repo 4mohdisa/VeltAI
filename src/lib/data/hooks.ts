@@ -5,7 +5,7 @@
 // a real `error`, so a screen can label that data as not current instead of
 // passing it off as fresh. Writes are imperative mutation functions (./mutations + ./scan)
 // that update the store optimistically and fire the API call in the background.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
 import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type Onboarding } from '@/lib/api';
 import { goalTypeOf } from '@/lib/goals/derive';
@@ -39,7 +39,7 @@ import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } fr
 import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
-import { loadQueue, queuedWrites, whenLanded } from '@/lib/offline/queue';
+import { loadQueue, pendingCount, queuedWrites, subscribe, whenLanded } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
 import {
@@ -444,13 +444,18 @@ export function fetchWeekLogs(dates: string[] = lastSevenDays()): Promise<FoodLo
   return Promise.all(dates.map((date) => api.foodLogs.list({ date })));
 }
 
-/** Each day's rows summed into that day's totals, with the adds, scan confirms, edits
- *  and deletes still waiting to be sent, and without scans still under review (countsInTotals). A day with
- *  no rows sums to zero rather than being omitted. Exported so it can be tested
- *  directly, the same way hydrateFoodLog/hydrateGym are. */
-export async function fetchWeeklyMacros(): Promise<WeeklyMacroDay[]> {
+type WeekRows = { dates: string[]; rowsByDay: FoodLog[][] };
+
+async function fetchWeekRows(): Promise<WeekRows> {
   const dates = lastSevenDays();
   const [rowsByDay] = await Promise.all([fetchWeekLogs(dates), loadQueue().then(showQueuedChanges)]);
+  return { dates, rowsByDay };
+}
+
+/** Each day's rows summed into that day's totals, with the adds, scan confirms, edits
+ *  and deletes still waiting to be sent, and without scans still under review
+ *  (countsInTotals). A day with no rows sums to zero rather than being omitted. */
+function weekTotals({ dates, rowsByDay }: WeekRows): WeeklyMacroDay[] {
   // Read after the fetch: one that landed meanwhile may be among the rows already.
   const queuedByDay = dates.map((date) => queuedCreates(date).map(logFromQueued));
   // A queued confirm stands in for its scan's row, which the server may have confirmed.
@@ -467,25 +472,46 @@ export async function fetchWeeklyMacros(): Promise<WeeklyMacroDay[]> {
   }));
 }
 
-/** The last 7 days' macro totals, oldest first. A failed fetch leaves whatever
- *  this already had (zeros on first load), same degrade-without-fabricating
- *  contract as useHydration's other callers. */
+/** Exported so it can be tested directly, the same way hydrateFoodLog/hydrateGym are. */
+export const fetchWeeklyMacros = (): Promise<WeeklyMacroDay[]> => fetchWeekRows().then(weekTotals);
+
+/** Changes when a food that counts toward the week is added, edited, saved or deleted. */
+const weekFoods = ({ byDate }: { byDate: Record<string, StoredMeal[]> }): string =>
+  lastSevenDays()
+    .flatMap((date) => byDate[date] ?? [])
+    .flatMap((m) => m.items.filter(countsInTotals))
+    .map((it) => [it.id, it.version, it.protein, it.carbs, it.fat, it.fibre].join())
+    .join(';');
+
+/** The last 7 days' macro totals, oldest first, read again when a food of the week or
+ *  the offline queue changes. A failed fetch leaves whatever this already had (zeros on
+ *  first load), same degrade-without-fabricating contract as useHydration's other
+ *  callers; after a change it shows that change over the rows last read. */
 export function useWeeklyMacros(): Async<WeeklyMacroDay[]> {
   const [data, setData] = useState<WeeklyMacroDay[]>(zeroWeek);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const [nonce, setNonce] = useState(0);
+  const lastRead = useRef<WeekRows | null>(null);
+  const foods = useFoodStore(weekFoods);
+  const queued = useSyncExternalStore(subscribe, pendingCount);
   const refetch = useCallback(() => {
+    lastRead.current = null;
     setIsLoading(true);
     setNonce((n) => n + 1);
   }, []);
 
   useEffect(() => {
     let alive = true;
-    fetchWeeklyMacros()
-      .then((days) => {
+    fetchWeekRows()
+      .catch((e: unknown) => {
+        if (lastRead.current) return lastRead.current;
+        throw e;
+      })
+      .then((rows) => {
         if (!alive) return;
-        setData(days);
+        lastRead.current = rows;
+        setData(weekTotals(rows));
         setError(null);
       })
       .catch((e: unknown) => {
@@ -498,7 +524,7 @@ export function useWeeklyMacros(): Async<WeeklyMacroDay[]> {
     return () => {
       alive = false;
     };
-  }, [nonce]);
+  }, [nonce, foods, queued]);
 
   return { data, isLoading, error, refetch };
 }
