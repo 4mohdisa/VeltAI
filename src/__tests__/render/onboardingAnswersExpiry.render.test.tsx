@@ -2,7 +2,8 @@
 // the real AppStateProvider and ClerkBridge. When a session cannot be refreshed,
 // or Clerk ends it on its own, the user goes to sign in with the session expired
 // message and the in-progress onboarding answers survive. A refresh that works
-// changes nothing, and a deliberate sign-out still clears them.
+// changes nothing, and a deliberate sign-out still clears them. They stay with the
+// account that gave them: another one signing in clears them (row 31).
 import { useEffect, type ReactElement } from 'react';
 import { router } from 'expo-router';
 
@@ -74,7 +75,7 @@ function expectAnswersKept() {
 }
 
 beforeEach(() => {
-  mockAuth.isSignedIn = true;
+  Object.assign(mockAuth, { isSignedIn: true, userId: 'user_test' });
   mockGetToken.mockReset().mockResolvedValue('token');
   mockSignOut.mockReset().mockImplementation(async () => {
     mockAuth.isSignedIn = false;
@@ -143,4 +144,38 @@ test('a deliberate sign-out still clears the answers, with no expired message', 
   expect(useOnboardingStore.getState().goal).toBeNull();
   expect(useOnboardingStore.getState().last_step).toBeNull();
   expect(showToast).not.toHaveBeenCalled();
+});
+
+async function clerkUser(tree: ReturnType<typeof renderScreen>, userId: string | null) {
+  Object.assign(mockAuth, { isSignedIn: userId !== null, userId });
+  act(() => tree.update(app()));
+  await settle();
+}
+
+test('answers given signed in are kept through an expired session for the same account', async () => {
+  const tree = renderScreen(app());
+  await settle();
+  await clerkUser(tree, null);
+  await clerkUser(tree, 'user_test');
+  expectAnswersKept();
+  expect(useOnboardingStore.getState().account).toBe('user_test');
+});
+
+test('another account signing in after an expired session clears them', async () => {
+  const tree = renderScreen(app());
+  await settle();
+  await clerkUser(tree, null);
+  expectAnswersKept();
+  await clerkUser(tree, 'user_other');
+  expect(useOnboardingStore.getState()).toMatchObject({ goal: null, age: null, last_step: null, account: 'user_other' });
+});
+
+test('answers given signed out bind to the account that signs in next', async () => {
+  Object.assign(mockAuth, { isSignedIn: false, userId: null });
+  const tree = renderScreen(app());
+  await settle();
+  expect(useOnboardingStore.getState().account).toBeNull();
+  await clerkUser(tree, 'user_test');
+  expectAnswersKept();
+  expect(useOnboardingStore.getState().account).toBe('user_test');
 });

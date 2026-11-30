@@ -1,6 +1,6 @@
 // Onboarding store + payload assembly. onboardingPayload is pure; the store is
 // zustand-backed and persists via the secure-store adapter (mocked in jest).
-import { useOnboardingStore, onboardingPayload } from '@/lib/stores/onboarding';
+import { claimOnboardingAnswers, useOnboardingStore, onboardingPayload } from '@/lib/stores/onboarding';
 import { secureStorage } from '@/lib/stores/secureStorage';
 import type { OnboardingSession } from '@/lib/types';
 
@@ -102,5 +102,62 @@ describe('onboarding store', () => {
     const raw = await secureStorage.getItem('lume.test');
     expect(raw).not.toBeNull();
     expect(JSON.parse(raw as string).goal).toBe('muscle');
+  });
+});
+
+describe('whose answers they are', () => {
+  const answers = () => {
+    const { goal, age, account } = useOnboardingStore.getState();
+    return { goal, age, account };
+  };
+  const answer = () => {
+    useOnboardingStore.getState().setGoal('lose');
+    useOnboardingStore.getState().setMeasurements({ age: 41 });
+  };
+  beforeEach(() => useOnboardingStore.getState().reset());
+
+  test('given signed out, they bind to the account that signs in next', () => {
+    answer();
+    expect(answers()).toEqual({ goal: 'lose', age: 41, account: null });
+    claimOnboardingAnswers('user_a');
+    expect(answers()).toEqual({ goal: 'lose', age: 41, account: 'user_a' });
+  });
+
+  test('given signed in, they are that account\'s, and stay when it signs in again', () => {
+    claimOnboardingAnswers('user_a');
+    answer();
+    claimOnboardingAnswers('user_a');
+    expect(answers()).toEqual({ goal: 'lose', age: 41, account: 'user_a' });
+  });
+
+  test('another account clears all of them, with the place and the completed flag', () => {
+    claimOnboardingAnswers('user_a');
+    answer();
+    useOnboardingStore.getState().setLastStep('/onboarding/paywall');
+    useOnboardingStore.getState().markCompleted();
+    claimOnboardingAnswers('user_b');
+    expect(answers()).toEqual({ goal: null, age: null, account: 'user_b' });
+    expect(useOnboardingStore.getState()).toMatchObject({ last_step: null, completed: false });
+  });
+
+  test('the account is stored with them, and a claim made before they are read back waits', async () => {
+    const stored = { state: { goal: 'lose', age: 41, account: 'user_a' }, version: 0 };
+    await secureStorage.setItem('lume.onboarding', JSON.stringify(stored));
+    const reading = useOnboardingStore.persist.rehydrate();
+    claimOnboardingAnswers('user_b');
+    await reading;
+    expect(answers()).toEqual({ goal: null, age: null, account: 'user_b' });
+    const kept = JSON.parse((await secureStorage.getItem('lume.onboarding')) as string);
+    expect(kept.state).toMatchObject({ goal: null, age: null, account: 'user_b' });
+  });
+
+  test('of claims made before they are read back, only the last counts', async () => {
+    const stored = { state: { goal: 'lose', age: 41, account: 'user_b' }, version: 0 };
+    await secureStorage.setItem('lume.onboarding', JSON.stringify(stored));
+    const reading = useOnboardingStore.persist.rehydrate();
+    claimOnboardingAnswers('user_a');
+    claimOnboardingAnswers('user_b');
+    await reading;
+    expect(answers()).toEqual({ goal: 'lose', age: 41, account: 'user_b' });
   });
 });

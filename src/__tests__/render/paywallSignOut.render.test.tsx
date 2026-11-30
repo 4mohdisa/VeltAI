@@ -17,13 +17,14 @@ import { navigate } from '@/lib/nav';
 import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import { getHasCompletedOnboarding } from '@/lib/storage/secureStore';
-import { useOnboardingStore } from '@/lib/stores/onboarding';
+import { claimOnboardingAnswers, useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, buttonWithTitle, renderScreen } from './helpers';
 
 jest.mock('@/lib/billing/purchases', () => ({
   isBillingEnabled: () => true,
   TRIAL_DAYS: 7,
 }));
+const mockPurchase = jest.fn();
 jest.mock('@/lib/purchases/revenuecat', () => ({
   getOfferings: () =>
     Promise.resolve([
@@ -34,7 +35,7 @@ jest.mock('@/lib/purchases/revenuecat', () => ({
         ],
       },
     ]),
-  purchasePackage: () => Promise.resolve({ kind: 'purchased' }),
+  purchasePackage: () => mockPurchase(),
   getEntitlementState: () => Promise.resolve('active'),
   restorePurchases: jest.fn(),
   isEntitledState: jest.requireActual('@/lib/purchases/revenuecat').isEntitledState,
@@ -55,7 +56,7 @@ jest.mock('@/lib/api', () => ({
   sleep: () => Promise.resolve(),
   api: {
     ...jest.requireActual('@/lib/api').api,
-    onboarding: { get: () => mockRecord(), post: () => mockPost() },
+    onboarding: { get: () => mockRecord(), post: (payload: unknown) => mockPost(payload) },
     subscription: { get: () => mockSubscription() },
   },
 }));
@@ -130,6 +131,7 @@ beforeEach(async () => {
   await resetAllStores();
   await __resetForTests();
   await setQueueAccount('user-a');
+  mockPurchase.mockReset().mockResolvedValue({ kind: 'purchased' });
   mockSubscription.mockReset().mockResolvedValue(ACTIVE);
   mockRecord.mockReset().mockResolvedValue({ completed: true });
   mockPost.mockReset().mockResolvedValue({});
@@ -224,5 +226,70 @@ describe.each([
       await subscribe();
       await expectDropped(leave, fail);
     });
+  });
+});
+
+describe('the onboarding answers on the device', () => {
+  const answersOf = (account: string | null) => {
+    answerOnboarding();
+    if (account) claimOnboardingAnswers(account);
+  };
+
+  test('of the signed in account are posted', async () => {
+    answersOf('user-a');
+    await subscribe();
+    expect(mockPost).toHaveBeenCalledWith(expect.objectContaining({ age: 41, weight: 91 }));
+    expect(navigate).toHaveBeenCalledWith('/onboarding/done');
+  });
+
+  test('given signed out are posted as the account that signed in next', async () => {
+    answersOf(null);
+    await subscribe();
+    expect(mockPost).toHaveBeenCalledWith(expect.objectContaining({ age: 41 }));
+    expect(useOnboardingStore.getState().account).toBe('user-a');
+  });
+
+  test('of another account are cleared, and nothing is posted', async () => {
+    mockRecord.mockResolvedValue({ completed: false });
+    answersOf('user-b');
+    await subscribe();
+    expect(mockPost).not.toHaveBeenCalled();
+    expect(useOnboardingStore.getState()).toMatchObject({ age: null, goal: null, completed: false, account: 'user-a' });
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  test('of another account, completed there, do not open the app on this one', async () => {
+    mockRecord.mockResolvedValue({ completed: false });
+    answersOf('user-b');
+    useOnboardingStore.getState().markCompleted();
+    await subscribe();
+    expect(mockPost).not.toHaveBeenCalled();
+    expect(await stored()).toMatchObject({ completed: false, completedFlag: false });
+  });
+
+  test('are not posted, or cleared, with nobody signed in', async () => {
+    answersOf('user-a');
+    await setQueueAccount(null);
+    await subscribe();
+    expect(mockPost).not.toHaveBeenCalled();
+    expect(useOnboardingStore.getState()).toMatchObject({ age: 41, account: 'user-a' });
+    expect(router.replace).toHaveBeenCalledWith('/onboarding/signup?mode=signin');
+  });
+
+  test.each([
+    ['purchase', mockPurchase, { kind: 'purchased' }],
+    ['subscription check', mockSubscription, ACTIVE],
+  ])('are not posted when another account signs in during the %s', async (_step, request, answer) => {
+    mockRecord.mockResolvedValue({ completed: false });
+    answersOf('user-a');
+    const resume = hold(request, answer);
+    await subscribe();
+    await act(async () => {
+      await resetAllStores({ keepOnboarding: true });
+      await setQueueAccount(null);
+      await setQueueAccount('user-b');
+    });
+    await resume();
+    expect(mockPost).not.toHaveBeenCalled();
   });
 });

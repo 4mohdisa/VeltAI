@@ -40,9 +40,10 @@ import {
   purchasePackage,
   restorePurchases,
 } from '@/lib/purchases/revenuecat';
+import { queueAccount } from '@/lib/offline/queue';
 import type { Offering, PurchasablePackage } from '@/lib/purchases/types';
 import { setHasCompletedOnboarding } from '@/lib/storage/secureStore';
-import { onboardingPayload, useOnboardingStore, validateOnboardingPayload } from '@/lib/stores/onboarding';
+import { claimOnboardingAnswers, onboardingPayload, useOnboardingStore, validateOnboardingPayload } from '@/lib/stores/onboarding';
 import { color, space } from '@/lib/design/tokens';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { useAppState } from '@/lib/auth/appState';
@@ -146,7 +147,14 @@ export default function PaywallScreen() {
 
   // Persist onboarding (unchanged from before) and enter the app.
   const completeOnboarding = async () => {
+    const account = queueAccount() ?? null;
+    if (account) claimOnboardingAnswers(account);
     const session = useOnboardingStore.getState();
+    // Nobody is signed in, and the answers are someone's: they wait for them.
+    if (session.account !== account) {
+      endExpiredSession();
+      return;
+    }
     // Check the contract BEFORE spending a request, so a missing answer is
     // named here rather than coming back as an opaque 400 (audit 2026-08-08).
     const problem = validateOnboardingPayload(session);

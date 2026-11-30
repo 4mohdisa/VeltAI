@@ -14499,3 +14499,8 @@
 - 2026-12-01 01:27 Round 715 picks the late 401 check: it is a cross account risk (could sign the new account out), it is small, and it reuses storeInSession's account check. Chosen over the 409 design for the same reason as rounds 713 and 714.
 - 2026-12-01 01:27 Round 714 paywall answer check accepted as done (18 new tests, tsc 0, full Jest 410 suites, 2,928 tests green).
 - 2026-12-01 01:27 Jev advised run (66%). Kept run. Exit rule not met, so no stop.
+- 2026-12-01 01:30 Chose the onboarding answers binding over appState late check: a wrong person receiving another person's answers is a privacy issue, higher than a late refresh that signs out.
+- 2026-12-01 01:30 Answers given signed out bind to the next account that signs in, because the account is not known until then.
+- 2026-12-01 01:30 Answers for a different account are cleared without posting, per the existing rule for unsent saves.
+- 2026-12-01 01:30 Round 715 late 401 fix accepted as built (tests pass, full Jest green).
+- 2026-12-01 01:30 Jev signals not provided this round; no override needed.

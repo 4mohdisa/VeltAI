@@ -11,6 +11,8 @@
 //   6. re-registers the push token once per signed-in session, after Clerk has
 //      loaded, so the POST carries a session and never meets a 401 at launch
 //   7. tells the offline queue whose writes it may send, and sends them at sign-in
+//   8. gives the onboarding answers on the device to the account that signs in, or
+//      clears another's
 // Clerk is the source of truth for identity; the machine derives app state.
 import { useEffect, useRef } from 'react';
 import { useAuth } from '@clerk/clerk-expo';
@@ -19,6 +21,7 @@ import { setAuthTokenProvider, setTokenAccount, setTokenRefreshHandler, setUnaut
 import { onAuthUserChanged } from '@/lib/billing/purchases';
 import { restorePushToken } from '@/lib/notifications/pushToken';
 import { flush, setQueueAccount } from '@/lib/offline/queue';
+import { claimOnboardingAnswers } from '@/lib/stores/onboarding';
 import { useAppState, configureAuthRuntime } from './appState';
 import { consumeAppSignOut, registerSignOutExecutor } from './signOutSeam';
 
@@ -60,6 +63,7 @@ export function ClerkBridge(): null {
       consumeAppSignOut(); // a flag left by an earlier sign-out no longer applies
       void onAuthUserChanged(userId ?? null);
       void setQueueAccount(userId ?? null).then(flush);
+      if (userId) claimOnboardingAnswers(userId);
       if (userId && pushTokenFor.current !== userId) {
         pushTokenFor.current = userId;
         void restorePushToken();

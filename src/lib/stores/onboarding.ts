@@ -1,7 +1,8 @@
 // Onboarding progress store — survives app restarts so a user who quits mid-flow
 // resumes where they left off. Persisted via expo-secure-store (see
 // ./secureStorage). The answers are cleared on sign-out (see
-// src/lib/auth/resetRegistry.ts), not on markCompleted.
+// src/lib/auth/resetRegistry.ts), not on markCompleted. An expired session keeps them
+// for the account they belong to (claimOnboardingAnswers).
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
@@ -42,6 +43,8 @@ type Measurements = {
 
 type OnboardingState = OnboardingSession & {
   completed: boolean;
+  /** The Clerk user the answers belong to; null until one signs in. */
+  account: string | null;
   /** Not sent in POST /api/onboarding; the backend has no field for it yet. */
   training_days: TrainingDays;
   height_unit: 'cm' | 'ftin' | null;
@@ -82,6 +85,7 @@ const EMPTY: Omit<OnboardingState, 'setLastStep' | 'setGoal' | 'setActivity' | '
   calorie_target: null,
   body_type: null,
   completed: false,
+  account: null,
   last_step: null,
   height_unit: null,
   weight_unit: null,
@@ -111,6 +115,25 @@ export const useOnboardingStore = create<OnboardingState>()(
     },
   ),
 );
+
+let claimant: string | null = null;
+
+function applyClaim(): void {
+  if (claimant === null) return;
+  const { account } = useOnboardingStore.getState();
+  const isOther = account !== null && account !== claimant;
+  useOnboardingStore.setState({ ...(isOther ? EMPTY : {}), account: claimant });
+  claimant = null;
+}
+// A claim made before the stored answers are read back waits for them.
+useOnboardingStore.persist.onFinishHydration(applyClaim);
+
+/** `userId` is signed in: answers given signed out become theirs, and those of another
+ *  account are cleared. */
+export function claimOnboardingAnswers(userId: string): void {
+  claimant = userId;
+  if (useOnboardingStore.persist.hasHydrated()) applyClaim();
+}
 
 /**
  * Client-side mirror of what POST /api/onboarding will accept, checked BEFORE
