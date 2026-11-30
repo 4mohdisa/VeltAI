@@ -14988,3 +14988,16 @@
 - 2026-12-01 04:50 Round 823 follow-up counted as closed (tsc 0, two consent suites green); no second closing check round.
 - 2026-12-01 04:50 Full Jest checkpoint deferred to the next checkpoint round, per the time box and speed rules.
 - 2026-12-01 04:50 Jev's advisory signals noted (run 87%, last task clean 90%); kept run action, not mentioned to Claude Code.
+- 2026-12-01 04:52 Item 10 (malformed 2xx): kept the resend, as Claude Code recommended. A 2xx with unreadable body may be a Wi-Fi login page, so dropping it would lose data (DECISIONS.md:1252). Reason: no Isa ruling available; the safe default is to keep the entry.
+- 2026-12-01 04:52 Item 10 gaps 1 to 3 (feedback dedup, gym exercise steps, scan confirm without session) parked. Gap 2 (gym exercise duplicates) goes next after the Brain card, because it duplicates workout data. Gap 1 needs a new migration and an Isa decision, so it stays parked.
+- 2026-12-01 04:52 Flag on round 824 (tests not run): round 824 changed no code and ran tsc plus 327 queue tests, so this round only runs the changed tests and tsc. This is the one follow-up for that flag. No second closing check in a row.
+- 2026-12-01 04:52 Chose Brain card over the other candidates: it was the planned next step and is a small, self-contained fix. Jev ranked run highest, so no second look needed.
+- 2026-12-01 04:52 Rewrote the rejected prompt to 5 numbered steps, the loop's limit, and kept the single checkpoint task from the loop note.
+- 2026-12-01 04:52 Round 826 is a checkpoint with no file changes, so PHASE4_ROWS.md is not touched this round.
+- 2026-12-01 04:52 Item 10 ruling stays on Blocked on Isa; feedback dedup needs a migration and his OK, so no code change for it here.
+- 2026-12-01 04:52 Brain card isError is next after the checkpoint, then gym exercise dedup, because gym steps duplicate workout data.
+- 2026-12-01 04:52 Rewrote the rejected round 826 prompt to name the loop/phase4 branch and the no-git, no-push rules, and to list protected files and the queue.ts ban.
+- 2026-12-01 04:52 Kept the round 826 checkpoint first, because the aiBrain teardown fix needs full run evidence before the next feature change.
+- 2026-12-01 04:52 Kept the Brain card isError task for round 827, since the item 10 ruling is still with Isa and the card task does not depend on it.
+- 2026-12-01 04:52 Item 10 stays open: the latest report's analysis is accepted, and the resend stays until Isa rules on the three gaps.
+- 2026-12-01 04:52 Compressed the notes to fit the 600 word limit. No item was dropped; repeated lines were merged.
