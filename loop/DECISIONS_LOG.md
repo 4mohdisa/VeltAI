@@ -15037,3 +15037,11 @@
 - 2026-12-01 05:00 No migration without Isa's OK: a unique index is parked as a Blocked item; the handler does the check in a transaction.
 - 2026-12-01 05:00 Marked the aiBrain.reads.test.ts teardown as fixed and removed it from open work, since the latest checkpoint report shows the worker exit warning gone.
 - 2026-12-01 05:00 Left the 18 act warnings and the item 10 ruling as parked and Blocked; no owner decision was assumed.
+- 2026-12-01 05:03 Chose the round 835 follow-up because the automatic flag allows one follow-up per task, and this is it. Scope is backend only, so no Jest run is needed.
+- 2026-12-01 05:03 Jev said ask (75%). Asking is not allowed under the brief, so I used its advisory view only as a reason to pick the smaller task.
+- 2026-12-01 05:03 Did not use the queue.ts edit: it needs Isa's OK and the notes say it is blocked. Item 10 gap 2 stays open for the app side.
+- 2026-12-01 05:03 Withdrawal rulings and the item 10 ruling stay on Blocked on Isa. Not treated as approved.
+- 2026-12-01 05:03 Rewrote the rejected prompt to 5 numbered steps (loop maximum), dropping the separate app-side queue.ts step and the withdrawal toast step.
+- 2026-12-01 05:03 Kept round 836 as the backend closing check; it is the single allowed follow-up for round 835, so the withdrawal toast moves to round 837.
+- 2026-12-01 05:03 Did not edit queue.ts: Isa has not given the OK, so the app-side step key stays open (Blocked on Isa).
+- 2026-12-01 05:03 Jev suggested ask at 69%, but Isa chose park-and-continue; no question sent. Jev is advisory only and not mentioned to Claude Code.
