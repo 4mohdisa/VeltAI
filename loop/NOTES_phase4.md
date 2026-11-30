@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 783)
+# Lume Loop Notes: Phase 4 (round 784)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Last full checkpoint: 780 (tsc 0; Jest 422 suites, 3,605 tests; Go 49 ok with race).
+Clean bug hunt rounds: 0 of 10. Last full checkpoint: 780 (tsc 0; Jest 422 suites, 3,605 tests; Go 49 ok with race). Round 784 is a checkpoint: full tsc and full Jest after the round 783 flag (no files changed). Reason it beats Jev's pick: the flag needs its one follow-up before new work.
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -35,7 +35,7 @@ Clean bug hunt rounds: 0 of 10. Last full checkpoint: 780 (tsc 0; Jest 422 suite
 11. Onboarding restarts at Welcome after failed read.
 12. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 13. Late session restore tried once; no network keeps app signed out until relaunch.
-(a) IN PROGRESS. Round 782 blocked: chip needs host change. Round 783: host rate returns Promise<boolean>, true on success (and on dropped late reply), false on failed send. Round 784: chip change (prop returns Promise<boolean>; stamps saved in ref when chip shows; release on false restores lastPromptAt and lastPromptByFeature if current stamp unchanged; tests with stateful mock). Follow-up for 781 flag used; no more follow-ups on (a).
+(a) IN PROGRESS. Round 783 done: host rate returns Promise<boolean> (true on success and dropped late reply, false on failed send). Round 784: checkpoint (see State). Next: step 2, chip change (prop returns Promise<boolean>; stamps saved in ref when chip shows; release on false restores lastPromptAt and lastPromptByFeature if current stamp unchanged; tests with stateful mock). Flag for 781 used; no more follow-ups on (a).
 (c) chip ignores false from saveFeedbackPromptState in FeatureRatingForm. After (a).
 (b) malformed reply to a saved send invites duplicate on the three forms. After (c).
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
@@ -74,5 +74,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 783: item (a) step 1, FeatureFeedbackHost.tsx rate returns boolean, plus its test. Round 784: item (a) step 2, FeatureFeedbackChip.tsx and feedbackChip.render.test.tsx. Round 785: item (c). Round 786: item (b). Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 784: checkpoint (full tsc and full Jest, no file changes). Round 785: item (a) step 2, FeatureFeedbackChip.tsx and feedbackChip.render.test.tsx. Round 786: item (c). Then (b). Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
 Spotted, not fixed: signed-out foreground schedules default reminders; Today energy card has no error state; brain profile card ignores isError; mounted screens keep loaded data after account switch; gymShapes.ts rename.

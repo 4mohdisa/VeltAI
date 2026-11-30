@@ -14809,3 +14809,6 @@
 - 2026-12-01 03:34 Split the 782 chip retry into two rounds, host first, because the 782 report says the change needs two components and the loop rejected a prompt covering two components. The host change alone still type checks, since a function returning a value can be passed where a void return is expected.
 - 2026-12-01 03:34 Kept the rule that a reply dropped after sign out or account switch is not a failed send.
 - 2026-12-01 03:34 Chip step (a)2 becomes round 783. This is the follow-up for the 781 flag; no further follow-up is allowed on it.
+- 2026-12-01 03:35 Chose the checkpoint over Jev's pick (item (a) step 2, 88%). The loop note makes this round a checkpoint because the last report was flagged as partly done (full tsc and Jest not run), so the flagged task gets its one follow-up here before any new work.
+- 2026-12-01 03:35 Full Jest was last run at round 780 and FeatureFeedbackHost changed since, so a full run is needed before step 2 touches the chip.
+- 2026-12-01 03:35 Checkpoint changes no files, so it cannot add a second partly done state.
