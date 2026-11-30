@@ -12,6 +12,7 @@ import { api } from '@/lib/api';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { recordFeatureUse, useFeatureUse } from '@/lib/feedback/featureUse';
 import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './render/helpers';
@@ -50,7 +51,9 @@ async function press(tree: ReturnType<typeof renderScreen>, label: string) {
 }
 
 let now: jest.SpyInstance;
-beforeEach(() => {
+beforeEach(async () => {
+  await __resetForTests();
+  await setQueueAccount('user-a');
   now = jest.spyOn(Date, 'now').mockReturnValue(NOW);
   path.mockReturnValue('/food');
   load.mockReset().mockResolvedValue(ready());
@@ -157,6 +160,53 @@ test.each([
   expect(post.mock.calls).toEqual([[{ kind: 'feature_rating', feature: 'photo_scan', rating: 'down' }]]);
   expect(useToastStore.getState().current?.message).toBe(message);
   expect(asks(tree)).toBe(false);
+});
+
+describe('the reply to a thumb', () => {
+  async function thumbAndHold() {
+    let land: (reply: unknown) => void = () => undefined;
+    jest.spyOn(api.feedback, 'post').mockReturnValue(new Promise((r) => (land = r as typeof land)));
+    const track = jest.spyOn(analytics, 'track');
+    recordFeatureUse('photo_scan');
+    await press(await render(), chip.thumbsUp);
+    return async (reply: unknown) => {
+      land(reply);
+      await flush();
+      return { toast: useToastStore.getState().current?.message, tracked: track.mock.calls.length };
+    };
+  }
+  const SAVED = { id: 'f1' };
+
+  test('late in the same account: says it was sent', async () => {
+    const land = await thumbAndHold();
+    await setQueueAccount('user-a');
+    expect(await land(SAVED)).toEqual({ toast: en.feedback.rating.sent, tracked: 1 });
+  });
+
+  describe.each([
+    ['sign out', closeQueueSession],
+    ['switch of account', () => setQueueAccount('user-b')],
+  ])('after a %s', (_label, leave) => {
+    test.each<[string, () => unknown]>([
+      ['a saved rating', () => SAVED],
+      ['a failure', () => Promise.reject(new Error('offline'))],
+      ['a wrong-shaped reply', () => ({})],
+    ])('%s is dropped: no toast, not counted', async (_kind, reply) => {
+      const land = await thumbAndHold();
+      await leave();
+      expect(await land(reply())).toEqual({ toast: undefined, tracked: 0 });
+    });
+  });
+
+  test.each<[string, unknown]>([
+    ['null', null],
+    ['a list', [SAVED]],
+    ['an empty object', {}],
+    ['an id that is a number', { id: 1 }],
+  ])('%s is a failed send, not a saved one', async (_label, reply) => {
+    const land = await thumbAndHold();
+    expect(await land(reply)).toEqual({ toast: en.feedback.rating.error, tracked: 0 });
+  });
 });
 
 describe('feature_rated', () => {
