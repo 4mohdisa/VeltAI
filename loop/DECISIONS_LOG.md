@@ -14913,3 +14913,7 @@
 - 2026-12-01 04:23 This is the one allowed follow-up for item 14 food.tsx. If it is flagged again, park the leftover and move to insights.tsx.
 - 2026-12-01 04:23 Simulator, Maestro and full Jest not run this round (row 23 and checkpoint rules).
 - 2026-12-01 04:23 PHASE4_ROWS.md notes for rounds 774 to 807 still missing: housekeeping, done in a later round.
+- 2026-12-01 04:25 The automatic flag on round 808 is the one follow-up for the ai-consent task. Its leftover (full Jest, phase14Regression and other consent-helper suites not run) is parked, not re-run, per the speed override.
+- 2026-12-01 04:25 Moved to insights.tsx (item 14) because the round 808 report recommended it and it is a feature step, not a closing check.
+- 2026-12-01 04:25 privacy.tsx withdrawal issue recorded as a separate open item for its own round.
+- 2026-12-01 04:25 Full Jest checkpoint deferred to after item 14 is done, so it covers the Food, insights and consent changes together.

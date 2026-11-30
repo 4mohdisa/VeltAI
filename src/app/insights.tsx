@@ -3,9 +3,9 @@
 // combined insights + anomalies feed (newest first). A failed read shows the
 // shared error state with Retry; an empty one, the not-enough-data /
 // no-insights state.
-import { useEffect, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
-import { router, type Href } from 'expo-router';
+import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -17,6 +17,7 @@ import { BrainProfileCard, InsightCard, AnomalyCard } from '@/components/ai';
 import { useInsights, useBrainProfile } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
 import { aiConsentHref, replace } from '@/lib/nav';
+import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { color, space, radius, categoryAccent } from '@/lib/design/tokens';
 import type { AIAnomaly, AIInsight } from '@/lib/types';
 
@@ -28,16 +29,35 @@ type FeedItem =
 // inner screen (whose hooks fetch on mount) renders only after AI consent.
 // Without it the consent screen replaces this one, so Decline returns to the
 // previous screen rather than to an empty insights screen, and Allow lands back
-// here through the consent screen's `from`.
+// here through the consent screen's `from`. Asked again when the account changes and on
+// every return to the screen, but only while it is in front: replace acts on the screen
+// that is, and a sign-out opens its own.
 export default function InsightsScreen() {
   const { t } = useTranslation();
   const [granted, setGranted] = useState(false);
-  useEffect(() => {
-    void hasAiConsent().then((ok) => {
-      if (ok) setGranted(true);
-      else replace(aiConsentHref('/insights'));
-    });
-  }, []);
+  const [isSignedOut, setIsSignedOut] = useState(false);
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [askedAs, setAskedAs] = useState(account);
+  if (askedAs !== account) {
+    setAskedAs(account);
+    setGranted(false);
+    setIsSignedOut(account === undefined);
+  }
+  useFocusEffect(
+    useCallback(() => {
+      if (isSignedOut) return;
+      let active = true;
+      void hasAiConsent().then((ok) => {
+        // Read here so the React Compiler makes a new effect, and a new ask, per account.
+        if (!active || queueAccount() !== account) return;
+        setGranted(ok);
+        if (!ok) replace(aiConsentHref('/insights'));
+      });
+      return () => {
+        active = false;
+      };
+    }, [account, isSignedOut]),
+  );
   if (!granted) {
     return (
       <Screen variant="floating" eyebrow={t('insights.eyebrow')} title={t('insights.title')} showBack scroll>
