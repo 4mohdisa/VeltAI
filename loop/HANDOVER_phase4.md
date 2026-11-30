@@ -1,51 +1,48 @@
-HANDOVER, loop/phase4, 30 Nov 2026 (after the scan discard fix)
+HANDOVER, loop/phase4, 1 Dec 2026 (after the round 683 checkpoint)
 
 ROWS
-36 of 39 BUILT at session start; no status changed since. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27. Row 28 is BUILT by time box.
+36 of 39 BUILT as handed over; no status changed since. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27. Row 28 is BUILT by time box.
 
 IN PROGRESS
 Nothing half done.
 
-DONE (Row 31)
-- Expired session: queued quick add and label scan show the sign in message; Food tab logs queue on a final 401.
-- Deleted food PATCH: 404, edit and row dropped.
-- Food create and scan confirm versions are stored.
-- Confirm replay patches edits; late scan answers ignored.
-- Edit sheet saves with the version it was opened with.
-- Offline edits and deletes of synced foods are queued.
-- Scan foods can be deleted (migration 20261201000002, lume_test_local only).
-- Scan discard deletes its server row once.
+DONE (Row 31, this session)
+- Scan removed before the pipeline answers: server row deleted once, never polled.
+- Swiped session scan (failed, analysing, confirm queued): row deleted once, poller stopped.
+- Direct scan whose row is removed: not run or not saved.
+- Sign out or expired session stops scan pollers.
+- Weekly macros: count queued adds, confirms, edits and deletes; skip unconfirmed scans; reload on change.
 
 CHECKS
-Last full Jest (round 660): 382 suites, 2,632 tests pass. Since then only related tests. Latest: tsc 0; 9 suites, 181 tests pass. Go race: tests/scan and tests/migrations pass, 0 skipped. Full Go and simulator not run.
+Full Jest 389 suites, 2,732 tests pass; tsc 0. Go not run this session. Simulator not run.
 
 FILES
-src/lib/data/{mutations,scan,foodStore,hooks}.ts; src/lib/offline/queue.ts; src/lib/auth/sessionExpiredToast.ts; src/__tests__/data/; src/__tests__/render/foodServerMock.ts; backend/internal/{food,scan}; backend/tests/{food,scan}; backend/MIGRATIONS.md.
+src/lib/data/{mutations,scan,scanPoller,hooks}.ts; src/lib/auth/resetRegistry.ts; src/lib/offline/queue.ts; src/__tests__/data/{scanDiscard,scanSwipe,scanDirectRemoved,scanSignOut,weeklyMacros,weeklyMacrosQueued}.test.ts; src/__tests__/render/weeklyMacrosReload.render.test.tsx.
 
 DECISIONS
-- Synced food edits and deletes queue only with no answer; a first 5xx does not (existing test for edits).
-- One queued edit per row, keyed by row id.
-- Queued deletes are independent: a 5xx does not block the queue.
-- deleteServerFood sends each id once.
-- Confirm overwrites the row and supersedes earlier edits.
-- Migration files have no BEGIN or COMMIT; migrate.sh wraps them.
+- All removals go through deleteFoodItem; deleteServerFood sends each id once.
+- A delete waits for a confirm in flight.
+- Direct scan removal sends no discard: no server row, no estimate seen.
+- Ready scans never count (countsInTotals).
+- Failed weekly reload reuses the last rows.
+- photoScan.render test now expects no save when the row is gone; PendingSyncBanner test mock widened.
 
 GOTCHAS
-Shell defaults to Node 24: use ~/.nvm/versions/node/v22.23.5/bin. Run greps in a bash script. LUME_TEST_DATABASE_URL is unset: set it to lume_test_local on 127.0.0.1. Migrations are in supabase/migrations. Use a new food id per test where saves are remembered.
+Use Node 22 (~/.nvm/versions/node/v22.23.5/bin). zsh does not split variables: use bash scripts. Narrow test runs twice missed failures: run full Jest after shared changes. A mutation check can pass because a catch hides the error. Launch with scan code loaded by appState not checked on a device.
 
 ISA
-Scan model listed to shut down 1 Dec. Apply 20261201000002 to hosted. Keep or clear unsent saves after an expired session: a failed refresh clears the queue, edits and deletes included. 403 vs 404.
+Scan model listed to shut down 1 Dec (not checked). Apply 20261201000002 to hosted Supabase; until then deleting a photo scan food fails there. Keep or clear unsent saves after an expired session. 403 vs 404.
 
-NOT FIXED (by reading unless noted)
-- Scan removed before the pipeline answers: row returns on refresh.
-- Swiping away a session's failed scan leaves its server row.
-- Weekly macros count queued deletes.
-- Sign in message shows even if the second refresh succeeds.
-- First 5xx edit dropped silently (tested).
-- Held conflict edit lost on restart.
-- Scan confirm: no version check; 401 not queued.
-- Sheet opened on an unversioned row is not pinned.
-Rest: KNOWN_ISSUES.md.
+NOT FIXED (by reading)
+- Scan removed, then sign out before its answer: delete goes out under the next session or its queue.
+- Late pipeline refusal after sign out shows a paywall or limit message.
+- App closed, or answer lost, after removal: row returns.
+- Lost reply add counts twice until replay.
+- First try add missing from week until it lands or queues.
+- Weekly reload makes 7 requests, sometimes 14.
+- Meal reminders ignore queued changes and unconfirmed scan status.
+- Swipe sends no discard signal; removed failed scan counted in analytics.
+- Older: KNOWN_ISSUES.md; held conflict edit lost on restart; scan confirm has no version check.
 
 NEXT
-Scan removed before the pipeline answers.
+Scan removed, then sign out before its answer.
