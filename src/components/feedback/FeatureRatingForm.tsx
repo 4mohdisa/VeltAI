@@ -13,6 +13,7 @@ import { SegmentedField } from '@/components/forms/SegmentedField';
 import { TextField } from '@/components/forms/TextField';
 import { track } from '@/lib/analytics';
 import { api, type FeedbackDeviceFields } from '@/lib/api';
+import { storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 import { FEATURE_KEYS, type FeatureKey, type FeatureRating } from '@/lib/feedback/features';
@@ -57,22 +58,23 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
     setSending(true);
     setFailed(false);
     try {
-      await api.feedback.post({
+      const request = api.feedback.post({
         kind: 'feature_rating',
         feature,
         rating,
         ...(trimmed ? { note: trimmed } : {}),
         ...deviceFields,
       });
-      track('feature_rated', { feature, rating });
+      if (!(await storeInSession(request, () => track('feature_rated', { feature, rating })))) return;
       const next = recordPrompt(prompts, feature, Date.now());
       setPrompts(next);
-      await saveFeedbackPromptState(next);
-      setFeature(null);
-      setRating('');
-      setNote('');
-      showToast({ message: t('feedback.rating.sent'), tone: 'success' });
-      onSent();
+      await storeInSession(saveFeedbackPromptState(next), () => {
+        setFeature(null);
+        setRating('');
+        setNote('');
+        showToast({ message: t('feedback.rating.sent'), tone: 'success' });
+        onSent();
+      });
     } catch {
       setFailed(true);
     } finally {

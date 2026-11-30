@@ -14717,3 +14717,11 @@
 - 2026-12-01 03:10 Chose the scheduled checkpoint: round 759 ran tsc and one changed test file but not full Jest, so this round covers the automatic flag for the leaving screen task.
 - 2026-12-01 03:10 This is the first closing check for the leaving screen task, so the one-follow-up flag rule is respected; the next round is an implementation round (feedback screen), not another check.
 - 2026-12-01 03:10 Full Jest and tsc are the gates the notes name for round 760; no feature edits this round.
+- 2026-12-01 03:11 Chose the feedback screen shape check because round 759 set the pattern and it is the smallest open item in row 31 item 5.
+- 2026-12-01 03:11 Brain profile isError and Today energy error state move to Parked: row 31 item 5 is far past its time box (round 761 of a soak row), so the remaining leftovers are parked rather than done.
+- 2026-12-01 03:11 Bug hunt starts after this round; the feedback check is the last row 31 item 5 task.
+- 2026-12-01 03:11 Rounds 756 to 760 remain unlogged in row 31 (no reconstruction).
+- 2026-12-01 03:12 Rewrote the rejected prompt to 5 numbered steps, because the loop script still enforces a maximum of 5 (the override allowed 8). Meets both limits.
+- 2026-12-01 03:12 Chose the feedback screen shape check because round 761 left it in progress and it follows the leaving screen pattern.
+- 2026-12-01 03:12 Kept the prompt to the same scope as round 761. Leftover row 31 items stay parked by time box.
+- 2026-12-01 03:12 No new strings in es or fr; en only per override 1.

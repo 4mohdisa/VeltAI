@@ -4,10 +4,12 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FeedbackScreen from '@/app/profile/feedback';
+import { useToastStore } from '@/components/display/toastStore';
 import * as analytics from '@/lib/analytics';
 import { FEATURE_KEYS } from '@/lib/feedback/features';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './helpers';
@@ -44,7 +46,10 @@ const { rating, features, mine } = en.feedback;
 const load = jest.mocked(loadFeedbackPromptState);
 const save = jest.mocked(saveFeedbackPromptState);
 
-beforeEach(() => {
+beforeEach(async () => {
+  await __resetForTests();
+  await setQueueAccount('user-a');
+  useToastStore.setState({ current: null });
   jest.spyOn(Date, 'now').mockReturnValue(NOW);
   mockPost.mockReset().mockResolvedValue({ id: 'fb_1' });
   mockList.mockReset().mockResolvedValue([]);
@@ -56,6 +61,11 @@ beforeEach(() => {
 afterEach(() => {
   jest.restoreAllMocks();
 });
+
+const LEAVING: [string, () => Promise<unknown>][] = [
+  ['sign out', closeQueueSession],
+  ['account switch', () => setQueueAccount('user-b')],
+];
 
 const flush = () => act(async () => new Promise((r) => setImmediate(r)));
 
@@ -211,6 +221,55 @@ describe('send', () => {
   });
 });
 
+describe.each(LEAVING)('a rating reply after a %s', (_label, leave) => {
+  async function rateAndLeave(reply: () => Promise<unknown>) {
+    let land: (v: unknown) => void = () => undefined;
+    mockPost.mockReturnValueOnce(new Promise((r) => (land = r)));
+    const track = jest.spyOn(analytics, 'track');
+    const tree = await render();
+    await pick(tree, features.goals);
+    await press(tree, rating.send, 'button');
+    await leave();
+    land(reply());
+    await flush();
+    expect(track).not.toHaveBeenCalled();
+    expect(useToastStore.getState().current).toBeNull();
+    expect(save).not.toHaveBeenCalled();
+    expect(mockList).toHaveBeenCalledTimes(1);
+    expect(findAll(tree, (p) => p.title === rating.send)[0].props.loading).toBe(false);
+    return allText(tree);
+  }
+
+  test('a saved rating: no toast, no event, no prompt record, no reload', async () => {
+    await rateAndLeave(() => Promise.resolve({ id: 'fb_1' }));
+  });
+
+  test('a failure: the same, and no error', async () => {
+    expect(await rateAndLeave(() => Promise.reject(new Error('offline')))).not.toContain(rating.error);
+  });
+
+  test('no toast or reload when it comes while the saved rating is recorded', async () => {
+    let recorded: (v: boolean) => void = () => undefined;
+    save.mockReturnValueOnce(new Promise((r) => (recorded = r)));
+    const tree = await render();
+    await pick(tree, features.goals);
+    await press(tree, rating.send, 'button');
+    expect(save).toHaveBeenCalledTimes(1);
+    await leave();
+    recorded(true);
+    await flush();
+    expect(useToastStore.getState().current).toBeNull();
+    expect(mockList).toHaveBeenCalledTimes(1);
+  });
+});
+
+test('a rating reply in the same account shows the sent toast', async () => {
+  const tree = await render();
+  await pick(tree, features.goals);
+  await press(tree, rating.send, 'button');
+  expect(useToastStore.getState().current).toMatchObject({ message: rating.sent, tone: 'success' });
+});
+
 describe('My feedback', () => {
   const loading = (tree: Tree) => findAll(tree, (p) => p.testID === 'my-feedback-loading').length > 0;
 
@@ -257,6 +316,73 @@ describe('My feedback', () => {
     expect(text).toContain(`future_thing · ${rating.down}`);
     expect(text).toContain('Add a widget');
     expect(text).not.toContain('leaving_reason');
+  });
+});
+
+describe('My feedback answers', () => {
+  const at = new Date(NOW).toISOString();
+  const MESSAGE = { id: '1', kind: 'message', category: 'idea', message: 'Add a widget', feature: null, rating: null, created_at: at };
+  const RATING = { id: '2', kind: 'feature_rating', category: null, message: null, feature: 'goals', rating: 'up', created_at: at };
+
+  const expectFailed = (tree: Tree) => {
+    const text = allText(tree);
+    expect(text).toContain(mine.error);
+    expect(text).not.toContain(mine.emptyTitle);
+    expect(text).not.toContain(MESSAGE.message);
+  };
+
+  test.each<[string, unknown]>([
+    ['null', null],
+    ['an object', { items: [MESSAGE] }],
+    ['an empty object', {}],
+    ['a null row', [MESSAGE, null]],
+    ['a text row', [MESSAGE, 'Add a widget']],
+    ['a row with no id', [{ ...MESSAGE, id: undefined }]],
+    ['a row with no date', [{ ...MESSAGE, created_at: undefined }]],
+    ['a row of an unknown kind', [MESSAGE, { ...MESSAGE, kind: 'survey' }]],
+    ['a message with no category', [{ ...MESSAGE, category: null }]],
+    ['a message with no text', [{ ...MESSAGE, message: null }]],
+    ['a rating with no feature', [{ ...RATING, feature: null }]],
+    ['a rating with no thumb', [{ ...RATING, rating: null }]],
+    ['a note that is an object', [{ ...RATING, message: {} }]],
+  ])('%s: an error, not the empty state', async (_label, answer) => {
+    mockList.mockResolvedValueOnce(answer);
+    expectFailed(await render());
+  });
+
+  async function renderHeld() {
+    let answer: (rows: unknown[]) => void = () => undefined;
+    mockList.mockReturnValueOnce(new Promise((r) => (answer = r)));
+    const tree = await render();
+    return {
+      tree,
+      answer: async (rows: unknown[]) => {
+        answer(rows);
+        await flush();
+      },
+    };
+  }
+
+  describe.each(LEAVING)('late, after a %s', (_label, leave) => {
+    test.each<[string, unknown[]]>([
+      ['rows', [MESSAGE]],
+      ['no rows', []],
+    ])('%s: dropped, as an error', async (_kind, rows) => {
+      const { tree, answer } = await renderHeld();
+      await leave();
+      await answer(rows);
+      expectFailed(tree);
+    });
+  });
+
+  test('late in the same account, as the server sends them: shown', async () => {
+    const { tree, answer } = await renderHeld();
+    await setQueueAccount('user-a');
+    await answer([MESSAGE, RATING]);
+    const text = allText(tree);
+    expect(text).toContain(MESSAGE.message);
+    expect(text).toContain(`${features.goals} · ${rating.up}`);
+    expect(text).not.toContain(mine.error);
   });
 });
 

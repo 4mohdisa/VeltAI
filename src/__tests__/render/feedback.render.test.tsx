@@ -3,10 +3,13 @@
 // device switch starts off, and the request body carries app_version and
 // device_model only when it is on. The feature rating and My feedback sections
 // (PHASE4_ROWS.md row 14a) are covered in feedbackRating.render.test.tsx.
+import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FeedbackScreen from '@/app/profile/feedback';
+import { useToastStore } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
+import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockPost = jest.fn();
@@ -26,7 +29,11 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 
-beforeEach(() => {
+beforeEach(async () => {
+  await __resetForTests();
+  await setQueueAccount('user-a');
+  useToastStore.setState({ current: null });
+  jest.mocked(router.back).mockClear();
   mockPost.mockReset().mockResolvedValue({ id: 'fb_1' });
 });
 
@@ -124,4 +131,56 @@ test('a failed send keeps the typed text', async () => {
   await fill(tree, 'The scan froze');
   await pressSend(tree);
   expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('The scan froze');
+});
+
+const LEAVING: [string, () => Promise<unknown>][] = [
+  ['sign out', closeQueueSession],
+  ['account switch', () => setQueueAccount('user-b')],
+];
+
+describe('the reply to a send', () => {
+  async function sendAndHold() {
+    let settleReply: { resolve: (v: unknown) => void; reject: (e: Error) => void } | undefined;
+    mockPost.mockReturnValueOnce(new Promise((resolve, reject) => (settleReply = { resolve, reject })));
+    const tree = await render();
+    await fill(tree, 'The scan froze');
+    await pressSend(tree);
+    const after = async (reply: () => void) => {
+      reply();
+      await act(async () => {
+        await new Promise((r) => setImmediate(r));
+      });
+    };
+    return {
+      tree,
+      accept: () => after(() => settleReply?.resolve({ id: 'fb_1' })),
+      refuse: () => after(() => settleReply?.reject(new Error('offline'))),
+    };
+  }
+  const toast = () => useToastStore.getState().current;
+
+  test('in the same account: the sent toast, and back', async () => {
+    const { accept } = await sendAndHold();
+    await accept();
+    expect(toast()).toMatchObject({ message: en.feedback.sent, tone: 'success' });
+    expect(router.back).toHaveBeenCalledTimes(1);
+  });
+
+  test('in the same account, a failure: the error toast, and no back', async () => {
+    const { refuse } = await sendAndHold();
+    await refuse();
+    expect(toast()).toMatchObject({ message: en.feedback.error, tone: 'error' });
+    expect(router.back).not.toHaveBeenCalled();
+  });
+
+  describe.each(LEAVING)('after a %s', (_label, leave) => {
+    test.each(['accept', 'refuse'] as const)('%s: no toast, no back, and no longer sending', async (reply) => {
+      const sent = await sendAndHold();
+      await leave();
+      await sent[reply]();
+      expect(toast()).toBeNull();
+      expect(router.back).not.toHaveBeenCalled();
+      expect(findAll(sent.tree, (p) => p.title === en.feedback.send)[0].props.loading).toBe(false);
+    });
+  });
 });

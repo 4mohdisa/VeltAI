@@ -18,11 +18,23 @@ import { TextField } from '@/components/forms/TextField';
 import { api, type FeedbackCategory, type FeedbackDeviceFields, type FeedbackItem } from '@/lib/api';
 import { VERSION_LABEL } from '@/lib/appVersion';
 import { useApi } from '@/lib/data/gymSchedule';
+import { isText, listOf, orNull, withFields } from '@/lib/data/gymShapes';
+import { storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 
 const MAX_FIELD = 64;
 const CATEGORIES: FeedbackCategory[] = ['bug', 'idea', 'account', 'other'];
+
+const isItem = withFields({ id: isText, created_at: isText });
+const isMessage = withFields({ kind: (v) => v === 'message', category: isText, message: isText });
+const isRating = withFields({
+  kind: (v) => v === 'feature_rating',
+  feature: isText,
+  rating: isText,
+  message: orNull(isText),
+});
+const isFeedbackItems = listOf((v) => isItem(v) && (isMessage(v) || isRating(v)));
 
 export default function FeedbackScreen() {
   const { t } = useTranslation();
@@ -31,7 +43,7 @@ export default function FeedbackScreen() {
   const [includeDevice, setIncludeDevice] = useState(false);
   const [sending, setSending] = useState(false);
 
-  const mine = useApi<FeedbackItem[]>(() => api.feedback.list(), []);
+  const mine = useApi<FeedbackItem[]>(() => api.feedback.list(), [], [], isFeedbackItems);
 
   const deviceFields: FeedbackDeviceFields = includeDevice
     ? {
@@ -46,9 +58,10 @@ export default function FeedbackScreen() {
     if (!canSend) return;
     setSending(true);
     try {
-      await api.feedback.post({ category, message: trimmed, ...deviceFields });
-      showToast({ message: t('feedback.sent'), tone: 'success' });
-      router.back();
+      await storeInSession(api.feedback.post({ category, message: trimmed, ...deviceFields }), () => {
+        showToast({ message: t('feedback.sent'), tone: 'success' });
+        router.back();
+      });
     } catch {
       showToast({ message: t('feedback.error'), tone: 'error' });
     } finally {
