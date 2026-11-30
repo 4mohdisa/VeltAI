@@ -14437,3 +14437,8 @@
 - 2026-12-01 00:41 Kept round 702 as checkpoint only (tsc and full Jest), per the notes' plan and the rule that full suites run on a checkpoint round.
 - 2026-12-01 00:41 Dropped the ESLint step from the rewrite: it would be a second closing check on the TodayCard task, which the rules forbid.
 - 2026-12-01 00:41 Property tests on queue logic move to round 703, one row step per round.
+- 2026-12-01 00:43 Round 703 picks row 31 step 2 (queue property tests), as the handover and notes list it next.
+- 2026-12-01 00:43 Property tests use a seeded generator inside the test file, no new dependency, to avoid touching package.json.
+- 2026-12-01 00:43 Parked queue bugs are not fixed in this row; failing cases go to KNOWN_ISSUES.md and the property is narrowed to invariants that hold.
+- 2026-12-01 00:43 No full Jest run this round; tsc plus queue related files only, per the testing rules. Full suite is due at the next checkpoint.
+- 2026-12-01 00:43 Jev suggested run (87%); the choice matches it.

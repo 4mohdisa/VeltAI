@@ -106,3 +106,4 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - The delete of a synced food made offline is now queued and hidden until it is sent; where the photo scan migration above is not applied, the server's delete of a photo scan food fails, so it stays queued and hidden while the server still counts it.
 - Gym sessions and recipes have no version check.
 - A save already on the wire when the food is deleted still lands (src/lib/offline/queue.ts).
+- Signing out, or an expired session that cannot be refreshed, drops every unsent change, so they are gone when the same account signs in again (resetAllStores in src/lib/auth/resetRegistry.ts). The sign out is deliberate and pinned by resetRegistry.test.ts; queueProperties.test.ts checks only that none is sent afterwards.
