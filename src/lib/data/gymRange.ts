@@ -6,11 +6,12 @@
 //
 // Failure posture matches ./energy.ts: loading starts true, clears in .finally,
 // a failure yields an empty list and never throws.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
 import i18n from '@/lib/i18n';
 import { dateLocale, formatHoursMinutes } from '@/lib/formatting';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { todayISO } from './mappers';
 import { lastNDates } from './energyRange';
 import { fromIso, monthGrid } from './foodDays';
@@ -87,6 +88,16 @@ export function useGymRange(days: number, end: string = todayISO()): GymRange {
   const [nonce, setNonce] = useState(0);
   const from = dates[0];
 
+  // The last account's sessions go in the render that sees the change, as for useEnergyRange.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    setSessions([]);
+    setLoading(true);
+    setError(false);
+  }
+
   useEffect(() => {
     let active = true;
     readInSession(api.gym.listSessions({ from, to: end }), isGymSessions)
@@ -106,7 +117,7 @@ export function useGymRange(days: number, end: string = todayISO()): GymRange {
     return () => {
       active = false;
     };
-  }, [from, end, nonce]);
+  }, [from, end, nonce, session]);
 
   const refetch = useCallback(() => {
     setLoading(true);
@@ -256,10 +267,12 @@ export function useGymMonth(month: string): GymMonth {
   const last = days[days.length - 1];
   const to = last < today ? last : today;
   const [nonce, setNonce] = useState(0);
-  const key = `${from}|${to}|${nonce}`;
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const key = `${from}|${to}|${nonce}|${session}`;
   // The result carries the key it answers, so a month's loading state is
   // derived rather than set inside the effect, and a late answer for the month
-  // the user already paged away from can never paint over the current one.
+  // the user already paged away from, or for the last account, can never paint
+  // over the current one.
   const [result, setResult] = useState<{ key: string; sessions: GymSession[]; error: boolean } | null>(null);
 
   useEffect(() => {

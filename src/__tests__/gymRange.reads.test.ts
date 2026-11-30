@@ -25,6 +25,8 @@ const SESSION = {
   exercises: [{ name: 'Bench press' }],
 };
 
+const READING_AGAIN = { sessions: [], loading: true, error: false };
+
 const settle = () => TestRenderer.act(async () => void (await new Promise((r) => setImmediate(r))));
 
 beforeEach(async () => {
@@ -50,15 +52,32 @@ describe.each([
     };
   }
 
-  test.each([
+  describe.each([
     ['sign out', closeQueueSession],
     ['account switch', () => setQueueAccount('user-b')],
-  ])('drops a read answered after a %s', async (_label, leave) => {
-    const { hook, answer } = await mountHeld();
-    await leave();
-    await answer([SESSION]);
-    expect(hook.latest()).toMatchObject({ sessions: [], loading: false, error: true });
-    hook.unmount();
+  ])('after a %s', (_label, leave) => {
+    /** The read that follows gets no answer. */
+    const leaveHeld = () => {
+      mockListSessions.mockReturnValueOnce(new Promise(() => undefined));
+      return TestRenderer.act(leave);
+    };
+
+    test('drops a late answer and reads again', async () => {
+      const { hook, answer } = await mountHeld();
+      await leaveHeld();
+      await answer([SESSION]);
+      expect(hook.latest()).toMatchObject(READING_AGAIN);
+      hook.unmount();
+    });
+
+    test('leaves no error shown before it', async () => {
+      mockListSessions.mockRejectedValueOnce(new Error('network request failed'));
+      const hook = await mountHook(useSessions, undefined);
+      expect(hook.latest()).toMatchObject({ sessions: [], loading: false, error: true });
+      await leaveHeld();
+      expect(hook.latest()).toMatchObject(READING_AGAIN);
+      hook.unmount();
+    });
   });
 
   test('shows a read answered in the same account', async () => {

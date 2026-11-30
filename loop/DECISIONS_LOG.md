@@ -14856,3 +14856,7 @@
 - 2026-12-01 03:49 Round 793 flag handled as the one allowed follow-up for energy.ts. Not a second closing check round for the same task.
 - 2026-12-01 03:49 Step 5 adds the missing PHASE4_ROWS.md notes for round 793 and 794 (the earlier gap from rounds 774 to 792 is still open in KNOWN_ISSUES.md and is not fixed here).
 - 2026-12-01 03:49 Jev's signal confirms this pick, so no second look was needed.
+- 2026-12-01 03:52 Energy switch follow-up was flagged for the second time in a row. Per the brief, parked the energy full-suite check under Parked and moved on to the next surface that does not depend on it.
+- 2026-12-01 03:52 Chose gymRange.ts (item 11, next in order) over gymSchedule.ts and the Brain card, because it reuses the energyRange pattern already tested.
+- 2026-12-01 03:52 Full Jest stays due for the first bug hunt checkpoint, so this round runs only changed and related suites, to keep the round small.
+- 2026-12-01 03:52 No new shared helper for the repeated account switch block, to stay within scope. Recorded as a candidate refactor for later.
