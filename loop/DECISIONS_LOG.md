@@ -14674,3 +14674,6 @@
 - 2026-12-01 02:57 Did not pick Keychain delete (item 9) yet: it touches session and sign-out paths and is better after the smaller read guards are closed.
 - 2026-12-01 02:57 Round 750 checkpoint already done by the previous report (tsc 0, Jest 420 suites, 3,346 tests); next full checkpoint at round 760 or after a large change.
 - 2026-12-01 02:57 Prompt kept to 5 numbered steps per the round 750 rejection rule.
+- 2026-12-01 02:59 Chose the follow-up for the flagged report first: the last report said the other energy, week and training tests were not run. This is the one allowed follow-up for that task, and it is a test run, not a closing check.
+- 2026-12-01 02:59 Kept the energy.ts guards for the next round; they depend on this check passing first.
+- 2026-12-01 02:59 Left the recent-week-fails question parked: showing the surviving week is existing tested behaviour, so changing it needs Isa's decision.
