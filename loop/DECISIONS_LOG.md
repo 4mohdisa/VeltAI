@@ -14563,3 +14563,6 @@
 - 2026-12-01 02:05 The follow-up is a verification round, not a closing check on top of another closing check, since round 730 was an implementation round.
 - 2026-12-01 02:05 Notification settings protection and open item 2 move to rounds 732 and 733, after the flag is cleared.
 - 2026-12-01 02:05 Jev's advice to run the next task (75%) matches this choice. The risk score of 1.4 is high but the change is confined to a read path already tested.
+- 2026-12-01 02:06 Round 731 flag: the follow-up already used its one allowed round, and the flagged report is that follow-up. No further closing check for the Keychain fix. Leftovers parked in NOTES; move on.
+- 2026-12-01 02:06 Round 732 picks the Clerk token cache check (item 9) over notification settings, because a wrong sign out costs the user more than a wrong switch default.
+- 2026-12-01 02:06 Checkpoint of full Jest not due this round (next checkpoint 734).

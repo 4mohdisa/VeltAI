@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 731)
+# Lume Loop Notes: Phase 4 (round 732)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, one task, state the branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 730: Keychain read fix done (tsc 0, full Jest 413 suites, 3,095 tests). Automatic flag raised. Round 731: one follow-up verification round.
+Keychain read fix (730) closed in 731: tsc 0, full Jest 413 suites, 3,095 tests.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -24,22 +24,21 @@ Round 730: Keychain read fix done (tsc 0, full Jest 413 suites, 3,095 tests). Au
 - Unsent saves after expired session: keep, send after sign in; clear only for a different account. Same for deliberate sign out.
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
-## Open work (row 31)
-1. Follow-up 731: re-run tsc, changed Jest tests, full Jest for the Keychain fix (flagged).
-2. Round 732: notification settings after failed Keychain read (switch saves defaults over the rest).
-3. Round 733: edit answered by an unreadable 2xx or late 5xx is not queued; its next edit can still conflict with itself.
+## Open work (row 31), in order
+1. Round 732: Clerk token cache treats failed Keychain read as no token (clerkEnv.ts). Check and fix if it signs out.
+2. Notification settings after failed Keychain read (switch saves defaults over the rest).
+3. Edit answered by an unreadable 2xx or late 5xx is not queued; next edit can conflict with itself.
 4. After a 429 or 5xx drops a first edit, its value stays on screen until refresh.
-5. Replay before the food is on screen, answer lost: next edit can still conflict (no row recorded).
+5. Replay before food on screen, answer lost: next edit can conflict (no row recorded).
 6. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
 7. Server rejecting a token Clerk accepts never ends the session (401 path). Launch gate trusts local completed flag over server. Onboarding user becomes signedIn after refresh.
 8. Link to running app before gate answers may open its screen while unknown. Protected screens have no guard for links to a running app. Strava return has no screen while running.
-9. Clerk token cache reads a failed read as no token: may sign user out (check).
-10. Analytics: unsent events can be written over after a failed read.
-11. Memory-only saves lost if Keychain stays unreadable until app closes.
-12. Taking back a save while queue unread can return when read.
-13. Onboarding restart at Welcome after failed read.
-14. Owner check: sign in on device with real Clerk, revoked session, return after 30 min in airplane mode.
-15. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
+9. Analytics: unsent events can be written over after a failed read.
+10. Memory-only saves lost if Keychain stays unreadable until app closes. Taking back a save while queue unread can return when read.
+11. Onboarding restart at Welcome after failed read.
+12. Owner check: sign in on device with real Clerk, revoked session, return after 30 min in airplane mode.
+13. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
+Then bug hunt methods: Maestro, diff review, verify, read code (one per round).
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 - Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Two sign out test titles out of date. Saved food changes and streak freezes never use the queue.
@@ -68,7 +67,8 @@ Round 730: Keychain read fix done (tsc 0, full Jest 413 suites, 3,095 tests). Au
 - Null token does not end session; only a server 401 does (rounds 722, 723). SIGNED_IN, COLD_START, ONBOARDING_COMPLETED dispatched; machine does not route on them.
 - Launch links go to the gate first and may drop the screen they name (725). Links to a running app keep their screen.
 - Self 409 fix (728): on 409 the app fetches the row; if it matches a recorded try it adopts and resends once; otherwise a real conflict.
-- Flag rule: one follow up per flagged task; never two closing-check rounds in a row. Checkpoints: 720, 726, 729, 731.
+- Flag rule: one follow up per flagged task; never two closing-check rounds in a row. Round 731 flag: follow-up used, leftovers parked, moved on (732).
+- Checkpoints: 720, 726, 729, 731, 734.
 - Jev ask and stop suggestions not taken: exit rule not met, and Isa forbids ask.
 - Scan-then-sign-out stays blocked. React Compiler on in Jest for app source only.
 - Prompts capped at 5 numbered steps and one task, and must state the branch rule.
@@ -80,4 +80,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
 
 ## Next
-Round 731: follow-up verification of Keychain fix (flagged). Round 732: notification settings after failed read. Round 733: open item 3 (edits after unreadable 2xx or late 5xx). Then bug hunt methods (Maestro, diff review, verify, read code).
+Round 732: Clerk token cache check (item 1). Round 733: notification settings after failed read (item 2). Round 734: checkpoint, full Jest and tsc.

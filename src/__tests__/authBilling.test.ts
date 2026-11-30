@@ -1,4 +1,6 @@
 // Clerk + RevenueCat wiring — logic tests (no rendering).
+import * as SecureStore from 'expo-secure-store';
+
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -12,6 +14,7 @@ import {
 import { transition } from '@/lib/auth/machine';
 import { registerSignOutExecutor, executeSignOut } from '@/lib/auth/signOutSeam';
 import { isClerkEnabled, clerkTokenCache } from '@/lib/auth/clerkEnv';
+import { getItem } from '@/lib/storage/secureStore';
 import {
   __setPurchasesModule,
   __setPurchasesUIModule,
@@ -97,6 +100,67 @@ describe('clerk-absent dev mode', () => {
   test('token cache round-trips through secure-store', async () => {
     await clerkTokenCache.saveToken('clerk_jwt_test', 'tok-abc');
     expect(await clerkTokenCache.getToken('clerk_jwt_test')).toBe('tok-abc');
+  });
+
+  test('token cache answers null when nothing is stored', async () => {
+    expect(await clerkTokenCache.getToken('clerk_jwt_missing')).toBeNull();
+  });
+
+  // Clerk sends a null token as a signed-out device: its server's 401 ends the session,
+  // and the answer's new token is saved over the good one.
+  describe('a Keychain read that fails is never a null token', () => {
+    let read: jest.SpyInstance;
+    const refuse = () => {
+      read = jest.spyOn(SecureStore, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+    };
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => {
+      read.mockRestore();
+      jest.useRealTimers();
+    });
+
+    test('the token read before stands', async () => {
+      await SecureStore.setItemAsync('clerk_jwt_read', 'tok-1');
+      await clerkTokenCache.getToken('clerk_jwt_read');
+      refuse();
+      expect(await clerkTokenCache.getToken('clerk_jwt_read')).toBe('tok-1');
+    });
+
+    test('the token saved last stands', async () => {
+      await clerkTokenCache.saveToken('clerk_jwt_saved', 'tok-1');
+      await clerkTokenCache.saveToken('clerk_jwt_saved', 'tok-2');
+      refuse();
+      expect(await clerkTokenCache.getToken('clerk_jwt_saved')).toBe('tok-2');
+    });
+
+    test('a token of another key does not', async () => {
+      await clerkTokenCache.saveToken('clerk_jwt_one', 'tok-1');
+      refuse();
+      const rejected = expect(clerkTokenCache.getToken('clerk_jwt_other')).rejects.toThrow('keychain');
+      await jest.runAllTimersAsync();
+      await rejected;
+    });
+
+    test('at launch it is read again, and the token found', async () => {
+      await SecureStore.setItemAsync('clerk_jwt_launch', 'tok-1');
+      refuse();
+      const token = clerkTokenCache.getToken('clerk_jwt_launch');
+      await jest.advanceTimersByTimeAsync(0);
+      read.mockRestore();
+      await jest.runAllTimersAsync();
+      expect(await token).toBe('tok-1');
+    });
+
+    test('at launch one that stays unreadable rejects, so Clerk sends nothing, and the token is kept', async () => {
+      await SecureStore.setItemAsync('clerk_jwt_unread', 'tok-1');
+      refuse();
+      const rejected = expect(clerkTokenCache.getToken('clerk_jwt_unread')).rejects.toThrow('keychain');
+      await jest.runAllTimersAsync();
+      await rejected;
+      expect(read.mock.calls.length).toBeGreaterThan(1);
+      read.mockRestore();
+      expect(await getItem('clerk_jwt_unread')).toBe('tok-1');
+    });
   });
 });
 
