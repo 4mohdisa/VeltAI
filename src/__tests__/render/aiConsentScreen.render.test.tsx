@@ -19,10 +19,20 @@ import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from
 jest.mock('@/lib/api', () => ({ api: { ai: { setConsent: jest.fn() } } }));
 
 const mockCanGoBack = jest.fn(() => true);
-jest.mock('expo-router', () => ({
-  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => mockCanGoBack() },
-  useLocalSearchParams: jest.fn(() => ({})),
-}));
+// Puts the screen behind another one, as the navigator does: the effect's cleanup runs.
+let mockBlur: () => void = () => undefined;
+jest.mock('expo-router', () => {
+  const { useEffect } = jest.requireActual<typeof import('react')>('react');
+  return {
+    router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => mockCanGoBack() },
+    useLocalSearchParams: jest.fn(() => ({})),
+    useFocusEffect: (effect: () => () => void) =>
+      useEffect(() => {
+        mockBlur = effect();
+        return mockBlur;
+      }, [effect]),
+  };
+});
 
 jest.mock('@/lib/storage/secureStore', () => ({
   ...jest.requireActual('@/lib/storage/secureStore'),
@@ -283,11 +293,41 @@ describe('row 5, item 14: a save answered late', () => {
     expectNoNavigation();
   });
 
+  describe('behind another screen, in the same account', () => {
+    const expectReady = (tree: Tree) => {
+      expect(allText(tree)).not.toContain(copy.error);
+      expectNoNavigation();
+      expect(buttonWithTitle(tree, copy.accept)?.props.disabled).toBe(false);
+    };
+
+    test.each([
+      ['succeeded', true],
+      ['failed', false],
+    ])('the device write %s: no notice, no toast, no navigation, and Allow is ready again', async (_label, isSaved) => {
+      const { tree, finish } = await allowAndHoldWrite();
+      mockBlur();
+      await finish(isSaved);
+      expectReady(tree);
+      expect(toast()).toBeNull();
+    });
+
+    test('the server failed: the toast, as after leaving', async () => {
+      const { tree, fail } = await allowAndHold('/insights');
+      mockBlur();
+      await fail();
+      expectReady(tree);
+      expect(toast()).toMatchObject({ message: copy.error, tone: 'error' });
+    });
+  });
+
   describe.each(LEAVING)('after %s', (_label, leave) => {
-    test('the device write failed: no notice, no toast, no navigation, and Allow is ready again', async () => {
+    test.each([
+      ['succeeded', true],
+      ['failed', false],
+    ])('the device write %s: no notice, no toast, no navigation, and Allow is ready again', async (_outcome, isSaved) => {
       const { tree, finish } = await allowAndHoldWrite();
       await act(leave);
-      await finish(false);
+      await finish(isSaved);
       expect(allText(tree)).not.toContain(copy.error);
       expect(toast()).toBeNull();
       expectNoNavigation();

@@ -5,9 +5,9 @@
 // be freely given. A save that fails, the device's included, is told here; one the server
 // failed after the screen was left, in a toast. One whose user has left says nothing and
 // opens nothing.
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -27,13 +27,16 @@ type Status = 'idle' | 'saving' | 'error';
 export default function AiConsentScreen() {
   const { t } = useTranslation();
   const [status, setStatus] = useState<Status>('idle');
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
+  // Going back acts on the screen in front, so only while that is this one.
+  const isInFront = useRef(true);
+  useFocusEffect(
+    useCallback(() => {
+      isInFront.current = true;
+      return () => {
+        isInFront.current = false;
+      };
+    }, []),
+  );
   // The screen that replaced itself with this one (aiConsentHref). An app path
   // only: a deep link must not be able to send the user anywhere else.
   const { from } = useLocalSearchParams<{ from?: string }>();
@@ -47,13 +50,13 @@ export default function AiConsentScreen() {
     setStatus('saving');
     try {
       const isSaved = await acceptAiConsent();
-      if (!mounted.current) return;
-      if (!isSaved) setStatus(queueSession() === session ? 'error' : 'idle');
+      if (!isInFront.current) setStatus('idle');
+      else if (!isSaved) setStatus(queueSession() === session ? 'error' : 'idle');
       else if (origin) replace(origin);
       else leave();
     } catch {
-      if (mounted.current) setStatus('error');
-      else showToast({ message: t('aiConsent.screen.error'), tone: 'error' });
+      setStatus(isInFront.current ? 'error' : 'idle');
+      if (!isInFront.current) showToast({ message: t('aiConsent.screen.error'), tone: 'error' });
     }
   };
 

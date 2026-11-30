@@ -78,6 +78,18 @@ describe('accept', () => {
     expect(await hasAiConsent()).toBe(false);
   });
 
+  test.each([true, false])('replaced by B while the device record is saved (%s), it is not reported', async (isSaved) => {
+    let save: (isSaved: boolean) => void = () => undefined;
+    jest.mocked(setItem).mockReturnValueOnce(new Promise((resolve) => (save = resolve)));
+    const accepting = acceptAiConsent();
+    await new Promise((r) => setImmediate(r));
+    expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, expect.stringContaining('"isGiven":true'));
+    await setQueueAccount('user-b');
+    save(isSaved);
+    expect(await accepting).toBe(false);
+    expect(await hasAiConsent()).toBe(false);
+  });
+
   test('one that is not saved undoes no later answer, of B', async () => {
     expect(await hasAiConsent()).toBe(false);
     let save: (isSaved: boolean) => void = () => undefined;

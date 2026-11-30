@@ -14,7 +14,7 @@ import { api } from '@/lib/api';
 import { CLERK_PUBLISHABLE_KEY } from '@/lib/auth/clerkEnv';
 import { isNumber, isText, withFields } from '@/lib/data/gymShapes';
 import { storeInSession } from '@/lib/data/session';
-import { queueAccount } from '@/lib/offline/queue';
+import { queueAccount, queueSession } from '@/lib/offline/queue';
 
 export const AI_CONSENT_KEY = 'lume.aiConsent';
 /** The version of the disclosure answered; goes up when its text changes. */
@@ -43,9 +43,11 @@ function parse(stored: string | null): Consent | null {
 }
 
 /** Stores the answer once the server has it: whether the device record was saved. Undefined
- *  when its user has left by then, and nothing is stored; a failure is dropped with it.
+ *  when its user has left before the server answered, and nothing is stored, or before the
+ *  device record was saved; a failure is dropped with it.
  *  When it was not saved, a yes is undone and a no still holds for this run. */
 async function record(request: Promise<unknown>, isGiven: boolean): Promise<boolean | undefined> {
+  const startedIn = queueSession();
   let saving: Promise<boolean> | undefined;
   await storeInSession(request, () => {
     const owner = currentOwner();
@@ -58,7 +60,8 @@ async function record(request: Promise<unknown>, isGiven: boolean): Promise<bool
       return isSaved;
     });
   });
-  return saving;
+  const isSaved = await saving;
+  return queueSession() === startedIn ? isSaved : undefined;
 }
 
 export async function hasAiConsent(): Promise<boolean> {
@@ -88,19 +91,15 @@ export async function hasAiConsent(): Promise<boolean> {
  *  pretending the withdrawal took effect. False when the user who
  *  withdrew has left before it is stored; a failure is dropped with it. */
 export async function revokeAiConsent(): Promise<boolean> {
-  let isStored = false;
-  // In the session to the end: the account can change while the device record is saved.
-  await storeInSession(record(api.ai.revokeConsent(), false), (isSaved) => {
-    if (isSaved === false) throw new Error('withdrawal not saved');
-    isStored = isSaved === true;
-  });
-  return isStored;
+  const isSaved = await record(api.ai.revokeConsent(), false);
+  if (isSaved === false) throw new Error('withdrawal not saved');
+  return isSaved === true;
 }
 
 /** The consent screen's accept: the server record FIRST, so a failure throws
  *  and the screen can offer a retry instead of a device flag the server would
- *  still refuse. False when the user who answered has left by then, or the device
- *  record is not saved. */
+ *  still refuse. False when the user who answered has left before it is stored, or
+ *  the device record is not saved. */
 export async function acceptAiConsent(): Promise<boolean> {
   return (await record(api.ai.setConsent(), true)) === true;
 }

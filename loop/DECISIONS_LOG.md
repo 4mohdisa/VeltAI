@@ -14961,3 +14961,17 @@
 - 2026-12-01 04:46 Loop rejected the last prompt for 7 numbered steps (max 5). Rewrote it to 5 steps and kept the same task (round 818 in progress: privacy.tsx toast). The brief text allows 8 steps, but the loop enforces 5, so the loop rule wins.
 - 2026-12-01 04:46 Kept the in-progress privacy.tsx toast fix as the next task. It is small, finishes an open item, and the Jev signal favours running (84%).
 - 2026-12-01 04:46 Did not run the full Jest suite this round. Full suite is for the next checkpoint round, to limit churn.
+- 2026-12-01 04:47 Round 819 privacy toast: accepted as done (already fixed, render tests 15 of 15 pass). Row 31 notes line added by Claude Code.
+- 2026-12-01 04:47 Chose item 17 over the Jev-equal candidates because the notes list it next and it is a consent correctness bug.
+- 2026-12-01 04:47 Jev ranked item 10 first at 81% run. Kept item 17: the notes order it first and the Jev signal is advisory with confidence 0.72.
+- 2026-12-01 04:47 Items 13 and 18 stay open in the notes. Item 13 still has a blocked copy item and a missed consent change in the Food tab. Item 18 is a Blocked ruling. The report's suggestion to mark them done is rejected.
+- 2026-12-01 04:47 Withdrawal notice copy stays Blocked on Isa. Not changed this round.
+- 2026-12-01 04:47 Split item 17 into two rounds: the last prompt was rejected for covering two components, so this round covers only consent.ts and its test file.
+- 2026-12-01 04:47 Did not mark items 13 and 18 done as the last report suggested: 13 still has the open Food tab gap and 18 is a Blocked ruling.
+- 2026-12-01 04:47 Accepted the privacy.tsx dropped-withdrawal fix (round 819) as done: the report shows 15 of 15 render tests passing and a guard check.
+- 2026-12-01 04:47 Chose item 17 part 1 over item 10 because item 17 was already in progress at round 820 and the report confirmed it still open.
+- 2026-12-01 04:47 Chose item 17 part 2 because the notes list it as Next and part 1 is unconfirmed; the step confirms part 1 first.
+- 2026-12-01 04:47 Rewrote the rejected prompt to state the loop/phase4-only rule, no git, and no push, as the loop note asks.
+- 2026-12-01 04:47 Took the Claude Code report's note that round 821 changed no code as meaning part 1 may still be open, so step 1 re-checks it.
+- 2026-12-01 04:47 Kept the change to one component (ai-consent flow) per the loop note from round 820.
+- 2026-12-01 04:47 Did not run the full Jest suite; full checkpoint waits for the next checkpoint round.
