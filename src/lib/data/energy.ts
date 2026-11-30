@@ -3,15 +3,16 @@
 // or wrong-shaped answer included (no throws), so the UI renders its empty state with or without a backend. loading
 // starts true and only clears asynchronously (in .finally), so there's no
 // synchronous setState inside a useEffect body.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { isEnergyDay, isEnergyWeek } from './gymShapes';
 import { todayISO } from './mappers';
 import { readInSession } from './session';
 import type { EnergyBalance, WeeklyEnergyBalance } from '@/lib/types';
 
-// One fetch per key (the date), plus a re-run per refetch. fetcher must be a
+// One fetch per key (the date) and signed in session, plus a re-run per refetch. fetcher must be a
 // module-level function so its identity never changes between renders.
 function useApi<T>(fetcher: (key: string) => Promise<T>, key: string): {
   data: T | null;
@@ -21,6 +22,15 @@ function useApi<T>(fetcher: (key: string) => Promise<T>, key: string): {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [nonce, setNonce] = useState(0);
+
+  // The last account's answer goes in the render that sees the change, before the new read.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    setData(null);
+    setLoading(true);
+  }
 
   useEffect(() => {
     let active = true;
@@ -37,7 +47,7 @@ function useApi<T>(fetcher: (key: string) => Promise<T>, key: string): {
     return () => {
       active = false;
     };
-  }, [fetcher, key, nonce]);
+  }, [fetcher, key, nonce, session]);
 
   const refetch = useCallback(() => {
     setLoading(true);

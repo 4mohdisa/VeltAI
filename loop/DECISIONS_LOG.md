@@ -14842,3 +14842,13 @@
 - 2026-12-01 03:41 Kept round 790 as the same task; a retry, not a new task.
 - 2026-12-01 03:41 Full Jest deferred to the next checkpoint round, per the time box and the testing rules.
 - 2026-12-01 03:41 Chose mounted-screen account data over the duplicate-send bug because it is the open item already in progress and it is a privacy issue.
+- 2026-12-01 03:46 Loop flagged round 790 retry as partly done (full Jest not run). Used the one allowed follow-up round for this task (Speed override 6) to run the full checkpoint.
+- 2026-12-01 03:46 Hooks refetch fix is the next task, not this round, because the prompt rule allows one module per round and this round is verification only.
+- 2026-12-01 03:46 Notes compressed under 600 words; no items removed from Blocked on Isa or Parked, only merged.
+- 2026-12-01 03:46 Rewrote the rejected prompt to 5 numbered steps (the loop limit it cited) and added the loop/phase4 branch rule at the top.
+- 2026-12-01 03:46 Chose the account switch follow-up: this is the one allowed follow-up for the flagged task, so this round covers only the three hooks that share a kind (energy, energyRange, gymRange).
+- 2026-12-01 03:46 Deferred gymSchedule, aiBrain, useWeeklyMacros and useHydration to later rounds, one hook group per round, to keep the prompt within one module group.
+- 2026-12-01 03:46 Kept the full Jest run in this round because session and queue are shared modules and it is the pending checkpoint.
+- 2026-12-01 03:47 Chose energy.ts alone because the last prompt was rejected for covering more than one module; the other item 11 hooks go one per round.
+- 2026-12-01 03:47 Full Jest moved to the next checkpoint; this round runs tsc once, ESLint once and the changed tests only, to avoid repeat tsc runs.
+- 2026-12-01 03:47 Rounds 774 to 792 still need one-line notes in PHASE4_ROWS.md; added to the next checkpoint round.

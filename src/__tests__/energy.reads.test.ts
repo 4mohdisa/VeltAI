@@ -111,7 +111,7 @@ describe.each([
     test('is dropped', async () => {
       const answer = hold();
       const hook = await mountHook(useRead, undefined);
-      await leave();
+      await TestRenderer.act(leave);
       await answer(good[0]);
       expect(hook.latest()).toMatchObject(FAILED);
       hook.unmount();
@@ -123,7 +123,7 @@ describe.each([
       expect(hook.latest()).toMatchObject({ answer: good[0], loading: false });
       const answer = hold();
       TestRenderer.act(() => hook.latest()?.refetch());
-      await leave();
+      await TestRenderer.act(leave);
       await answer(good[0]);
       expect(hook.latest()).toMatchObject(FAILED);
       hook.unmount();
