@@ -98,6 +98,7 @@ function hold() {
       await new Promise((r) => setImmediate(r));
     });
   return {
+    land: (body: unknown) => answer(body),
     answer: (body: unknown) => settle(() => answer(body)),
     fail: () => settle(() => fail(new Error('unauthorized'))),
   };
@@ -141,5 +142,46 @@ describe.each([
 
     await signedOutRead.fail();
     expect(hook.latest()).toEqual({ answer: empty, loading: false, isError: true });
+  });
+});
+
+describe("A's first read, through useApi", () => {
+  const ofA = today('Push');
+  const ofB = today('Pull');
+  const READING = { answer: null, loading: true, isError: false };
+  let hook: MountedHook<undefined, Read>;
+
+  afterEach(() => hook.unmount());
+
+  /** Held reads of A, then B, with the hook mounted as A. */
+  async function mountAsA() {
+    mockRead.mockReset();
+    await setQueueAccount('user-a');
+    const readOfA = hold();
+    hook = await mountHook(useTodayRead, undefined);
+    return { readOfA, readOfB: hold() };
+  }
+
+  async function expectOnlyB(readOfB: ReturnType<typeof hold>) {
+    expect(hook.latest()).toEqual(READING);
+    await readOfB.answer(ofB);
+    expect(hook.latest()).toEqual({ answer: ofB, loading: false, isError: false });
+  }
+
+  test.each([0, 1, 2, 3, 4, 5, 6])('answered %i microtasks before the switch: B sees only its own', async (ticks) => {
+    const { readOfA, readOfB } = await mountAsA();
+    await act(async () => {
+      readOfA.land(ofA);
+      for (let i = 0; i < ticks; i++) await Promise.resolve();
+      await setQueueAccount('user-b');
+    });
+    await expectOnlyB(readOfB);
+  });
+
+  test('answered after the switch: dropped', async () => {
+    const { readOfA, readOfB } = await mountAsA();
+    await changeTo('user-b');
+    await readOfA.answer(ofA);
+    await expectOnlyB(readOfB);
   });
 });

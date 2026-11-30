@@ -63,6 +63,7 @@ function AskLume({ session }: { session: number }) {
     setAnswer('');
     setInput('');
     const res = await ask(q); // never throws; '' on unavailable
+    if (queueSession() !== session) return;
     if (res === null) {
       setInput(q);
       return;

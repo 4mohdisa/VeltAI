@@ -15097,3 +15097,7 @@
 - 2026-12-01 05:21 Kept the leaving screen as the pick (Jev agrees); bug 16 is next after this round passes.
 - 2026-12-01 05:21 Item 10 gap 2 stays blocked on Isa's queue.ts OK; not offered as a task.
 - 2026-12-01 05:21 Notes compressed to under 600 words; open items kept, finished work removed.
+- 2026-12-01 05:22 Chose bug 16 as the next task: it is an open cross-account data leak and the notes queue it right after the leaving screen.
+- 2026-12-01 05:22 Goals.tsx typed-text check moved to after bugs 16 and 13: a data leak outranks a leftover reason leak.
+- 2026-12-01 05:22 Step limit kept at 5 although the brief allows 8; this round is one focused fix.
+- 2026-12-01 05:22 No queue.ts edit: Isa has not approved it, so the fix stays in the read layer.

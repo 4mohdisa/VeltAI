@@ -1,4 +1,4 @@
-// PHASE4_ROWS.md row 31, item 14: Ask Lume (src/app/ai-query.tsx) belongs to the account that
+// PHASE4_ROWS.md row 31, items 14 and 16: Ask Lume (src/app/ai-query.tsx) belongs to the account that
 // asked. Real screen, hook and queue; the api, the consent check and analytics are mocked.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { track } from '@/lib/analytics';
 import { ApiError } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
 import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
+import { setItem } from '@/lib/storage/secureStore';
 import { act, allText, findAll, renderScreen, unmountAll } from './helpers';
 
 const mockQuery = jest.fn();
@@ -23,6 +24,10 @@ jest.mock('@/lib/api', () => ({
 }));
 
 jest.mock('@/lib/ai/consent', () => ({ hasAiConsent: jest.fn() }));
+jest.mock('@/lib/storage/secureStore', () => ({
+  ...jest.requireActual('@/lib/storage/secureStore'),
+  setItem: jest.fn().mockResolvedValue(true),
+}));
 jest.mock('@/lib/analytics', () => ({ ...jest.requireActual('@/lib/analytics'), track: jest.fn() }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({
   Skeleton: () => null,
@@ -154,4 +159,29 @@ describe.each(LEAVING)('after %s', (_label, leave) => {
     expect(router.push).not.toHaveBeenCalled();
     expectFresh(tree);
   });
+});
+
+// Between the session check on an answer and the screen's own use of it, and before the queue
+// has stored the switch and told the screen.
+test.each([0, 1, 2, 3, 4, 5])('an answer %i microtasks before the switch is never shown to B', async (ticks) => {
+  let answer: (v: unknown) => void = () => undefined;
+  mockQuery.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+  const tree = render();
+  await ask(tree);
+
+  let store: (isSaved: boolean) => void = () => undefined;
+  jest.mocked(setItem).mockReturnValueOnce(new Promise((resolve) => (store = resolve)));
+  let switching: Promise<void> | undefined;
+  await settleAfter(async () => {
+    answer({ answer: ANSWER });
+    for (let i = 0; i < ticks; i++) await Promise.resolve();
+    switching = setQueueAccount('user-b');
+  });
+  expect(allText(tree)).not.toContain(ANSWER);
+
+  await settleAfter(() => {
+    store(true);
+    return switching;
+  });
+  expectFresh(tree);
 });
