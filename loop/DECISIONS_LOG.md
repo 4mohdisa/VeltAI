@@ -14682,3 +14682,10 @@
 - 2026-12-01 03:00 Recent week failing with earlier week succeeding stays as tested behaviour; needs Isa's decision, not changed.
 - 2026-12-01 03:00 Trimmed the notes to under 600 words as the loop note requested, merging repeated items and removing finished work.
 - 2026-12-01 03:00 Used 4 numbered steps, inside the Isa override limit of 8.
+- 2026-12-01 03:02 Chose the full checkpoint because the automatic flag says the last report's type check or tests were not fully run; this is the one allowed follow-up for that task.
+- 2026-12-01 03:02 Jev ranks run at 89% and the clean last task at 85%; agreed with run, and kept the same task family as the flag follow-up rather than moving on.
+- 2026-12-01 03:02 Deferred aiBrain to the next round so this round only closes the flag and does not spend two rounds on closing checks.
+- 2026-12-01 03:02 Rewrote the notes under 600 words as the loop note requires, merging repeats and removing finished work.
+- 2026-12-01 03:03 Chose the full checkpoint first because the notes schedule it for round 754 and it covers rounds 751 to 753 before new work.
+- 2026-12-01 03:03 Split the prompt to five numbered steps to meet the loop limit (the earlier prompt had eight). Dropped the separate Go and simulator steps, which are not needed for this checkpoint.
+- 2026-12-01 03:03 Kept the rule that a changed assertion needs a recorded decision, so any test change stays visible.
