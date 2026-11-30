@@ -14536,3 +14536,6 @@
 - 2026-12-01 01:48 Round 724 is the one allowed follow up for the automatic flag on round 723 (full Jest and lint only), because the ClerkBridge change is shared and was not run in full.
 - 2026-12-01 01:48 Chose the follow up over the deep link check because an unverified shared change should be cleared before new auth work builds on it.
 - 2026-12-01 01:48 Did not use ask: Isa forbids questions; the Jev stop and ask signals were read as advisory only.
+- 2026-12-01 01:49 Round 724 was the one allowed follow up for round 723 (flag rule). Round 725 moves to the next task, so no second closing check on ClerkBridge.
+- 2026-12-01 01:49 Chose the deep link check because it is small, concrete and can be settled with one test, unlike the design-first item 3.
+- 2026-12-01 01:49 Jev risk 1.2 and next action run 87% agree with continuing. Exit rule not met, so no stop.

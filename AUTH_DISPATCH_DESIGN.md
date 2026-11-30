@@ -16,6 +16,8 @@ Read it next to the Auth section of `DECISIONS.md`.
 
 **Offline rule.** On the checks below, a null Clerk token does not end a session, because Clerk answers null for a live session offline. `isLive` in `ClerkBridge` then asks `GET /api/onboarding`. Only a 401 ends the session. No network, a 5xx, a 402 and a success all keep it.
 
+**Launch link rule.** A link that launches the app opens the launch gate, not the screen it names (`src/app/+native-intent.tsx`, round 724). A link to the running app opens its screen.
+
 ## Events
 
 | Event | Sent from | Machine | Account rule | Offline rule |
@@ -47,6 +49,6 @@ Each has a line in `DECISIONS.md` marked "Round 722 as built, owner review pendi
 
 ## Known gaps
 
-- A deep link at launch may skip the gate and leave the machine in `unknown`, where the 401 path and the 30 minute check do nothing. Not checked.
+- A link to the running app that arrives before the gate has its answer still opens its screen while the machine is `unknown`. The gate stays mounted under it. Not tested.
 - A server that rejects a token Clerk accepts never ends the session through the 401 path: every refresh succeeds.
 - `REFRESH_SUCCEEDED` always lands in `signedIn`, also when the user was in `onboarding`.

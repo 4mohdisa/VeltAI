@@ -1,12 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 724)
+# Lume Loop Notes: Phase 4 (round 725)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, ONE task per prompt, must state the branch rule.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 720: checkpoint green (tsc 0, 411 suites, 3,031 tests).
-Round 723: ClerkBridge refresh and session check share isLive. Null token during refresh no longer ends the session; only server 401 does. AUTH_DISPATCH_DESIGN.md written. Three render tests added. Full Jest and lint NOT run yet.
-Round 724: follow up on the flag for 723 (full Jest and lint once).
+Round 724: full Jest (412 suites, 3,053 tests) and lint green, tsc 0. ClerkBridge change clean.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -16,7 +14,7 @@ Round 724: follow up on the flag for 723 (full Jest and lint once).
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
-- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (rounds 709, 710); onboarding answers signed out mixed with another person's kept answers are cleared on sign in (round 716); wiring and offline rule from round 722 (see AUTH_DISPATCH_DESIGN.md and the seven DECISIONS.md lines marked owner review pending).
+- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (rounds 709, 710); onboarding answers cleared on sign in (round 716); wiring and offline rule from round 722 (AUTH_DISPATCH_DESIGN.md and the seven DECISIONS.md lines marked owner review pending).
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md: queue keys, idempotency, pool size, migrations, privacy wording.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns. Check PRIVACY_DATA.md wording.
@@ -27,13 +25,12 @@ Round 724: follow up on the flag for 723 (full Jest and lint once).
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31)
-1. Round 724: full Jest and lint once for the ClerkBridge change (flagged follow up).
-2. Check whether a deep link at launch skips the launch gate, leaving the machine in unknown (unchecked).
-3. Edit saved but answer lost, then next edit gets 409 against itself. Needs stored record of each try sent. Design first, then a round.
-4. Keychain read that fails once reads as no answers, so next save overwrites good ones.
-5. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
-6. Spotted: server rejecting a token Clerk accepts never ends the session (401 path). Launch gate opens tabs on local completed flag even when server says not completed. User still in onboarding becomes signedIn after a successful refresh.
-7. Owner check: sign in on a device with real Clerk, revoked session, return after 30 minutes in airplane mode.
+1. Round 725: deep link at cold start vs launch gate (machine may stay in unknown).
+2. Edit saved but answer lost, then next edit gets 409 against itself. Needs stored record of each try sent. Design first, then a round.
+3. Keychain read that fails once reads as no answers, so next save overwrites good ones.
+4. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
+5. Spotted: server rejecting a token Clerk accepts never ends the session (401 path). Launch gate opens tabs on local completed flag even when server says not completed. User still in onboarding becomes signedIn after a successful refresh.
+6. Owner check: sign in on a device with real Clerk, revoked session, return after 30 minutes in airplane mode.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 - Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Two sign out test titles out of date. Saved food changes and streak freezes never use the queue. Nothing dispatches SIGNED_IN, COLD_START or ONBOARDING_COMPLETED in the machine by design (DECISIONS.md).
@@ -74,15 +71,15 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 718: corrupt or wrong shape lume.onboarding reads as no answers; bad value ignored, not deleted.
 - Round 719: launch gate no longer hangs on corrupt onboarding.
 - Round 722 as built (owner review pending): SIGNED_IN, COLD_START, ONBOARDING_COMPLETED dispatched; machine does not route on them; offline null token does not end a session, only a server 401 does.
-- Round 723: null token during refresh does not end the session; the app asks the server and only a 401 ends it. Shared isLive check in ClerkBridge.
+- Round 723: null token during refresh does not end the session; only a server 401 does. Shared isLive check in ClerkBridge.
+- Round 724: follow up for 723 done, green. Flag rule: one follow up per flagged task.
 - Jev suggested stop at 630, 641, 687, 704, 714, 718; ask at 719 to 721. Not stopped: exit rule not met. Ask forbidden by Isa; design calls made here.
 - Round 720: one-task checkpoint after a prompt covered more than one component.
 - Scan-then-sign-out stays blocked.
 - Prompts capped at 5 numbered steps and one task, and must state the branch rule.
-- Automatic flag rule (Isa, 26 Nov): one follow up round per flagged task; round 724 is that follow up for round 723.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --ci. Full Jest after shared changes. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. New food id per test where saves are remembered. Timezone env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Never print env values. Render tests must be *.render.test.tsx. No fast-check.
 
 ## Next
-Round 724: full Jest and lint once for ClerkBridge. Then deep link launch gate check. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).
+Round 725: deep link launch gate check. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).
