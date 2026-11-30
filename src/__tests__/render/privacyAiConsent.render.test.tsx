@@ -8,7 +8,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import PrivacyScreen from '@/app/profile/privacy';
 import { useToastStore } from '@/components/display/toastStore';
-import { hasAiConsent, revokeAiConsent } from '@/lib/ai/consent';
+import { hasAiConsent, revokeAiConsent, WithdrawalNotSavedError } from '@/lib/ai/consent';
 import { formatLongDate } from '@/lib/formatting';
 import en from '@/lib/i18n/locales/en.json';
 import { setQueueAccount } from '@/lib/offline/queue';
@@ -25,6 +25,7 @@ jest.mock('@/lib/api', () => ({
 }));
 
 jest.mock('@/lib/ai/consent', () => ({
+  ...jest.requireActual('@/lib/ai/consent'),
   hasAiConsent: jest.fn(),
   revokeAiConsent: jest.fn(),
 }));
@@ -148,20 +149,20 @@ test('while the withdraw request is in flight, the row says so and a second togg
   expect(revoke).toHaveBeenCalledTimes(1);
 });
 
-test('a withdraw the server has but the device did not save shows the error message and turns the switch off', async () => {
+test('a withdraw the server has but the device did not save says the change was not saved and turns the switch off', async () => {
   consent.mockResolvedValueOnce(true).mockResolvedValue(false);
   mockGetConsent.mockResolvedValue({ consented: true, consented_at: CONSENTED_AT });
-  revoke.mockRejectedValue(new Error('withdrawal not saved'));
+  revoke.mockRejectedValue(new WithdrawalNotSavedError());
   const tree = await render();
   expect(aiSwitch(tree).props.value).toBe(true);
 
   await toggle(tree, false);
-  expect(useToastStore.getState().current).toMatchObject({ message: copy.aiTurnOffFailed, tone: 'error' });
+  expect(useToastStore.getState().current).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
   expect(aiSwitch(tree).props.value).toBe(false);
   expect(allText(tree)).not.toContain(givenText);
 });
 
-test('a failed withdraw shows the error message and leaves the switch on', async () => {
+test('a withdraw the server did not answer says so and leaves the switch on', async () => {
   consent.mockResolvedValue(true);
   mockGetConsent.mockResolvedValue({ consented: true, consented_at: CONSENTED_AT });
   revoke.mockRejectedValue(new Error('offline'));
@@ -262,7 +263,7 @@ describe('the account changes while the screen is open', () => {
 
   test('the read after a failed withdrawal of A does not set the switch of B', async () => {
     const tree = await render();
-    revoke.mockRejectedValueOnce(new Error('withdrawal not saved'));
+    revoke.mockRejectedValueOnce(new WithdrawalNotSavedError());
     const ofA = hold(consent, false);
     await toggle(tree, false);
     await changeTo('user-b');

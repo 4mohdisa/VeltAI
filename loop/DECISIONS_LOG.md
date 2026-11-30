@@ -15045,3 +15045,7 @@
 - 2026-12-01 05:03 Kept round 836 as the backend closing check; it is the single allowed follow-up for round 835, so the withdrawal toast moves to round 837.
 - 2026-12-01 05:03 Did not edit queue.ts: Isa has not given the OK, so the app-side step key stays open (Blocked on Isa).
 - 2026-12-01 05:03 Jev suggested ask at 69%, but Isa chose park-and-continue; no question sent. Jev is advisory only and not mentioned to Claude Code.
+- 2026-12-01 05:04 Chose the privacy.tsx notice fix: it is a small logic fix, it was the next item in the notes, and it does not need the withdrawal rulings if the copy stays as is.
+- 2026-12-01 05:04 Kept the new copy out: the withdrawal notice wording is on the Blocked on Isa copy list, so only an existing English string may be reused; otherwise park it.
+- 2026-12-01 05:04 queue.ts step key stays parked: it needs Isa's OK first.
+- 2026-12-01 05:04 Jev ranked the next action as run at 83%, so I kept the run choice.

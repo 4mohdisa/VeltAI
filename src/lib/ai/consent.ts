@@ -83,16 +83,24 @@ export async function hasAiConsent(): Promise<boolean> {
   return true;
 }
 
+/** The server has the withdrawal and the device record of it was not saved. */
+export class WithdrawalNotSavedError extends Error {
+  constructor() {
+    super('withdrawal not saved');
+    this.name = 'WithdrawalNotSavedError';
+  }
+}
+
 /** Withdraw consent (Settings → Privacy — guideline 5.1.2 requires a way out).
  *  Server record FIRST: it is what gates the backend's own 6-hour sweep, so
  *  clearing only the device flag would stop the UI while the server kept
- *  sending. Throws when the server cannot be reached or the device record is
- *  not saved (a restart would consent again) — the caller surfaces it rather than
+ *  sending. Throws when the server cannot be reached, and WithdrawalNotSavedError when the
+ *  device record is not saved (a restart would consent again) — the caller surfaces it rather than
  *  pretending the withdrawal took effect. False when the user who
  *  withdrew has left before it is stored; a failure is dropped with it. */
 export async function revokeAiConsent(): Promise<boolean> {
   const isSaved = await record(api.ai.revokeConsent(), false);
-  if (isSaved === false) throw new Error('withdrawal not saved');
+  if (isSaved === false) throw new WithdrawalNotSavedError();
   return isSaved === true;
 }
 

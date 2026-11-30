@@ -3,7 +3,7 @@
 // /api/ai/consent before the device does, and the device's record counts only for the
 // account it names. Real queue, session, sign-out and secure store (in memory); the api and
 // the Clerk key are mocked; no network.
-import { __resetAiConsentCache, acceptAiConsent, AI_CONSENT_KEY, hasAiConsent, revokeAiConsent } from '@/lib/ai/consent';
+import { __resetAiConsentCache, acceptAiConsent, AI_CONSENT_KEY, hasAiConsent, revokeAiConsent, WithdrawalNotSavedError } from '@/lib/ai/consent';
 import { api } from '@/lib/api';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { setQueueAccount } from '@/lib/offline/queue';
@@ -156,7 +156,7 @@ describe('withdraw', () => {
   test('a device record that is not saved throws, and the withdrawal holds for this run', async () => {
     await acceptAiConsent();
     jest.mocked(setItem).mockResolvedValueOnce(false);
-    await expect(revokeAiConsent()).rejects.toThrow('withdrawal not saved');
+    await expect(revokeAiConsent()).rejects.toThrow(WithdrawalNotSavedError);
     expect(await hasAiConsent()).toBe(false);
     expect(await stored()).toMatchObject({ isGiven: true });
   });

@@ -10,7 +10,7 @@ import { Screen } from '@/components/navigation/Screen';
 import { SettingsList } from '@/components/display/SettingsList';
 import { showToast } from '@/components/display/toastStore';
 import { api } from '@/lib/api';
-import { hasAiConsent, revokeAiConsent } from '@/lib/ai/consent';
+import { hasAiConsent, revokeAiConsent, WithdrawalNotSavedError } from '@/lib/ai/consent';
 import { formatLongDate } from '@/lib/formatting';
 import { navigate } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
@@ -80,8 +80,9 @@ export default function PrivacyScreen() {
       setAiConsent(false);
       setConsentedAt(null);
       showToast({ message: t('settings.privacyDetails.aiTurnedOff'), tone: 'success' });
-    } catch {
-      showToast({ message: t('settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
+    } catch (e) {
+      const isNotSaved = e instanceof WithdrawalNotSavedError;
+      showToast({ message: t(isNotSaved ? 'preferences.food.saveFailed' : 'settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
       // Off for this run when the server withdrew and only the device record was not saved.
       const isStillGiven = await readAiConsent();
       if (queueAccount() === account) setAiConsent(isStillGiven);
