@@ -14614,3 +14614,7 @@
 - 2026-12-01 02:30 Kept the prompt to one task with 5 steps, under the limit.
 - 2026-12-01 02:30 Asked the round to switch the Adelaide mock in daily.failedRead.test.ts to the shared mock only if no logic changes, to fix the round 737 correction.
 - 2026-12-01 02:30 Jev suggested ask 6 percent. Not taken: Isa forbids questions, and the exit rule is not met.
+- 2026-12-01 02:33 Round 742 takes item 2d (sign out race in daily.ts) as the next item in order; the report from 741 showed tsc and Jest passed, which closes the automatic flag.
+- 2026-12-01 02:33 The failed Keychain delete of the day key stays parked under item 12; it touches a different code path and the prompt is limited to one task.
+- 2026-12-01 02:33 Full Jest suite waits for checkpoint 745; this round runs only the daily files and tsc.
+- 2026-12-01 02:33 Scope kept to daily.ts and its new test file; no changes to protected files or _layout.tsx.
