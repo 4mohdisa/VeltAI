@@ -2,8 +2,9 @@
 // before the first scan or insight. Allow records the server consent first and
 // then the device flag (acceptAiConsent), then returns to the screen that asked;
 // Not now records nothing. The two choices carry equal weight, as consent must
-// be freely given. A save that fails after the screen was left is told in a toast; one
-// whose user has left says nothing and opens nothing.
+// be freely given. A save that fails, the device's included, is told here; one the server
+// failed after the screen was left, in a toast. One whose user has left says nothing and
+// opens nothing.
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -17,6 +18,7 @@ import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
 import { acceptAiConsent } from '@/lib/ai/consent';
 import { replace } from '@/lib/nav';
+import { queueSession } from '@/lib/offline/queue';
 
 const SECTIONS = ['what', 'who', 'why'] as const;
 
@@ -41,11 +43,12 @@ export default function AiConsentScreen() {
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/food'));
 
   const accept = async () => {
+    const session = queueSession();
     setStatus('saving');
     try {
       const isSaved = await acceptAiConsent();
       if (!mounted.current) return;
-      if (!isSaved) setStatus('idle');
+      if (!isSaved) setStatus(queueSession() === session ? 'error' : 'idle');
       else if (origin) replace(origin);
       else leave();
     } catch {

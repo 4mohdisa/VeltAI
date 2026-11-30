@@ -238,7 +238,62 @@ describe('row 5, item 14: a save answered late', () => {
     expectNoNavigation();
   });
 
+  /** Press Allow, and hold the device write of a consent the server has. */
+  async function allowAndHoldWrite() {
+    let save: (isSaved: boolean) => void = () => undefined;
+    setConsent.mockResolvedValueOnce({ consented: true });
+    jest.mocked(setItem).mockReturnValueOnce(new Promise((resolve) => (save = resolve)));
+    jest.mocked(useLocalSearchParams).mockReturnValue({ from: '/insights' });
+    const tree = render();
+    await press(tree, copy.accept);
+    expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, expect.stringContaining('"owner":"user-a"'));
+    const finish = (isSaved: boolean) =>
+      act(async () => {
+        save(isSaved);
+        await new Promise((r) => setImmediate(r));
+      });
+    return { tree, finish };
+  }
+
+  test('the device write failed on screen, in the same account: the notice, and Try again saves and returns', async () => {
+    const { tree, finish } = await allowAndHoldWrite();
+    await finish(false);
+    expect(allText(tree)).toContain(copy.error);
+    expect(toast()).toBeNull();
+    expectNoNavigation();
+
+    setConsent.mockResolvedValueOnce({ consented: true });
+    await press(tree, en.common.tryAgain);
+    expect(router.replace).toHaveBeenCalledWith('/insights');
+  });
+
+  test('the device write succeeded: no notice, and back to the screen that asked', async () => {
+    const { tree, finish } = await allowAndHoldWrite();
+    await finish(true);
+    expect(allText(tree)).not.toContain(copy.error);
+    expect(toast()).toBeNull();
+    expect(router.replace).toHaveBeenCalledWith('/insights');
+  });
+
+  test('the device write failed after the screen was left: no toast and no navigation', async () => {
+    const { finish } = await allowAndHoldWrite();
+    unmountAll();
+    await finish(false);
+    expect(toast()).toBeNull();
+    expectNoNavigation();
+  });
+
   describe.each(LEAVING)('after %s', (_label, leave) => {
+    test('the device write failed: no notice, no toast, no navigation, and Allow is ready again', async () => {
+      const { tree, finish } = await allowAndHoldWrite();
+      await act(leave);
+      await finish(false);
+      expect(allText(tree)).not.toContain(copy.error);
+      expect(toast()).toBeNull();
+      expectNoNavigation();
+      expect(buttonWithTitle(tree, copy.accept)?.props.disabled).toBe(false);
+    });
+
     test.each(['fail', 'land'] as const)('%s: no notice, no toast, no navigation, and Allow is ready again', async (end) => {
       const held = await allowAndHold('/insights');
       await act(leave);

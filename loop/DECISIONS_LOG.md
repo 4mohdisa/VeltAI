@@ -14939,3 +14939,13 @@
 - 2026-12-01 04:40 The A to B withdrawal and leave-screen return value change the round 799 rule, so they go to OWNER_CHECKS_phase4.md, not into this prompt.
 - 2026-12-01 04:40 Only the three named test files run this round, as the change is small. The full Jest suite waits for the next checkpoint.
 - 2026-12-01 04:40 Round 814 is a fix round, not a closing check, so the two-rounds-in-a-row closing check limit is not hit.
+- 2026-12-01 04:43 Round 814 privacy.tsx was flagged partly done again. Its one follow-up is used, so its leftovers go to Parked and I moved on, per the flag rule.
+- 2026-12-01 04:43 Picked the ai-consent.tsx notice as a different task (a different file), because the round 814 change made the consent screen go silent on a failed device write. Silent failure is a user-facing regression.
+- 2026-12-01 04:43 Jev ranks run at 70%, and it is the highest. Run chosen. Ask is never allowed.
+- 2026-12-01 04:43 The withdrawal-comes-undone-after-restart issue and the wrong 'Couldn't reach the server' copy stay under Blocked and Parked. Both need Isa's ruling or new copy.
+- 2026-12-01 04:43 Full Jest waits for the next checkpoint round. Only the three changed suites run now.
+- 2026-12-01 04:43 Rewrote the rejected prompt to 5 numbered steps, the loop maximum, and dropped the extra steps.
+- 2026-12-01 04:43 Chose the consent notice first: it is the new effect of round 815 and the Blocked note calls for it.
+- 2026-12-01 04:43 Kept the silent behaviour after account change or leaving, per the existing decision for dropped saves.
+- 2026-12-01 04:43 Did not add the withdrawal copy: it needs Isa's new string, so it stays Blocked.
+- 2026-12-01 04:43 Compressed NOTES to keep it under 600 words; no decision or blocked item was dropped, only merged.
