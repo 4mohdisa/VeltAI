@@ -36,12 +36,16 @@ const BRAIN = {
 /** What each path answers; a path not listed answers as an endpoint the server lacks. */
 let replies: Record<string, Reply | Promise<Reply>>;
 let asked: string[];
+/** Answer what a test still holds: a request left open keeps its 15s timeout running. */
+let release: (() => void)[] = [];
+let unmount: () => void = () => undefined;
 
 const settle = () => TestRenderer.act(async () => void (await new Promise((r) => setImmediate(r))));
 
 function hold(path: string) {
   let answer: (reply: Reply) => void = () => undefined;
   replies[path] = new Promise((resolve) => (answer = resolve));
+  release.push(() => answer({ status: 404 }));
   return (reply: Reply) => {
     answer(reply);
     return settle();
@@ -63,6 +67,13 @@ beforeEach(async () => {
   });
   await __resetForTests();
   await setQueueAccount('user-a');
+});
+
+afterEach(async () => {
+  unmount();
+  release.forEach((answer) => answer());
+  release = [];
+  await settle();
 });
 
 const switchToB = () => setQueueAccount('user-b');
@@ -206,6 +217,7 @@ describe.each<{
   test.each(LEAVING)('drops an answer that comes after a %s', async (_label, leave) => {
     const answerA = hold(path);
     const hook = await mountHook(useRead, undefined);
+    unmount = hook.unmount;
     const answerNext = hold(path);
     await TestRenderer.act(leave);
     await answerA({ data: good[0][1] });
@@ -213,27 +225,26 @@ describe.each<{
 
     await answerNext({ data: ofB[0] });
     expect(hook.latest()).toMatchObject({ shown: ofB[1], isError: false, loading: false });
-    hook.unmount();
   });
 
   test.each(LEAVING)('clears what it shows after a %s', async (_label, leave) => {
     replies[path] = { data: good[0][1] };
     const hook = await mountHook(useRead, undefined);
+    unmount = hook.unmount;
     expect(hook.latest()).toMatchObject({ shown: good[0][2], loading: false });
     hold(path);
     await TestRenderer.act(leave);
     expect(hook.latest()).toMatchObject(READING_AGAIN);
-    hook.unmount();
   });
 
   test.each(LEAVING)('clears its error after a %s', async (_label, leave) => {
     replies[path] = { data: bad[0][1] };
     const hook = await mountHook(useRead, undefined);
+    unmount = hook.unmount;
     expect(hook.latest()).toEqual(FAILED);
     hold(path);
     await TestRenderer.act(leave);
     expect(hook.latest()).toMatchObject(READING_AGAIN);
-    hook.unmount();
   });
 
   test("shows B its own answer and never A's", async () => {
@@ -244,28 +255,29 @@ describe.each<{
       useLayoutEffect(() => void seen.push(read.shown));
       return read;
     }, undefined);
+    unmount = hook.unmount;
     const answerB = hold(path);
     seen.length = 0;
     await TestRenderer.act(switchToB);
     await answerB({ data: ofB[0] });
     expect(seen).not.toContainEqual(good[0][2]);
     expect(hook.latest()).toMatchObject({ shown: ofB[1], isError: false, loading: false });
-    hook.unmount();
   });
 
   test('shows an answer that comes later in the same account', async () => {
     const answer = hold(path);
     const hook = await mountHook(useRead, undefined);
+    unmount = hook.unmount;
     await setQueueAccount('user-a');
     await answer({ data: good[0][1] });
     expect(hook.latest()).toMatchObject({ shown: good[0][2], isError: false });
-    hook.unmount();
   });
 });
 
 test.each(LEAVING)('useInsights: after a %s a refetch leaves neither list on screen', async (_label, leave) => {
   Object.assign(replies, { insights: { data: [INSIGHT] }, anomalies: { data: [ANOMALY] } });
   const hook = await mountHook(() => useInsights(), undefined);
+  unmount = hook.unmount;
   expect(hook.latest()).toMatchObject({ insights: [{ id: 'i1' }], anomalies: [{ id: 'a1' }] });
 
   const answer = hold('insights');
@@ -274,12 +286,12 @@ test.each(LEAVING)('useInsights: after a %s a refetch leaves neither list on scr
   await TestRenderer.act(leave);
   await answer({ data: [INSIGHT] });
   expect(hook.latest()).toMatchObject({ insights: [], anomalies: [], isError: false, loading: true });
-  hook.unmount();
 });
 
 function holdConsent() {
   let consent: (ok: boolean) => void = () => undefined;
   mockHasAiConsent.mockReturnValueOnce(new Promise((resolve) => (consent = resolve)));
+  release.push(() => consent(false));
   return (ok: boolean) => {
     consent(ok);
     return settle();
@@ -289,12 +301,12 @@ function holdConsent() {
 test.each(LEAVING)('useMorningBrief: a consent read before a %s fetches no brief after it', async (_label, leave) => {
   const consentOfA = holdConsent();
   const hook = await mountHook(() => useMorningBrief(), undefined);
+  unmount = hook.unmount;
   holdConsent();
   await TestRenderer.act(leave);
   await consentOfA(true);
   expect(asked).toEqual([]);
   expect(hook.latest()).toEqual({ brief: null, isError: false, loading: true });
-  hook.unmount();
 });
 
 test.each([
@@ -303,6 +315,7 @@ test.each([
 ])("useMorningBrief: B's consent is read before B's brief, %s", async (_label, isGiven, askedForB, shown) => {
   replies['morning-brief'] = { data: { brief: 'Eat more protein.' } };
   const hook = await mountHook(() => useMorningBrief(), undefined);
+  unmount = hook.unmount;
   expect(hook.latest()?.brief?.brief).toBe('Eat more protein.');
 
   const consentOfB = holdConsent();
@@ -317,12 +330,12 @@ test.each([
   expect(asked).toEqual(askedForB);
   expect(hook.latest()).toMatchObject({ isError: false, loading: false });
   expect(hook.latest()?.brief?.brief ?? null).toBe(shown);
-  hook.unmount();
 });
 
 describe('useAIQuery', () => {
   async function ask() {
     const hook = await mountHook(() => useAIQuery(), undefined);
+    unmount = hook.unmount;
     let answer: string | null | undefined;
     await TestRenderer.act(async () => {
       answer = await hook.latest()?.ask('How is my protein?');
@@ -358,6 +371,7 @@ describe('useAIQuery', () => {
     ])('%s is dropped: no text, no toast, no screen opened', async (_kind, reply) => {
       const answer = hold('query');
       const hook = await mountHook(() => useAIQuery(), undefined);
+      unmount = hook.unmount;
       let result: Promise<string | null> | undefined;
       TestRenderer.act(() => {
         result = hook.latest()?.ask('How is my protein?');
@@ -370,7 +384,6 @@ describe('useAIQuery', () => {
       expect(mockNavigate).not.toHaveBeenCalled();
       expect(useToastStore.getState().current).toBeNull();
       expect(useFeatureUse.getState().last).toBeNull();
-      hook.unmount();
     });
   });
 });

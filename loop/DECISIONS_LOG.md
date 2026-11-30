@@ -14925,3 +14925,7 @@
 - 2026-12-01 04:29 Kept the full Jest checkpoint over Jev's top pick (privacy.tsx, 81%): the notes require this checkpoint as the closing step for flagged round 809 before shared consent code is touched again, and a red run would change the plan for privacy.tsx.
 - 2026-12-01 04:29 Rewrote the rejected prompt to 5 numbered steps to meet the loop's limit of 5 steps per prompt.
 - 2026-12-01 04:29 Round 811 goes to privacy.tsx if this checkpoint is green (Jev's pick), so the deferral is one round only.
+- 2026-12-01 04:32 Round 811 checkpoint is green (429 suites, 3,726 tests, tsc 0). Recorded as done.
+- 2026-12-01 04:32 Round 812 picks the aiBrain.reads teardown over privacy.tsx. Reason: an open handle makes every later full run unreliable, and the fix is one file. privacy.tsx moves to round 813.
+- 2026-12-01 04:32 Jev signal gave no specific pick (run 80%). Kept the local choice for the reason above.
+- 2026-12-01 04:32 No shared helper for the teardown. Reuse the file's existing pattern.
