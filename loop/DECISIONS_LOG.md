@@ -14740,3 +14740,9 @@
 - 2026-12-01 03:16 Item 5 part 2 is treated as done (built in round 751, confirmed in round 764); it is not repeated.
 - 2026-12-01 03:16 Jev ranked run at 91%; agreed, since the task is one small guard with existing tests to extend.
 - 2026-12-01 03:16 Round 766 uses one component and at most five steps, per the loop note and the 5 step limit.
+- 2026-12-01 03:17 Chose the leaving screen guard because the notes schedule it for round 767 and it finishes item 5.
+- 2026-12-01 03:17 Help and feedback shape check stays on the spotted list; it is a small follow-up after item 5 closes.
+- 2026-12-01 03:17 Round 770 stays the full checkpoint, so this round runs only changed test files.
+- 2026-12-01 03:18 Rewrote the rejected round 767 prompt: added the loop/phase4 only rule, no git commands, and protected files list. Reason: loop rejected it for missing the branch rule.
+- 2026-12-01 03:18 Chose the leaving screen guard because it is the open item 5 work and was marked in progress in round 767. Feedback host was already done in 767.
+- 2026-12-01 03:18 Kept rounds 768 and 769 as bug hunt, one method each, as the notes say. Round 770 stays the full checkpoint.

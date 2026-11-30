@@ -9,9 +9,10 @@ import type { FeedbackInput, RetentionSummary } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import en from '@/lib/i18n/locales/en.json';
+import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
-const mockFeedbackPost = jest.fn<Promise<{ id: string }>, [FeedbackInput]>();
+const mockFeedbackPost = jest.fn<Promise<unknown>, [FeedbackInput]>();
 jest.mock('@/lib/api', () => ({
   api: {
     retention: {
@@ -65,7 +66,9 @@ const pressSend = (tree: Tree) =>
     send(tree).props.onPress();
   });
 
-beforeEach(() => {
+beforeEach(async () => {
+  await __resetForTests();
+  await setQueueAccount('user-a');
   mockFeedbackPost.mockReset();
   jest.mocked(showToast).mockClear();
   jest.mocked(track).mockClear();
@@ -113,6 +116,57 @@ test('error: says it could not send and lets the user try again', async () => {
   await settle();
 
   expect(showToast).toHaveBeenCalledWith({ message: L.sendFailed, tone: 'error' });
+  expect(send(tree).props.disabled).toBe(false);
+  expect(send(tree).props.loading).toBe(false);
+});
+
+async function sendAndHold() {
+  let land: (reply: unknown) => void = () => undefined;
+  mockFeedbackPost.mockReturnValue(new Promise((r) => (land = r)));
+  const tree = await render();
+  await pick(tree, L.reasons.other);
+  await pressSend(tree);
+  return async (reply: unknown) => {
+    land(reply);
+    await settle();
+    return tree;
+  };
+}
+
+test('a late reply in the same account thanks the user', async () => {
+  const land = await sendAndHold();
+  await setQueueAccount('user-a');
+  const tree = await land({ id: 'f1' });
+  expect(jest.mocked(showToast).mock.calls).toEqual([[{ message: L.sent, tone: 'success' }]]);
+  expect(send(tree).props.disabled).toBe(true);
+  expect(send(tree).props.loading).toBe(false);
+});
+
+describe.each([
+  ['sign out', closeQueueSession],
+  ['switch of account', () => setQueueAccount('user-b')],
+])('a reply after a %s', (_label, leave) => {
+  test.each<[string, () => unknown]>([
+    ['a saved reason', () => ({ id: 'f1' })],
+    ['a failure', () => Promise.reject(new Error('offline'))],
+    ['a malformed reply', () => ({})],
+  ])('%s is dropped: no message, and the screen is as it was', async (_kind, reply) => {
+    const land = await sendAndHold();
+    await leave();
+    const tree = await land(reply());
+    expect(showToast).not.toHaveBeenCalled();
+    expect(send(tree).props.loading).toBe(true);
+  });
+});
+
+test.each<[string, unknown]>([
+  ['null', null],
+  ['a list', [{ id: 'f1' }]],
+  ['an empty object', {}],
+  ['an id that is a number', { id: 1 }],
+])('a malformed reply, %s, is a failed send and can be tried again', async (_label, reply) => {
+  const tree = await (await sendAndHold())(reply);
+  expect(jest.mocked(showToast).mock.calls).toEqual([[{ message: L.sendFailed, tone: 'error' }]]);
   expect(send(tree).props.disabled).toBe(false);
   expect(send(tree).props.loading).toBe(false);
 });
