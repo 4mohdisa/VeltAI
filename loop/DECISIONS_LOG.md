@@ -15068,3 +15068,8 @@
 - 2026-12-01 05:11 Loop rejected the last prompt for 8 steps (limit 5, one screen). Cut this prompt to 5 steps and one screen, overriding the brief's 8-step rule, because the loop enforces the limit.
 - 2026-12-01 05:11 Kept item 19 as the next task: it is the open NOW item, needs no copy, and is small.
 - 2026-12-01 05:11 Item 10 gap 2 stays parked until Isa's queue.ts OK arrives.
+- 2026-12-01 05:13 Chose the bug hunt: the notes schedule it for round 843 after a green item 19, and it is a core quality check.
+- 2026-12-01 05:13 Parked the 403 covered-screen case: pressing Allow only re-saves the same consent, so no data risk; it goes to the parked list.
+- 2026-12-01 05:13 Parked the PHASE4_ROWS.md log lines: documentation only, no status change; done in the docs row 30 pass.
+- 2026-12-01 05:13 Skipped the simulator check suggested in the report: the brief allows simulator flows only in row 23 and the soak rows.
+- 2026-12-01 05:13 Scoped the round to one screen with targeted tests only, since the next full checkpoint is round 855.
