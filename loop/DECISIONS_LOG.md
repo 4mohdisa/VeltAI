@@ -14689,3 +14689,10 @@
 - 2026-12-01 03:03 Chose the full checkpoint first because the notes schedule it for round 754 and it covers rounds 751 to 753 before new work.
 - 2026-12-01 03:03 Split the prompt to five numbered steps to meet the loop limit (the earlier prompt had eight). Dropped the separate Go and simulator steps, which are not needed for this checkpoint.
 - 2026-12-01 03:03 Kept the rule that a changed assertion needs a recorded decision, so any test change stays visible.
+- 2026-12-01 03:04 Chose aiBrain (item 5 part 4) because it is the next open step in the handover and matches the readInSession pattern already used for gym reads.
+- 2026-12-01 03:04 Kept to one row step with a focused test file, per the time box and the rule that a prompt covers one step of a row.
+- 2026-12-01 03:04 Did not run the full suite: round 755 already passed a full checkpoint, and the next checkpoint is at 760.
+- 2026-12-01 03:04 Kept the leftover items (energy error state, account switch on mounted screens, gymShapes rename) parked, not done in this round.
+- 2026-12-01 03:04 Round 756 prompt was rejected by the loop for having 8 steps; re-issued as 5 steps. The loop's 5 step cap wins over the brief's 8 step allowance, so every prompt is capped at 5 steps.
+- 2026-12-01 03:04 Kept item 5 part 4 (aiBrain) as the next task, as already set in the notes. Jev ranked run highest (71%) and last round was clean.
+- 2026-12-01 03:04 Full Jest checkpoint stays at round 760, so this round runs only changed files.

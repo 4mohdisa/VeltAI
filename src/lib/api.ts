@@ -1327,7 +1327,8 @@ export const api = {
       req
         .get<MorningBriefResponse>('/api/ai/morning-brief')
         .then((r) => {
-          if (!r.brief || r.state === 'not_enough_data') return null;
+          if (r.state === 'not_enough_data' || r.brief === '') return null;
+          if (typeof r.brief !== 'string') throw new ApiError(200, 'invalid morning brief', { code: INVALID_RESPONSE });
           const now = new Date();
           // The device's calendar day, not UTC: toISOString() files an
           // Australian morning brief under yesterday.

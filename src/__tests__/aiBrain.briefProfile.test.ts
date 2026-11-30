@@ -43,7 +43,16 @@ const BRIEF: MorningBrief = {
   generated_at: '2026-11-25T07:00:00Z',
 };
 
-const PROFILE = { not_enough_data: false } as AIBrainProfile;
+const PROFILE: AIBrainProfile = {
+  typical_daily_calories: 2100,
+  typical_macros: null,
+  goal_adherence_score: 80,
+  eating_patterns: null,
+  gym_patterns: {},
+  scan_accuracy_profile: null,
+  last_rebuilt: '2026-11-25T07:00:00Z',
+  not_enough_data: false,
+};
 
 function deferred<T>() {
   let resolve!: (value: T) => void;

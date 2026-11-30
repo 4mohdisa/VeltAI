@@ -6,17 +6,17 @@ import type { GymPatterns } from '@/lib/api';
 type Check = (v: unknown) => boolean;
 type Fields = Record<string, unknown>;
 
-const isText: Check = (v) => typeof v === 'string';
-const isNumber: Check = (v) => typeof v === 'number';
+export const isText: Check = (v) => typeof v === 'string';
+export const isNumber: Check = (v) => typeof v === 'number';
 const isFlag: Check = (v) => typeof v === 'boolean';
-const isObject = (v: unknown): v is Fields => typeof v === 'object' && v !== null && !Array.isArray(v);
-const orNull =
+export const isObject = (v: unknown): v is Fields => typeof v === 'object' && v !== null && !Array.isArray(v);
+export const orNull =
   (check: Check): Check =>
   (v) => v === null || check(v);
-const listOf =
+export const listOf =
   (check: Check): Check =>
   (v) => Array.isArray(v) && v.every(check);
-const withFields =
+export const withFields =
   (checks: Record<string, Check>): Check =>
   (v) => isObject(v) && Object.entries(checks).every(([field, check]) => check(v[field]));
 

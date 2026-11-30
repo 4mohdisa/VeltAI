@@ -1,6 +1,6 @@
 // AI brain data hooks — the seam between the AI screens and the backend. Every
 // hook tries the API on mount; a failed read leaves the empty/null state and
-// sets isError (no throws), so the screens still render their
+// sets isError (no throws), a late or wrong-shaped answer included, so the screens still render their
 // empty/loading/not-enough-data states with or without a backend. See src/lib/api ai.* for the endpoint
 // reconciliation (anomalies + PATCH mark-shown/engaged have no server route and
 // resolve to empty/no-op).
@@ -13,6 +13,8 @@ import i18n from '@/lib/i18n';
 import type { AIAnomaly, AIBrainProfile, AIInsight, MorningBrief } from '@/lib/types';
 import { handleUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import { isAnomalies, isAnswer, isInsights, isMorningBrief, isProfile } from './aiShapes';
+import { readInSession } from './session';
 
 /** Today's morning brief, or null when there's none / not enough data. Marks it
  *  shown (best-effort) once fetched. Fetches NOTHING until the one-time
@@ -24,10 +26,11 @@ export function useMorningBrief(): { brief: MorningBrief | null; loading: boolea
 
   useEffect(() => {
     let active = true;
-    hasAiConsent()
+    // The consent is read in the session too: one account's never fetches another's brief.
+    readInSession(hasAiConsent(), (ok) => typeof ok === 'boolean')
       .then((ok) => {
         if (!ok || !active) return null;
-        return api.ai.getMorningBrief();
+        return readInSession(api.ai.getMorningBrief(), isMorningBrief);
       })
       .then((b) => {
         if (!active || !b) return;
@@ -69,7 +72,10 @@ export function useInsights(): {
 
   useEffect(() => {
     let active = true;
-    Promise.all([api.ai.getInsights(), api.ai.getAnomalies()])
+    Promise.all([
+      readInSession(api.ai.getInsights(), isInsights),
+      readInSession(api.ai.getAnomalies(), isAnomalies),
+    ])
       .then(([ins, ano]) => {
         if (!active) return;
         setInsights(ins);
@@ -79,6 +85,7 @@ export function useInsights(): {
       .catch(() => {
         if (!active) return;
         setInsights([]);
+        setAnomalies([]);
         setIsError(true);
       })
       .finally(() => {
@@ -121,8 +128,7 @@ export function useBrainProfile(): {
 
   useEffect(() => {
     let active = true;
-    api.ai
-      .getProfile()
+    readInSession(api.ai.getProfile(), isProfile)
       .then((p) => {
         if (active) setProfile(p);
       })
@@ -166,7 +172,7 @@ export function useAIQuery(): {
       setUnavailable(false);
     }
     try {
-      const res = await api.ai.query(question, 'ai-query');
+      const res = await readInSession(api.ai.query(question, 'ai-query'), isAnswer);
       if (res.state === 'not_enough_data') {
         return i18n.t('aiQuery.notEnoughData');
       }

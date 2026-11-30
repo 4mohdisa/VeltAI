@@ -28,7 +28,17 @@ jest.mock('@/lib/api', () => ({
       getInsights: (...args: unknown[]) => mockGetInsights(...args),
       getAnomalies: () => Promise.resolve([]),
       // A learned profile, so an empty feed reads "no insights", not "learning".
-      getProfile: () => Promise.resolve({ not_enough_data: false }),
+      getProfile: () =>
+        Promise.resolve({
+          typical_daily_calories: 2100,
+          typical_macros: null,
+          goal_adherence_score: 80,
+          eating_patterns: null,
+          gym_patterns: {},
+          scan_accuracy_profile: null,
+          last_rebuilt: '2026-11-01T00:00:00Z',
+          not_enough_data: false,
+        }),
     },
   },
 }));
