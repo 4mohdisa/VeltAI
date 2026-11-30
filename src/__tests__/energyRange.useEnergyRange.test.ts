@@ -55,6 +55,7 @@ const serveWeeks = (byEnd: Record<string, EnergyBalance[]>) =>
 const settle = () => TestRenderer.act(async () => void (await new Promise((r) => setImmediate(r))));
 
 const FAILED = { days: [], loading: false, isError: true };
+const READING_AGAIN = { days: [], loading: true, isError: false };
 
 beforeEach(async () => {
   mockGetWeek.mockReset();
@@ -106,7 +107,8 @@ test('a missing day: no row is invented for it, and a day without a burn keeps i
   expect(range?.days.find((d) => d.date === '2026-01-18')).toMatchObject({ calories_out_total: null, net_balance: null });
 });
 
-/** Mount with both week reads held; `answer` settles the one for an end date. */
+/** Mount with both week reads held; `answer` settles the one for an end date. The reads that
+ *  follow a `leaveBy` get no answer. */
 async function mountHeld() {
   const held: Record<string, (week: WeeklyEnergyBalance) => void> = {};
   mockGetWeek.mockImplementation((end: string) => new Promise((resolve) => (held[end] = resolve)));
@@ -117,6 +119,10 @@ async function mountHeld() {
       held[end](weekly([day(end)]));
       return settle();
     },
+    leaveBy: (leave: () => Promise<void>) => {
+      mockGetWeek.mockImplementation(() => new Promise(() => undefined));
+      return TestRenderer.act(leave);
+    },
   };
 }
 
@@ -125,11 +131,11 @@ describe.each([
   ['account switch', () => setQueueAccount('user-b')],
 ])('a late answer, after a %s', (_label, leave) => {
   test('is dropped', async () => {
-    const { hook, answer } = await mountHeld();
-    await leave();
+    const { hook, answer, leaveBy } = await mountHeld();
+    await leaveBy(leave);
     await answer(TODAY);
     await answer(WEEK_BEFORE);
-    expect(hook.latest()).toMatchObject(FAILED);
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
     hook.unmount();
   });
 
@@ -137,23 +143,33 @@ describe.each([
     [TODAY, WEEK_BEFORE],
     [WEEK_BEFORE, TODAY],
   ])('drops the week ending %s that was answered before it too', async (before, after) => {
-    const { hook, answer } = await mountHeld();
+    const { hook, answer, leaveBy } = await mountHeld();
     await answer(before);
-    await leave();
+    await leaveBy(leave);
     await answer(after);
-    expect(hook.latest()).toMatchObject(FAILED);
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
     hook.unmount();
   });
 
-  test('replaces the days shown when it is a refetch', async () => {
-    const { hook, answer } = await mountHeld();
+  test('leaves no error shown before it', async () => {
+    mockGetWeek.mockRejectedValue(new Error('network request failed'));
+    const hook = await mountHook(() => useEnergyRange(), undefined);
+    expect(hook.latest()).toMatchObject(FAILED);
+    mockGetWeek.mockImplementation(() => new Promise(() => undefined));
+    await TestRenderer.act(leave);
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
+    hook.unmount();
+  });
+
+  test('is dropped, with the days shown before it, when it is a refetch', async () => {
+    const { hook, answer, leaveBy } = await mountHeld();
     await answer(TODAY);
     await answer(WEEK_BEFORE);
     TestRenderer.act(() => hook.latest()?.refetch());
-    await leave();
+    await leaveBy(leave);
     await answer(TODAY);
     await answer(WEEK_BEFORE);
-    expect(hook.latest()).toMatchObject(FAILED);
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
     hook.unmount();
   });
 });

@@ -9,11 +9,12 @@
 //
 // Failure posture copied from useEnergyWeek (./energy.ts): loading starts true
 // and only clears in .finally, any failure yields no data, nothing throws.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
 import { dateLocale } from '@/lib/formatting';
 import i18n from '@/lib/i18n';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { isEnergyWeek } from './gymShapes';
 import { todayISO } from './mappers';
 import { readInSession } from './session';
@@ -118,6 +119,16 @@ export function useEnergyRange(end: string = todayISO()): EnergyRange {
   const [isError, setIsError] = useState(false);
   const [nonce, setNonce] = useState(0);
 
+  // The last account's days go in the render that sees the change, as for useEnergyWeek.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    setDays([]);
+    setLoading(true);
+    setIsError(false);
+  }
+
   useEffect(() => {
     let active = true;
     // Guarded as a whole too: a window answered before its user left can wait on one answered after.
@@ -138,7 +149,7 @@ export function useEnergyRange(end: string = todayISO()): EnergyRange {
     return () => {
       active = false;
     };
-  }, [end, nonce]);
+  }, [end, nonce, session]);
 
   const refetch = useCallback(() => {
     setLoading(true);

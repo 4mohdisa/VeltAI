@@ -14852,3 +14852,7 @@
 - 2026-12-01 03:47 Chose energy.ts alone because the last prompt was rejected for covering more than one module; the other item 11 hooks go one per round.
 - 2026-12-01 03:47 Full Jest moved to the next checkpoint; this round runs tsc once, ESLint once and the changed tests only, to avoid repeat tsc runs.
 - 2026-12-01 03:47 Rounds 774 to 792 still need one-line notes in PHASE4_ROWS.md; added to the next checkpoint round.
+- 2026-12-01 03:49 Chose useEnergyRange: it is the next item 11 hook and Jev's first pick (95%). It also covers the tsc and ESLint checks that were not run after the act edit in round 793, so the energy.ts flag is closed in one round and no separate closing check round is spent.
+- 2026-12-01 03:49 Round 793 flag handled as the one allowed follow-up for energy.ts. Not a second closing check round for the same task.
+- 2026-12-01 03:49 Step 5 adds the missing PHASE4_ROWS.md notes for round 793 and 794 (the earlier gap from rounds 774 to 792 is still open in KNOWN_ISSUES.md and is not fixed here).
+- 2026-12-01 03:49 Jev's signal confirms this pick, so no second look was needed.

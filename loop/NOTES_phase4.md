@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 793)
+# Lume Loop Notes: Phase 4 (round 794)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
@@ -6,6 +6,7 @@ BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro 
 Last full Jest: round 783 (422 suites, 3,608 tests). Full Jest due at next checkpoint.
 Clean bug hunt rounds: 0 of 10.
 Prompt rule: one module group or one screen or component group per round, max 5 numbered steps, name loop/phase4.
+Round 793: energy.ts account switch done (tests pass; tsc and ESLint not run after act edit). Round 794: energyRange.ts, which closes that gap.
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -36,6 +37,7 @@ Prompt rule: one module group or one screen or component group per round, max 5 
 - Launch links go to gate first and may drop the named screen.
 - Prompt is recorded when the chip shows. Host returns false only for a failed send.
 - Direct account switch (session.ts): stores empty for food, gym, user, settings; signed-out entries kept.
+- Energy hooks (energy.ts, round 793): read again on account change, same as queueSession pattern.
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - Jev signals: advisory only; not mentioned to Claude Code.
 
@@ -50,7 +52,7 @@ Prompt rule: one module group or one screen or component group per round, max 5 
 8. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 9. Late session restore tried once; no network keeps app signed out until relaunch.
 10. Malformed 2xx reply to a saved send invites duplicate (chip and three forms).
-11. Mounted hooks keep old account data. Round 793: energy.ts. Then one per round: energyRange.ts, gymRange.ts, gymSchedule.ts, aiBrain.ts, useWeeklyMacros, useHydration.
+11. Mounted hooks keep old account data. Done: energy.ts (round 793). Next: energyRange.ts (round 794), then gymRange.ts, gymSchedule.ts, aiBrain.ts, useWeeklyMacros, useHydration. One per round.
 12. Direct switch skips rest of resetAllStores: AI consent, analytics, notification settings, reminders, feature use, scan pollers may carry over. Not tested for a normal path.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
@@ -63,4 +65,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 793: item 11, energy.ts only, with render test. Then tsc, changed tests. Then the next item 11 hook (energyRange.ts). Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round, with a full Jest checkpoint before the first bug hunt round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 794: item 11, energyRange.ts only, with its account switch render test. Run tsc, ESLint (including energy.reads.test.ts) and changed tests. Then gymRange.ts. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round, with a full Jest checkpoint before the first bug hunt round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
