@@ -15101,3 +15101,8 @@
 - 2026-12-01 05:22 Goals.tsx typed-text check moved to after bugs 16 and 13: a data leak outranks a leftover reason leak.
 - 2026-12-01 05:22 Step limit kept at 5 although the brief allows 8; this round is one focused fix.
 - 2026-12-01 05:22 No queue.ts edit: Isa has not approved it, so the fix stays in the read layer.
+- 2026-12-01 05:27 Round 850 picks food/history.tsx over bug 13: an open cross-account data leak takes priority, as in round 849.
+- 2026-12-01 05:27 Screen-only fix: no queue.ts, api.ts or shared hook edits, because those need Isa's approval.
+- 2026-12-01 05:27 Same-class risks in scan-calibration, integrations and RecipesList are parked for later rounds, one screen per round.
+- 2026-12-01 05:27 Round 850 runs only targeted Jest; the full checkpoint stays at round 855.
+- 2026-12-01 05:27 Jev signal (run 75%) followed; advisory only, not mentioned to Claude Code.

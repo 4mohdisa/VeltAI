@@ -7,7 +7,7 @@
 // a 600 ms fake loading state and a pull-to-refresh that spun for 700 ms and
 // changed nothing. It now fetches the real per-day totals from
 // /api/food/summary and the real sessions from the gym store.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,8 @@ import { dateLocale, formatCalories } from '@/lib/formatting';
 import { api } from '@/lib/api';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { GYM_SESSION_HYDRATE_LIMIT } from '@/lib/data/hooks';
+import { storeInSession } from '@/lib/data/session';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 const DAYS = 7;
 
@@ -55,7 +57,36 @@ function labelFor(offset: number, iso: string, t: TFunction, language: string): 
 /** The thrown value as an Error; the message is never shown to the user. */
 const asLoadError = (e: unknown): Error => (e instanceof Error ? e : new Error('Could not load history'));
 
+async function readDays(): Promise<DayRow[]> {
+  const days = Array.from({ length: DAYS }, (_, i) => ({ offset: i, iso: isoDaysAgo(i) }));
+  // Sessions come from the API rather than the gym store: the store's mapper
+  // converts date to a display label ('Today', 'Mon 14 Jul') and loses the ISO
+  // day we need to match against, so the store cannot answer this question.
+  const gymRows = await api.gym.listSessions({
+    from: days[DAYS - 1].iso,
+    limit: GYM_SESSION_HYDRATE_LIMIT,
+  });
+  const gymDays = new Set(gymRows.map((r) => r.date));
+  // One request per day: /api/food/summary is per-date. A failure on any day
+  // fails the screen rather than showing a partial history that reads as
+  // "you ate nothing that day".
+  const summaries = await Promise.all(days.map((d) => api.foodLogs.summary(d.iso)));
+  return days.map((d, i) => ({
+    iso: d.iso,
+    offset: d.offset,
+    kcal: summaries[i]?.calories ?? 0,
+    gym: gymDays.has(d.iso),
+  }));
+}
+
+// What is read belongs to the session it was read in: a new one starts afresh, and an
+// answer that comes after it counts for nothing.
 export default function MealHistoryScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <MealHistory key={session} />;
+}
+
+function MealHistory() {
   const { t, i18n } = useTranslation();
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -68,55 +99,23 @@ export default function MealHistoryScreen() {
     router.back();
   };
 
-  const load = useCallback(async () => {
-    const days = Array.from({ length: DAYS }, (_, i) => ({ offset: i, iso: isoDaysAgo(i) }));
-    // Sessions come from the API rather than the gym store: the store's mapper
-    // converts date to a display label ('Today', 'Mon 14 Jul') and loses the ISO
-    // day we need to match against, so the store cannot answer this question.
-    const gymRows = await api.gym.listSessions({
-      from: days[DAYS - 1].iso,
-      limit: GYM_SESSION_HYDRATE_LIMIT,
+  const load = useCallback((finish: () => void) => {
+    storeInSession(readDays(), (days) => {
+      setRows(days);
+      setError(null);
+      finish();
+    }).catch((e: unknown) => {
+      setError(asLoadError(e));
+      finish();
     });
-    const gymDays = new Set(gymRows.map((r) => r.date));
-    // One request per day: /api/food/summary is per-date. A failure on any day
-    // fails the screen rather than showing a partial history that reads as
-    // "you ate nothing that day".
-    const summaries = await Promise.all(days.map((d) => api.foodLogs.summary(d.iso)));
-    setRows(
-      days.map((d, i) => ({
-        iso: d.iso,
-        offset: d.offset,
-        kcal: summaries[i]?.calories ?? 0,
-        gym: gymDays.has(d.iso),
-      })),
-    );
   }, []);
 
-  useEffect(() => {
-    let alive = true;
-    const run = async () => {
-      try {
-        await load();
-        if (alive) setError(null);
-      } catch (e) {
-        if (alive) setError(asLoadError(e));
-      } finally {
-        if (alive) setLoading(false);
-      }
-    };
-    void run();
-    return () => {
-      alive = false;
-    };
-  }, [load]);
+  useEffect(() => load(() => setLoading(false)), [load]);
 
   const onRefresh = useCallback(() => {
     haptics.impactLight(); // pull-to-refresh trigger
     setRefreshing(true);
-    load()
-      .then(() => setError(null))
-      .catch((e: unknown) => setError(asLoadError(e)))
-      .finally(() => setRefreshing(false));
+    load(() => setRefreshing(false));
   }, [load]);
 
   // A day with no logged food is a real answer, but a history of nothing but
@@ -139,10 +138,7 @@ export default function MealHistoryScreen() {
           message={t('history.loadFailed')}
           onRetry={() => {
             setLoading(true);
-            void load()
-              .then(() => setError(null))
-              .catch((e: unknown) => setError(asLoadError(e)))
-              .finally(() => setLoading(false));
+            load(() => setLoading(false));
           }}
         />
       ) : !hasAnything ? (
