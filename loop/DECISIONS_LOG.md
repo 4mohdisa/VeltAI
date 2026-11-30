@@ -14793,3 +14793,10 @@
 - 2026-12-01 03:30 Chose FeatureFeedbackHost as the next single file, as planned in round 778 and matching the one file per round rule.
 - 2026-12-01 03:30 The automatic flag on round 778 (type check or tests not run) is treated as a false positive: tsc gave 0 errors, ESLint was clean and the changed render test passed. Full Jest is a checkpoint task, so it is not recorded under Blocked on Isa.
 - 2026-12-01 03:30 Round 780 stays the full checkpoint. Bug hunt rounds start at 781 as planned.
+- 2026-12-01 03:31 Chose the planned round 780 checkpoint over the three spotted items, because the notes fix this order and the last full run was round 770.
+- 2026-12-01 03:31 Jev run 74% agrees with the planned checkpoint, so no override.
+- 2026-12-01 03:31 Round 779 was not flagged, so no follow-up round is needed.
+- 2026-12-01 03:31 Spotted items (retry throttle, duplicate after malformed reply, ignored false) move to row 31 after the checkpoint, before bug hunt rounds resume.
+- 2026-12-01 03:31 Rewrote the rejected checkpoint prompt with 5 numbered steps. The loop cap of 5 applies, even though the brief's override 5 allows 8.
+- 2026-12-01 03:31 Kept round 780 as the full checkpoint, as planned in the last notes, before the spotted items (a) to (c).
+- 2026-12-01 03:31 Did not start bug hunt until the checkpoint is recorded; the checkpoint itself is not a bug hunt round.
