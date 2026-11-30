@@ -14404,3 +14404,11 @@
 - 2026-12-01 00:32 Midnight fix split into three single-screen rounds (Training, gym session, Today energy card), then the full Jest and tsc checkpoint, so each prompt stays small.
 - 2026-12-01 00:32 Checkpoint moves from round 698 to after the third midnight fix, since round 697 is re-run as this prompt.
 - 2026-12-01 00:32 Jev run 98% agreed on continuing; no stop or ask needed.
+- 2026-12-01 00:34 Chose gym session (plan order from round 697) over the Energy screen suggested in the report, because the notes plan lists it as round 698 and Energy follows as round 699.
+- 2026-12-01 00:34 Jev run signal (97%) agrees with running a row 31 step; no conflict.
+- 2026-12-01 00:34 Checkpoint stays at round 700 per plan; no full Jest this round to keep the step small.
+- 2026-12-01 00:34 Training round 697 accepted as done: tsc 0, break checks done, 89 of 89 Training tests pass.
+- 2026-12-01 00:34 Rewrote the rejected prompt to 5 numbered steps, the loop maximum, instead of the 8 allowed by Isa override 5. Same task, same checks.
+- 2026-12-01 00:34 Kept the gym session midnight fix as round 698, as the plan in the notes says. Energy follows at 699.
+- 2026-12-01 00:34 Did not pick the scan removal and sign out task: it is on Blocked on Isa and needs a design call.
+- 2026-12-01 00:34 Jev ran at 99% for run, so no change of pick.

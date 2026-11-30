@@ -25,6 +25,7 @@ import { lastSetsFor, useGymRange, type LastSets } from '@/lib/data/gymRange';
 import { useToday } from '@/lib/data/gymSchedule';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { hydrateGym } from '@/lib/data/hooks';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { color, motion, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
@@ -190,7 +191,7 @@ function inputFor(row: Row, st: RowState | undefined): GymExerciseInput | null {
 export default function GymSessionScreen(): JSX.Element {
   const { t } = useTranslation();
   const { today, loading, isError, refetch, revalidate } = useToday();
-  const { sessions: history } = useGymRange(HISTORY_DAYS);
+  const { sessions: history } = useGymRange(HISTORY_DAYS, useLocalDay());
   const navigation = useNavigation();
   const { mode: modeParam } = useLocalSearchParams<{ mode?: string }>();
   const mode = isSessionMode(modeParam) ? modeParam : undefined;
