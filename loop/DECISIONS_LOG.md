@@ -15085,3 +15085,8 @@
 - 2026-12-01 05:18 Used the ai-query.tsx session-key fix as the pattern, since it is already tested and reviewed.
 - 2026-12-01 05:18 Targeted tests and tsc only; full Jest waits for the round 855 checkpoint.
 - 2026-12-01 05:18 Dropped the old 'Round 845' status line and compressed Parked and Spotted lists to keep the notes under 600 words. No items removed from the open list.
+- 2026-12-01 05:20 Chose the follow-up over Jev's pick (leaving screen, 94%): the automatic flag means the feedback task is not verified, and the assertion was tightened after the only type check. Stacking the leaving screen on an unverified change breaks the one follow-up rule. Reason written to notes; leaving screen is next.
+- 2026-12-01 05:20 One follow-up only for this task; if the rerun is green, the leaving screen is next round, with no further closing checks on the feedback screen.
+- 2026-12-01 05:20 Full Jest stays at the round 855 checkpoint; this round runs four files only.
+- 2026-12-01 05:20 Lost unsent feedback text after a session change is kept as designed (the old test pinned the opposite; changed under the clean code and switch rules). Not re-raised.
+- 2026-12-01 05:20 Duplicate feedback send after a session ends stays parked under the feedback dedup ruling from Isa.
