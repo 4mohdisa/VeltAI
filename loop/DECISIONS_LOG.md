@@ -14725,3 +14725,7 @@
 - 2026-12-01 03:12 Chose the feedback screen shape check because round 761 left it in progress and it follows the leaving screen pattern.
 - 2026-12-01 03:12 Kept the prompt to the same scope as round 761. Leftover row 31 items stay parked by time box.
 - 2026-12-01 03:12 No new strings in es or fr; en only per override 1.
+- 2026-12-01 03:14 Chose the full checkpoint as the one allowed follow-up to the flagged round 762 report, per override 6 (one follow-up per flagged task, no second closing-check round in a row).
+- 2026-12-01 03:14 Asked for a row 31 progress line covering 756 to 762 but not a reconstruction of 756 to 760, as the notes say no reconstruction.
+- 2026-12-01 03:14 Restricted fixes to the four changed files and the gym shapes helper, so any unrelated failure is parked rather than risking protected or out of scope files.
+- 2026-12-01 03:14 Next round after this one moves to item 5 part 2 (energyRange.ts), not another closing check, to respect the two-rounds-in-a-row rule.
