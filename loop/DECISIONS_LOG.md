@@ -14421,3 +14421,11 @@
 - 2026-12-01 00:37 Energy report was complete with passing tests and a break check, so no follow-up round was spent on it; the flag is treated as covered.
 - 2026-12-01 00:37 Checkpoint moves to round 701 or after the This week fix, when a fresh full run is useful again.
 - 2026-12-01 00:37 No simulator flow this round, per override 7.
+- 2026-12-01 00:39 Took Jev's first choice (TodayCard reads). The report's NEXT names it, it is the last default-day caller in src/app and src/components, and it is the same midnight class as the finished This week fix.
+- 2026-12-01 00:39 The flagged This week task is closed as partly done. Its leftovers (old Today label until the new read lands, a read error from before midnight staying on screen, a picked bar after midnight with no test, a workout opened before midnight and saved under the new day) are parked in the midnight list. No second follow-up round, per override 6.
+- 2026-12-01 00:39 The loop note's Blocked on Isa rule does not apply: the flag was about leftovers, not an external blocker, and nothing here needs Isa.
+- 2026-12-01 00:39 Full checkpoint moved to round 702, since round 699 ran one and the latest changes are small.
+- 2026-12-01 00:39 Loop rejected the last prompt for having 8 steps (max 5). Rewrote the same task in 5 steps. Same scope, same test and break check.
+- 2026-12-01 00:39 Kept TodayCard as the next task: Jev ranked it first (94%) and the last report names it as NEXT.
+- 2026-12-01 00:39 Did not run the full Jest suite this round; the checkpoint stays at round 702 as planned.
+- 2026-12-01 00:39 Kept the rule of one follow-up per flagged task; This week leftovers stay parked.

@@ -17,6 +17,7 @@ import type { GymSession, TodayWorkout } from '@/lib/api';
 import { useEnergyBalance } from '@/lib/data/energy';
 import { useGymRange } from '@/lib/data/gymRange';
 import { useToday } from '@/lib/data/gymSchedule';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { categoryAccent, color, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { displayToKg, formatEnergy, formatWeight } from '@/lib/units';
@@ -191,10 +192,11 @@ function LoggedSessionDetail({ session }: { session: GymSession }): JSX.Element 
  *  rather than claiming 0 kcal burned. */
 function LoggedCard({ title, sessionId }: { title: string; sessionId: string | null }): JSX.Element {
   const { t } = useTranslation();
-  const { balance } = useEnergyBalance();
+  const day = useLocalDay();
+  const { balance } = useEnergyBalance(day);
   const energyUnit = useUnitPreferences().energy;
   const burned = balance?.calories_out_exercise ?? 0;
-  const { sessions, refetch } = useGymRange(2);
+  const { sessions, refetch } = useGymRange(2, day);
   const session = sessions.find((s) => s.id === sessionId);
 
   return (
