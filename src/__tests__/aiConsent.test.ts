@@ -71,6 +71,26 @@ describe('accept', () => {
     expect(await hasAiConsent()).toBe(false);
   });
 
+  test('a device record that is not saved is false, and the consent does not count', async () => {
+    jest.mocked(setItem).mockResolvedValueOnce(false);
+    expect(await acceptAiConsent()).toBe(false);
+    expect(await stored()).toBeNull();
+    expect(await hasAiConsent()).toBe(false);
+  });
+
+  test('one that is not saved undoes no later answer, of B', async () => {
+    expect(await hasAiConsent()).toBe(false);
+    let save: (isSaved: boolean) => void = () => undefined;
+    jest.mocked(setItem).mockReturnValueOnce(new Promise((resolve) => (save = resolve)));
+    const acceptingAsA = acceptAiConsent();
+    await new Promise((r) => setImmediate(r));
+    await setQueueAccount('user-b');
+    expect(await acceptAiConsent()).toBe(true);
+    save(false);
+    expect(await acceptingAsA).toBe(false);
+    expect(await hasAiConsent()).toBe(true);
+  });
+
   test.each(LEAVING)('answered after A has %s, it stores nothing', async (_label, leave) => {
     let land: () => void = () => undefined;
     setConsent.mockReturnValueOnce(new Promise<void>((resolve) => (land = resolve)));
@@ -121,9 +141,12 @@ describe('withdraw', () => {
     expect(await withdrawing).toBe(false);
   });
 
-  test('a device record that is not saved throws, so it is not told as withdrawn', async () => {
+  test('a device record that is not saved throws, and the withdrawal holds for this run', async () => {
+    await acceptAiConsent();
     jest.mocked(setItem).mockResolvedValueOnce(false);
     await expect(revokeAiConsent()).rejects.toThrow('withdrawal not saved');
+    expect(await hasAiConsent()).toBe(false);
+    expect(await stored()).toMatchObject({ isGiven: true });
   });
 
   test.each([true, false])('replaced by B while the device record is saved (%s), it is not reported', async (isSaved) => {

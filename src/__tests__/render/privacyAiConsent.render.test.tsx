@@ -148,6 +148,19 @@ test('while the withdraw request is in flight, the row says so and a second togg
   expect(revoke).toHaveBeenCalledTimes(1);
 });
 
+test('a withdraw the server has but the device did not save shows the error message and turns the switch off', async () => {
+  consent.mockResolvedValueOnce(true).mockResolvedValue(false);
+  mockGetConsent.mockResolvedValue({ consented: true, consented_at: CONSENTED_AT });
+  revoke.mockRejectedValue(new Error('withdrawal not saved'));
+  const tree = await render();
+  expect(aiSwitch(tree).props.value).toBe(true);
+
+  await toggle(tree, false);
+  expect(useToastStore.getState().current).toMatchObject({ message: copy.aiTurnOffFailed, tone: 'error' });
+  expect(aiSwitch(tree).props.value).toBe(false);
+  expect(allText(tree)).not.toContain(givenText);
+});
+
 test('a failed withdraw shows the error message and leaves the switch on', async () => {
   consent.mockResolvedValue(true);
   mockGetConsent.mockResolvedValue({ consented: true, consented_at: CONSENTED_AT });
@@ -245,6 +258,16 @@ describe('the account changes while the screen is open', () => {
     await (outcome === 'lands' ? request.answer({ consented: false }) : request.fail());
     expect(useToastStore.getState().current).toBeNull();
     expect(aiSwitch(tree).props.value).toBe(account !== null);
+  });
+
+  test('the read after a failed withdrawal of A does not set the switch of B', async () => {
+    const tree = await render();
+    revoke.mockRejectedValueOnce(new Error('withdrawal not saved'));
+    const ofA = hold(consent, false);
+    await toggle(tree, false);
+    await changeTo('user-b');
+    await ofA.answer(false);
+    expect(aiSwitch(tree).props.value).toBe(true);
   });
 
   test("A's withdrawal that ends late does not end B's, which is stored and told", async () => {

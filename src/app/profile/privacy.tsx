@@ -26,6 +26,9 @@ async function readConsentedAt(): Promise<string | null> {
   }
 }
 
+/** The device's answer. A failed read keeps the withdraw control reachable rather than hiding it. */
+const readAiConsent = () => hasAiConsent().catch(() => true);
+
 export default function PrivacyScreen() {
   const { t } = useTranslation();
   const analyticsEnabled = useSettingsStore((s) => s.analyticsEnabled);
@@ -54,12 +57,9 @@ export default function PrivacyScreen() {
       let active = true;
       // Read here so the React Compiler makes a new effect, and a new read, per account.
       const isCurrent = () => active && queueAccount() === account;
-      // A failed read keeps the withdraw control reachable rather than hiding it.
-      void hasAiConsent()
-        .catch(() => true)
-        .then((ok) => {
-          if (isCurrent()) setAiConsent(ok);
-        });
+      void readAiConsent().then((ok) => {
+        if (isCurrent()) setAiConsent(ok);
+      });
       void readConsentedAt().then((at) => {
         if (isCurrent()) setConsentedAt(at);
       });
@@ -82,6 +82,9 @@ export default function PrivacyScreen() {
       showToast({ message: t('settings.privacyDetails.aiTurnedOff'), tone: 'success' });
     } catch {
       showToast({ message: t('settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
+      // Off for this run when the server withdrew and only the device record was not saved.
+      const isStillGiven = await readAiConsent();
+      if (queueAccount() === account) setAiConsent(isStillGiven);
     } finally {
       // Another account's own withdrawal may be running by now.
       if (queueAccount() === account) setRevoking(false);

@@ -14934,3 +14934,8 @@
 - 2026-12-01 04:36 Limited the round to one screen plus its helper, within the 5-step limit.
 - 2026-12-01 04:36 Did not use the Jev signal in the prompt; it is advisory only.
 - 2026-12-01 04:36 Treated the aiBrain.reads.test.ts teardown as done per the report (type check, lint, 102 tests, no worker exit warning).
+- 2026-12-01 04:40 Chose run over ask: Jev put ask at 82%, but the manager never asks Isa. The remaining privacy items that need no ruling can be fixed now, and I checked the report to confirm this.
+- 2026-12-01 04:40 This is the one allowed follow-up for the flagged privacy.tsx task (flag rule, decision 6 in the brief).
+- 2026-12-01 04:40 The A to B withdrawal and leave-screen return value change the round 799 rule, so they go to OWNER_CHECKS_phase4.md, not into this prompt.
+- 2026-12-01 04:40 Only the three named test files run this round, as the change is small. The full Jest suite waits for the next checkpoint.
+- 2026-12-01 04:40 Round 814 is a fix round, not a closing check, so the two-rounds-in-a-row closing check limit is not hit.

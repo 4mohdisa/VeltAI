@@ -191,6 +191,8 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 - [ ] **Live USDA and Open Food Facts calls (owner check pending).** Needs `USDA_API_KEY` in the environment and a daily call budget; the tests use fixtures only, so no live answer has been checked.
 - [ ] Row 26: notification settings (all on, all off, quiet hours) are device only. Isa to rule on server storage (table, API, sync).
 - [ ] **Withdrawn and never answered AI consent are both `profiles.ai_consent_at` NULL.** Seeded withdrawn users differ only by `updated_at` later than `created_at`, which any profile edit also causes. Decide whether a withdrawal must be recorded.
+- [ ] **Row 31: a withdrawal answered after a switch to another account.** A withdraws, the account switches to B before the answer, the device record still says yes, and A's consent could be sent again after a restart (found by reading the code, not reproduced). Decide whether to store the withdrawal under A's name after A has left, which changes the round 799 rule.
+- [ ] **Row 31: a withdrawal finished after leaving the Privacy screen.** It is stored and its toast still shows, as the screen is not part of the answer. Decide whether leaving the screen should count as dropping it; in that case, as when A withdraws, the account switches to B before the answer and the device record still says yes, A's consent could be sent again after a restart.
 
 ## Post launch UI
 

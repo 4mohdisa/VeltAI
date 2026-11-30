@@ -43,14 +43,20 @@ function parse(stored: string | null): Consent | null {
 }
 
 /** Stores the answer once the server has it: whether the device record was saved. Undefined
- *  when its user has left by then, and nothing is stored; a failure is dropped with it. */
+ *  when its user has left by then, and nothing is stored; a failure is dropped with it.
+ *  When it was not saved, a yes is undone and a no still holds for this run. */
 async function record(request: Promise<unknown>, isGiven: boolean): Promise<boolean | undefined> {
   let saving: Promise<boolean> | undefined;
   await storeInSession(request, () => {
     const owner = currentOwner();
     if (owner === undefined) return;
-    cached = { owner, isGiven, at: new Date().toISOString(), version: CONSENT_VERSION };
-    saving = setItem(AI_CONSENT_KEY, JSON.stringify(cached));
+    const before = cached;
+    const answer = { owner, isGiven, at: new Date().toISOString(), version: CONSENT_VERSION };
+    cached = answer;
+    saving = setItem(AI_CONSENT_KEY, JSON.stringify(answer)).then((isSaved) => {
+      if (!isSaved && isGiven && cached === answer) cached = before;
+      return isSaved;
+    });
   });
   return saving;
 }
@@ -93,9 +99,10 @@ export async function revokeAiConsent(): Promise<boolean> {
 
 /** The consent screen's accept: the server record FIRST, so a failure throws
  *  and the screen can offer a retry instead of a device flag the server would
- *  still refuse. False when the user who answered has left by then. */
+ *  still refuse. False when the user who answered has left by then, or the device
+ *  record is not saved. */
 export async function acceptAiConsent(): Promise<boolean> {
-  return (await record(api.ai.setConsent(), true)) !== undefined;
+  return (await record(api.ai.setConsent(), true)) === true;
 }
 
 /** Sign-out / tests: forget the in-memory cache (the persisted key is removed
