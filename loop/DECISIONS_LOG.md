@@ -15054,3 +15054,6 @@
 - 2026-12-01 05:06 Queue.ts Idempotency-Step-Key edit (item 10 gap 2) stays parked: it needs Isa's OK.
 - 2026-12-01 05:06 Withdrawal notice fix from round 837 accepted as done. Server 500 wording and the Try again copy are parked for Isa's copy ruling.
 - 2026-12-01 05:06 No full Jest this round: the last closing check was round 833 and this round is not a checkpoint.
+- 2026-12-01 05:07 Chose the consent stack bug over the full Jest checkpoint: the checkpoint is due after the next clean bug hunt round, and this round is that bug hunt.
+- 2026-12-01 05:07 Consent copy is blocked on Isa, so the fix is logic only and any string change is parked as BLOCKED.
+- 2026-12-01 05:07 Jev ranked run at 91%; agreed, no reason to override.

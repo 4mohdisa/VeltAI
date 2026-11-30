@@ -9,18 +9,18 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import AiConsentScreen from '@/app/ai-consent';
 import { useToastStore } from '@/components/display/toastStore';
-import { __resetAiConsentCache, AI_CONSENT_KEY } from '@/lib/ai/consent';
+import { __resetAiConsentCache, AI_CONSENT_KEY, revokeAiConsent } from '@/lib/ai/consent';
 import { api } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
 import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { setItem } from '@/lib/storage/secureStore';
 import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpers';
 
-jest.mock('@/lib/api', () => ({ api: { ai: { setConsent: jest.fn() } } }));
+jest.mock('@/lib/api', () => ({ api: { ai: { setConsent: jest.fn(), revokeConsent: jest.fn() } } }));
 
 const mockCanGoBack = jest.fn(() => true);
-// Puts the screen behind another one, as the navigator does: the effect's cleanup runs.
-let mockBlur: () => void = () => undefined;
+// As the navigator does it: the effect runs while the screen is in front, and again on return.
+const mockFocus = { isInFront: true, listeners: new Set<() => void>() };
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
   return {
@@ -28,11 +28,25 @@ jest.mock('expo-router', () => {
     useLocalSearchParams: jest.fn(() => ({})),
     useFocusEffect: (effect: () => () => void) =>
       useEffect(() => {
-        mockBlur = effect();
-        return mockBlur;
+        let stop: (() => void) | undefined;
+        const follow = () => {
+          stop?.();
+          stop = mockFocus.isInFront ? effect() : undefined;
+        };
+        follow();
+        mockFocus.listeners.add(follow);
+        return () => {
+          mockFocus.listeners.delete(follow);
+          stop?.();
+        };
       }, [effect]),
   };
 });
+
+jest.mock('@/components/display/LoadingSkeleton', () => ({
+  Skeleton: () => null,
+  SkeletonList: () => null,
+}));
 
 jest.mock('@/lib/storage/secureStore', () => ({
   ...jest.requireActual('@/lib/storage/secureStore'),
@@ -56,6 +70,7 @@ const render = () =>
   );
 
 beforeEach(() => {
+  mockFocus.isInFront = true;
   __resetAiConsentCache();
   setConsent.mockReset();
   (setItem as jest.Mock).mockClear();
@@ -300,20 +315,58 @@ describe('row 5, item 14: a save answered late', () => {
       expect(buttonWithTitle(tree, copy.accept)?.props.disabled).toBe(false);
     };
 
-    test.each([
-      ['succeeded', true],
-      ['failed', false],
-    ])('the device write %s: no notice, no toast, no navigation, and Allow is ready again', async (_label, isSaved) => {
+    const setInFront = (isInFront: boolean) =>
+      act(async () => {
+        mockFocus.isInFront = isInFront;
+        mockFocus.listeners.forEach((follow) => follow());
+        await new Promise((r) => setImmediate(r));
+      });
+
+    async function saveBehind() {
       const { tree, finish } = await allowAndHoldWrite();
-      mockBlur();
-      await finish(isSaved);
+      await setInFront(false);
+      await finish(true);
+      return tree;
+    }
+
+    test('the device write failed: no notice, no toast, no navigation, and Allow is ready again', async () => {
+      const { tree, finish } = await allowAndHoldWrite();
+      await setInFront(false);
+      await finish(false);
+      expectReady(tree);
+      expect(toast()).toBeNull();
+    });
+
+    test('saved: Allow and Not now are not ready, and it returns only when in front again', async () => {
+      const tree = await saveBehind();
+      expect(buttonWithTitle(tree, copy.accept)?.props.disabled).toBe(true);
+      expect(buttonWithTitle(tree, copy.accept)?.props.loading).toBe(false);
+      expect(buttonWithTitle(tree, copy.decline)?.props.disabled).toBe(true);
+      expect(allText(tree)).not.toContain(copy.error);
+      expect(toast()).toBeNull();
+      expectNoNavigation();
+
+      setConsent.mockResolvedValue({ consented: true });
+      await setInFront(true);
+      expect(jest.mocked(router.replace).mock.calls).toEqual([['/insights']]);
+    });
+
+    test.each<[string, () => Promise<unknown>]>([
+      ['withdrawn', revokeAiConsent],
+      ['followed by an account change', () => setQueueAccount('user-b')],
+      ['followed by a sign-out', closeQueueSession],
+    ])('saved, then %s before the return: no navigation, and Allow is ready again', async (_label, end) => {
+      const tree = await saveBehind();
+      await act(async () => void (await end()));
+      setConsent.mockResolvedValue({ consented: true });
+      await setInFront(true);
       expectReady(tree);
       expect(toast()).toBeNull();
     });
 
     test('the server failed: the toast, as after leaving', async () => {
       const { tree, fail } = await allowAndHold('/insights');
-      mockBlur();
+      await setInFront(false);
       await fail();
       expectReady(tree);
       expect(toast()).toMatchObject({ message: copy.error, tone: 'error' });
