@@ -15049,3 +15049,8 @@
 - 2026-12-01 05:04 Kept the new copy out: the withdrawal notice wording is on the Blocked on Isa copy list, so only an existing English string may be reused; otherwise park it.
 - 2026-12-01 05:04 queue.ts step key stays parked: it needs Isa's OK first.
 - 2026-12-01 05:04 Jev ranked the next action as run at 83%, so I kept the run choice.
+- 2026-12-01 05:06 Picked the planned round 838 bug: the notes already set it as next, and it is a small, testable fix on a core screen.
+- 2026-12-01 05:06 Jev ranked ask highest (58%). Asking is not allowed, so the advisory was not used to change the action: run is kept.
+- 2026-12-01 05:06 Queue.ts Idempotency-Step-Key edit (item 10 gap 2) stays parked: it needs Isa's OK.
+- 2026-12-01 05:06 Withdrawal notice fix from round 837 accepted as done. Server 500 wording and the Try again copy are parked for Isa's copy ruling.
+- 2026-12-01 05:06 No full Jest this round: the last closing check was round 833 and this round is not a checkpoint.

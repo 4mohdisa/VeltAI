@@ -1,10 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 837)
+# Lume Loop Notes: Phase 4 (round 838)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. Park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9, 23, 31.
 Last full Jest checkpoint (round 833): tsc 0; 430 suites, 3,771 tests; 18 act warnings.
-Round 836: backend gym closing check passed (lume_test_local, race, vet, gofmt). Clean bug hunt rounds: 0 of 10.
+Round 837: withdrawal notice fixed (WithdrawalNotSavedError). Tests 48 of 48 on two files. Full Jest not run.
+Clean bug hunt rounds: 0 of 10.
 
 ## Blocked on Isa (do not retry)
 - RELEASE: apply 20261201000002 to hosted Supabase before row 31 item 3 ships. Deploy backend (discard change) before app.
@@ -14,7 +15,7 @@ Round 836: backend gym closing check passed (lume_test_local, race, vet, gofmt).
 - Item 10 gap 2 app side: send a distinct Idempotency-Step-Key per exercise. Needs OK to edit src/lib/data/queue.ts.
 - Gym exercise step unique index needs OK (not used; derived id used instead).
 - Withdrawal rulings (OWNER_CHECKS_phase4.md 194, 195): withdraw then switch account; failed withdrawal undone on restart (item 18).
-- Copy: consent, win back, leaving, target weight, paywall terms, retention, web legal and FAQ, Terms free tier, Summary gym error, withdrawal notice.
+- Copy: consent, win back, leaving, target weight, paywall terms, retention, web legal and FAQ, Terms free tier, Summary gym error, withdrawal notice. Withdrawal: 'Try again' has no direct retry (needs new line: AI is off, may return after restart). One withdrawal key is missing from es and fr, so those users see English.
 - Apple, RevenueCat, tooling: Retention access, sandbox, product IDs, prices, push and HealthKit device steps, age rating, demo account, URLs, CI, E2E account, Maestro.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of other account's write after sign in; onboarding answers cleared on sign in; AUTH_DISPATCH_DESIGN.md and eight DECISIONS.md lines; launch links may drop named screen.
 - Accept Clerk __experimental_resourceCache for offline launch (PRIVACY_DATA.md line needed).
@@ -24,8 +25,8 @@ Round 836: backend gym closing check passed (lume_test_local, race, vet, gofmt).
 
 ## Open work (row 31)
 1 offline launch (waits Clerk cache approval). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen; Strava return. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored; notification settings may leak. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost on restart after conflict; double send may run learning twice. 9 late session restore tried once. 10 malformed 2xx duplicates: (1) feedback sends, needs Blocked ruling; (2) gym exercise steps, backend done in 835, app side open; (3) scan confirm with no session inserts without key. 12 feedback and leaving keep A's text after direct switch. 13 food tab misses consent changed elsewhere in same account. 14 useAIQuery 'unavailable' stays after switch. 15 signing out changes session before Clerk ends it. 16 sub-ms read after direct switch can get A's data. 18 failed withdrawal undone after restart (Blocked ruling).
-Round 837 (this round): privacy.tsx withdrawal notice says 'Couldn't reach the server' when only the device write failed. Fix the logic; reuse existing English copy only.
-Spotted: consent screen stays in stack with Allow ready after save succeeds behind another screen. Insights says 'Lume is learning' while first read loads with empty feed. If feed and brain both fail, two identical error blocks show. createExercise validates body before checking repeat key (should be 400 on invalid repeat). Repeat answers 201, same as first insert.
+Round 838 (this round): Insights first load shows 'Lume is learning' with empty feed. Fix: loading state until a read finishes.
+Spotted: server failure text says 'Couldn't reach the server' even on a 500 response. Consent screen stays in stack with Allow ready after save succeeds behind another screen (aiConsent.screen.error copy may have same fault). If feed and brain both fail, two identical error blocks show. createExercise validates body before checking repeat key (should be 400 on invalid repeat). Repeat answers 201, same as first insert.
 
 ## Parked
 Today energy card and training show no error. 18 act warnings. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. Sign out: workout after another sign in counts under that account. Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. Scan Save all opens rating before confirm. corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks empty; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; 49 id::text queries; 39 npm findings. Foreground signed out schedules default reminders. gymShapes.ts rename. Always-failing edit retries silently. Unknown feedback category blank title. Form throttle ends on unmount. Unset LUME_TEST_DATABASE_URL: TestPG skips silently. Settings reset resets units and language in memory. Account switch block repeated in six files (shared hook needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 834. Direct switch: B's early data cleared; feedback and leaving inputs stay. Food misses consent changed elsewhere in same account. Brain card isError.
@@ -37,4 +38,4 @@ Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone mock: Adelaide. Render tests are *.render.test.tsx. Offline, Clerk getToken returns null. No git by Claude Code (read .git/HEAD). zsh does not split variables: use arrays. Held requests must be answered or Jest waits 15s. Wrap account changes in act. React Compiler drops deps a useCallback does not use. __resetForTests clears queue listeners, including session.ts. Render tests must mock LoadingSkeleton.
 
 ## Next
-Round 837: privacy.tsx withdrawal notice (this round). Round 838: bug hunt, read Insights first-load copy. Then bug hunt rounds, one method per round. Exit: 10 clean bug hunt rounds in a row, all gates green. Item 10 gap 2 waits for Isa's queue.ts OK.
+Round 838: Insights first-load copy (this round). Round 839: consent screen stays in stack with Allow ready (bug hunt, read the screen). Then bug hunt rounds, one method per round. Full Jest checkpoint due after the next clean bug hunt round. Exit: 10 clean bug hunt rounds in a row, all gates green. Item 10 gap 2 waits for Isa's queue.ts OK.

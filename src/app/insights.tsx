@@ -88,6 +88,9 @@ function InsightsInner() {
   };
 
   const isEmpty = !loading && insights.length === 0 && anomalies.length === 0;
+  const isLearning = brain.notEnoughData && !brain.isError;
+  // Which empty state to show is not known until the brain's first read is over.
+  const isFeedLoading = loading || (isEmpty && !isError && isLearning && brain.loading);
 
   return (
     <Screen variant="floating" eyebrow={t('insights.eyebrow')} title={t('insights.title')} showBack scroll contentStyle={{ gap: space.xl }}>
@@ -113,7 +116,7 @@ function InsightsInner() {
 
       {/* Feed area: loading → skeletons; failed → error with Retry; empty →
           learning / no-insights state. */}
-      {loading ? (
+      {isFeedLoading ? (
         <View style={{ gap: space.md }}>
           <Skeleton height={96} rounded={radius.xl} />
           <Skeleton height={96} rounded={radius.xl} />
@@ -122,7 +125,7 @@ function InsightsInner() {
       ) : isError ? (
         <ErrorState onRetry={retry} />
       ) : isEmpty ? (
-        brain.notEnoughData && !brain.isError ? (
+        isLearning ? (
           <EmptyState
             icon="sparkles-outline"
             title={t('insights.learningTitle')}
