@@ -1,13 +1,18 @@
 // Offline mutation queue — queue on network failure, flush on reconnect in order,
 // dedupe via idempotency key, survive a restart. fetch is mocked; secure-store is
 // the in-memory jest mock (moduleNameMapper).
+import * as SecureStore from 'expo-secure-store';
+
 import { ApiError } from '@/lib/api';
 import {
   runOrQueue,
   flush,
+  clearQueue,
   enqueue,
   loadQueue,
   pendingCount,
+  queuedWrites,
+  setQueueAccount,
   subscribe,
   __resetForTests,
   __resetMemoryForTests,
@@ -133,4 +138,99 @@ test('subscribe fires with the current count and on change', async () => {
   unsub();
   expect(counts[0]).toBe(0); // immediate
   expect(counts[counts.length - 1]).toBe(1); // after enqueue
+});
+
+describe('a queue the Keychain could not read', () => {
+  const FOOD = '/api/food/logs';
+  const EDIT = '/api/food/logs/{id}';
+  const stored = async () => JSON.parse((await SecureStore.getItemAsync('lume.offline.queue')) as string) as { body: unknown }[];
+  const bodies = () => queuedWrites(FOOD, EDIT).map((m) => m.body);
+  let read: jest.SpyInstance;
+
+  /** Queue `A`, then launch with a Keychain that refuses every read. */
+  async function launchUnread() {
+    offline();
+    await enqueue(FOOD, { food_name: 'A' });
+    __resetMemoryForTests();
+    read = jest.spyOn(SecureStore, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+    await loadQueue();
+  }
+  let warn: jest.SpyInstance;
+  beforeEach(() => {
+    warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  });
+
+  test('says nothing while there is nothing to keep', async () => {
+    await launchUnread();
+    await setQueueAccount('user-a');
+    expect(warn).not.toHaveBeenCalled();
+    await enqueue(FOOD, { food_name: 'B' });
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  test('is not written over by a new write, which stays in memory', async () => {
+    await launchUnread();
+    await enqueue(FOOD, { food_name: 'B' });
+    expect(bodies()).toEqual([{ food_name: 'B' }]);
+    read.mockRestore();
+    expect((await stored()).map((m) => m.body)).toEqual([{ food_name: 'A' }]);
+  });
+
+  test('is read again by the next load, before the writes made since, and kept', async () => {
+    await launchUnread();
+    await enqueue(FOOD, { food_name: 'B' });
+    read.mockRestore();
+    await loadQueue();
+    expect(bodies()).toEqual([{ food_name: 'A' }, { food_name: 'B' }]);
+    expect((await stored()).map((m) => m.body)).toEqual([{ food_name: 'A' }, { food_name: 'B' }]);
+  });
+
+  test('is sent once it can be read', async () => {
+    await launchUnread();
+    read.mockRestore();
+    online();
+    expect(await flush()).toEqual({ flushed: 1, remaining: 0 });
+    expect(await stored()).toEqual([]);
+  });
+
+  test('a write sent meanwhile does not write over it', async () => {
+    await launchUnread();
+    await enqueue(FOOD, { food_name: 'B' });
+    online();
+    expect(await flush()).toEqual({ flushed: 1, remaining: 0 });
+    read.mockRestore();
+    expect((await stored()).map((m) => m.body)).toEqual([{ food_name: 'A' }]);
+  });
+
+  test('an edit of a row joins the one stored for it, on the older version', async () => {
+    offline();
+    await enqueue(EDIT, { calories: 1, protein: 1 }, 'row-1', '1');
+    __resetMemoryForTests();
+    read = jest.spyOn(SecureStore, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+    await enqueue(EDIT, { calories: 2 }, 'row-1', '2');
+    read.mockRestore();
+    await loadQueue();
+    expect(queuedWrites(EDIT)).toEqual([expect.objectContaining({ body: { calories: 2, protein: 1 }, version: '1' })]);
+  });
+
+  test('keeps only the writes of the account that signed in meanwhile', async () => {
+    offline();
+    await setQueueAccount('user-a');
+    await enqueue(FOOD, { food_name: 'A' });
+    await setQueueAccount(null);
+    __resetMemoryForTests();
+    read = jest.spyOn(SecureStore, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+    await setQueueAccount('user-b');
+    await enqueue(FOOD, { food_name: 'B' });
+    read.mockRestore();
+    await loadQueue();
+    expect((await stored()).map((m) => m.body)).toEqual([{ food_name: 'B' }]);
+  });
+
+  test('goes when its account is deleted', async () => {
+    await launchUnread();
+    await clearQueue();
+    read.mockRestore();
+    expect(await stored()).toEqual([]);
+  });
 });

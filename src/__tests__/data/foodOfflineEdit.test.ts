@@ -2,6 +2,8 @@
 // is queued with the version it was made on, stays on screen, and is sent once. Real
 // store, API client and queue; fetch is mocked (foodServerMock.ts), secure-store is
 // the in-memory jest mock.
+import * as SecureStore from 'expo-secure-store';
+
 import { useToastStore } from '@/components/display/toastStore';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
@@ -9,7 +11,7 @@ import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import en from '@/lib/i18n/locales/en.json';
-import { __resetForTests, __resetMemoryForTests, flush, pendingCount, queuedWrites, setQueueAccount } from '@/lib/offline/queue';
+import { __resetForTests, __resetMemoryForTests, flush, loadQueue, pendingCount, queuedWrites, setQueueAccount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, PAST_DEADLINE_MS, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -435,6 +437,40 @@ test('it survives a restart: shown over the server row, and replayed once', asyn
   expect(items()).toEqual([expect.objectContaining({ calories: 300 })]);
   await replay();
   expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+  expect([held(), pendingCount()]).toEqual([undefined, 0]);
+});
+
+test('one the Keychain could not read at launch lands with the edits made since', async () => {
+  await editOffline({ calories: 300 });
+  const read = jest.spyOn(SecureStore, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  await restart();
+  await editOffline({ protein: 12 });
+  read.mockRestore();
+  warn.mockRestore();
+
+  await editOffline({ fat: 5 });
+  expect(queuedWrites(EDIT_PATH).map((m) => m.body)).toEqual([expect.objectContaining({ protein: 12, fat: 5 })]);
+  await replay();
+  editFoodItem(ID, { name: 'Big oats' });
+  await settle();
+  expect(server.rows[0]).toMatchObject({ calories: 300, protein: 12, fat: 5, food_name: 'Big oats' });
+  expect([held(), pendingCount(), toast()?.message]).toEqual([undefined, 0, en.offlineQueue.notPersisted]);
+});
+
+test('one read late is sent by the next edit of its food', async () => {
+  await editOffline({ calories: 300 });
+  const read = jest.spyOn(SecureStore, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  await restart();
+  await editOffline({ protein: 12 });
+  read.mockRestore();
+  warn.mockRestore();
+  await loadQueue();
+
+  editFoodItem(ID, { fat: 5 });
+  await settle();
+  expect(server.rows[0]).toMatchObject({ calories: 300, protein: 12, fat: 5 });
   expect([held(), pendingCount()]).toEqual([undefined, 0]);
 });
 

@@ -108,15 +108,49 @@ function areSavedAnswers(state: unknown): boolean {
   });
 }
 
-/** Corrupt saved answers read as none: a read that throws never finishes loading, and
- *  the launch gate waits on it. The next answer saved replaces them. */
-async function readSavedAnswers(name: string): Promise<string | null> {
+/** The saved answers; corrupt ones read as none, and the next answer saved replaces them.
+ *  Rejects when the Keychain could not be read. */
+async function savedAnswers(name: string): Promise<{ raw: string; state: Partial<OnboardingState> } | null> {
   const raw = await secureStorage.getItem(name);
   try {
-    return areSavedAnswers(JSON.parse(raw ?? 'null')?.state) ? raw : null;
+    const state: unknown = JSON.parse(raw ?? 'null')?.state;
+    return raw !== null && areSavedAnswers(state) ? { raw, state: state as Partial<OnboardingState> } : null;
   } catch {
     return null;
   }
+}
+
+// The last read failed, so what is saved is not known and must not be written over.
+let unread = false;
+
+/** Finishes loading even so: the launch gate waits on it. */
+async function readAnswers(name: string): Promise<string | null> {
+  try {
+    const saved = await savedAnswers(name);
+    unread = false;
+    return saved?.raw ?? null;
+  } catch {
+    unread = true;
+    return null;
+  }
+}
+
+/** Saved answers not read yet are read again first, and come back under those given since. */
+async function writeAnswers(name: string, value: string): Promise<void> {
+  if (!unread) {
+    await secureStorage.setItem(name, value);
+    return;
+  }
+  const saved = await savedAnswers(name).catch(() => undefined);
+  if (saved === undefined || !unread) return; // still unread, or a save meanwhile wrote them
+  unread = false;
+  const current = useOnboardingStore.getState();
+  const given = Object.entries(EMPTY).flatMap(([key, initial]) => {
+    const answer = current[key as keyof typeof EMPTY];
+    return answer === initial ? [] : [[key, answer]];
+  });
+  const isOther = current.account !== null && (saved?.state.account ?? current.account) !== current.account;
+  useOnboardingStore.setState({ ...(isOther ? {} : saved?.state), ...Object.fromEntries(given) });
 }
 
 export const useOnboardingStore = create<OnboardingState>()(
@@ -133,11 +167,14 @@ export const useOnboardingStore = create<OnboardingState>()(
       setCalorieTarget: (calorie_target) => set({ calorie_target }),
       setBodyType: (body_type) => set({ body_type }),
       markCompleted: () => set({ completed: true }),
-      reset: () => set({ ...EMPTY }),
+      reset: () => {
+        unread = false; // cleared on purpose, read or not
+        set({ ...EMPTY });
+      },
     }),
     {
       name: 'lume.onboarding',
-      storage: createJSONStorage(() => ({ ...secureStorage, getItem: readSavedAnswers })),
+      storage: createJSONStorage(() => ({ ...secureStorage, getItem: readAnswers, setItem: writeAnswers })),
     },
   ),
 );

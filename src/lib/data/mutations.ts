@@ -531,7 +531,7 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
       }
       const keeps = run.wasQueued ? isRetryable(e) : !(e instanceof ApiError) || isSessionExpired(e);
       if (keeps && !queuedEdit(id)) {
-        await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
+        await keepWrite(run.by, FOOD_EDIT_PATH, heldEdit(id) ?? edit, id, sent);
         await rebaseQueued(id, { tries });
       }
       if (queuedEdit(id)) throw e;
@@ -549,7 +549,9 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
  *  has (404) is dropped with its row. One that got no answer, or met an expired
  *  session, is queued, and stays held until the queue has sent it. */
 const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Promise<void> => {
-  holdEdit(id, { ...heldEdit(id), ...changes });
+  // A queued edit read late may have fields the held one does not.
+  const queued = queuedEdit(id)?.body as FoodLogPatch | undefined;
+  holdEdit(id, { ...queued, ...heldEdit(id), ...changes });
   sync(amendQueued(id, changes));
   const current = savingEdits.get(id);
   if (current && current.by.session === queueSession()) {

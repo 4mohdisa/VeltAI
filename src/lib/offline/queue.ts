@@ -16,7 +16,7 @@
 // (locked device during a background flush, storage full, or an encryption key
 // invalidated by a reinstall). persist() therefore checks, because a queue that
 // silently failed to persist loses every queued write on the next launch.
-import { getItem, setItem } from '@/lib/storage/secureStore';
+import { readItem, setItem } from '@/lib/storage/secureStore';
 import { ApiError, INVALID_RESPONSE, replayQueuedPost, isTransient } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import i18n from '@/lib/i18n';
@@ -52,6 +52,8 @@ export type QueuedMutation = {
 
 let queue: QueuedMutation[] = [];
 let loading: Promise<void> | null = null;
+// The stored writes could not be read: they must not be written over.
+let unread = false;
 let flushing: Promise<{ flushed: number; remaining: number }> | null = null;
 const listeners = new Set<(count: number) => void>();
 
@@ -122,7 +124,8 @@ function notify(): void {
 let warnedPersistFailed = false;
 
 async function persist(): Promise<void> {
-  if (await setItem(STORAGE_KEY, JSON.stringify(queue))) {
+  if (unread && queue.length === 0) return;
+  if (!unread && (await setItem(STORAGE_KEY, JSON.stringify(queue)))) {
     warnedPersistFailed = false;
     return;
   }
@@ -138,23 +141,50 @@ async function persist(): Promise<void> {
   }
 }
 
-/** Hydrate the queue from secure-store (once). Safe to call repeatedly. */
+/** Hydrate the queue from secure-store (once; again if the read failed). Safe to call repeatedly. */
 export function loadQueue(): Promise<void> {
   loading ??= readQueue();
   return loading;
 }
 
 async function readQueue(): Promise<void> {
-  const raw = await getItem(STORAGE_KEY);
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) queue = parsed as QueuedMutation[];
-    } catch {
-      queue = []; // corrupt payload → start clean
-    }
+  let raw: string | null;
+  try {
+    raw = await readItem(STORAGE_KEY);
+  } catch {
+    unread = true;
+    loading = null;
+    return;
   }
+  const wasUnread = unread;
+  unread = false;
+  let stored: QueuedMutation[] = [];
+  try {
+    const parsed: unknown = JSON.parse(raw ?? '[]');
+    if (Array.isArray(parsed)) stored = parsed as QueuedMutation[];
+  } catch {
+    // corrupt payload → start clean
+  }
+  if (wasUnread) await addUnread(stored);
+  else queue = stored;
   notify();
+}
+
+/** Stored writes read late: before those made since, and only the signed in user's, as at
+ *  sign-in. An edit of a row (one queued write per key) joins the one made since. */
+async function addUnread(stored: QueuedMutation[]): Promise<void> {
+  const late = stored.filter((m) => account === undefined || isOwn(m));
+  const joins = late.filter((m) => {
+    const since = queue.find((q) => q.idempotencyKey === m.idempotencyKey);
+    if (since) {
+      since.body = { ...(m.body as object), ...(since.body as object) };
+      since.version = m.version;
+      since.tries = [...(m.tries ?? []), ...(since.tries ?? [])];
+    }
+    return since !== undefined;
+  });
+  queue = [...late.filter((m) => !joins.includes(m)), ...queue];
+  await persist();
 }
 
 /** Append a mutation and persist it. Reuses the given key if provided. */
@@ -485,12 +515,16 @@ export async function clearQueue(): Promise<void> {
   session++;
   deletedAccount = account;
   landedCallbacks.clear();
+  await loadQueue();
+  unread = false; // what could not be read goes too
+  loading = Promise.resolve();
   await keepWrites(() => false);
 }
 
 /** Test helper — reset in-memory + persisted state. */
 export async function __resetForTests(): Promise<void> {
   queue = [];
+  unread = false;
   loading = null;
   flushing = null;
   listeners.clear();
@@ -505,6 +539,7 @@ export async function __resetForTests(): Promise<void> {
  *  persisted queue survives and rehydrates on the next loadQueue). */
 export function __resetMemoryForTests(): void {
   queue = [];
+  unread = false;
   loading = null;
   flushing = null;
   listeners.clear();

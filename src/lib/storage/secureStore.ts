@@ -27,9 +27,13 @@ export const STORAGE_KEYS = {
   feedbackPrompt: 'lume.feedbackPrompt',
 } as const;
 
+/** Rejects when the read failed; null only when nothing is stored. For a caller that
+ *  writes back over what it read. */
+export const readItem = (key: string): Promise<string | null> => SecureStore.getItemAsync(key);
+
 export async function getItem(key: string): Promise<string | null> {
   try {
-    return await SecureStore.getItemAsync(key);
+    return await readItem(key);
   } catch {
     return null;
   }

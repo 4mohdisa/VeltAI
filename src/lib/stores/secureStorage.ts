@@ -4,10 +4,10 @@
 // secure-store's size budget.
 import type { StateStorage } from 'zustand/middleware';
 
-import { getItem, setItem, deleteItem } from '@/lib/storage/secureStore';
+import { readItem, setItem, deleteItem } from '@/lib/storage/secureStore';
 
 export const secureStorage: StateStorage = {
-  getItem: (name) => getItem(name),
+  getItem: (name) => readItem(name),
   setItem: (name, value) => setItem(name, value),
   removeItem: (name) => deleteItem(name),
 };

@@ -89,3 +89,11 @@ test('recordPrompt copies dontAskAgain, so changing the new array leaves the inp
   expect(next.dontAskAgain).not.toBe(input.dontAskAgain);
   expect(input.dontAskAgain).toEqual(['streaks']);
 });
+
+test('a record that could not be read is not written over', async () => {
+  await saveFeedbackPromptState(SAVED);
+  const read = jest.spyOn(secureStoreMock, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+  await expect(recordLaunch()).resolves.toEqual({ ...INITIAL_FEEDBACK_PROMPT_STATE, sessionCount: 1 });
+  read.mockRestore();
+  await expect(loadFeedbackPromptState()).resolves.toEqual(SAVED);
+});

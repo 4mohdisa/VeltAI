@@ -14556,3 +14556,6 @@
 - 2026-12-01 01:59 Full Jest and lint are required because the queue and mutations modules are shared, as set in the round 720 and 726 checkpoint rule.
 - 2026-12-01 01:59 Jev's 77% run signal agrees with continuing. The Keychain fix stays the next task because it is open item 2 and small.
 - 2026-12-01 01:59 Jev's ask and stop suggestions are not taken: Isa forbids asking, and the exit rule for Row 31 is not met.
+- 2026-12-01 02:00 Round 730 picks the Keychain fix (open item 2): it is new work, not a follow-up, so the override 6 limit on closing checks does not apply.
+- 2026-12-01 02:00 Round 729 checkpoint flag: one follow-up was already used on the round 728 task; no further closing check this round.
+- 2026-12-01 02:00 Jev's 89% run vote agrees with the choice; ask and stop are not taken (exit rule not met, Isa forbids ask).
