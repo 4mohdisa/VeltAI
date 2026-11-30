@@ -14872,3 +14872,16 @@
 - 2026-12-01 03:59 No new shared account switch helper: still needs Isa's approval, so each module copies the existing pattern.
 - 2026-12-01 03:59 Round 796 flag (gymSchedule.ts) was treated as already handled; no retry.
 - 2026-12-01 03:59 Full Jest not run this round; only changed suites and tsc, per the testing rules.
+- 2026-12-01 04:05 Chose consent.ts over hooks.ts: a stored yes reaching another account and a server write for a user who never consented is a privacy problem, so it goes first.
+- 2026-12-01 04:05 Old device level consent with no owner counts as not given: safe default, the user is asked again once.
+- 2026-12-01 04:05 Round 799 uses only changed suites and tsc, no full Jest: last checkpoint was round 797 and this is a small change.
+- 2026-12-01 04:05 Simulator and Maestro not run: row 23 and soak rows only.
+- 2026-12-01 04:05 Loop rejected round 799 prompt for 8 numbered steps (validator max 5); this prompt uses 5 steps, one module group, per the loop's enforced limit.
+- 2026-12-01 04:05 Kept item 14 first: it is a privacy rule (5.1.2) and the report flagged it as the recommended task.
+- 2026-12-01 04:05 Compressed the NOTES file below 600 words; removed finished items and merged repeats; no items lost that are still open.
+- 2026-12-01 04:05 No ask action used; no owner checks added this round.
+- 2026-12-01 04:05 Chose consent per account first: it is a privacy rule (5.1.2) and blocks the server from recording consent B never gave.
+- 2026-12-01 04:05 Rewrote the rejected prompt to one module group (consent.ts and its tests) because the loop rejected the earlier multi-screen prompt.
+- 2026-12-01 04:05 Legacy consent with no owner counts as not given, so the next launch asks again rather than assuming consent.
+- 2026-12-01 04:05 Callers are not edited this round to keep the change to one module group; their signatures stay the same.
+- 2026-12-01 04:05 Jev signal (run 82%) agrees with the choice; no reason to override.

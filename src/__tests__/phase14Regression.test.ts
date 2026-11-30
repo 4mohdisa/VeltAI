@@ -25,6 +25,8 @@ import { todayISO } from '@/lib/data/mappers';
 import { api } from '@/lib/api';
 
 const SRC = path.join(__dirname, '..');
+/** The local dev user's consent: no Clerk key is set here. */
+const CONSENT_GIVEN = JSON.stringify({ owner: 'local', isGiven: true, at: '2026-12-01T00:00:00.000Z', version: 1 });
 const read = (rel: string): string => fs.readFileSync(path.join(SRC, rel), 'utf8');
 
 /** Assert `first` appears before `second` in `src` (both must appear). */
@@ -73,7 +75,7 @@ describe('claim 1 · account deletion', () => {
     useOnboardingStore.getState().setGoal('muscle');
     await enqueue('/api/food/logs', { food_name: 'Queued after deletion' });
     track('food_logged', { method: 'manual' });
-    await setItem(AI_CONSENT_KEY, '1');
+    await setItem(AI_CONSENT_KEY, CONSENT_GIVEN);
     __resetAiConsentCache();
     expect(await hasAiConsent()).toBe(true);
 
@@ -163,7 +165,7 @@ describe('claim 3 · third-party-AI consent', () => {
   test('consent is false until the key is set, and the key is cleared on sign-out', async () => {
     __resetAiConsentCache();
     expect(await hasAiConsent()).toBe(false);
-    await setItem(AI_CONSENT_KEY, '1');
+    await setItem(AI_CONSENT_KEY, CONSENT_GIVEN);
     __resetAiConsentCache();
     expect(await hasAiConsent()).toBe(true);
     await resetAllStores();

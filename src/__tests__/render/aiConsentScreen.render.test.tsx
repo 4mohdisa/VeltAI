@@ -87,7 +87,7 @@ test('Allow records the server consent, then the device flag, and goes back', as
   const tree = render();
   await press(tree, copy.accept);
   expect(setConsent).toHaveBeenCalledTimes(1);
-  expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, '1');
+  expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, expect.stringContaining('"isGiven":true'));
   expect(router.back).toHaveBeenCalledTimes(1);
 });
 
@@ -102,7 +102,7 @@ test('a failed save shows ErrorState, keeps the device flag unset, and Try again
   setConsent.mockResolvedValueOnce({ consented: true });
   await press(tree, en.common.tryAgain);
   expect(setConsent).toHaveBeenCalledTimes(2);
-  expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, '1');
+  expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, expect.stringContaining('"isGiven":true'));
   expect(router.back).toHaveBeenCalledTimes(1);
 });
 

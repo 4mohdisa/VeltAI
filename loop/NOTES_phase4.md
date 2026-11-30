@@ -1,12 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 798)
+# Lume Loop Notes: Phase 4 (round 801)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Round 797 checkpoint green: tsc 0, Jest 427 suites, 3,654 tests. No snapshots written.
+Round 797 checkpoint green: tsc 0, Jest 427 suites, 3,654 tests.
 Clean bug hunt rounds: 0 of 10.
-Prompt rule: one module group or one screen or component group per round, max 8 numbered steps, name loop/phase4.
-Round 798: item 11 aiBrain.ts started (useMorningBrief, useInsights, useBrainProfile).
+Prompt rule: one module group, or one screen or one component group per round, max 5 numbered steps. Name loop/phase4. Rejected prompt in round 800 asked for more than one screen or component.
+Round 800: aiBrain.ts done (92 tests green). Consent per device reported, not yet fixed.
+Round 801: item 14 consent.ts keyed to account (in progress; check report).
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -37,7 +38,8 @@ Round 798: item 11 aiBrain.ts started (useMorningBrief, useInsights, useBrainPro
 - Launch links go to gate first and may drop the named screen.
 - Prompt is recorded when the chip shows. Host returns false only for a failed send.
 - Direct account switch (session.ts): stores empty for food, gym, user, settings; signed-out entries kept.
-- Account switch pattern: hooks clear data and error, set loading and read again. Done in energy.ts, energyRange.ts, gymRange.ts, gymSchedule.ts. In progress: aiBrain.ts. Then useWeeklyMacros and useHydration (hooks.ts). No shared helper yet (needs Isa's approval).
+- Account switch pattern: hooks clear data and error, set loading and read again. Done in energy.ts, energyRange.ts, gymRange.ts, gymSchedule.ts, aiBrain.ts. Next: useWeeklyMacros and useHydration (hooks.ts). No shared helper yet (needs Isa's approval).
+- AI consent per account: old device value with no owner counts as not given (round 801 in progress).
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - Jev signals: advisory only; not mentioned to Claude Code.
 
@@ -52,12 +54,15 @@ Round 798: item 11 aiBrain.ts started (useMorningBrief, useInsights, useBrainPro
 8. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 9. Late session restore tried once; no network keeps app signed out until relaunch.
 10. Malformed 2xx reply to a saved send invites duplicate (chip and three forms).
-11. Mounted hooks keep old account data. Done: energy.ts, energyRange.ts, gymRange.ts, gymSchedule.ts. In progress: aiBrain.ts (useMorningBrief reads consent first). Next: useWeeklyMacros, useHydration (hooks.ts).
-12. Direct switch skips rest of resetAllStores: AI consent, analytics, notification settings, reminders, feature use, scan pollers may carry over. Not tested for a normal path.
+11. Mounted hooks keep old account data. Done: energy, energyRange, gymRange, gymSchedule, aiBrain. Next: useWeeklyMacros, useHydration (hooks.ts).
+12. Direct switch skips rest of resetAllStores: analytics, notification settings, reminders, feature use, scan pollers may carry over. Not tested for a normal path.
 13. Feedback and leaving screens: text or reason from A stays after direct switch. Only loaded data clears.
+14. AI consent per device, not per account (round 801, in progress).
+15. useAIQuery 'unavailable' state stays after a switch until next question.
+16. Signing out changes session before Clerk ends it: a mounted card may read as the leaving user once.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error and console.warn blocks in Jest (act warnings: 8 in featureFeedbackHost, 2 in summaryGymStatus, 8 untraced); 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. summaryGymStatus.loading.render.test.tsx line 139 resets gym store outside act. Repeated account switch block in several files: candidate shared hook in session.ts (needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 785, 790, 796 and the 797 checkpoint.
+Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error and console.warn blocks in Jest (act warnings); 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. Repeated account switch block in several files: candidate shared hook in session.ts (needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 785, 790, 796, 797, 798, 799, 800.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest at checkpoints. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. Offline, Clerk getToken returns null. No git commands by Claude Code. launchOffline known bug is test.failing.
@@ -66,4 +71,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 798: item 11 aiBrain.ts (in progress; check report). Round 799: if green, item 11 hooks.ts (useWeeklyMacros, useHydration). If red, fix the first failing suite. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 801: item 14 consent.ts keyed to account (check report). If green, round 802: item 11 hooks.ts (useWeeklyMacros, useHydration). If red, fix the first failing suite. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.

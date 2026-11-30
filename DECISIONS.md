@@ -1252,3 +1252,11 @@ No code changed for this decision.
 - Round 747, replacing the round 744 rule that a 4xx, 429 included, is not kept: a first food edit or delete is queued whenever a retry may succeed (`isRetryable`: no answer, 401, 408, 429, 5xx or an unreadable 2xx), as every other write is, because dropping it lost the user's change or brought a deleted food back. Any other 4xx is not kept, and queued edits and deletes replay independently, so one the server keeps failing holds up nothing behind it. Changed assertions: 429, 408 and 500 leave the "not queued" lists in `foodOfflineEdit.test.ts` and `foodOfflineDelete.test.ts`; `foodEditConflict.test.ts`, `scanDiscard.test.ts` and `scanSwipe.test.ts` use 422 for a refusal; `queueFaultProperties.test.ts` expects a busy server never to lose a write.
 - Round 747: 408 is queued like 429.
 - Round 748: a 409 whose row equals one of this device's recorded tries gives the app that row's version, whether the edit is then resent or found already saved. A queued edit sent before its food is on screen reads the row first, to record its try. A refresh that brings a version this device has already replaced is read once more, because it would put the old value back and the next save would undo the edit.
+
+## AI consent belongs to one account (Row 5, round 799)
+
+- The device record (`lume.aiConsent`) is JSON: the owner (Clerk user id), the choice, the time and the disclosure version. `hasAiConsent` is true only for that owner. A value with no owner (the old `'1'`), another owner or a wrong shape counts as not given, so anyone who consented before this change is asked once more.
+- The server is not told of a consent the device does not hold for the signed in account. An answer that comes back after its user left is not stored.
+- Local dev auth mode has no Clerk user, so its records have the owner `local`. It counts only in a build with no Clerk key; a signed out user of any other build has no consent.
+- The version is stored and not compared: there is only one disclosure text so far.
+- Changed assertions: `aiConsent.test.ts`, `phase14Regression.test.ts` and `aiConsentScreen.render.test.tsx` stored or expected `'1'`, and now use the record.
