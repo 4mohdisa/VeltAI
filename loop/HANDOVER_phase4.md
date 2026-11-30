@@ -1,45 +1,46 @@
-HANDOVER, loop/phase4, after the round 702 checkpoint
+HANDOVER, loop/phase4, after round 717
 
 ROWS
-36 of 39 BUILT as handed over; no status changed this session. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27. Row 28 BUILT by time box.
+36 of 39 BUILT as handed over; none rechecked or changed. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27. Row 28 BUILT by time box.
 
 IN PROGRESS
 Nothing half done.
 
-DONE (Row 31, this session)
-- Swipe or discard sends one discard signal per scan session.
-- Backend accepts a discard with no corrected name; discards stay out of error figures.
-- Midnight fixes: Food, Nutrition, Summary, Gym, Food calendar, Training, gym session, Energy, This week, Today card.
-- Jest compiles app source with the React Compiler.
+DONE (Row 31, rounds 703-717)
+- Queue property and fault tests.
+- Unsent saves outlive sign out or expiry, same account only, including first tries on the wire.
+- 401 edits, deletes and scan confirms queue; refused confirms return to review.
+- API client never resends a 401 as another account.
+- Late answers dropped: hooks.ts reads, paywall, launch gate, session check, refresh.
+- Onboarding answers bound to one account.
 
 CHECKED
-Round 702: tsc 0; full Jest 401 suites, 2,778 tests. Full Go -race passed (49 packages with tests) after the discard change. Simulator not run.
+Round 717: tsc 0; full Jest 410 suites, 2,990 tests. Not run: simulator, real Clerk, lint, Go.
 
 FILES
-src/lib/data/{useLocalDay,mutations,scan,energy,energyRange,gymRange}.ts; scripts/jest-transform.js; src/__tests__/mocks/timeZoneEnvironment.js; src/__tests__/render/*Midnight.render.test.tsx; backend/internal/scan/{scan.go,discard_correction_pg_internal_test.go}; backend/internal/ai/pgstore.go.
+src/lib/offline/queue.ts; src/lib/data/{mutations,hooks,scan}.ts; src/lib/api.ts; src/lib/auth/{ClerkBridge,appState,resetRegistry}; src/lib/stores/onboarding.ts; src/app/index.tsx; src/app/onboarding/paywall.tsx; src/__tests__/queue*Properties.test.ts, helpers/{faultyServer,seededPick}.ts.
 
 DECISIONS
-- The signal adds no delete; a swipe still deletes its row.
-- Hooks take an optional end day because the compiler keeps the first render's default.
-- Compiler runs on app source only; it breaks jest.mock factories.
-- useToday not re-read mid workout (would swap planned rows).
-- corrected_count still includes discards (protected test).
+- DECISIONS.md, round 705: another account's sign in removes earlier unsent writes; account deletion clears all; ownerless writes drop.
+- Reuse storeInSession (hooks.ts), beginWrite/keepWrite (queue.ts).
+- signup.tsx lacks the check: the account may not be recorded yet.
+- Direct edit/delete on 429/5xx not queued (500 pinned).
 
 GOTCHAS
-Node 22; bash scripts; jest --ci. Round 692's narrow run missed a source-pin failure: run full Jest after shared changes. API reads time out at 15 seconds. Midnight tests use the Adelaide docblock. Go database tests: lume_test_local on 127.0.0.1:5432; unset AI keys. Never print environment values.
+Node 22; jest --ci, never -u; zsh does not split variables. Queue is src/lib/offline. Render tests must be *.render.test.tsx. No fast-check.
 
 ISA
-Rotate the Gemini test key (I printed it in this session) and clear this transcript. Apply 20261201000002 to hosted Supabase. Deploy the backend discard change. Scan model shutdown, 1 Dec, not checked.
+Confirm: write failing after another sign in is dropped. Earlier: rotate Gemini test key, clear that transcript; apply 20261201000002 to hosted Supabase; deploy backend discard change. Scan model shutdown, 1 Dec, unchecked.
 
 NOT FIXED
-- Workout crossing midnight saved under the new day.
-- Past day selected: Summary and Nutrition can show 0 today; Nutrition lists that day's meals.
-- Discard signal lost offline; "Analyzing…" stored as a name; correction_type not validated.
-- Until the new read lands, Energy and This week can call yesterday "Today"; some old errors stay.
-- Midnight double reads (Summary, Gym, Nutrition). Muscle, habits and brief cards not re-read.
-- GET /api/gym/today sends no date.
-- Scan removed, then sign out (parked).
-- Older: KNOWN_ISSUES.md.
+- Nothing dispatches SIGNED_IN/COLD_START/ONBOARDING_COMPLETED, so mid-use 401 and 30 minute check do nothing in the machine. DECISIONS.md forbids ClerkBridge dispatching SIGNED_IN.
+- Lost-answer edit then next edit: self 409.
+- Corrupt lume.onboarding seems to hang launch.
+- Refused add stays shown; Save all prompts and counts early; workout_logged may count under next account.
+- Saved foods and freezes never queue; plan/preferences messages after sign out.
+- PRIVACY_DATA.md unchecked for Keychain saves; ARCHITECTURE.md and two test titles stale.
+- Unchecked: gymRange, energyRange, gymSchedule, aiBrain late answers.
+- Also the previous handover's list and KNOWN_ISSUES.md.
 
 NEXT
-Queue logic property tests (Row 31).
+Decide how the machine learns of sign in.
