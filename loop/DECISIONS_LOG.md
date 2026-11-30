@@ -15118,3 +15118,6 @@
 - 2026-12-01 05:32 Ran tsc once and only the new and existing targeted tests, since round 852 is not a checkpoint (checkpoint is round 855).
 - 2026-12-01 05:32 Kept the closing check to one pass (fail with keying removed, then restore) to respect the flag rule.
 - 2026-12-01 05:32 No git commands, no simulator: row 23 and soak rows only, per Isa's override 7.
+- 2026-12-01 05:34 Checkpoint chosen over RecipesList: the loop marks this round a checkpoint, and the last full Jest run was round 840 after 13 targeted-only rounds, so a full read-only run is needed before more changes.
+- 2026-12-01 05:34 Checkpoint changes no files, so no git, no simulator, no notes edits beyond the round counter.
+- 2026-12-01 05:34 Jev ranked RecipesList at 88%; kept the checkpoint for the reason above. RecipesList goes next round.
