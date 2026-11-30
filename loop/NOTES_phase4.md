@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 781)
+# Lume Loop Notes: Phase 4 (round 783)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
@@ -35,11 +35,13 @@ Clean bug hunt rounds: 0 of 10. Last full checkpoint: 780 (tsc 0; Jest 422 suite
 11. Onboarding restarts at Welcome after failed read.
 12. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 13. Late session restore tried once; no network keeps app signed out until relaunch.
-Spotted in 779 (round 781 to 783): (a) chip retry: prompt recorded on show, so a failed send is throttled 30 days while the error says try again. (b) malformed reply to a saved send invites a duplicate on the three forms. (c) FeatureRatingForm ignores false from saveFeedbackPromptState.
+(a) IN PROGRESS. Round 782 blocked: chip needs host change. Round 783: host rate returns Promise<boolean>, true on success (and on dropped late reply), false on failed send. Round 784: chip change (prop returns Promise<boolean>; stamps saved in ref when chip shows; release on false restores lastPromptAt and lastPromptByFeature if current stamp unchanged; tests with stateful mock). Follow-up for 781 flag used; no more follow-ups on (a).
+(c) chip ignores false from saveFeedbackPromptState in FeatureRatingForm. After (a).
+(b) malformed reply to a saved send invites duplicate on the three forms. After (c).
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; 332 console.error and 114 console.warn blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders if permission granted. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Sheet opened before own edit can undo it. Mounted screens keep loaded data after account switch. Recent week fails: surviving older week's last day acts as latest (decided). Unknown feedback category has blank title. Rating form device-storage read unguarded (decided). LUME_TEST_DATABASE_URL unset in shell: db:reset refuses, TestPG skips silently.
+Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; 332 console.error and 114 console.warn blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders if permission granted. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Sheet opened before own edit can undo it. Mounted screens keep loaded data after account switch. Recent week fails: surviving older week's last day acts as latest (decided). Unknown feedback category has blank title. Rating form device-storage read unguarded (decided). Help and feedback sends lack shape checks; isSaved duplicated (leaving, FeatureFeedbackHost). LUME_TEST_DATABASE_URL unset in shell: db:reset refuses, TestPG skips silently. Malformed reply counts as failed send, so a retry may duplicate a saved rating (chip and forms).
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -62,6 +64,7 @@ Brain profile card ignores isError; Today energy card shows no error; training s
 - storeInSession, readInSession and isSaved live in session.ts. readInSession for reads, storeInSession for sends.
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - React Compiler on in Jest for app source only.
+- Row split: a loop rejection means one component per prompt, so a two component change is split across rounds.
 - Jev signals: advisory only; not mentioned to Claude Code.
 
 ## Gotchas
@@ -71,5 +74,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 781: item (a) chip retry in FeatureFeedbackChip.tsx, one file. Round 782: item (c) FeatureRatingForm false from saveFeedbackPromptState. Round 783: item (b) malformed reply duplicate. Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 783: item (a) step 1, FeatureFeedbackHost.tsx rate returns boolean, plus its test. Round 784: item (a) step 2, FeatureFeedbackChip.tsx and feedbackChip.render.test.tsx. Round 785: item (c). Round 786: item (b). Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
 Spotted, not fixed: signed-out foreground schedules default reminders; Today energy card has no error state; brain profile card ignores isError; mounted screens keep loaded data after account switch; gymShapes.ts rename.

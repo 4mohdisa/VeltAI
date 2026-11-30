@@ -5,6 +5,7 @@
 import { usePathname } from 'expo-router';
 import { DeviceEventEmitter, Keyboard } from 'react-native';
 
+import { FeatureFeedbackChip } from '@/components/feedback/FeatureFeedbackChip';
 import { FeatureFeedbackHost } from '@/components/feedback/FeatureFeedbackHost';
 import { showToast, useToastStore } from '@/components/display/toastStore';
 import * as analytics from '@/lib/analytics';
@@ -243,6 +244,36 @@ describe('after a malformed reply to a thumb', () => {
     const { tree, toast } = await thumb(reply, closeQueueSession);
     expect(toast).toBeUndefined();
     expect(asks(tree)).toBe(true);
+  });
+});
+
+describe('what the chip is told of a send', () => {
+  async function rate(post: () => Promise<{ id: string }>) {
+    jest.spyOn(api.feedback, 'post').mockImplementation(post);
+    recordFeatureUse('photo_scan');
+    const tree = await render();
+    let result: unknown;
+    await act(async () => {
+      result = await tree.root.findByType(FeatureFeedbackChip).props.onRate('up');
+    });
+    return { result, toast: useToastStore.getState().current?.message };
+  }
+
+  test('a successful send resolves true', async () => {
+    expect(await rate(async () => ({ id: 'f1' }))).toEqual({ result: true, toast: en.feedback.rating.sent });
+  });
+
+  test('a failed send resolves false', async () => {
+    expect(await rate(() => Promise.reject(new Error('offline')))).toEqual({ result: false, toast: en.feedback.rating.error });
+  });
+
+  test('a failure dropped after a sign out is not a failed send: resolves true, with no toast', async () => {
+    const leaveAndFail = async () => {
+      await new Promise((r) => setImmediate(r));
+      await closeQueueSession();
+      throw new Error('offline');
+    };
+    expect(await rate(leaveAndFail)).toEqual({ result: true, toast: undefined });
   });
 });
 

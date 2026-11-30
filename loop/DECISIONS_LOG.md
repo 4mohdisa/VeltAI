@@ -14803,3 +14803,9 @@
 - 2026-12-01 03:32 Picked spotted item (a) first: it is the user visible bug, a failed send says try again but cannot, and it was the first item named in the last report.
 - 2026-12-01 03:32 One file per round for the spotted items, as planned in round 780. Shared helpers stay unchanged this round; any change needed there is parked under BLOCKED.
 - 2026-12-01 03:32 Notes trimmed to fit the 600 word limit. No task removed; owner items kept verbatim in meaning.
+- 2026-12-01 03:33 Approved edits to FeatureFeedbackHost.tsx and its test: the 781 report showed the chip alone cannot tell a failed send from a success, and this change is the concrete fix for item (a).
+- 2026-12-01 03:33 Used this round as the one allowed follow-up for item (a), since the 781 report was flagged as not run; if 782 is flagged again, park the leftover.
+- 2026-12-01 03:33 Item (c) and item (b) stay for later rounds to keep this round to one task.
+- 2026-12-01 03:34 Split the 782 chip retry into two rounds, host first, because the 782 report says the change needs two components and the loop rejected a prompt covering two components. The host change alone still type checks, since a function returning a value can be passed where a void return is expected.
+- 2026-12-01 03:34 Kept the rule that a reply dropped after sign out or account switch is not a failed send.
+- 2026-12-01 03:34 Chip step (a)2 becomes round 783. This is the follow-up for the 781 flag; no further follow-up is allowed on it.

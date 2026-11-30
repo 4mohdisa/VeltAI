@@ -37,15 +37,18 @@ export function FeatureFeedbackHost({ bottom, menuOpen }: { bottom: number; menu
   const use = useFeatureUse((s) => s.last);
   if (!use) return null;
 
-  const rate = async (feature: FeatureKey, rating: FeatureRating) => {
+  // False only when the send failed: a reply dropped after a sign out or account switch is not a failure.
+  const rate = async (feature: FeatureKey, rating: FeatureRating): Promise<boolean> => {
     try {
       const request = api.feedback.post({ kind: 'feature_rating', feature, rating });
       await storeInSession(readInSession(request, isSaved), () => {
         track('feature_rated', { feature, rating });
         showToast({ message: t('feedback.rating.sent'), tone: 'success' });
       });
+      return true;
     } catch {
       showToast({ message: t('feedback.rating.error'), tone: 'error' });
+      return false;
     }
   };
 
@@ -66,7 +69,7 @@ export function FeatureFeedbackHost({ bottom, menuOpen }: { bottom: number; menu
           key={`${use.feature}:${use.at}`}
           use={use}
           duringAction={menuOpen || keyboardVisible || toastShowing || !TAB_PATHS.includes(pathname)}
-          onRate={(rating) => void rate(use.feature, rating)}
+          onRate={(rating) => rate(use.feature, rating)}
         />
       </View>
     </View>
