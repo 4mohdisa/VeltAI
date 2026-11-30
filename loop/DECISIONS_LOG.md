@@ -15128,3 +15128,6 @@
 - 2026-12-01 05:35 Prompt rewritten to 5 numbered steps after the loop rejection. The brief's 8-step limit is overridden by the loop's limit of 5.
 - 2026-12-01 05:35 Recipe log step key left out of the fix; it is a pending Isa ruling.
 - 2026-12-01 05:35 Took RecipesList first because the previous round read it and the session guard is already designed.
+- 2026-12-01 05:37 Chose the full checkpoint at 855 as the handover already scheduled it. Jev ranked bug 13 first at 83%, but the last full run was at 840 and 14 rounds of targeted edits have passed since, so the checkpoint comes first. Reason: a regression found now is cheaper than one found after bug 13.
+- 2026-12-01 05:37 Kept the checkpoint read only so no edit lands on a red suite without a plan.
+- 2026-12-01 05:37 RecipesList session fix (854) recorded as done in the notes; its guard check was reported and no flag was raised, so no follow-up was spent.
