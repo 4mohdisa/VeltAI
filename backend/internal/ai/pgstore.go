@@ -284,7 +284,8 @@ func (s *PGStore) ScanCorrections(ctx context.Context, userID string) ([]ScanCor
 		SELECT coalesce(food_name_original, ''), coalesce(weight_original_g, 0),
 			coalesce(weight_corrected_g, 0), coalesce(correction_magnitude, 0), created_at
 		FROM scan_corrections
-		WHERE user_id = $1 AND created_at >= now() - interval '90 days'`, userID)
+		WHERE user_id = $1 AND correction_type IS DISTINCT FROM 'discard'
+		  AND created_at >= now() - interval '90 days'`, userID)
 	if err != nil {
 		return nil, err
 	}

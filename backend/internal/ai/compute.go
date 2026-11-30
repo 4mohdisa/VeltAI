@@ -58,7 +58,7 @@ type WeightRow struct {
 }
 
 // ScanCorrectionRow is a scan_corrections row narrowed to what accuracy
-// scoring needs (last 90 days).
+// scoring needs (last 90 days, without discarded scans).
 type ScanCorrectionRow struct {
 	FoodNameOriginal    string
 	WeightOriginalG     float64

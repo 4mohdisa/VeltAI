@@ -14350,3 +14350,7 @@
 - 2026-12-01 00:04 Picked swiped scan calibration: next in the row 31 order that does not depend on the blocked scan delete path.
 - 2026-12-01 00:04 Full Jest run requested once after the change, because shared scan code changes caused misses in narrow runs before.
 - 2026-12-01 00:04 Scan model shutdown (1 Dec) stays on Blocked on Isa; not checked by the loop, cannot be checked from the repo.
+- 2026-12-01 00:08 Round 686 chose the server fix: the app signal from round 685 is refused with a 400 today, so no calibration data arrives. Fixing it first makes the finished work useful.
+- 2026-12-01 00:08 Discards are stored as corrections but excluded from the confidence band mean and the most overestimated foods list. A discard only says the user did not want the food, not that the estimate was wrong. Calibration stays on edits and confirms.
+- 2026-12-01 00:08 Follow-up for round 685 (one allowed follow-up, per Isa's override) used for the server fix.
+- 2026-12-01 00:08 Go tests go in a new file because learning_store_pg_test.go is protected.

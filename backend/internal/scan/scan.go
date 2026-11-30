@@ -337,6 +337,11 @@ func (s *PGStore) SaveCorrection(ctx context.Context, c Correction) (bool, error
 		scanSessionID = c.ScanSessionID
 	}
 	ctype := ClassifyCorrection(c)
+	// A discard has no corrected weight, so it has no error size either: its zeros
+	// would read as 100% wrong.
+	if ctype == CorrectionDiscard {
+		c.CorrectionMagnitude = nil
+	}
 	_, err := s.q.Exec(ctx, `
 		INSERT INTO scan_corrections (user_id, scan_session_id, food_name_original, food_name_corrected,
 			weight_original_g, weight_corrected_g, calories_original, calories_corrected,
@@ -558,12 +563,14 @@ func (s *PGStore) AccuracySummary(ctx context.Context, userID string) (AccuracyS
 // grouping) by average (weight_corrected_g - weight_original_g) /
 // weight_original_g over the last 90 days, ordered by direction ("DESC" for
 // underestimated, "ASC" for overestimated). min(food_name_original) picks a
-// representative display name for each normalized group.
+// representative display name for each normalized group. Discards have no
+// corrected weight and are left out.
 func (s *PGStore) topCorrectedFoods(ctx context.Context, userID, direction string) ([]string, error) {
 	rows, err := s.q.Query(ctx, fmt.Sprintf(`
 		SELECT min(food_name_original)
 		FROM scan_corrections
 		WHERE user_id = $1 AND weight_original_g > 0
+		  AND correction_type IS DISTINCT FROM 'discard'
 		  AND food_name_original IS NOT NULL AND food_name_original <> ''
 		  AND created_at >= now() - interval '90 days'
 		GROUP BY lower(trim(food_name_original))
@@ -781,7 +788,8 @@ func Register(mux *http.ServeMux, ocr OCR, store Store, quota *aiquota.Quota) {
 			httpx.Error(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		if c.FoodNameOriginal == "" || c.FoodNameCorrected == "" {
+		// A discarded scan has no corrected name.
+		if c.FoodNameOriginal == "" || (c.FoodNameCorrected == "" && c.CorrectionType != CorrectionDiscard) {
 			httpx.Error(w, http.StatusBadRequest, "food_name_original and food_name_corrected are required")
 			return
 		}
