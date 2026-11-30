@@ -172,6 +172,39 @@ test.each<[string, unknown]>([
   expect(send(tree).props.loading).toBe(false);
 });
 
+const isPicked = (tree: Tree, label: string) =>
+  findAll(tree, (p) => p.accessibilityLabel === label && p.accessibilityRole === 'checkbox')[0].props.accessibilityState.checked;
+
+test('after a malformed reply in the same account, the same reason can be sent again', async () => {
+  const tree = await (await sendAndHold())({});
+  expect(isPicked(tree, L.reasons.other)).toBe(true);
+  mockFeedbackPost.mockResolvedValue({ id: 'f1' });
+  await pressSend(tree);
+  await settle();
+  const [first, second] = mockFeedbackPost.mock.calls;
+  expect(mockFeedbackPost).toHaveBeenCalledTimes(2);
+  expect(second).toEqual(first);
+  expect(showToast).toHaveBeenLastCalledWith({ message: L.sent, tone: 'success' });
+  expect(send(tree).props.disabled).toBe(true);
+});
+
+test.each<[string, unknown]>([
+  ['no id', {}],
+  ['an id that is a number', { id: 1 }],
+  ['a list', [{ id: 'f1' }]],
+  ['text', 'f1'],
+  ['null', null],
+  ['no body', undefined],
+])('a malformed reply, %s, after a sign out is dropped: the reason is kept and Send is ready again', async (_label, reply) => {
+  const land = await sendAndHold();
+  await closeQueueSession();
+  const tree = await land(reply);
+  expect(showToast).not.toHaveBeenCalled();
+  expect(isPicked(tree, L.reasons.other)).toBe(true);
+  expect(send(tree).props.disabled).toBe(false);
+  expect(send(tree).props.loading).toBe(false);
+});
+
 test('Manage subscription opens Apple’s page, and says so when it cannot', async () => {
   const tree = await render();
   const manage = () =>

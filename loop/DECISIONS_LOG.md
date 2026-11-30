@@ -14786,3 +14786,7 @@
 - 2026-12-01 03:28 Jev signal (run 96%, clean 92%) followed as advisory: the single file task is the smallest safe next step.
 - 2026-12-01 03:28 The blocker list is unchanged. No task in this round needs Isa, so nothing new is parked.
 - 2026-12-01 03:28 Malformed server reply that may have saved a row stays parked (duplicate send risk), as already recorded in Spotted, not fixed.
+- 2026-12-01 03:29 Round 778 is leaving.tsx, as the plan in the notes says; it is the smallest step and reuses the pattern from 777.
+- 2026-12-01 03:29 Kept the existing dropped-reply handling in leaving.tsx so Send returns to ready, per the handover.
+- 2026-12-01 03:29 Only the leaving render test is touched, so only that suite runs (full Jest waits for the 780 checkpoint).
+- 2026-12-01 03:29 Did not mention Jev signals in the prompt; the advisory risk score (1.0) was weighed, and the next step is small and reversible.

@@ -21,7 +21,7 @@ import { api, type RetentionSummary } from '@/lib/api';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import { useApi } from '@/lib/data/gymSchedule';
 import { isNumber, withFields } from '@/lib/data/gymShapes';
-import { isSaved, storeInSession } from '@/lib/data/session';
+import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { color, space } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
 
@@ -77,8 +77,7 @@ export default function LeavingScreen() {
     setSendState('sending');
     try {
       const request = api.feedback.post({ category: 'account', message: `leaving_reason:${reason}` });
-      const isShown = await storeInSession(request, (reply) => {
-        if (!isSaved(reply)) throw new Error('unexpected answer');
+      const isShown = await storeInSession(readInSession(request, isSaved), () => {
         setSendState('sent');
         showToast({ message: t('subscription.leaving.sent'), tone: 'success' });
       });

@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 777)
+# Lume Loop Notes: Phase 4 (round 778)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. 769 found leaving Send bug, fixed. 776 was a fix round, not a hunt round.
+Clean bug hunt rounds: 0 of 10. 769 found leaving Send bug, fixed. 776 and 777 were fix rounds, not hunt rounds.
 Last full checkpoint: 770 (tsc 0; Jest 422 suites, 3,554 tests; Go 49 ok). Next checkpoint: 780.
 Prompts: one file per round for feedback surfaces, 5 steps or fewer. Every prompt states the loop/phase4 branch rule.
 
@@ -28,7 +28,7 @@ Prompts: one file per round for feedback surfaces, 5 steps or fewer. Every promp
 
 ## Open work (row 31)
 1. Offline launch: waits for Clerk cache approval.
-5. IN PROGRESS: storeInSession/readInSession/isSaved in session.ts. Done in FeatureRatingForm.tsx (776). Round 777: feedback.tsx. Then leaving.tsx, then FeatureFeedbackHost.tsx (one file per round). Then bug hunt.
+5. IN PROGRESS: storeInSession/readInSession/isSaved in session.ts. Done: FeatureRatingForm.tsx (776), feedback.tsx (777). Round 778: leaving.tsx. Round 779: FeatureFeedbackHost.tsx (one file per round). Then bug hunt.
 6. Server 401 on a token Clerk accepts never ends session. Gate trusts local completed flag. Sign in after offline launch may loop (untested).
 7. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
 8. Analytics buffer overwritten after failed read.
@@ -73,5 +73,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 777: shared send in feedback.tsx (storeInSession with readInSession and isSaved from session.ts; one file). Round 778: leaving.tsx the same way. Round 779: FeatureFeedbackHost.tsx. Round 780: full checkpoint (tsc, full Jest, Go with LUME_TEST_DATABASE_URL set). Then bug hunt rounds from 781. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 778: leaving.tsx storeInSession with readInSession and isSaved (one file plus its render test). Round 779: FeatureFeedbackHost.tsx the same way. Round 780: full checkpoint (tsc, full Jest, Go with LUME_TEST_DATABASE_URL set). Then bug hunt rounds from 781. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
 Spotted, not fixed: always-failing edit or delete retries silently; analytics buffer overwritten after failed read; signed-out foreground schedules default reminders; energy figure on Today card has no error state; brain profile card ignores isError; training screen shows no error; mounted screens keep loaded data after account switch; gymShapes.ts rename (it now also supplies session.ts, so the name fits less).
