@@ -15160,3 +15160,7 @@
 - 2026-12-01 05:47 Kept the Jev advisory (run 88%). It matches the notes, which already put the checkpoint next.
 - 2026-12-01 05:47 Limited any fix to files from rounds 855 to 861, so the checkpoint cannot widen into other rows.
 - 2026-12-01 05:47 Compressed the notes to keep them near the 600 word limit. No open bug or parked item was dropped; each is merged into one line.
+- 2026-12-01 05:48 Chose SavedMealsList: the last report found the same stale-session and toast bugs RecipesList had, and fixing it is a concrete step in the agreed order.
+- 2026-12-01 05:48 Kept the step key open for SavedMealsList and RecipesList: it is an Isa ruling, so no key is added.
+- 2026-12-01 05:48 Did not run a full checkpoint this round: 862 was a full green run, and this round is a real fix, not a closing check.
+- 2026-12-01 05:48 Did not add a shared account switch helper: Isa has not approved one.

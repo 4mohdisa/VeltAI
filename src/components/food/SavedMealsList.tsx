@@ -1,9 +1,9 @@
 // Saved meals list (Task 2) — one card per saved meal with a one-tap [Log now]
 // that logs every item into today's current slot. A failed list() with nothing
-// loaded yet shows ErrorState with Retry, not the empty copy; a failed log()
-// shows an error toast.
+// loaded yet shows ErrorState with Retry, not the empty copy; with meals shown it
+// keeps them under LoadFailedNotice. A failed log() shows an error toast.
 // Refetches on focus so a meal logged elsewhere (or a new recipe) stays fresh.
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -14,17 +14,20 @@ import { Card } from '@/components/display/Card';
 import { CardHeaderRow } from '@/components/display/CardHeaderRow';
 import { EmptyState } from '@/components/display/EmptyState';
 import { ErrorState } from '@/components/display/ErrorState';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SkeletonCard } from '@/components/display';
 import { Button } from '@/components/forms';
 import { Text } from '@/components/primitives/Text';
-import { showToast } from '@/components/display/toastStore';
+import { useToastStore, type ActiveToast, type ToastInput } from '@/components/display/toastStore';
 import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { formatCalories } from '@/lib/formatting';
 import { slotForNow } from '@/lib/data';
 import { selectedFoodDate } from '@/lib/data/foodStore';
+import { storeInSession } from '@/lib/data/session';
 import { api, type SavedMeal } from '@/lib/api';
 import { devWarn } from '@/lib/env';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 /** "Never logged" / "Last logged today|yesterday|N days ago" from an ISO date. */
 function lastLoggedLabel(iso: string | null, t: TFunction): string {
@@ -42,17 +45,41 @@ function lastLoggedLabel(iso: string | null, t: TFunction): string {
   return t('savedMeals.lastLoggedDaysAgo', { count: days });
 }
 
+// What is read and logged belongs to the session it was done in: a new one starts afresh,
+// and an answer that comes after it counts for nothing.
 export function SavedMealsList() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <SessionMeals key={session} session={session} />;
+}
+
+function SessionMeals({ session }: { session: number }) {
   const { t } = useTranslation();
   const reduceMotion = useReduceMotion();
   const [meals, setMeals] = useState<SavedMeal[] | null>(null);
-  const [loggingId, setLoggingId] = useState<string | null>(null);
+  const [loggingIds, setLoggingIds] = useState<ReadonlySet<string>>(new Set());
   const [isError, setIsError] = useState(false);
+  const shownToast = useRef<ActiveToast | null>(null);
+
+  // The toast names a meal of this session, so it goes with it; leaving the screen keeps it.
+  useEffect(
+    () => () => {
+      const { current, dismiss } = useToastStore.getState();
+      if (queueSession() !== session && current === shownToast.current) dismiss();
+    },
+    [session],
+  );
+
+  const showMealToast = (toast: ToastInput) => {
+    useToastStore.getState().show(toast);
+    shownToast.current = useToastStore.getState().current;
+  };
 
   const load = useCallback(async () => {
     try {
-      setMeals(await api.savedMeals.list());
-      setIsError(false);
+      await storeInSession(api.savedMeals.list(), (list) => {
+        setMeals(list);
+        setIsError(false);
+      });
     } catch (e) {
       devWarn('[meals] savedMeals.list failed:', e);
       setIsError(true);
@@ -67,16 +94,18 @@ export function SavedMealsList() {
   );
 
   const logNow = async (meal: SavedMeal) => {
-    setLoggingId(meal.id);
+    if (queueSession() !== session) return;
+    setLoggingIds((ids) => new Set(ids).add(meal.id));
     try {
-      await api.savedMeals.log(meal.id, slotForNow(), selectedFoodDate());
-      showToast({ message: t('savedMeals.logged', { name: meal.name }), tone: 'success' });
-      void load();
+      await storeInSession(api.savedMeals.log(meal.id, slotForNow(), selectedFoodDate()), () => {
+        showMealToast({ message: t('savedMeals.logged', { name: meal.name }), tone: 'success' });
+        void load();
+      });
     } catch (e) {
       devWarn('[meals] savedMeals.log failed:', e);
-      showToast({ message: t('savedMeals.logFailed', { name: meal.name }), tone: 'error' });
+      showMealToast({ message: t('savedMeals.logFailed', { name: meal.name }), tone: 'error' });
     } finally {
-      setLoggingId(null);
+      setLoggingIds((ids) => new Set([...ids].filter((id) => id !== meal.id)));
     }
   };
 
@@ -105,6 +134,7 @@ export function SavedMealsList() {
 
   return (
     <View style={{ gap: space.md }}>
+      {isError ? <LoadFailedNotice message={t('errorState.message')} onRetry={() => void load()} /> : null}
       {meals.map((m, i) => (
         <Animated.View
           key={m.id}
@@ -124,7 +154,7 @@ export function SavedMealsList() {
                   title={t('savedMeals.logNow')}
                   variant="secondary"
                   fullWidth={false}
-                  loading={loggingId === m.id}
+                  loading={loggingIds.has(m.id)}
                   onPress={() => void logNow(m)}
                 />
               </View>
