@@ -14,7 +14,7 @@ const today = isoDate(new Date());
 
 function renderStrip() {
   return renderScreen(
-    <WeekStrip selected={today} onSelect={() => {}} loggedDays={new Set([today])} onOpenCalendar={() => {}} />,
+    <WeekStrip selected={today} today={today} onSelect={() => {}} loggedDays={new Set([today])} onOpenCalendar={() => {}} />,
   );
 }
 

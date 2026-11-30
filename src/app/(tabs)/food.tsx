@@ -61,8 +61,9 @@ import {
 } from '@/lib/data';
 import { subscribeToFoodLogStatus } from '@/lib/data/realtime';
 import { useFoodStore } from '@/lib/data/foodStore';
-import { todayISO, type FoodSearchHit } from '@/lib/data/mappers';
+import type { FoodSearchHit } from '@/lib/data/mappers';
 import { fromIso, useLoggedDays } from '@/lib/data/foodDays';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { WeekStrip } from '@/components/food/WeekStrip';
 import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
 import { searchErrorKey } from '@/lib/food/searchError';
@@ -228,8 +229,11 @@ export default function FoodLogScreen() {
   // The day on screen. useFoodLog() follows the store's selection, so switching
   // days re-reads (and hydrates) that day rather than today.
   const selectedDate = useFoodStore((st) => st.selectedDate);
-  const isPastDay = selectedDate < todayISO();
+  const today = useLocalDay();
+  const isPastDay = selectedDate < today;
   const setSelectedDate = useFoodStore((st) => st.setSelectedDate);
+  const followToday = useFoodStore((st) => st.followToday);
+  useEffect(followToday, [followToday, today]);
   const { data: loggedDays, error: loggedDaysError, refetch: refetchDays } = useLoggedDays();
   const { data: meals, isLoading: loading, error, refetch } = useFoodLog();
   const loadError = !!error;
@@ -527,6 +531,7 @@ export default function FoodLogScreen() {
             {!searching ? (
               <WeekStrip
                 selected={selectedDate}
+                today={today}
                 onSelect={setSelectedDate}
                 loggedDays={loggedDays}
                 onOpenCalendar={() => router.push('/food/calendar')}
@@ -538,7 +543,7 @@ export default function FoodLogScreen() {
                 macros={macroTotals}
                 energyUnit={energyUnit}
                 // Nutrition shows today only, so the card opens it only for today.
-                onPress={selectedDate === todayISO() ? () => router.push('/dashboard/nutrition') : undefined}
+                onPress={selectedDate === today ? () => router.push('/dashboard/nutrition') : undefined}
               />
             ) : null}
             <TextField

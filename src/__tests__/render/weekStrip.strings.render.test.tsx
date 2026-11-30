@@ -12,7 +12,7 @@ import { act, findAll, renderScreen } from './helpers';
 const today = isoDate(new Date());
 
 function renderStrip() {
-  return renderScreen(<WeekStrip selected={today} onSelect={() => {}} loggedDays={new Set([today])} />);
+  return renderScreen(<WeekStrip selected={today} today={today} onSelect={() => {}} loggedDays={new Set([today])} />);
 }
 
 type Tree = ReturnType<typeof renderStrip>;

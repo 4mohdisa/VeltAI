@@ -14359,3 +14359,7 @@
 - 2026-12-01 00:11 The Gemini test key printed in session output is treated as exposed: Isa must rotate it (owner check). The loop does not edit loop logs; the secret check counts matches without printing values.
 - 2026-12-01 00:11 Midnight redraw and queue property tests stay next in row 31, after this checkpoint.
 - 2026-12-01 00:11 Jev suggested stop at 43%. Not stopped: the exit rule for row 31 is not met and the gates have not been run since the change.
+- 2026-12-01 00:12 Round 688: the discard task was flagged partly done again, after its one allowed follow-up in round 687. Its leftovers (corrected_count includes discards, correction_type not validated, discard signals lost offline) are parked under Parked and not retried.
+- 2026-12-01 00:12 Round 688: the Go checkpoint from round 687 passed (go test -race, 0 failures). Accepted; no further Go run this round.
+- 2026-12-01 00:12 Round 688: moved to midnight redraw, the next open item in row 31, because it is a user facing defect and small.
+- 2026-12-01 00:12 Round 688: the Gemini test key rotation remains Blocked on Isa; not retried.

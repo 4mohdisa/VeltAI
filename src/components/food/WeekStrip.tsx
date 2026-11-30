@@ -11,13 +11,15 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { addDays, fromIso, isoDate, weekOf } from '@/lib/data/foodDays';
+import { addDays, fromIso, weekOf } from '@/lib/data/foodDays';
 import { formatMonthYear, formatWeekdayDate } from '@/lib/formatting';
 import { categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 
 export type WeekStripProps = {
   /** ISO day currently shown. */
   selected: string;
+  /** ISO day it is now. */
+  today: string;
   onSelect: (iso: string) => void;
   /** Days with at least one logged row — drives the dots. */
   loggedDays: ReadonlySet<string>;
@@ -27,11 +29,10 @@ export type WeekStripProps = {
   onOpenCalendar?: () => void;
 };
 
-export function WeekStrip({ selected, onSelect, loggedDays, onOpenCalendar }: WeekStripProps) {
+export function WeekStrip({ selected, today, onSelect, loggedDays, onOpenCalendar }: WeekStripProps) {
   const { t } = useTranslation();
   const letters = t('calendar.weekdayLetters').split('');
   const days = weekOf(selected);
-  const today = isoDate(new Date());
   const monthLabel = formatMonthYear(fromIso(selected));
 
   return (
