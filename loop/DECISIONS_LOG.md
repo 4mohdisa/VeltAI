@@ -14520,3 +14520,12 @@
 - 2026-12-01 01:38 Round 720 is a one-task checkpoint (type check and full Jest, no edits) because the last prompt was rejected for asking for more than one component.
 - 2026-12-01 01:38 Jev ranked ask first. Ask is forbidden by Isa, so the SIGNED_IN design call stays with the loop and is scheduled for the next round as a single written design task.
 - 2026-12-01 01:38 Jev's risk reading (1.4 of 2) is noted. No new risk is taken this round because the round changes no files.
+- 2026-12-01 01:39 Round 721 is a design only round for the SIGNED_IN dispatch, as planned in Next, so the wiring round is made by a clear design.
+- 2026-12-01 01:39 Jev suggested ask at 721. Not used: Isa forbids ask, so the design call is made here and the design must respect DECISIONS.md.
+- 2026-12-01 01:39 The design is written to AUTH_DISPATCH_DESIGN.md, not to a loop file, because loop files are protected.
+- 2026-12-01 01:39 No code change this round, so no type check or Jest run; the next wiring round runs the full checks.
+- 2026-12-01 01:39 Keychain failure and unknown saved values stay queued after the wiring round, since they are row 31 items that come later in the plan.
+- 2026-12-01 01:40 Round 722: previous prompt rejected for missing branch rule; rewritten with the loop/phase4 only rule and one task.
+- 2026-12-01 01:40 Round 722: follow AUTH_DISPATCH_DESIGN.md; where it conflicts with DECISIONS.md, DECISIONS.md wins and the conflict is recorded.
+- 2026-12-01 01:40 Round 722: full Jest suite run because the auth state is shared (gotcha rule).
+- 2026-12-01 01:40 Round 722: Jev ran 52% for run; agreed with the design-first order already in the notes.

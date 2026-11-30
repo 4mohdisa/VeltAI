@@ -174,6 +174,7 @@ export default function PaywallScreen() {
         }
         if (onRecord) {
           await setHasCompletedOnboarding(true);
+          dispatch({ type: 'ONBOARDING_COMPLETED' });
           router.replace('/(tabs)');
           return;
         }
@@ -198,6 +199,7 @@ export default function PaywallScreen() {
         return;
       }
       await setHasCompletedOnboarding(true);
+      dispatch({ type: 'ONBOARDING_COMPLETED' });
       navigate('/onboarding/done');
     } catch (e) {
       devWarn('[onboarding] submit failed:', e);

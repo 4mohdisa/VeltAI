@@ -13,6 +13,8 @@
 //      flag) saying completed, or the server saying completed=true, → main
 //      app. completed=false or a network error with no local flag →
 //      onboarding.
+// Where the user lands also resolves the auth machine (COLD_START); this screen
+// owns the routing, the machine only learns of it.
 // The onboarding flow lives at /onboarding (a stack above the tabs); once
 // completed it never shows again.
 import { useEffect, useState } from 'react';
@@ -53,6 +55,11 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
 
   useEffect(() => {
     let active = true;
+    const land = (to: Destination, hasCompletedOnboarding: boolean) => {
+      if (!active) return;
+      dispatch({ type: 'COLD_START', hasSession: signedIn, hasCompletedOnboarding });
+      setDestination(to);
+    };
     const decide = async () => {
       // Hydrate FIRST, before any branch reads the store. The signed-out
       // branch used to return ahead of this, so it could never consult the
@@ -71,7 +78,7 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
         // No session → the local flags are someone else's history (reinstall,
         // revocation). Sign-in lives in the onboarding stack, but resume at
         // the step they reached rather than restarting the whole flow.
-        if (active) setDestination(resumeTarget(store.last_step));
+        land(resumeTarget(store.last_step), false);
         return;
       }
 
@@ -89,7 +96,7 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
         }
         if (onRecord || locallyCompleted) {
           if (!locallyCompleted) store.markCompleted();
-          if (active) setDestination('/(tabs)');
+          land('/(tabs)', true);
           return;
         }
       } catch (e) {
@@ -103,16 +110,16 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
         // the start of onboarding with no word of why.
         const { status, reason } = e as Partial<ApiError>;
         if (status === 402) {
-          if (active) setDestination(paywallHref(reason));
+          land(paywallHref(reason), locallyCompleted);
           return;
         }
         // Backend unreachable → trust the local flag, else treat as not onboarded.
         if (locallyCompleted) {
-          if (active) setDestination('/(tabs)');
+          land('/(tabs)', true);
           return;
         }
       }
-      if (active) setDestination(resumeTarget(useOnboardingStore.getState().last_step));
+      land(resumeTarget(useOnboardingStore.getState().last_step), false);
     };
     void decide();
     return () => {

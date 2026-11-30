@@ -9,22 +9,22 @@ import {
 } from '@/lib/auth/machine';
 
 describe('scenario table', () => {
-  test('cold start, signed out → onboarding', () => {
+  test('cold start, signed out → the gate routes', () => {
     const t = transition('unknown', { type: 'COLD_START', hasSession: false, hasCompletedOnboarding: false });
     expect(t.state).toBe('signedOut');
-    expect(t.effects).toContain('route:onboarding');
+    expect(t.effects).toEqual([]);
   });
 
-  test('cold start, signed in + onboarded → app with silent validation', () => {
+  test('cold start, signed in + onboarded → silent validation', () => {
     const t = transition('unknown', { type: 'COLD_START', hasSession: true, hasCompletedOnboarding: true });
     expect(t.state).toBe('signedIn');
-    expect(t.effects).toEqual(expect.arrayContaining(['route:app', 'revalidateSession']));
+    expect(t.effects).toEqual(['revalidateSession']);
   });
 
-  test('cold start, signed in, NOT onboarded → resume onboarding', () => {
+  test('cold start, signed in, NOT onboarded → onboarding, the gate routes', () => {
     const t = transition('unknown', { type: 'COLD_START', hasSession: true, hasCompletedOnboarding: false });
     expect(t.state).toBe('onboarding');
-    expect(t.effects).toContain('route:onboarding');
+    expect(t.effects).toEqual([]);
   });
 
   test('token expired mid-session → silent refresh, NOT sign-out', () => {
@@ -81,10 +81,10 @@ describe('scenario table', () => {
     expect(t.effects).toEqual(['revalidateSession']);
   });
 
-  test('onboarding completed → app', () => {
+  test('onboarding completed → signed in, the paywall routes', () => {
     const t = transition('onboarding', { type: 'ONBOARDING_COMPLETED' });
     expect(t.state).toBe('signedIn');
-    expect(t.effects).toContain('route:app');
+    expect(t.effects).toEqual([]);
   });
 
   test('sign-in resolves onboarding status', () => {

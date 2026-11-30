@@ -17,12 +17,14 @@
 import { useEffect, useRef } from 'react';
 import { useAuth } from '@clerk/clerk-expo';
 
-import { setAuthTokenProvider, setTokenAccount, setTokenRefreshHandler, setUnauthorizedHandler } from '@/lib/api';
+import { api, setAuthTokenProvider, setTokenAccount, setTokenRefreshHandler, setUnauthorizedHandler } from '@/lib/api';
 import { onAuthUserChanged } from '@/lib/billing/purchases';
+import { storeInSession } from '@/lib/data/hooks';
 import { restorePushToken } from '@/lib/notifications/pushToken';
 import { flush, setQueueAccount } from '@/lib/offline/queue';
 import { claimOnboardingAnswers } from '@/lib/stores/onboarding';
 import { useAppState, configureAuthRuntime } from './appState';
+import { classifyConnectivity } from './machine';
 import { consumeAppSignOut, registerSignOutExecutor } from './signOutSeam';
 
 export function ClerkBridge(): null {
@@ -38,7 +40,18 @@ export function ClerkBridge(): null {
     setUnauthorizedHandler(() => dispatch({ type: 'UNAUTHORIZED' }));
     configureAuthRuntime({
       refresh: async () => (await getToken({ skipCache: true }).catch(() => null)) != null,
-      validate: async () => (await getToken().catch(() => null)) != null,
+      // Offline, Clerk answers null for a live session, so only the server ends one.
+      validate: async () => {
+        let hasToken = false;
+        const sameSession = await storeInSession(getToken().catch(() => null), (token) => {
+          hasToken = token != null;
+        });
+        if (hasToken || !sameSession) return true;
+        return api.onboarding.get().then(
+          () => true,
+          (e) => classifyConnectivity(e) !== 'sessionExpired',
+        );
+      },
     });
     registerSignOutExecutor(() => signOut().then(() => undefined));
     return () => {

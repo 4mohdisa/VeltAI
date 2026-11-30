@@ -9,7 +9,7 @@
 // status is the truth (the local store is empty on a fresh install) — completed
 // → straight to the app; otherwise the onboarding flow continues to
 // measurements and submits via POST /api/onboarding at the end, exactly as
-// before. With no Clerk key (local dev auth mode) the original stub behaviour
+// before. It then tells the machine (SIGNED_IN), which routes nowhere. With no Clerk key (local dev auth mode) the original stub behaviour
 // remains so Expo Go stays fully navigable.
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
@@ -74,6 +74,7 @@ async function continueAfterAuth(dispatch: (event: AuthEvent) => void): Promise<
     }
     const { status, reason } = e as Partial<ApiError>;
     if (status === 402) {
+      dispatch({ type: 'SIGNED_IN', hasCompletedOnboarding: false });
       navigate(paywallHref(reason));
       return;
     }
@@ -83,6 +84,7 @@ async function continueAfterAuth(dispatch: (event: AuthEvent) => void): Promise<
   const locallyCompleted = answers.completed || (await getHasCompletedOnboarding().catch(() => false));
   const answered = answers.goal != null && answers.activity_level != null;
   const { destination, degraded } = resolvePostAuth({ serverCompleted, locallyCompleted, answered });
+  dispatch({ type: 'SIGNED_IN', hasCompletedOnboarding: destination === '/(tabs)' });
 
   if (destination === '/(tabs)') {
     if (!degraded) {

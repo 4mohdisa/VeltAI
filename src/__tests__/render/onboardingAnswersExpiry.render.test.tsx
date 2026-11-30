@@ -262,7 +262,11 @@ describe('a session check or refresh answered late', () => {
     const answer = holdToken();
     await send(event);
     mockGetToken.mockResolvedValue(null);
+    // The silent check asks the server too: a null token alone can mean offline.
+    const refused = jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"error":"invalid token"}', { status: 401 }));
     await answer(null);
+    await settle();
+    refused.mockRestore();
     expect(authState).toBe('signedOut');
     expect(mockSignOut).toHaveBeenCalledTimes(1);
     expect(router.replace).toHaveBeenCalledWith(SIGN_IN);

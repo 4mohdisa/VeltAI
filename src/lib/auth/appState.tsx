@@ -65,7 +65,8 @@ type MachineSnapshot = { state: AuthState; effects: AuthEffect[] };
 
 function reducer(snap: MachineSnapshot, event: AuthEvent): MachineSnapshot {
   const next = transition(snap.state, event);
-  return { state: next.state, effects: next.effects };
+  // A no-op keeps the snapshot: one in the same batch must not drop its effects.
+  return next.state === snap.state && next.effects.length === 0 ? snap : next;
 }
 
 export function AppStateProvider({ children }: { children: ReactNode }): JSX.Element {
@@ -73,8 +74,8 @@ export function AppStateProvider({ children }: { children: ReactNode }): JSX.Ele
   const [pendingSync, setPendingSync] = useReducer((_: number, n: number) => n, 0);
   const backgroundedAt = useRef<number | null>(null);
 
-  // Execute effects AFTER the reducer commits (side-effects never run in render).
-  const effectsKey = snap.effects.join(',');
+  // Execute effects AFTER the reducer commits (side-effects never run in render),
+  // once per snapshot: the same effect twice in a row runs twice.
   useEffect(() => {
     for (const effect of snap.effects) {
       switch (effect) {
@@ -90,9 +91,6 @@ export function AppStateProvider({ children }: { children: ReactNode }): JSX.Ele
           break;
         case 'route:onboarding':
           router.replace('/onboarding' as Href);
-          break;
-        case 'route:app':
-          router.replace('/(tabs)' as Href);
           break;
         case 'route:signIn':
           // Sign-in lives inside the onboarding flow until Clerk ships a
@@ -116,9 +114,7 @@ export function AppStateProvider({ children }: { children: ReactNode }): JSX.Ele
           break;
       }
     }
-    // effectsKey identifies the batch; snap.effects is stable per commit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [effectsKey]);
+  }, [snap]);
 
   // Foreground-after-idle revalidation (scenario: backgrounded > 30 min).
   useEffect(() => {

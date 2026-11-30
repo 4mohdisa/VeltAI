@@ -26,7 +26,6 @@ export type AuthEvent =
 // Effects are instructions for the runtime — the machine never performs IO.
 export type AuthEffect =
   | 'route:onboarding' //   send the user into the onboarding flow
-  | 'route:app' //          send the user into the main app
   | 'route:signIn' //       send the user to sign-in
   | 'refreshToken' //       attempt a silent token refresh
   | 'retryFailedRequest' // after a 401→refresh success, replay the failed call
@@ -48,20 +47,19 @@ export function transition(state: AuthState, event: AuthEvent): Transition {
   switch (event.type) {
     case 'COLD_START': {
       // Cold start resolves `unknown` (and re-resolves any state — e.g. a dev
-      // reload) into the right lane.
-      if (!event.hasSession) return { state: 'signedOut', effects: ['route:onboarding'] };
-      if (!event.hasCompletedOnboarding) return { state: 'onboarding', effects: ['route:onboarding'] };
-      // Signed in + onboarded → app immediately, validate silently in the background.
-      return { state: 'signedIn', effects: ['route:app', 'revalidateSession'] };
+      // reload) into the right lane. The launch gate that reports it routes.
+      if (!event.hasSession) return { state: 'signedOut', effects: [] };
+      if (!event.hasCompletedOnboarding) return { state: 'onboarding', effects: [] };
+      // Signed in + onboarded → validate silently in the background.
+      return { state: 'signedIn', effects: ['revalidateSession'] };
     }
 
+    // The screen that reports these two routes (signup, the paywall).
     case 'SIGNED_IN':
-      return event.hasCompletedOnboarding
-        ? { state: 'signedIn', effects: ['route:app'] }
-        : { state: 'onboarding', effects: ['route:onboarding'] };
+      return { state: event.hasCompletedOnboarding ? 'signedIn' : 'onboarding', effects: [] };
 
     case 'ONBOARDING_COMPLETED':
-      return state === 'onboarding' ? { state: 'signedIn', effects: ['route:app'] } : stay(state);
+      return state === 'onboarding' ? { state: 'signedIn', effects: [] } : stay(state);
 
     case 'TOKEN_EXPIRED':
       // Silent refresh first; only the refresh outcome decides sign-out.
