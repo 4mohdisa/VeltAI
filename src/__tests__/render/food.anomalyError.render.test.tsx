@@ -22,7 +22,10 @@ jest.mock('@/components/display/LoadingSkeleton', () => ({
 
 jest.mock('@/lib/data/aiBrain', () => ({ useInsights: jest.fn() }));
 
-jest.mock('@/lib/ai/consent', () => ({ hasAiConsent: jest.fn() }));
+jest.mock('@/lib/ai/consent', () => ({
+  ...jest.requireActual('@/lib/ai/consent'),
+  hasAiConsent: jest.fn(),
+}));
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },

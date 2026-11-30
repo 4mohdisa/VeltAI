@@ -28,6 +28,26 @@ type Consent = { owner: string; isGiven: boolean; at: string; version: number };
 let cached: Consent | null | undefined;
 let reconciledFor: string | undefined;
 
+let changes = 0;
+const listeners = new Set<() => void>();
+
+function answerWith(answer: Consent | null | undefined): void {
+  cached = answer;
+  changes += 1;
+  listeners.forEach((listener) => listener());
+}
+
+/** Goes up each time consent is given or withdrawn, for a screen to ask again (hasAiConsent). */
+export const aiConsentChanges = (): number => changes;
+
+/** Subscribe to consent given or withdrawn. An account change is the queue's to tell. */
+export function subscribeAiConsent(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 const currentOwner = (): string | undefined => queueAccount() ?? (CLERK_PUBLISHABLE_KEY ? undefined : LOCAL_OWNER);
 
 const isConsent = withFields({ owner: isText, isGiven: (v) => typeof v === 'boolean', at: isText, version: isNumber });
@@ -54,9 +74,9 @@ async function record(request: Promise<unknown>, isGiven: boolean): Promise<bool
     if (owner === undefined) return;
     const before = cached;
     const answer = { owner, isGiven, at: new Date().toISOString(), version: CONSENT_VERSION };
-    cached = answer;
+    answerWith(answer);
     saving = setItem(AI_CONSENT_KEY, JSON.stringify(answer)).then((isSaved) => {
-      if (!isSaved && isGiven && cached === answer) cached = before;
+      if (!isSaved && isGiven && cached === answer) answerWith(before);
       return isSaved;
     });
   });

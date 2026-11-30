@@ -63,6 +63,7 @@ jest.mock('@/lib/api', () => ({
 // Consent is granted here unless a test says otherwise; without it the
 // screen opens /ai-consent instead of capturing.
 jest.mock('@/lib/ai/consent', () => ({
+  ...jest.requireActual('@/lib/ai/consent'),
   hasAiConsent: jest.fn(() => Promise.resolve(true)),
 }));
 

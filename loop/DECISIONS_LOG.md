@@ -15131,3 +15131,15 @@
 - 2026-12-01 05:37 Chose the full checkpoint at 855 as the handover already scheduled it. Jev ranked bug 13 first at 83%, but the last full run was at 840 and 14 rounds of targeted edits have passed since, so the checkpoint comes first. Reason: a regression found now is cheaper than one found after bug 13.
 - 2026-12-01 05:37 Kept the checkpoint read only so no edit lands on a red suite without a plan.
 - 2026-12-01 05:37 RecipesList session fix (854) recorded as done in the notes; its guard check was reported and no flag was raised, so no follow-up was spent.
+- 2026-12-01 05:38 Chose bug 13 as the next task: it is the handover's named next step and a concrete user-facing gap.
+- 2026-12-01 05:38 Kept the step count at 6, within the 8-step limit in Isa's override 5.
+- 2026-12-01 05:38 Used a render test under src/__tests__ because test files for src/app screens must not sit under src/app.
+- 2026-12-01 05:38 Ran only changed tests this round, since the read-only checkpoint at 855 was green.
+- 2026-12-01 05:38 Left the queue.ts-dependent items and Isa's rulings untouched, as they are parked.
+- 2026-12-01 05:39 Kept the prompt to 5 numbered steps because the loop rejected the 6-step prompt; the brief's 8-step limit is treated as capped at 5 until the loop accepts more.
+- 2026-12-01 05:39 Chose bug 13 because the handover and the last report both name it as next; it was already in progress at round 856.
+- 2026-12-01 05:39 Skipped a separate full checkpoint this round: the last full run at 857 was green and this change is small.
+- 2026-12-01 05:39 Ran the Jev-advised action (run) because it matches the open work; no concrete reason to override.
+- 2026-12-01 05:39 Rejected 858 prompt rewritten as one screen only (loop rule: one screen or component per prompt, overriding the old 3-screen cap).
+- 2026-12-01 05:39 Kept bug 13 as the task: it is the handover's next item and the highest open correctness bug in the account switch set.
+- 2026-12-01 05:39 Kept the queue.ts edit out of scope: Isa has not approved it (gap 2 waits).

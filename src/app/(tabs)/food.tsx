@@ -68,8 +68,8 @@ import { WeekStrip } from '@/components/food/WeekStrip';
 import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { useInsights } from '@/lib/data/aiBrain';
-import { hasAiConsent } from '@/lib/ai/consent';
-import { queueAccount, subscribe } from '@/lib/offline/queue';
+import { aiConsentChanges, hasAiConsent, subscribeAiConsent } from '@/lib/ai/consent';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { DietaryRequirement, ScanFeedbackRating, ScanItemStatus } from '@/lib/types';
 import type { MealSlot } from '@/lib/mock/data';
@@ -204,25 +204,7 @@ export default function FoodLogScreen() {
   // Same duration token the tab bar's "+" rotation and the root stack's push
   // use (motion.duration.snap); Reduce Motion drops the vertical slide and
   // keeps only the fade (HIG §7.3), same rule AddMenu follows.
-  // 5.1.2(i): the insights read waits for AI consent, as the Insights screen
-  // does. Without it the banner slot stays empty; consent is asked where an AI
-  // feature starts (Insights, scans, Ask Lume). Another account is asked about again.
-  const [aiConsent, setAiConsent] = useState(false);
-  const account = useSyncExternalStore(subscribe, queueAccount);
-  const [askedAs, setAskedAs] = useState(account);
-  if (askedAs !== account) {
-    setAskedAs(account);
-    setAiConsent(false);
-  }
-  useEffect(() => {
-    let active = true;
-    void hasAiConsent().then((ok) => {
-      if (active && ok) setAiConsent(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, [account]);
+  const session = useSyncExternalStore(subscribe, queueSession);
   const reduceMotion = useReduceMotion();
   const rowEntering = reduceMotion ? FadeIn.duration(motion.duration.snap) : FadeInDown.duration(motion.duration.snap);
   const rowExiting = reduceMotion ? FadeOut.duration(motion.duration.snap) : FadeOutUp.duration(motion.duration.snap);
@@ -483,7 +465,7 @@ export default function FoodLogScreen() {
         // never remounts (no focus loss) when results appear.
         ListHeaderComponent={
           <View style={{ paddingBottom: 14, gap: 14 }}>
-            {aiConsent ? <InsightsBanner /> : null}
+            <ConsentedInsights key={session} session={session} />
             {/* Eyebrow + large title inside the scroll — the design's header. The
                 eyebrow names the day being shown, which is no longer always today
                 (architecture item 3). */}
@@ -743,6 +725,29 @@ export default function FoodLogScreen() {
 }
 
 // ---------------------------------------------------------------------------
+
+/** 5.1.2(i): the insights read waits for AI consent, as the Insights screen does. Without
+ *  it the slot stays empty; consent is asked where an AI feature starts (Insights, scans,
+ *  Ask Lume). Asked again each time consent changes, and afresh in each session. */
+function ConsentedInsights({ session }: { session: number }) {
+  const [aiConsent, setAiConsent] = useState(false);
+  const change = useSyncExternalStore(subscribeAiConsent, aiConsentChanges);
+  const [askedAt, setAskedAt] = useState(change);
+  if (askedAt !== change) {
+    setAskedAt(change);
+    setAiConsent(false);
+  }
+  useEffect(() => {
+    let active = true;
+    void hasAiConsent().then((ok) => {
+      if (active && ok && queueSession() === session) setAiConsent(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [change, session]);
+  return <>{aiConsent ? <InsightsBanner /> : null}</>;
+}
 
 // The design's calories card: an elevated white card with the day's energy as
 // the hero number and the macro totals beneath it, each over a bar that fills
