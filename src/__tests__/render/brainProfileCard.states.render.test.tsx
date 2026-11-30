@@ -1,9 +1,9 @@
 // PHASE4_ROWS.md row 31, BrainProfileCard (src/components/ai/BrainProfileCard.tsx) states: a
 // failed read shows the shared error with Retry, never the still-learning state or an old
-// profile; loading, still learning and the profile show no error. useBrainProfile is mocked.
+// profile; loading, still learning and the profile show no error. The brain read is given.
 import { BrainProfileCard } from '@/components/ai/BrainProfileCard';
 import { Skeleton } from '@/components/display';
-import { useBrainProfile } from '@/lib/data/aiBrain';
+import type { useBrainProfile } from '@/lib/data/aiBrain';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, buttonWithTitle, renderScreen } from './helpers';
 
@@ -11,8 +11,6 @@ jest.mock('@/components/display/LoadingSkeleton', () => ({
   Skeleton: () => null,
   SkeletonList: () => null,
 }));
-
-jest.mock('@/lib/data/aiBrain', () => ({ useBrainProfile: jest.fn() }));
 
 const copy = en.insights.brainProfile;
 const PROFILE = {
@@ -28,15 +26,8 @@ const PROFILE = {
 const refetch = jest.fn();
 
 function render(read: Partial<ReturnType<typeof useBrainProfile>>) {
-  jest.mocked(useBrainProfile).mockReturnValue({
-    profile: null,
-    loading: false,
-    notEnoughData: true,
-    isError: false,
-    refetch,
-    ...read,
-  });
-  return renderScreen(<BrainProfileCard />);
+  const brain = { profile: null, loading: false, notEnoughData: true, isError: false, refetch, ...read };
+  return renderScreen(<BrainProfileCard brain={brain} />);
 }
 
 beforeEach(() => refetch.mockClear());

@@ -15014,3 +15014,12 @@
 - 2026-12-01 04:56 Insights shared brain read moves to round 831, so this round is not a second closing check on the same task.
 - 2026-12-01 04:56 Full Jest run waits for the next checkpoint, after the Insights and gym batch.
 - 2026-12-01 04:56 Jev ranked the next action as run (86%). Advisory only; it agrees with the run.
+- 2026-12-01 04:56 Round 830 counted as the one allowed follow-up for the Brain card task. It ran the six files (118 of 118 pass) and tsc (exit 0) and changed nothing, so that task is closed.
+- 2026-12-01 04:56 Chose the Insights brain read (round 831) over the gym dedup because the last report named it as the next step and it is the open item on the same screen.
+- 2026-12-01 04:56 Full Jest checkpoint stays due after the Insights and gym batch, since the last full run was round 826.
+- 2026-12-01 04:56 Two identical error blocks on Insights stay parked; this round fixes only the double read and the learning copy under an error.
+- 2026-12-01 04:56 Withdrawal rulings and item 10 ruling stay on Blocked on Isa. Not treated as approved.
+- 2026-12-01 04:57 Loop rejected the last prompt for 8 steps (max 5, one component). Followed the loop rule over the brief's 8-step limit; this prompt has 5 steps and one screen.
+- 2026-12-01 04:57 Chose Insights shared brain read: it is the next step in notes, it is one screen, and it fixes a visible bug (copy under a card error).
+- 2026-12-01 04:57 Full Jest checkpoint is deferred until after the Insights and gym batch, as planned in notes; the focused test files are run now.
+- 2026-12-01 04:57 No new shared account-switch helper; no change to protected files.

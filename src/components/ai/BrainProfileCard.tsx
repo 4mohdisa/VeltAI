@@ -1,5 +1,5 @@
-// BrainProfileCard — self-contained learned-profile surface. Skeletons while
-// loading, an error with Retry when the read fails, a gentle "still learning" state
+// BrainProfileCard — learned-profile surface for the brain read its screen makes
+// (useBrainProfile). Skeletons while loading, an error with Retry when the read fails, a gentle "still learning" state
 // before there's enough data, and a stat-row summary once the brain has a profile. Every loose Record field is
 // read defensively (no `any`).
 import type { JSX } from 'react';
@@ -11,7 +11,7 @@ import { Card, CardHeaderRow, ErrorState, ProgressBar, Skeleton } from '@/compon
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { useBrainProfile } from '@/lib/data/aiBrain';
+import type { useBrainProfile } from '@/lib/data/aiBrain';
 import { categoryAccent, color, space } from '@/lib/design/tokens';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { kcalToDisplay } from '@/lib/units';
@@ -54,9 +54,12 @@ function readScanPct(sp: Record<string, unknown> | null): number | null {
   return typeof pct === 'number' ? pct : null;
 }
 
-export function BrainProfileCard(props: { onAskLume?: () => void }): JSX.Element {
+export function BrainProfileCard(props: {
+  brain: ReturnType<typeof useBrainProfile>;
+  onAskLume?: () => void;
+}): JSX.Element {
   const { t } = useTranslation();
-  const { profile, loading, notEnoughData, isError, refetch } = useBrainProfile();
+  const { profile, loading, notEnoughData, isError, refetch } = props.brain;
   const energyUnit = useUnitPreferences().energy;
 
   if (loading) {

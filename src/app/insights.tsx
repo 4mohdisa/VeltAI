@@ -1,7 +1,8 @@
 // AI hub screen — a full-screen push route (auto-registered by expo-router).
 // Top: the learned brain profile, then a standalone "Ask Lume" entry, then the
-// combined insights + anomalies feed (newest first). A failed read shows the
-// shared error state with Retry; an empty one, the not-enough-data /
+// combined insights + anomalies feed (newest first). The brain is read here once, for
+// the card and the feed's empty state. A failed read shows the shared error state with
+// Retry, and one for both when both failed; an empty one, the not-enough-data /
 // no-insights state.
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
@@ -71,7 +72,9 @@ export default function InsightsScreen() {
 function InsightsInner() {
   const { t } = useTranslation();
   const { insights, anomalies, loading, isError, dismiss, refetch } = useInsights();
-  const { notEnoughData } = useBrainProfile();
+  const brain = useBrainProfile();
+  const isBrainFailed = brain.isError && !brain.loading;
+  const isAllFailed = isBrainFailed && isError && !loading;
 
   // One tagged, newest-first list so insights and anomalies interleave by time.
   const feed: FeedItem[] = [
@@ -79,11 +82,18 @@ function InsightsInner() {
     ...anomalies.map((item): FeedItem => ({ kind: 'anomaly', item })),
   ].sort((a, b) => new Date(b.item.created_at).getTime() - new Date(a.item.created_at).getTime());
 
+  const retry = () => {
+    refetch();
+    if (isBrainFailed) brain.refetch();
+  };
+
   const isEmpty = !loading && insights.length === 0 && anomalies.length === 0;
 
   return (
     <Screen variant="floating" eyebrow={t('insights.eyebrow')} title={t('insights.title')} showBack scroll contentStyle={{ gap: space.xl }}>
-      <BrainProfileCard onAskLume={() => router.push('/ai-query' as Href)} />
+      {isAllFailed ? null : (
+        <BrainProfileCard brain={brain} onAskLume={() => router.push('/ai-query' as Href)} />
+      )}
 
       {/* Standalone Ask Lume entry — always visible above the feed. */}
       <Card variant="elevated" onPress={() => router.push('/ai-query' as Href)} accessibilityLabel={t('insights.askLume')}>
@@ -110,9 +120,9 @@ function InsightsInner() {
           <Skeleton height={96} rounded={radius.xl} />
         </View>
       ) : isError ? (
-        <ErrorState onRetry={refetch} />
+        <ErrorState onRetry={retry} />
       ) : isEmpty ? (
-        notEnoughData ? (
+        brain.notEnoughData && !brain.isError ? (
           <EmptyState
             icon="sparkles-outline"
             title={t('insights.learningTitle')}

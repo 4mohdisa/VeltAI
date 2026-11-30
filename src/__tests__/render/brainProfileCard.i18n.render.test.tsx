@@ -1,6 +1,5 @@
 // PHASE3_ROWS.md row 15, BrainProfileCard (src/components/ai/BrainProfileCard.tsx)
-// copy. useBrainProfile is mocked the way the insights tests mock it, so nothing
-// reaches the network. Both states render in Spanish with no English left, and
+// copy. The brain read is given, so nothing reaches the network. Both states render in Spanish with no English left, and
 // every key the card uses exists in en, es and fr.
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -18,13 +17,18 @@ const PROFILE = {
   gym_patterns: { most_active_day: 'monday' },
   scan_accuracy_profile: { overall_accuracy_pct: 88 },
   last_rebuilt: new Date(Date.now() - 3 * 3_600_000).toISOString(),
+  typical_macros: null,
+  eating_patterns: null,
+  not_enough_data: false,
 };
 
-const mockBrain = { profile: PROFILE as typeof PROFILE | null, notEnoughData: false };
-
-jest.mock('@/lib/data/aiBrain', () => ({
-  useBrainProfile: jest.fn(() => ({ profile: mockBrain.profile, loading: false, notEnoughData: mockBrain.notEnoughData })),
-}));
+const brain = {
+  profile: PROFILE as typeof PROFILE | null,
+  loading: false,
+  notEnoughData: false,
+  isError: false,
+  refetch: jest.fn(),
+};
 
 const fill = (s: string, vars: Record<string, string | number>) =>
   Object.entries(vars).reduce((out, [k, v]) => out.replace(`{{${k}}}`, String(v)), s);
@@ -42,12 +46,12 @@ afterAll(async () => {
 });
 
 beforeEach(() => {
-  mockBrain.profile = PROFILE;
-  mockBrain.notEnoughData = false;
+  brain.profile = PROFILE;
+  brain.notEnoughData = false;
 });
 
 test('the profile state reads from es.json', () => {
-  const tree = renderScreen(<BrainProfileCard onAskLume={jest.fn()} />);
+  const tree = renderScreen(<BrainProfileCard brain={brain} onAskLume={jest.fn()} />);
   const text = allText(tree);
   const b = es.insights.brainProfile;
 
@@ -68,9 +72,9 @@ test('the profile state reads from es.json', () => {
 });
 
 test('the still-learning state reads from es.json', () => {
-  mockBrain.profile = null;
-  mockBrain.notEnoughData = true;
-  const text = allText(renderScreen(<BrainProfileCard />));
+  brain.profile = null;
+  brain.notEnoughData = true;
+  const text = allText(renderScreen(<BrainProfileCard brain={brain} />));
 
   expect(text).toContain(es.insights.brainProfile.learningTitle);
   expect(text).toContain(es.insights.brainProfile.learningMessage);
@@ -94,8 +98,8 @@ test('every key the card uses exists in en, es and fr', () => {
 });
 
 test('the most active day is shown as a Spanish weekday', () => {
-  mockBrain.profile = { ...PROFILE, gym_patterns: { most_active_day: 'Monday' } };
-  const text = allText(renderScreen(<BrainProfileCard />));
+  brain.profile = { ...PROFILE, gym_patterns: { most_active_day: 'Monday' } };
+  const text = allText(renderScreen(<BrainProfileCard brain={brain} />));
 
   expect(text).toContain(es.insights.brainProfile.weekdays.monday);
   expect(text).not.toContain('Monday');
@@ -127,16 +131,16 @@ describe.each([
   });
 
   test('only preferred_weekdays is sent: its first weekday is translated', () => {
-    mockBrain.profile = withGym({ preferred_weekdays: ['friday'] });
-    const text = allText(renderScreen(<BrainProfileCard />));
+    brain.profile = withGym({ preferred_weekdays: ['friday'] });
+    const text = allText(renderScreen(<BrainProfileCard brain={brain} />));
 
     expect(text).toContain(locale.insights.brainProfile.weekdays.friday);
     expect(text).not.toContain(en.insights.brainProfile.weekdays.friday);
   });
 
   test('most_active_day with an empty preferred_weekdays: most_active_day is translated', () => {
-    mockBrain.profile = withGym({ most_active_day: 'wednesday', preferred_weekdays: [] });
-    const text = allText(renderScreen(<BrainProfileCard />));
+    brain.profile = withGym({ most_active_day: 'wednesday', preferred_weekdays: [] });
+    const text = allText(renderScreen(<BrainProfileCard brain={brain} />));
 
     expect(text).toContain(locale.insights.brainProfile.weekdays.wednesday);
     expect(text).not.toContain(en.insights.brainProfile.weekdays.wednesday);

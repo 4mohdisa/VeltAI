@@ -1,5 +1,6 @@
-// AI-brain UI components. Self-contained cards (MorningBrief, BrainProfile
-// call their hooks internally); the Food tab screen (app/(tabs)/food.tsx) makes
+// AI-brain UI components. MorningBrief is self-contained (it calls its hook
+// internally); the Insights screen makes the useBrainProfile call and passes it to
+// BrainProfile; the Food tab screen (app/(tabs)/food.tsx) makes
 // the only useInsights call and passes anomalies, isError and onDismiss to
 // AnomalyBanner; InsightCard/AnomalyCard take a row + onDismiss; TypingIndicator
 // is a leaf.
