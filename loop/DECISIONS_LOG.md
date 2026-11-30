@@ -15151,3 +15151,12 @@
 - 2026-12-01 05:45 Chose goals.tsx over SavedMealsList: goals is already on the planned list. SavedMealsList goes next if 860 is clean.
 - 2026-12-01 05:45 Prompt limit updated to Isa's override of 26 Nov: up to 8 numbered steps and up to 3 screens or components of one kind (notes said 1 screen and 5 steps).
 - 2026-12-01 05:45 The RecipesList leftover (toast survives if the user leaves right after logging) is parked: the complete fix belongs where the account changes, which needs Isa's OK for a shared helper.
+- 2026-12-01 05:47 Chose the full checkpoint first: the automatic flag says the type check or tests were not run, and targeted runs only have covered 858 to 860.
+- 2026-12-01 05:47 Using the one follow-up allowed for the flagged task; the checkpoint runs gates only and changes no snapshot.
+- 2026-12-01 05:47 861 SavedMealsList and the custom goals persistence check move to the next rounds, in that order.
+- 2026-12-01 05:47 Full checkpoint is a gate run, not a closing check on the same task as the last round, so the two closing rounds in a row rule is not broken.
+- 2026-12-01 05:47 Prompt rejected by the loop for 6 steps (maximum 5 enforced). Rewrote it with exactly 5 numbered steps, covering the same points.
+- 2026-12-01 05:47 Chose the full checkpoint: 858 to 861 had targeted runs only, and the notes say it is due now.
+- 2026-12-01 05:47 Kept the Jev advisory (run 88%). It matches the notes, which already put the checkpoint next.
+- 2026-12-01 05:47 Limited any fix to files from rounds 855 to 861, so the checkpoint cannot widen into other rows.
+- 2026-12-01 05:47 Compressed the notes to keep them near the 600 word limit. No open bug or parked item was dropped; each is merged into one line.
