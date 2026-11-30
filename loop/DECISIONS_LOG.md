@@ -14354,3 +14354,8 @@
 - 2026-12-01 00:08 Discards are stored as corrections but excluded from the confidence band mean and the most overestimated foods list. A discard only says the user did not want the food, not that the estimate was wrong. Calibration stays on edits and confirms.
 - 2026-12-01 00:08 Follow-up for round 685 (one allowed follow-up, per Isa's override) used for the server fix.
 - 2026-12-01 00:08 Go tests go in a new file because learning_store_pg_test.go is protected.
+- 2026-12-01 00:11 Round 687 is the one allowed follow-up for the flagged discard task (Isa's rule 6). Leftover work goes to Parked after this round.
+- 2026-12-01 00:11 The full Go suite was never run after the discard change, so the checkpoint runs now; it is the open gate.
+- 2026-12-01 00:11 The Gemini test key printed in session output is treated as exposed: Isa must rotate it (owner check). The loop does not edit loop logs; the secret check counts matches without printing values.
+- 2026-12-01 00:11 Midnight redraw and queue property tests stay next in row 31, after this checkpoint.
+- 2026-12-01 00:11 Jev suggested stop at 43%. Not stopped: the exit rule for row 31 is not met and the gates have not been run since the change.

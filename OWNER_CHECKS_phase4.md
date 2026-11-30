@@ -157,6 +157,7 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 
   For the hosted database, decide how you want to load it (for example, export
   the local table with `pg_dump --data-only -t afcd_foods` and restore it).
+- [ ] **Rotate the Gemini test key.** The value of `LUME_TEST_GEMINI_API_KEY` was printed in full in an earlier session's output (1 Dec 2026, round 686). Revoke it, create a new one, update `backend/.env` and the shell environment, and clear that session's transcript and any saved copy of it.
 - [ ] **Gemini billing cap.** Set a spend cap on the `GEMINI_API_KEY` in Google
   AI Studio. It now runs insights, the morning brief and Ask Lume as well as
   scans. `ANTHROPIC_API_KEY` can be removed unless you switch on
