@@ -4,6 +4,8 @@
 // aiQuery.notEnoughData text, and a daily-limit 429 with null after one call
 // and an info toast carrying the server message. Mounts the real hooks through the shared harness
 // and mocks @/lib/api and the consent check at the module boundary.
+import { act } from 'react-test-renderer';
+
 import { useToastStore } from '@/components/display/toastStore';
 import { ApiError } from '@/lib/api';
 import { useAIQuery, useBrainProfile, useMorningBrief } from '@/lib/data/aiBrain';
@@ -114,6 +116,7 @@ describe('useBrainProfile', () => {
       loading: false,
       notEnoughData: false,
       isError: false,
+      refetch: expect.any(Function),
     });
   });
 
@@ -124,6 +127,7 @@ describe('useBrainProfile', () => {
       loading: false,
       notEnoughData: true,
       isError: true,
+      refetch: expect.any(Function),
     });
   });
 
@@ -138,7 +142,36 @@ describe('useBrainProfile', () => {
     mounted.unmount();
     reject(new ApiError(500, 'failed to load brain'));
     await flush();
-    expect(mounted.latest()).toEqual({ profile: null, loading: true, notEnoughData: true, isError: false });
+    expect(mounted.latest()).toMatchObject({ profile: null, loading: true, notEnoughData: true, isError: false });
+  });
+
+  test('refetch after a failed read loads, then gives the profile with no error', async () => {
+    mockGetProfile.mockRejectedValueOnce(new ApiError(500, 'failed to load brain'));
+    const mounted = await mountHook(useBrainProfile, undefined);
+    expect(mounted.latest()).toMatchObject({ profile: null, loading: false, isError: true });
+
+    const pending = deferred<AIBrainProfile>();
+    mockGetProfile.mockReturnValueOnce(pending.promise);
+    act(() => mounted.latest()?.refetch());
+    expect(mounted.latest()).toMatchObject({ loading: true });
+    await act(async () => {
+      pending.resolve(PROFILE);
+      await flush();
+    });
+    expect(mounted.latest()).toMatchObject({ profile: PROFILE, loading: false, isError: false });
+    mounted.unmount();
+  });
+
+  test('a refetch that fails too stays an error, not loading', async () => {
+    mockGetProfile.mockRejectedValue(new ApiError(500, 'failed to load brain'));
+    const mounted = await mountHook(useBrainProfile, undefined);
+    await act(async () => {
+      mounted.latest()?.refetch();
+      await flush();
+    });
+    expect(mockGetProfile).toHaveBeenCalledTimes(2);
+    expect(mounted.latest()).toMatchObject({ profile: null, loading: false, isError: true });
+    mounted.unmount();
   });
 });
 

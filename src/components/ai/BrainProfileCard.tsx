@@ -1,13 +1,13 @@
 // BrainProfileCard — self-contained learned-profile surface. Skeletons while
-// loading, a gentle "still learning" state before there's enough data, and a
-// stat-row summary once the brain has a profile. Every loose Record field is
+// loading, an error with Retry when the read fails, a gentle "still learning" state
+// before there's enough data, and a stat-row summary once the brain has a profile. Every loose Record field is
 // read defensively (no `any`).
 import type { JSX } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
-import { Card, CardHeaderRow, ProgressBar, Skeleton } from '@/components/display';
+import { Card, CardHeaderRow, ErrorState, ProgressBar, Skeleton } from '@/components/display';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
@@ -56,7 +56,7 @@ function readScanPct(sp: Record<string, unknown> | null): number | null {
 
 export function BrainProfileCard(props: { onAskLume?: () => void }): JSX.Element {
   const { t } = useTranslation();
-  const { profile, loading, notEnoughData } = useBrainProfile();
+  const { profile, loading, notEnoughData, isError, refetch } = useBrainProfile();
   const energyUnit = useUnitPreferences().energy;
 
   if (loading) {
@@ -67,6 +67,15 @@ export function BrainProfileCard(props: { onAskLume?: () => void }): JSX.Element
           <Skeleton width="80%" height={16} />
           <Skeleton width="50%" height={16} />
         </View>
+      </Card>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card variant="elevated">
+        <CardHeaderRow title={t('insights.brainProfile.title')} icon="sparkles" tint={categoryAccent.ai} />
+        <ErrorState onRetry={refetch} />
       </Card>
     );
   }

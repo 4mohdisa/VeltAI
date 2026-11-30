@@ -15001,3 +15001,12 @@
 - 2026-12-01 04:52 Kept the Brain card isError task for round 827, since the item 10 ruling is still with Isa and the card task does not depend on it.
 - 2026-12-01 04:52 Item 10 stays open: the latest report's analysis is accepted, and the resend stays until Isa rules on the three gaps.
 - 2026-12-01 04:52 Compressed the notes to fit the 600 word limit. No item was dropped; repeated lines were merged.
+- 2026-12-01 04:53 Chose Brain card isError: it is the recommended next step in the last report and the handover, and it is one small component.
+- 2026-12-01 04:53 Kept gym exercise dedup and privacy.tsx for later rounds; both stay in the Row 31 open list.
+- 2026-12-01 04:53 Checkpoint from round 826 passed (tsc 0, 429 suites, 3,757 tests, 18 act warnings), so no full suite this round.
+- 2026-12-01 04:53 Brain card prompt tells Claude Code to stop and report if the card is not found, rather than invent a file.
+- 2026-12-01 04:54 Previous prompt rejected for not naming the loop/phase4 branch rule; rewritten with a branch confirmation step and a no-git rule (round 829).
+- 2026-12-01 04:54 Chose Brain card isError: it is the open item carried from round 828, it is small, and the handover lists it as the recommended next task.
+- 2026-12-01 04:54 Jev ranked run highest; my pick matches its run choice. Kept the smaller task because confidence is low.
+- 2026-12-01 04:54 Prompt capped at five steps and one component, per the notes rule on prompt size.
+- 2026-12-01 04:54 No account switch helper, no protected file touched, no full Jest run this round (checkpoint is at 826; next checkpoint due later).

@@ -139,16 +139,20 @@ export function useInsights(): {
   return { insights, anomalies, loading, isError, dismiss, refetch };
 }
 
-/** The learned brain profile, with an explicit not-enough-data flag. */
+/** The learned brain profile, with an explicit not-enough-data flag.
+ *  `refetch` reads it again, e.g. from a failed read's Retry. */
 export function useBrainProfile(): {
   profile: AIBrainProfile | null;
   loading: boolean;
   notEnoughData: boolean;
   isError: boolean;
+  refetch: () => void;
 } {
   const [profile, setProfile] = useState<AIBrainProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [isError, setIsError] = useState(false);
+  // Bumped by refetch to run the read again.
+  const [attempt, setAttempt] = useState(0);
   const session = useReadSession(() => {
     setProfile(null);
     setLoading(true);
@@ -159,7 +163,9 @@ export function useBrainProfile(): {
     let active = true;
     readInSession(api.ai.getProfile(), isProfile)
       .then((p) => {
-        if (active) setProfile(p);
+        if (!active) return;
+        setProfile(p);
+        setIsError(false);
       })
       .catch(() => {
         if (active) setIsError(true);
@@ -170,10 +176,15 @@ export function useBrainProfile(): {
     return () => {
       active = false;
     };
-  }, [session]);
+  }, [attempt, session]);
+
+  const refetch = useCallback(() => {
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  }, []);
 
   const notEnoughData = profile === null || profile.not_enough_data === true;
-  return { profile, loading, notEnoughData, isError };
+  return { profile, loading, notEnoughData, isError, refetch };
 }
 
 /** One-shot AI query. `ask` resolves the answer text (or a friendly message);
