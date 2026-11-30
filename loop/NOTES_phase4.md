@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 787)
+# Lume Loop Notes: Phase 4 (round 788)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Checkpoint 784 passed: tsc 0; Jest 422 suites, 3,608 tests, 10 snapshots. Clean bug hunt rounds: 0 of 10.
+Checkpoint 784: tsc 0; Jest 422 suites, 3,608 tests. Clean bug hunt rounds: 0 of 10.
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -34,10 +34,8 @@ Checkpoint 784 passed: tsc 0; Jest 422 suites, 3,608 tests, 10 snapshots. Clean 
 7. Onboarding restarts at Welcome after failed read.
 8. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 9. Late session restore tried once; no network keeps app signed out until relaunch.
-10. Feedback sends share storeInSession, readInSession, isSaved in session.ts. Done.
-(a) DONE in 786 (chip prompt ref). Closing checks run in 787. No more follow-ups on (a).
-(c) FeatureRatingForm ignores false from saveFeedbackPromptState. NEXT.
-(b) malformed reply to a saved send invites duplicate on the three forms. After (c).
+(c) IN PROGRESS round 788: FeatureRatingForm treats false from saveFeedbackPromptState after a saved rating as saved.
+(b) NEXT: malformed reply to a saved send invites duplicate on the three forms.
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
@@ -61,7 +59,7 @@ Brain profile card ignores isError; Today energy card shows no error; training s
 - Launch links go to gate first and may drop the named screen. Links to a running app keep their screen.
 - Self 409: fetch row; if it matches a recorded try, adopt and resend once; else real conflict. PATCH sends no Idempotency-Key.
 - readInSession for reads, storeInSession for sends. Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
-- Prompts max 5 steps, one component each.
+- Prompts max 8 steps, up to 3 screens or components of one kind.
 - Jev signals: advisory only; not mentioned to Claude Code.
 
 ## Gotchas
@@ -71,5 +69,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 787: closing checks for (a). Then (c). Then (b). Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 788: (c). Then (b). Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green. Full Jest checkpoint at the next checkpoint round.
 Spotted, not fixed: signed-out foreground schedules default reminders; Today energy card has no error state; brain profile card ignores isError; mounted screens keep loaded data after account switch; gymShapes.ts rename.

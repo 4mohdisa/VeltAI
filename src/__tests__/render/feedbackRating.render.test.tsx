@@ -297,6 +297,24 @@ describe('a rating reply in the same account', () => {
     expect(track).toHaveBeenCalledTimes(1);
   });
 
+  test.each([
+    ['stored', true],
+    ['not stored', false],
+  ])('saved, with its prompt %s: thanks, no error, sent once, and the next rating held back', async (_label, isStored) => {
+    save.mockResolvedValueOnce(isStored);
+    const { tree, track } = await rate({ id: 'fb_1' });
+    expect(useToastStore.getState().current).toMatchObject({ message: rating.sent, tone: 'success' });
+    expect(allText(tree)).not.toContain(rating.error);
+    expect([note(tree), isPicked(tree), isRated(tree)]).toEqual(['', false, false]);
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(mockList).toHaveBeenCalledTimes(2);
+
+    await pick(tree, features.goals);
+    expect(allText(tree)).toContain(rating.recent);
+    await press(tree, rating.send, 'button');
+    expect(mockPost).toHaveBeenCalledTimes(1);
+  });
+
   test.each(WRONG_SHAPES)('%s: a failed send, the answer kept and nothing recorded', async (_shape, reply) => {
     const { tree, track } = await rate(reply);
     expect(allText(tree)).toContain(rating.error);
