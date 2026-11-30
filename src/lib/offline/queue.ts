@@ -39,6 +39,8 @@ export type QueuedMutation = {
   edits?: Record<string, unknown>;
   /** The row version the write is based on, for a write its owner sends (onReplay). */
   version?: string;
+  /** What the row becomes by each send that got no answer, for a write its owner sends. */
+  tries?: string[];
   // --- sequenced unit (gym: create session → add exercises → complete) ---
   /** Steps that run, in order, only after the first POST succeeded. */
   steps?: QueuedStep[];
@@ -384,6 +386,15 @@ export async function amendQueued(idempotencyKey: string, fields: object): Promi
   if (!m) return;
   m.body = { ...(m.body as object), ...fields };
   m.edits = { ...m.edits, ...fields };
+  await persist();
+}
+
+/** Change what a queued write is based on, or the tries made of it. No-op once it has
+ *  gone. */
+export async function rebaseQueued(idempotencyKey: string, base: Pick<QueuedMutation, 'version' | 'tries'>): Promise<void> {
+  const m = queue.find((q) => q.idempotencyKey === idempotencyKey);
+  if (!m) return;
+  Object.assign(m, base);
   await persist();
 }
 

@@ -48,9 +48,11 @@ type Item = {
   /** The server may hold less than was asked: it refused something, the row was changed
    *  elsewhere, or another account signed in. */
   excused: boolean;
-  /** Its row may have a version the app has not seen: changed elsewhere, or by an edit
-   *  whose answer was lost (KNOWN_ISSUES.md). */
+  /** Its row was changed elsewhere, so an edit may be refused for good. */
   mayConflict: boolean;
+  /** An edit was carried out, and the answer lost: the next send may meet a 409, and must
+   *  land all the same. */
+  hasLostEdit: boolean;
   /** Its create was carried out, and the answer lost. */
   maybeLanded: boolean;
   /** An exercise was carried out, and the answer lost: it is sent again (runUnit). */
@@ -171,13 +173,13 @@ class Faults {
     if (write.sender !== item.account) this.problems.push(`${item.name} of ${item.account} was sent as ${write.sender}`);
     if (isCreate(write)) item.maybeLanded = isApplied(write) || (item.maybeLanded && write.fault !== undefined);
     else if (item.kind === 'workout' && isApplied(write)) item.repeatsSteps = true;
-    else if (write.method === 'PATCH' && isApplied(write)) item.mayConflict = true;
+    else if (write.method === 'PATCH' && isApplied(write)) item.hasLostEdit = true;
     if (isOneOf(REFUSED, write.fault)) {
       item.excused = true;
       if (isCreate(write)) item.id = undefined;
     } else if (write.method === 'PATCH' && write.status === 409 && !isApplied(write)) {
-      if (!item.mayConflict) this.problems.push(`${item.name} conflicted with an answered edit`);
-      item.excused = true;
+      if (!item.mayConflict && !item.hasLostEdit) this.problems.push(`${item.name} conflicted with an answered edit`);
+      if (item.mayConflict) item.excused = true;
     }
   }
 
@@ -215,7 +217,7 @@ class Faults {
   private track(kind: Item['kind'], name: string, wanted: Item['wanted'] = {}): Item {
     const item: Item = {
       name, kind, wanted, account: this.account ?? 'a',
-      deleted: false, excused: false, mayConflict: false, maybeLanded: false, repeatsSteps: false,
+      deleted: false, excused: false, mayConflict: false, hasLostEdit: false, maybeLanded: false, repeatsSteps: false,
     };
     this.items.push(item);
     return item;

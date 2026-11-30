@@ -44,6 +44,17 @@ function editLosingAnswer(patch: Parameters<typeof editFoodItem>[1]): () => void
   editFoodItem(ID, patch);
   return () => lose();
 }
+/** Edit, and lose the answer once the server has saved it. */
+async function editSavedAnswerLost(patch: Parameters<typeof editFoodItem>[1]) {
+  const fetchMock = globalThis.fetch as unknown as jest.Mock;
+  const serve = fetchMock.getMockImplementation()!;
+  fetchMock.mockImplementationOnce(async (...request: unknown[]) => {
+    await serve(...request);
+    throw new TypeError('Network request failed');
+  });
+  editFoodItem(ID, patch);
+  await settle();
+}
 async function replay() {
   await flush();
   await settle();
@@ -243,6 +254,158 @@ describe('several edits to one row', () => {
     await replay();
     expect(server.patches).toHaveLength(1);
   });
+});
+
+describe('an edit saved with its answer lost, then another edit', () => {
+  beforeEach(async () => {
+    await editSavedAnswerLost({ calories: 300 });
+    server.patches.length = 0;
+  });
+
+  test('is not a conflict with itself: the edits are sent again, once, on the version it was saved as', async () => {
+    editFoodItem(ID, { name: 'Big oats' });
+    await settle();
+    expect(server.patches).toEqual([
+      { calories: 300, food_name: 'Big oats', version: '1' },
+      { calories: 300, food_name: 'Big oats', version: '1+' },
+    ]);
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats', version: '1++' });
+    expect(items()).toEqual([expect.objectContaining({ calories: 300, name: 'Big oats', version: '1++' })]);
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('is not a conflict when the second answer is lost too', async () => {
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (url: string, init: RequestInit) => {
+      const served: unknown = await serve(url, init);
+      if (init.method === 'PATCH' && server.patches.length === 2) throw new TypeError('Network request failed');
+      return served;
+    });
+    editFoodItem(ID, { name: 'Big oats' });
+    await settle();
+    expect(pendingCount()).toBe(1);
+
+    editFoodItem(ID, { protein: 12 });
+    await settle();
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats', protein: 12 });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('is not a conflict after a refetch that brought the saved row', async () => {
+    await hydrateFoodLog(DAY);
+    editFoodItem(ID, { name: 'Big oats' }, 'Dinner', '1');
+    await settle();
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats', meal_type: 'Dinner' });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test.each([
+    ['another field', () => Object.assign(server.rows[0], { protein: 20, version: '9' })],
+    ['the same field', () => Object.assign(server.rows[0], { calories: 250, version: '9' })],
+    ['the day', () => Object.assign(server.rows[0], { date: '2026-11-29', version: '9' })],
+  ])('is a conflict when another device changed %s', async (_name, change) => {
+    change();
+    const changed = { ...server.rows[0] };
+    editFoodItem(ID, { name: 'Big oats' });
+    await settle();
+    expect(server.patches).toHaveLength(1);
+    expect(server.rows[0]).toEqual(changed);
+    expect(held()).toEqual({ calories: 300, food_name: 'Big oats' });
+    expect(toast()).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+    expect(pendingCount()).toBe(0);
+  });
+
+  test('is a conflict when another device changes the row before the second send', async () => {
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (url: string, init: RequestInit) => {
+      const served: unknown = await serve(url, init);
+      if (init.method === 'GET' && url.endsWith(ID)) editElsewhere();
+      return served;
+    });
+    editFoodItem(ID, { name: 'Big oats' });
+    await settle();
+    expect(server.patches.map((p) => p.version)).toEqual(['1', '1+']);
+    expect(server.rows[0]).toMatchObject({ food_name: 'Oats', protein: 20 });
+    expect(toast()).toMatchObject({ message: en.preferences.food.saveFailed });
+    expect(pendingCount()).toBe(0);
+  });
+
+  test.each([
+    ['gets no answer', async () => Promise.reject(new TypeError('Network request failed'))],
+    ['is refused', async () => ({ ok: false, status: 503, json: async () => ({ data: null, error: 'failed' }) })],
+  ])('stays queued when the row read after the 409 %s, and lands on the next replay', async (_name, fail) => {
+    jest.useFakeTimers();
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation((url: string, init: RequestInit) => (init.method === 'GET' ? fail() : serve(url, init)));
+    editFoodItem(ID, { name: 'Big oats' });
+    await jest.advanceTimersByTimeAsync(PAST_DEADLINE_MS);
+    expect(queuedWrites(EDIT_PATH).map((m) => m.body)).toEqual([{ calories: 300, food_name: 'Big oats' }]);
+    expect(held()).toEqual({ calories: 300, food_name: 'Big oats' });
+    expect(toast()).toBeNull();
+
+    const replaying = flush();
+    await jest.advanceTimersByTimeAsync(PAST_DEADLINE_MS);
+    await replaying;
+    expect(pendingCount()).toBe(1);
+
+    fetchMock.mockImplementation(serve);
+    await flush();
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats' });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('keeps both edits through a restart, and they land', async () => {
+    await editOffline({ name: 'Big oats' });
+    await restart();
+    expect(items()).toEqual([expect.objectContaining({ calories: 300, name: 'Big oats' })]);
+    await replay();
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats' });
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  });
+
+  test('keeps both edits through a restart and a read that fails after the 409', async () => {
+    await editOffline({ name: 'Big oats' });
+    await restart();
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    jest.useFakeTimers();
+    fetchMock.mockImplementation(async (url: string, init: RequestInit) => {
+      if (init.method === 'GET') throw new TypeError('Network request failed');
+      return serve(url, init);
+    });
+    const replaying = flush();
+    await jest.advanceTimersByTimeAsync(PAST_DEADLINE_MS);
+    await replaying;
+    fetchMock.mockImplementation(serve);
+    await restart();
+    expect(items()).toEqual([expect.objectContaining({ calories: 300, name: 'Big oats' })]);
+  });
+});
+
+test('an edit saved with its answer lost at sign-out is not a conflict with the next one of the same account', async () => {
+  await setQueueAccount('user-a');
+  const fetchMock = globalThis.fetch as unknown as jest.Mock;
+  const serve = fetchMock.getMockImplementation()!;
+  let lose = () => {};
+  fetchMock.mockImplementationOnce(async (...request: unknown[]) => {
+    await serve(...request);
+    return new Promise((_resolve, reject) => (lose = () => reject(new TypeError('Network request failed'))));
+  });
+  editFoodItem(ID, { calories: 300 });
+  await settle();
+  await resetAllStores();
+  await setQueueAccount(null);
+  lose();
+  await settle();
+  await setQueueAccount('user-a');
+  await hydrateFoodLog(DAY);
+  editFoodItem(ID, { name: 'Big oats' });
+  await settle();
+  expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats' });
+  expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
 });
 
 test.each([400, 403, 422, 500])('a %i is not queued', async (status) => {

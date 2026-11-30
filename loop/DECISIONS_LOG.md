@@ -14547,3 +14547,8 @@
 - 2026-12-01 01:52 Jev risk 1.4 accepted: round 727 is design only and changes no code.
 - 2026-12-01 01:52 Edit-then-409 chosen as next: it is the top open item in row 31 and it blocks a user's second edit.
 - 2026-12-01 01:52 Notes rewritten under 600 words as the loop asked: repeated items merged, finished work removed, decisions compressed without dropping their rules.
+- 2026-12-01 01:54 Chose the edit-then-409 build: it is the open item the last design round set up, and it is a real data loss bug (edits lost on restart).
+- 2026-12-01 01:54 The automatic flag on round 727 (checks not run) is answered by this round running the type check and changed tests; it is the one follow up allowed for that flag, and no closing checks are run twice in a row.
+- 2026-12-01 01:54 Kept the whole-row comparison from the design so another device's change to a different field is never taken as ours.
+- 2026-12-01 01:54 Did not run the full suite or lint this round; it is not a checkpoint round. The full suite runs at the next checkpoint.
+- 2026-12-01 01:54 Jev's run score (92%) agrees with the choice; no reason to override.

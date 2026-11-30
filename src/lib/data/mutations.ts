@@ -2,13 +2,13 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, ApiError, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
-import { amendQueued, beginWrite, discardQueued, enqueue, isRetryable, isSessionExpired, keepWrite, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, runOrQueue, runOrQueueSequence, whenLanded, type WriteOwner } from '@/lib/offline/queue';
-import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
+import { amendQueued, beginWrite, discardQueued, enqueue, isRetryable, isSessionExpired, keepWrite, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, rebaseQueued, runOrQueue, runOrQueueSequence, whenLanded, type WriteOwner } from '@/lib/offline/queue';
+import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, mealsFromLogs, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
@@ -450,12 +450,25 @@ export const showQueuedChanges = (): void => {
   }
 };
 
-/** True when a queued edit is refused only because its first try was saved and the
- *  answer lost: the server's row already has it. */
-const alreadySaved = async (id: string, edit: FoodLogPatch): Promise<boolean> => {
-  if (!queuedEdit(id)) return false;
-  const row: Record<string, unknown> = await api.foodLogs.get(id).catch(() => ({}));
-  return Object.entries(edit).every(([field, value]) => row[field] === value);
+/** True when the server's row already has the edit. */
+const hasEdit = (row: FoodLog, edit: FoodLogPatch): boolean => {
+  const saved: Record<string, unknown> = row;
+  return Object.entries(edit).every(([field, value]) => saved[field] === value);
+};
+
+// All the app shows of a row, to tell this device's own save from a change made elsewhere.
+const asShown = (slot: MealSlot, item: StoredFoodItem, day: string, edit?: FoodLogPatch): string => {
+  const row = { ...logInputFromItem(slot, item, 'manual', day), ...edit };
+  return JSON.stringify({ ...row, fibre: row.fibre || undefined });
+};
+const asShownFrom = (row: FoodLog): string => {
+  const [{ slot, items }] = mealsFromLogs([row]);
+  return asShown(slot, items[0], row.date);
+};
+/** What the row becomes if this edit lands: nothing is known of one not on screen. */
+const withEdit = (id: string, edit: FoodLogPatch): string[] => {
+  const found = findFoodItem(id);
+  return found ? [asShown(found.slot, found.item, found.day, edit)] : [];
 };
 
 // A sheet opened before this device's own edit was answered is not out of date.
@@ -469,6 +482,8 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
   const left = () => run.by.session !== queueSession();
   for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
     const sent = queuedEdit(id)?.version ?? findFoodItem(id)?.item.version;
+    const tries = [...new Set([...(queuedEdit(id)?.tries ?? []), ...withEdit(id, edit)])];
+    sync(rebaseQueued(id, { tries }));
     try {
       const { version } = await api.foodLogs.update(id, { ...edit, version: sent });
       if (superseded()) return;
@@ -482,17 +497,28 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
       sync(discardQueued(id));
     } catch (e) {
       if (left()) {
-        if (run.edit && isRetryable(e)) await keepWrite(run.by, FOOD_EDIT_PATH, run.edit, id, sent);
+        if (run.edit && isRetryable(e)) {
+          await keepWrite(run.by, FOOD_EDIT_PATH, run.edit, id, sent);
+          await rebaseQueued(id, { tries });
+        }
         return;
       }
       // Nothing held: the user deleted the food, or signed out, meanwhile.
       const over = () => superseded() || !heldEdit(id);
       if (over()) return;
       if (e instanceof ApiError && e.status === 409) {
-        const saved = await alreadySaved(id, edit);
-        if (over()) return;
+        // Only a queued edit can be refused for its own earlier try, its answer lost.
+        const row = queuedEdit(id) && (await api.foodLogs.get(id));
+        if (over() || left()) return;
+        const saved = row !== undefined && hasEdit(row, edit) && heldEdit(id) === edit;
+        if (!saved && row?.version && tries.includes(asShownFrom(row))) {
+          if (sent) food().addOwnEdit(id, sent, row.version);
+          food().editFoodItem(id, { version: row.version });
+          sync(rebaseQueued(id, { version: row.version, tries: [] }));
+          continue;
+        }
         sync(discardQueued(id));
-        if (saved && heldEdit(id) === edit) holdEdit(id, undefined);
+        if (saved) holdEdit(id, undefined);
         else showToast({ message: i18n.t('preferences.food.saveFailed'), tone: 'error' });
         sync(hydrateFoodLog(findFoodItem(id)?.day));
         return;
@@ -504,7 +530,10 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
         return;
       }
       const keeps = run.wasQueued ? isRetryable(e) : !(e instanceof ApiError) || isSessionExpired(e);
-      if (keeps && !queuedEdit(id)) await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
+      if (keeps && !queuedEdit(id)) {
+        await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
+        await rebaseQueued(id, { tries });
+      }
       if (queuedEdit(id)) throw e;
       devWarn('[data] background sync failed:', e);
     }
@@ -514,7 +543,9 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
 
 /** Save an edit to a server row, with any edit of it still held. One the server
  *  refuses because the row has changed (409) stays held and on screen over the
- *  refetched row, until the user saves again. One for a food the server no longer
+ *  refetched row, until the user saves again, unless what changed it is an earlier try
+ *  whose answer was lost: then it is sent again on the version that try gave the row.
+ *  One for a food the server no longer
  *  has (404) is dropped with its row. One that got no answer, or met an expired
  *  session, is queued, and stays held until the queue has sent it. */
 const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Promise<void> => {
