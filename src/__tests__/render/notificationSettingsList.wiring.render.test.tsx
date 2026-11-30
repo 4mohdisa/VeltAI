@@ -23,6 +23,7 @@ const mockStored = new Map<string, string>();
 jest.mock('@/lib/storage/secureStore', () => ({
   ...jest.requireActual('@/lib/storage/secureStore'),
   getItem: async (key: string) => mockStored.get(key) ?? null,
+  readItem: async (key: string) => mockStored.get(key) ?? null,
   setItem: async (key: string, value: string) => {
     mockStored.set(key, value);
     return true;

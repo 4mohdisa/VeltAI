@@ -15,8 +15,8 @@ import { mockUser } from '@/lib/mock/data';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { calorieFloor } from '@/lib/onboarding/deriveTargets';
-import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings } from '@/lib/notifications/types';
-import { getItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
+import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
+import { readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import type { Sex } from '@/lib/types';
 
 // --- Goals ------------------------------------------------------------------
@@ -70,7 +70,8 @@ type SettingsState = {
   setServerGoals: (goals: MacroGoals | null) => void;
   setServerEntitlement: (entitlement: ServerEntitlement) => void;
   setMacroSplitBy: (by: MacroSplitBy) => void;
-  /** Saved on the device at once; re-read by hydrateNotificationSettings. */
+  /** Saved on the device at once, or after the saved settings are read if they are not
+   *  known; re-read by hydrateNotificationSettings. */
   setNotifications: (patch: Partial<NotificationSettings>) => void;
   resetGoalsToAi: () => void;
   setAnalyticsEnabled: (enabled: boolean) => void;
@@ -111,9 +112,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   setServerEntitlement: (serverEntitlement) => set({ serverEntitlement }),
   setMacroSplitBy: (macroSplitBy) => set({ macroSplitBy }),
   setNotifications: (patch) => {
-    const notifications = { ...get().notifications, ...patch };
-    set({ notifications });
-    void setItem(STORAGE_KEYS.notificationSettings, JSON.stringify(notifications));
+    const { notifications } = get();
+    set({ notifications: { ...notifications, ...patch } });
+    unsaved = withPatch(unsaved, patch, notifications);
+    void saveNotificationSettings();
   },
   resetGoalsToAi: () => set({ customGoals: aiGoals() }),
   setAnalyticsEnabled: (analyticsEnabled) => {
@@ -128,7 +130,11 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   // collection; under opt-in (2026-08-09) the default is false, so resetting it
   // is the safe direction and leaving it set would carry one account's consent
   // onto the next. resetRegistry deletes the persisted key to match.
-  reset: () =>
+  reset: () => {
+    // Cleared on purpose, read or not; a read still running must not bring them back.
+    unread = false;
+    unsaved = {};
+    reading = null;
     set({
       units: seedUnits,
       languageOverride: null,
@@ -139,27 +145,106 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       macroSplitBy: 'grams',
       notifications: DEFAULT_NOTIFICATION_SETTINGS,
       analyticsEnabled: false,
-    }),
+    });
+  },
 }));
 
-/** Re-applies the saved notification settings (the store re-seeds to defaults on
- *  every launch). Anything missing or unreadable falls back to the defaults, so
- *  promotional stays off unless the user opted in. */
-export async function hydrateNotificationSettings(): Promise<void> {
-  const raw = await getItem(STORAGE_KEYS.notificationSettings);
-  if (!raw) return;
+// --- Saved notification settings ----------------------------------------------
+
+/** Only what the user changed: a switch or a time they left alone is not in it. */
+type NotificationChanges = {
+  enabled?: Partial<NotificationSettings['enabled']>;
+  quietHours?: Partial<QuietHours> | null;
+  promotionalOptIn?: boolean;
+};
+
+// The saved settings are not known (the last read failed, or none has finished), so
+// they must not be written over.
+let unread = true;
+// Changes the Keychain may not hold yet.
+let unsaved: NotificationChanges = {};
+let reading: Promise<void> | null = null;
+
+const changedEntries = <T extends object>(next: T, current: T | null): Partial<T> =>
+  Object.fromEntries(Object.entries(next).filter(([key, value]) => value !== current?.[key as keyof T])) as Partial<T>;
+
+/** Adds what `patch` changes in `current`, the settings on screen when it was made. */
+function withPatch(
+  changes: NotificationChanges,
+  { enabled, quietHours, promotionalOptIn }: Partial<NotificationSettings>,
+  current: NotificationSettings,
+): NotificationChanges {
+  return {
+    ...changes,
+    ...(enabled && { enabled: { ...changes.enabled, ...changedEntries(enabled, current.enabled) } }),
+    ...(quietHours && { quietHours: { ...changes.quietHours, ...changedEntries(quietHours, current.quietHours) } }),
+    ...(quietHours === null && { quietHours }),
+    ...(promotionalOptIn !== undefined && { promotionalOptIn }),
+  };
+}
+
+/** A changed time that meets the saved other one leaves no window, so the saved one stays. */
+function withQuietHours(saved: QuietHours | null, changes: NotificationChanges['quietHours']): QuietHours | null {
+  if (!changes) return changes === null ? null : saved;
+  const { start, end } = { ...saved, ...changes };
+  return start === undefined || end === undefined || start === end ? saved : { start, end };
+}
+
+function withChanges(saved: NotificationSettings, changes: NotificationChanges): NotificationSettings {
+  return {
+    enabled: { ...saved.enabled, ...changes.enabled },
+    quietHours: withQuietHours(saved.quietHours, changes.quietHours),
+    promotionalOptIn: changes.promotionalOptIn ?? saved.promotionalOptIn,
+  };
+}
+
+/** Null when nothing usable is saved. */
+function parseNotificationSettings(raw: string | null): NotificationSettings | null {
   try {
-    const saved = JSON.parse(raw) as Partial<NotificationSettings>;
-    useSettingsStore.setState({
-      notifications: {
+    const saved = JSON.parse(raw ?? 'null') as Partial<NotificationSettings> | null;
+    return (
+      saved && {
         enabled: { ...DEFAULT_NOTIFICATION_SETTINGS.enabled, ...saved.enabled },
         quietHours: saved.quietHours === undefined ? DEFAULT_NOTIFICATION_SETTINGS.quietHours : saved.quietHours,
         promotionalOptIn: saved.promotionalOptIn === true,
-      },
-    });
+      }
+    );
   } catch {
-    // unreadable → keep the defaults
+    return null;
   }
+}
+
+async function writeNotificationSettings(): Promise<void> {
+  const writing = unsaved;
+  const landed = await setItem(
+    STORAGE_KEYS.notificationSettings,
+    JSON.stringify(useSettingsStore.getState().notifications),
+  );
+  if (landed && unsaved === writing) unsaved = {};
+}
+
+/** Settings that are not known, or still being read, are read first. */
+const saveNotificationSettings = (): Promise<void> =>
+  unread || reading ? hydrateNotificationSettings() : writeNotificationSettings();
+
+/** Re-applies the saved notification settings (the store re-seeds to defaults on
+ *  every launch), under any change not saved yet, which it then saves. A failed read
+ *  keeps the settings on screen. Anything missing falls back to the defaults, so
+ *  promotional stays off unless the user opted in. Overlapping calls share one read. */
+export function hydrateNotificationSettings(): Promise<void> {
+  if (reading) return reading;
+  const saved = readItem(STORAGE_KEYS.notificationSettings).catch(() => undefined);
+  const run: Promise<void> = saved.then(async (raw) => {
+    if (reading !== run) return; // signed out meanwhile
+    reading = null;
+    unread = raw === undefined;
+    if (raw === undefined) return;
+    const settings = parseNotificationSettings(raw);
+    if (settings) useSettingsStore.setState({ notifications: withChanges(settings, unsaved) });
+    if (Object.keys(unsaved).length > 0) await writeNotificationSettings();
+  });
+  reading = run;
+  return run;
 }
 
 /** Safety band for a daily calorie target (see PUT /api/goals server-side). */

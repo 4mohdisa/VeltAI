@@ -14579,3 +14579,8 @@
 - 2026-12-01 02:14 Did not use action ask. Isa forbids questions, so the Clerk cache question goes to OWNER_CHECKS_phase4.md.
 - 2026-12-01 02:14 Did not stop: the exit rule is not met and every gate is not green yet.
 - 2026-12-01 02:14 Jev's ask and stop suggestions not taken, for the same reasons as before.
+- 2026-12-01 02:15 Round 735 checkpoint passed (tsc 0, Jest 414 suites, 3,103 tests, 10 snapshots); no further checkpoint until round 740.
+- 2026-12-01 02:15 Round 736 takes item 2 (notification settings) as the next NEXT in the notes; it is small, has no Isa dependency and follows the 730 Keychain rule.
+- 2026-12-01 02:15 Item 3 and item 4 stay queued in order; item 10 (analytics buffer) is kept for its own round because it is a separate fix.
+- 2026-12-01 02:15 Offline launch stays parked until Isa approves the experimental Clerk cache; the test.failing marker is kept.
+- 2026-12-01 02:15 The 'partly done' flag on round 734 was answered by the round 735 checkpoint; no second follow up was spent.

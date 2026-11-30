@@ -34,9 +34,11 @@ export function NotificationSettingsList() {
   const { t } = useTranslation();
   const settings = useSettingsStore((s) => s.notifications);
   const setNotifications = useSettingsStore((s) => s.setNotifications);
-  // The times being edited; null while the sheet is closed. Kept apart from the
-  // store so an equal start and end can show its error without being saved.
-  const [draft, setDraft] = useState<QuietHours | null>(null);
+  const quiet = settings.quietHours;
+  // Times picked in the sheet but not saved, so an equal start and end can show its
+  // error; null while the sheet is closed. The rest come from the store.
+  const [draft, setDraft] = useState<Partial<QuietHours> | null>(null);
+  const editing = quiet && draft && { ...quiet, ...draft };
 
   useEffect(() => {
     void hydrateNotificationSettings();
@@ -51,10 +53,11 @@ export function NotificationSettingsList() {
   const toggle = (category: NotificationCategory, on: boolean) =>
     save(category === 'promotional' ? { promotionalOptIn: on } : { enabled: { ...settings.enabled, [category]: on } });
   const setQuiet = (edge: keyof QuietHours, min: LocalMinutes) => {
-    if (!draft) return;
-    const next = { ...draft, [edge]: min };
-    setDraft(next);
-    if (next.start !== next.end) save({ quietHours: next });
+    if (!editing) return;
+    const next = { ...editing, [edge]: min };
+    const isValid = next.start !== next.end;
+    setDraft(isValid ? {} : { ...draft, [edge]: min });
+    if (isValid) save({ quietHours: next });
   };
   const quietStepper = (edge: keyof QuietHours, hours: QuietHours) => (
     <Stepper
@@ -76,27 +79,26 @@ export function NotificationSettingsList() {
     switchValue: category === 'promotional' ? settings.promotionalOptIn : settings.enabled[category],
     onToggle: (on) => toggle(category, on),
   }));
-  const quiet = settings.quietHours;
   rows.push({
     icon: 'moon-outline',
     label: t('notifications.quietHours.label'),
     value: quiet ? t('notifications.quietHours.value', { start: clock(quiet.start), end: clock(quiet.end) }) : undefined,
-    onPress: quiet ? () => setDraft(quiet) : undefined,
+    onPress: quiet ? () => setDraft({}) : undefined,
   });
 
   return (
     <>
       <SettingsList title={t('settings.notifications')} rows={rows} />
       <BottomSheet
-        visible={draft !== null}
+        visible={editing !== null}
         onClose={() => setDraft(null)}
         title={t('notifications.quietHours.label')}
         testID="quiet-hours-sheet"
       >
-        {draft ? (
+        {editing ? (
           <View style={{ gap: space.xl }}>
-            {quietStepper('start', draft)}
-            {quietStepper('end', draft)}
+            {quietStepper('start', editing)}
+            {quietStepper('end', editing)}
           </View>
         ) : null}
       </BottomSheet>

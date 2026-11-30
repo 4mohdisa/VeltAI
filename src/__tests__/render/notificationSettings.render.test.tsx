@@ -12,9 +12,13 @@ import { useSettingsStore } from '@/lib/settings/store';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockStored = new Map<string, string>();
+let mockLocked = false;
 jest.mock('@/lib/storage/secureStore', () => ({
   ...jest.requireActual('@/lib/storage/secureStore'),
-  getItem: async (key: string) => mockStored.get(key) ?? null,
+  readItem: async (key: string) => {
+    if (mockLocked) throw new Error('keychain locked');
+    return mockStored.get(key) ?? null;
+  },
   setItem: async (key: string, value: string) => {
     mockStored.set(key, value);
     return true;
@@ -50,6 +54,7 @@ const saved = () => JSON.parse(mockStored.get(KEY) ?? 'null') as NotificationSet
 
 beforeEach(() => {
   mockStored.clear();
+  mockLocked = false;
   useSettingsStore.getState().reset();
 });
 
@@ -115,4 +120,58 @@ test('quiet hours show the default and the saved times', async () => {
   const text = JSON.stringify((await render()).toJSON());
   expect(text).toContain(N.quietHours.label);
   expect(text).toContain(value('21:30', '06:00'));
+});
+
+describe('when the saved settings cannot be read', () => {
+  const SAVED: NotificationSettings = {
+    enabled: { meal_reminder: false, workout_reminder: true, streak_at_risk: false, weekly_summary: true },
+    quietHours: { start: 21 * 60, end: 6 * 60 },
+    promotionalOptIn: true,
+  };
+  const step = async (tree: Tree, edge: 'start' | 'end', actionName: 'increment' | 'decrement') => {
+    const stepper = findAll(tree, (p) => p.testID === `quiet-hours-${edge}` && p.accessibilityRole === 'adjustable')[0];
+    await act(async () => {
+      stepper.props.onAccessibilityAction({ nativeEvent: { actionName } });
+      await new Promise((r) => setImmediate(r));
+    });
+  };
+
+  beforeEach(() => {
+    mockStored.set(KEY, JSON.stringify(SAVED));
+  });
+
+  test('the switches keep the last known values', async () => {
+    await render();
+    mockLocked = true;
+    const tree = await render();
+    for (const c of CATEGORIES) expect(isOn(tree, N[c].label)).toBe(SAVED.enabled[c]);
+    expect(isOn(tree, N.promotional.label)).toBe(true);
+    expect(saved()).toEqual(SAVED);
+  });
+
+  test('a switch turned after that brings the saved values back on screen', async () => {
+    mockLocked = true;
+    const tree = await render();
+    mockLocked = false;
+    await act(async () => {
+      switchFor(tree, N.workout_reminder.label).props.onValueChange(false);
+      await new Promise((r) => setImmediate(r));
+    });
+    expect(saved()).toEqual({ ...SAVED, enabled: { ...SAVED.enabled, workout_reminder: false } });
+    expect(isOn(tree, N.meal_reminder.label)).toBe(false);
+    expect(isOn(tree, N.promotional.label)).toBe(true);
+  });
+
+  test('two changes of the quiet hours start leave the saved end alone', async () => {
+    mockLocked = true;
+    const tree = await render();
+    const row = findAll(tree, (p) => p.accessibilityRole === 'button' && String(p.accessibilityLabel).startsWith(N.quietHours.label))[0];
+    await act(async () => {
+      row.props.onPress();
+    });
+    mockLocked = false;
+    await step(tree, 'start', 'decrement');
+    await step(tree, 'start', 'decrement');
+    expect(saved()).toEqual({ ...SAVED, quietHours: { start: 21 * 60 + 30, end: 6 * 60 } });
+  });
 });

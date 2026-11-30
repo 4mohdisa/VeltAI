@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 735)
+# Lume Loop Notes: Phase 4 (round 736)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, one task, state branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 734 offline launch: reproduced, not fixed (needs _layout.tsx; parked for Isa). launchOffline.render.test.tsx holds it as test.failing.
-Round 735: checkpoint, full tsc and full Jest, no file changes.
+Round 735 checkpoint passed: tsc 0, Jest 414 suites, 3,103 tests, 10 snapshots. No changes.
+Offline launch (round 734): reproduced, not fixed. Needs _layout.tsx; parked for Isa. launchOffline.render.test.tsx holds it as test.failing.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -16,7 +16,7 @@ Round 735: checkpoint, full tsc and full Jest, no file changes.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (709, 710); onboarding answers cleared on sign in (716); wiring and offline rule from 722 (AUTH_DISPATCH_DESIGN.md, eight DECISIONS.md lines owner review pending); launch links may drop the screen they name (725).
-- NEW: accept Clerk experimental __experimental_resourceCache on ClerkProvider (_layout.tsx) to fix the offline launch. It keeps the Clerk profile and session in the Keychain. PRIVACY_DATA.md would need a line.
+- NEW: accept Clerk experimental __experimental_resourceCache on ClerkProvider (_layout.tsx) to fix offline launch. Keeps Clerk profile and session in Keychain. PRIVACY_DATA.md needs a line.
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md: queue keys, idempotency, pool size, migrations, privacy wording.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns. Check PRIVACY_DATA.md wording.
@@ -27,8 +27,8 @@ Round 735: checkpoint, full tsc and full Jest, no file changes.
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31), in order
-1. Offline launch (round 734): Clerk retries 37 s, then reports signed out and the gate opens onboarding. Fix waits for Isa's answer on the Clerk cache. If approved: add cache, test reconnect, sign out clearing, offline wait, failed Keychain read.
-2. Notification settings after failed Keychain read (switch saves defaults over the rest). NEXT after checkpoint.
+1. Offline launch: waits for Isa's answer on Clerk cache. If approved: add cache, test reconnect, sign out clearing, offline wait, failed Keychain read.
+2. Notification settings after failed Keychain read (switch saves defaults over the rest). IN PROGRESS round 736.
 3. Keychain unreadable over 1 s at launch: app starts signed out for that launch, token kept.
 4. Edit answered by an unreadable 2xx or late 5xx is not queued; next edit can conflict with itself.
 5. After a 429 or 5xx drops a first edit, its value stays on screen until refresh.
@@ -72,9 +72,8 @@ Row 31 needs one line per fix in PHASE4_ROWS.md.
 - Launch links go to the gate first and may drop the screen they name (725). Links to a running app keep their screen.
 - Self 409 fix (728): on 409 the app fetches the row; if it matches a recorded try it adopts and resends once; otherwise a real conflict.
 - Flag rule: one follow up per flagged task; never two closing-check rounds in a row.
-- Round 735: checkpoint (full tsc and Jest, no file changes) after an automatic partly done flag on 734.
+- Checkpoints: 720, 726, 729, 731, 734 (moved to 735), 735 passed; next 740.
 - Offline launch fix needs Isa's approval for the experimental Clerk cache. Parked, not applied (735).
-- Checkpoints: 720, 726, 729, 731, 734 (moved to 735), next 740.
 - Jev ask and stop suggestions not taken: exit rule not met, and Isa forbids ask.
 - Scan-then-sign-out stays blocked. React Compiler on in Jest for app source only.
 - Prompts capped at 5 numbered steps and one task, and must state the branch rule.
@@ -86,4 +85,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 735: checkpoint, full tsc and full Jest, no changes (this round). Round 736: notification settings after failed Keychain read (item 2).
+Round 736: notification settings after failed Keychain read (item 2). Round 737: item 3 (Keychain unreadable over 1 s at launch). Checkpoint at round 740.
