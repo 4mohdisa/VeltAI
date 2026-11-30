@@ -4,7 +4,7 @@
 // sets the loaded state and reads what was saved. The clock is fixed.
 import { FeatureFeedbackChip } from '@/components/feedback/FeatureFeedbackChip';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
-import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { INITIAL_FEEDBACK_PROMPT_STATE, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './render/helpers';
 
@@ -59,7 +59,7 @@ const savedPrompt = expect.objectContaining({
 beforeEach(() => {
   jest.spyOn(Date, 'now').mockReturnValue(NOW);
   save.mockReset().mockResolvedValue(true);
-  onRate.mockClear();
+  onRate.mockReset().mockResolvedValue(true);
 });
 
 afterEach(() => {
@@ -153,4 +153,98 @@ test('a rejected save still calls onRate', async () => {
   const tree = await render(ready());
   await press(tree, chip.thumbsUp);
   expect(onRate).toHaveBeenCalledWith('up');
+});
+
+describe('the prompt record after a rating', () => {
+  const EARLIER = ready({
+    sessionCount: 5,
+    lastPromptAt: NOW - 40 * DAY,
+    lastPromptByFeature: { barcode_scan: NOW - 40 * DAY, goals: NOW - 60 * DAY },
+  });
+  let stored: FeedbackPromptState;
+
+  async function renderStored() {
+    stored = EARLIER;
+    load.mockImplementation(async () => stored);
+    save.mockImplementation(async (next) => {
+      stored = next;
+      return true;
+    });
+    const tree = renderScreen(chipFor());
+    await flush();
+    expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
+    return tree;
+  }
+
+  /** Whether the chip asks again once an action, such as the error toast, is over. */
+  async function asksAgain(tree: ReturnType<typeof renderScreen>) {
+    for (const duringAction of [true, false]) {
+      act(() => tree.update(chipFor(duringAction)));
+      await flush();
+    }
+    return allText(tree).includes(chip.question);
+  }
+
+  test('sent: kept, and the chip does not ask again', async () => {
+    const tree = await renderStored();
+    await press(tree, chip.thumbsUp);
+    expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
+    expect(await asksAgain(tree)).toBe(false);
+  });
+
+  test('not sent: released, and a retry that sends is recorded', async () => {
+    onRate.mockResolvedValueOnce(false);
+    const tree = await renderStored();
+    await press(tree, chip.thumbsUp);
+    expect(tree.toJSON()).toBeNull();
+    expect(stored).toEqual(EARLIER);
+
+    expect(await asksAgain(tree)).toBe(true);
+    await press(tree, chip.thumbsUp);
+    expect(onRate.mock.calls).toEqual([['up'], ['up']]);
+    expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
+    expect(await asksAgain(tree)).toBe(false);
+  });
+
+  test('not sent, with a launch counted meanwhile: released, and the launch count kept', async () => {
+    onRate.mockImplementationOnce(async () => {
+      stored = { ...stored, sessionCount: 6 };
+      return false;
+    });
+    const tree = await renderStored();
+    await press(tree, chip.thumbsUp);
+    expect(stored).toEqual({ ...EARLIER, sessionCount: 6 });
+  });
+
+  test.each([
+    ['this feature', 'barcode_scan'],
+    ['another feature', 'goals'],
+  ] as const)('not sent, with %s prompted meanwhile: that record is left alone', async (_label, feature) => {
+    const newer = recordPrompt(recordPrompt(EARLIER, 'barcode_scan', NOW), feature, NOW + 1);
+    onRate.mockImplementationOnce(async () => {
+      stored = newer;
+      return false;
+    });
+    const tree = await renderStored();
+    await press(tree, chip.thumbsUp);
+    expect(stored).toBe(newer);
+    expect(await asksAgain(tree)).toBe(false);
+  });
+
+  test('a rejected send: kept, and the chip stays hidden', async () => {
+    onRate.mockRejectedValueOnce(new Error('unexpected'));
+    const tree = await renderStored();
+    await press(tree, chip.thumbsUp);
+    expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
+    expect(await asksAgain(tree)).toBe(false);
+  });
+
+  test('a release that cannot be stored throws nothing', async () => {
+    onRate.mockResolvedValueOnce(false);
+    const tree = await renderStored();
+    save.mockRejectedValueOnce(new Error('storage unavailable'));
+    await press(tree, chip.thumbsUp);
+    expect(tree.toJSON()).toBeNull();
+    expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
+  });
 });
