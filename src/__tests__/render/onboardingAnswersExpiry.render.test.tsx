@@ -3,14 +3,15 @@
 // or Clerk ends it on its own, the user goes to sign in with the session expired
 // message and the in-progress onboarding answers survive. A refresh that works
 // changes nothing, and a deliberate sign-out still clears them. They stay with the
-// account that gave them: another one signing in clears them (row 31).
+// account that gave them: another one signing in clears them (row 31). Nor does a session
+// check or refresh of one account, answered late, touch the next one's session.
 import { useEffect, type ReactElement } from 'react';
 import { router } from 'expo-router';
 
 import { showToast } from '@/components/display/toastStore';
 import { AppStateProvider, useAppState } from '@/lib/auth/appState';
 import { ClerkBridge } from '@/lib/auth/ClerkBridge';
-import type { AuthEvent } from '@/lib/auth/machine';
+import type { AuthEvent, AuthState } from '@/lib/auth/machine';
 import en from '@/lib/i18n/locales/en.json';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, renderScreen } from './helpers';
@@ -41,11 +42,13 @@ const SIGN_IN = '/onboarding/signup?mode=signin';
 const SAVED_STEP = '/onboarding/measurements';
 
 let dispatch!: (event: AuthEvent) => void;
+let authState: AuthState;
 function Probe(): null {
-  const { dispatch: appDispatch } = useAppState();
+  const { auth, dispatch: appDispatch } = useAppState();
   useEffect(() => {
     dispatch = appDispatch;
-  }, [appDispatch]);
+    authState = auth;
+  }, [appDispatch, auth]);
   return null;
 }
 
@@ -178,4 +181,102 @@ test('answers given signed out bind to the account that signs in next', async ()
   await clerkUser(tree, 'user_test');
   expectAnswersKept();
   expect(useOnboardingStore.getState().account).toBe('user_test');
+});
+
+describe('a session check or refresh answered late', () => {
+  const CHECKS: [name: string, event: AuthEvent][] = [
+    ['silent check', { type: 'FOREGROUND_AFTER_IDLE' }],
+    ['refresh', { type: 'UNAUTHORIZED' }],
+  ];
+
+  /** Hold the next token, and return what answers it. */
+  function holdToken(): (token: string | null) => Promise<void> {
+    let answer: (token: string | null) => void = () => undefined;
+    mockGetToken.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+    return async (token) => {
+      answer(token);
+      await settle();
+    };
+  }
+  async function signIn(tree: ReturnType<typeof renderScreen>, userId: string) {
+    await clerkUser(tree, userId);
+    await send({ type: 'SIGNED_IN', hasCompletedOnboarding: true });
+  }
+  async function changeAccount(tree: ReturnType<typeof renderScreen>) {
+    await clerkUser(tree, null);
+    await signIn(tree, 'user_other');
+    for (const spy of [mockSignOut, mockGetToken, jest.mocked(router.replace), jest.mocked(showToast)]) spy.mockClear();
+  }
+  function expectSessionKept() {
+    expect(mockSignOut).not.toHaveBeenCalled();
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(showToast).not.toHaveBeenCalled();
+  }
+
+  test.each(CHECKS)('a failed %s of the old account leaves the new one signed in, and asks nothing of it', async (_name, event) => {
+    const tree = renderScreen(app());
+    await signIn(tree, 'user_test');
+    const answerOld = holdToken();
+    await send(event);
+    await changeAccount(tree);
+    await answerOld(null);
+    expect(authState).toBe('signedIn');
+    expect(mockGetToken).not.toHaveBeenCalled();
+    expectSessionKept();
+  });
+
+  test('a failed refresh of the old account does not sign out the new one while it refreshes', async () => {
+    const tree = renderScreen(app());
+    await signIn(tree, 'user_test');
+    const answerOld = holdToken();
+    await send({ type: 'UNAUTHORIZED' });
+    await changeAccount(tree);
+    const answerNew = holdToken();
+    await send({ type: 'UNAUTHORIZED' });
+    await answerOld(null);
+    expect(authState).toBe('expired');
+    expectSessionKept();
+    await answerNew('fake-token-b');
+    expect(authState).toBe('signedIn');
+    expectSessionKept();
+  });
+
+  test('a refresh of the old account that worked does not stand in for the new one\'s', async () => {
+    const tree = renderScreen(app());
+    await signIn(tree, 'user_test');
+    const answerOld = holdToken();
+    await send({ type: 'UNAUTHORIZED' });
+    await changeAccount(tree);
+    const answerNew = holdToken();
+    await send({ type: 'UNAUTHORIZED' });
+    await answerOld('fake-token-a');
+    expect(authState).toBe('expired');
+    await answerNew(null);
+    expect(authState).toBe('signedOut');
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  test.each(CHECKS)('a failed %s of the same account still signs it out', async (_name, event) => {
+    const tree = renderScreen(app());
+    await signIn(tree, 'user_test');
+    const answer = holdToken();
+    await send(event);
+    mockGetToken.mockResolvedValue(null);
+    await answer(null);
+    expect(authState).toBe('signedOut');
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
+    expect(router.replace).toHaveBeenCalledWith(SIGN_IN);
+    expect(showToast).toHaveBeenCalledWith({ message: en.onboarding.sessionExpired, tone: 'info' });
+  });
+
+  test.each(CHECKS)('a %s of the same account that works keeps it signed in', async (_name, event) => {
+    const tree = renderScreen(app());
+    await signIn(tree, 'user_test');
+    jest.mocked(router.replace).mockClear();
+    const answer = holdToken();
+    await send(event);
+    await answer('fake-token-a');
+    expect(authState).toBe('signedIn');
+    expectSessionKept();
+  });
 });

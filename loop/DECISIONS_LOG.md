@@ -14504,3 +14504,8 @@
 - 2026-12-01 01:30 Answers for a different account are cleared without posting, per the existing rule for unsent saves.
 - 2026-12-01 01:30 Round 715 late 401 fix accepted as built (tests pass, full Jest green).
 - 2026-12-01 01:30 Jev signals not provided this round; no override needed.
+- 2026-12-01 01:32 Round 717 is appState.tsx, as the notes and last report recommend: a late check from the old account can sign out the new one, which is a session bug.
+- 2026-12-01 01:32 Chose the candidate that is smallest and fixes a session risk; the 409 design needs a design round first.
+- 2026-12-01 01:32 Kept the prompt to 5 numbered steps and named the branch, per the capped prompt rule.
+- 2026-12-01 01:32 Did not raise the Spotted onboarding corrupt-storage issue this round; it is parked under the launch gate row.
+- 2026-12-01 01:32 Jev suggested stops earlier were not taken: the exit rule (10 clean rounds, all gates green) is not met.

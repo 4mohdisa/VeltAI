@@ -20,6 +20,7 @@ import { resetAllStores } from './resetRegistry';
 import { sessionExpiredToast } from './sessionExpiredToast';
 import { executeSignOut } from './signOutSeam';
 import { showToast } from '@/components/display/toastStore';
+import { storeInSession } from '@/lib/data/hooks';
 import { subscribe as subscribeQueue } from '@/lib/offline/queue';
 
 // --- Injectable runtime seams (Clerk lands here later) -----------------------
@@ -99,10 +100,10 @@ export function AppStateProvider({ children }: { children: ReactNode }): JSX.Ele
           router.replace('/onboarding/signup?mode=signin' as Href);
           break;
         case 'refreshToken':
-          void runtime.refresh().then((ok) => dispatch({ type: ok ? 'REFRESH_SUCCEEDED' : 'REFRESH_FAILED' }));
+          void storeInSession(runtime.refresh(), (ok) => dispatch({ type: ok ? 'REFRESH_SUCCEEDED' : 'REFRESH_FAILED' }));
           break;
         case 'revalidateSession':
-          void runtime.validate().then((ok) => {
+          void storeInSession(runtime.validate(), (ok) => {
             if (!ok) dispatch({ type: 'TOKEN_EXPIRED' });
           });
           break;
