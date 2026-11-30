@@ -14975,3 +14975,11 @@
 - 2026-12-01 04:47 Took the Claude Code report's note that round 821 changed no code as meaning part 1 may still be open, so step 1 re-checks it.
 - 2026-12-01 04:47 Kept the change to one component (ai-consent flow) per the loop note from round 820.
 - 2026-12-01 04:47 Did not run the full Jest suite; full checkpoint waits for the next checkpoint round.
+- 2026-12-01 04:49 Chose the item 17 follow-up first because the automatic check flagged round 822 and the report says two suites were not run. This is the one allowed follow-up for that task (Isa's override 6).
+- 2026-12-01 04:49 Item 10 is queued as round 824, after this check, to keep the closing check rounds separate.
+- 2026-12-01 04:49 Notes compressed to fit the 600 word limit: finished items removed, Blocked list kept in full, repeats merged.
+- 2026-12-01 04:49 No change to withdrawal copy, rulings or item 18, which stay Blocked on Isa.
+- 2026-12-01 04:49 The loop rejected the last prompt for six steps (maximum five). Rewrote this prompt with five steps, covering the same checks.
+- 2026-12-01 04:49 Chose the item 17 follow-up first: the last report left two consent suites and tsc unrun, and this is the one allowed follow-up for that task.
+- 2026-12-01 04:49 Item 10 follows next round, as the notes say; it is not mixed into this round's closing checks.
+- 2026-12-01 04:49 Kept the withdrawal rulings and the copy items with Isa; no change to them here.
