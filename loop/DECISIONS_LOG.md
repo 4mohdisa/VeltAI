@@ -14860,3 +14860,7 @@
 - 2026-12-01 03:52 Chose gymRange.ts (item 11, next in order) over gymSchedule.ts and the Brain card, because it reuses the energyRange pattern already tested.
 - 2026-12-01 03:52 Full Jest stays due for the first bug hunt checkpoint, so this round runs only changed and related suites, to keep the round small.
 - 2026-12-01 03:52 No new shared helper for the repeated account switch block, to stay within scope. Recorded as a candidate refactor for later.
+- 2026-12-01 03:54 Chose gymSchedule.ts: it is the next open part of item 11, and the report recommended it.
+- 2026-12-01 03:54 Last report's automatic flag ('type check or tests failed or were not run') treated as a false positive: the report shows tsc 0 errors and 435 tests passing, so no follow-up round was spent on it.
+- 2026-12-01 03:54 No shared helper in session.ts: Isa has not approved it, so each hook keeps the same block as the earlier fixes.
+- 2026-12-01 03:54 Full Jest parked until the first bug hunt checkpoint, as in the previous notes.

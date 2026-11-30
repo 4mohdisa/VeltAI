@@ -1,7 +1,7 @@
 // Thinking of leaving (src/app/profile/leaving.tsx, Row 9). The summary comes
 // from api.retention.summary (mocked here): a skeleton while it loads, an error
-// with Try again for a failed, wrong-shaped or late answer, an empty state for a
-// user with nothing logged, and the three counts otherwise. One reason at a time, Keep my plan goes back. Sending the
+// with Try again for a failed or wrong-shaped answer, an empty state for a user with
+// nothing logged, and the three counts otherwise. A late answer is dropped. One reason at a time, Keep my plan goes back. Sending the
 // reason and Manage subscription are covered in leavingSendReason.render.test.tsx.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -110,27 +110,29 @@ test.each<[string, unknown]>([
 
 function hold() {
   let answer: (summary: RetentionSummary) => void = () => undefined;
-  mockSummary.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+  mockSummary.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
   return (summary: RetentionSummary) => {
     answer(summary);
     return settle();
   };
 }
 
-describe.each<[string, () => Promise<unknown>]>([
-  ['sign out', async () => closeQueueSession()],
+describe.each<[string, () => Promise<void>]>([
+  ['sign out', closeQueueSession],
   ['account switch', () => setQueueAccount('user-b')],
 ])('a late answer, after a %s', (_label, leave) => {
   test.each<[string, RetentionSummary]>([
     ['counts', SUMMARY],
     ['nothing logged', { meals_last_30_days: 0, workouts_last_30_days: 0, current_streak_days: 0 }],
-  ])('%s: dropped, as an error', async (_kind, summary) => {
+  ])('%s: dropped, and read again', async (_kind, summary) => {
     const answer = hold();
     const tree = await render();
-    await leave();
+    hold();
+    await act(leave);
     await answer(summary);
+    expect(mockSummary).toHaveBeenCalledTimes(2);
     const text = allText(tree);
-    expect(text).toContain(en.errorState.title);
+    expect(text).not.toContain(en.errorState.title);
     expect(text).not.toContain(L.emptyTitle);
     expect(text).not.toContain(L.meals);
   });

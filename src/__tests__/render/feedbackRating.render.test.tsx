@@ -62,7 +62,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-const LEAVING: [string, () => Promise<unknown>][] = [
+const LEAVING: [string, () => Promise<void>][] = [
   ['sign out', closeQueueSession],
   ['account switch', () => setQueueAccount('user-b')],
 ];
@@ -237,13 +237,13 @@ describe.each(LEAVING)('a rating reply after a %s', (_label, leave) => {
     const tree = await render();
     await pick(tree, features.goals);
     await press(tree, rating.send, 'button');
-    await leave();
+    await act(leave);
     land(reply());
     await flush();
     expect(track).not.toHaveBeenCalled();
     expect(useToastStore.getState().current).toBeNull();
     expect(save).not.toHaveBeenCalled();
-    expect(mockList).toHaveBeenCalledTimes(1);
+    expect(mockList).toHaveBeenCalledTimes(2); // the mount and the change of account
     expect(findAll(tree, (p) => p.title === rating.send)[0].props.loading).toBe(false);
     return allText(tree);
   }
@@ -267,11 +267,11 @@ describe.each(LEAVING)('a rating reply after a %s', (_label, leave) => {
     await pick(tree, features.goals);
     await press(tree, rating.send, 'button');
     expect(save).toHaveBeenCalledTimes(1);
-    await leave();
+    await act(leave);
     recorded(true);
     await flush();
     expect(useToastStore.getState().current).toBeNull();
-    expect(mockList).toHaveBeenCalledTimes(1);
+    expect(mockList).toHaveBeenCalledTimes(2); // the mount and the change of account
   });
 });
 
@@ -431,11 +431,16 @@ describe('My feedback answers', () => {
     test.each<[string, unknown[]]>([
       ['rows', [MESSAGE]],
       ['no rows', []],
-    ])('%s: dropped, as an error', async (_kind, rows) => {
+    ])('%s: dropped, and read again', async (_kind, rows) => {
       const { tree, answer } = await renderHeld();
-      await leave();
+      mockList.mockReturnValueOnce(new Promise(() => {}));
+      await act(leave);
       await answer(rows);
-      expectFailed(tree);
+      const text = allText(tree);
+      expect(text).not.toContain(mine.error);
+      expect(text).not.toContain(mine.emptyTitle);
+      expect(text).not.toContain(MESSAGE.message);
+      expect(findAll(tree, (p) => p.testID === 'my-feedback-loading').length).toBeGreaterThan(0);
     });
   });
 

@@ -212,35 +212,71 @@ describe('a read still out when its user leaves', () => {
     await setQueueAccount('user-a');
   });
 
-  test.each(LEAVE)('useApi drops the answer when the user %s', async (_label, leave) => {
+  // The read that follows the change gets no answer.
+  const UNANSWERED = new Promise<string[]>(() => undefined);
+  const READING_AGAIN = { data: [], loading: true, isError: false };
+
+  test.each(LEAVE)('useApi drops the answer when the user %s, and reads again', async (_label, leave) => {
     const read = held<string[]>();
-    const api = await mountApi(() => read.answer);
-    await leave();
+    const api = await mountApi(jest.fn().mockReturnValueOnce(read.answer).mockReturnValueOnce(UNANSWERED));
+    await TestRenderer.act(leave);
     read.resolve(['Back Squat']);
     await settle();
-    expect(api.current()).toMatchObject({ data: [], loading: false, isError: true });
+    expect(api.current()).toMatchObject(READING_AGAIN);
     api.unmount();
   });
 
-  test.each(LEAVE)('useApi drops the failure when the user %s, and still stops loading', async (_label, leave) => {
+  test.each(LEAVE)('useApi drops the failure when the user %s, and reads again', async (_label, leave) => {
     const read = held<string[]>();
-    const api = await mountApi(() => read.answer);
-    await leave();
+    const api = await mountApi(jest.fn().mockReturnValueOnce(read.answer).mockReturnValueOnce(UNANSWERED));
+    await TestRenderer.act(leave);
     read.reject(NETWORK_DOWN);
     await settle();
+    expect(api.current()).toMatchObject(READING_AGAIN);
+    api.unmount();
+  });
+
+  test.each(LEAVE)('useApi drops the error on screen when the user %s', async (_label, leave) => {
+    const api = await mountApi(jest.fn().mockRejectedValueOnce(NETWORK_DOWN).mockReturnValueOnce(UNANSWERED));
     expect(api.current()).toMatchObject({ data: [], loading: false, isError: true });
+    await TestRenderer.act(leave);
+    expect(api.current()).toMatchObject(READING_AGAIN);
     api.unmount();
   });
 
   test.each(LEAVE)('revalidate drops the answer, and what was on screen, when the user %s', async (_label, leave) => {
     const read = held<string[]>();
-    const fetcher = jest.fn<Promise<string[]>, []>().mockResolvedValueOnce(['Back Squat']).mockReturnValueOnce(read.answer);
+    const fetcher = jest
+      .fn<Promise<string[]>, []>()
+      .mockResolvedValueOnce(['Back Squat'])
+      .mockReturnValueOnce(read.answer)
+      .mockReturnValueOnce(UNANSWERED);
     const api = await mountApi(fetcher);
     TestRenderer.act(() => api.current()?.revalidate());
-    await leave();
+    await TestRenderer.act(leave);
     read.resolve(['Deadlift']);
     await settle();
-    expect(api.current()).toMatchObject({ data: [], isError: true });
+    expect(api.current()).toMatchObject(READING_AGAIN);
+    api.unmount();
+  });
+
+  test.each<[string, (read: ReturnType<typeof held<string[]>>) => void]>([
+    ['answer', (read) => read.resolve(['Deadlift'])],
+    ['failure', (read) => read.reject(NETWORK_DOWN)],
+  ])("a late %s of revalidate changes nothing over the next account's data", async (_label, end) => {
+    const read = held<string[]>();
+    const fetcher = jest
+      .fn<Promise<string[]>, []>()
+      .mockResolvedValueOnce(['Back Squat'])
+      .mockReturnValueOnce(read.answer)
+      .mockResolvedValueOnce(['Row']);
+    const api = await mountApi(fetcher);
+    TestRenderer.act(() => api.current()?.revalidate());
+    await TestRenderer.act(() => setQueueAccount('user-b'));
+    expect(api.current()).toMatchObject({ data: ['Row'], loading: false, isError: false });
+    end(read);
+    await settle();
+    expect(api.current()).toMatchObject({ data: ['Row'], loading: false, isError: false });
     api.unmount();
   });
 
@@ -248,10 +284,8 @@ describe('a read still out when its user leaves', () => {
     const read = held<string[]>();
     const fetcher = jest.fn<Promise<string[]>, []>().mockReturnValueOnce(read.answer).mockResolvedValueOnce(['Row']);
     const api = await mountApi(fetcher);
-    await setQueueAccount('user-b');
+    await TestRenderer.act(() => setQueueAccount('user-b'));
     read.resolve(['Back Squat']);
-    await settle();
-    TestRenderer.act(() => api.current()?.refetch());
     await settle();
     expect(api.current()).toMatchObject({ data: ['Row'], loading: false, isError: false });
     api.unmount();

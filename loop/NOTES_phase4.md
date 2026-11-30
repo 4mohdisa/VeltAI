@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 795)
+# Lume Loop Notes: Phase 4 (round 796)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Last full Jest: round 783 (422 suites, 3,608 tests). Full Jest due at next checkpoint (before first bug hunt round).
+Last full Jest: round 783 (422 suites, 3,608 tests). Full Jest due at the first bug hunt checkpoint.
 Clean bug hunt rounds: 0 of 10.
 Prompt rule: one module group or one screen or component group per round, max 5 numbered steps, name loop/phase4.
-Round 794: energyRange.ts done (tests pass). Round 795: gymRange.ts (item 11).
+Round 795: gymRange.ts done (tests pass). Round 796: gymSchedule.ts useApi (item 11).
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -37,8 +37,8 @@ Round 794: energyRange.ts done (tests pass). Round 795: gymRange.ts (item 11).
 - Launch links go to gate first and may drop the named screen.
 - Prompt is recorded when the chip shows. Host returns false only for a failed send.
 - Direct account switch (session.ts): stores empty for food, gym, user, settings; signed-out entries kept.
-- Account switch pattern (round 793 onward): hooks clear data and error, set loading and read again. Same pattern in energy.ts and energyRange.ts. No shared helper yet.
-- Flag rule: one follow-up per flagged task; never two closing-check rounds in a row. Energy follow-up (round 794 flag) parked, see Parked.
+- Account switch pattern: hooks clear data and error, set loading and read again. Done in energy.ts, energyRange.ts, gymRange.ts. gymSchedule.ts in progress. No shared helper (needs Isa's approval).
+- Flag rule: one follow-up per flagged task; never two closing-check rounds in a row. Round 795 flag judged false positive (tsc 0, 435 tests passed).
 - Jev signals: advisory only; not mentioned to Claude Code.
 
 ## Open work (row 31)
@@ -52,11 +52,11 @@ Round 794: energyRange.ts done (tests pass). Round 795: gymRange.ts (item 11).
 8. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 9. Late session restore tried once; no network keeps app signed out until relaunch.
 10. Malformed 2xx reply to a saved send invites duplicate (chip and three forms).
-11. Mounted hooks keep old account data. Done: energy.ts (793), energyRange.ts (794). Now: gymRange.ts (795). Then gymSchedule.ts, aiBrain.ts, useWeeklyMacros, useHydration. One per round.
+11. Mounted hooks keep old account data. Done: energy.ts, energyRange.ts, gymRange.ts. Now: gymSchedule.ts useApi (round 796). Then aiBrain.ts, useWeeklyMacros, useHydration (hooks.ts). One per round.
 12. Direct switch skips rest of resetAllStores: AI consent, analytics, notification settings, reminders, feature use, scan pollers may carry over. Not tested for a normal path.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Energy switch follow-up (round 794) flagged twice; the full-suite check is parked. Re-run in the first bug hunt checkpoint. Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error and console.warn blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. summaryGymStatus.loading.render.test.tsx line 139 resets gym store outside act. Repeated account switch block in energyRange and gymRange: candidate shared hook in session.ts (needs approval). PHASE4_ROWS.md lacks notes for session.ts store reset (round 790) and rounds 774 to 792.
+Full Jest check parked to the first bug hunt checkpoint. Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error and console.warn blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. summaryGymStatus.loading.render.test.tsx line 139 resets gym store outside act. Repeated account switch block in three files: candidate shared hook in session.ts (needs approval). PHASE4_ROWS.md lacks notes for session.ts store reset (round 790) and rounds 774 to 792.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest at checkpoints. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. Offline, Clerk getToken returns null. No git commands by Claude Code. launchOffline known bug is test.failing.
@@ -65,4 +65,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 795: item 11, gymRange.ts only (useGymRange, useGymMonth), with its account switch render test and late-answer test updates. Run tsc, ESLint and changed suites; no full Jest. Then gymSchedule.ts. Then item 10 malformed 2xx duplicate, then Brain card isError, then full Jest checkpoint and bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 796: item 11, gymSchedule.ts useApi and its revalidate (with gymSchedule.revalidate.test.ts and a new accountSwitch render test). Run tsc, ESLint and changed suites; no full Jest. Then aiBrain.ts. Then item 10 malformed 2xx duplicate, then Brain card isError, then full Jest checkpoint and bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.

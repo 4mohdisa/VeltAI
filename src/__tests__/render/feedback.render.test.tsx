@@ -133,7 +133,7 @@ test('a failed send keeps the typed text', async () => {
   expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('The scan froze');
 });
 
-const LEAVING: [string, () => Promise<unknown>][] = [
+const LEAVING: [string, () => Promise<void>][] = [
   ['sign out', closeQueueSession],
   ['account switch', () => setQueueAccount('user-b')],
 ];
@@ -195,7 +195,7 @@ describe('the reply to a send', () => {
 
   test.each(WRONG_SHAPES)('%s, late after a sign out: the form is kept and no longer sending', async (_shape, reply) => {
     const { tree, answer } = await sendAndHold();
-    await closeQueueSession();
+    await act(closeQueueSession);
     await answer(reply);
     expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('The scan froze');
     expect(byLabel(tree, en.feedback.categoryBug, 'button').props.accessibilityState.selected).toBe(true);
@@ -215,7 +215,7 @@ describe('the reply to a send', () => {
 
     test.each(LEAVING)('after a %s: no toast and no back', async (_leaving, leave) => {
       const { answer } = await sendAndHold();
-      await leave();
+      await act(leave);
       await answer(reply);
       expect(toast()).toBeNull();
       expect(router.back).not.toHaveBeenCalled();
@@ -225,7 +225,7 @@ describe('the reply to a send', () => {
   describe.each(LEAVING)('after a %s', (_label, leave) => {
     test.each(['accept', 'refuse'] as const)('%s: no toast, no back, and no longer sending', async (reply) => {
       const sent = await sendAndHold();
-      await leave();
+      await act(leave);
       await sent[reply]();
       expect(toast()).toBeNull();
       expect(router.back).not.toHaveBeenCalled();

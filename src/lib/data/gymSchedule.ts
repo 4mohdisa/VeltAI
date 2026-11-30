@@ -4,11 +4,12 @@
 // empty/loading states with or without a backend. Mutations (createTemplate,
 // setScheduleDay, completeSession, …) are called directly via `api.gym.*` from
 // the screens, wrapped in try/catch there.
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { isExercises, isPatterns, isProgress, isSchedule, isTemplates, isToday } from './gymShapes';
-import { readInSession } from './session';
+import { readInSession, storeInSession } from './session';
 import type {
   ExerciseFilters,
   ExerciseLibraryItem,
@@ -24,7 +25,7 @@ import type {
  *  asynchronously (in .finally), so there's no synchronous setState-in-effect.
  *  isError says whether the last read failed, so a caller can tell the
  *  fallback apart from a real empty result. A read answered after its user signed
- *  out, or with a body `isShape` rejects, is a failed read. */
+ *  out is dropped, and one with a body `isShape` rejects is a failed read. */
 export function useApi<T>(
   fetcher: () => Promise<T>,
   fallback: T,
@@ -49,6 +50,16 @@ export function useApi<T>(
   if (deps.length !== fetchedDeps.length || deps.some((d, i) => !Object.is(d, fetchedDeps[i]))) {
     setFetchedDeps(deps);
     setLoading(true);
+  }
+
+  // The last account's answer goes in the render that sees the change, as for useGymRange.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    setData(fallback);
+    setLoading(true);
+    setIsError(false);
   }
 
   // revalidate (below) reads through these instead of closing over fetcher/
@@ -83,10 +94,10 @@ export function useApi<T>(
     return () => {
       active = false;
     };
-    // fetcher/fallback/isShape are intentionally excluded — the caller's `deps` + nonce
-    // control when the fetch re-runs.
+    // fetcher/fallback/isShape are intentionally excluded — the caller's `deps`, nonce
+    // and session control when the fetch re-runs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [...deps, nonce]);
+  }, [...deps, nonce, session]);
 
   const refetch = useCallback(() => {
     setLoading(true);
@@ -99,17 +110,16 @@ export function useApi<T>(
   // fallback through the refs above rather than closing over them, so this
   // callback's own identity stays stable — a caller listing it in a
   // useFocusEffect/useCallback deps array won't have that effect re-fire on
-  // every re-render revalidate's own resolution causes.
+  // every re-render revalidate's own resolution causes. The session change above starts
+  // its own read, so one of the last account's, failed or not, changes nothing here.
   const revalidate = useCallback(() => {
-    readInSession(fetcherRef.current(), isShapeRef.current)
-      .then((d) => {
-        setData(d);
-        setIsError(false);
-      })
-      .catch(() => {
-        setData(fallbackRef.current);
-        setIsError(true);
-      });
+    storeInSession(readInSession(fetcherRef.current(), isShapeRef.current), (d) => {
+      setData(d);
+      setIsError(false);
+    }).catch(() => {
+      setData(fallbackRef.current);
+      setIsError(true);
+    });
   }, []);
 
   return { data, loading, isError, refetch, revalidate };

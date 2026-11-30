@@ -152,7 +152,7 @@ describe.each([
     ['a malformed reply', () => ({})],
   ])('%s is dropped: no message, and Send is ready again', async (_kind, reply) => {
     const land = await sendAndHold();
-    await leave();
+    await act(leave);
     const tree = await land(reply());
     expect(showToast).not.toHaveBeenCalled();
     expect(send(tree).props.loading).toBe(false);
@@ -197,7 +197,7 @@ test.each<[string, unknown]>([
   ['no body', undefined],
 ])('a malformed reply, %s, after a sign out is dropped: the reason is kept and Send is ready again', async (_label, reply) => {
   const land = await sendAndHold();
-  await closeQueueSession();
+  await act(closeQueueSession);
   const tree = await land(reply);
   expect(showToast).not.toHaveBeenCalled();
   expect(isPicked(tree, L.reasons.other)).toBe(true);
