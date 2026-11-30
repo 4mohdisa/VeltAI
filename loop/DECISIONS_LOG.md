@@ -14566,3 +14566,8 @@
 - 2026-12-01 02:06 Round 731 flag: the follow-up already used its one allowed round, and the flagged report is that follow-up. No further closing check for the Keychain fix. Leftovers parked in NOTES; move on.
 - 2026-12-01 02:06 Round 732 picks the Clerk token cache check (item 9) over notification settings, because a wrong sign out costs the user more than a wrong switch default.
 - 2026-12-01 02:06 Checkpoint of full Jest not due this round (next checkpoint 734).
+- 2026-12-01 02:08 Chose the one allowed follow-up for round 732's flag (type check and full Jest not run), because the loop rule gives one follow-up per flagged task.
+- 2026-12-01 02:08 Did not pick the notification settings yet: the flag has to close first. It is next in round 734.
+- 2026-12-01 02:08 Kept the closing checks to one round: the full suite run is the only closing check for this task.
+- 2026-12-01 02:08 Added the launch-with-no-network and Keychain-at-launch concerns from the 732 report to open work, because they may matter more than the settings.
+- 2026-12-01 02:08 Jev suggested ask 5% and stop 5%: not taken. Isa forbids asking, and the exit rule is not met.
