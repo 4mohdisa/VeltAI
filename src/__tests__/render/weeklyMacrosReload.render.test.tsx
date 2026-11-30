@@ -9,7 +9,7 @@ import { isoDate } from '@/lib/data/foodDays';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
-import { __resetForTests, flush, pendingCount } from '@/lib/offline/queue';
+import { __resetForTests, flush, pendingCount, setQueueAccount } from '@/lib/offline/queue';
 import { act, renderScreen } from './helpers';
 import { installFoodServer, type FoodServer } from './foodServerMock';
 
@@ -151,4 +151,49 @@ test('a first read that fails, and a retry that fails, report the error', async 
   act(() => week.refetch());
   await settle();
   expect([protein(), week.error]).toEqual([5, expect.any(Error)]);
+});
+
+describe('row 31, item 11: another account', () => {
+  beforeEach(() => setQueueAccount('user-a'));
+
+  test('clears the week, shows loading and reads again', async () => {
+    await open();
+    let answer: (rows: FoodLog[]) => void = () => undefined;
+    list.mockClear();
+    list.mockReturnValue(new Promise<FoodLog[]>((resolve) => (answer = resolve)));
+    await act(() => setQueueAccount('user-b'));
+    expect([protein(), week.isLoading, week.error]).toEqual([0, true, null]);
+    expect(list).toHaveBeenCalledTimes(7);
+
+    answer([serverRow(8)]);
+    await settle();
+    expect([protein(), week.isLoading, week.error]).toEqual([8, false, null]);
+  });
+
+  test.each([
+    ['switch', 'user-b'],
+    ['sign-out', null],
+  ])("a read that fails after a %s brings none of the last account's rows back", async (_label, account) => {
+    await open();
+    server.mode = 'down';
+    await act(() => setQueueAccount(account));
+    await settle();
+    expect([protein(), week.isLoading, week.error]).toEqual([0, false, expect.any(Error)]);
+  });
+
+  test("drops the last account's error, and its late answer", async () => {
+    server.mode = 'down';
+    renderScreen(<Probe />);
+    await settle();
+    expect(week.error).toEqual(expect.any(Error));
+
+    let answerA: (rows: FoodLog[]) => void = () => undefined;
+    list.mockReturnValue(new Promise<FoodLog[]>((resolve) => (answerA = resolve)));
+    act(() => week.refetch());
+    list.mockReturnValue(new Promise<FoodLog[]>(() => undefined));
+    await act(() => setQueueAccount('user-b'));
+    answerA([serverRow(5)]);
+    await settle();
+    expect([protein(), week.isLoading, week.error]).toEqual([0, true, null]);
+  });
 });

@@ -14889,3 +14889,10 @@
 - 2026-12-01 04:09 Item 11 for useWeeklyMacros and useHydration moves to round 803, after this checkpoint.
 - 2026-12-01 04:09 Full Jest and tsc are the checkpoint, not a closing check (grep, lint or console trace), so they do not count against the two-closing-check limit.
 - 2026-12-01 04:09 No new decision on design calls: the consent re-ask for existing users stays as the report describes (an unowned old value counts as not given).
+- 2026-12-01 04:10 Chose item 11 hooks.ts as Jev ranks it and as the handover recommends; it is a small, contained change in an existing pattern.
+- 2026-12-01 04:10 The loop note says a blocker repeated twice, but names no task and the last report lists nothing failing, so nothing was moved to Blocked on Isa.
+- 2026-12-01 04:10 The consent answer kept by food.tsx, insights.tsx and privacy.tsx is noted as open under item 14, not started this round, to keep the step small.
+- 2026-12-01 04:10 Jev's advisory run signal (79%) agrees with the run action; the risk of continuing is low and no owner step is needed.
+- 2026-12-01 04:11 Previous prompt rejected by the loop for 8 numbered steps (limit 5). Rewrote to 5 steps, one hook group, same task.
+- 2026-12-01 04:11 Kept the item 11 task as the recommended next step; Jev ranks run at 95%, so no reason to change course.
+- 2026-12-01 04:11 No shared account switch helper added (still needs Isa's approval).

@@ -8,9 +8,11 @@
 //
 // These mount the hooks themselves — no screen — across three of the five
 // callers, and require an honest error plus the data being left alone.
+import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useDashboard, useFoodLog, useGym } from '@/lib/data';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useFoodStore } from '@/lib/data/foodStore';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { act, renderScreen } from './helpers';
 
 const json = (data: unknown) => Promise.resolve({ ok: true, status: 200, json: async () => ({ data, error: null }) });
@@ -107,4 +109,100 @@ test('retrying after a failure clears the error', async () => {
   await settleUntil(() => last(seen).error === null);
   expect(last(seen).error).toBeNull();
   expect(useGymStore.getState().streak.current).toBe(7);
+});
+
+describe('row 31, item 11: another account', () => {
+  const streak = () => useGymStore.getState().streak.current;
+  const tick = () =>
+    act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+
+  /** Requests from here on stay on the wire until they are answered with a streak of `days`. */
+  function hold() {
+    const onWire: ((days: number) => void)[] = [];
+    const fetchMock = jest.fn(
+      (url: string) =>
+        new Promise((resolve) => {
+          onWire.push((days) =>
+            resolve(json(url.includes('/api/gym/streak') ? { ...STREAK, current_streak: days } : [])),
+          );
+        }),
+    );
+    (globalThis as unknown as { fetch: unknown }).fetch = fetchMock;
+    return {
+      fetchMock,
+      answer: async (days: number) => {
+        onWire.splice(0).forEach((land) => land(days));
+        await tick();
+      },
+    };
+  }
+
+  async function openAsA(): Promise<State[]> {
+    online();
+    const seen = capture(() => useGym());
+    await settleUntil(() => !last(seen).isLoading);
+    expect(streak()).toBe(7);
+    return seen;
+  }
+
+  beforeEach(() => setQueueAccount('user-a'));
+  afterEach(() => act(() => setQueueAccount(null)));
+
+  test('a switch drops the data, shows loading and reads again', async () => {
+    const seen = await openAsA();
+    const ofB = hold();
+    await act(() => setQueueAccount('user-b'));
+    await tick();
+    expect(streak()).not.toBe(7);
+    expect(last(seen)).toMatchObject({ isLoading: true, error: null });
+    expect(ofB.fetchMock).toHaveBeenCalled();
+
+    await ofB.answer(3);
+    expect(streak()).toBe(3);
+    expect(last(seen)).toMatchObject({ isLoading: false, error: null });
+  });
+
+  test("a switch drops the last account's error", async () => {
+    offline();
+    const seen = capture(() => useGym());
+    await settleUntil(() => !last(seen).isLoading);
+    expect(last(seen).error).toBeInstanceOf(Error);
+
+    hold();
+    await act(() => setQueueAccount('user-b'));
+    expect(last(seen)).toMatchObject({ isLoading: true, error: null });
+  });
+
+  test("a refetch of the last account's, answered late, shows nothing and ends no loading", async () => {
+    const seen = await openAsA();
+    const ofA = hold();
+    act(() => last(seen).refetch());
+    await tick();
+    const ofB = hold();
+    await act(() => setQueueAccount('user-b'));
+    await tick();
+    await ofA.answer(7);
+    expect(streak()).not.toBe(7);
+    expect(last(seen)).toMatchObject({ isLoading: true, error: null });
+
+    await ofB.answer(3);
+    expect([streak(), last(seen).isLoading]).toEqual([3, false]);
+  });
+
+  test('the sign-out purge reads nothing back; the sign-out itself reads again, signed out', async () => {
+    const seen = await openAsA();
+    const { fetchMock } = hold();
+    await act(() => resetAllStores());
+    await tick();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(streak()).not.toBe(7);
+
+    await act(() => setQueueAccount(null));
+    await tick();
+    expect(fetchMock).toHaveBeenCalled();
+    expect(last(seen)).toMatchObject({ isLoading: true, error: null });
+    expect(streak()).not.toBe(7);
+  });
 });

@@ -40,7 +40,7 @@ import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } fr
 import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
-import { loadQueue, pendingCount, queuedWrites, subscribe, whenLanded } from '@/lib/offline/queue';
+import { loadQueue, pendingCount, queueAccount, queuedWrites, subscribe, whenLanded } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
 import {
@@ -81,6 +81,16 @@ function useHydration(hydrate: () => Promise<void>): { isLoading: boolean; error
     setReadFor(() => hydrate);
     setIsLoading(true);
   }
+  // Another account is a new read too, and the last one's error goes. By account, not
+  // session: the sign-out purge changes the session while the token still works, and a
+  // read then would put what it cleared back into the stores.
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [readAs, setReadAs] = useState(account);
+  if (readAs !== account) {
+    setReadAs(account);
+    setIsLoading(true);
+    setError(null);
+  }
   // `alive` is read at settle time so an unmounted screen never sets state.
   const run = useCallback(
     (alive: () => boolean) =>
@@ -101,7 +111,8 @@ function useHydration(hydrate: () => Promise<void>): { isLoading: boolean; error
   );
   const refetch = useCallback(() => {
     setIsLoading(true);
-    void run(() => true);
+    const startedAs = queueAccount();
+    void run(() => queueAccount() === startedAs);
   }, [run]);
   useEffect(() => {
     let alive = true;
@@ -109,7 +120,7 @@ function useHydration(hydrate: () => Promise<void>): { isLoading: boolean; error
     return () => {
       alive = false;
     };
-  }, [run]);
+  }, [run, account]);
   return { isLoading, error, refetch };
 }
 
@@ -501,7 +512,8 @@ const weekFoods = ({ byDate }: { byDate: Record<string, StoredMeal[]> }): string
 /** The last 7 days' macro totals, oldest first, read again when a food of the week or
  *  the offline queue changes. A failed fetch leaves whatever this already had (zeros on
  *  first load), same degrade-without-fabricating contract as useHydration's other
- *  callers; after a change it shows that change over the rows last read. */
+ *  callers; after a change it shows that change over the rows last read. Another account
+ *  starts again from zeros. */
 export function useWeeklyMacros(): Async<WeeklyMacroDay[]> {
   const [data, setData] = useState<WeeklyMacroDay[]>(zeroWeek);
   const [isLoading, setIsLoading] = useState(true);
@@ -510,11 +522,24 @@ export function useWeeklyMacros(): Async<WeeklyMacroDay[]> {
   const lastRead = useRef<WeekRows | null>(null);
   const foods = useFoodStore(weekFoods);
   const queued = useSyncExternalStore(subscribe, pendingCount);
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [readAs, setReadAs] = useState(account);
+  if (readAs !== account) {
+    setReadAs(account);
+    setData(zeroWeek());
+    setIsLoading(true);
+    setError(null);
+  }
   const refetch = useCallback(() => {
     lastRead.current = null;
     setIsLoading(true);
     setNonce((n) => n + 1);
   }, []);
+
+  // Before the read below, which falls back on these rows.
+  useEffect(() => {
+    lastRead.current = null;
+  }, [account]);
 
   useEffect(() => {
     let alive = true;
@@ -539,7 +564,7 @@ export function useWeeklyMacros(): Async<WeeklyMacroDay[]> {
     return () => {
       alive = false;
     };
-  }, [nonce, foods, queued]);
+  }, [nonce, foods, queued, account]);
 
   return { data, isLoading, error, refetch };
 }
