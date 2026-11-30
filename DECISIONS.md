@@ -1260,3 +1260,10 @@ No code changed for this decision.
 - Local dev auth mode has no Clerk user, so its records have the owner `local`. It counts only in a build with no Clerk key; a signed out user of any other build has no consent.
 - The version is stored and not compared: there is only one disclosure text so far.
 - Changed assertions: `aiConsent.test.ts`, `phase14Regression.test.ts` and `aiConsentScreen.render.test.tsx` stored or expected `'1'`, and now use the record.
+
+## Gym exercise steps are deduped by a step key (Row 31, item 10 gap 2, round 835)
+
+- `POST /api/gym/sessions/{id}/exercises` reads `Idempotency-Step-Key`. Within a session, a repeat of the key answers with the existing exercise and stores nothing. The app's `Idempotency-Key` is not used: the offline queue sends the same one with every step of a workout, so it would drop every exercise after the first.
+- With no step key every request inserts, as before. The app does not send one yet, so nothing changes for users until it does.
+- No column, migration or new index: the exercise's id is made from the session id and the step key, and the primary key refuses a second row (`ON CONFLICT DO NOTHING`, then read the row, as for sessions and food logs). The SELECT then INSERT alternative had no column to look the key up in. A stored key with its own unique index would need a migration and Isa's OK.
+- An exercise deleted before its step is sent again is stored again, as a deleted session is.

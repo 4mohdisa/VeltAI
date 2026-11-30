@@ -2,6 +2,8 @@ package gym
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 
@@ -175,17 +177,36 @@ func (p *PGStore) DeleteSession(ctx context.Context, id string) error {
 	return err
 }
 
+// stepID is the id of the exercise a step key creates in a session, so the
+// primary key refuses a second one. Nil (a random id) with no key.
+func stepID(sessionID, stepKey string) *string {
+	if stepKey == "" {
+		return nil
+	}
+	sum := sha256.Sum256([]byte(sessionID + ":" + stepKey))
+	id := hex.EncodeToString(sum[:16])
+	return &id
+}
+
 func (p *PGStore) CreateExercise(ctx context.Context, e *Exercise) error {
-	return p.q.QueryRow(ctx, `
+	id := stepID(e.SessionID, e.StepKey)
+	err := p.q.QueryRow(ctx, `
 		INSERT INTO gym_exercises
-			(session_id, name, sets, reps, weight, weight_unit, rest_seconds, notes,
+			(id, session_id, name, sets, reps, weight, weight_unit, rest_seconds, notes,
 			 parameters, calorie_formula, computed_met, rpe, exercise_library_id, exercise_type, duration_minutes)
-		VALUES ($1::uuid, $2, $3, $4, $5, $6, $7, $8,
+		VALUES (COALESCE($16::uuid, gen_random_uuid()), $1::uuid, $2, $3, $4, $5, $6, $7, $8,
 			$9::jsonb, $10, $11, $12, $13::uuid, COALESCE($14, 'strength'), $15)
+		ON CONFLICT (id) DO NOTHING
 		RETURNING id::text, created_at`,
 		e.SessionID, e.Name, e.Sets, e.Reps, e.Weight, e.WeightUnit, e.RestSeconds, e.Notes,
-		jsonbArg(e.Parameters), e.CalorieFormula, e.ComputedMET, e.RPE, e.ExerciseLibraryID, e.ExerciseType, e.DurationMinutes).
+		jsonbArg(e.Parameters), e.CalorieFormula, e.ComputedMET, e.RPE, e.ExerciseLibraryID, e.ExerciseType, e.DurationMinutes, id).
 		Scan(&e.ID, &e.CreatedAt)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return scanExercise(p.q.QueryRow(ctx,
+			`SELECT `+exerciseReadCols+` FROM gym_exercises e WHERE e.id = $1::uuid AND e.session_id = $2::uuid`,
+			id, e.SessionID), e)
+	}
+	return err
 }
 
 func (p *PGStore) GetExercise(ctx context.Context, id string) (*Exercise, string, error) {

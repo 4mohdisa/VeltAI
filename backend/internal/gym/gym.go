@@ -55,6 +55,10 @@ type Exercise struct {
 	ExerciseType      *string               `json:"exercise_type,omitempty"`
 	DurationMinutes   *int                  `json:"duration_minutes,omitempty"`
 	CalorieResult     *energy.CalorieResult `json:"calorie_result,omitempty"` // computed, returned on write — not a column
+	// StepKey is set from the Idempotency-Step-Key header: within a session, a
+	// repeat of it returns the existing exercise. Not Idempotency-Key, which the
+	// offline queue shares between all the steps of one workout.
+	StepKey string `json:"-"`
 }
 
 type Streak struct {
@@ -390,6 +394,7 @@ func (h handler) createExercise(w http.ResponseWriter, r *http.Request) {
 		RestSeconds: in.RestSeconds,
 		Notes:       in.Notes,
 		RPE:         in.RPE,
+		StepKey:     r.Header.Get("Idempotency-Step-Key"),
 	}
 	if !h.applyParameters(w, r, &e, in.Parameters) {
 		return

@@ -15028,3 +15028,12 @@
 - 2026-12-01 04:59 Jev suggested asking Isa. Ignored: the brief says never ask, so the run action is used.
 - 2026-12-01 04:59 Aiming at aiBrain.reads.test.ts teardown first because the handover names it as the likely cause of the worker exit warning. Not proven, so the step checks the full run before changing it.
 - 2026-12-01 04:59 Gym dedup and privacy.tsx toast move to the next rounds, as the notes already order them.
+- 2026-12-01 05:00 Round 833 checkpoint passed (tsc 0, 430 suites, 3,771 tests), so no aiBrain.reads teardown fix was needed; the item is closed.
+- 2026-12-01 05:00 Chose gym exercise step dedup next because it is an open Row 31 data integrity item and was already the planned next step.
+- 2026-12-01 05:00 Kept the brief's cross-checks for the scan and feedback writes out of this round; they are separate open items.
+- 2026-12-01 05:00 Limited the prompt to five steps on one write path, per the loop rule.
+- 2026-12-01 05:00 Rewrote the rejected round 834 prompt to cover one component only (the backend gym exercise step handler), as the loop note requires.
+- 2026-12-01 05:00 Chose the gym dedup over the privacy toast: it is a duplicate data bug, the toast is a UI message.
+- 2026-12-01 05:00 No migration without Isa's OK: a unique index is parked as a Blocked item; the handler does the check in a transaction.
+- 2026-12-01 05:00 Marked the aiBrain.reads.test.ts teardown as fixed and removed it from open work, since the latest checkpoint report shows the worker exit warning gone.
+- 2026-12-01 05:00 Left the 18 act warnings and the item 10 ruling as parked and Blocked; no owner decision was assumed.

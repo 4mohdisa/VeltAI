@@ -9,10 +9,17 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net/http"
+	"net/http/httptest"
 	"os"
+	"slices"
+	"strings"
+	"sync"
 	"testing"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"lume/backend/internal/auth"
 )
 
 // ellipticalTrainer is a seeded library row with a parameter_schema
@@ -312,6 +319,130 @@ func TestPG_StreakSaveAndRead(t *testing.T) {
 			got.FreezeUsed != st.FreezeUsed || *got.LastGymDate != *st.LastGymDate {
 			t.Fatalf("GetStreak = %+v, want %+v", got, st)
 		}
+	}
+}
+
+// postExercise sends one exercise step as user, with stepKey when there is one, and
+// the workout's Idempotency-Key, which every step of it shares.
+func postExercise(t *testing.T, mux *http.ServeMux, user, sessionID, stepKey, name string) (int, Exercise) {
+	t.Helper()
+	req := httptest.NewRequest(http.MethodPost, "/api/gym/sessions/"+sessionID+"/exercises",
+		strings.NewReader(`{"name":"`+name+`","sets":3}`))
+	req = req.WithContext(auth.WithUserID(req.Context(), user))
+	req.Header.Set("Idempotency-Key", "workout-1")
+	if stepKey != "" {
+		req.Header.Set("Idempotency-Step-Key", stepKey)
+	}
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	var env struct {
+		Data Exercise `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
+		t.Errorf("decode envelope: %v (body %s)", err, rec.Body.String())
+	}
+	return rec.Code, env.Data
+}
+
+func TestPG_ExerciseStepKey(t *testing.T) {
+	pool := testPool(t)
+	store := NewPGStore(pool)
+	mux := http.NewServeMux()
+	Register(mux, store)
+	ctx := context.Background()
+	user := testUser(t, pool, "user_pg_step_key")
+	other := testUser(t, pool, "user_pg_step_key_other")
+
+	cases := []struct {
+		name              string
+		firstKey, nextKey string
+		nextUser          string
+		nextSession       string // "", the same session; "new", the user's other one; else this id
+		wantStatus        int
+		wantSameRow       bool
+		wantNames         []string
+	}{
+		{"first insert and a repeat with the same key", "k1", "k1", user, "", http.StatusCreated, true, []string{"Squat"}},
+		{"a different key", "k1", "k2", user, "", http.StatusCreated, false, []string{"Squat", "Row"}},
+		{"no key on either", "", "", user, "", http.StatusCreated, false, []string{"Squat", "Row"}},
+		{"no key on the repeat", "k1", "", user, "", http.StatusCreated, false, []string{"Squat", "Row"}},
+		{"the same key in another session", "k1", "k1", user, "new", http.StatusCreated, false, []string{"Squat"}},
+		{"the same key from another user", "k1", "k1", other, "", http.StatusForbidden, false, []string{"Squat"}},
+		{"an unknown session", "k1", "k1", user, "00000000-0000-0000-0000-000000000000", http.StatusNotFound, false, []string{"Squat"}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			newSession := func() string {
+				t.Helper()
+				s := &Session{UserID: user, Date: "2026-11-20"}
+				if err := store.CreateSession(ctx, s); err != nil {
+					t.Fatalf("CreateSession: %v", err)
+				}
+				return s.ID
+			}
+			session := newSession()
+			status, first := postExercise(t, mux, user, session, tc.firstKey, "Squat")
+			if status != http.StatusCreated || first.ID == "" || first.Name != "Squat" {
+				t.Fatalf("first = %d %+v, want 201 and the squat", status, first)
+			}
+
+			nextSession := tc.nextSession
+			switch nextSession {
+			case "":
+				nextSession = session
+			case "new":
+				nextSession = newSession()
+			}
+			status, next := postExercise(t, mux, tc.nextUser, nextSession, tc.nextKey, "Row")
+			if status != tc.wantStatus {
+				t.Fatalf("next status = %d, want %d", status, tc.wantStatus)
+			}
+			if same := next.ID == first.ID; same != tc.wantSameRow {
+				t.Fatalf("next id = %q, first id = %q, want the same row: %v", next.ID, first.ID, tc.wantSameRow)
+			}
+			if tc.wantSameRow && (next.Name != first.Name || !next.CreatedAt.Equal(first.CreatedAt)) {
+				t.Fatalf("next = %+v, want the stored row %+v", next, first)
+			}
+
+			got, err := store.GetSession(ctx, session)
+			if err != nil {
+				t.Fatalf("GetSession: %v", err)
+			}
+			names := []string{}
+			for _, e := range got.Exercises {
+				names = append(names, e.Name)
+			}
+			if !slices.Equal(names, tc.wantNames) {
+				t.Fatalf("exercises = %v, want %v", names, tc.wantNames)
+			}
+		})
+	}
+}
+
+func TestPG_ExerciseStepKeySentTwiceAtOnce(t *testing.T) {
+	pool := testPool(t)
+	store := NewPGStore(pool)
+	ctx := context.Background()
+	user := testUser(t, pool, "user_pg_step_key_at_once")
+	s := &Session{UserID: user, Date: "2026-11-20"}
+	if err := store.CreateSession(ctx, s); err != nil {
+		t.Fatalf("CreateSession: %v", err)
+	}
+
+	ids := make([]string, 8)
+	var wg sync.WaitGroup
+	for i := range ids {
+		wg.Go(func() {
+			e := &Exercise{SessionID: s.ID, Name: "Squat", StepKey: "k1"}
+			if err := store.CreateExercise(ctx, e); err != nil {
+				t.Errorf("CreateExercise: %v", err)
+			}
+			ids[i] = e.ID
+		})
+	}
+	wg.Wait()
+	if distinct := slices.Compact(ids); len(distinct) != 1 {
+		t.Fatalf("ids = %v, want one row", distinct)
 	}
 }
 
