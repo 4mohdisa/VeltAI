@@ -193,13 +193,13 @@ describe('the reply to a send', () => {
     expect(router.back).toHaveBeenCalledTimes(1);
   });
 
-  test.each(WRONG_SHAPES)('%s, late after a sign out: the form is kept and no longer sending', async (_shape, reply) => {
+  test.each(WRONG_SHAPES)('%s, late after a sign out: the form starts afresh, not sending', async (_shape, reply) => {
     const { tree, answer } = await sendAndHold();
     await act(closeQueueSession);
     await answer(reply);
-    expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('The scan froze');
-    expect(byLabel(tree, en.feedback.categoryBug, 'button').props.accessibilityState.selected).toBe(true);
-    expect(sendButton(tree).props.accessibilityState.disabled).toBe(false);
+    expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('');
+    expect(byLabel(tree, en.feedback.categoryBug, 'button').props.accessibilityState.selected).toBe(false);
+    expect(sendButton(tree).props.accessibilityState.busy).toBe(false);
   });
 
   describe.each(WRONG_SHAPES)('%s', (_label, reply) => {

@@ -15076,3 +15076,12 @@
 - 2026-12-01 05:15 Chose candidate 1 (ai-query bug hunt). Jev ranked it first at 87% and the round 843 report also suggested it. No concrete reason to keep the insights pass.
 - 2026-12-01 05:15 Round 843 flag handled as its one follow-up: a targeted Jest run of the insights files is step 1 of this prompt, with no separate closing round.
 - 2026-12-01 05:15 Round 843 found no confirmed bug in insights.tsx and changed no files. Counted as a clean hunt round: 1 of 10.
+- 2026-12-01 05:17 Chose bug 12 over the round 844 flag follow-up. Reason: the report ran the 14 new tests, the 366 Insights and Ask Lume tests, 168 regression tests and tsc (0 errors). The only item not run is full Jest, which is scheduled for checkpoint 855, so the flag does not need a follow-up round. Jev's 88% on bug 12 agrees.
+- 2026-12-01 05:17 Clean bug hunt count resets to 0 of 10, because round 844 found bug 14.
+- 2026-12-01 05:17 Open bug 14 closed for the app. The hook alone can still set unavailable after a late answer; noted for the hook owner, not blocking.
+- 2026-12-01 05:17 No shared account-switch helper; each screen does its own session check, per the Isa rule.
+- 2026-12-01 05:17 Notes trimmed to fit under 600 words; finished items removed.
+- 2026-12-01 05:18 Rewrote the rejected prompt: 5 steps max, one screen only, explicit loop/phase4 branch rule. Bug 12 split: feedback screen this round, leaving screen next round. The loop limit (5 steps, one screen) overrides Isa's 8-step line until the loop accepts 8.
+- 2026-12-01 05:18 Used the ai-query.tsx session-key fix as the pattern, since it is already tested and reviewed.
+- 2026-12-01 05:18 Targeted tests and tsc only; full Jest waits for the round 855 checkpoint.
+- 2026-12-01 05:18 Dropped the old 'Round 845' status line and compressed Parked and Spotted lists to keep the notes under 600 words. No items removed from the open list.

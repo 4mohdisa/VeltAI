@@ -2,7 +2,7 @@
 // a message, and an opt-in switch for the app version and device model; then a
 // feature rating, which the same switch covers, and My feedback. Sends only what
 // is shown here: no logs, headers, tokens or email.
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import * as Device from 'expo-device';
@@ -22,6 +22,7 @@ import { isText, listOf, orNull, withFields } from '@/lib/data/gymShapes';
 import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 const MAX_FIELD = 64;
 const CATEGORIES: FeedbackCategory[] = ['bug', 'idea', 'account', 'other'];
@@ -36,7 +37,14 @@ const isRating = withFields({
 });
 const isFeedbackItems = listOf((v) => isItem(v) && (isMessage(v) || isRating(v)));
 
+// What is typed, chosen and sent belongs to the session it was typed in: a new one starts
+// afresh, and a reply that comes after it counts for nothing.
 export default function FeedbackScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <FeedbackForms key={session} session={session} />;
+}
+
+function FeedbackForms({ session }: { session: number }) {
   const { t } = useTranslation();
   const [category, setCategory] = useState<FeedbackCategory | ''>('');
   const [message, setMessage] = useState('');
@@ -66,7 +74,7 @@ export default function FeedbackScreen() {
     } catch {
       showToast({ message: t('feedback.error'), tone: 'error' });
     } finally {
-      setSending(false);
+      if (queueSession() === session) setSending(false);
     }
   };
 
