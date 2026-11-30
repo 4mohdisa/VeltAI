@@ -1,41 +1,41 @@
-HANDOVER, loop/phase4, after round 788
+HANDOVER, loop/phase4, after the checkpoint following Insights consent
 
 ROWS
-From the earlier handover, not rechecked: 36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak; status seen this session). Owner check pending: 20, 26, 27.
+PHASE4_ROWS.md says 36 of 39 built (not rechecked). PARTIAL: 9, 23, 31 (9 from the earlier handover). Owner check pending: 20, 26, 27 (earlier handover; 26 seen this session).
 
 IN PROGRESS
 Nothing half-done.
 
-DONE SINCE 770
-- isSaved lives only in session.ts. All four feedback sends use storeInSession(readInSession(request, isSaved), ...): late replies dropped; a reply without a text id is a failed send.
-- Item (a), chip retry: host rate returns Promise<boolean>; on false the chip restores its prompt stamps if both are still its own.
-- Item (c): form already handled a false prompt save; tests only.
+DONE SINCE 788
+- Item 11 (row 31), all listed hooks: on account change clear, set loading, read again. Direct A to B switch empties stores (session.ts).
+- Item 14 (row 5): consent record names its owner; others count as not given.
+- Food tab and Insights ask again on account change. Consent screen: failed save shows notice, or toast if left; dropped silently if the account changed.
 
 CHECKED
-Last full run, round 783: tsc 0; Jest 422 suites, 3,608 tests. Go, round 780: 49 packages ok, 2 live AI tests skipped. Since then only touched and related suites, tsc, ESLint: clean; 9 tests added (7 chip, 2 form). Simulator, Maestro, device not run.
+Last full run: tsc 0; Jest 429 suites, 3,726 tests; 18 act warnings. ESLint: Insights files only. Go, simulator, Maestro, device not run.
 
 FILES
-src/lib/data/session.ts; src/lib/feedback/{promptStore,throttle}.ts; src/app/profile/{feedback,leaving}.tsx; src/components/feedback/{FeatureFeedbackHost,FeatureFeedbackChip,FeatureRatingForm}.tsx; src/__tests__/{featureFeedbackHost,feedbackChip}.render.test.tsx; src/__tests__/render/{feedback,feedbackRating,leavingSendReason}.render.test.tsx.
+src/lib/data/{session,energy,energyRange,gymRange,gymSchedule,aiBrain,hooks}.ts; src/lib/ai/consent.ts; src/lib/offline/queue.ts; src/app/{ai-consent,insights}.tsx; src/app/(tabs)/food.tsx; src/__tests__: aiBrain.reads, aiConsent, *accountSwitch*, render/{insightsConsent,foodConsentAccountSwitch,hydrationErrorState}.
 
 DECISIONS
-- Prompt is recorded when the chip shows, answered or not.
-- Host returns false only for a failed send; a dropped reply is true.
-- Release reloads storage first, keeping newer prompts and launch count.
-- Rating form's error is an inline notice, not a toast.
-- No leaving.render.test.tsx: leavingSendReason covers it.
+- Most hooks follow queueSession; hooks.ts, Food and Insights follow queueAccount. A useHydration read during the sign-out purge would refill cleared stores.
+- Insights asks only when focused, never after sign-out: replace() acts on the front screen.
+- Existing consenters are asked once more. Owner is "local" only with no Clerk key.
+- No shared switch helper without Isa's approval.
 
 GOTCHAS
-Node 22; jest --ci, never -u; no git; loop files and _layout.tsx off limits. LUME_TEST_DATABASE_URL unset in shell; backend/.env names database lume, not lume_test_local. Go used lume_test_local on 127.0.0.1:5432 as the OS user, no password. zsh doesn't split $VAR; quote globs. launchOffline known bug is test.failing (earlier handover).
-
-ISA (carried over)
-Apply 20261201000002 to hosted Supabase; offline launch and _layout.tsx approval; iPhone Keychain check; rotate Gemini key; deploy backend discard change; DECISIONS.md reviews.
+Node 22; jest --ci, never -u; no git. React Compiler drops dependencies a useCallback doesn't use (Insights reads account on purpose). __resetForTests clears queue listeners, including session.ts's. Held requests must be answered, or Jest stays open 15s. Wrap account changes in act.
 
 NOT FIXED
-- Malformed reply to a saved send allows a duplicate.
-- Chip send failing before its prompt save lands stays throttled (tiny window).
-- Unstored prompt: form throttle ends on unmount.
-- Carried over: mounted screens keep old account data; Brain card ignores isError; Today card hides energy failure; unknown feedback category has blank title; getAnomalies hides failures; gymShapes.ts rename; recent week failing uses older week's last day (decided); more in NOTES_phase4.md.
-- PHASE4_ROWS.md has no notes for rounds 774 to 785 fixes.
+- Worker exit warning; aiBrain.reads.test.ts (round 798) likely, not proven only cause.
+- privacy.tsx keeps its consent answer; may toast success for a dropped withdrawal.
+- Food misses consent changed elsewhere in the same account.
+- Direct switch: B's data arriving before the queue reports is cleared; feedback and leaving inputs stay.
+- PHASE4_ROWS.md lacks notes: 774 to 785, 790, 796 to 798, most rounds since 801.
+- Carried over: malformed 2xx duplicate; Brain card isError; loop/NOTES_phase4.md list.
+
+ISA (earlier handover)
+Apply 20261201000002 to hosted Supabase; _layout.tsx and offline launch approval; iPhone Keychain check; rotate Gemini key; deploy backend discard change; DECISIONS.md reviews.
 
 NEXT
-Bug hunt rounds, starting with mounted screens keeping old account data. Clean count was 0 of 10.
+Fix aiBrain.reads.test.ts teardown, rerun full Jest; then privacy.tsx. Clean bug hunt count was 0 of 10 at 788; no bug hunt rounds since.
