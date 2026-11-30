@@ -14645,3 +14645,7 @@
 - 2026-12-01 02:43 Lone pinned assertions for 429 and 408 are changed, as the round 744 report asked, and recorded in DECISIONS.md.
 - 2026-12-01 02:43 Jev ask (37%) not taken: Isa forbids asking. Jev stop (7%) not taken: exit rule not met, 3 of 10 clean bug hunt rounds still to do.
 - 2026-12-01 02:43 Jev continue (56%) matches the plan, so the round runs as a normal row step.
+- 2026-12-01 02:45 Chose row 31 item 4 over the 748 checkpoint: the item 3 change already ran its wider data and queue tests, and the notes set the checkpoint at 750.
+- 2026-12-01 02:45 Kept the self 409 rule from DECISIONS.md as the fallback so the fix reuses existing behaviour.
+- 2026-12-01 02:45 Notes rewritten under 600 words: finished items removed, repeats merged.
+- 2026-12-01 02:45 Item 3 release blocker (migration 20261201000002) kept at the top of Blocked on Isa.

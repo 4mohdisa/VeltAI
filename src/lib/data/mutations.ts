@@ -479,11 +479,19 @@ const afterOwnEdits = (id: string, version: string): string => {
 const sendHeldEdits = async (id: string, run: EditRun) => {
   const superseded = () => !run.edit;
   const left = () => run.by.session !== queueSession();
+  // Nothing held: the user deleted the food, or signed out, meanwhile.
+  const over = () => superseded() || !heldEdit(id);
   for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
     const sent = queuedEdit(id)?.version ?? findFoodItem(id)?.item.version;
-    const tries = [...new Set([...(queuedEdit(id)?.tries ?? []), ...withEdit(id, edit)])];
-    sync(rebaseQueued(id, { tries }));
+    let tries = [...new Set([...(queuedEdit(id)?.tries ?? []), ...withEdit(id, edit)])];
     try {
+      // A queued edit can be sent before its food is on screen, so the row is read here.
+      if (queuedEdit(id)?.version && !findFoodItem(id)) {
+        const row = await api.foodLogs.get(id);
+        if (over() || left()) return;
+        tries = [...new Set([...tries, asShownFrom({ ...row, ...edit })])];
+      }
+      sync(rebaseQueued(id, { tries }));
       const { version } = await api.foodLogs.update(id, { ...edit, version: sent });
       if (superseded()) return;
       if (left()) {
@@ -502,18 +510,19 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
         }
         return;
       }
-      // Nothing held: the user deleted the food, or signed out, meanwhile.
-      const over = () => superseded() || !heldEdit(id);
       if (over()) return;
       if (e instanceof ApiError && e.status === 409) {
         // Only a queued edit can be refused for its own earlier try, its answer lost.
         const row = queuedEdit(id) && (await api.foodLogs.get(id));
         if (over() || left()) return;
         const saved = row !== undefined && hasEdit(row, edit) && heldEdit(id) === edit;
-        if (!saved && row?.version && tries.includes(asShownFrom(row))) {
-          if (sent) food().addOwnEdit(id, sent, row.version);
-          food().editFoodItem(id, { version: row.version });
-          sync(rebaseQueued(id, { version: row.version, tries: [] }));
+        const ownVersion = row && tries.includes(asShownFrom(row)) ? row.version : undefined;
+        if (ownVersion) {
+          if (sent) food().addOwnEdit(id, sent, ownVersion);
+          food().editFoodItem(id, { version: ownVersion });
+        }
+        if (ownVersion && !saved) {
+          sync(rebaseQueued(id, { version: ownVersion, tries: [] }));
           continue;
         }
         sync(discardQueued(id));

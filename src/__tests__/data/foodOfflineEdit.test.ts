@@ -11,7 +11,7 @@ import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import en from '@/lib/i18n/locales/en.json';
-import { __resetForTests, __resetMemoryForTests, flush, loadQueue, pendingCount, queuedWrites, setQueueAccount } from '@/lib/offline/queue';
+import { __resetForTests, __resetMemoryForTests, flush, loadQueue, pendingCount, queuedWrites, rebaseQueued, setQueueAccount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, PAST_DEADLINE_MS, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -336,6 +336,173 @@ test('an edit the server keeps failing does not hold up the writes behind it', a
   expect(server.posts).toHaveLength(1);
   expect(queuedWrites(EDIT_PATH).map((m) => m.body)).toEqual([{ calories: 300 }]);
   expect(pendingCount()).toBe(1);
+});
+
+describe('a food opened around its replay', () => {
+  const wait = (ms = 0) => jest.advanceTimersByTimeAsync(ms);
+  const isPatch = (init: RequestInit) => init.method === 'PATCH';
+  const isList = (init: RequestInit, url: string) => init.method === 'GET' && !url.endsWith(ID);
+
+  /** The server takes the next request of this kind at once, and its answer is late, or lost. */
+  function answerLate(isIt: (init: RequestInit, url: string) => boolean, { lost = false } = {}) {
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (url: string, init: RequestInit) => {
+      if (!isIt(init, url)) return serve(url, init);
+      fetchMock.mockImplementation(serve);
+      const answer: unknown = await serve(url, init);
+      await new Promise((r) => setTimeout(r, LATE_MS));
+      if (lost) throw new TypeError('Network request failed');
+      return answer;
+    });
+  }
+  /** Open the sheet on the row as it is now. Saving sends every field it shows. */
+  function openSheet() {
+    const [{ name, quantityG, calories, protein, carbs, fat, version }] = items();
+    return async (changes: { calories?: number; name?: string }) => {
+      editFoodItem(ID, { name, quantityG, calories, protein, carbs, fat, ...changes }, undefined, version);
+      await wait();
+    };
+  }
+  function closeApp() {
+    __resetMemoryForTests();
+    useFoodStore.getState().reset();
+  }
+  const expectBothLanded = () => {
+    expect(server.rows[0]).toMatchObject({ calories: 300, food_name: 'Big oats' });
+    expect(items()).toEqual([expect.objectContaining({ calories: 300, name: 'Big oats', version: server.rows[0].version })]);
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+  };
+
+  beforeEach(async () => {
+    await editOffline();
+    jest.useFakeTimers();
+  });
+
+  test.each([false, true])('an edit made while the replay is out is sent after it (answer lost: %s)', async (lost) => {
+    const save = openSheet();
+    answerLate(isPatch, { lost });
+    const replaying = flush();
+    await wait();
+    await save({ name: 'Big oats' });
+    expect(server.patches).toHaveLength(1);
+    await wait(LATE_MS);
+    await replaying;
+    await flush();
+    expectBothLanded();
+  });
+
+  test('a sheet opened before a lost replay is found saved still saves', async () => {
+    answerLate(isPatch, { lost: true });
+    const replaying = flush();
+    await wait(LATE_MS);
+    await replaying;
+    const save = openSheet();
+    await flush(); // refused for its own save, and recognised
+    await wait();
+    expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
+    await save({ name: 'Big oats' });
+    expectBothLanded();
+  });
+
+  test('a lost replay found saved gives the row its version though the refetch fails', async () => {
+    answerLate(isPatch, { lost: true });
+    const replaying = flush();
+    await wait(LATE_MS);
+    await replaying;
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (url: string, init: RequestInit) => {
+      if (isList(init, url)) throw new TypeError('Network request failed');
+      return serve(url, init);
+    });
+    await flush();
+    await wait(LATE_MS);
+    editFoodItem(ID, { name: 'Big oats' });
+    await wait();
+    expectBothLanded();
+  });
+
+  describe('when the replay goes out before the food is on screen', () => {
+    const forgetTries = () => loadQueue().then(() => rebaseQueued(ID, { tries: [] }));
+    beforeEach(closeApp);
+
+    test.each([false, true])('the next edit is not a conflict (opened before the answer: %s)', async (isEarly) => {
+      // As an edit kept after a sign-out: nothing is known of its earlier tries.
+      await forgetTries();
+      answerLate(isPatch, { lost: true });
+      const replaying = flush();
+      await wait();
+      if (isEarly) await hydrateFoodLog(DAY);
+      await wait(LATE_MS);
+      await replaying;
+      if (!isEarly) await hydrateFoodLog(DAY);
+      await openSheet()({ name: 'Big oats' });
+      expectBothLanded();
+    });
+
+    test('nothing is sent when the user signs out while the row is read, and it waits for them', async () => {
+      await setQueueAccount('user-a');
+      await hydrateFoodLog(DAY);
+      server.mode = 'down';
+      editFoodItem(ID, { calories: 300 });
+      await wait();
+      server.mode = 'ok';
+      server.patches.length = 0;
+      closeApp();
+      answerLate((init, url) => init.method === 'GET' && url.endsWith(ID));
+      const replaying = flush();
+      await wait();
+      await resetAllStores();
+      await setQueueAccount(null);
+      await wait(LATE_MS);
+      await replaying;
+      expect(server.patches).toEqual([]);
+      await setQueueAccount('user-a');
+      await flush();
+      expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+    });
+
+    test('a change made elsewhere is still a conflict', async () => {
+      await forgetTries();
+      answerLate(isPatch, { lost: true });
+      const replaying = flush();
+      await wait(LATE_MS);
+      await replaying;
+      editElsewhere();
+      await hydrateFoodLog(DAY);
+      await openSheet()({ name: 'Big oats' });
+      expect(server.rows[0]).toMatchObject({ food_name: 'Oats', protein: 20, version: '9' });
+      expect(toast()).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+    });
+  });
+
+  test.each([false, true])('a refresh from before the replay does not bring the old value back (after a restart: %s)', async (isRestart) => {
+    if (isRestart) closeApp();
+    answerLate(isList);
+    const refreshing = hydrateFoodLog(DAY);
+    await wait();
+    await flush();
+    await wait(LATE_MS);
+    await refreshing;
+    expect(items()).toEqual([expect.objectContaining({ calories: 300, version: '1+' })]);
+    await openSheet()({ name: 'Big oats' });
+    expectBothLanded();
+  });
+
+  test('a sheet opened before a change made elsewhere is still a conflict after the replay', async () => {
+    answerLate(isPatch, { lost: true });
+    const replaying = flush();
+    await wait(LATE_MS);
+    await replaying;
+    const save = openSheet();
+    editElsewhere();
+    await flush();
+    await wait();
+    await save({ name: 'Big oats' });
+    expect(server.rows[0]).toMatchObject({ food_name: 'Oats', protein: 20, version: '9' });
+    expect(toast()).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+  });
 });
 
 describe('several edits to one row', () => {

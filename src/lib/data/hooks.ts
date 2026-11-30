@@ -197,6 +197,15 @@ function withLocalChanges(rows: FoodLog[]): FoodLog[] {
   return rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
 }
 
+/** The day's rows. Read again when a save of this device landed while they were on their
+ *  way: they would put the old value back, under the version that save replaced. */
+async function listFoodLogs(date: string): Promise<FoodLog[]> {
+  const rows = await api.foodLogs.list({ date });
+  const { ownEdits } = useFoodStore.getState();
+  const isReplaced = ({ id, version }: FoodLog) => version !== undefined && ownEdits[id]?.replaced.includes(version);
+  return rows.some(isReplaced) ? api.foodLogs.list({ date }) : rows;
+}
+
 /** Put what a request answers in the stores, unless its user has signed out by then.
  *  False when it was dropped, a failure included: a 401 of a session that is over says
  *  nothing about the next one. */
@@ -224,7 +233,7 @@ export async function hydrateFoodLog(date?: string): Promise<void> {
   const day = date ?? useFoodStore.getState().selectedDate;
   // Not only after the fetch, so a queued row shows when it fails (offline).
   const read = Promise.all([
-    api.foodLogs.list({ date: day }),
+    listFoodLogs(day),
     loadQueue().then(() => {
       showQueuedChanges();
       return showQueued(day);
