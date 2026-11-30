@@ -14828,3 +14828,17 @@
 - 2026-12-01 03:39 Chose (c) as the next task, as the notes and the last report direct: the rating is already stored, so a false save result should show saved, not failed, to avoid a duplicate.
 - 2026-12-01 03:39 Kept the in-memory throttle as the guard for the prompt, so no new user facing text is needed.
 - 2026-12-01 03:39 Did not run full Jest or Maestro this round (round 788 is not a checkpoint; the next full Jest run is due at the next checkpoint).
+- 2026-12-01 03:41 Chose row 31 (b) as the next open item from the notes; it is a real duplicate-data risk and is already queued.
+- 2026-12-01 03:41 Rounds 774 to 785 bookkeeping is folded into a later round's row note, since it is cheap and does not block.
+- 2026-12-01 03:41 Mounted-screen account data stays for after (b), because it needs a wider change and the notes already queue it next.
+- 2026-12-01 03:41 Follow-up rule applied: the last flagged task (c) was closed in the previous round with tests only; this round starts a new task, not a second closing check.
+- 2026-12-01 03:41 Chose not to change PATCH idempotency, because the notes record that PATCH sends no Idempotency-Key by design.
+- 2026-12-01 03:41 Rewrote the rejected round 789 prompt to 5 numbered steps, the loop maximum, and kept its scope.
+- 2026-12-01 03:41 Picked the mounted-screen account switch bug as the next bug hunt item, since it was the open item from the handover.
+- 2026-12-01 03:41 Limited the round to 3 hooks of one kind, per the loop limit, and kept the full jest suite for a checkpoint round.
+- 2026-12-01 03:41 Kept the duplicate-send item for a later round to avoid two open send fixes at once.
+- 2026-12-01 03:41 Round 788 result accepted as clean: the form already ignores a false save, and only tests were added.
+- 2026-12-01 03:41 Loop rejected the previous prompt for covering more than one component; rewrote it to one module (src/lib/data/session.ts) with one new test file.
+- 2026-12-01 03:41 Kept round 790 as the same task; a retry, not a new task.
+- 2026-12-01 03:41 Full Jest deferred to the next checkpoint round, per the time box and the testing rules.
+- 2026-12-01 03:41 Chose mounted-screen account data over the duplicate-send bug because it is the open item already in progress and it is a privacy issue.

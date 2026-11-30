@@ -1,6 +1,31 @@
-// Answers belong to the user who asked: one that comes after they left is dropped.
-import { queueSession } from '@/lib/offline/queue';
+// Answers belong to the user who asked: one that comes after they left is dropped, and
+// what was already loaded for them goes when another account signs in.
+import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
+import { useSettingsStore } from '@/lib/settings/store';
+import { useFoodStore } from './foodStore';
 import { isText, withFields } from './gymShapes';
+import { useGymStore } from './gymStore';
+import { useUserStore } from './userStore';
+
+let loadedFor = queueAccount();
+
+/** Empty the stores when one account directly replaced another. A sign-out empties them
+ *  itself (resetAllStores), and what is entered signed out stays for the next sign-in. */
+function dropOtherAccount(): void {
+  const account = queueAccount();
+  if (account === loadedFor) return;
+  const isSwitch = loadedFor !== undefined && account !== undefined;
+  loadedFor = account;
+  if (!isSwitch) return;
+  useFoodStore.getState().reset();
+  useGymStore.getState().reset();
+  useUserStore.getState().resetProfile();
+  useSettingsStore.getState().reset();
+}
+
+// ponytail: the queue tells of a new account once its writes are stored, so a read of that
+// account answered in those milliseconds is emptied too. Tell before storing if it is ever seen.
+subscribe(dropOtherAccount);
 
 /** Put what a request answers in the stores, unless its user has signed out by then.
  *  False when it was dropped, a failure included: a 401 of a session that is over says
