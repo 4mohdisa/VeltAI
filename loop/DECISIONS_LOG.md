@@ -14773,3 +14773,11 @@
 - 2026-12-01 03:25 Loop note said a blocker repeated twice, but round 773 reports BLOCKED: none, so there is no repeated blocker to park this round. Nothing added to Blocked on Isa.
 - 2026-12-01 03:25 Round 771 stale note in PHASE4_ROWS.md is left to the manager; not a code task.
 - 2026-12-01 03:25 Kept the rating form for round 775 so each round touches one file.
+- 2026-12-01 03:26 Chose the rating form shape check: it is the last unchecked send in row 31 item 5, and the report recommends it.
+- 2026-12-01 03:26 Folded the stale Round 771 PHASE4_ROWS.md fix into this prompt, since the notes flagged it for the manager and it is one line.
+- 2026-12-01 03:26 Deferred the shared send helper until all four send sites are checked, to avoid a half refactor.
+- 2026-12-01 03:26 Full Jest and Go parked to the round 780 checkpoint, as the time box and the notes say.
+- 2026-12-01 03:26 Previous prompt rejected for having 6 numbered steps (loop limit 5); rewritten to 5 steps with the same task.
+- 2026-12-01 03:26 Kept the FeatureRatingForm shape check first because it is the open item from round 775 and the shared helper depends on it.
+- 2026-12-01 03:26 Shared send helper deferred until after this check, as planned in the notes.
+- 2026-12-01 03:26 Fixing the stale Round 771 line in PHASE4_ROWS.md included as step 5 since it is a one line correction.

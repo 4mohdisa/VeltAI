@@ -13,7 +13,7 @@ import { SegmentedField } from '@/components/forms/SegmentedField';
 import { TextField } from '@/components/forms/TextField';
 import { track } from '@/lib/analytics';
 import { api, type FeedbackDeviceFields } from '@/lib/api';
-import { storeInSession } from '@/lib/data/session';
+import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 import { FEATURE_KEYS, type FeatureKey, type FeatureRating } from '@/lib/feedback/features';
@@ -65,7 +65,7 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
         ...(trimmed ? { note: trimmed } : {}),
         ...deviceFields,
       });
-      if (!(await storeInSession(request, () => track('feature_rated', { feature, rating })))) return;
+      if (!(await storeInSession(readInSession(request, isSaved), () => track('feature_rated', { feature, rating })))) return;
       const next = recordPrompt(prompts, feature, Date.now());
       setPrompts(next);
       await storeInSession(saveFeedbackPromptState(next), () => {

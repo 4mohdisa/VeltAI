@@ -67,6 +67,14 @@ const LEAVING: [string, () => Promise<unknown>][] = [
   ['account switch', () => setQueueAccount('user-b')],
 ];
 
+const WRONG_SHAPES: [string, unknown][] = [
+  ['a reply with no id', {}],
+  ['an id that is not text', { id: 1 }],
+  ['a list', [{ id: 'fb_1' }]],
+  ['a null body', null],
+  ['no body', undefined],
+];
+
 const flush = () => act(async () => new Promise((r) => setImmediate(r)));
 
 async function render(over: Partial<FeedbackPromptState> = {}) {
@@ -248,6 +256,10 @@ describe.each(LEAVING)('a rating reply after a %s', (_label, leave) => {
     expect(await rateAndLeave(() => Promise.reject(new Error('offline')))).not.toContain(rating.error);
   });
 
+  test.each(WRONG_SHAPES)('%s: the same, and no error', async (_shape, reply) => {
+    expect(await rateAndLeave(() => Promise.resolve(reply))).not.toContain(rating.error);
+  });
+
   test('no toast or reload when it comes while the saved rating is recorded', async () => {
     let recorded: (v: boolean) => void = () => undefined;
     save.mockReturnValueOnce(new Promise((r) => (recorded = r)));
@@ -258,6 +270,40 @@ describe.each(LEAVING)('a rating reply after a %s', (_label, leave) => {
     await leave();
     recorded(true);
     await flush();
+    expect(useToastStore.getState().current).toBeNull();
+    expect(mockList).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a rating reply in the same account', () => {
+  async function rate(reply: unknown) {
+    mockPost.mockResolvedValueOnce(reply);
+    const track = jest.spyOn(analytics, 'track');
+    const tree = await render();
+    await pick(tree, features.goals);
+    await typeNote(tree, 'Hard to edit');
+    await press(tree, rating.send, 'button');
+    return { tree, track };
+  }
+  const note = (tree: Tree) => byLabel(tree, rating.noteLabel).props.value;
+  const isPicked = (tree: Tree) => chip(tree, features.goals).props.accessibilityState.checked;
+  const isRated = (tree: Tree) => byLabel(tree, rating.down, 'button').props.accessibilityState.selected;
+
+  test('with a text id: the form clears and the prompt is recorded', async () => {
+    const { tree, track } = await rate({ id: 'fb_1' });
+    expect([note(tree), isPicked(tree), isRated(tree)]).toEqual(['', false, false]);
+    expect(allText(tree)).not.toContain(rating.error);
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ lastPromptByFeature: { goals: NOW } }));
+    expect(track).toHaveBeenCalledTimes(1);
+  });
+
+  test.each(WRONG_SHAPES)('%s: a failed send, the answer kept and nothing recorded', async (_shape, reply) => {
+    const { tree, track } = await rate(reply);
+    expect(allText(tree)).toContain(rating.error);
+    expect([note(tree), isPicked(tree), isRated(tree)]).toEqual(['Hard to edit', true, true]);
+    expect(sendButton(tree).props.accessibilityState.disabled).toBe(false);
+    expect(save).not.toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalled();
     expect(useToastStore.getState().current).toBeNull();
     expect(mockList).toHaveBeenCalledTimes(1);
   });
