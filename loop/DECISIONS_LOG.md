@@ -15010,3 +15010,7 @@
 - 2026-12-01 04:54 Jev ranked run highest; my pick matches its run choice. Kept the smaller task because confidence is low.
 - 2026-12-01 04:54 Prompt capped at five steps and one component, per the notes rule on prompt size.
 - 2026-12-01 04:54 No account switch helper, no protected file touched, no full Jest run this round (checkpoint is at 826; next checkpoint due later).
+- 2026-12-01 04:56 Round 830 is the one allowed follow-up for the flagged Brain card task (Isa's flag rule). The six unrun files and the type check are the flagged gap.
+- 2026-12-01 04:56 Insights shared brain read moves to round 831, so this round is not a second closing check on the same task.
+- 2026-12-01 04:56 Full Jest run waits for the next checkpoint, after the Insights and gym batch.
+- 2026-12-01 04:56 Jev ranked the next action as run (86%). Advisory only; it agrees with the run.
