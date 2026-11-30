@@ -1,44 +1,41 @@
-HANDOVER, loop/phase4, after the leaving Send button fix
+HANDOVER, loop/phase4, after round 788
 
 ROWS
-From PHASE4_ROWS.md and the earlier handover, statuses not rechecked: 36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Owner check pending: 20, 26, 27.
+From the earlier handover, not rechecked: 36 of 39 BUILT. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak; status seen this session). Owner check pending: 20, 26, 27.
 
 IN PROGRESS
-None half-done. Row 31 item 5 guards built for gym, energyRange, energy, aiBrain, leaving, feedback, rating prompt. Part 2 (energyRange) was assigned again in 764 though done in 751; don't redo.
+Nothing half-done.
 
-DONE SINCE 749
-- Late answers (sign-out, account switch) and wrong shapes count as failed reads.
-- Late feedback, rating and leaving replies dropped. Rating prompt and leaving also reject replies without a text id.
-- Dropped leaving reply returns Send to ready (no row 31 line).
+DONE SINCE 770
+- isSaved lives only in session.ts. All four feedback sends use storeInSession(readInSession(request, isSaved), ...): late replies dropped; a reply without a text id is a failed send.
+- Item (a), chip retry: host rate returns Promise<boolean>; on false the chip restores its prompt stamps if both are still its own.
+- Item (c): form already handled a false prompt save; tests only.
 
 CHECKED
-Last full run, round 762: tsc 0; Jest 422 suites, 3,532 tests. Since then only touched tests, tsc, ESLint: clean. Go, simulator, device not run. Full checkpoint planned for 770.
+Last full run, round 783: tsc 0; Jest 422 suites, 3,608 tests. Go, round 780: 49 packages ok, 2 live AI tests skipped. Since then only touched and related suites, tsc, ESLint: clean; 9 tests added (7 chip, 2 form). Simulator, Maestro, device not run.
 
 FILES
-src/lib/data/{session,gymShapes,aiShapes,energyRange,energy,aiBrain,gymSchedule}.ts; src/lib/api.ts (getMorningBrief); src/app/profile/{leaving,feedback}.tsx; src/components/feedback/{FeatureFeedbackHost,FeatureRatingForm}.tsx; loop/NOTES_phase4.md (do not edit).
+src/lib/data/session.ts; src/lib/feedback/{promptStore,throttle}.ts; src/app/profile/{feedback,leaving}.tsx; src/components/feedback/{FeatureFeedbackHost,FeatureFeedbackChip,FeatureRatingForm}.tsx; src/__tests__/{featureFeedbackHost,feedbackChip}.render.test.tsx; src/__tests__/render/{feedback,feedbackRating,leavingSendReason}.render.test.tsx.
 
 DECISIONS
-- readInSession for reads (useApi already uses it; pass a shape); storeInSession for sends.
-- energyRange: one failed week still shows the other; failed plus empty is an error; whole pair guarded.
-- Malformed morning brief throws in api.ts; mapping hid it as empty.
-- Consent read guarded so one account's consent never fetches another's brief.
-- Rating form's device-storage read unguarded: guarding could leave it disabled.
+- Prompt is recorded when the chip shows, answered or not.
+- Host returns false only for a failed send; a dropped reply is true.
+- Release reloads storage first, keeping newer prompts and launch count.
+- Rating form's error is an inline notice, not a toast.
+- No leaving.render.test.tsx: leavingSendReason covers it.
 
 GOTCHAS
-Node 22; jest --ci, never -u; no git; _layout.tsx off limits. launchOffline known bug is test.failing. Complete fixtures to server shape. LUME_TEST_DATABASE_URL unset in shell when last checked; Go needs it. Row 31 and my reports say 767 for the reason send; a later task says 768.
+Node 22; jest --ci, never -u; no git; loop files and _layout.tsx off limits. LUME_TEST_DATABASE_URL unset in shell; backend/.env names database lume, not lume_test_local. Go used lume_test_local on 127.0.0.1:5432 as the OS user, no password. zsh doesn't split $VAR; quote globs. launchOffline known bug is test.failing (earlier handover).
 
-ISA
+ISA (carried over)
 Apply 20261201000002 to hosted Supabase; offline launch and _layout.tsx approval; iPhone Keychain check; rotate Gemini key; deploy backend discard change; DECISIONS.md reviews.
 
 NOT FIXED
-- Help and feedback sends lack shape checks; isSaved duplicated (leaving, FeatureFeedbackHost).
-- Brain card ignores isError; Today card hides energy failure.
-- Mounted screens keep old account data.
-- Recent week failing: older week's last day acts as latest (decided).
-- Unknown feedback category has blank title.
-- getAnomalies hides failures.
-- gymShapes.ts needs rename.
-- Earlier items: NOTES_phase4.md.
+- Malformed reply to a saved send allows a duplicate.
+- Chip send failing before its prompt save lands stays throttled (tiny window).
+- Unstored prompt: form throttle ends on unmount.
+- Carried over: mounted screens keep old account data; Brain card ignores isError; Today card hides energy failure; unknown feedback category has blank title; getAnomalies hides failures; gymShapes.ts rename; recent week failing uses older week's last day (decided); more in NOTES_phase4.md.
+- PHASE4_ROWS.md has no notes for rounds 774 to 785 fixes.
 
 NEXT
-Share isSaved and shape-check feedback sends; bug hunt rounds. Last round found a bug, so clean count is 0 of 10.
+Bug hunt rounds, starting with mounted screens keeping old account data. Clean count was 0 of 10.
