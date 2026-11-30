@@ -15057,3 +15057,6 @@
 - 2026-12-01 05:07 Chose the consent stack bug over the full Jest checkpoint: the checkpoint is due after the next clean bug hunt round, and this round is that bug hunt.
 - 2026-12-01 05:07 Consent copy is blocked on Isa, so the fix is logic only and any string change is parked as BLOCKED.
 - 2026-12-01 05:07 Jev ranked run at 91%; agreed, no reason to override.
+- 2026-12-01 05:10 Chose the checkpoint: the last report was flagged for a type check and Jest run that were not complete, and the loop note asks for exactly this (one follow-up for the flagged task, no file changes).
+- 2026-12-01 05:10 Round 839 consent fix is not reopened; its open spot (consent given on another screen) is queued after the checkpoint, so this round does not stack a second closing check on the same task.
+- 2026-12-01 05:10 Kept the notes under 600 words by merging repeated open items; no owner ruling was dropped.
