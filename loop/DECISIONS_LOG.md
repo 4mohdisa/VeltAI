@@ -15193,3 +15193,6 @@
 - 2026-12-01 05:55 Custom targets stay parked until Isa chooses server or device.
 - 2026-12-01 05:55 Units and language check is read only this round; any fix is parked.
 - 2026-12-01 05:55 Stale RecipesList note trimmed: 859 fixed the toast while the list is on screen; only a toast shown just before leaving remains.
+- 2026-12-01 05:56 Kept run over Jev's ask: the brief forbids ask, and the scheduled 870 full checkpoint is a mechanical check that needs no new question to Isa.
+- 2026-12-01 05:56 Units and custom targets storage stay on Blocked on Isa; the 869 recommendation is added to that line, not asked again.
+- 2026-12-01 05:56 869 header fix accepted: the store header now says units and language are memory only; no test pinned the old text, so no assertion changed.
