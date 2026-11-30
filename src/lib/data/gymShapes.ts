@@ -1,4 +1,4 @@
-// What the gym screens need of a gym answer. Its declared type is only a promise: a 2xx
+// What the gym and energy range screens need of an answer. Its declared type is only a promise: a 2xx
 // body of another shape (an array, a plain {}, a missing field) would crash them, or pass
 // for an empty result. Other fields are display only and may be absent.
 import type { GymPatterns } from '@/lib/api';
@@ -60,3 +60,17 @@ export const isGymPatternsShape = withFields({
 }) as (p: unknown) => p is GymPatterns;
 
 export const isPatterns = orNull(isGymPatternsShape);
+
+export const isEnergyWeek = withFields({
+  days: listOf(
+    withFields({
+      date: isText,
+      calories_in: isNumber,
+      calories_out_bmr: orNull(isNumber),
+      calories_out_exercise: isNumber,
+      calories_out_total: orNull(isNumber),
+      net_balance: orNull(isNumber),
+      target: orNull(isNumber),
+    }),
+  ),
+});

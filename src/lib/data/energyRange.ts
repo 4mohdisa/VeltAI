@@ -14,7 +14,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { dateLocale } from '@/lib/formatting';
 import i18n from '@/lib/i18n';
+import { isEnergyWeek } from './gymShapes';
 import { todayISO } from './mappers';
+import { readInSession } from './session';
 import type { EnergyBalance } from '@/lib/types';
 
 /** One calendar day in ms — clock arithmetic, not an animation duration. */
@@ -87,10 +89,24 @@ export type EnergyRange = {
   /** Up to 14 server days, oldest first. Short when the user is newer than that. */
   days: EnergyBalance[];
   loading: boolean;
-  /** Both windows failed, so `days` is the empty fallback, not a real "no data". */
+  /** A window failed and the other had no days, so `days` is the empty fallback, not a real "no data". */
   isError: boolean;
   refetch: () => void;
 };
+
+/** The days of both week windows. One failing still gives the other's real days; with none
+ *  to give, the failure is the answer, so it never passes for "no data". */
+async function readWindows(end: string): Promise<EnergyBalance[]> {
+  const readWeek = (to: string) => readInSession(api.energy.getWeek(to), isEnergyWeek);
+  const [recent, earlier] = await Promise.allSettled([readWeek(end), readWeek(shiftISO(end, -7))]);
+  const days = mergeDays(
+    earlier.status === 'fulfilled' ? earlier.value.days : undefined,
+    recent.status === 'fulfilled' ? recent.value.days : undefined,
+  );
+  const failed = [recent, earlier].find((w) => w.status === 'rejected');
+  if (days.length === 0 && failed) throw failed.reason;
+  return days;
+}
 
 /** 14 real days of energy balance up to `end`: its week plus the one before it. */
 export function useEnergyRange(end: string = todayISO()): EnergyRange {
@@ -104,14 +120,17 @@ export function useEnergyRange(end: string = todayISO()): EnergyRange {
 
   useEffect(() => {
     let active = true;
-    // allSettled: one window failing still shows the other's real days.
-    Promise.allSettled([api.energy.getWeek(end), api.energy.getWeek(shiftISO(end, -7))])
-      .then(([recent, earlier]) => {
+    // Guarded as a whole too: a window answered before its user left can wait on one answered after.
+    readInSession(readWindows(end), Array.isArray)
+      .then((range) => {
         if (!active) return;
-        const recentDays = recent.status === 'fulfilled' ? recent.value.days : undefined;
-        const olderDays = earlier.status === 'fulfilled' ? earlier.value.days : undefined;
-        setDays(mergeDays(olderDays, recentDays));
-        setIsError(recent.status === 'rejected' && earlier.status === 'rejected');
+        setDays(range);
+        setIsError(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setDays([]);
+        setIsError(true);
       })
       .finally(() => {
         if (active) setLoading(false);

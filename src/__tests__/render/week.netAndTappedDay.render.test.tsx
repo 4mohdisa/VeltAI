@@ -30,7 +30,7 @@ const day = (date: string, net: number | null): EnergyBalance => ({
   date,
   calories_in: 2000,
   calories_out_bmr: net == null ? null : 1500,
-  calories_out_exercise: net == null ? null : 300,
+  calories_out_exercise: 300,
   calories_out_total: net == null ? null : 2000 - net,
   net_balance: net,
   target: 2100,

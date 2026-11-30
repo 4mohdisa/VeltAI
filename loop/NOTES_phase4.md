@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 750)
+# Lume Loop Notes: Phase 4 (round 751)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, branch rule, report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Last full checkpoint: 746. Round 750 is a checkpoint covering 747 to 749. Next checkpoint: 760 or after a large change.
+Clean bug hunt rounds: 0 of 10. Last full checkpoint: 750 (tsc 0, Jest 420 suites, 3,346 tests). Next checkpoint: 760 or after a large change.
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -27,7 +27,7 @@ Clean bug hunt rounds: 0 of 10. Last full checkpoint: 746. Round 750 is a checkp
 ## Open work (row 31)
 1. Offline launch: waits for Clerk cache approval.
 2-4. DONE (736-745, 747, 748).
-5. Part 1 gym reads done (749). Part 2: energyRange.ts (reuse readInSession), energy.ts own useApi, then aiBrain. Leaving and feedback screens need shape checks.
+5. Part 1 gym reads done (749). Part 2 (round 751): energyRange.ts (reuse readInSession), then energy.ts own useApi, then aiBrain. Leaving and feedback screens need shape checks.
 6. Server 401 on a token Clerk accepts never ends session. Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
 7. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
 8. Analytics buffer overwritten after failed read.
@@ -73,5 +73,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 750: checkpoint (full tsc and full Jest, covers 747 to 749). Round 751: item 5 part 2 (energyRange, energy.ts, aiBrain). Then 6 to 13. Bug hunt starts after row 31 items are done.
+Round 751: item 5 part 2 (energyRange.ts with readInSession, tests). Round 752: energy.ts own useApi, then aiBrain. Then 6 to 13. Full checkpoint at 760. Bug hunt starts after row 31 items are done.
 Spotted, not fixed: late refresh re-reads once only; queued edit before food on screen costs one extra read; sheet opened before own edit can undo it; always-failing edit or delete retries silently; failed Keychain deletes ignored; analytics buffer overwritten after failed read (not rechecked); signed-out foreground schedules default reminders.
