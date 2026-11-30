@@ -15023,3 +15023,8 @@
 - 2026-12-01 04:57 Chose Insights shared brain read: it is the next step in notes, it is one screen, and it fixes a visible bug (copy under a card error).
 - 2026-12-01 04:57 Full Jest checkpoint is deferred until after the Insights and gym batch, as planned in notes; the focused test files are run now.
 - 2026-12-01 04:57 No new shared account-switch helper; no change to protected files.
+- 2026-12-01 04:59 Chose the full Jest checkpoint: the last report was flagged for tests not run, and this is the one allowed follow-up round for that task (override 6).
+- 2026-12-01 04:59 Kept the 8 step brief limit at 5 steps, one screen or component, per the loop rule in notes.
+- 2026-12-01 04:59 Jev suggested asking Isa. Ignored: the brief says never ask, so the run action is used.
+- 2026-12-01 04:59 Aiming at aiBrain.reads.test.ts teardown first because the handover names it as the likely cause of the worker exit warning. Not proven, so the step checks the full run before changing it.
+- 2026-12-01 04:59 Gym dedup and privacy.tsx toast move to the next rounds, as the notes already order them.
