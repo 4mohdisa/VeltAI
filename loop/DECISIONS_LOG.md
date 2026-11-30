@@ -14714,3 +14714,6 @@
 - 2026-12-01 03:09 Deferred the feedback screen to a later round to keep one screen per prompt.
 - 2026-12-01 03:09 Chose the leaving screen first because it is the next listed item and the handover says it lacks shape checks.
 - 2026-12-01 03:09 Round 760 stays a full checkpoint with no edits, as scheduled.
+- 2026-12-01 03:10 Chose the scheduled checkpoint: round 759 ran tsc and one changed test file but not full Jest, so this round covers the automatic flag for the leaving screen task.
+- 2026-12-01 03:10 This is the first closing check for the leaving screen task, so the one-follow-up flag rule is respected; the next round is an implementation round (feedback screen), not another check.
+- 2026-12-01 03:10 Full Jest and tsc are the gates the notes name for round 760; no feature edits this round.
