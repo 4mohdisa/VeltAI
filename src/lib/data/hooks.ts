@@ -197,32 +197,41 @@ function withLocalChanges(rows: FoodLog[]): FoodLog[] {
   return rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
 }
 
+/** Put what a read answers in the stores, unless its user has signed out by then. */
+async function storeInSession<T>(read: Promise<T>, store: (answer: T) => void): Promise<void> {
+  const startedIn = queueSession();
+  const answer = await read;
+  if (queueSession() === startedIn) store(answer);
+}
+
 // Module-level hydrators (stable identities for useHydration's deps).
 /** Fetch one day's food log and merge it over what the store already holds for
  *  that day. Defaults to the day the UI is showing. Note the endpoint takes ONE
  *  exact date and no range (backend/internal/food/handlers.go), so a day is the
- *  smallest unit we can ask for. An answer that comes after a sign-out is dropped. */
+ *  smallest unit we can ask for. */
 export async function hydrateFoodLog(date?: string): Promise<void> {
-  const startedIn = queueSession();
   const day = date ?? useFoodStore.getState().selectedDate;
   // Not only after the fetch, so a queued row shows when it fails (offline).
-  const [rows, queuedBefore] = await Promise.all([
+  const read = Promise.all([
     api.foodLogs.list({ date: day }),
     loadQueue().then(() => {
       showQueuedChanges();
       return showQueued(day);
     }),
   ]);
-  if (queueSession() !== startedIn) return;
-  const queued = new Set([...queuedBefore, ...showQueued(day)]);
-  const { byDate, setDayMeals } = useFoodStore.getState();
-  setDayMeals(day, mergeMeals(mealsFromLogs(withLocalChanges(rows)), byDate[day] ?? [], queued));
+  await storeInSession(read, ([rows, queuedBefore]) => {
+    const queued = new Set([...queuedBefore, ...showQueued(day)]);
+    const { byDate, setDayMeals } = useFoodStore.getState();
+    setDayMeals(day, mergeMeals(mealsFromLogs(withLocalChanges(rows)), byDate[day] ?? [], queued));
+  });
 }
-async function hydrateSavedFoods(): Promise<void> {
-  const rows = await api.savedFoods.list();
-  useFoodStore.setState((s) => ({
-    savedFoods: [...s.savedFoods.filter(keepAcrossHydration), ...rows.map(savedFoodFromApi)],
-  }));
+/** Exported so it can be tested directly, the same way hydrateFoodLog/hydrateGym are. */
+export async function hydrateSavedFoods(): Promise<void> {
+  await storeInSession(api.savedFoods.list(), (rows) =>
+    useFoodStore.setState((s) => ({
+      savedFoods: [...s.savedFoods.filter(keepAcrossHydration), ...rows.map(savedFoodFromApi)],
+    })),
+  );
 }
 /** Newest sessions the Gym store holds. Older history stays on the server; the
  *  month calendar and date-range views fetch their own windows. */
@@ -235,26 +244,25 @@ export async function hydrateGym(): Promise<void> {
   // Before the fetch, so a queued workout shows when it fails (offline).
   showQueuedGymSessions();
   const unsyncedBefore = unsyncedGymSessionCreates();
-  const [rows, streakRow] = await Promise.all([
-    api.gym.listSessions({ limit: GYM_SESSION_HYDRATE_LIMIT }),
-    api.gym.streak(),
-  ]);
-  // Unsynced when the fetch began or since: the answer may predate the write.
-  const dates = new Map([...unsyncedBefore, ...unsyncedGymSessionCreates()].map((c) => [c.rowId, c.body.date]));
-  const unsynced = useGymStore.getState().sessions.filter((x) => dates.has(x.id));
-  const today = todayISO();
-  // The queue also covers a workout whose create landed but not its exercises.
-  const unsyncedToday = unsynced.some((x) => dates.get(x.id) === today) || gymSessionQueuedFor(today);
-  const serverIds = new Set(rows.map((r) => r.id));
-  const streak = streakFromApi(streakRow);
-  useGymStore.setState({
-    sessions: [
-      ...unsynced
-        .filter((x) => !serverIds.has(x.id))
-        .map((x) => ({ ...x, date: formatRelativeDate(new Date(`${dates.get(x.id)}T00:00:00`)) })),
-      ...sessionsFromApi(rows),
-    ],
-    streak: unsyncedToday ? countToday(streak) : streak,
+  const read = Promise.all([api.gym.listSessions({ limit: GYM_SESSION_HYDRATE_LIMIT }), api.gym.streak()]);
+  await storeInSession(read, ([rows, streakRow]) => {
+    // Unsynced when the fetch began or since: the answer may predate the write.
+    const dates = new Map([...unsyncedBefore, ...unsyncedGymSessionCreates()].map((c) => [c.rowId, c.body.date]));
+    const unsynced = useGymStore.getState().sessions.filter((x) => dates.has(x.id));
+    const today = todayISO();
+    // The queue also covers a workout whose create landed but not its exercises.
+    const unsyncedToday = unsynced.some((x) => dates.get(x.id) === today) || gymSessionQueuedFor(today);
+    const serverIds = new Set(rows.map((r) => r.id));
+    const streak = streakFromApi(streakRow);
+    useGymStore.setState({
+      sessions: [
+        ...unsynced
+          .filter((x) => !serverIds.has(x.id))
+          .map((x) => ({ ...x, date: formatRelativeDate(new Date(`${dates.get(x.id)}T00:00:00`)) })),
+        ...sessionsFromApi(rows),
+      ],
+      streak: unsyncedToday ? countToday(streak) : streak,
+    });
   });
 }
 
@@ -558,12 +566,14 @@ export function useGym(): Async<GymData> {
  *  failure: it just leaves serverGoals null, same as any other row this app
  *  hasn't created yet. */
 export async function hydrateGoals(): Promise<void> {
-  const g = await api.goals.get().catch((e: unknown) => {
+  const read = api.goals.get().catch((e: unknown) => {
     if (e instanceof ApiError && e.status === 404) return null;
     throw e;
   });
-  useSettingsStore.getState().setServerGoals(g ? goalsFromApi(g) : null);
-  useUserStore.getState().setProfile(planFromGoals(g));
+  await storeInSession(read, (g) => {
+    useSettingsStore.getState().setServerGoals(g ? goalsFromApi(g) : null);
+    useUserStore.getState().setProfile(planFromGoals(g));
+  });
 }
 
 export function useGoals(): Async<MacroGoals> {
@@ -574,7 +584,9 @@ export function useGoals(): Async<MacroGoals> {
 /** Fetch the server's own entitlement record and store it. Throws on failure,
  *  for an action whose caller tells the user. */
 export async function refetchSubscription(): Promise<void> {
-  useSettingsStore.getState().setServerEntitlement(entitlementFromApi(await api.subscription.get()));
+  await storeInSession(api.subscription.get(), (sub) =>
+    useSettingsStore.getState().setServerEntitlement(entitlementFromApi(sub)),
+  );
 }
 
 /** The background read. On any failure (network, 5xx) this leaves
@@ -603,17 +615,19 @@ export async function hydrateProfile(): Promise<void> {
   // needed — the body metrics are what deriveGoals computes calorie and protein
   // targets from, and nothing wrote them into this store before, so every user
   // in a release build got the 1,200 kcal floor and 0 g protein.
-  const [p, onb] = await Promise.all([api.profile.get(), api.onboarding.get().catch(() => null)]);
-  // Goal and activity edits from Profile live on the goals row. Once
-  // hydrateGoals has landed it, the onboarding answers must not overwrite them.
-  const fromOnboarding = bodyFromOnboarding(onb);
-  const { goal: _goal, activityLevel: _activityLevel, ...metrics } = fromOnboarding;
-  const goalsLanded = useSettingsStore.getState().serverGoals !== null;
-  useUserStore.getState().setProfile({
-    name: p.display_name ?? '',
-    email: p.email ?? '',
-    avatarUri: p.avatar_url ?? undefined,
-    ...(goalsLanded ? metrics : fromOnboarding),
+  const read = Promise.all([api.profile.get(), api.onboarding.get().catch(() => null)]);
+  await storeInSession(read, ([p, onb]) => {
+    // Goal and activity edits from Profile live on the goals row. Once
+    // hydrateGoals has landed it, the onboarding answers must not overwrite them.
+    const fromOnboarding = bodyFromOnboarding(onb);
+    const { goal: _goal, activityLevel: _activityLevel, ...metrics } = fromOnboarding;
+    const goalsLanded = useSettingsStore.getState().serverGoals !== null;
+    useUserStore.getState().setProfile({
+      name: p.display_name ?? '',
+      email: p.email ?? '',
+      avatarUri: p.avatar_url ?? undefined,
+      ...(goalsLanded ? metrics : fromOnboarding),
+    });
   });
 }
 
@@ -653,8 +667,9 @@ export function planFromGoals(g: Goals | null): Partial<UserProfile> {
 /** Fetch the user's diet and cuisine into the user store (restrictions and
  *  cuisines), for Profile > Preferences. */
 export async function hydrateFoodPreferences(): Promise<void> {
-  const p = await api.onboarding.preferences.get();
-  useUserStore.getState().setProfile({ cuisines: p.cuisines, restrictions: p.dietary_requirements });
+  await storeInSession(api.onboarding.preferences.get(), (p) =>
+    useUserStore.getState().setProfile({ cuisines: p.cuisines, restrictions: p.dietary_requirements }),
+  );
 }
 
 export function useFoodPreferences(): Async<{ cuisines: string[]; dietary: string[] }> {

@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 712)
+# Lume Loop Notes: Phase 4 (round 713)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, name the branch.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 711 done: queue fault property test (300 seeds x 30 steps, 4,000 seeds checked). Fixed: queued edit lost when replay landed and follow up PATCH met 429 or 5xx (mutations.ts). Full Jest 407 suites, 2,876 tests green.
-Round 712 (now): hydrateFoodLog session check.
+Round 712 done: hydrateFoodLog drops a read answered after sign out or account change (foodLogSignOut.test.ts, 6 tests). Full Jest 408 suites, 2,882 tests green.
+Round 713 (now): same session check on hydrateGym, hydrateSavedFoods, hydrateFoodPreferences, plus a look at goals, subscription and profile reads. Tests in signOutReads.test.ts.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -27,7 +27,7 @@ Round 712 (now): hydrateFoodLog session check.
 
 ## Open work (row 31)
 1. Bug hunt, one method per round (property tests, Maestro, diff review, verify, read code). Exit: 10 clean rounds in a row, all gates green.
-2. Round 712 (now): hydrateFoodLog session check (a read answered after sign out can show the previous account's food).
+2. Round 713 (now): session check on the other shared store reads in hooks.ts.
 3. Next: edit saved but answer lost, then next edit gets 409 against itself. Needs a stored record of each try sent. Design first, then a round.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
@@ -61,6 +61,8 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 709: writes keep under the starting account on 5xx, timeout, lost connection or 401; 4xx not kept; another account's write dropped.
 - Round 710: scan confirm 401 queued via queueMealCreate and runOrQueue; API client stops a re-send when the account changed.
 - Round 711: a queued edit stays queued when its follow up PATCH meets 429 or 5xx.
+- Round 712: a food log read answered after sign out or account change is dropped (queueSession check).
+- Round 713: same check on the other shared store reads, one shared helper. Chosen over edit-then-409 design because it is a cross account leak and small.
 - Jev suggested stop at rounds 630, 641, 687, 704. Not stopped: exit rule not met.
 - Scan-then-sign-out stays blocked.
 - Prompts capped at 5 numbered steps after loop rejection.
@@ -69,4 +71,4 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --ci. Full Jest after shared changes; narrow runs miss failures. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. New food id per test where saves are remembered. Timezone env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Never print env values.
 
 ## Next
-Round 712: hydrateFoodLog session check. Then round 713 on: edit-then-409 design (stored record of each try). Bug hunt methods continue (Maestro, diff review, verify, read code).
+Round 713: session check on other reads. Then round 714: edit-then-409 design (stored record of each try). Bug hunt methods continue (Maestro, diff review, verify, read code).

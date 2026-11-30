@@ -14490,3 +14490,6 @@
 - 2026-12-01 01:20 Full Jest run required after the shared hook change, per the gotcha that narrow runs miss failures.
 - 2026-12-01 01:20 No simulator this round: simulator flows run only in row 23 and the soak rows (override 7).
 - 2026-12-01 01:20 Round 711 result recorded as fixed: edit queued with an add or scan confirm stays queued when its follow up PATCH meets 429 or 5xx.
+- 2026-12-01 01:22 Chose the session check on the other shared-store reads over the edit-then-409 design: a late read can show another person's workouts, saved foods and diet, it is small and testable, and the design round stays next.
+- 2026-12-01 01:22 Reuse queueSession and one shared helper; no change to the API client, which has no refusal check for responses.
+- 2026-12-01 01:22 Round 712 result accepted: hydrateFoodLog check passed tsc and full Jest (408 suites, 2,882 tests).
