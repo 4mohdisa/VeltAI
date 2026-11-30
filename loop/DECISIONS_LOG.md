@@ -14449,3 +14449,11 @@
 - 2026-12-01 00:49 Rewrote the prompt to 5 numbered steps to meet the loop limit; the checkpoint content is unchanged.
 - 2026-12-01 00:49 Left the same account save fix for round 705 so this round stays a clean checkpoint.
 - 2026-12-01 00:49 Jev suggested run (68%); the choice matches it.
+- 2026-12-01 00:50 Isa's decision on unsent saves applied to deliberate sign out too, because the rule is 'clear only for a different account'. Reason: one rule for both paths, and no silent loss on sign out.
+- 2026-12-01 00:50 Queue entries get an account id. Legacy entries without one are dropped on purge. Reason: Phase 4 has no released users, and an unowned entry could otherwise reach the next account.
+- 2026-12-01 00:50 Jev suggested ask at 56%; not followed. Isa's decision already answers the question, so the loop runs the task.
+- 2026-12-01 00:50 Round 705 runs the full Jest suite once because the change touches shared queue code.
+- 2026-12-01 00:50 Rewrote the rejected prompt to 5 numbered steps and added the loop/phase4 branch rule, as the loop note requires.
+- 2026-12-01 00:50 Kept round 705 on the same account save fix, as Isa's decision on unsent saves requires.
+- 2026-12-01 00:50 Told Claude Code not to run lint or grep closing checks, to respect the two-closing-checks rule.
+- 2026-12-01 00:50 Legacy queue entries without an account id are dropped, as decided in round 705.

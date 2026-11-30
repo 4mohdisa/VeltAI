@@ -1,9 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 704)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. One follow-up round per flagged task. Never two closing checks in a row for the same task. Prompts have at most 5 numbered steps.
+# Lume Loop Notes: Phase 4 (round 705)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. One follow-up round per flagged task. Never two closing checks in a row for the same task. Prompts have at most 5 numbered steps and name the branch.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Round 703: queue property tests written and passing (400 seeds, 3 extra seeds at 3,000 sequences). Round 704 (now): full tsc and Jest checkpoint, not yet run.
+Round 704: full tsc 0 errors, full Jest 402 suites, 2,779 tests green.
+Round 705 (now): step 1 of the same account unsent save fix (prompt rewritten after rejection). Result pending.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite approved and set locally. Needs one live scan by Isa.
@@ -20,13 +21,12 @@ Round 703: queue property tests written and passing (400 seeds, 3 extra seeds at
 
 ## Decisions from Isa
 - Scan model APPROVED (gemini-3.5-flash-lite for photo, pipeline and label scans).
-- Unsent saves after expired session: keep and send after sign in; clear only for a different account.
+- Unsent saves after expired session: keep and send after sign in; clear only for a different account. Applied to deliberate sign out too.
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31, in order)
-1. Round 704: full tsc and Jest checkpoint.
-2. Round 705: fix the sign out and expired session path so unsent saves for the same account are kept (queue.ts 401 path, purgeExpiredSession). Update resetRegistry.test.ts to the Isa decision. Add a property test for it.
-3. Then bug hunt rounds until the exit rule is met (10 clean rounds in a row), one method per round.
+1. Round 705: same account unsent saves kept on expired session and sign out. Queue entries get an account id; legacy entries dropped. Update resetRegistry.test.ts, sign out cases in foodOfflineEdit and foodOfflineDelete tests, queueProperties sign out step. Add property test.
+2. Then bug hunt rounds until the exit rule is met (10 clean rounds in a row), one method per round.
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
 - Queue and sync: add counted twice until replay; add during week load can go missing; pipeline timeout where server took the scan; late direct scan failure after sign out shows paywall to next account; refresh no replay; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; queued create replayed after another device edit; scan confirm no version check; server 4xx on confirm drops unsent changes; meal reminders ignore queued changes; gym and recipes no version check; label scan drops fibre and treats ml as g; in-flight POST after delete. Not covered by queue property test: 401, 404, 409, 5xx, app restarts, gym sequences, overlapping in flight steps.
@@ -61,13 +61,13 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Queued adds, confirms, edits and deletes counted via shared queuedCreates helper and withLocalChanges. Weekly macros exclude scans under review.
 - Direct scan removal sends no save or discard; poller stops at sign out; discards excluded from confidence mean.
 - React Compiler on in Jest for app source only (scripts/jest-transform.js); tests not compiled.
-- Rounds 630, 641, 687: Jev suggested stop. Not stopped: exit rule not met.
 - Hooks take an optional end day because the compiler keeps the first render's default. useToday not re-read mid workout.
-- Round 703: queue property tests use a seeded generator, no new dependency. Sign out drops unsent changes today; Isa decision overrides this (see Open work 2).
+- Rounds 630, 641, 687, 704: Jev suggested stop or checkpoint. Not stopped: exit rule not met.
 - Scan-then-sign-out stays blocked.
+- Round 705: queue entries carry an account id; legacy entries without one are dropped on purge (no released users).
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A catch can hide errors in a mutation check. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide).
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A catch can hide errors in a mutation check. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Mutations file: src/lib/data/mutations.ts.
 
 ## Next
-Round 704: full tsc and Jest checkpoint. Round 705: same-account unsent save fix (Open work 2). Then bug hunt rounds.
+Round 705 step 1 result: check the reproduction test. Then steps 2 to 4 of the same fix. Then bug hunt rounds (exit rule: 10 clean rounds).

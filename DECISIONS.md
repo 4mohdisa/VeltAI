@@ -15,7 +15,7 @@ in git — this file is not a changelog.
 - 401 handling: exactly ONE forced refresh (`getToken({skipCache:true})`) → retry → only then `UNAUTHORIZED` → `expired` → sign-out if the refresh fails.
 - `SIGN_OUT` arriving in the `deleted` state is swallowed: the deletion purge ends the Clerk session, which echoes back as a sign-out, and must not bounce the user off onboarding.
 - Email auth is **email-code (OTP)**, not passwords — fewer screens, no reset flow, doubles as verification.
-- Machine-initiated sign-outs also end the Clerk session via `signOutSeam`; `resetAllStores()` purges every zustand store, the offline queue, the analytics buffer and the AI-consent key.
+- Machine-initiated sign-outs also end the Clerk session via `signOutSeam`; `resetAllStores()` purges every zustand store, the analytics buffer and the AI-consent key. Unsent writes in the offline queue wait for the same account (see Unsent saves, round 705); a deleted account's go.
 - Dev/release posture (`isDevBuild()` in `src/lib/env.ts`): no Clerk key in a DEV build → local dev auth mode, fully navigable; no key in a RELEASE build → hard configuration-error screen, never a silent authenticated session.
 
 ## Billing
@@ -1223,3 +1223,14 @@ No code changed for this decision.
 
 - A gym store row's `date` is display text. `day`, the local calendar day, decides whether it is today's, compared with `todayISO()`. The dev seed rows have no `day`, so none of them counts as today's.
 - Three assertions that pinned the "Today" label now pin `day`: `stores.test.ts` (one row for today after a log; it also no longer expects the seed's "Today" row to be replaced), `data/gymLoggedTodayMidnight.test.ts` (the second workout of the new day) and the `todayRows` helper in `data/sessionRowIdReuse.test.ts`.
+
+## Unsent saves outlive the session (Row 31, round 705)
+
+- Isa's decision: an unsent save survives an expired session and a deliberate sign-out, for the same account only. Every queued write carries the Clerk user id that queued it. Only the signed in user's writes are shown, counted or sent. Another account's sign-in removes the rest from the device.
+- A write with no account id is dropped at sign-out and at sign-in. Local dev mode has no Clerk user, so its writes have none and sign-out still drops them.
+- Deleting the account removes its unsent writes (`accountDeleted`), because there is nobody left to send them to.
+- `ClerkBridge` is the only caller of `setQueueAccount`, so the queue's account is always Clerk's. It also flushes there; the launch flush can run before Clerk has loaded.
+- Changed assertions:
+  - `resetRegistry.test.ts`: the sign-out test keeps its assertion that the queue is empty, now for a write with no account id. The new tests expect an owned write to be hidden at sign-out, back for the same account and gone for another.
+  - `data/foodOfflineEdit.test.ts` and `data/foodOfflineDelete.test.ts`: "sign-out clears it" expected nothing to be sent afterwards. Now nothing is sent while signed out, the same account sends it once, and another account never does. For the delete, a refresh shows both foods to another account, and keeps the food hidden for the same one.
+  - `queueProperties.test.ts`: sign-out no longer empties the model's queue. The pending count is 0 while signed out, sign-in as another account empties it, and a request sent by an account that did not queue it fails the test.

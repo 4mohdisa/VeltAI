@@ -31,7 +31,7 @@ export type AuthEffect =
   | 'refreshToken' //       attempt a silent token refresh
   | 'retryFailedRequest' // after a 401→refresh success, replay the failed call
   | 'revalidateSession' //  silent validity check (foreground / cold start)
-  | 'purgeAllState' //      clear every store + secure-store + offline queue
+  | 'purgeAllState' //      clear every store + secure-store (unsent writes wait for the same account)
   | 'purgeExpiredSession' // the same, but keep the in-progress onboarding answers
   | 'toast:sessionExpired';
 

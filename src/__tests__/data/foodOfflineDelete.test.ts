@@ -9,7 +9,7 @@ import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
 import en from '@/lib/i18n/locales/en.json';
-import { __resetForTests, __resetMemoryForTests, flush, pendingCount } from '@/lib/offline/queue';
+import { __resetForTests, __resetMemoryForTests, flush, pendingCount, setQueueAccount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, PAST_DEADLINE_MS, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -187,14 +187,34 @@ test('it replaces an edit of the same food still queued', async () => {
   expect(toast()).toBeNull();
 });
 
-test('sign-out clears it', async () => {
-  await deleteOffline();
-  await resetAllStores();
-  await replay();
-  expect(pendingCount()).toBe(0);
-  expect(server.deletes).toEqual([]);
-  await refresh();
-  expect(shown()).toEqual(['Oats', 'Rice']);
+describe('after a sign-out', () => {
+  beforeEach(async () => {
+    await setQueueAccount('user-a');
+    await deleteOffline();
+    await resetAllStores();
+    await setQueueAccount(null);
+  });
+
+  test('it waits, unsent, and is hidden and sent once when the same account is back', async () => {
+    await replay();
+    expect(pendingCount()).toBe(0);
+    expect(server.deletes).toEqual([]);
+    await setQueueAccount('user-a');
+    await refresh();
+    expect(shown()).toEqual(['Rice']);
+    await replay();
+    await replay();
+    expect(server.deletes).toEqual([OATS]);
+  });
+
+  test('another account never sends it', async () => {
+    await setQueueAccount('user-b');
+    await replay();
+    expect(pendingCount()).toBe(0);
+    expect(server.deletes).toEqual([]);
+    await refresh();
+    expect(shown()).toEqual(['Oats', 'Rice']);
+  });
 });
 
 test('a delete still on the wire at sign-out is not queued for the next account', async () => {

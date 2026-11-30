@@ -19,9 +19,10 @@ API (`backend/`) and the marketing site (`web/`). The database schema is in
   worth retrying is kept in secure storage and replayed when the app starts or
   comes to the foreground, under one idempotency key, so a replay cannot store
   it twice. A gym workout's key is its local row id. A food log's key is
-  generated when it is saved and carried by its row. Sign-out empties the queue
-  (`src/lib/auth/resetRegistry.ts`), and a write on the wire at sign-out is never
-  queued. Edits to a food already on the server are not queued.
+  generated when it is saved and carried by its row. Each write carries the Clerk
+  user id that queued it (`setQueueAccount`). After a sign-out or an expired session
+  it waits for that user; another user's sign-in removes it. A first try on the wire
+  at sign-out is never queued. Edits to a food already on the server are not queued.
 - **Food log versions.** Each server row carries a `version`. An edit sends the
   version it was made on; a 409 keeps the edit on screen over the refetched row.
 - **Sign in.** Clerk. With no publishable key the app runs in a local dev mode

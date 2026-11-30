@@ -10,6 +10,7 @@
 //   5. ties RevenueCat identity to the Clerk user id (logIn / logOut)
 //   6. re-registers the push token once per signed-in session, after Clerk has
 //      loaded, so the POST carries a session and never meets a 401 at launch
+//   7. tells the offline queue whose writes it may send, and sends them at sign-in
 // Clerk is the source of truth for identity; the machine derives app state.
 import { useEffect, useRef } from 'react';
 import { useAuth } from '@clerk/clerk-expo';
@@ -17,6 +18,7 @@ import { useAuth } from '@clerk/clerk-expo';
 import { setAuthTokenProvider, setTokenRefreshHandler, setUnauthorizedHandler } from '@/lib/api';
 import { onAuthUserChanged } from '@/lib/billing/purchases';
 import { restorePushToken } from '@/lib/notifications/pushToken';
+import { flush, setQueueAccount } from '@/lib/offline/queue';
 import { useAppState, configureAuthRuntime } from './appState';
 import { consumeAppSignOut, registerSignOutExecutor } from './signOutSeam';
 
@@ -56,6 +58,7 @@ export function ClerkBridge(): null {
     if (isSignedIn) {
       consumeAppSignOut(); // a flag left by an earlier sign-out no longer applies
       void onAuthUserChanged(userId ?? null);
+      void setQueueAccount(userId ?? null).then(flush);
       if (userId && pushTokenFor.current !== userId) {
         pushTokenFor.current = userId;
         void restorePushToken();
@@ -64,6 +67,7 @@ export function ClerkBridge(): null {
     }
     pushTokenFor.current = null;
     void onAuthUserChanged(null);
+    void setQueueAccount(null);
     if (was === true && !consumeAppSignOut()) dispatch({ type: 'SESSION_ENDED' });
   }, [isLoaded, isSignedIn, userId, dispatch]);
 

@@ -1,5 +1,5 @@
 // Sign-out purge — asserts NO store retains user data after resetAllStores()
-// (Phase 13 C4), including the persisted offline queue.
+// (Phase 13 C4). Unsent writes wait in the offline queue for the same account only.
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { useGymStore } from '@/lib/data/gymStore';
@@ -7,7 +7,7 @@ import { useUserStore } from '@/lib/data/userStore';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { useFeatureUse } from '@/lib/feedback/featureUse';
-import { enqueue, loadQueue, pendingCount } from '@/lib/offline/queue';
+import { __resetForTests, __resetMemoryForTests, enqueue, loadQueue, pendingCount, queuedWrites, setQueueAccount } from '@/lib/offline/queue';
 import { track, pendingCount as analyticsPending, initAnalytics } from '@/lib/analytics';
 import { getItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import * as Notifications from 'expo-notifications';
@@ -17,7 +17,9 @@ const reminder = (identifier: string) =>
   Notifications.scheduleNotificationAsync({ identifier, content: {}, trigger: null });
 const scheduledIds = async () => (await Notifications.getAllScheduledNotificationsAsync()).map((r) => r.identifier);
 
-test('sign-out clears every store, the offline queue, and persisted keys', async () => {
+beforeEach(() => __resetForTests());
+
+test('sign-out clears every store, the unsent writes of nobody, and persisted keys', async () => {
   // Dirty every store with user data.
   useFoodStore.getState().logMeal('Lunch', { name: 'Secret meal', quantityG: 100, calories: 500, protein: 1, carbs: 1, fat: 1 }, 'manual');
   useGymStore.getState().logGymSession({ durationMin: 45 });
@@ -44,7 +46,7 @@ test('sign-out clears every store, the offline queue, and persisted keys', async
   expect(useOnboardingStore.getState().age).toBeNull();
   // The logged meal's feature use is forgotten too.
   expect(useFeatureUse.getState().last).toBeNull();
-  // Offline queue drained (in-memory + persisted).
+  // Queued with no account id: dropped (in-memory + persisted).
   expect(pendingCount()).toBe(0);
   await loadQueue();
   expect(pendingCount()).toBe(0);
@@ -110,4 +112,41 @@ test('a failure clearing reminders does not stop the rest of sign-out', async ()
   expect(read).toHaveBeenCalled();
   expect(await getItem(STORAGE_KEYS.notificationDayKey)).toBeNull();
   read.mockRestore();
+});
+
+describe.each([
+  ['an expired session', { keepOnboarding: true }],
+  ['a sign-out', {}],
+])('an unsent food save after %s', (_name, purge) => {
+  beforeEach(async () => {
+    await setQueueAccount('user-a');
+    await enqueue('/api/food/logs', { food_name: 'Queued' });
+    await resetAllStores(purge);
+    await setQueueAccount(null);
+    __resetMemoryForTests();
+    await loadQueue();
+  });
+
+  test('is not shown to anyone until the same account signs in again', async () => {
+    expect([pendingCount(), queuedWrites('/api/food/logs')]).toEqual([0, []]);
+    await setQueueAccount('user-a');
+    expect(queuedWrites('/api/food/logs').map((m) => m.body)).toEqual([{ food_name: 'Queued' }]);
+  });
+
+  test('is removed from the device when another account signs in', async () => {
+    await setQueueAccount('user-b');
+    expect(pendingCount()).toBe(0);
+    expect(await getItem('lume.offline.queue')).toBe('[]');
+    await setQueueAccount(null);
+    await setQueueAccount('user-a');
+    expect(pendingCount()).toBe(0);
+  });
+});
+
+test('a deleted account leaves no unsent write on the device', async () => {
+  await setQueueAccount('user-a');
+  await enqueue('/api/food/logs', { food_name: 'Queued' });
+  await resetAllStores({ accountDeleted: true });
+  expect(pendingCount()).toBe(0);
+  expect(await getItem('lume.offline.queue')).toBe('[]');
 });

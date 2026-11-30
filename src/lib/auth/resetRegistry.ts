@@ -1,6 +1,7 @@
 // Sign-out purge — one function that clears EVERY piece of client state: all
-// zustand stores, persisted secure-store keys, and the offline queue. The auth
-// machine's `purgeAllState` effect calls this; tests assert nothing survives.
+// zustand stores and persisted secure-store keys. Only unsent writes in the offline
+// queue are kept, for the same account's next sign-in. The auth machine's purge
+// effects call this; tests assert nothing else survives.
 import { useFoodStore } from '@/lib/data/foodStore';
 import { resetScans } from '@/lib/data/scan';
 import { useGymStore } from '@/lib/data/gymStore';
@@ -12,7 +13,7 @@ import { useFeatureUse } from '@/lib/feedback/featureUse';
 import { deleteItem, setHasCompletedOnboarding, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import { resetAnalytics } from '@/lib/analytics';
 import { AI_CONSENT_KEY, __resetAiConsentCache } from '@/lib/ai/consent';
-import { __resetForTests as resetOfflineQueue } from '@/lib/offline/queue';
+import { clearQueue, closeQueueSession } from '@/lib/offline/queue';
 import { clearReminders } from '@/lib/notifications/device';
 import { removePushToken } from '@/lib/notifications/pushToken';
 
@@ -29,7 +30,6 @@ import { removePushToken } from '@/lib/notifications/pushToken';
 const ONBOARDING_KEY = 'lume.onboarding';
 const SECURE_KEYS = [
   ONBOARDING_KEY,
-  'lume.offline.queue',
   'forkPromptDismissed',
   'labelPromptDismissed',
   AI_CONSENT_KEY,
@@ -38,10 +38,13 @@ const SECURE_KEYS = [
   STORAGE_KEYS.notificationDayKey,
 ];
 
-/** Clear every store, persisted key, and the offline queue. Never throws.
+type Purge = { keepOnboarding?: boolean; accountDeleted?: boolean };
+
+/** Clear every store and persisted key. Never throws.
  *  keepOnboarding (an expired session, not a sign-out) leaves the in-progress
- *  onboarding answers and saved step, which exist only on this device. */
-export async function resetAllStores({ keepOnboarding = false }: { keepOnboarding?: boolean } = {}): Promise<void> {
+ *  onboarding answers and saved step, which exist only on this device.
+ *  accountDeleted drops the unsent writes too: there is no account to send them to. */
+export async function resetAllStores({ keepOnboarding = false, accountDeleted = false }: Purge = {}): Promise<void> {
   // Started first, while the session can still sign the request, and not
   // awaited: removing the push token never holds up the rest of sign-out.
   void removePushToken();
@@ -59,7 +62,7 @@ export async function resetAllStores({ keepOnboarding = false }: { keepOnboardin
   useFeatureUse.getState().reset();
 
   // Offline queue (in-memory + persisted).
-  await resetOfflineQueue().catch(() => {});
+  await (accountDeleted ? clearQueue() : closeQueueSession()).catch(() => {});
 
   // Analytics buffer (in-memory + persisted) — unsent events must never be
   // attributed to the next account on this device.

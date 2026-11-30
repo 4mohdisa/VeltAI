@@ -101,7 +101,7 @@ export default function ProfileScreen() {
     }
   };
 
-  // SIGN_OUT → machine purges every store + offline queue, ends the Clerk
+  // SIGN_OUT → machine purges every store (unsent writes wait), ends the Clerk
   // session (signOutSeam), RevenueCat identity resets via the bridge.
   const confirmSignOut = () => {
     Alert.alert(t('profile.signOutTitle'), t('profile.signOutMessage'), [

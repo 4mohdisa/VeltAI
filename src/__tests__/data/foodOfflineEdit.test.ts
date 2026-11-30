@@ -9,7 +9,7 @@ import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import en from '@/lib/i18n/locales/en.json';
-import { __resetForTests, __resetMemoryForTests, flush, pendingCount, queuedWrites } from '@/lib/offline/queue';
+import { __resetForTests, __resetMemoryForTests, flush, pendingCount, queuedWrites, setQueueAccount } from '@/lib/offline/queue';
 import { answerOnce, installFoodServer, PAST_DEADLINE_MS, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -270,12 +270,30 @@ test('it is replayed after a restart before any log is read', async () => {
   expect(server.rows[0]).toMatchObject({ calories: 300 });
 });
 
-test('sign-out clears it', async () => {
-  await editOffline();
-  await resetAllStores();
-  await replay();
-  expect([pendingCount(), held()]).toEqual([0, undefined]);
-  expect(server.patches).toEqual([]);
+describe('after a sign-out', () => {
+  beforeEach(async () => {
+    await setQueueAccount('user-a');
+    await editOffline();
+    await resetAllStores();
+    await setQueueAccount(null);
+  });
+
+  test('it waits, unsent, and is sent once when the same account is back', async () => {
+    await replay();
+    expect([pendingCount(), held()]).toEqual([0, undefined]);
+    expect(server.patches).toEqual([]);
+    await setQueueAccount('user-a');
+    await replay();
+    await replay();
+    expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+  });
+
+  test('another account never sends it', async () => {
+    await setQueueAccount('user-b');
+    await replay();
+    expect([pendingCount(), held()]).toEqual([0, undefined]);
+    expect(server.patches).toEqual([]);
+  });
 });
 
 test('an edit still on the wire at sign-out is not queued for the next account', async () => {

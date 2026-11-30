@@ -80,7 +80,7 @@ export function AppStateProvider({ children }: { children: ReactNode }): JSX.Ele
         case 'purgeAllState':
           // Clear local state AND end the provider session (a machine-initiated
           // sign-out, e.g. refresh failure, must not leave a live Clerk session).
-          void resetAllStores();
+          void resetAllStores({ accountDeleted: snap.state === 'deleted' });
           void executeSignOut();
           break;
         case 'purgeExpiredSession':

@@ -2,14 +2,15 @@
 // replays, sign outs and sign ins, checked after every step against a model of what the
 // queue should hold. Real queue, mutations, store and API client; fetch is mocked
 // (foodServerMock.ts), secure-store is the in-memory jest mock. Each step settles
-// before the next one starts, and a lost answer is not covered.
-import type { FoodLog, FoodLogInput } from '@/lib/api';
+// before the next one starts, and a lost answer is not covered. The last test holds
+// answers back instead, so a user can leave while a write is on the wire.
+import { setAuthTokenProvider, type FoodLog, type FoodLogInput } from '@/lib/api';
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
-import { __resetForTests, flush, pendingCount } from '@/lib/offline/queue';
+import { __resetForTests, enqueue, flush, pendingCount, setQueueAccount } from '@/lib/offline/queue';
 import { installFoodServer, type FoodServer } from './render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -37,6 +38,7 @@ type Changes = Partial<Record<'create' | 'delete' | (typeof FIELDS)[number], num
 
 type Food = {
   name: string;
+  account: Account;
   isScan: boolean;
   created: number;
   /** The id the screen holds. */
@@ -140,7 +142,7 @@ class Sequence {
 
   check(at: string): void {
     expect({ at, problems: this.problems }).toEqual({ at, problems: [] });
-    expect({ at, pending: pendingCount() }).toEqual({ at, pending: this.queue.length });
+    expect({ at, pending: pendingCount() }).toEqual({ at, pending: this.account ? this.queue.length : 0 });
   }
 
   private async answerWrite(url: string, init: RequestInit, serve: () => Promise<unknown>): Promise<unknown> {
@@ -169,6 +171,7 @@ class Sequence {
   private recordSend(food: Food, changes: Changes, answer: Answer): void {
     const parts = Object.keys(changes) as (keyof Changes)[];
     const numbers = Object.values(changes);
+    if (food.account !== this.account) this.problems.push(`${food.name} of ${food.account} was sent by ${this.account}`);
     for (const part of parts) {
       const sent = `${food.name} ${part} ${changes[part]}`;
       if (this.landed.has(sent)) this.problems.push(`${sent} was sent again after a success`);
@@ -195,7 +198,8 @@ class Sequence {
   private async create(isScan: boolean, answer: Answer): Promise<void> {
     const created = ++this.lastChange;
     const name = `Food ${created}`;
-    const food: Food = { name, isScan, created, id: '', shown: answer !== 'refused', unsent: { create: created }, lastLanded: 0 };
+    const account = this.account ?? 'a';
+    const food: Food = { name, account, isScan, created, id: '', shown: answer !== 'refused', unsent: { create: created }, lastLanded: 0 };
     this.foods.push(food);
     const item = { name, quantityG: 100, calories: created, protein: created, carbs: 0, fat: 0 };
     if (isScan) {
@@ -237,7 +241,8 @@ class Sequence {
 
   /** Each food's write gets its own answer. Two flushes at once share one run. */
   private async replay(): Promise<void> {
-    const answers = new Map(this.queue.map((f) => [f, this.pick(ANSWERS)]));
+    const sendable = this.account ? this.queue : [];
+    const answers = new Map(sendable.map((f) => [f, this.pick(ANSWERS)]));
     this.answerFor = (food) => answers.get(food) ?? 'success';
     await Promise.all([flush(), flush()]);
     await settle();
@@ -251,23 +256,28 @@ class Sequence {
     }
   }
 
-  /** The app drops every unsent change, so none may be sent afterwards. */
+  /** The unsent changes wait, off screen, for the same account. */
   private async signOut(): Promise<void> {
     if (this.account) this.savedRows[this.account] = this.server.rows;
     this.account = null;
     this.server.rows = [];
-    this.queue = [];
-    for (const food of this.foods) Object.assign(food, { queued: undefined, unsent: {}, shown: false });
+    for (const food of this.foods) food.shown = false;
     await resetAllStores();
+    await setQueueAccount(null);
     await settle();
   }
 
   private async signIn(account: Account): Promise<void> {
     this.account = account;
     this.server.rows = this.savedRows[account];
+    for (const food of this.queue.filter((f) => f.account !== account)) {
+      this.dequeue(food);
+      food.unsent = {};
+    }
+    await setQueueAccount(account);
     await hydrateFoodLog(DAY);
-    for (const { id } of this.server.rows) {
-      const food = this.foods.find((f) => f.serverId === id);
+    for (const { id, name } of useFoodStore.getState().byDate[DAY].flatMap((m) => m.items)) {
+      const food = this.foods.find((f) => f.name === name);
       if (food) Object.assign(food, { id, shown: true });
     }
   }
@@ -277,6 +287,7 @@ test(`${SEQUENCES} random sequences keep the queue's invariants (seed ${SEED})`,
   for (let index = 0; index < SEQUENCES; index++) {
     await __resetForTests();
     useFoodStore.getState().reset();
+    await setQueueAccount('a');
     const sequence = new Sequence(pickFrom(SEED + index));
     for (let step = 0; step < STEPS; step++) {
       const ran = await sequence.step();
@@ -284,3 +295,103 @@ test(`${SEQUENCES} random sequences keep the queue's invariants (seed ${SEED})`,
     }
   }
 }, 60_000);
+
+/** One device on which people leave and come back while requests are on the wire. */
+class Visits {
+  private account: Account | null = null;
+  private lastEntry = 0;
+  private readonly owners = new Map<string, Account>();
+  private readonly landed: string[] = [];
+  /** The entries that must still be sent, by the account they wait for. */
+  private waiting: string[] = [];
+  private onWire: ((success: boolean) => void)[] = [];
+  private problems: string[] = [];
+
+  constructor(private readonly pick: Pick) {
+    setAuthTokenProvider(async () => this.account);
+    (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(
+      (_url: string, init: RequestInit) => new Promise((resolve, reject) => this.hold(new Headers(init.headers), resolve, reject)),
+    );
+  }
+
+  async step(): Promise<string> {
+    const op = this.pick(this.account ? (['queue', 'queue', 'flush', 'answer', 'expire', 'signOut'] as const) : (['flush', 'answer', 'signIn'] as const));
+    if (op === 'queue' && this.account) await this.queue(this.account);
+    if (op === 'flush') void flush();
+    if (op === 'answer') this.onWire.shift()?.(this.pick([true, false]));
+    if (op === 'expire') await this.leave({ keepOnboarding: true });
+    if (op === 'signOut') await this.leave({});
+    if (op === 'signIn') await this.signIn(this.pick(ACCOUNTS));
+    await settle();
+    return op;
+  }
+
+  check(at: string): void {
+    expect({ at, problems: this.problems }).toEqual({ at, problems: [] });
+  }
+
+  /** Answer everything: what still waits for the last account lands, and only once. */
+  async finish(at: string): Promise<void> {
+    const account = this.account ?? this.pick(ACCOUNTS);
+    if (!this.account) await this.signIn(account);
+    const due = this.waiting;
+    for (let round = 0; round < 2; round++) {
+      void flush();
+      await settle();
+      while (this.onWire.length > 0) {
+        this.onWire.shift()?.(true);
+        await settle();
+      }
+    }
+    this.check(at);
+    const missing = due.filter((key) => !this.landed.includes(key));
+    expect({ at, missing, pending: pendingCount() }).toEqual({ at, missing: [], pending: 0 });
+  }
+
+  private hold(headers: Headers, resolve: (res: unknown) => void, reject: (e: Error) => void): void {
+    const key = String(headers.get('Idempotency-Key'));
+    const sender = headers.get('Authorization');
+    const owner = this.owners.get(key);
+    if (sender !== `Bearer ${owner}`) this.problems.push(`${key} of ${owner} was sent as ${sender}`);
+    if (this.landed.includes(key)) this.problems.push(`${key} was sent again after a success`);
+    this.onWire.push((success) => {
+      if (!success) return reject(new TypeError('Network request failed'));
+      this.landed.push(key);
+      resolve({ ok: true, status: 201, json: async () => ({ data: { id: `row ${key}` }, error: null }) });
+    });
+  }
+
+  private async queue(account: Account): Promise<void> {
+    const key = `entry-${++this.lastEntry}`;
+    this.owners.set(key, account);
+    this.waiting.push(key);
+    await enqueue('/api/food/logs', { food_name: key }, key);
+  }
+
+  private async leave(purge: { keepOnboarding?: boolean }): Promise<void> {
+    await resetAllStores(purge);
+    this.account = null;
+    await setQueueAccount(null);
+  }
+
+  private async signIn(account: Account): Promise<void> {
+    this.account = account;
+    this.waiting = this.waiting.filter((key) => this.owners.get(key) === account);
+    await setQueueAccount(account);
+    void flush();
+  }
+}
+
+test(`${SEQUENCES} random visits send an account's entries once, and never another's (seed ${SEED})`, async () => {
+  for (let index = 0; index < SEQUENCES; index++) {
+    await __resetForTests();
+    const visits = new Visits(pickFrom(SEED + index));
+    for (let step = 0; step < STEPS; step++) {
+      const ran = await visits.step();
+      visits.check(`seed ${SEED}, sequence ${index}, step ${step}: ${ran}`);
+    }
+    await visits.finish(`seed ${SEED}, sequence ${index}, end`);
+  }
+}, 60_000);
+
+afterAll(() => setAuthTokenProvider(async () => null));
