@@ -14474,3 +14474,7 @@
 - 2026-12-01 01:02 Prompt kept to 5 numbered steps because the loop rejected the last prompt for having 8.
 - 2026-12-01 01:02 No follow up on round 707 beyond this checkpoint. The on the wire fix is planned as round 709, one round only.
 - 2026-12-01 01:02 Notes rewritten under 600 words. Full parked list stays in KNOWN_ISSUES.md.
+- 2026-12-01 01:03 Chose the on the wire follow up as round 709 because the notes and last report both name it as the next step and it is the only item the notes allow as one round.
+- 2026-12-01 01:03 Kept it to one round, so the at most one follow up rule is met and the loop moves on to the bug hunt from round 710.
+- 2026-12-01 01:03 Left ARCHITECTURE.md and the sign in or out test titles for KNOWN_ISSUES.md, because the last report put them outside the scope of a save fix.
+- 2026-12-01 01:03 Kept the 401 confirm drop in scan.ts and the hydrateFoodLog session check parked, as the notes list them as separate sign out items.

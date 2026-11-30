@@ -81,6 +81,19 @@ let account: string | undefined;
 // then is never queued for the next account.
 let session = 0;
 
+// The account deleted on this device: a write of it still on the wire is not kept.
+let deletedAccount: string | undefined;
+
+/** Who began a write, and in which session. */
+export type WriteOwner = { account: string | undefined; session: number };
+export const beginWrite = (): WriteOwner => ({ account, session });
+
+/** Whether a write may still be queued: its session goes on, or its account has left and
+ *  no other has signed in since. */
+const mayQueue = (by: WriteOwner): boolean =>
+  by.session === session ||
+  (by.account !== undefined && by.account !== deletedAccount && by.account === (account ?? by.account));
+
 /** The signed in user, for work that must go out as the one who began it. */
 export const queueAccount = (): string | undefined => account;
 
@@ -143,21 +156,32 @@ async function readQueue(): Promise<void> {
 }
 
 /** Append a mutation and persist it. Reuses the given key if provided. */
-export async function enqueue(path: string, body: unknown, idempotencyKey?: string, version?: string): Promise<QueuedMutation> {
+export async function enqueue(
+  path: string,
+  body: unknown,
+  idempotencyKey = newQueueKey(),
+  version?: string,
+  owner = account,
+): Promise<QueuedMutation> {
   await loadQueue();
-  const m: QueuedMutation = {
-    id: newQueueKey(),
-    idempotencyKey: idempotencyKey ?? newQueueKey(),
-    account,
-    path,
-    body,
-    createdAt: Date.now(),
-    version,
-  };
+  const m: QueuedMutation = { id: newQueueKey(), idempotencyKey, account: owner, path, body, createdAt: Date.now(), version };
+  await append(m);
+  return m;
+}
+
+async function append(m: QueuedMutation): Promise<void> {
   queue.push(m);
   await persist();
   notify();
-  return m;
+}
+
+/** Queue a write for the one who began it, after they left. A write already queued under
+ *  its key takes the new fields. Dropped once another account has signed in. */
+export async function keepWrite(by: WriteOwner, path: string, body: object, key = newQueueKey(), version?: string): Promise<void> {
+  await loadQueue();
+  if (!mayQueue(by)) return;
+  if (queue.some((m) => m.idempotencyKey === key)) return amendQueued(key, body);
+  await append({ id: newQueueKey(), idempotencyKey: key, account: by.account, path, body, createdAt: Date.now(), version });
 }
 
 /** Worth another try. An unreadable 2xx counts here, unlike in isTransient: the
@@ -166,6 +190,9 @@ const canReplay = (e: unknown): boolean => isTransient(e) || (e instanceof ApiEr
 
 /** An expired session says nothing about the write: it can go once the session is back. */
 export const isSessionExpired = (e: unknown): boolean => e instanceof ApiError && e.status === 401;
+
+/** Worth keeping for its owner once they have left. */
+export const isRetryable = (e: unknown): boolean => canReplay(e) || isSessionExpired(e);
 
 /**
  * Run a unit from wherever it left off: the create (at most once), then each
@@ -217,13 +244,15 @@ export async function runOrQueue<T>(
   key = newQueueKey(),
   onExpired?: () => void,
 ): Promise<T | null> {
-  const startedIn = session;
+  const by = beginWrite();
   try {
     return await replayQueuedPost<T>(path, body, key);
   } catch (e) {
     const queuedExpired = onExpired !== undefined && isSessionExpired(e);
-    if ((canReplay(e) || queuedExpired) && startedIn === session) {
-      const m = await enqueue(path, body, key);
+    if ((canReplay(e) || queuedExpired) && mayQueue(by)) {
+      const inSession = by.session === session;
+      const m = await enqueue(path, body, key, undefined, by.account);
+      if (!inSession) return null;
       if (onLanded) whenLanded(m, onLanded);
       if (queuedExpired) onExpired();
       return null;
@@ -245,21 +274,20 @@ export async function runOrQueueSequence<T>(
   onLanded?: (row: T) => void,
   key = newQueueKey(),
 ): Promise<T | null> {
-  const startedIn = session;
+  const by = beginWrite();
   const m: QueuedMutation = { id: newQueueKey(), idempotencyKey: key, account, path, body, createdAt: Date.now(), steps };
   try {
     return (await runUnit(m)) as T;
   } catch (e) {
     await loadQueue();
-    if (startedIn !== session) throw e;
-    if (!canReplay(e) && !isSessionExpired(e)) {
-      if (m.serverId === undefined && e instanceof ApiError && e.status >= 400) refused(m, false);
+    if (!mayQueue(by)) throw e;
+    const inSession = by.session === session;
+    if (!isRetryable(e)) {
+      if (inSession && m.serverId === undefined && e instanceof ApiError && e.status >= 400) refused(m, false);
       throw e;
     }
-    queue.push(m); // carries whatever progress runUnit made
-    if (onLanded) whenLanded(m, onLanded);
-    await persist();
-    notify();
+    if (onLanded && inSession) whenLanded(m, onLanded);
+    await append(m); // carries whatever progress runUnit made
     return null;
   }
 }
@@ -441,9 +469,10 @@ export function subscribe(listener: (count: number) => void): () => void {
   };
 }
 
-/** Drop every account's writes, in memory and in storage. */
+/** The signed in account was deleted: drop every write, in memory and in storage. */
 export async function clearQueue(): Promise<void> {
   session++;
+  deletedAccount = account;
   landedCallbacks.clear();
   await keepWrites(() => false);
 }
@@ -456,6 +485,7 @@ export async function __resetForTests(): Promise<void> {
   listeners.clear();
   landedCallbacks.clear();
   account = undefined;
+  deletedAccount = undefined;
   session++;
   await persist();
 }

@@ -106,4 +106,7 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - The delete of a synced food made offline is now queued and hidden until it is sent; where the photo scan migration above is not applied, the server's delete of a photo scan food fails, so it stays queued and hidden while the server still counts it.
 - Gym sessions and recipes have no version check.
 - A save already on the wire when the food is deleted still lands (src/lib/offline/queue.ts).
-- A write whose first try is still on the wire when the user signs out, or the session ends, is not queued if it then fails (runOrQueue in src/lib/offline/queue.ts; sendHeldEdits and deleteServerFood in src/lib/data/mutations.ts). Pinned by expiredSessionFirstSave, foodOfflineEdit and foodOfflineDelete tests.
+- A write still on the wire at sign-out that fails after another account has signed in is dropped, because that sign-in removes the first account's unsent writes (DECISIONS.md, round 705). Pinned by queueOnWire.render.test.tsx.
+- A scan confirm that meets an expired session (401) is dropped while the screen shows it as confirmed (saveScannedItem in src/lib/data/scan.ts).
+- ARCHITECTURE.md is out of date: it says a first try on the wire at sign-out is never queued, and that edits to a food already on the server are not queued. Both are.
+- Two test titles are out of date: "sign-out empties" in expiredSessionFirstSave.test.ts and quickAddMeal401Queue.test.ts hold only for writes with no account id.

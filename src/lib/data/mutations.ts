@@ -7,7 +7,7 @@ import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
-import { amendQueued, discardQueued, enqueue, isSessionExpired, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
+import { amendQueued, beginWrite, discardQueued, enqueue, isRetryable, isSessionExpired, keepWrite, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, runOrQueue, runOrQueueSequence, whenLanded, type WriteOwner } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
@@ -264,23 +264,24 @@ export const showQueuedGymSessions = (): void => {
 /** Run `op` against the row's server id: directly for server ids, after the
  *  in-flight create resolves for local ids. Skipped (with a warn) when the
  *  create failed OR was queued — there is no server row to address yet, other than
- *  `knownId`, the one a scan was made under — and when another account, or none, is
- *  signed in by then. A queued food log is changed in the queue
+ *  `knownId`, the one a scan was made under — and handed to
+ *  `keep` when its account is no longer signed in by then. A queued food log is changed in the queue
  *  instead (withQueueKey). */
 const withServerId = (
   pending: Map<string, Promise<string | null>>,
   id: string,
   op: (serverId: string) => Promise<unknown>,
   knownId?: string,
+  keep?: (serverId: string, by: WriteOwner) => Promise<void>,
 ) => {
   const inFlight = pending.get(id);
   if (inFlight) {
-    const startedBy = queueAccount();
+    const by = beginWrite();
     sync(
       inFlight.then((landedId) => {
-        if (queueAccount() !== startedBy) return;
         const serverId = landedId ?? knownId;
-        if (serverId) return op(serverId);
+        const left = queueAccount() !== by.account;
+        if (serverId) return left ? keep?.(serverId, by) : op(serverId);
         if (__DEV__) console.warn('[data] create never synced; skipping server op for', id);
       }),
     );
@@ -399,10 +400,17 @@ const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
   useFoodStore.setState((s) => ({ heldEdits: { ...s.heldEdits, [id]: edit } }));
 
 // Rows with a PATCH on the wire. An edit made meanwhile waits for its answer, which
-// brings the version it has to carry. A run no longer here was superseded
-// (supersedeFoodEdits), so its answer is ignored.
-type EditRun = { done: Promise<void> };
+// brings the version it has to carry. `edit` is the last one it was asked to save, for
+// its owner's queue should they sign out meanwhile. A run without one was superseded
+// (supersedeEditRun), so its answer is ignored.
+type EditRun = { by: WriteOwner; edit?: FoodLogPatch; done: Promise<void> };
 const savingEdits = new Map<string, EditRun>();
+
+const supersedeEditRun = (id: string): void => {
+  const run = savingEdits.get(id);
+  if (run) run.edit = undefined;
+  savingEdits.delete(id);
+};
 
 const queuedEdit = (id: string) => queuedWrites(FOOD_EDIT_PATH).find((m) => m.idempotencyKey === id);
 
@@ -430,16 +438,26 @@ const afterOwnEdits = (id: string, version: string): string => {
 };
 
 const sendHeldEdits = async (id: string, run: EditRun) => {
-  const superseded = () => savingEdits.get(id) !== run;
+  const superseded = () => !run.edit;
+  const left = () => run.by.session !== queueSession();
   for (let edit = heldEdit(id); edit; edit = heldEdit(id)) {
     const sent = queuedEdit(id)?.version ?? findFoodItem(id)?.item.version;
     try {
       const { version } = await api.foodLogs.update(id, { ...edit, version: sent });
       if (superseded()) return;
+      if (left()) {
+        await discardQueued(id);
+        if (run.edit && run.edit !== edit) await keepWrite(run.by, FOOD_EDIT_PATH, run.edit, id, version);
+        return;
+      }
       if (sent && version) food().addOwnEdit(id, sent, version);
       food().editFoodItem(id, { version });
       sync(discardQueued(id));
     } catch (e) {
+      if (left()) {
+        if (run.edit && isRetryable(e)) await keepWrite(run.by, FOOD_EDIT_PATH, run.edit, id, sent);
+        return;
+      }
       // Nothing held: the user deleted the food, or signed out, meanwhile.
       const over = () => superseded() || !heldEdit(id);
       if (over()) return;
@@ -470,14 +488,17 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
 /** Save an edit to a server row, with any edit of it still held. One the server
  *  refuses because the row has changed (409) stays held and on screen over the
  *  refetched row, until the user saves again. One for a food the server no longer
- *  has (404) is dropped with its row. One that got no answer, or met an expired session, is queued, and stays
- *  held until the queue has sent it. */
+ *  has (404) is dropped with its row. One that got no answer, or met an expired
+ *  session, is queued, and stays held until the queue has sent it. */
 const saveFoodEdit = (id: string, changes: FoodLogPatch): Promise<void> => {
   holdEdit(id, { ...heldEdit(id), ...changes });
   sync(amendQueued(id, changes));
   const current = savingEdits.get(id);
-  if (current) return current.done;
-  const run: EditRun = { done: Promise.resolve() };
+  if (current && current.by.session === queueSession()) {
+    current.edit = heldEdit(id);
+    return current.done;
+  }
+  const run: EditRun = { by: beginWrite(), edit: heldEdit(id), done: Promise.resolve() };
   savingEdits.set(id, run);
   run.done = sendHeldEdits(id, run).finally(() => {
     if (savingEdits.get(id) === run) savingEdits.delete(id);
@@ -490,7 +511,7 @@ onReplay(FOOD_EDIT_PATH, (m) => saveFoodEdit(m.idempotencyKey, m.body as FoodLog
 /** A write that carries the whole row replaces the edits made before it: drop the
  *  held ones, and ignore a late answer, whose version or refusal is out of date. */
 export const supersedeFoodEdits = (id: string): void => {
-  savingEdits.delete(id);
+  supersedeEditRun(id);
   holdEdit(id, undefined);
   sync(discardQueued(id));
 };
@@ -503,7 +524,13 @@ export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: Mea
   const changes = logPatchFromItem({ ...patch, slot });
   food().editFoodItem(itemId, openedVersion ? { ...patch, version: afterOwnEdits(itemId, openedVersion) } : patch);
   if (slot) food().moveFoodItem(itemId, slot);
-  withServerId(pendingMealCreates, itemId, (serverId) => saveFoodEdit(serverId, changes));
+  withServerId(
+    pendingMealCreates,
+    itemId,
+    (serverId) => saveFoodEdit(serverId, changes),
+    undefined,
+    (serverId, by) => keepWrite(by, FOOD_EDIT_PATH, changes, serverId),
+  );
   withQueueKey(itemId, (queueKey) => amendQueued(queueKey, changes));
 };
 
@@ -523,17 +550,21 @@ const sendDelete = async (id: string): Promise<void> => {
  *  queued, and stays out of the log; one the server refuses comes back on the next refresh. */
 const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   if (food().deletedIds[id]) return;
+  supersedeEditRun(id);
   markDeleted(id, true);
+  const by = beginWrite();
+  const body: FoodDelete = { id, day };
   try {
     await sendDelete(id);
   } catch (e) {
-    // Not marked: the user signed out meanwhile.
-    if (!food().deletedIds[id]) return;
+    if (by.session !== queueSession()) {
+      if (isRetryable(e)) await keepWrite(by, FOOD_DELETE_PATH, body);
+      return;
+    }
     if (e instanceof ApiError && !isSessionExpired(e)) {
       markDeleted(id, false);
       throw e;
     }
-    const body: FoodDelete = { id, day };
     await enqueue(FOOD_DELETE_PATH, body);
   }
 };
@@ -558,6 +589,7 @@ export const deleteFoodItem = (id: string) => {
       return deleteServerFood(serverId, found?.day);
     },
     found?.item.serverLogId,
+    (serverId, by) => keepWrite(by, FOOD_DELETE_PATH, { id: serverId, day: found?.day }),
   );
 };
 
