@@ -9,7 +9,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import AiConsentScreen from '@/app/ai-consent';
 import { useToastStore } from '@/components/display/toastStore';
-import { __resetAiConsentCache, AI_CONSENT_KEY, revokeAiConsent } from '@/lib/ai/consent';
+import { __resetAiConsentCache, acceptAiConsent, AI_CONSENT_KEY, revokeAiConsent } from '@/lib/ai/consent';
 import { api } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
 import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
@@ -72,7 +72,7 @@ const render = () =>
 beforeEach(() => {
   mockFocus.isInFront = true;
   __resetAiConsentCache();
-  setConsent.mockReset();
+  setConsent.mockReset().mockResolvedValue({ consented: true });
   (setItem as jest.Mock).mockClear();
   (router.back as jest.Mock).mockClear();
   (router.replace as jest.Mock).mockClear();
@@ -346,7 +346,6 @@ describe('row 5, item 14: a save answered late', () => {
       expect(toast()).toBeNull();
       expectNoNavigation();
 
-      setConsent.mockResolvedValue({ consented: true });
       await setInFront(true);
       expect(jest.mocked(router.replace).mock.calls).toEqual([['/insights']]);
     });
@@ -358,10 +357,55 @@ describe('row 5, item 14: a save answered late', () => {
     ])('saved, then %s before the return: no navigation, and Allow is ready again', async (_label, end) => {
       const tree = await saveBehind();
       await act(async () => void (await end()));
-      setConsent.mockResolvedValue({ consented: true });
       await setInFront(true);
       expectReady(tree);
       expect(toast()).toBeNull();
+    });
+
+    describe('consent given on another consent screen', () => {
+      /** The screen opened from Insights, then covered while `end` happens, then in front again. */
+      async function returnAfter(end: () => Promise<unknown>, beforeCovered?: (tree: Tree) => Promise<void>) {
+        jest.mocked(useLocalSearchParams).mockReturnValue({ from: '/insights' });
+        const tree = render();
+        await setInFront(true);
+        await beforeCovered?.(tree);
+        await setInFront(false);
+        await act(async () => void (await end()));
+        expectNoNavigation();
+        await setInFront(true);
+        return tree;
+      }
+
+      const failToSave = async (tree: Tree) => {
+        setConsent.mockRejectedValueOnce(new Error('offline'));
+        await press(tree, copy.accept);
+        expect(allText(tree)).toContain(copy.error);
+      };
+
+      test.each([
+        ['not answered', undefined],
+        ['with a failed save', failToSave],
+      ])('%s here: accepted on return, with Allow not ready and one return', async (_label, beforeCovered) => {
+        const tree = await returnAfter(acceptAiConsent, beforeCovered);
+        expect(buttonWithTitle(tree, copy.accept)?.props.disabled).toBe(true);
+        expect(buttonWithTitle(tree, copy.decline)?.props.disabled).toBe(true);
+        expect(allText(tree)).not.toContain(copy.error);
+        expect(jest.mocked(router.replace).mock.calls).toEqual([['/insights']]);
+        expect(router.back).not.toHaveBeenCalled();
+      });
+
+      test('a consent the device had when the screen opened (the server refused it): Allow stays ready', async () => {
+        await acceptAiConsent();
+        expectReady(await returnAfter(async () => undefined));
+      });
+
+      test('by the next account: no navigation for a screen the last one opened', async () => {
+        const tree = await returnAfter(async () => {
+          await setQueueAccount('user-b');
+          await acceptAiConsent();
+        });
+        expectReady(tree);
+      });
     });
 
     test('the server failed: the toast, as after leaving', async () => {

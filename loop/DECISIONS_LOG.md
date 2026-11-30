@@ -15060,3 +15060,11 @@
 - 2026-12-01 05:10 Chose the checkpoint: the last report was flagged for a type check and Jest run that were not complete, and the loop note asks for exactly this (one follow-up for the flagged task, no file changes).
 - 2026-12-01 05:10 Round 839 consent fix is not reopened; its open spot (consent given on another screen) is queued after the checkpoint, so this round does not stack a second closing check on the same task.
 - 2026-12-01 05:10 Kept the notes under 600 words by merging repeated open items; no owner ruling was dropped.
+- 2026-12-01 05:11 Round 840 checkpoint was green (tsc 0; 430 suites, 3,779 tests, 0 failed; 10 snapshots; 18 act warnings), so the next step is item 19, as the notes say, not a bug hunt round.
+- 2026-12-01 05:11 Item 19 is a known bug with no new copy and no Isa ruling needed, so it goes first.
+- 2026-12-01 05:11 Item 10 gap 2 stays blocked on Isa's queue.ts OK; not retried.
+- 2026-12-01 05:11 Missing PHASE4_ROWS.md lines for rounds 830 to 839 stay parked; only item 19 gets a line this round to keep the prompt small.
+- 2026-12-01 05:11 Jev signals (run 98%, last task clean 56%) noted as advisory; the choice follows the notes' ordering, not Jev.
+- 2026-12-01 05:11 Loop rejected the last prompt for 8 steps (limit 5, one screen). Cut this prompt to 5 steps and one screen, overriding the brief's 8-step rule, because the loop enforces the limit.
+- 2026-12-01 05:11 Kept item 19 as the next task: it is the open NOW item, needs no copy, and is small.
+- 2026-12-01 05:11 Item 10 gap 2 stays parked until Isa's queue.ts OK arrives.

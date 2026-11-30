@@ -4,8 +4,8 @@
 // Not now records nothing. The two choices carry equal weight, as consent must
 // be freely given. A save that fails, the device's included, is told here; one the server
 // failed after the screen was left, in a toast. One whose user has left says nothing and
-// opens nothing. One saved behind another screen returns once this screen is in front
-// again, if the consent still holds then.
+// opens nothing. One saved behind another screen, here or on another consent screen,
+// returns once this screen is in front again, if the consent still holds then.
 import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -23,7 +23,7 @@ import { queueSession } from '@/lib/offline/queue';
 
 const SECTIONS = ['what', 'who', 'why'] as const;
 
-// 'saved': stored behind another screen, with the return still to make.
+// 'saved': consent was given behind another screen, with the return still to make.
 type Status = 'idle' | 'saving' | 'saved' | 'error';
 
 // Back to whoever pushed this screen; with no history, the Food tab.
@@ -40,16 +40,23 @@ export default function AiConsentScreen() {
 
   // Going back acts on the screen in front, so only while that is this one.
   const isInFront = useRef(true);
-  const savedIn = useRef<number | undefined>(undefined);
+  // The session last known here without consent, or that gave it here. A consent the device
+  // already had counts for nothing: the server may have refused it (403), so Allow stays.
+  const askedIn = useRef<number | undefined>(undefined);
   useFocusEffect(
     useCallback(() => {
       isInFront.current = true;
       let active = true;
-      if (status === 'saved') {
-        // Withdrawn in the screen that was in front, or of a session that is over by now.
+      if (status !== 'saving') {
+        const session = queueSession();
         void hasAiConsent().then((ok) => {
+          if (!ok) askedIn.current = session;
           if (!active) return;
-          if (ok && queueSession() === savedIn.current) returnTo(origin);
+          const isGiven = ok && queueSession() === askedIn.current;
+          if (status !== 'saved') {
+            if (isGiven) setStatus('saved');
+          } else if (isGiven) returnTo(origin);
+          // Withdrawn in the screen that was in front, or of a session that is over by now.
           else setStatus('idle');
         });
       }
@@ -66,7 +73,7 @@ export default function AiConsentScreen() {
     try {
       const isSaved = await acceptAiConsent();
       if (!isInFront.current) {
-        savedIn.current = session;
+        if (isSaved) askedIn.current = session;
         setStatus(isSaved ? 'saved' : 'idle');
       } else if (!isSaved) setStatus(queueSession() === session ? 'error' : 'idle');
       else returnTo(origin);
