@@ -14346,3 +14346,7 @@
 - 2026-12-01 00:03 Round 684: full Jest checkpoint chosen over the scan sign out fix. The last two narrow rounds each left a failure that only the full run found, and the round 683 report asks for this next.
 - 2026-12-01 00:03 Round 684: the expired session and food delete items stay open for later rounds. The full run comes first so any regression is caught before more changes stack on top.
 - 2026-12-01 00:03 Round 684: test only fixes are allowed in this round when a failure pins old wording or a mock shape. Product behaviour is not changed without a failing test that shows the bug.
+- 2026-12-01 00:04 Scan removed then sign out before its answer: recorded under Blocked on Isa per the loop note (same blocker twice in a row). Not retried.
+- 2026-12-01 00:04 Picked swiped scan calibration: next in the row 31 order that does not depend on the blocked scan delete path.
+- 2026-12-01 00:04 Full Jest run requested once after the change, because shared scan code changes caused misses in narrow runs before.
+- 2026-12-01 00:04 Scan model shutdown (1 Dec) stays on Blocked on Isa; not checked by the loop, cannot be checked from the repo.

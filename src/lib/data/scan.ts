@@ -4,7 +4,7 @@
 // mock resolution is the offline experience (capture-first UX keeps working).
 import { api, ApiError, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { activePollers, deleteFoodItem, logMeal, queueMealCreate, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
+import { activePollers, deleteFoodItem, logMeal, queueMealCreate, removedScans, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
 import { barcodeProductFromApi, SLOTS } from './mappers';
 import { findFoodItem, useFoodStore } from './foodStore';
 import { startScanPoller } from './scanPoller';
@@ -97,9 +97,10 @@ type ScanEstimate = {
 };
 const scanEstimates = new Map<string, ScanEstimate>();
 
-/** Sign-out: stop every poller and forget the scans under review. */
+/** Sign-out: stop every poller and forget the scans under review or just removed. */
 export function resetScans(): void {
   [...activePollers.keys()].forEach(stopPoller);
+  removedScans.clear();
   scanEntries.clear();
   scanEstimates.clear();
 }
@@ -505,42 +506,18 @@ export function saveScannedItem(itemId: string): void {
   scanEstimates.delete(itemId);
 }
 
-/** Drop a reviewed/failed/analyzing scan row without saving it. Phase 13
- *  signal 6: an outright discard is the strongest negative signal — report it
- *  (best-effort) so capture conditions that produce useless scans get learned.
+/** Drop a reviewed/failed/analyzing scan row without saving it.
+ *  deleteFoodItem reports the discard, as it does for a swipe.
  *
- *  The server row DIES here too, in deleteFoodItem (audit 2026-08-06): the pipeline created a
+ *  The server row DIES there too (audit 2026-08-06): the pipeline created a
  *  real food_logs row for this scan, and pre-audit nothing deleted it, so the
  *  estimate the user explicitly rejected resurrected as a review card on the
  *  next refresh — and, once 'ready', sat in the log forever. */
 export function discardScannedItem(itemId: string): void {
-  const item = findFoodItem(itemId)?.item;
   deleteFoodItem(itemId);
   scanEstimates.delete(itemId);
   track('scan_discarded', { entry: scanEntryOf(itemId) });
   scanEntries.delete(itemId);
-  if (item?.scanSessionId) {
-    api.scan
-      .correction({
-        scan_session_id: item.scanSessionId,
-        correction_type: 'discard',
-        food_name_original: item.name,
-        food_name_corrected: '',
-        weight_original_g: item.estimatedWeightG ?? 0,
-        weight_corrected_g: 0,
-        calories_original: item.calories,
-        calories_corrected: 0,
-        protein_original: item.protein,
-        protein_corrected: 0,
-        carbs_original: item.carbs,
-        carbs_corrected: 0,
-        fat_original: item.fat,
-        fat_corrected: 0,
-        time_to_correction_seconds: 0,
-        macro_source_original: 'pipeline',
-      })
-      .catch(warn('discard signal failed'));
-  }
 }
 
 /** Send the one-tap accuracy rating for a scan session (best-effort). */

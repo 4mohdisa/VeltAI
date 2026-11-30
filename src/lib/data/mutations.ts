@@ -9,7 +9,7 @@ import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
 import { amendQueued, discardQueued, enqueue, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
-import { findFoodItem, useFoodStore, type NewFoodItem } from './foodStore';
+import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
 import { bodyFromOnboarding, hydrateFoodLog } from './hooks';
@@ -96,11 +96,68 @@ const registerMealCreate = (localId: string, create: Promise<CreatedMeal | null>
     }),
   );
 
+/** Scans removed whose discard signal is not sent yet, as they were on screen, by
+ *  local id. A sign out forgets them (resetScans). */
+export const removedScans = new Map<string, StoredFoodItem>();
+const discardedSessions = new Set<string>();
+
+/** Phase 13 signal 6: an outright discard is the strongest negative signal, so report
+ *  it (best-effort, once per scan session) and the capture conditions that produce
+ *  useless scans get learned. It changes neither the row nor the session's log. */
+const sendDiscardSignal = (itemId: string, sessionId?: string): void => {
+  const item = removedScans.get(itemId);
+  removedScans.delete(itemId);
+  const session = sessionId ?? item?.scanSessionId;
+  if (!item || !session || discardedSessions.has(session)) return;
+  discardedSessions.add(session);
+  sync(
+    api.scan.correction({
+      scan_session_id: session,
+      correction_type: 'discard',
+      food_name_original: item.name,
+      food_name_corrected: '',
+      weight_original_g: item.estimatedWeightG ?? 0,
+      weight_corrected_g: 0,
+      calories_original: item.calories,
+      calories_corrected: 0,
+      protein_original: item.protein,
+      protein_corrected: 0,
+      carbs_original: item.carbs,
+      carbs_corrected: 0,
+      fat_original: item.fat,
+      fat_corrected: 0,
+      time_to_correction_seconds: 0,
+      macro_source_original: 'pipeline',
+    }),
+  );
+};
+
+/** A scan the server has as the user's food: not under review, no confirm to land. */
+const isKeptFood = (itemId: string, { pending, status, queueKey }: StoredFoodItem): boolean =>
+  !pending &&
+  status !== 'analyzing' &&
+  countsInTotals({ status }) &&
+  (!queueKey || [...landedMealIds.values()].includes(itemId));
+
+/** Report a removed scan: now, or once the pipeline start or confirm in flight for it
+ *  is answered. Removing food the user kept says nothing about its scan. */
+const reportRemovedScan = (itemId: string, item: StoredFoodItem): void => {
+  if (isKeptFood(itemId, item)) return;
+  removedScans.set(itemId, item);
+  const inFlight = pendingMealCreates.get(itemId);
+  if (inFlight) sync(inFlight.then(() => sendDiscardSignal(itemId)));
+  else sendDiscardSignal(itemId);
+};
+
 /** A pipeline scan waiting for its server row: removing the scan meanwhile deletes
- *  that row once it is known. Forgotten on the answer, which gives the row to the scan. */
+ *  that row, and reports the discard, once it is known. Forgotten on the answer, which
+ *  gives the row to the scan. */
 export const trackScanStart = (localId: string, started: Promise<ScanPipelineStart>): void => {
   const create = started.then(
-    (scan) => scan.log_id,
+    (scan) => {
+      sendDiscardSignal(localId, scan.scan_session_id);
+      return scan.log_id;
+    },
     () => null,
   );
   pendingMealCreates.set(localId, create);
@@ -481,6 +538,7 @@ export const deleteFoodItem = (id: string) => {
   const itemId = currentMealId(id);
   const found = findFoodItem(itemId);
   stopPoller(itemId);
+  if (found) reportRemovedScan(itemId, found.item);
   // Still queued: take the write back, or the next refresh shows it again. Before
   // the row goes, since the row holds the key.
   withQueueKey(itemId, discardQueued);
