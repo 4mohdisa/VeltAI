@@ -15164,3 +15164,7 @@
 - 2026-12-01 05:48 Kept the step key open for SavedMealsList and RecipesList: it is an Isa ruling, so no key is added.
 - 2026-12-01 05:48 Did not run a full checkpoint this round: 862 was a full green run, and this round is a real fix, not a closing check.
 - 2026-12-01 05:48 Did not add a shared account switch helper: Isa has not approved one.
+- 2026-12-01 05:51 Chose the one follow-up round allowed by override 6 for the flagged 863 report, because the report itself lists these tests as not run.
+- 2026-12-01 05:51 Kept the run to tsc plus Jest on matched files, not full suites, because the full checkpoint is due at 870.
+- 2026-12-01 05:51 Jev ranks run at 83% and it matches the brief's rule, so no reason to change the pick.
+- 2026-12-01 05:51 Capped the follow-up at two attempts, then park, under override 6 and the two-failure rule.
