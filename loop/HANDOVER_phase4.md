@@ -1,41 +1,42 @@
-HANDOVER, loop/phase4, after the checkpoint following Insights consent
+HANDOVER, loop/phase4, after round 835
 
 ROWS
-PHASE4_ROWS.md says 36 of 39 built (not rechecked). PARTIAL: 9, 23, 31 (9 from the earlier handover). Owner check pending: 20, 26, 27 (earlier handover; 26 seen this session).
+36 of 39 built per earlier handover, not rechecked. PARTIAL: 9, 23, 31. Owner check pending: 20, 26, 27. No row changed status this session.
 
 IN PROGRESS
-Nothing half-done.
+Nothing half-edited. Item 10 gap 2: backend done; app does not send the key, so the gap stays open.
 
-DONE SINCE 788
-- Item 11 (row 31), all listed hooks: on account change clear, set loading, read again. Direct A to B switch empties stores (session.ts).
-- Item 14 (row 5): consent record names its owner; others count as not given.
-- Food tab and Insights ask again on account change. Consent screen: failed save shows notice, or toast if left; dropped silently if the account changed.
+DONE (row 31)
+- aiBrain.reads teardown: proven cause of the worker exit warning, fixed.
+- AI consent: accept and revoke return true only when stored in the same session; privacy rereads on account change; consent screen navigates/shows notice only in front.
+- Brain card: error with Retry; Insights shares one brain read; one error when both reads fail.
+- Round 835: exercise POST dedups by Idempotency-Step-Key.
 
 CHECKED
-Last full run: tsc 0; Jest 429 suites, 3,726 tests; 18 act warnings. ESLint: Insights files only. Go, simulator, Maestro, device not run.
+Last full run (before 835, Go-only since): tsc 0; Jest 430 suites, 3,771 tests, 18 act warnings. Round 835: go vet and go test -race ./internal/gym pass. Not run: backend/tests/gym, other Go, simulator, Maestro, device.
 
 FILES
-src/lib/data/{session,energy,energyRange,gymRange,gymSchedule,aiBrain,hooks}.ts; src/lib/ai/consent.ts; src/lib/offline/queue.ts; src/app/{ai-consent,insights}.tsx; src/app/(tabs)/food.tsx; src/__tests__: aiBrain.reads, aiConsent, *accountSwitch*, render/{insightsConsent,foodConsentAccountSwitch,hydrationErrorState}.
+src/lib/ai/consent.ts; src/lib/data/aiBrain.ts; src/app/{ai-consent,insights}.tsx; src/app/profile/privacy.tsx; src/components/ai/BrainProfileCard.tsx; backend/internal/gym/{gym,pg}.go; their tests; DECISIONS.md; OWNER_CHECKS_phase4.md 194, 195.
 
 DECISIONS
-- Most hooks follow queueSession; hooks.ts, Food and Insights follow queueAccount. A useHydration read during the sign-out purge would refill cleared stores.
-- Insights asks only when focused, never after sign-out: replace() acts on the front screen.
-- Existing consenters are asked once more. Owner is "local" only with no Clerk key.
-- No shared switch helper without Isa's approval.
+- Queue resends unreadable 2xx on purpose; "any 2xx is saved" failed 23 tests and could lose data.
+- Step key is separate: the app's Idempotency-Key is shared by all steps, so deduping on it drops exercises. Exercise id derives from session and key; no migration.
+- Failed device write on withdrawal throws; switch stays off for that run.
 
 GOTCHAS
-Node 22; jest --ci, never -u; no git. React Compiler drops dependencies a useCallback doesn't use (Insights reads account on purpose). __resetForTests clears queue listeners, including session.ts's. Held requests must be answered, or Jest stays open 15s. Wrap account changes in act.
+Node 22; jest --ci, never -u; no git (read .git/HEAD). zsh does not split variables: use arrays. Render tests must mock LoadingSkeleton. useBrainProfile result is a BrainProfileCard prop.
 
 NOT FIXED
-- Worker exit warning; aiBrain.reads.test.ts (round 798) likely, not proven only cause.
-- privacy.tsx keeps its consent answer; may toast success for a dropped withdrawal.
-- Food misses consent changed elsewhere in the same account.
-- Direct switch: B's data arriving before the queue reports is cleared; feedback and leaving inputs stay.
-- PHASE4_ROWS.md lacks notes: 774 to 785, 790, 796 to 798, most rounds since 801.
-- Carried over: malformed 2xx duplicate; Brain card isError; loop/NOTES_phase4.md list.
+- Withdrawal undone after restart if its device write failed, or A to B switch before the answer (from code, not reproduced).
+- Notice says "Couldn't reach the server" when only the device write failed.
+- Consent saved behind another screen leaves Allow ready.
+- Duplicates: feedback sends; scan confirm without session.
+- Insights briefly says "Lume is learning" during first load.
+- No PHASE4_ROWS.md lines for 830, 832 or the later checkpoint.
+- Earlier open items: loop/NOTES_phase4.md.
 
-ISA (earlier handover)
-Apply 20261201000002 to hosted Supabase; _layout.tsx and offline launch approval; iPhone Keychain check; rotate Gemini key; deploy backend discard change; DECISIONS.md reviews.
+ISA
+Item 10 ruling (not in OWNER_CHECKS), withdrawal rulings, queue.ts edit, backend deploy. Earlier: hosted migration 20261201000002, _layout.tsx/offline launch, Keychain check, Gemini key rotation, backend discard deploy, DECISIONS reviews.
 
 NEXT
-Fix aiBrain.reads.test.ts teardown, rerun full Jest; then privacy.tsx. Clean bug hunt count was 0 of 10 at 788; no bug hunt rounds since.
+With Isa's OK, send a distinct step key per exercise and run backend/tests/gym; else bug hunts (0 of 10 clean, per earlier handover).
