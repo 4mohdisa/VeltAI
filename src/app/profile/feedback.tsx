@@ -19,7 +19,7 @@ import { api, type FeedbackCategory, type FeedbackDeviceFields, type FeedbackIte
 import { VERSION_LABEL } from '@/lib/appVersion';
 import { useApi } from '@/lib/data/gymSchedule';
 import { isText, listOf, orNull, withFields } from '@/lib/data/gymShapes';
-import { isSaved, storeInSession } from '@/lib/data/session';
+import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 
@@ -58,8 +58,8 @@ export default function FeedbackScreen() {
     if (!canSend) return;
     setSending(true);
     try {
-      await storeInSession(api.feedback.post({ category, message: trimmed, ...deviceFields }), (reply) => {
-        if (!isSaved(reply)) throw new Error('unexpected answer');
+      const request = api.feedback.post({ category, message: trimmed, ...deviceFields });
+      await storeInSession(readInSession(request, isSaved), () => {
         showToast({ message: t('feedback.sent'), tone: 'success' });
         router.back();
       });

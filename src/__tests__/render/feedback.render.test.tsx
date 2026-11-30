@@ -183,6 +183,25 @@ describe('the reply to a send', () => {
     expect(router.back).not.toHaveBeenCalled();
   });
 
+  test('in the same account, a wrong shape: the same message can be sent again', async () => {
+    const { tree, answer } = await sendAndHold();
+    await answer({});
+    await pressSend(tree);
+    expect(mockPost).toHaveBeenCalledTimes(2);
+    expect(mockPost.mock.calls[1]).toEqual(mockPost.mock.calls[0]);
+    expect(toast()).toMatchObject({ message: en.feedback.sent, tone: 'success' });
+    expect(router.back).toHaveBeenCalledTimes(1);
+  });
+
+  test.each(WRONG_SHAPES)('%s, late after a sign out: the form is kept and no longer sending', async (_shape, reply) => {
+    const { tree, answer } = await sendAndHold();
+    await closeQueueSession();
+    await answer(reply);
+    expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('The scan froze');
+    expect(byLabel(tree, en.feedback.categoryBug, 'button').props.accessibilityState.selected).toBe(true);
+    expect(sendButton(tree).props.accessibilityState.disabled).toBe(false);
+  });
+
   describe.each(WRONG_SHAPES)('%s', (_label, reply) => {
     test('is a failed send: the error toast, no back, and the form kept to send again', async () => {
       const { tree, answer } = await sendAndHold();

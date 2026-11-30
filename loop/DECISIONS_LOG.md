@@ -14781,3 +14781,8 @@
 - 2026-12-01 03:26 Kept the FeatureRatingForm shape check first because it is the open item from round 775 and the shared helper depends on it.
 - 2026-12-01 03:26 Shared send helper deferred until after this check, as planned in the notes.
 - 2026-12-01 03:26 Fixing the stale Round 771 line in PHASE4_ROWS.md included as step 5 since it is a one line correction.
+- 2026-12-01 03:28 Round 777 takes feedback.tsx first, one file per round, in the order feedback, leaving, FeatureFeedbackHost, because the handover asks for shared sends and the 776 pattern is proven.
+- 2026-12-01 03:28 Round 776 counted as a fix round, not a bug hunt round, so the clean bug hunt count stays 0 of 10 and starts at 777.
+- 2026-12-01 03:28 Jev signal (run 96%, clean 92%) followed as advisory: the single file task is the smallest safe next step.
+- 2026-12-01 03:28 The blocker list is unchanged. No task in this round needs Isa, so nothing new is parked.
+- 2026-12-01 03:28 Malformed server reply that may have saved a row stays parked (duplicate send risk), as already recorded in Spotted, not fixed.
