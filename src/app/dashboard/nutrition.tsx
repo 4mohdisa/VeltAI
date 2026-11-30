@@ -12,7 +12,7 @@
 //
 // The layout chrome (kicker, stat line, plot, axis, Breakdown row) is shared
 // with the other three detail routes: src/components/display/DetailChart.tsx.
-import type { JSX } from 'react';
+import { useEffect, useRef, type JSX } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -40,6 +40,9 @@ import { DailyMacroRing } from '@/components/domain/DailyMacroRing';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
 import { dayMonth, weekdayLetter } from '@/lib/data/energyRange';
+import { fromIso } from '@/lib/data/foodDays';
+import { useFoodStore } from '@/lib/data/foodStore';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy, kcalToDisplay } from '@/lib/units';
 import { useDailyMacros, useFibreConsumed, useFoodLog, useWeeklyMacros } from '@/lib/data';
@@ -63,9 +66,20 @@ const MACRO_AXIS_LINE_HEIGHT = 15;
 export default function NutritionDetailScreen(): JSX.Element {
   const { t } = useTranslation();
   const energyUnit = useUnitPreferences().energy;
+  const today = useLocalDay();
+  const followToday = useFoodStore((s) => s.followToday);
+  useEffect(followToday, [followToday, today]);
   const macros = useDailyMacros();
   const { data: meals, isLoading: loading, error: loadError, refetch } = useFoodLog();
   const week = useWeeklyMacros();
+  // The week ends on today, so a new day is a new week to read.
+  const { refetch: refetchWeek } = week;
+  const weekReadOn = useRef(today);
+  useEffect(() => {
+    if (weekReadOn.current === today) return;
+    weekReadOn.current = today;
+    refetchWeek();
+  }, [today, refetchWeek]);
   const fibreConsumed = useFibreConsumed();
   // The first read is still running with nothing stored: no number is known yet.
   const pending = loading && meals.length === 0;
@@ -122,7 +136,7 @@ export default function NutritionDetailScreen(): JSX.Element {
             tight
           />
           <View style={{ gap: space.sm }}>
-            <ChartHeader title={t('nutrition.caloriesToday')} note={formatRelativeDate(new Date())} hero />
+            <ChartHeader title={t('nutrition.caloriesToday')} note={formatRelativeDate(fromIso(today))} hero />
             {loading ? (
               <Skeleton height={SEC_H} rounded={radius.xl} />
             ) : (

@@ -14363,3 +14363,14 @@
 - 2026-12-01 00:12 Round 688: the Go checkpoint from round 687 passed (go test -race, 0 failures). Accepted; no further Go run this round.
 - 2026-12-01 00:12 Round 688: moved to midnight redraw, the next open item in row 31, because it is a user facing defect and small.
 - 2026-12-01 00:12 Round 688: the Gemini test key rotation remains Blocked on Isa; not retried.
+- 2026-12-01 00:16 Chose the flagged midnight task for its one allowed follow-up (override 6). The report's spotted items are the leftovers: Nutrition, Summary, Gym and calendar, which is three screens of one kind.
+- 2026-12-01 00:16 If this follow-up is flagged again, park the midnight leftovers and move to queue property tests.
+- 2026-12-01 00:16 Kept the error after a failed read and the date helper merge out of scope: they are not midnight redraw work and the helper merge is a micro refactor (parked).
+- 2026-12-01 00:16 Rewrote the rejected round 689 prompt to one screen (Nutrition). The rejected prompt never ran, so its one allowed follow-up is still unspent.
+- 2026-12-01 00:16 Summary, Gym and the food calendar parked for a later round to keep to one screen per prompt.
+- 2026-12-01 00:16 Chose the midnight fix over queue property tests: the Food tab fix already shipped and the Nutrition gap is small and well defined. Jev's 88 percent run signal is agreed with.
+- 2026-12-01 00:16 No change to the Jev suggestion to stop: row 31 exit rule is not met.
+- 2026-12-01 00:17 Round 690 prompt was rejected for 8 numbered steps; the loop rule is a maximum of 5, so this prompt has 5 steps. The brief's 8 step limit is overridden by the loop script's rejection.
+- 2026-12-01 00:17 Kept the Nutrition midnight follow-up as the next task: it is the open item from round 690 and only one screen.
+- 2026-12-01 00:17 Summary, Gym and calendar follow-ups stay queued after Nutrition, one round each, and only if not flagged again.
+- 2026-12-01 00:17 Jev suggested running the same task, so no change to the choice.
