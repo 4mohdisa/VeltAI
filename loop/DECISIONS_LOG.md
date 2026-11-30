@@ -15196,3 +15196,7 @@
 - 2026-12-01 05:56 Kept run over Jev's ask: the brief forbids ask, and the scheduled 870 full checkpoint is a mechanical check that needs no new question to Isa.
 - 2026-12-01 05:56 Units and custom targets storage stay on Blocked on Isa; the 869 recommendation is added to that line, not asked again.
 - 2026-12-01 05:56 869 header fix accepted: the store header now says units and language are memory only; no test pinned the old text, so no assertion changed.
+- 2026-12-01 05:58 871: chose RecipesList because the 870 handover named it next and it is a logging path with a visible silent failure.
+- 2026-12-01 05:58 871: write path explicitly out of scope for this round; any change there is parked for a later round.
+- 2026-12-01 05:58 870 checkpoint accepted as green; Jev's ask was not followed (brief forbids ask, checkpoint is mechanical).
+- 2026-12-01 05:58 Go checkpoints from now on use -count=1 so no result comes from cache (from 870 report).

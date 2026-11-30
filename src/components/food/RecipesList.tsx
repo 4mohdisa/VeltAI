@@ -1,9 +1,10 @@
 // Recipes list (Task 3) — one card per recipe (per-serving kcal + servings), with
 // a [Log] that opens a "how many servings?" sheet before logging into today's
 // current slot. A failed list() with nothing loaded yet shows ErrorState with Retry,
-// not the empty copy. Refetches on focus so a recipe created on /food/new-recipe
-// shows up on return. `onNew` is wired by the parent screen.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+// not the empty copy; with recipes shown it keeps them under LoadFailedNotice.
+// Refetches on focus so a recipe created on /food/new-recipe shows up on return.
+// `onNew` is wired by the parent screen.
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -14,6 +15,7 @@ import { Card } from '@/components/display/Card';
 import { CardHeaderRow } from '@/components/display/CardHeaderRow';
 import { EmptyState } from '@/components/display/EmptyState';
 import { ErrorState } from '@/components/display/ErrorState';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SkeletonCard } from '@/components/display';
 import { Button, Stepper } from '@/components/forms';
 import { Text } from '@/components/primitives/Text';
@@ -44,15 +46,6 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
   const [isError, setIsError] = useState(false);
   const shownToast = useRef<ActiveToast | null>(null);
 
-  // The toast names a recipe of this session, so it goes with it; leaving the screen keeps it.
-  useEffect(
-    () => () => {
-      const { current, dismiss } = useToastStore.getState();
-      if (queueSession() !== session && current === shownToast.current) dismiss();
-    },
-    [session],
-  );
-
   const showRecipeToast = (toast: ToastInput) => {
     useToastStore.getState().show(toast);
     shownToast.current = useToastStore.getState().current;
@@ -74,6 +67,11 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
   useFocusEffect(
     useCallback(() => {
       void load();
+      // The toast names a recipe of this list, so it goes when the list does.
+      return () => {
+        const { current, dismiss } = useToastStore.getState();
+        if (current === shownToast.current) dismiss();
+      };
     }, [load]),
   );
 
@@ -130,6 +128,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
   return (
     <>
       <View style={{ gap: space.md }}>
+        {isError ? <LoadFailedNotice message={t('errorState.message')} onRetry={() => void load()} /> : null}
         {recipes.map((r, i) => (
           <Animated.View
             key={r.id}

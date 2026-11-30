@@ -8,12 +8,31 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import { RecipesList } from '@/components/food/RecipesList';
 import { useToastStore } from '@/components/display/toastStore';
 import { api, type Recipe } from '@/lib/api';
-import { act, findAll, renderScreen } from './helpers';
+import { act, findAll, renderScreen, unmountAll } from './helpers';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
-  useFocusEffect: (cb: () => void) => jest.requireActual('react').useEffect(cb, [cb]),
+  useFocusEffect: (cb: () => void) => {
+    const { useEffect, useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
+    const isFocused = useSyncExternalStore(mockFocus.subscribe, () => mockFocus.isFocused);
+    useEffect(() => (isFocused ? cb() : undefined), [cb, isFocused]);
+  },
 }));
+
+const mockFocus = {
+  isFocused: true,
+  listeners: new Set<() => void>(),
+  subscribe: (listener: () => void) => {
+    mockFocus.listeners.add(listener);
+    return () => mockFocus.listeners.delete(listener);
+  },
+};
+
+const setFocused = (isFocused: boolean) =>
+  settle(() => {
+    mockFocus.isFocused = isFocused;
+    mockFocus.listeners.forEach((listener) => listener());
+  });
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 
@@ -54,6 +73,7 @@ const list = api.recipes.list as jest.Mock;
 const log = api.recipes.log as jest.Mock;
 
 beforeEach(() => {
+  mockFocus.isFocused = true;
   list.mockReset();
   log.mockReset();
   useToastStore.getState().dismiss();
@@ -241,4 +261,54 @@ test('a log saved in the same session shows the toast, closes the sheet and relo
   expect(useToastStore.getState().current).toMatchObject({ tone: 'success' });
   expect(hasOpenSheet(tree)).toBe(false);
   expect(list).toHaveBeenCalledTimes(2);
+});
+
+test('a failed refresh keeps the recipes under a notice, and Try again reads again', async () => {
+  list.mockResolvedValueOnce([CHILI]).mockRejectedValueOnce(new Error('Network request failed'));
+  const tree = await renderList();
+  expect(hasText(tree, ERROR_COPY)).toBe(false);
+
+  await setFocused(false);
+  await setFocused(true);
+  expect(hasText(tree, 'Chili')).toBe(true);
+  expect(hasText(tree, ERROR_COPY)).toBe(true);
+
+  list.mockResolvedValueOnce([CURRY]);
+  const retry = findAll(tree, (p) => p.accessibilityLabel === 'Try again' && typeof p.onPress === 'function')[0];
+  await settle(retry.props.onPress as () => void);
+  expect(list).toHaveBeenCalledTimes(3);
+  expect(hasText(tree, 'Curry')).toBe(true);
+  expect(hasText(tree, ERROR_COPY)).toBe(false);
+});
+
+describe.each([
+  ['another screen opens over the list', () => setFocused(false)],
+  ['the list is closed', () => settle(unmountAll)],
+])('%s', (_label, leave) => {
+  test.each([
+    ['success', () => log.mockResolvedValueOnce({ created: 1 })],
+    ['error', () => log.mockRejectedValueOnce(new Error('Network request failed'))],
+  ])("the list's %s toast goes", async (tone, answer) => {
+    list.mockResolvedValue([CHILI]);
+    answer();
+    const tree = await renderList();
+    await pressLog(tree, 'Log Chili');
+    await pressLog(tree);
+    expect(useToastStore.getState().current).toMatchObject({ tone });
+
+    await leave();
+    expect(useToastStore.getState().current).toBeNull();
+  });
+
+  test('a toast of another part of the app stays', async () => {
+    list.mockResolvedValue([CHILI]);
+    log.mockResolvedValueOnce({ created: 1 });
+    const tree = await renderList();
+    await pressLog(tree, 'Log Chili');
+    await pressLog(tree);
+    useToastStore.getState().show({ message: 'Other' });
+
+    await leave();
+    expect(useToastStore.getState().current).toMatchObject({ message: 'Other' });
+  });
 });

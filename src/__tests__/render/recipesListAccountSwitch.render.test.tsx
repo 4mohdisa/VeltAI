@@ -188,22 +188,10 @@ test('a log that fails while the queue still stores the switch to B shows no toa
   expect(toast()).toBeNull();
 });
 
-test('in the same account a log shows its toast, which stays when the list is left', async () => {
+test('in the same account a log shows its toast, which stays while the list is on screen', async () => {
   const tree = await render();
   await logChili(tree);
   expect(log).toHaveBeenCalledTimes(1);
   expect(log).toHaveBeenCalledWith('recipe-1', 1, expect.any(String), expect.any(String));
-  expect(toast()).toMatchObject(LOGGED);
-
-  await settleAfter(unmountAll);
-  expect(toast()).toMatchObject(LOGGED);
-});
-
-test('in the same account a failed refresh of a loaded list keeps the list and shows no error', async () => {
-  list.mockResolvedValueOnce([CHILI]).mockRejectedValueOnce(new Error('offline'));
-  const tree = await render();
-  await logChili(tree);
-  expect(list).toHaveBeenCalledTimes(2);
-  expect(hasText(tree, 'Chili')).toBe(true);
   expect(toast()).toMatchObject(LOGGED);
 });
