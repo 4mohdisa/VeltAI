@@ -14457,3 +14457,7 @@
 - 2026-12-01 00:50 Kept round 705 on the same account save fix, as Isa's decision on unsent saves requires.
 - 2026-12-01 00:50 Told Claude Code not to run lint or grep closing checks, to respect the two-closing-checks rule.
 - 2026-12-01 00:50 Legacy queue entries without an account id are dropped, as decided in round 705.
+- 2026-12-01 00:57 Chose the checkpoint task because the loop note flagged round 705 and asked for a no-change type check and full app suite before moving on.
+- 2026-12-01 00:57 Kept the same-account fix as done, since the report shows the reproduction test failing before the fix and passing after it.
+- 2026-12-01 00:57 Left the on-the-wire save follow-up for a later round, because the checkpoint must change no files.
+- 2026-12-01 00:57 Did not run lint or Go tests this round, to keep the checkpoint to one thing.

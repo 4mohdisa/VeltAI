@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 705)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. One follow-up round per flagged task. Never two closing checks in a row for the same task. Prompts have at most 5 numbered steps and name the branch.
+# Lume Loop Notes: Phase 4 (round 706)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. One follow-up round per flagged task. Never two closing checks in a row for the same task. Prompts have at most 8 numbered steps and name the branch.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Round 704: full tsc 0 errors, full Jest 402 suites, 2,779 tests green.
-Round 705 (now): step 1 of the same account unsent save fix (prompt rewritten after rejection). Result pending.
+Round 705: same account unsent saves kept on expired session and sign out. Report: tsc 0, full Jest 404 suites, 2,795 tests green. Reproduction test failed first, then passed.
+Round 706 (now): checkpoint. Full tsc and full app Jest, no file changes, as the loop note asked. Result pending.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite approved and set locally. Needs one live scan by Isa.
@@ -17,6 +17,7 @@ Round 705 (now): step 1 of the same account unsent save fix (prompt rewritten af
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT.
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md (queue keys, idempotency, pool size, migrations, privacy wording).
+- Privacy: unsent food names stay in Keychain after sign out until that user returns. Check PRIVACY_DATA.md wording.
 - Deploy backend before app.
 
 ## Decisions from Isa
@@ -25,11 +26,12 @@ Round 705 (now): step 1 of the same account unsent save fix (prompt rewritten af
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31, in order)
-1. Round 705: same account unsent saves kept on expired session and sign out. Queue entries get an account id; legacy entries dropped. Update resetRegistry.test.ts, sign out cases in foodOfflineEdit and foodOfflineDelete tests, queueProperties sign out step. Add property test.
-2. Then bug hunt rounds until the exit rule is met (10 clean rounds in a row), one method per round.
+1. Bug hunt rounds until the exit rule is met (10 clean rounds in a row), one method per round.
+2. Follow up (one round only): keep a save whose first try is still on the wire at sign out or session end. Pinned by three existing tests.
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
 - Queue and sync: add counted twice until replay; add during week load can go missing; pipeline timeout where server took the scan; late direct scan failure after sign out shows paywall to next account; refresh no replay; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; queued create replayed after another device edit; scan confirm no version check; server 4xx on confirm drops unsent changes; meal reminders ignore queued changes; gym and recipes no version check; label scan drops fibre and treats ml as g; in-flight POST after delete. Not covered by queue property test: 401, 404, 409, 5xx, app restarts, gym sequences, overlapping in flight steps.
+- Sign out: ARCHITECTURE.md says edits to a food already on the server are not queued; they are. Old test titles in expiredSessionFirstSave and quickAddMeal401Queue are out of date. If Clerk sign out fails, entries wait for the next foreground.
 - Discard: corrected_count includes discards (protected test); AccuracySummary can list a food as over and underestimated; correction_type not validated; discard signals lost offline; swipe signal not queued.
 - Other: Retry-After unread; 429 only in release; search with both sources down looks like no results; AU table missing macros as 0; OFF values not range checked; act warnings; queue.ts console.warn; handleUpgradePaywall ignores result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 243 console lines.
 - Midnight: Nutrition past-day meals in 'Meals today'; weekly chart reads week twice at midnight; failed read keeps old error (Food, Nutrition); three date helpers; Summary Macros shows 0 when a past day is selected; muscle focus and gym habits cards not re-read at midnight; GET /api/gym/today sends no date; TodayCard drops burned figure when midnight energy read fails; month read can be sent twice at midnight; workout opened before midnight and finished after saved under the new day; open gym screen keeps yesterday's plan after midnight; Energy headline can call yesterday Today until new read lands.
@@ -62,12 +64,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Direct scan removal sends no save or discard; poller stops at sign out; discards excluded from confidence mean.
 - React Compiler on in Jest for app source only (scripts/jest-transform.js); tests not compiled.
 - Hooks take an optional end day because the compiler keeps the first render's default. useToday not re-read mid workout.
+- Round 705: queue entries carry an account id; legacy entries without one are dropped on purge (no released users).
 - Rounds 630, 641, 687, 704: Jev suggested stop or checkpoint. Not stopped: exit rule not met.
 - Scan-then-sign-out stays blocked.
-- Round 705: queue entries carry an account id; legacy entries without one are dropped on purge (no released users).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A catch can hide errors in a mutation check. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Mutations file: src/lib/data/mutations.ts.
 
 ## Next
-Round 705 step 1 result: check the reproduction test. Then steps 2 to 4 of the same fix. Then bug hunt rounds (exit rule: 10 clean rounds).
+Round 706 checkpoint result: if green, go to bug hunt round 1 (read a screen's code for bugs). Then the on-the-wire save follow-up if it is still the best task. Exit rule: 10 clean rounds.
