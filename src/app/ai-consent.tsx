@@ -2,8 +2,9 @@
 // before the first scan or insight. Allow records the server consent first and
 // then the device flag (acceptAiConsent), then returns to the screen that asked;
 // Not now records nothing. The two choices carry equal weight, as consent must
-// be freely given.
-import { useState } from 'react';
+// be freely given. A save that fails after the screen was left is told in a toast; one
+// whose user has left says nothing and opens nothing.
+import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { Screen } from '@/components/navigation/Screen';
 import { Button } from '@/components/forms/Button';
 import { ErrorState } from '@/components/display/ErrorState';
+import { showToast } from '@/components/display/toastStore';
 import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
 import { acceptAiConsent } from '@/lib/ai/consent';
@@ -23,6 +25,13 @@ type Status = 'idle' | 'saving' | 'error';
 export default function AiConsentScreen() {
   const { t } = useTranslation();
   const [status, setStatus] = useState<Status>('idle');
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   // The screen that replaced itself with this one (aiConsentHref). An app path
   // only: a deep link must not be able to send the user anywhere else.
   const { from } = useLocalSearchParams<{ from?: string }>();
@@ -34,11 +43,14 @@ export default function AiConsentScreen() {
   const accept = async () => {
     setStatus('saving');
     try {
-      await acceptAiConsent();
-      if (origin) replace(origin);
+      const isSaved = await acceptAiConsent();
+      if (!mounted.current) return;
+      if (!isSaved) setStatus('idle');
+      else if (origin) replace(origin);
       else leave();
     } catch {
-      setStatus('error');
+      if (mounted.current) setStatus('error');
+      else showToast({ message: t('aiConsent.screen.error'), tone: 'error' });
     }
   };
 

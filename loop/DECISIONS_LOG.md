@@ -14908,3 +14908,8 @@
 - 2026-12-01 04:21 Kept the consent fix to the existing account switch pattern and no shared helper, because a shared helper needs Isa's approval.
 - 2026-12-01 04:21 Ran only the type check, ESLint and targeted Jest, because the last full checkpoint was round 805 and this is not a checkpoint round.
 - 2026-12-01 04:21 Recorded the missing PHASE4_ROWS.md notes as an open housekeeping item, not as this round's task, to keep the round to one screen.
+- 2026-12-01 04:23 Chose the narrow ai-consent follow-up: the Food tab leftover is the failed-save step, and Isa's earlier decision says a failed consent save must report, not drop.
+- 2026-12-01 04:23 Same account gets a report (inline if mounted, toast if left); account change drops silently with no navigation, so A's failure never shows to B.
+- 2026-12-01 04:23 This is the one allowed follow-up for item 14 food.tsx. If it is flagged again, park the leftover and move to insights.tsx.
+- 2026-12-01 04:23 Simulator, Maestro and full Jest not run this round (row 23 and checkpoint rules).
+- 2026-12-01 04:23 PHASE4_ROWS.md notes for rounds 774 to 807 still missing: housekeeping, done in a later round.

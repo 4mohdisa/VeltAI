@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 807)
+# Lume Loop Notes: Phase 4 (round 808)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
@@ -20,6 +20,7 @@ Prompt rule: one screen or one component group per round, max 5 numbered steps. 
 - Privacy: unsent food names stay in Keychain after sign out until that user returns.
 - Owner checks: real iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane mode return.
 - AI consent: existing users asked once more after the account keyed update.
+- Decided, awaiting Isa's review: failed consent save after leaving the screen reports in the same account only (round 808).
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -55,13 +56,14 @@ Prompt rule: one screen or one component group per round, max 5 numbered steps. 
 11. Mounted hooks keep old account data. Done in all listed hooks.
 12. Direct switch skips rest of resetAllStores: analytics, notification settings, reminders, feature use, scan pollers may carry over.
 13. Feedback and leaving screens: text or reason from A stays after direct switch.
-14. AI consent on food.tsx, insights.tsx, privacy.tsx. Round 807: food.tsx in progress. Next: insights.tsx, then privacy.tsx, one per round. Consent save failing after user left must report, not drop.
+14. AI consent on food.tsx, insights.tsx, privacy.tsx. Food.tsx done (round 807). Round 808: ai-consent.tsx failed save report (one follow-up). Then insights.tsx, then privacy.tsx, one per round.
 15. useAIQuery 'unavailable' state stays after a switch until next question.
 16. Signing out changes session before Clerk ends it: a mounted card may read as the leaving user once.
 17. Sub-millisecond read after direct switch can get A's data before queue reports the new account.
+18. Food tab does not notice consent given or withdrawn elsewhere in the same account until remount.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. 18 act warnings (featureFeedbackHost 8, clerkBridgePushToken 4, others). Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error (342) and console.warn (115) in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. Account switch block repeated in six files: shared hook candidate in session.ts (needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 785, 790, 796 to 800, 804, 807 (housekeeping, do in a later round).
+Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. 18 act warnings (featureFeedbackHost 8, clerkBridgePushToken 4, others). Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error (342) and console.warn (115) in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. Account switch block repeated in six files: shared hook candidate in session.ts (needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 785, 790, 796 to 800, 804, 807, 808 (housekeeping, do in a later round).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest at checkpoints. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. Offline, Clerk getToken returns null. No git commands by Claude Code. launchOffline known bug is test.failing.
@@ -70,4 +72,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 807: item 14, food.tsx consent re-read. Then insights.tsx, then privacy.tsx (one per round). Then item 10 malformed 2xx duplicate, then Brain card isError, then full Jest checkpoint, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 808: item 14, ai-consent.tsx failed save report (one follow-up, then park if flagged again). Then insights.tsx, then privacy.tsx. Then item 10 malformed 2xx duplicate, then Brain card isError, then full Jest checkpoint, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.

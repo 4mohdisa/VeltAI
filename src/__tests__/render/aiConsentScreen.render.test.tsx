@@ -8,11 +8,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import AiConsentScreen from '@/app/ai-consent';
+import { useToastStore } from '@/components/display/toastStore';
 import { __resetAiConsentCache, AI_CONSENT_KEY } from '@/lib/ai/consent';
 import { api } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
+import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { setItem } from '@/lib/storage/secureStore';
-import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpers';
 
 jest.mock('@/lib/api', () => ({ api: { ai: { setConsent: jest.fn() } } }));
 
@@ -165,5 +167,96 @@ describe('Fix 15a: consent returns to the screen that asked', () => {
     await press(tree, copy.accept);
     expect(router.replace).not.toHaveBeenCalled();
     expect(router.back).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('row 5, item 14: a save answered late', () => {
+  /** Press Allow, and hold the save until it lands or fails. */
+  async function allowAndHold(from?: string) {
+    let land: () => void = () => undefined;
+    let fail: (e: Error) => void = () => undefined;
+    setConsent.mockReturnValueOnce(
+      new Promise<void>((resolve, reject) => {
+        land = resolve;
+        fail = reject;
+      }),
+    );
+    jest.mocked(useLocalSearchParams).mockReturnValue(from ? { from } : {});
+    const tree = render();
+    await press(tree, copy.accept);
+    const settle = (end: () => void) =>
+      act(async () => {
+        end();
+        await new Promise((r) => setImmediate(r));
+      });
+    return { tree, land: () => settle(land), fail: () => settle(() => fail(new Error('offline'))) };
+  }
+
+  const toast = () => useToastStore.getState().current;
+  const expectNoNavigation = () => {
+    expect(router.back).not.toHaveBeenCalled();
+    expect(router.replace).not.toHaveBeenCalled();
+  };
+
+  const LEAVING: [string, () => Promise<void>][] = [
+    ['an account change', () => setQueueAccount('user-b')],
+    ['a sign-out', closeQueueSession],
+  ];
+
+  beforeEach(async () => {
+    useToastStore.getState().dismiss();
+    await setQueueAccount('user-a');
+    (setItem as jest.Mock).mockClear();
+  });
+  afterEach(async () => {
+    unmountAll();
+    await setQueueAccount(null);
+  });
+
+  test('failed on screen, in the same account: the notice, no toast', async () => {
+    const { tree, fail } = await allowAndHold('/insights');
+    await fail();
+    expect(allText(tree)).toContain(copy.error);
+    expect(toast()).toBeNull();
+    expectNoNavigation();
+  });
+
+  test('failed after the screen was left, in the same account: the toast', async () => {
+    const { fail } = await allowAndHold('/insights');
+    unmountAll();
+    await fail();
+    expect(toast()).toMatchObject({ message: copy.error, tone: 'error' });
+    expectNoNavigation();
+  });
+
+  test('saved after the screen was left: stored, with no toast and no navigation', async () => {
+    const { land } = await allowAndHold('/insights');
+    unmountAll();
+    await land();
+    expect(setItem).toHaveBeenCalledWith(AI_CONSENT_KEY, expect.stringContaining('"owner":"user-a"'));
+    expect(toast()).toBeNull();
+    expectNoNavigation();
+  });
+
+  describe.each(LEAVING)('after %s', (_label, leave) => {
+    test.each(['fail', 'land'] as const)('%s: no notice, no toast, no navigation, and Allow is ready again', async (end) => {
+      const held = await allowAndHold('/insights');
+      await act(leave);
+      await held[end]();
+      expect(allText(held.tree)).not.toContain(copy.error);
+      expect(toast()).toBeNull();
+      expectNoNavigation();
+      expect(setItem).not.toHaveBeenCalledWith(AI_CONSENT_KEY, expect.anything());
+      expect(buttonWithTitle(held.tree, copy.accept)?.props.disabled).toBe(false);
+    });
+
+    test('failed after the screen was left too: no toast', async () => {
+      const { fail } = await allowAndHold('/insights');
+      unmountAll();
+      await leave();
+      await fail();
+      expect(toast()).toBeNull();
+      expectNoNavigation();
+    });
   });
 });

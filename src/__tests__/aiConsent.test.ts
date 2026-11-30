@@ -46,7 +46,7 @@ describe('accept', () => {
     const accepting = acceptAiConsent();
     expect(await stored()).toBeNull();
     land();
-    await accepting;
+    expect(await accepting).toBe(true);
     expect(setConsent.mock.calls).toEqual([[]]);
     expect(await stored()).toEqual({ owner: 'user-a', isGiven: true, at: expect.any(String), version: 1 });
     expect(Number.isNaN(Date.parse((await stored()).at))).toBe(false);
@@ -69,7 +69,7 @@ describe('accept', () => {
     const accepting = acceptAiConsent();
     await leave();
     land();
-    await accepting;
+    expect(await accepting).toBe(false);
     expect(await stored()).toBeNull();
     expect(await hasAiConsent()).toBe(false);
   });
@@ -193,6 +193,6 @@ describe('with no Clerk key (local dev auth mode)', () => {
 
 test('an answer given while signed out is not stored', async () => {
   await setQueueAccount(null);
-  await acceptAiConsent();
+  expect(await acceptAiConsent()).toBe(false);
   expect(await stored()).toBeNull();
 });
