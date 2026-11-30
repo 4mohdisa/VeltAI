@@ -14633,3 +14633,10 @@
 - 2026-12-01 02:40 Kept the checkpoint to two closing checks plus re-running changed tests, and touched code only if a test from the 744 change is red. This is a scheduled checkpoint, not a follow-up round on the flag.
 - 2026-12-01 02:40 Added the first delete answered by a 5xx (still put back, not queued) to item 4 so it is not lost.
 - 2026-12-01 02:40 Notes rewritten under 600 words as the loop note asked: finished items merged, repeats cut.
+- 2026-12-01 02:41 Round 746 picks row 31 item 4 (the listed next step), since the last report named the delete side as NEXT.
+- 2026-12-01 02:41 A first edit refused with 429 is treated as transient and kept under the starting account, like 5xx, because rate limits are temporary. Other 4xx stay not kept.
+- 2026-12-01 02:41 Round 745 checkpoint passed (tsc 0, Jest 419 suites, 3,231 tests), so no checkpoint this round.
+- 2026-12-01 02:41 Flag from last report: one follow up only; the new task is a new step, not a second follow up on the same task.
+- 2026-12-01 02:42 Rewrote the rejected prompt to 5 numbered steps, following the loop note's limit, and made this round the requested checkpoint.
+- 2026-12-01 02:42 Chose the checkpoint because the loop note requires it and it is cheap, so a red gate is caught before row 31 item 3.
+- 2026-12-01 02:42 Did not take the Jev ask or stop suggestions: the exit rule is not met and Isa forbids asking.
