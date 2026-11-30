@@ -155,13 +155,91 @@ test.each([400, 403, 422])('a %i on replay drops it with a message, and the food
   expect(shown()).toEqual(['Oats', 'Rice']);
 });
 
-test.each([400, 403, 422, 500])('a %i is not queued, and a refresh brings the food back', async (status) => {
+test.each([400, 403, 422])('a %i is not queued, and a refresh brings the food back', async (status) => {
   answerOnce(status);
   deleteFoodItem(OATS);
   await settle();
   expect(pendingCount()).toBe(0);
   await refresh();
   expect(shown()).toEqual(['Oats', 'Rice']);
+});
+
+test('a 404 is not queued: the food is already gone', async () => {
+  server.rows = [row(RICE, 'Rice')];
+  deleteFoodItem(OATS);
+  await settle();
+  expect([pendingCount(), toast()]).toEqual([0, null]);
+  await refresh();
+  expect(shown()).toEqual(['Rice']);
+});
+
+const LATE_MS = 14_000; // just inside the request deadline
+const html = { json: async () => JSON.parse('<html>') as unknown };
+const envelope = { json: async () => ({ data: null, error: 'failed' }) };
+const UNSURE: [string, object][] = [
+  ['a 500', { ok: false, status: 500, ...envelope }],
+  ['a 502 page from a proxy', { ok: false, status: 502, ...html }],
+  ['a 503', { ok: false, status: 503, ...envelope }],
+  ['a 408', { ok: false, status: 408, ...envelope }],
+  ['a 429', { ok: false, status: 429, ...envelope }],
+  ['a 2xx that is not JSON', { ok: true, status: 200, ...html }],
+  ['a 2xx cut off after null', { ok: true, status: 200, json: async () => null }],
+];
+
+describe.each(UNSURE)('a first delete answered late by %s', (_label, response) => {
+  /** Delete, and get that answer, with the food deleted by the server or not. */
+  async function deleteUnsure(isDeleted: boolean) {
+    const fetchMock = globalThis.fetch as unknown as jest.Mock;
+    const serve = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementationOnce(async (...request: unknown[]) => {
+      if (isDeleted) await serve(...request);
+      await new Promise((r) => setTimeout(r, LATE_MS));
+      return response;
+    });
+    deleteFoodItem(OATS);
+    await jest.advanceTimersByTimeAsync(LATE_MS);
+    server.deletes.length = 0;
+  }
+
+  beforeEach(async () => {
+    jest.useFakeTimers();
+    await setQueueAccount('user-a');
+  });
+
+  test.each([false, true])('is queued and not put back, and the replay sends it once (deleted the first time: %s)', async (isDeleted) => {
+    await deleteUnsure(isDeleted);
+    expect([pendingCount(), toast()]).toEqual([1, null]);
+    await refresh();
+    expect(shown()).toEqual(['Rice']);
+    await flush();
+    await flush();
+    expect(server.deletes).toEqual([OATS]);
+    expect(server.rows.map((r) => r.id)).toEqual([RICE]);
+    expect([pendingCount(), toast()]).toEqual([0, null]);
+    await refresh();
+    expect(shown()).toEqual(['Rice']);
+  });
+
+  test('is sent by no other account', async () => {
+    await deleteUnsure(false);
+    await resetAllStores();
+    await setQueueAccount('user-b');
+    await flush();
+    await refresh();
+    expect(server.deletes).toEqual([]);
+    expect(shown()).toEqual(['Oats', 'Rice']);
+    await setQueueAccount('user-a');
+    expect(pendingCount()).toBe(0);
+  });
+
+  test('after another account signed in is dropped', async () => {
+    const answered = deleteUnsure(false);
+    await resetAllStores();
+    await setQueueAccount('user-b');
+    await answered;
+    await setQueueAccount('user-a');
+    expect(pendingCount()).toBe(0);
+  });
 });
 
 test('a delete that meets an expired session is sent once the same account is back', async () => {

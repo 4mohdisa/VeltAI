@@ -130,7 +130,7 @@ test('a scan that never reached the server sends and queues nothing, and its dra
 
 test('a discard the server refused can be made again once the row is back', async () => {
   const id = await serverCard();
-  answerOnce(500);
+  answerOnce(422);
   await discard(id);
   expect(pendingCount()).toBe(0);
   await discard(await serverCard());

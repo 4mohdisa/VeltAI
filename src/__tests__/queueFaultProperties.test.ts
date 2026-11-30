@@ -186,12 +186,8 @@ class Faults {
   private judgeLast(item: Item, write: Write, { op, isQueued, wasQueued }: { op: string; isQueued: boolean; wasQueued: boolean }): void {
     const what = `${item.name} (${write.method} ${write.fault})`;
     const isPost = write.method === 'POST';
-    // A first try of an edit or delete the server was too busy for is not queued
-    // (foodOfflineEdit, foodOfflineDelete).
-    const wasWaiting = wasQueued && (write.method === 'PATCH' || op === 'flush');
-    const mustStay = isOneOf(LOST, write.fault) || (isOneOf(BUSY, write.fault) && (isPost || wasWaiting));
+    const mustStay = isOneOf(LOST, write.fault) || isOneOf(BUSY, write.fault);
     if (mustStay && !isQueued) this.problems.push(`${what} was lost`);
-    if (isOneOf(BUSY, write.fault) && !isQueued) item.excused = true;
     // One already queued waits for the replay to be refused.
     const mustGo = isOneOf(REFUSED, write.fault) && (isPost || op === 'flush' || !wasQueued);
     if (mustGo && isQueued) this.problems.push(`${what} was kept`);

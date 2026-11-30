@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 746)
+# Lume Loop Notes: Phase 4 (round 747)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Checkpoints passed: 720, 726, 729, 731, 734, 735, 738, 740, 745. Round 746: checkpoint (rejected prompt rewritten to 5 steps). Next checkpoint: 750.
+Clean bug hunt rounds: 0 of 10. Checkpoints passed: 720 to 745, 746. Next checkpoint: 750.
 Offline launch (row 31): reproduced, not fixed. Held as test.failing in launchOffline.render.test.tsx.
 
 ## Blocked on Isa (do not retry)
@@ -28,8 +28,8 @@ Offline launch (row 31): reproduced, not fixed. Held as test.failing in launchOf
 
 ## Open work (row 31), in order
 1. Offline launch: waits for Clerk cache approval. If approved: add cache, test reconnect, sign out clearing, offline wait, failed Keychain read.
-2. DONE 736 to 745: notification settings, daily reminders, launch Keychain read, checkpoints, settings change repeat, sign out during daily run, reminders cleared on sign out mid schedule, first food edit answered by 5xx or unreadable 2xx queued (744).
-3. NEXT: first edit refused with 429 kept and queued; first delete answered by 5xx or unreadable 2xx queued, not put back (deleteServerFood, mutations.ts).
+2. DONE 736 to 745 (notification settings, daily reminders, launch Keychain read, checkpoints, sign out during daily run, first food edit answered by 5xx or unreadable 2xx queued in 744).
+3. NOW (747): first edit refused with 429 or 408 kept and queued; first delete answered by 5xx or unreadable 2xx queued, not put back. Reverses round 744 pinned rule in foodOfflineEdit.test.ts and foodEditConflict.test.ts.
 4. Replay before food on screen, answer lost: next edit can conflict.
 5. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Wrong but right-type saved value accepted.
 6. Server rejecting a token Clerk accepts never ends session (401). Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
@@ -57,7 +57,7 @@ Sign out: workout after another sign in counts under that account (queue.ts). Pl
 - No food, body or workout values in analytics. Analytics and notifications off by default.
 - Health null when not granted. Snapshots by hand, never -u. Rows 16-17: rollback is forward fix only.
 - Scan body 24 MB, image 15 MB decoded. Unknown food figures show en dash, never 0.
-- Writes kept under starting account on 5xx, 429 (transient), timeout, lost connection or 401; other 4xx not kept (except 401 on first try); another account's write dropped. Late reads after sign out or switch dropped.
+- Writes kept under starting account on 5xx, 429, 408 (transient), timeout, lost connection or 401; other 4xx not kept (except 401 on first try); another account's write dropped. Late reads after sign out or switch dropped.
 - Late 401 after switch must not end new account's session. API client never re-sends a 401 as another account.
 - Queued edits replay independently; one failing edit does not block the rest.
 - Onboarding answers bound to the account that gave them. Corrupt lume.onboarding reads as no answers; not deleted.
@@ -79,4 +79,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 746: checkpoint (tsc and full Jest, no edits). Round 747: row 31 item 3. Round 748 onward: items 4 onward. Checkpoint at 750. Bug hunt rounds start after row 31 items are done.
+Round 747: row 31 item 3 (429 and 408 queued on first edit; 5xx or unreadable 2xx delete queued). Round 748 onward: items 4 onward. Checkpoint at 750. Bug hunt rounds start after row 31 items are done.

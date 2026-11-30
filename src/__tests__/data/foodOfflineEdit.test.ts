@@ -203,6 +203,8 @@ const UNSURE: [string, object][] = [
   ['a 2xx cut off after null', { ok: true, status: 200, json: async () => null }],
   ['a 500', { ok: false, status: 500, json: async () => ({ data: null, error: 'failed' }) }],
   ['a 502 page from a proxy', { ok: false, status: 502, ...html }],
+  ['a 408', { ok: false, status: 408, json: async () => ({ data: null, error: 'failed' }) }],
+  ['a 429', { ok: false, status: 429, json: async () => ({ data: null, error: 'failed' }) }],
   ['a 503', { ok: false, status: 503, ...html }],
 ];
 
@@ -550,7 +552,7 @@ test('an edit saved with its answer lost at sign-out is not a conflict with the 
   expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
 });
 
-test.each([400, 403, 408, 422, 429])('a %i is not queued', async (status) => {
+test.each([400, 403, 422])('a %i is not queued', async (status) => {
   answerOnce(status);
   editFoodItem(ID, { calories: 300 });
   await settle();

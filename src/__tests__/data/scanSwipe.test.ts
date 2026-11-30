@@ -227,7 +227,7 @@ describe('the discard signal', () => {
 
   test('swiped again after the server refused the delete and the row came back: none added', async () => {
     const id = await scan('ready');
-    answerOnce(500);
+    answerOnce(422);
     await swipe(id);
     await hydrateFoodLog(DAY);
     expect(items()).toEqual([expect.objectContaining({ id: serverId })]);

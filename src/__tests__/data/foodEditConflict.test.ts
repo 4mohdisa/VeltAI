@@ -138,7 +138,7 @@ test('a failed refetch leaves the edit on screen', async () => {
 });
 
 test('any other failure keeps its behaviour: no toast, and a refresh shows the server row', async () => {
-  answerOnce(429);
+  answerOnce(422);
   editFoodItem(ID, { calories: 300 });
   await settle();
   expect(toast()).toBeNull();

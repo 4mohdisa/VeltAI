@@ -7,7 +7,7 @@ import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
-import { amendQueued, beginWrite, discardQueued, enqueue, isRetryable, isSessionExpired, keepWrite, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, rebaseQueued, runOrQueue, runOrQueueSequence, whenLanded, type WriteOwner } from '@/lib/offline/queue';
+import { amendQueued, beginWrite, discardQueued, enqueue, isRetryable, keepWrite, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, rebaseQueued, runOrQueue, runOrQueueSequence, whenLanded, type WriteOwner } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, mealsFromLogs, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
@@ -313,7 +313,7 @@ onEditedLanded((row, edits, path) => {
   const missing = Object.entries(edits).filter(
     ([field, value]) => path === SCAN_CONFIRM_PATH || (field in held && held[field] !== value),
   );
-  if (missing.length > 0) sync(saveFoodEdit(row.id, Object.fromEntries(missing), true));
+  if (missing.length > 0) sync(saveFoodEdit(row.id, Object.fromEntries(missing)));
 });
 
 // --- Food log ---
@@ -428,9 +428,8 @@ const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
 // Rows with a PATCH on the wire. An edit made meanwhile waits for its answer, which
 // brings the version it has to carry. `edit` is the last one it was asked to save, for
 // its owner's queue should they sign out meanwhile. A run without one was superseded
-// (supersedeEditRun), so its answer is ignored. `wasQueued` carries an edit that waited in
-// the queue, which a busy server does not drop.
-type EditRun = { by: WriteOwner; edit?: FoodLogPatch; wasQueued: boolean; done: Promise<void> };
+// (supersedeEditRun), so its answer is ignored.
+type EditRun = { by: WriteOwner; edit?: FoodLogPatch; done: Promise<void> };
 const savingEdits = new Map<string, EditRun>();
 
 const supersedeEditRun = (id: string): void => {
@@ -529,11 +528,7 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
         showToast({ message: i18n.t('food.noLongerInLogMessage'), tone: 'error' });
         return;
       }
-      // A 4xx means a first try did not land, so it is not queued. A queued one outlasts a
-      // busy server's (429).
-      const isRefused = e instanceof ApiError && e.status >= 400 && e.status < 500 && !isSessionExpired(e);
-      const keeps = isRetryable(e) && (run.wasQueued || !isRefused);
-      if (keeps && !queuedEdit(id)) {
+      if (isRetryable(e) && !queuedEdit(id)) {
         await keepWrite(run.by, FOOD_EDIT_PATH, heldEdit(id) ?? edit, id, sent);
         await rebaseQueued(id, { tries });
       }
@@ -549,10 +544,9 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
  *  refetched row, until the user saves again, unless what changed it is an earlier try
  *  whose answer was lost: then it is sent again on the version that try gave the row.
  *  One for a food the server no longer
- *  has (404) is dropped with its row. One that got no answer, an unreadable 2xx
- *  or a 5xx may have landed: it is queued, as is one that met an expired session, and
- *  stays held until the queue has sent it. */
-const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Promise<void> => {
+ *  has (404) is dropped with its row. One worth another try (isRetryable)
+ *  is queued, and stays held until the queue has sent it. */
+const saveFoodEdit = (id: string, changes: FoodLogPatch): Promise<void> => {
   // A queued edit read late may have fields the held one does not.
   const queued = queuedEdit(id)?.body as FoodLogPatch | undefined;
   holdEdit(id, { ...queued, ...heldEdit(id), ...changes });
@@ -560,10 +554,9 @@ const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Pro
   const current = savingEdits.get(id);
   if (current && current.by.session === queueSession()) {
     current.edit = heldEdit(id);
-    current.wasQueued ||= wasQueued;
     return current.done;
   }
-  const run: EditRun = { by: beginWrite(), edit: heldEdit(id), wasQueued, done: Promise.resolve() };
+  const run: EditRun = { by: beginWrite(), edit: heldEdit(id), done: Promise.resolve() };
   savingEdits.set(id, run);
   run.done = sendHeldEdits(id, run).finally(() => {
     if (savingEdits.get(id) === run) savingEdits.delete(id);
@@ -611,8 +604,8 @@ const sendDelete = async (id: string): Promise<void> => {
   }
 };
 
-/** Delete a server row, once. One that got no answer, or met an expired session, is
- *  queued, and stays out of the log; one the server refuses comes back on the next refresh. */
+/** Delete a server row, once. One worth another try (isRetryable) is queued, and stays
+ *  out of the log; one the server refuses comes back on the next refresh. */
 const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   if (food().deletedIds[id]) return;
   supersedeEditRun(id);
@@ -626,7 +619,7 @@ const deleteServerFood = async (id: string, day?: string): Promise<void> => {
       if (isRetryable(e)) await keepWrite(by, FOOD_DELETE_PATH, body);
       return;
     }
-    if (e instanceof ApiError && !isSessionExpired(e)) {
+    if (!isRetryable(e)) {
       markDeleted(id, false);
       throw e;
     }

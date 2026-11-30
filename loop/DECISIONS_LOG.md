@@ -14640,3 +14640,8 @@
 - 2026-12-01 02:42 Rewrote the rejected prompt to 5 numbered steps, following the loop note's limit, and made this round the requested checkpoint.
 - 2026-12-01 02:42 Chose the checkpoint because the loop note requires it and it is cheap, so a red gate is caught before row 31 item 3.
 - 2026-12-01 02:42 Did not take the Jev ask or stop suggestions: the exit rule is not met and Isa forbids asking.
+- 2026-12-01 02:43 Chose item 3 as the next step because the notes name it as NEXT and the latest report agrees.
+- 2026-12-01 02:43 408 is queued like 429: the existing decision lists transient failures as kept, and the queue already retries 408.
+- 2026-12-01 02:43 Lone pinned assertions for 429 and 408 are changed, as the round 744 report asked, and recorded in DECISIONS.md.
+- 2026-12-01 02:43 Jev ask (37%) not taken: Isa forbids asking. Jev stop (7%) not taken: exit rule not met, 3 of 10 clean bug hunt rounds still to do.
+- 2026-12-01 02:43 Jev continue (56%) matches the plan, so the round runs as a normal row step.
