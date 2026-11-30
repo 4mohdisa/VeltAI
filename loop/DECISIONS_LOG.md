@@ -14867,3 +14867,8 @@
 - 2026-12-01 03:58 Chose the checkpoint over Jev's aiBrain.ts pick (90%): the loop note makes this round a full type check and full app Jest run, and shared hooks changed in round 796 with no full run since round 783.
 - 2026-12-01 03:58 Recorded the round 796 automatic flag as a false positive, not retried: the report shows tsc 0 errors and 627 tests passing across 76 suites. It is listed below only because the loop note asks for it.
 - 2026-12-01 03:58 aiBrain.ts item 11 moves to round 798, after the checkpoint result is known, because a red full run would change what to fix first.
+- 2026-12-01 03:59 Round 797 checkpoint was green (427 suites, 3,654 tests, tsc 0), so round 798 moves to item 11 aiBrain.ts as the notes planned.
+- 2026-12-01 03:59 Item 11 stays in one module per round; hooks.ts (useWeeklyMacros, useHydration) waits for the next round.
+- 2026-12-01 03:59 No new shared account switch helper: still needs Isa's approval, so each module copies the existing pattern.
+- 2026-12-01 03:59 Round 796 flag (gymSchedule.ts) was treated as already handled; no retry.
+- 2026-12-01 03:59 Full Jest not run this round; only changed suites and tsc, per the testing rules.

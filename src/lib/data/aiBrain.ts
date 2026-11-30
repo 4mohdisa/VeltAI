@@ -4,7 +4,7 @@
 // empty/loading/not-enough-data states with or without a backend. See src/lib/api ai.* for the endpoint
 // reconciliation (anomalies + PATCH mark-shown/engaged have no server route and
 // resolve to empty/no-op).
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { showToast } from '@/components/display/toastStore';
 import { api, ApiError } from '@/lib/api';
@@ -13,8 +13,21 @@ import i18n from '@/lib/i18n';
 import type { AIAnomaly, AIBrainProfile, AIInsight, MorningBrief } from '@/lib/types';
 import { handleUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { isAnomalies, isAnswer, isInsights, isMorningBrief, isProfile } from './aiShapes';
 import { readInSession } from './session';
+
+/** The signed in session, to read by. `clear` runs in the render that sees it change, so the
+ *  last account's answer goes before the new read, as for useEnergyWeek. */
+function useReadSession(clear: () => void): number {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    clear();
+  }
+  return session;
+}
 
 /** Today's morning brief, or null when there's none / not enough data. Marks it
  *  shown (best-effort) once fetched. Fetches NOTHING until the one-time
@@ -23,6 +36,11 @@ export function useMorningBrief(): { brief: MorningBrief | null; loading: boolea
   const [brief, setBrief] = useState<MorningBrief | null>(null);
   const [loading, setLoading] = useState(true);
   const [isError, setIsError] = useState(false);
+  const session = useReadSession(() => {
+    setBrief(null);
+    setLoading(true);
+    setIsError(false);
+  });
 
   useEffect(() => {
     let active = true;
@@ -46,7 +64,7 @@ export function useMorningBrief(): { brief: MorningBrief | null; loading: boolea
     return () => {
       active = false;
     };
-  }, []);
+  }, [session]);
 
   return { brief, loading, isError };
 }
@@ -69,6 +87,12 @@ export function useInsights(): {
   const [isError, setIsError] = useState(false);
   // Bumped by refetch to run the read again.
   const [attempt, setAttempt] = useState(0);
+  const session = useReadSession(() => {
+    setInsights([]);
+    setAnomalies([]);
+    setLoading(true);
+    setIsError(false);
+  });
 
   useEffect(() => {
     let active = true;
@@ -94,7 +118,7 @@ export function useInsights(): {
     return () => {
       active = false;
     };
-  }, [attempt]);
+  }, [attempt, session]);
 
   const refetch = useCallback(() => {
     setLoading(true);
@@ -125,6 +149,11 @@ export function useBrainProfile(): {
   const [profile, setProfile] = useState<AIBrainProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [isError, setIsError] = useState(false);
+  const session = useReadSession(() => {
+    setProfile(null);
+    setLoading(true);
+    setIsError(false);
+  });
 
   useEffect(() => {
     let active = true;
@@ -141,7 +170,7 @@ export function useBrainProfile(): {
     return () => {
       active = false;
     };
-  }, []);
+  }, [session]);
 
   const notEnoughData = profile === null || profile.not_enough_data === true;
   return { profile, loading, notEnoughData, isError };

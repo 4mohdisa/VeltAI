@@ -1,7 +1,8 @@
 // PHASE4_ROWS.md row 31: the AI hooks (src/lib/data/aiBrain.ts) give only an answer to the
-// account signed in, in the shape the screens read; any other is a failed read, never an empty
-// one. Mounts the real hooks and API client through the shared harness; fetch and the consent
+// account signed in, in the shape the screens read. Another shape is a failed read, never an
+// empty one; a change of account drops what is shown and reads again. Mounts the real hooks and API client through the shared harness; fetch and the consent
 // check are mocked, so every body here is what the server sends.
+import { useLayoutEffect } from 'react';
 import TestRenderer from 'react-test-renderer';
 
 import { useToastStore } from '@/components/display/toastStore';
@@ -64,9 +65,10 @@ beforeEach(async () => {
   await setQueueAccount('user-a');
 });
 
-const LEAVING: [string, () => Promise<unknown>][] = [
-  ['sign out', async () => closeQueueSession()],
-  ['account switch', async () => setQueueAccount('user-b')],
+const switchToB = () => setQueueAccount('user-b');
+const LEAVING: [string, () => Promise<void>][] = [
+  ['sign out', closeQueueSession],
+  ['account switch', switchToB],
 ];
 
 type Read = { shown: unknown; isEmpty: boolean; isError: boolean; loading: boolean };
@@ -90,6 +92,7 @@ describe.each<{
   useRead: () => Read;
   nothing: unknown;
   good: [label: string, body: unknown, shown: unknown][];
+  ofB: [body: unknown, shown: unknown];
   empty: [label: string, body: unknown][];
   bad: [label: string, body: unknown][];
 }>([
@@ -99,6 +102,7 @@ describe.each<{
     useRead: useBriefRead,
     nothing: null,
     good: [['a brief', { brief: 'Eat more protein.' }, 'Eat more protein.']],
+    ofB: [{ brief: 'Take a rest day.' }, 'Take a rest day.'],
     empty: [
       ['not enough data', NOT_ENOUGH],
       ['an empty brief', { brief: '' }],
@@ -117,6 +121,7 @@ describe.each<{
     useRead: useInsightsRead,
     nothing: [],
     good: [['an insight', [INSIGHT], ['i1']]],
+    ofB: [[{ ...INSIGHT, id: 'i2' }], ['i2']],
     empty: [['no insights', []]],
     bad: [
       ['null', null],
@@ -142,6 +147,7 @@ describe.each<{
       ['an anomaly', [ANOMALY], ['a1']],
       ['an anomaly with no text', [{ ...ANOMALY, title: null, body: undefined }], ['a1']],
     ],
+    ofB: [[{ ...ANOMALY, id: 'a2' }], ['a2']],
     empty: [['no anomalies', []]],
     bad: [
       ['null', null],
@@ -162,6 +168,7 @@ describe.each<{
       ['a learned profile', BRAIN, 2100],
       ['a profile with no scans', { ...BRAIN, scan_accuracy_profile: undefined }, 2100],
     ],
+    ofB: [{ ...BRAIN, typical_daily_calories: 1800 }, 1800],
     empty: [['not enough data', NOT_ENOUGH]],
     bad: [
       ['null', null],
@@ -173,8 +180,9 @@ describe.each<{
       ['no rebuild time', { ...BRAIN, last_rebuilt: undefined }],
     ],
   },
-])('$name', ({ path, useRead, nothing, good, empty, bad }) => {
+])('$name', ({ path, useRead, nothing, good, ofB, empty, bad }) => {
   const FAILED = { shown: nothing, isEmpty: false, isError: true, loading: false };
+  const READING_AGAIN = { shown: nothing, isError: false, loading: true };
 
   async function read(reply: Reply) {
     replies[path] = reply;
@@ -196,11 +204,52 @@ describe.each<{
   });
 
   test.each(LEAVING)('drops an answer that comes after a %s', async (_label, leave) => {
-    const answer = hold(path);
+    const answerA = hold(path);
     const hook = await mountHook(useRead, undefined);
-    await leave();
-    await answer({ data: good[0][1] });
+    const answerNext = hold(path);
+    await TestRenderer.act(leave);
+    await answerA({ data: good[0][1] });
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
+
+    await answerNext({ data: ofB[0] });
+    expect(hook.latest()).toMatchObject({ shown: ofB[1], isError: false, loading: false });
+    hook.unmount();
+  });
+
+  test.each(LEAVING)('clears what it shows after a %s', async (_label, leave) => {
+    replies[path] = { data: good[0][1] };
+    const hook = await mountHook(useRead, undefined);
+    expect(hook.latest()).toMatchObject({ shown: good[0][2], loading: false });
+    hold(path);
+    await TestRenderer.act(leave);
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
+    hook.unmount();
+  });
+
+  test.each(LEAVING)('clears its error after a %s', async (_label, leave) => {
+    replies[path] = { data: bad[0][1] };
+    const hook = await mountHook(useRead, undefined);
     expect(hook.latest()).toEqual(FAILED);
+    hold(path);
+    await TestRenderer.act(leave);
+    expect(hook.latest()).toMatchObject(READING_AGAIN);
+    hook.unmount();
+  });
+
+  test("shows B its own answer and never A's", async () => {
+    const seen: unknown[] = [];
+    replies[path] = { data: good[0][1] };
+    const hook = await mountHook(() => {
+      const read = useRead();
+      useLayoutEffect(() => void seen.push(read.shown));
+      return read;
+    }, undefined);
+    const answerB = hold(path);
+    seen.length = 0;
+    await TestRenderer.act(switchToB);
+    await answerB({ data: ofB[0] });
+    expect(seen).not.toContainEqual(good[0][2]);
+    expect(hook.latest()).toMatchObject({ shown: ofB[1], isError: false, loading: false });
     hook.unmount();
   });
 
@@ -221,21 +270,53 @@ test.each(LEAVING)('useInsights: after a %s a refetch leaves neither list on scr
 
   const answer = hold('insights');
   TestRenderer.act(() => hook.latest()?.refetch());
-  await leave();
+  hold('insights');
+  await TestRenderer.act(leave);
   await answer({ data: [INSIGHT] });
-  expect(hook.latest()).toMatchObject({ insights: [], anomalies: [], isError: true, loading: false });
+  expect(hook.latest()).toMatchObject({ insights: [], anomalies: [], isError: false, loading: true });
   hook.unmount();
 });
 
-test.each(LEAVING)('useMorningBrief: a consent read before a %s fetches no brief after it', async (_label, leave) => {
+function holdConsent() {
   let consent: (ok: boolean) => void = () => undefined;
   mockHasAiConsent.mockReturnValueOnce(new Promise((resolve) => (consent = resolve)));
+  return (ok: boolean) => {
+    consent(ok);
+    return settle();
+  };
+}
+
+test.each(LEAVING)('useMorningBrief: a consent read before a %s fetches no brief after it', async (_label, leave) => {
+  const consentOfA = holdConsent();
   const hook = await mountHook(() => useMorningBrief(), undefined);
-  await leave();
-  consent(true);
-  await settle();
+  holdConsent();
+  await TestRenderer.act(leave);
+  await consentOfA(true);
   expect(asked).toEqual([]);
-  expect(hook.latest()).toMatchObject({ brief: null, loading: false });
+  expect(hook.latest()).toEqual({ brief: null, isError: false, loading: true });
+  hook.unmount();
+});
+
+test.each([
+  ['given', true, ['morning-brief'], 'Take a rest day.'],
+  ['not given', false, [], null],
+])("useMorningBrief: B's consent is read before B's brief, %s", async (_label, isGiven, askedForB, shown) => {
+  replies['morning-brief'] = { data: { brief: 'Eat more protein.' } };
+  const hook = await mountHook(() => useMorningBrief(), undefined);
+  expect(hook.latest()?.brief?.brief).toBe('Eat more protein.');
+
+  const consentOfB = holdConsent();
+  replies['morning-brief'] = { data: { brief: 'Take a rest day.' } };
+  asked = [];
+  await TestRenderer.act(switchToB);
+  await settle();
+  expect(mockHasAiConsent).toHaveBeenCalledTimes(2);
+  expect(asked).toEqual([]);
+
+  await consentOfB(isGiven);
+  expect(asked).toEqual(askedForB);
+  expect(hook.latest()).toMatchObject({ isError: false, loading: false });
+  expect(hook.latest()?.brief?.brief ?? null).toBe(shown);
   hook.unmount();
 });
 
