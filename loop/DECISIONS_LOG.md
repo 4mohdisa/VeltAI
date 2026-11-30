@@ -14746,3 +14746,7 @@
 - 2026-12-01 03:18 Rewrote the rejected round 767 prompt: added the loop/phase4 only rule, no git commands, and protected files list. Reason: loop rejected it for missing the branch rule.
 - 2026-12-01 03:18 Chose the leaving screen guard because it is the open item 5 work and was marked in progress in round 767. Feedback host was already done in 767.
 - 2026-12-01 03:18 Kept rounds 768 and 769 as bug hunt, one method each, as the notes say. Round 770 stays the full checkpoint.
+- 2026-12-01 03:19 Chose the bug hunt read code round, since the Round 768 report flagged a concrete stuck loading state on the leaving screen. Small and self contained.
+- 2026-12-01 03:19 Round 770 stays the full checkpoint as planned. Round 769 is not a closing check, so the flag rule does not apply.
+- 2026-12-01 03:19 Folded the missing row 31 log lines for rounds 759 and 766 into this round, so the progress file is current.
+- 2026-12-01 03:19 Help and feedback reply shape check left for a later bug hunt round to keep this prompt to one component.

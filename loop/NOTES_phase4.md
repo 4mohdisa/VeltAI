@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 768)
+# Lume Loop Notes: Phase 4 (round 769)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
 Last full checkpoint: 763 (tsc 0; Jest 422 suites, 3,532 tests). Next checkpoint: 770.
-Rounds 756 to 760 not logged in row 31 (no reconstruction).
+Rounds 756 to 760 not logged in row 31 (no reconstruction). Rounds 759 and 766 get one line each in row 31 (round 769).
 Prompts: one component per round, 5 numbered steps or fewer. Every prompt states the loop/phase4 branch rule.
 
 ## Blocked on Isa (do not retry)
@@ -30,7 +30,7 @@ Prompts: one component per round, 5 numbered steps or fewer. Every prompt states
 ## Open work (row 31)
 1. Offline launch: waits for Clerk cache approval.
 2-4. DONE.
-5. DONE: gym, aiBrain, energy, energyRange, leaving, feedback host (767). Round 768: leaving screen reason send with storeInSession (running).
+5. DONE: gym, aiBrain, energy, energyRange, leaving, feedback host (767). Round 768: leaving reply ignores late replies and malformed replies (11 cases). Round 769: check Send button loading state after a dropped reply.
 6. Server 401 on a token Clerk accepts never ends session. Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
 7. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
 8. Analytics buffer overwritten after failed read.
@@ -43,7 +43,7 @@ Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 Brain profile card ignores isError; Today energy card shows no error; training screen shows no error.
-Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders if permission granted. gymShapes.ts holds shared helpers; rename to energyShapes.ts when convenient. Always-failing edit or delete retries silently. Failed Keychain deletes ignored. Sheet opened before own edit can undo it. Mounted screens keep loaded data after account switch. Recent week fails: surviving older week's last day acts as latest (left as decided). Unknown feedback category has blank title. Rating form saved prompts read device storage unguarded (left as decided).
+Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Other: Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders if permission granted. gymShapes.ts holds shared helpers; rename to energyShapes.ts when convenient. Always-failing edit or delete retries silently. Failed Keychain deletes ignored. Sheet opened before own edit can undo it. Mounted screens keep loaded data after account switch. Recent week fails: surviving older week's last day acts as latest (left as decided). Unknown feedback category has blank title. Rating form saved prompts read device storage unguarded (left as decided). Leaving screen: Send button stays loading after a dropped reply (round 769 checks). Help and feedback sends: no reply shape check.
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -67,7 +67,6 @@ Sign out: workout after another sign in counts under that account (queue.ts). Pl
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - React Compiler on in Jest for app source only.
 - Jev signals: advisory only; not mentioned to Claude Code.
-- Round 768: loop rejected round 767 prompt for missing branch rule; rewritten with loop/phase4 rule.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest after shared changes. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. Offline, Clerk getToken returns null. Set fetch after requires in render tests. hooks.ts has no shape check; use readInSession. zsh does not split unquoted variables. No git commands by Claude Code.
@@ -76,5 +75,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 768: leaving screen reason send (running). Round 769: bug hunt, read code. Round 770: full checkpoint. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
-Spotted, not fixed: help and feedback sends guard late replies but not reply shape; always-failing edit or delete retries silently; failed Keychain deletes ignored; analytics buffer overwritten after failed read (not rechecked); signed-out foreground schedules default reminders; energy figure on Today card has no error state; brain profile card ignores isError; training screen shows no error; mounted screens keep loaded data after account switch; recent week fallback as decided; gymShapes.ts rename.
+Round 769: bug hunt, read leaving.tsx send state (running); also row 31 lines for rounds 759 and 766. Round 770: full checkpoint (tsc, full Jest, Go). Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Spotted, not fixed: help and feedback sends guard late replies but not reply shape; always-failing edit or delete retries silently; failed Keychain deletes ignored; analytics buffer overwritten after failed read (not rechecked); signed-out foreground schedules default reminders; energy figure on Today card has no error state; brain profile card ignores isError; training screen shows no error; mounted screens keep loaded data after account switch; recent week fallback as decided; gymShapes.ts rename; isSaved one-line check duplicated in leaving.tsx and FeatureFeedbackHost.tsx (share when Help and feedback gets a shape check).

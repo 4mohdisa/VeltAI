@@ -78,11 +78,13 @@ export default function LeavingScreen() {
   const sendReason = async () => {
     setSendState('sending');
     try {
-      await storeInSession(api.feedback.post({ category: 'account', message: `leaving_reason:${reason}` }), (reply) => {
+      const request = api.feedback.post({ category: 'account', message: `leaving_reason:${reason}` });
+      const isShown = await storeInSession(request, (reply) => {
         if (!isSaved(reply)) throw new Error('unexpected answer');
         setSendState('sent');
         showToast({ message: t('subscription.leaving.sent'), tone: 'success' });
       });
+      if (!isShown) setSendState('idle');
     } catch {
       setSendState('idle');
       showToast({ message: t('subscription.leaving.sendFailed'), tone: 'error' });

@@ -150,12 +150,13 @@ describe.each([
     ['a saved reason', () => ({ id: 'f1' })],
     ['a failure', () => Promise.reject(new Error('offline'))],
     ['a malformed reply', () => ({})],
-  ])('%s is dropped: no message, and the screen is as it was', async (_kind, reply) => {
+  ])('%s is dropped: no message, and Send is ready again', async (_kind, reply) => {
     const land = await sendAndHold();
     await leave();
     const tree = await land(reply());
     expect(showToast).not.toHaveBeenCalled();
-    expect(send(tree).props.loading).toBe(true);
+    expect(send(tree).props.loading).toBe(false);
+    expect(send(tree).props.disabled).toBe(false);
   });
 });
 
