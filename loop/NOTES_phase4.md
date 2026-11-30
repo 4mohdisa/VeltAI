@@ -1,11 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 728)
+# Lume Loop Notes: Phase 4 (round 729)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, one task, state the branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
 Round 726: tsc 0, full Jest 413 suites and 3,063 tests green, ESLint 0 on touched files.
-Round 727: design only (OFFLINE_EDIT_409_DESIGN.md). Checks not run; flag handled by round 728 checks.
+Round 728: edit-then-409 fix built (11 new tests, 55 suites and 720 tests green). Full Jest and lint not yet run.
+Round 729: checkpoint (tsc, full Jest, lint on touched files) answering the flag on 728.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -26,13 +27,16 @@ Round 727: design only (OFFLINE_EDIT_409_DESIGN.md). Checks not run; flag handle
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31)
-1. Round 728 (in progress): build edit-then-409 fix per OFFLINE_EDIT_409_DESIGN.md. Self 409 after a lost answer.
+1. Round 729: checkpoint (tsc, full Jest, lint). Then the Keychain fix.
 2. Keychain read that fails once reads as no answers, so next save overwrites good ones.
-3. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
-4. Server rejecting a token Clerk accepts never ends the session (401 path). Launch gate trusts local completed flag over server. Onboarding user becomes signedIn after refresh.
-5. Link to running app that arrives before gate answers may open its screen while unknown (untested). Protected screens have no guard for links to a running app. Strava return has no screen while running.
-6. Owner check: sign in on device with real Clerk, revoked session, return after 30 min in airplane mode.
-7. Found in 727, not fixed: first edit answered by unreadable 2xx or late 5xx is not queued; failed fetch after 409 drops the edit (round 728 fixes); held edits lost on restart after real conflict; sending twice may run server learning twice.
+3. Edit answered by an unreadable 2xx or late 5xx is not queued; its next edit can still conflict with itself.
+4. After a 429 or 5xx drops a first edit, its value stays on screen until refresh.
+5. Replay before the food is on screen, answer lost: next edit can still conflict (no row recorded).
+6. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
+7. Server rejecting a token Clerk accepts never ends the session (401 path). Launch gate trusts local completed flag over server. Onboarding user becomes signedIn after refresh.
+8. Link to running app that arrives before gate answers may open its screen while unknown (untested). Protected screens have no guard for links to a running app. Strava return has no screen while running.
+9. Owner check: sign in on device with real Clerk, revoked session, return after 30 min in airplane mode.
+10. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 - Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Two sign out test titles out of date. Saved food changes and streak freezes never use the queue.
@@ -59,9 +63,9 @@ Round 727: design only (OFFLINE_EDIT_409_DESIGN.md). Checks not run; flag handle
 - Onboarding answers bound to the account that gave them. Corrupt lume.onboarding reads as no answers; value ignored, not deleted; launch gate not hung by it.
 - Null token does not end session; only a server 401 does (rounds 722, 723). SIGNED_IN, COLD_START, ONBOARDING_COMPLETED dispatched; machine does not route on them.
 - Launch links go to the gate first and may drop the screen they name (725). Links to a running app keep their screen.
-- Jev stop and ask suggestions not taken: exit rule not met, and Isa forbids ask.
-- Rounds 720 and 726: one-task checkpoints. Flag rule: one follow up per flagged task.
-- Round 728: the automatic flag on 727 (checks not run) is answered by running tsc and changed tests in 728.
+- Self 409 fix (728): on 409 the app fetches the row; if it matches a recorded try it adopts and resends once; otherwise a real conflict.
+- Rounds 720, 726, 729: checkpoint rounds. Flag rule: one follow up per flagged task; never two closing-check rounds in a row.
+- Jev ask and stop suggestions not taken: exit rule not met, and Isa forbids ask.
 - Scan-then-sign-out stays blocked. React Compiler on in Jest for app source only.
 - Prompts capped at 5 numbered steps and one task, and must state the branch rule.
 
@@ -72,4 +76,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
 
 ## Next
-Round 728: build edit-then-409 fix with failing test first. Round 729: full Jest and tsc checkpoint, then Keychain read fix (open item 2). Then bug hunt methods continue (Maestro, diff review, verify, read code).
+Round 729: checkpoint (tsc, full Jest, lint, row 31 line). Round 730: Keychain read fix (open item 2) with failing test first. Then open items 3 and 4, then bug hunt methods (Maestro, diff review, verify, read code).

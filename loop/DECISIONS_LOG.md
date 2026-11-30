@@ -14552,3 +14552,7 @@
 - 2026-12-01 01:54 Kept the whole-row comparison from the design so another device's change to a different field is never taken as ours.
 - 2026-12-01 01:54 Did not run the full suite or lint this round; it is not a checkpoint round. The full suite runs at the next checkpoint.
 - 2026-12-01 01:54 Jev's run score (92%) agrees with the choice; no reason to override.
+- 2026-12-01 01:59 Round 729 is the one permitted follow-up to the automatic flag on round 728 (checks not run). It runs only closing checks, so the next round is a feature fix, not checks again.
+- 2026-12-01 01:59 Full Jest and lint are required because the queue and mutations modules are shared, as set in the round 720 and 726 checkpoint rule.
+- 2026-12-01 01:59 Jev's 77% run signal agrees with continuing. The Keychain fix stays the next task because it is open item 2 and small.
+- 2026-12-01 01:59 Jev's ask and stop suggestions are not taken: Isa forbids asking, and the exit rule for Row 31 is not met.
