@@ -80,6 +80,7 @@
         "displayName": "node",
         "testEnvironment": "node",
         "transform": {
+          "^(?!.*/(?:node_modules|__tests__|__mocks__)/).*\\.[jt]sx?$": "<rootDir>/scripts/jest-transform.js",
           "^.+\\.[jt]sx?$": [
             "babel-jest",
             {
@@ -111,6 +112,9 @@
       {
         "displayName": "render",
         "preset": "jest-expo",
+        "transform": {
+          "^(?!.*/(?:node_modules|__tests__|__mocks__)/).*\\.[jt]sx?$": "<rootDir>/scripts/jest-transform.js"
+        },
         "setupFilesAfterEnv": [
           "<rootDir>/src/__tests__/render/setup.ts"
         ],

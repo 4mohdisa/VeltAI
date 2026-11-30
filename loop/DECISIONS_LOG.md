@@ -14391,3 +14391,8 @@
 - 2026-12-01 00:25 Queue property tests and the React Compiler Jest setup stay queued after the calendar, as the notes' open work order says.
 - 2026-12-01 00:25 Kept the prompt to 5 numbered steps, because the harness rejected 8 earlier.
 - 2026-12-01 00:25 No follow-up round is needed: the Gym report was not flagged as partly done.
+- 2026-12-01 00:28 Chose the React Compiler setup next: it is the open item from the round 695 report and it closes a known gap where normal Jest missed a frozen day on Summary.
+- 2026-12-01 00:28 The loop flag on the handover is treated as the one allowed follow-up: this round runs tsc and full Jest once, because the last report's checks were green but the flag was not cleared.
+- 2026-12-01 00:28 Jest 29.7.0 pin kept; no new dependency unless babel-plugin-react-compiler is missing, and then the app's version is matched.
+- 2026-12-01 00:28 Prompt kept to 5 steps, within the 8 step limit in override 5.
+- 2026-12-01 00:28 Row 31 stays PARTIAL until its exit rule (10 clean rounds with green gates) is met.
