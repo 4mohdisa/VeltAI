@@ -93,6 +93,32 @@ const EMPTY: Omit<OnboardingState, 'setLastStep' | 'setGoal' | 'setActivity' | '
   height_in_text: null,
 };
 
+const NUMBERS: ReadonlySet<string> = new Set(['age', 'height_cm', 'weight_kg', 'target_weight_kg', 'calorie_target']);
+
+/** An answer missing from an older build's record is fine; one of the wrong type is not. */
+function areSavedAnswers(state: unknown): boolean {
+  if (typeof state !== 'object' || state === null || Array.isArray(state)) return false;
+  const saved = state as Record<string, unknown>;
+  return Object.entries(EMPTY).every(([key, initial]) => {
+    const value = saved[key];
+    if (value === undefined || value === initial) return true;
+    if (Array.isArray(initial)) return Array.isArray(value) && value.every((v) => typeof v === 'string');
+    if (initial !== null) return typeof value === typeof initial;
+    return typeof value === (NUMBERS.has(key) ? 'number' : 'string');
+  });
+}
+
+/** Corrupt saved answers read as none: a read that throws never finishes loading, and
+ *  the launch gate waits on it. The next answer saved replaces them. */
+async function readSavedAnswers(name: string): Promise<string | null> {
+  const raw = await secureStorage.getItem(name);
+  try {
+    return areSavedAnswers(JSON.parse(raw ?? 'null')?.state) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
 export const useOnboardingStore = create<OnboardingState>()(
   persist(
     (set) => ({
@@ -111,7 +137,7 @@ export const useOnboardingStore = create<OnboardingState>()(
     }),
     {
       name: 'lume.onboarding',
-      storage: createJSONStorage(() => secureStorage),
+      storage: createJSONStorage(() => ({ ...secureStorage, getItem: readSavedAnswers })),
     },
   ),
 );

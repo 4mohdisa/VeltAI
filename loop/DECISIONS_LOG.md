@@ -14509,3 +14509,7 @@
 - 2026-12-01 01:32 Kept the prompt to 5 numbered steps and named the branch, per the capped prompt rule.
 - 2026-12-01 01:32 Did not raise the Spotted onboarding corrupt-storage issue this round; it is parked under the launch gate row.
 - 2026-12-01 01:32 Jev suggested stops earlier were not taken: the exit rule (10 clean rounds, all gates green) is not met.
+- 2026-12-01 01:35 Round 718 picks the corrupt onboarding hang: it is user visible (app can wait forever at launch), small, and fixable in two files without a design call.
+- 2026-12-01 01:35 Did not pick the auth machine SIGNED_IN design: it changes a path DECISIONS.md forbids and Isa has not decided it, so it stays a design item in NEXT.
+- 2026-12-01 01:35 Jev suggested ask at 77%. Ask is not allowed by the brief, so the loop continues. Risk 1.6 of 2 is moderate and the task is contained, so run is kept.
+- 2026-12-01 01:35 Exit rule not met (0 of 10 clean rounds), so no stop. Jev stop suggestions at rounds 630, 641, 687, 704, 714 and now 718 were not taken.
