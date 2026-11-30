@@ -1,10 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 706)
+# Lume Loop Notes: Phase 4 (round 707)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. One follow-up round per flagged task. Never two closing checks in a row for the same task. Prompts have at most 8 numbered steps and name the branch.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Round 705: same account unsent saves kept on expired session and sign out. Report: tsc 0, full Jest 404 suites, 2,795 tests green. Reproduction test failed first, then passed.
-Round 706 (now): checkpoint. Full tsc and full app Jest, no file changes, as the loop note asked. Result pending.
+Round 705: same account unsent saves kept on expired session and sign out. Tests green.
+Round 706: checkpoint green (tsc 0, 404 suites, 2,795 tests). No changes.
+Round 707 (now): bug hunt round 1, read mutations.ts and queue.ts for in-flight save loss at sign out. Clean bug hunt rounds so far: 0 of 10.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite approved and set locally. Needs one live scan by Isa.
@@ -26,7 +27,7 @@ Round 706 (now): checkpoint. Full tsc and full app Jest, no file changes, as the
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31, in order)
-1. Bug hunt rounds until the exit rule is met (10 clean rounds in a row), one method per round.
+1. Bug hunt rounds until 10 clean rounds in a row, one method per round (read code, Maestro, property tests, diff review, verify).
 2. Follow up (one round only): keep a save whose first try is still on the wire at sign out or session end. Pinned by three existing tests.
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
@@ -72,4 +73,4 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A catch can hide errors in a mutation check. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Mutations file: src/lib/data/mutations.ts.
 
 ## Next
-Round 706 checkpoint result: if green, go to bug hunt round 1 (read a screen's code for bugs). Then the on-the-wire save follow-up if it is still the best task. Exit rule: 10 clean rounds.
+Round 707: bug hunt round 1 result. If it finds nothing, count clean (1 of 10). Then round 708: bug hunt round 2 (Maestro or property test method, one method per round), or the on-the-wire save follow-up if the bug hunt finds it is the same bug. Exit rule: 10 clean rounds in a row, all gates green.

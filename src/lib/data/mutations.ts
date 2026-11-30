@@ -7,7 +7,7 @@ import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import i18n from '@/lib/i18n';
-import { amendQueued, discardQueued, enqueue, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queuedWrites, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
+import { amendQueued, discardQueued, enqueue, isSessionExpired, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, runOrQueue, runOrQueueSequence, whenLanded } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
@@ -264,7 +264,8 @@ export const showQueuedGymSessions = (): void => {
 /** Run `op` against the row's server id: directly for server ids, after the
  *  in-flight create resolves for local ids. Skipped (with a warn) when the
  *  create failed OR was queued — there is no server row to address yet, other than
- *  `knownId`, the one a scan was made under. A queued food log is changed in the queue
+ *  `knownId`, the one a scan was made under — and when another account, or none, is
+ *  signed in by then. A queued food log is changed in the queue
  *  instead (withQueueKey). */
 const withServerId = (
   pending: Map<string, Promise<string | null>>,
@@ -274,8 +275,10 @@ const withServerId = (
 ) => {
   const inFlight = pending.get(id);
   if (inFlight) {
+    const startedBy = queueAccount();
     sync(
       inFlight.then((landedId) => {
+        if (queueAccount() !== startedBy) return;
         const serverId = landedId ?? knownId;
         if (serverId) return op(serverId);
         if (__DEV__) console.warn('[data] create never synced; skipping server op for', id);
@@ -376,6 +379,7 @@ export async function saveFoodLog(
   { onExpired }: { onExpired?: () => void } = {},
 ): Promise<CreatedMeal | null> {
   const queueKey = newQueueKey();
+  const startedIn = queueSession();
   let localId: string | undefined;
   const row = await runOrQueue<CreatedMeal>(
     FOOD_LOGS_PATH,
@@ -384,6 +388,7 @@ export async function saveFoodLog(
     queueKey,
     onExpired,
   );
+  if (queueSession() !== startedIn) return row;
   localId = food().logMeal(slot, { ...item, queueKey }, 'manual', false, body.date);
   if (row?.id) swapMealItemId(localId, row);
   return row;
@@ -453,7 +458,8 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
         showToast({ message: i18n.t('food.noLongerInLogMessage'), tone: 'error' });
         return;
       }
-      if (!(e instanceof ApiError) && !queuedEdit(id)) await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
+      const unanswered = !(e instanceof ApiError) || isSessionExpired(e);
+      if (unanswered && !queuedEdit(id)) await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
       if (queuedEdit(id)) throw e;
       devWarn('[data] background sync failed:', e);
     }
@@ -464,7 +470,7 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
 /** Save an edit to a server row, with any edit of it still held. One the server
  *  refuses because the row has changed (409) stays held and on screen over the
  *  refetched row, until the user saves again. One for a food the server no longer
- *  has (404) is dropped with its row. One that got no answer is queued, and stays
+ *  has (404) is dropped with its row. One that got no answer, or met an expired session, is queued, and stays
  *  held until the queue has sent it. */
 const saveFoodEdit = (id: string, changes: FoodLogPatch): Promise<void> => {
   holdEdit(id, { ...heldEdit(id), ...changes });
@@ -513,8 +519,8 @@ const sendDelete = async (id: string): Promise<void> => {
   }
 };
 
-/** Delete a server row, once. One that got no answer is queued, and stays out of the
- *  log; one the server refuses comes back on the next refresh. */
+/** Delete a server row, once. One that got no answer, or met an expired session, is
+ *  queued, and stays out of the log; one the server refuses comes back on the next refresh. */
 const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   if (food().deletedIds[id]) return;
   markDeleted(id, true);
@@ -523,7 +529,7 @@ const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   } catch (e) {
     // Not marked: the user signed out meanwhile.
     if (!food().deletedIds[id]) return;
-    if (e instanceof ApiError) {
+    if (e instanceof ApiError && !isSessionExpired(e)) {
       markDeleted(id, false);
       throw e;
     }
@@ -641,7 +647,9 @@ export const applyFreeze = (offsetDays = 0) => {
 export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: ActivityLevel }): Promise<void> {
   // Only the body metrics come from onboarding; the goal and activity level in
   // the store are the stored plan, which a change to the other row must keep.
+  const startedIn = queueSession();
   const { goal: _goal, activityLevel: _activityLevel, ...metrics } = bodyFromOnboarding(await api.onboarding.get());
+  if (queueSession() !== startedIn) throw new Error('the account changed');
   const profile = { ...useUserStore.getState().profile, ...metrics };
   if (patch.goal) profile.goal = goalTypeOf(patch.goal) ?? profile.goal;
   if (patch.activityLevel) profile.activityLevel = patch.activityLevel;
@@ -656,6 +664,7 @@ export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: Activit
     activity_level: profile.activityLevel,
     source: 'onboarding',
   });
+  if (queueSession() !== startedIn) return;
   useUserStore.getState().setProfile({ goal: profile.goal, activityLevel: profile.activityLevel });
   useSettingsStore.getState().setServerGoals(goalsFromApi(saved));
   recordFeatureUse('goals');
@@ -667,6 +676,8 @@ export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: Activit
  * succeeds, so a failure keeps the stored values and the caller shows it.
  */
 export async function saveFoodPreferences(patch: { cuisines?: CuisineType[]; dietary?: DietaryRequirement[] }): Promise<void> {
+  const startedIn = queueSession();
   const saved = await api.onboarding.preferences.update({ cuisines: patch.cuisines, dietary_requirements: patch.dietary });
+  if (queueSession() !== startedIn) return;
   useUserStore.getState().setProfile({ cuisines: saved.cuisines, restrictions: saved.dietary_requirements });
 }

@@ -1,12 +1,14 @@
-// PHASE4_ROWS.md row 31: the user signs out while a replay is on the wire. The entry
-// waits for the same account, and nothing more of it goes out under another. Real queue,
-// mutations, store and API client; fetch is mocked (foodServerMock.ts), secure-store is
+// PHASE4_ROWS.md row 31: the user signs out while a write is on the wire. A replayed
+// entry waits for the same account, and nothing that was to follow the write goes out
+// under another. Real queue, mutations, store and API client; fetch is mocked (foodServerMock.ts), secure-store is
 // the in-memory jest mock.
 import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { useFoodStore } from '@/lib/data/foodStore';
-import { editFoodItem } from '@/lib/data/mutations';
+import { deleteFoodItem, editFoodItem, logMeal, savePlan } from '@/lib/data/mutations';
+import { useUserStore } from '@/lib/data/userStore';
 import { useToastStore } from '@/components/display/toastStore';
 import { __resetForTests, amendQueued, enqueue, flush, pendingCount, queuedWrites, runOrQueueSequence, setQueueAccount } from '@/lib/offline/queue';
+import { useSettingsStore } from '@/lib/settings/store';
 import { installFoodServer, type FoodServer } from '../render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -29,6 +31,7 @@ function holdNext(): (reply: () => Promise<unknown>) => Promise<unknown> {
     return settle();
   };
 }
+const landedAs = (id: string) => async () => ({ ok: true, status: 201, json: async () => ({ data: { id }, error: null }) });
 async function signOut() {
   await resetAllStores();
   await setQueueAccount(null);
@@ -75,7 +78,7 @@ test('a save that lands after the sign-out is not sent again', async () => {
   void flush();
   await settle();
   await signOut();
-  await answer(async () => ({ ok: true, status: 201, json: async () => ({ data: { id: 'row-1' }, error: null }) }));
+  await answer(landedAs('row-1'));
   await setQueueAccount('user-a');
   expect(await flush()).toEqual({ flushed: 1, remaining: 0 });
   expect(server.posts).toEqual([]);
@@ -88,7 +91,7 @@ test('a scan confirm that lands after the sign-out still has its edit sent', asy
   void flush();
   await settle();
   await signOut();
-  await answer(async () => ({ ok: true, status: 201, json: async () => ({ data: { id: 'row-1' }, error: null }) }));
+  await answer(landedAs('row-1'));
   await setQueueAccount('user-a');
   await flush();
   await settle();
@@ -104,9 +107,68 @@ test('the steps of a workout wait for its own account', async () => {
   void flush();
   await settle();
   await signOut();
-  await answer(async () => ({ ok: true, status: 201, json: async () => ({ data: { id: 's1' }, error: null }) }));
+  await answer(landedAs('s1'));
   expect(server.posts).toEqual([]);
   await setQueueAccount('user-a');
   await flush();
   expect(server.posts.map((p) => p.path)).toEqual([`${SESSIONS}/s1/complete`]);
+});
+
+describe('what was to follow a save on the wire', () => {
+  const id = '88888888-8888-4888-8888-000000000002';
+  const changes = [
+    ['an edit', (localId: string) => editFoodItem(localId, { calories: 300 })],
+    ['a delete', (localId: string) => deleteFoodItem(localId)],
+  ] as const;
+
+  test.each(changes)('%s is not sent or queued by another account', async (_name, change) => {
+    const answer = holdNext();
+    change(logMeal('Lunch', { name: 'Oats', quantityG: 100, calories: 200, protein: 10, carbs: 30, fat: 4 }));
+    await settle();
+    await signOut();
+    await setQueueAccount('user-b');
+    server.mode = 'down';
+    await answer(landedAs(id));
+    await settle();
+    expect([server.patches, server.deletes, pendingCount()]).toEqual([[], [], 0]);
+    expect(useFoodStore.getState().heldEdits[id]).toBeUndefined();
+  });
+
+  test.each(changes)('%s is sent when the same account is back', async (_name, change) => {
+    const answer = holdNext();
+    change(logMeal('Lunch', { name: 'Oats', quantityG: 100, calories: 200, protein: 10, carbs: 30, fat: 4 }));
+    await settle();
+    await signOut();
+    await setQueueAccount('user-a');
+    await answer(landedAs(id));
+    await settle();
+    expect(server.patches.length + server.deletes.length).toBe(1);
+  });
+});
+
+test('a plan is not saved to the account that signed in while it was worked out', async () => {
+  const answer = holdNext();
+  const saving = savePlan({ goal: 'lose' });
+  const failed = expect(saving).rejects.toThrow('the account changed');
+  await settle();
+  await signOut();
+  await setQueueAccount('user-b');
+  await answer(async () => ({ ok: true, status: 200, json: async () => ({ data: { completed: true, age: 30 }, error: null }) }));
+  await failed;
+  expect(fetchMock().mock.calls.filter(([, init]) => init.method === 'PUT')).toEqual([]);
+});
+
+test('a plan saved just before the sign-out is not shown to the next account', async () => {
+  const before = useSettingsStore.getState();
+  fetchMock().mockImplementationOnce(async () => ({ ok: true, status: 200, json: async () => ({ data: { completed: true, age: 30 }, error: null }) }));
+  const answer = holdNext();
+  const saving = savePlan({ goal: 'muscle' });
+  await settle();
+  await signOut();
+  const { profile } = useUserStore.getState();
+  await setQueueAccount('user-b');
+  await answer(async () => ({ ok: true, status: 200, json: async () => ({ data: { calorie_target: 3333, protein_target: 1, carb_target: 1, fat_target: 1 }, error: null }) }));
+  await saving;
+  expect(useUserStore.getState().profile).toEqual(profile);
+  expect(useSettingsStore.getState().serverGoals).toEqual(before.serverGoals);
 });

@@ -164,6 +164,22 @@ test.each([400, 403, 422, 500])('a %i is not queued, and a refresh brings the fo
   expect(shown()).toEqual(['Oats', 'Rice']);
 });
 
+test('a delete that meets an expired session is sent once the same account is back', async () => {
+  await setQueueAccount('user-a');
+  answerOnce(401);
+  deleteFoodItem(OATS);
+  await settle();
+  expect(pendingCount()).toBe(1);
+  await refresh();
+  expect(shown()).toEqual(['Rice']);
+  await resetAllStores({ keepOnboarding: true });
+  await setQueueAccount(null);
+  await setQueueAccount('user-a');
+  await replay();
+  expect(server.deletes).toEqual([OATS]);
+  expect(pendingCount()).toBe(0);
+});
+
 test('it survives a restart: hidden, then deleted once', async () => {
   await deleteOffline();
   __resetMemoryForTests();

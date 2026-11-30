@@ -14461,3 +14461,7 @@
 - 2026-12-01 00:57 Kept the same-account fix as done, since the report shows the reproduction test failing before the fix and passing after it.
 - 2026-12-01 00:57 Left the on-the-wire save follow-up for a later round, because the checkpoint must change no files.
 - 2026-12-01 00:57 Did not run lint or Go tests this round, to keep the checkpoint to one thing.
+- 2026-12-01 00:58 Round 706 checkpoint is green (tsc 0, 404 suites, 2,795 tests), so the bug hunt starts now as the notes ordered.
+- 2026-12-01 00:58 Chose bug hunt round 1 over the on-the-wire follow-up because the notes put bug hunt first; the follow-up stays next and is scoped to one round.
+- 2026-12-01 00:58 Scoped the bug hunt to two files so the round stays small and readable.
+- 2026-12-01 00:58 Privacy wording and out-of-date test titles are parked to later rounds in Row 30 and Row 31 notes, not fixed in this round.

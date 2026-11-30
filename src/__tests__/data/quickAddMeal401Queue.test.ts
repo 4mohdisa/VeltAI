@@ -90,3 +90,14 @@ test('a 401 on a save that does not ask for it is still refused', async () => {
   expect(pendingCount()).toBe(0);
   expect(items()).toEqual([]);
 });
+
+test('a save answered after the sign-out is not shown to the next account', async () => {
+  let answer: (reply: unknown) => void = () => undefined;
+  (globalThis.fetch as unknown as jest.Mock).mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+  const saving = quickAdd();
+  await new Promise((r) => setImmediate(r));
+  await resetAllStores();
+  answer({ ok: true, status: 201, json: async () => ({ data: { id: 'row-1' }, error: null }) });
+  expect(await saving).toEqual({ id: 'row-1' });
+  expect(items()).toEqual([]);
+});

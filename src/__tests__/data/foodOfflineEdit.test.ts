@@ -252,6 +252,20 @@ test.each([400, 403, 422, 500])('a %i is not queued', async (status) => {
   expect([held(), pendingCount(), toast()]).toEqual([undefined, 0, null]);
 });
 
+test('an edit that meets an expired session is sent once the same account is back', async () => {
+  await setQueueAccount('user-a');
+  answerOnce(401);
+  editFoodItem(ID, { calories: 300 });
+  await settle();
+  expect(pendingCount()).toBe(1);
+  await resetAllStores({ keepOnboarding: true });
+  await setQueueAccount(null);
+  await setQueueAccount('user-a');
+  await replay();
+  expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
+  expect(pendingCount()).toBe(0);
+});
+
 test('it survives a restart: shown over the server row, and replayed once', async () => {
   await editOffline();
   await restart();

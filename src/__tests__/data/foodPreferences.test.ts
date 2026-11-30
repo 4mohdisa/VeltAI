@@ -1,6 +1,7 @@
 // hydrateFoodPreferences and saveFoodPreferences, the data steps behind diet and
 // cuisine on Profile > Preferences, through the real API client with fetch
 // mocked at the network edge.
+import { resetAllStores } from '@/lib/auth/resetRegistry';
 import { hydrateFoodPreferences, saveFoodPreferences } from '@/lib/data';
 import { useUserStore } from '@/lib/data/userStore';
 
@@ -54,4 +55,18 @@ test('a rejected save throws and leaves the store as it was', async () => {
 
   expect(calls[0]).toMatchObject({ method: 'PATCH', body: { dietary_requirements: ['vegan'] } });
   expect(useUserStore.getState().profile.restrictions).toEqual(['halal']);
+});
+
+test('a save answered after the sign-out is not shown to the next account', async () => {
+  let answer: () => void = () => undefined;
+  setFetch(
+    () => new Promise((resolve) => (answer = () => resolve(json({ cuisines: ['western'], dietary_requirements: ['halal'] })))),
+  );
+  const saving = saveFoodPreferences({ cuisines: ['western'] });
+  await new Promise((r) => setImmediate(r));
+  await resetAllStores();
+  const { profile } = useUserStore.getState();
+  answer();
+  await saving;
+  expect(useUserStore.getState().profile).toEqual(profile);
 });

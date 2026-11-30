@@ -81,6 +81,12 @@ let account: string | undefined;
 // then is never queued for the next account.
 let session = 0;
 
+/** The signed in user, for work that must go out as the one who began it. */
+export const queueAccount = (): string | undefined => account;
+
+/** Changes at every sign-out, for an answer that must not reach the next account's stores. */
+export const queueSession = (): number => session;
+
 const isOwn = (m: QueuedMutation): boolean => m.account === account;
 
 let seq = 0;
@@ -159,7 +165,7 @@ export async function enqueue(path: string, body: unknown, idempotencyKey?: stri
 const canReplay = (e: unknown): boolean => isTransient(e) || (e instanceof ApiError && e.code === INVALID_RESPONSE);
 
 /** An expired session says nothing about the write: it can go once the session is back. */
-const isSessionExpired = (e: unknown): boolean => e instanceof ApiError && e.status === 401;
+export const isSessionExpired = (e: unknown): boolean => e instanceof ApiError && e.status === 401;
 
 /**
  * Run a unit from wherever it left off: the create (at most once), then each
