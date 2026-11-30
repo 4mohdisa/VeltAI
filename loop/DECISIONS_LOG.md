@@ -14949,3 +14949,7 @@
 - 2026-12-01 04:43 Kept the silent behaviour after account change or leaving, per the existing decision for dropped saves.
 - 2026-12-01 04:43 Did not add the withdrawal copy: it needs Isa's new string, so it stays Blocked.
 - 2026-12-01 04:43 Compressed NOTES to keep it under 600 words; no decision or blocked item was dropped, only merged.
+- 2026-12-01 04:44 Full Jest checkpoint is the one allowed follow-up for the 816 flag, because the report says the full suite was not run. Jev's 82% run agrees.
+- 2026-12-01 04:44 The 816 ai-consent change stays marked done. Only the unrun checks are open.
+- 2026-12-01 04:44 The withdrawal copy and the rulings at OWNER_CHECKS lines 194 and 195 stay on Blocked on Isa. Not treated as approved.
+- 2026-12-01 04:44 Round 816 notes gap (774 to 815) stays parked as housekeeping for a later round.
