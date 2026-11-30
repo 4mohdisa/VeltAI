@@ -14629,3 +14629,7 @@
 - 2026-12-01 02:37 Treated the automatic flag on 743 as closed: the report shows tsc 0 errors and the changed Jest file passing, which matches the closing rule.
 - 2026-12-01 02:37 Full Jest stays on the 745 checkpoint, not this round.
 - 2026-12-01 02:37 Kept the clearReminders swallowed-error and the foreground default reminder issues in Parked, not fixed here.
+- 2026-12-01 02:40 Chose the scheduled 745 checkpoint over the 429 fix. The last report showed tsc 0 and changed tests passing, so the flag is closed; the full run confirms the 744 change before more edits.
+- 2026-12-01 02:40 Kept the checkpoint to two closing checks plus re-running changed tests, and touched code only if a test from the 744 change is red. This is a scheduled checkpoint, not a follow-up round on the flag.
+- 2026-12-01 02:40 Added the first delete answered by a 5xx (still put back, not queued) to item 4 so it is not lost.
+- 2026-12-01 02:40 Notes rewritten under 600 words as the loop note asked: finished items merged, repeats cut.
