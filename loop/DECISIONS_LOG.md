@@ -15073,3 +15073,6 @@
 - 2026-12-01 05:13 Parked the PHASE4_ROWS.md log lines: documentation only, no status change; done in the docs row 30 pass.
 - 2026-12-01 05:13 Skipped the simulator check suggested in the report: the brief allows simulator flows only in row 23 and the soak rows.
 - 2026-12-01 05:13 Scoped the round to one screen with targeted tests only, since the next full checkpoint is round 855.
+- 2026-12-01 05:15 Chose candidate 1 (ai-query bug hunt). Jev ranked it first at 87% and the round 843 report also suggested it. No concrete reason to keep the insights pass.
+- 2026-12-01 05:15 Round 843 flag handled as its one follow-up: a targeted Jest run of the insights files is step 1 of this prompt, with no separate closing round.
+- 2026-12-01 05:15 Round 843 found no confirmed bug in insights.tsx and changed no files. Counted as a clean hunt round: 1 of 10.

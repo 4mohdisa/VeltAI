@@ -2,7 +2,7 @@
 // answer. Suggestion chips fill the input (never auto-send). Every AI path
 // degrades: `ask` never throws, and a 503/error surfaces the unavailable state
 // only after the user has actually sent a question.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { track } from '@/lib/analytics';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,6 +17,7 @@ import { TypingIndicator } from '@/components/ai';
 import { useAIQuery } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
 import { navigate } from '@/lib/nav';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { color, space, radius, layout, surface, categoryAccent } from '@/lib/design/tokens';
 
 const SUGGESTION_KEYS = [
@@ -26,11 +27,18 @@ const SUGGESTION_KEYS = [
   'aiQuery.suggestionGoal',
 ] as const;
 
+// What is typed, asked and answered belongs to the session it was asked in: a new one
+// starts afresh, and an answer that comes after it counts for nothing.
 export default function AIQueryScreen() {
-  const { t } = useTranslation();
+  const session = useSyncExternalStore(subscribe, queueSession);
   // Feature entered — one mount event per major surface, so "which features\n  // does anyone actually open?" is answerable without a per-screen scheme.
   useEffect(() => track('feature_used', { name: 'ai_brain' }), []);
 
+  return <AskLume key={session} session={session} />;
+}
+
+function AskLume({ session }: { session: number }) {
+  const { t } = useTranslation();
   const { ask, loading, unavailable } = useAIQuery();
   const [input, setInput] = useState('');
   const [question, setQuestion] = useState<string | null>(null);
@@ -46,9 +54,10 @@ export default function AIQueryScreen() {
     // the consent screen comes before the first send. The typed question stays
     // in the field, so after accepting the user sends it again.
     if (!(await hasAiConsent())) {
-      navigate('/ai-consent');
+      if (queueSession() === session) navigate('/ai-consent');
       return;
     }
+    if (queueSession() !== session) return;
     setAttempted(true);
     setQuestion(q);
     setAnswer('');
