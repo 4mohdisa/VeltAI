@@ -3,7 +3,7 @@
 // large "Gym" title inside the scroll, then the streak strip, the
 // month calendar, today's session, muscle focus, gym habits, the log CTA and the
 // training list. Same data, same routes; only the surfaces changed.
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -24,10 +24,11 @@ import { TodayCard, MuscleChart, MyScheduleCard, GymPatternsCard } from '@/compo
 import { categoryAccent, color, motion, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { useGym } from '@/lib/data';
-import { addMonths } from '@/lib/data/foodDays';
+import { addMonths, fromIso } from '@/lib/data/foodDays';
+import { useFoodStore } from '@/lib/data/foodStore';
 import { currentStreak } from '@/lib/data/gymStore';
 import { monthSummary, monthTitle, monthView, useGymMonth } from '@/lib/data/gymRange';
-import { todayISO } from '@/lib/data/mappers';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { formatWeekdayDate } from '@/lib/formatting';
 
 // The design's lumeFade on the page. Reanimated needs the curve as a function, so
@@ -47,6 +48,9 @@ const STREAK_FLAME_PATH =
 export default function GymLogScreen() {
   const { t } = useTranslation();
   const reduceMotion = useReduceMotion();
+  const today = useLocalDay();
+  const followToday = useFoodStore((s) => s.followToday);
+  useEffect(followToday, [followToday, today]);
   const {
     data: { streak, loggedDays, frozenDates },
     isLoading: gymLoading,
@@ -59,18 +63,21 @@ export default function GymLogScreen() {
   // Native pull-to-refresh: re-run the gym hydration; spinner clears on a short
   // trailing delay since refetch is fire-and-forget by design.
   const [refreshing, setRefreshing] = useState(false);
-  // V7: the month on screen, as any ISO day inside it (0 = this month). Paging
+  // V7: the month on screen, as any ISO day inside it (null = this month). Paging
   // stops at this month — there is nothing to show for one that hasn't happened.
-  const today = todayISO();
-  const [monthOffset, setMonthOffset] = useState(0);
-  const month = addMonths(today, monthOffset);
+  const [pastMonth, setPastMonth] = useState<string | null>(null);
+  const month = pastMonth ?? today;
+  const pageBy = (months: number) => {
+    const next = addMonths(month, months);
+    setPastMonth(next.slice(0, 7) < today.slice(0, 7) ? next : null);
+  };
   const { sessions: monthSessions, loading: monthLoading, error: monthError, refetch: refetchMonth } = useGymMonth(month);
   const view = useMemo(
     () => monthView(month, today, monthSessions, loggedDays, [streak.freezeDate ?? '', ...frozenDates]),
     [month, today, monthSessions, loggedDays, streak.freezeDate, frozenDates],
   );
   // The streak strip counts this calendar month, whichever month the calendar pages to.
-  // ponytail: at offset 0 this repeats the calendar's read; share it if the request count matters.
+  // ponytail: on this month this repeats the calendar's read; share it if the request count matters.
   const { sessions: currentSessions, loading: currentLoading, error: currentError, refetch: refetchCurrent } =
     useGymMonth(today);
   const currentMonthCount = useMemo(
@@ -92,17 +99,27 @@ export default function GymLogScreen() {
       refetchCurrent();
     }, [refetchMonth, refetchCurrent]),
   );
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
+  const reload = useCallback(() => {
     refetch();
     refetchMonth();
     refetchCurrent();
-    setTimeout(() => setRefreshing(false), 800);
   }, [refetch, refetchMonth, refetchCurrent]);
-  // The date eyebrow — today, the day this screen is about. Real clock, no state.
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    reload();
+    setTimeout(() => setRefreshing(false), 800);
+  }, [reload]);
+  // The streak, the month and the log button are about today, so a new day is a new read.
+  const readOn = useRef(today);
+  useEffect(() => {
+    if (readOn.current === today) return;
+    readOn.current = today;
+    reload();
+  }, [today, reload]);
+  // The date eyebrow — today, the day this screen is about.
   // Device locale, like food/history — the design's order is en-GB's, but the
   // user's own formatting wins over copying the prototype's string.
-  const dateLine = formatWeekdayDate(new Date());
+  const dateLine = formatWeekdayDate(fromIso(today));
 
   return (
     // No SafeAreaView top edge: the scroll runs under the status bar so the
@@ -176,14 +193,15 @@ export default function GymLogScreen() {
               title={monthTitle(month, today)}
               cells={view.cells}
               summary={summary}
-              onPrev={() => setMonthOffset((m) => m - 1)}
-              onNext={() => setMonthOffset((m) => Math.min(0, m + 1))}
-              canNext={monthOffset < 0}
+              onPrev={() => pageBy(-1)}
+              onNext={() => pageBy(1)}
+              canNext={pastMonth != null}
             />
           </Card>
 
-          {/* Today's scheduled workout (renders null when nothing is scheduled). */}
-          <TodayCard />
+          {/* Today's scheduled workout (renders null when nothing is scheduled). Keyed by
+              the day, as My schedule is, so a new one is read afresh. */}
+          <TodayCard key={`today-${today}`} />
 
           {/* The design's showLogCta. This tab only ever shows today, so its "not past" always holds.
               Shown on rest days too: log session opens the library when nothing is planned.
@@ -199,7 +217,7 @@ export default function GymLogScreen() {
 
           {/* Learned gym habits + muscle focus (both degrade to muted text with no data). */}
           <MuscleChart />
-          <MyScheduleCard />
+          <MyScheduleCard key={`schedule-${today}`} />
           <GymPatternsCard />
 
           <SettingsList

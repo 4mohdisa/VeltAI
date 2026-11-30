@@ -14379,3 +14379,11 @@
 - 2026-12-01 00:18 The Nutrition mismatch, the 14 request weekly reload and the stale error after a day change stay parked. They are not fixed in this round.
 - 2026-12-01 00:18 The scan removal then sign out blocker is already on Blocked on Isa, so it is not retried. Its task was not chosen.
 - 2026-12-01 00:18 Did not run the full Jest suite this round: the full checkpoint comes after queue property tests in row 31.
+- 2026-12-01 00:21 Used the one allowed follow-up for the flagged Summary task before moving on, per Isa's override 6.
+- 2026-12-01 00:21 Folded the Summary Macros wrong zero (spotted last round) into this follow-up, because it sits in the same screen and the same midnight fix.
+- 2026-12-01 00:21 Gym follow-up waits: it runs next round only if Summary comes back clean; if flagged again, it is parked.
+- 2026-12-01 00:21 No simulator flow this round (override 7); simulator flows only in row 23 and the soak rows.
+- 2026-12-01 00:22 Rewrote the rejected prompt to 5 numbered steps to satisfy the loop's limit, despite the brief's 8 step override; the harness rejection is the binding rule.
+- 2026-12-01 00:22 Chose Gym midnight as the next task because the Summary follow-up report is clean and the notes say Gym comes next.
+- 2026-12-01 00:22 Kept Training, gym session and Today card out of this round to stay within one screen per round.
+- 2026-12-01 00:22 Did not run the full Jest suite because this is not a checkpoint round.

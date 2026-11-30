@@ -1,17 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 692)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 8 numbered steps, up to 3 screens of one kind (Isa 26 Nov), but current practice is one screen per prompt in row 31. Every prompt says: work only on loop/phase4, no branch or git changes. One follow-up per flagged task.
+# Lume Loop Notes: Phase 4 (round 694)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Max 5 numbered steps per prompt (loop harness limit, rejected 8). Up to 3 screens of one kind. One follow-up round per flagged task.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Round 688: Food tab midnight redraw done.
-Round 691: Nutrition midnight follow-up done (tests 86/86 on changed files).
-Round 692: Summary midnight follow-up (5 steps).
+Row 31 midnight: Food, Nutrition and Summary done. Summary follow-up done (round 693, clean).
+Round 694: Gym midnight (gym.tsx).
 
 ## Blocked on Isa (do not retry)
-- URGENT: scan model shuts down 1 Dec 2026. Model approved (gemini-3.5-flash-lite, env var set locally). Needs one live scan by Isa.
-- Rotate LUME_TEST_GEMINI_API_KEY (printed in a past session output). Clear the transcript.
+- URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite approved and set locally. Needs one live scan by Isa.
+- Rotate LUME_TEST_GEMINI_API_KEY (printed in a past output). Clear transcript.
 - Apply 20261201000002 to hosted Supabase (until then scan food delete returns 500).
-- Scan removed, then sign out before its answer. Needs a design call on the queue and the poller. Seen twice, do not retry.
+- Scan removed, then sign out before its answer. Needs a design call on queue and poller. Do not retry.
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
@@ -24,26 +23,25 @@ Round 692: Summary midnight follow-up (5 steps).
 - Scan model APPROVED (gemini-3.5-flash-lite for photo, pipeline and label scans).
 - Unsent saves after expired session: keep and send after sign in; clear only for a different account.
 - Row 28 stays BUILT.
+- Overrides 1 to 7 (English only, time box, one follow-up per flagged task, no simulator flow outside rows 23 and soak) stand.
 
 ## Open work (row 31, in order)
-1. Midnight follow-up, one screen per round: Summary (round 692), then Gym, then food calendar, each only if not flagged again.
+1. Midnight follow-up, one screen per round: Gym (round 694), then food calendar. A second flag parks the rest.
 2. Property based tests on queue logic.
 3. Full Jest and Go checkpoint.
 
-Later: add counted twice until replay; add during week load can go missing; pipeline timeout where server took the scan; late direct scan failure after sign out shows paywall to next account; refresh no replay; yesterday's refused workout in streak; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; queued create replayed after another device edit; scan confirm no version check; server 4xx on confirm drops unsent changes; scan rename sheet not version pinned; meal reminders ignore queued changes; 25: gym and recipes no version check, label scan drops fibre and treats ml as g, in-flight POST after delete; 21: Retry-After unread, 429 only in release, search with both sources down looks like no results, AU table missing macros as 0, OFF values not range checked; other: act warnings, pull to refresh disables gym button, secrets scanner misses keys, queue.ts console.warn, handleUpgradePaywall ignores result, Retention Apple webhook unsigned, authz table says signed wrongly, getAnomalies and dismissAnomaly routes missing, 53 console blocks in Jest.
-
-Discard (parked, flagged twice): corrected_count includes discards (protected test requires it); AccuracySummary can list a food as both over and underestimated; correction_type not validated; discard signals lost when offline; learning_store_pg_test.go comment stale (protected).
-Swipe signal: not queued, one sent offline is lost. Placeholder names ('Analyzing') stored as original name. Queued confirm signal carries edited values, not the original estimate.
-Spotted: each weekly reload makes 7 requests (14 if today not loaded); no date range on server.
-Spotted (midnight): Nutrition shows a past day's meals in 'Meals today' while the ring shows today; today's rows not read in that case. Weekly chart can read the week twice at midnight. Failed read keeps old error until the new day's read finishes (Food, Nutrition). localToday, isoDate and todayISO are three date helpers (merge parked, micro refactor).
-
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
-- 17/30: backend/MIGRATIONS.md does not list 20260719000001, 20260911000001, 20261130000001.
+- Queue and sync: add counted twice until replay; add during week load can go missing; pipeline timeout where server took the scan; late direct scan failure after sign out shows paywall to next account; refresh no replay; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; effort not in queue; queued create replayed after another device edit; scan confirm no version check; server 4xx on confirm drops unsent changes; scan rename sheet not version pinned; meal reminders ignore queued changes; gym and recipes no version check; label scan drops fibre and treats ml as g; in-flight POST after delete.
+- Discard: corrected_count includes discards (protected test); AccuracySummary can list a food as over and underestimated; correction_type not validated; discard signals lost offline; swipe signal not queued.
+- Other: Retry-After unread; 429 only in release; search with both sources down looks like no results; AU table missing macros as 0; OFF values not range checked; act warnings; pull to refresh disables gym button; secrets scanner misses keys; queue.ts console.warn; handleUpgradePaywall ignores result; Retention Apple webhook unsigned; authz table says signed wrongly; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 243 console lines.
+- Midnight: Nutrition past-day meals in 'Meals today'; weekly chart reads week twice at midnight; failed read keeps old error until new read (Food, Nutrition); three date helpers (localToday, isoDate, todayISO, merge parked); Jest does not run the React Compiler; other useGymRange and useEnergyRange callers (Training, gym session, Today card) not checked; Summary Macros shows 0 when a past day is selected.
+- Spotted: weekly reload makes 7 requests (14 if today not loaded); no date range on server.
+- 17/30: backend/MIGRATIONS.md missing 20260719000001, 20260911000001, 20261130000001.
 - 25: scan confirm final 401 not queued; Food tab second refresh loss (needs Isa).
 - 30: LUME_ names in 11 older docs; Dockerfile golang unpinned; stale free tier lines in LANDING_REDESIGN 355 and LEGAL_BRIEF 170.
-- 20: null or {} Gemini output accepted; Claude legacy model; scan cost unmeasured; failed scans not counted in cap; stale quota comments in scan.go; cap can overshoot in parallel.
+- 20: null or {} Gemini output accepted; Claude legacy model; scan cost unmeasured; failed scans not counted in cap; cap can overshoot in parallel.
 - 7, 8, 9, 14a, 19, 26: copy and edge cases.
-- Food, gym, goals, integrations, push, RevenueCat PAUSED/EXTENDED/NON_RENEWING/TEMPORARY, 49 id::text queries, schedule sort before LIMIT 30, scan HEIC/WebP check, rate limits untested, 39 npm findings, no CONCURRENTLY guard, hardcoded strings, 243 console lines, two useApi, two near-copy export functions.
+- Food, gym, goals, integrations, push, RevenueCat PAUSED/EXTENDED/NON_RENEWING/TEMPORARY, 49 id::text queries, schedule sort before LIMIT 30, scan HEIC/WebP check, rate limits untested, 39 npm findings, no CONCURRENTLY guard, hardcoded strings, two useApi, two near-copy export functions.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations are never edited.
@@ -61,14 +59,13 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Live AI calls only in row 20, gated by LUME_TEST_LIVE_AI=1, max 30 a day.
 - Row 27: growth over 100 MB measured from minute 10. 2 hour run is an owner check.
 - Soak exit read as row 31 (10 clean rounds).
-- Queue and scan decisions as in KNOWN_ISSUES.md. Weekly macros exclude scans under review.
-- Queued adds, confirms, edits and deletes counted via shared queuedCreates helper and withLocalChanges.
-- Direct scan removal sends no save or discard; poller stops at sign out; weekly totals reload on change; discards stored but excluded from confidence mean.
-- Rounds 689-690: midnight follow-up one screen per prompt. Round 691: Nutrition done. Round 692: Summary.
+- Queued adds, confirms, edits and deletes counted via shared queuedCreates helper and withLocalChanges. Weekly macros exclude scans under review.
+- Direct scan removal sends no save or discard; poller stops at sign out; discards excluded from confidence mean.
+- Rounds 689-694: midnight follow-up one screen per round.
 - Rounds 630, 641, 687: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A mutation check can pass because a catch hides the error. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide).
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL local value points at lume_test_local on 127.0.0.1. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A catch can hide errors in a mutation check. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide).
 
 ## Next
-Round 692: Summary midnight follow-up (5 steps). Then Gym, then food calendar (one round each, each only if not flagged again). Then queue property tests, then full Jest and Go checkpoint.
+Round 694: Gym midnight (gym.tsx). Then food calendar if Gym is clean. Then queue property tests, then full Jest and Go checkpoint.
