@@ -163,7 +163,7 @@ type NotificationChanges = {
 let unread = true;
 // Changes the Keychain may not hold yet.
 let unsaved: NotificationChanges = {};
-let reading: Promise<void> | null = null;
+let reading: Promise<boolean> | null = null;
 
 const changedEntries = <T extends object>(next: T, current: T | null): Partial<T> =>
   Object.fromEntries(Object.entries(next).filter(([key, value]) => value !== current?.[key as keyof T])) as Partial<T>;
@@ -224,24 +224,26 @@ async function writeNotificationSettings(): Promise<void> {
 }
 
 /** Settings that are not known, or still being read, are read first. */
-const saveNotificationSettings = (): Promise<void> =>
+const saveNotificationSettings = (): Promise<unknown> =>
   unread || reading ? hydrateNotificationSettings() : writeNotificationSettings();
 
 /** Re-applies the saved notification settings (the store re-seeds to defaults on
  *  every launch), under any change not saved yet, which it then saves. A failed read
  *  keeps the settings on screen. Anything missing falls back to the defaults, so
- *  promotional stays off unless the user opted in. Overlapping calls share one read. */
-export function hydrateNotificationSettings(): Promise<void> {
+ *  promotional stays off unless the user opted in. Overlapping calls share one read.
+ *  Resolves false when the read failed or a sign-out overtook it. */
+export function hydrateNotificationSettings(): Promise<boolean> {
   if (reading) return reading;
   const saved = readItem(STORAGE_KEYS.notificationSettings).catch(() => undefined);
-  const run: Promise<void> = saved.then(async (raw) => {
-    if (reading !== run) return; // signed out meanwhile
+  const run: Promise<boolean> = saved.then(async (raw) => {
+    if (reading !== run) return false; // signed out meanwhile
     reading = null;
     unread = raw === undefined;
-    if (raw === undefined) return;
+    if (raw === undefined) return false;
     const settings = parseNotificationSettings(raw);
     if (settings) useSettingsStore.setState({ notifications: withChanges(settings, unsaved) });
     if (Object.keys(unsaved).length > 0) await writeNotificationSettings();
+    return true;
   });
   reading = run;
   return run;

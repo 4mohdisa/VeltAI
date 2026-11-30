@@ -14584,3 +14584,7 @@
 - 2026-12-01 02:15 Item 3 and item 4 stay queued in order; item 10 (analytics buffer) is kept for its own round because it is a separate fix.
 - 2026-12-01 02:15 Offline launch stays parked until Isa approves the experimental Clerk cache; the test.failing marker is kept.
 - 2026-12-01 02:15 The 'partly done' flag on round 734 was answered by the round 735 checkpoint; no second follow up was spent.
+- 2026-12-01 02:20 Chose daily.ts follow up: concrete, user visible (reminders turned off can fire), and the previous report named it as NEXT.
+- 2026-12-01 02:20 Kept the Keychain >1 s launch item for round 738 to keep this round to one task.
+- 2026-12-01 02:20 Compressed the notes below 600 words, as the loop note asked: merged repeats, removed finished work.
+- 2026-12-01 02:20 Round 740 checkpoint unchanged.

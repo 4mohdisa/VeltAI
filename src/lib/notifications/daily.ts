@@ -41,11 +41,11 @@ export async function ensureDailySchedule(input: DailyScheduleInput): Promise<st
 let running: Promise<void> | null = null;
 
 /** Loads the saved settings and day key, then runs ensureDailySchedule. The day
- *  key is saved only after a successful run, so a failed schedule retries on the
- *  next call. Overlapping calls share one run. Never throws. */
+ *  key is saved only after a successful run, so a failed schedule, or settings that
+ *  could not be read, retries on the next call. Overlapping calls share one run. Never throws. */
 export function runDailySchedule(): Promise<void> {
   running ??= (async () => {
-    await hydrateNotificationSettings();
+    if (!(await hydrateNotificationSettings())) return;
     const timeZone = notificationTimeZone();
     // A failed read (offline, signed out) falls back to the default meal times.
     const logs = await fetchWeekLogs().then((days) => days.flat(), () => []);
