@@ -1,5 +1,6 @@
 // Answers belong to the user who asked: one that comes after they left is dropped.
 import { queueSession } from '@/lib/offline/queue';
+import { isText, withFields } from './gymShapes';
 
 /** Put what a request answers in the stores, unless its user has signed out by then.
  *  False when it was dropped, a failure included: a 401 of a session that is over says
@@ -28,3 +29,6 @@ export async function readInSession<T>(request: Promise<T>, isShape: (answer: un
   if (!isShown) throw new Error('the account changed');
   return request;
 }
+
+/** What a send answers once its row is stored. */
+export const isSaved = withFields({ id: isText });

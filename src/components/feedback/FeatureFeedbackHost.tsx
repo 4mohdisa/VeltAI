@@ -9,16 +9,13 @@ import { useTranslation } from 'react-i18next';
 import { showToast, useToastStore } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { api } from '@/lib/api';
-import { isText, withFields } from '@/lib/data/gymShapes';
-import { storeInSession } from '@/lib/data/session';
+import { isSaved, storeInSession } from '@/lib/data/session';
 import { radius, shadow, space, zIndex } from '@/lib/design/tokens';
 import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
 import { useFeatureUse } from '@/lib/feedback/featureUse';
 import { FeatureFeedbackChip } from './FeatureFeedbackChip';
 
 const TAB_PATHS = ['/', '/food', '/gym'];
-
-const isSaved = withFields({ id: isText });
 
 function useKeyboardVisible(): boolean {
   const [visible, setVisible] = useState(false);

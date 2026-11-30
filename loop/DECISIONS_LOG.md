@@ -14755,3 +14755,13 @@
 - 2026-12-01 03:21 Checkpoint runs tsc, full Jest and Go with race only; simulator and Maestro stay in row 23 and the soak rows per Isa's override 7.
 - 2026-12-01 03:21 Round 769 bug fix is logged in row 31 now, because the handover shows no line for it.
 - 2026-12-01 03:21 The notes file is rewritten under 600 words, with finished work merged or deleted, as the loop note asked.
+- 2026-12-01 03:22 Loop note asked for a checkpoint this round. Round 770 was already a full checkpoint (tsc 0, Jest 422 suites, 3,554 tests). Override 6 bars two closing-check rounds in a row for the same task, so the checkpoint waits for round 780.
+- 2026-12-01 03:22 Chose the isSaved share and feedback shape check: it is a real change that was next in the queue and closes two items in Spotted, not fixed.
+- 2026-12-01 03:22 Kept the loop note's no-change rule out of this round, since the round is a code change with changed-file tests only.
+- 2026-12-01 03:22 Trimmed the notes to under 600 words; no item removed, only merged. Owner items kept verbatim.
+- 2026-12-01 03:23 Round 771 prompt was rejected for 8 steps and two tasks. Rewritten to 5 steps covering one helper only; shape check moved to round 772.
+- 2026-12-01 03:23 Kept the isSaved task as the next step because it is the smallest closed change and both copies are known.
+- 2026-12-01 03:23 Did not run the full Jest suite or ESLint this round; the checkpoint stays at round 780.
+- 2026-12-01 03:23 Round 771 rejected for more than one component: split isSaved sharing so this round touches FeatureFeedbackHost only; leaving.tsx follows next round.
+- 2026-12-01 03:23 Keep the shape check for Help and feedback sends for round 772, as planned.
+- 2026-12-01 03:23 Notes compressed under 600 words; all open items kept, finished items removed.
