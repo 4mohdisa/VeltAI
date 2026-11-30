@@ -4,7 +4,7 @@
 // multipliers Lume has learned, and which foods it tends to under/over-estimate.
 // Best-effort + offline-safe: a failed fetch degrades to an educational empty
 // state, never a crash. Copy reads from the settings.scanCalibration locale keys.
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +19,8 @@ import { Skeleton } from '@/components/display';
 import { Text } from '@/components/primitives/Text';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { api } from '@/lib/api';
+import { storeInSession } from '@/lib/data/session';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { ScanCalibration } from '@/lib/types';
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
@@ -35,34 +37,35 @@ function SectionLabel({ children }: { children: string }) {
   );
 }
 
+// What is read belongs to the session it was read in: a new one starts afresh, and an
+// answer that comes after it counts for nothing.
 export default function ScanCalibrationScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <Calibration key={session} />;
+}
+
+function Calibration() {
   const { t } = useTranslation();
   const [data, setData] = useState<ScanCalibration | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
 
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const cal = await api.scan.calibration();
-        if (alive) setData(cal);
-      } catch {
-        if (alive) setFailed(true);
-      } finally {
-        if (alive) setLoading(false);
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [attempt]);
+  const load = useCallback(() => {
+    storeInSession(api.scan.calibration(), (cal) => {
+      setData(cal);
+      setLoading(false);
+    }).catch(() => {
+      setFailed(true);
+      setLoading(false);
+    });
+  }, []);
+
+  useEffect(load, [load]);
 
   const retry = () => {
     setFailed(false);
     setLoading(true);
-    setAttempt((n) => n + 1);
+    load();
   };
 
   return (

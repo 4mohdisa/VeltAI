@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 851)
+# Lume Loop Notes: Phase 4 (round 852)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. Park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
@@ -8,7 +8,7 @@ Next full Jest checkpoint: round 855. Until then targeted tests only.
 Clean bug hunt rounds: 0 of 10.
 
 ## Prompt limits
-Up to 8 steps and 3 screens of one kind; keep to 5. Every prompt: loop/phase4 only, no git, no simulator (row 23 and soak only). Flag rule: one follow-up per flagged task.
+Max 5 numbered steps per prompt (loop rejects more). Up to 3 screens of one kind. Every prompt: loop/phase4 only, no git, no simulator (row 23 and soak only). Flag rule: one follow-up per flagged task.
 
 ## Blocked on Isa (do not retry)
 - RELEASE: apply 20261201000002 to hosted Supabase before row 31 item 3 ships. Deploy backend (discard change) before app.
@@ -23,20 +23,20 @@ Up to 8 steps and 3 screens of one kind; keep to 5. Every prompt: loop/phase4 on
 - Owner checks: real iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane mode return.
 
 ## Open work (row 31)
-Done: 19, 14, bug 12, bug 16 (reads), round 850 food/history.tsx.
-NOW: round 851 integrations.tsx (same session-key fix; chosen over scan-calibration because it shows and disconnects accounts).
-Next: scan-calibration.tsx, RecipesList.tsx (one screen per round). Then bug 13, then goals.tsx typed-text leak check.
+Done: 19, 14, bug 12, bug 16 (reads), round 850 food/history.tsx, round 851 integrations.tsx (account switch fix confirmed).
+NOW: round 852 scan-calibration.tsx (same session-key fix).
+Next: RecipesList.tsx (853). Then bug 13, then goals.tsx typed-text leak check. One screen per round.
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen; Strava return. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict; double send may run learning twice. 9 late session restore tried once. 10 malformed 2xx duplicates: feedback (ruling needed); gym exercise steps (app side open); scan confirm with no session. 13 food tab misses consent changed elsewhere in same account. 18 failed withdrawal undone after restart (ruling).
-Spotted: api.ts writes do not recheck account after token wait; A to B to A switch; 403 covered ai-consent shows Allow; next account covered consent keeps Allow; server 500 says 'Couldn't reach the server'; feed and brain failures show two identical error blocks; createExercise validates body before repeat key (should be 400); repeat answers 201; device-only failure says 'Check your connection'; ai-query 403 clears question with no retry; 402 wrong reason; stray \n in ai-query comment. Leaving reason lost at session end (by design). Keyed screens and old rows show old content until queue save finishes (needs queue.ts). Rows read before midnight keep Today/Yesterday labels until refresh.
+Spotted: api.ts writes do not recheck account after token wait; A to B to A switch; 403 covered ai-consent shows Allow; next account covered consent keeps Allow; server 500 says 'Couldn't reach the server'; feed and brain failures show two identical error blocks; createExercise validates body before repeat key (should be 400); repeat answers 201; device-only failure says 'Check your connection'; ai-query 403 clears question with no retry; 402 wrong reason; stray \n in ai-query comment. Strava or WHOOP page open during an account switch stays open (may link A on server; app ignores result). Keyed screens and old rows show old content until queue save finishes (needs queue.ts). Rows read before midnight keep Today/Yesterday labels until refresh.
 
 ## Parked
 Today energy card and training show no error. 18 act warnings. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. Sign out: workout after another sign in counts under that account. Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. Scan Save all opens rating before confirm. corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks empty; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; 49 id::text queries; 39 npm findings. Foreground signed out schedules default reminders. gymShapes.ts rename. Always-failing edit retries silently. Unknown feedback category blank title. Form throttle ends on unmount. Unset LUME_TEST_DATABASE_URL: TestPG skips silently. Settings reset resets units and language in memory. Account switch block repeated in six files (shared hook needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 839, 830 and 832. Brain card isError. Insights briefly says 'Lume is learning' on first load. Bug 14 hook note: useAIQuery can set unavailable after a late answer. Feedback text lost on session end (designed).
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Rows 16-17 rollback is forward fix only. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Step key separate from Idempotency-Key. Flag rule: one follow-up per flagged task. Jev advisory only; never mentioned to Claude Code. No shared account-switch helper without Isa's approval. Round 851: integrations.tsx chosen over scan-calibration.tsx (it shows and disconnects accounts).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Rows 16-17 rollback is forward fix only. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Step key separate from Idempotency-Key. Flag rule: one follow-up per flagged task. Jev advisory only; never mentioned to Claude Code. No shared account-switch helper without Isa's approval. Sessions keyed like history.tsx and integrations.tsx.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone mock: Adelaide. Render tests are *.render.test.tsx and mock LoadingSkeleton. Offline, Clerk getToken returns null. No git by Claude Code (read .git/HEAD). zsh does not split variables: use arrays. Held requests must be answered or Jest waits 15s. Wrap account changes in act. React Compiler drops deps a useCallback does not use. Test files for src/app screens go under src/__tests__, never src/app.
 
 ## Next
-Round 851: integrations.tsx session fix. Round 852: scan-calibration.tsx. Round 853: RecipesList.tsx. Then bug 13. Then goals.tsx typed-text leak check (one screen per round). Then one bug hunt round per method. Full checkpoint at round 855. Exit: 10 clean bug hunt rounds in a row, all gates green. Item 10 gap 2 waits for Isa's queue.ts OK.
+Round 852: scan-calibration.tsx session fix (running). Round 853: RecipesList.tsx. Then bug 13. Then goals.tsx typed-text leak check. Then one bug hunt round per method. Full checkpoint at round 855. Exit: 10 clean bug hunt rounds in a row, all gates green. Item 10 gap 2 waits for Isa's queue.ts OK.

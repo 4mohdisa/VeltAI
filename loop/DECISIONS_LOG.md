@@ -15109,3 +15109,12 @@
 - 2026-12-01 05:29 Chose integrations.tsx over scan-calibration.tsx because the round 850 report ranked it as the highest stale-data risk (it shows and disconnects connected accounts). Order in notes changed accordingly.
 - 2026-12-01 05:29 Test file placed under src/__tests__/render, not src/app, as in round 850 (Expo Router would bundle it as a screen).
 - 2026-12-01 05:29 Only one screen this round, within the one-follow-up flag rule and the 5-step limit.
+- 2026-12-01 05:31 Round 852 is scan-calibration.tsx, as planned after round 851 integrations.tsx (same bug class, a screen that shows and changes account data).
+- 2026-12-01 05:31 Kept the one-screen-per-round rule and the time box; no simulator flow (row 23 and soak only).
+- 2026-12-01 05:31 Asked Claude Code to add the missing PHASE4_ROWS.md line for rounds 850 to 852, since the last report noted rows lacking notes.
+- 2026-12-01 05:31 Full Jest checkpoint stays at round 855; this round runs only targeted tests.
+- 2026-12-01 05:32 Resent round 852 as a 5-step prompt after the loop rejected the 8-step version; no other change to the plan.
+- 2026-12-01 05:32 Kept to one screen (scan-calibration.tsx) because it is the next item in the agreed order and matches the fix already done in integrations.tsx.
+- 2026-12-01 05:32 Ran tsc once and only the new and existing targeted tests, since round 852 is not a checkpoint (checkpoint is round 855).
+- 2026-12-01 05:32 Kept the closing check to one pass (fail with keying removed, then restore) to respect the flag rule.
+- 2026-12-01 05:32 No git commands, no simulator: row 23 and soak rows only, per Isa's override 7.
