@@ -14696,3 +14696,11 @@
 - 2026-12-01 03:04 Round 756 prompt was rejected by the loop for having 8 steps; re-issued as 5 steps. The loop's 5 step cap wins over the brief's 8 step allowance, so every prompt is capped at 5 steps.
 - 2026-12-01 03:04 Kept item 5 part 4 (aiBrain) as the next task, as already set in the notes. Jev ranked run highest (71%) and last round was clean.
 - 2026-12-01 03:04 Full Jest checkpoint stays at round 760, so this round runs only changed files.
+- 2026-12-01 03:07 Chose the checkpoint: the automatic flag on round 757 means the loop's rule applies, and the full Jest run after the api.ts change was never done (checkpoint 755 is older than the change).
+- 2026-12-01 03:07 Kept the no-edit rule for this round so a red result is reported, not hidden by a quick fix.
+- 2026-12-01 03:07 Jev ranked run 68 percent, ask 24 percent, stop 8 percent with low confidence. Kept run. Not asking Isa, per the no-questions rule.
+- 2026-12-01 03:07 Compressed the notes to stay near the 600 word limit. Full detail for the Parked list stays in KNOWN_ISSUES.md.
+- 2026-12-01 03:08 Chose the full checkpoint because round 757 changed api.ts and aiBrain, and the next scheduled checkpoint is 760.
+- 2026-12-01 03:08 Rewrote the rejected round 758 prompt. It now states the loop/phase4 branch rule, forbids git commands and gives a stop-and-report path if the branch is wrong.
+- 2026-12-01 03:08 Kept the prompt at 5 numbered steps (loop cap). No code edits this round, so the checkpoint cannot break anything.
+- 2026-12-01 03:08 Jev's low-confidence run signal agrees with a small, no-edit task. Jev is advisory only, so the choice rests on the scheduled checkpoint.
