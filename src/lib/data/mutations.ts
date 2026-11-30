@@ -313,7 +313,7 @@ onEditedLanded((row, edits, path) => {
   const missing = Object.entries(edits).filter(
     ([field, value]) => path === SCAN_CONFIRM_PATH || (field in held && held[field] !== value),
   );
-  if (missing.length > 0) sync(saveFoodEdit(row.id, Object.fromEntries(missing)));
+  if (missing.length > 0) sync(saveFoodEdit(row.id, Object.fromEntries(missing), true));
 });
 
 // --- Food log ---
@@ -428,8 +428,9 @@ const holdEdit = (id: string, edit: FoodLogPatch | undefined) =>
 // Rows with a PATCH on the wire. An edit made meanwhile waits for its answer, which
 // brings the version it has to carry. `edit` is the last one it was asked to save, for
 // its owner's queue should they sign out meanwhile. A run without one was superseded
-// (supersedeEditRun), so its answer is ignored.
-type EditRun = { by: WriteOwner; edit?: FoodLogPatch; done: Promise<void> };
+// (supersedeEditRun), so its answer is ignored. `wasQueued` carries an edit that waited in
+// the queue, which a busy server does not drop.
+type EditRun = { by: WriteOwner; edit?: FoodLogPatch; wasQueued: boolean; done: Promise<void> };
 const savingEdits = new Map<string, EditRun>();
 
 const supersedeEditRun = (id: string): void => {
@@ -502,8 +503,8 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
         showToast({ message: i18n.t('food.noLongerInLogMessage'), tone: 'error' });
         return;
       }
-      const unanswered = !(e instanceof ApiError) || isSessionExpired(e);
-      if (unanswered && !queuedEdit(id)) await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
+      const keeps = run.wasQueued ? isRetryable(e) : !(e instanceof ApiError) || isSessionExpired(e);
+      if (keeps && !queuedEdit(id)) await enqueue(FOOD_EDIT_PATH, heldEdit(id), id, sent);
       if (queuedEdit(id)) throw e;
       devWarn('[data] background sync failed:', e);
     }
@@ -516,15 +517,16 @@ const sendHeldEdits = async (id: string, run: EditRun) => {
  *  refetched row, until the user saves again. One for a food the server no longer
  *  has (404) is dropped with its row. One that got no answer, or met an expired
  *  session, is queued, and stays held until the queue has sent it. */
-const saveFoodEdit = (id: string, changes: FoodLogPatch): Promise<void> => {
+const saveFoodEdit = (id: string, changes: FoodLogPatch, wasQueued = false): Promise<void> => {
   holdEdit(id, { ...heldEdit(id), ...changes });
   sync(amendQueued(id, changes));
   const current = savingEdits.get(id);
   if (current && current.by.session === queueSession()) {
     current.edit = heldEdit(id);
+    current.wasQueued ||= wasQueued;
     return current.done;
   }
-  const run: EditRun = { by: beginWrite(), edit: heldEdit(id), done: Promise.resolve() };
+  const run: EditRun = { by: beginWrite(), edit: heldEdit(id), wasQueued, done: Promise.resolve() };
   savingEdits.set(id, run);
   run.done = sendHeldEdits(id, run).finally(() => {
     if (savingEdits.get(id) === run) savingEdits.delete(id);

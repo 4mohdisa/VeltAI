@@ -125,3 +125,18 @@ test('a replay that was never edited patches nothing', async () => {
   expect(server.patches).toEqual([]);
   expect(pendingCount()).toBe(0);
 });
+
+test.each([429, 500, 503])('a %i to the patch keeps the edit queued, and the next replay sends it', async (status) => {
+  await saveThenEdit();
+  onConfirm((body) => ({ ...body, id: ID, version: '1' }));
+  answerOnce(status);
+  await flush();
+  await settle();
+  expect(pendingCount()).toBe(1);
+  expect(items()).toEqual([expect.objectContaining({ id: ID, ...EDIT })]);
+
+  await flush();
+  await settle();
+  expect(server.rows[0]).toMatchObject(EDITED);
+  expect(pendingCount()).toBe(0);
+});

@@ -11,6 +11,7 @@ import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';
 import { saveScannedItem } from '@/lib/data/scan';
 import { __resetForTests, enqueue, flush, pendingCount, setQueueAccount } from '@/lib/offline/queue';
+import { pickFrom, type Pick } from './helpers/seededPick';
 import { installFoodServer, type FoodServer } from './render/foodServerMock';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
@@ -29,7 +30,6 @@ const SIGNED_OUT = ['replay', 'signIn'] as const;
 
 type Account = (typeof ACCOUNTS)[number];
 type Answer = (typeof ANSWERS)[number];
-type Pick = <T>(from: readonly T[]) => T;
 
 /** Change numbers by the part of the food they touch. An edit's number is also the
  *  value it writes, and a new food starts with its own number in every field, so a
@@ -52,17 +52,6 @@ type Food = {
   deleted?: number;
   lastLanded: number;
 };
-
-/** mulberry32. */
-function pickFrom(seed: number): Pick {
-  let state = seed;
-  return (from) => {
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return from[((t ^ (t >>> 14)) >>> 0) % from.length];
-  };
-}
 
 const settle = () => new Promise((r) => setImmediate(r));
 

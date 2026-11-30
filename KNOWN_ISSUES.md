@@ -109,3 +109,5 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - A write still on the wire at sign-out that fails after another account has signed in is dropped, because that sign-in removes the first account's unsent writes (DECISIONS.md, round 705). Pinned by queueOnWire.render.test.tsx.
 - ARCHITECTURE.md is out of date: it says a first try on the wire at sign-out is never queued, and that edits to a food already on the server are not queued. Both are.
 - Two test titles are out of date: "sign-out empties" in expiredSessionFirstSave.test.ts and quickAddMeal401Queue.test.ts hold only for writes with no account id.
+- An edit that is saved but whose answer is lost, followed by another edit of the same food before the replay, meets a 409 against itself: "Couldn't save your change", and the edit stays on screen until it is saved again (sendHeldEdits in src/lib/data/mutations.ts). Found in round 711; queueFaultProperties.test.ts allows it.
+- **Fixed (1 Dec 2026, round 711).** An edit queued with an add or scan confirm was lost when the replay landed and its PATCH then met a 429 or 5xx (sendHeldEdits in src/lib/data/mutations.ts).
