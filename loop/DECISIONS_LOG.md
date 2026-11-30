@@ -15106,3 +15106,6 @@
 - 2026-12-01 05:27 Same-class risks in scan-calibration, integrations and RecipesList are parked for later rounds, one screen per round.
 - 2026-12-01 05:27 Round 850 runs only targeted Jest; the full checkpoint stays at round 855.
 - 2026-12-01 05:27 Jev signal (run 75%) followed; advisory only, not mentioned to Claude Code.
+- 2026-12-01 05:29 Chose integrations.tsx over scan-calibration.tsx because the round 850 report ranked it as the highest stale-data risk (it shows and disconnects connected accounts). Order in notes changed accordingly.
+- 2026-12-01 05:29 Test file placed under src/__tests__/render, not src/app, as in round 850 (Expo Router would bundle it as a screen).
+- 2026-12-01 05:29 Only one screen this round, within the one-follow-up flag rule and the 5-step limit.

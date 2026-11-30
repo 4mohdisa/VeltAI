@@ -6,7 +6,7 @@
 // connected, so the eyebrow says "Nothing connected" and each provider row
 // shows its own not-connected status (blurb and Connect button), under a
 // LoadFailedNotice with Retry so the failure is not mistaken for the truth.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { PixelRatio, View } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +23,8 @@ import { showToast } from '@/components/display/toastStore';
 import { accent, categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { api, ApiError } from '@/lib/api';
 import { track } from '@/lib/analytics';
+import { readInSession, storeInSession } from '@/lib/data/session';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { IntegrationConnection } from '@/lib/types';
 import { APP_SCHEME } from '@/lib/appVersion';
 
@@ -85,46 +87,37 @@ function ago(iso: string | null | undefined, t: TFunction): string {
   return t('profile.integrations.daysAgo', { count: Math.round(hrs / 24) });
 }
 
+// What is read and done belongs to the session it was begun in: a new one starts afresh,
+// and an answer that comes after it counts for nothing.
 export default function IntegrationsScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <Integrations key={session} session={session} />;
+}
+
+function Integrations({ session }: { session: number }) {
   const { t } = useTranslation();
   const [conns, setConns] = useState<IntegrationConnection[]>([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
-  // Reusable reload for the action handlers (event-driven setState is fine).
-  const load = useCallback(async () => {
-    try {
-      setConns(await api.integrations.list());
-      setFailed(false);
-    } catch {
-      setConns([]); // backend down → every provider shows as not connected
-      setFailed(true);
-    }
-  }, []);
+  const load = useCallback(
+    () =>
+      storeInSession(api.integrations.list(), (list) => {
+        setConns(list);
+        setFailed(false);
+        setLoading(false);
+      }).catch(() => {
+        setConns([]); // backend down → every provider shows as not connected
+        setFailed(true);
+        setLoading(false);
+      }),
+    [],
+  );
 
-  // Initial fetch is inlined (not a call to a setState function) so the
-  // React-compiler lint doesn't flag a synchronous setState in the effect.
   useEffect(() => {
-    let alive = true;
-    api.integrations
-      .list()
-      .then((list) => {
-        if (alive) setConns(list);
-      })
-      .catch(() => {
-        if (alive) {
-          setConns([]);
-          setFailed(true);
-        }
-      })
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
+    void load();
+  }, [load]);
 
   const statusOf = (key: string) => conns.find((c) => c.provider === key);
 
@@ -137,53 +130,58 @@ export default function IntegrationsScreen() {
       ? t('profile.connectionsNone')
       : t('profile.connectionsCount', { count: connectedCount, total: PROVIDERS.length });
 
-  const onConnect = async (p: OAuthProvider) => {
+  /** One action on a provider, then the list again. */
+  const run = async <T,>(p: OAuthProvider, request: () => Promise<T>, onDone: (answer: T) => void, onFailed: (e: unknown) => void) => {
     setBusy(p.key);
     try {
-      const { url } = await p.connect();
-      // The return URL must use the scheme app.json actually registers. It was
-      // once hardcoded on both sides to a scheme app.json did NOT register, so
-      // a callback that escaped the auth session had nowhere to return to.
-      // APP_SCHEME reads app.json, so a rename cannot re-open that gap.
-      const result = await WebBrowser.openAuthSessionAsync(url, `${APP_SCHEME}://integrations/${p.key}/success`);
-      if (result.type === 'success') track('integration_connected', { provider: p.key });
-      await load();
+      if (await storeInSession(request(), onDone)) await load();
     } catch (e) {
-      if (e instanceof ApiError && e.status === 503) {
-        showToast({ message: t('profile.integrations.unavailable', { name: p.name }), tone: 'info' });
-      } else {
-        showToast({ message: t('profile.integrations.connectFailed', { name: p.name }), tone: 'error' });
-      }
+      onFailed(e);
     } finally {
-      setBusy(null);
+      if (queueSession() === session) setBusy(null);
     }
   };
 
-  const onSync = async (p: OAuthProvider) => {
-    setBusy(p.key);
-    try {
-      const res = await p.sync();
-      showToast({ message: t('profile.integrations.syncDone', { name: p.name, imported: res.imported, skipped: res.skipped }), tone: 'success' });
-      await load();
-    } catch {
-      showToast({ message: t('profile.integrations.syncFailed', { name: p.name }), tone: 'error' });
-    } finally {
-      setBusy(null);
-    }
-  };
+  const onConnect = (p: OAuthProvider) =>
+    run(
+      p,
+      async () => {
+        // The page links the account that asked, so it opens for no other.
+        const { url } = await readInSession(p.connect(), () => true);
+        // The return URL must use the scheme app.json actually registers. It was
+        // once hardcoded on both sides to a scheme app.json did NOT register, so
+        // a callback that escaped the auth session had nowhere to return to.
+        // APP_SCHEME reads app.json, so a rename cannot re-open that gap.
+        return WebBrowser.openAuthSessionAsync(url, `${APP_SCHEME}://integrations/${p.key}/success`);
+      },
+      (result) => {
+        if (result.type === 'success') track('integration_connected', { provider: p.key });
+      },
+      (e) => {
+        if (e instanceof ApiError && e.status === 503) {
+          showToast({ message: t('profile.integrations.unavailable', { name: p.name }), tone: 'info' });
+        } else {
+          showToast({ message: t('profile.integrations.connectFailed', { name: p.name }), tone: 'error' });
+        }
+      },
+    );
 
-  const onDisconnect = async (p: OAuthProvider) => {
-    setBusy(p.key);
-    try {
-      await api.integrations.disconnect(p.key);
-      showToast({ message: t('profile.integrations.disconnected', { name: p.name }), tone: 'info' });
-      await load();
-    } catch {
-      showToast({ message: t('profile.integrations.disconnectFailed', { name: p.name }), tone: 'error' });
-    } finally {
-      setBusy(null);
-    }
-  };
+  const onSync = (p: OAuthProvider) =>
+    run(
+      p,
+      p.sync,
+      ({ imported, skipped }) =>
+        showToast({ message: t('profile.integrations.syncDone', { name: p.name, imported, skipped }), tone: 'success' }),
+      () => showToast({ message: t('profile.integrations.syncFailed', { name: p.name }), tone: 'error' }),
+    );
+
+  const onDisconnect = (p: OAuthProvider) =>
+    run(
+      p,
+      () => api.integrations.disconnect(p.key),
+      () => showToast({ message: t('profile.integrations.disconnected', { name: p.name }), tone: 'info' }),
+      () => showToast({ message: t('profile.integrations.disconnectFailed', { name: p.name }), tone: 'error' }),
+    );
 
   return (
     <Screen variant="floating" eyebrow={eyebrow} title={t('profile.connectedApps')} showBack contentStyle={{ gap: space.xl }}>
