@@ -14588,3 +14588,11 @@
 - 2026-12-01 02:20 Kept the Keychain >1 s launch item for round 738 to keep this round to one task.
 - 2026-12-01 02:20 Compressed the notes below 600 words, as the loop note asked: merged repeats, removed finished work.
 - 2026-12-01 02:20 Round 740 checkpoint unchanged.
+- 2026-12-01 02:21 Chose the flagged-task follow-up (one allowed) because the last report ran only focused tests; the full checkpoint is run now, not at round 740, to close item 2b cleanly.
+- 2026-12-01 02:21 Full checkpoint result is recorded but the 740 checkpoint stays on the schedule.
+- 2026-12-01 02:21 Parked the two spotted daily.ts issues (joined run ignores a new setting; sign-out during the food read schedules defaults) as row 31 items 2c and 2d, to be fixed after item 3.
+- 2026-12-01 02:21 Kept the flag rule: this is the only follow-up for item 2b; next round moves to item 3.
+- 2026-12-01 02:21 Rewrote the round 738 prompt to 5 numbered steps, because the loop rejects prompts over 5 steps. Overrides 5 and the older 8-step line in the brief do not apply to this loop.
+- 2026-12-01 02:21 Kept round 738 as the scheduled checkpoint for item 2b. It is the one allowed follow-up for that flagged task. The previous round was implementation, so no two closing-check rounds run in a row.
+- 2026-12-01 02:21 Items 2c and 2d stay after item 3, as the notes order says. Both are only spotted from reading code.
+- 2026-12-01 02:21 Fixes are limited to files touched by item 2b. Failures elsewhere go to BLOCKED, so the checkpoint does not widen scope.
