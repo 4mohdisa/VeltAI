@@ -15143,3 +15143,7 @@
 - 2026-12-01 05:39 Rejected 858 prompt rewritten as one screen only (loop rule: one screen or component per prompt, overriding the old 3-screen cap).
 - 2026-12-01 05:39 Kept bug 13 as the task: it is the handover's next item and the highest open correctness bug in the account switch set.
 - 2026-12-01 05:39 Kept the queue.ts edit out of scope: Isa has not approved it (gap 2 waits).
+- 2026-12-01 05:43 Chose RecipesList stale toast: it is the NEXT item in the last report and the handover, and the account switch pattern is already known from history.tsx and integrations.tsx.
+- 2026-12-01 05:43 Kept the change to the one component and its new render test, to stay within one component per prompt.
+- 2026-12-01 05:43 Did not run the simulator or Maestro: per the row 23 and soak rule.
+- 2026-12-01 05:43 Kept the full checkpoint at 862 as planned, not at 859.

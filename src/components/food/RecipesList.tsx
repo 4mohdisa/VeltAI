@@ -3,7 +3,7 @@
 // current slot. A failed list() with nothing loaded yet shows ErrorState with Retry,
 // not the empty copy. Refetches on focus so a recipe created on /food/new-recipe
 // shows up on return. `onNew` is wired by the parent screen.
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -17,7 +17,7 @@ import { ErrorState } from '@/components/display/ErrorState';
 import { SkeletonCard } from '@/components/display';
 import { Button, Stepper } from '@/components/forms';
 import { Text } from '@/components/primitives/Text';
-import { showToast } from '@/components/display/toastStore';
+import { useToastStore, type ActiveToast, type ToastInput } from '@/components/display/toastStore';
 import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { slotForNow } from '@/lib/data';
@@ -42,6 +42,21 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
   const [servings, setServings] = useState(1);
   const [logging, setLogging] = useState(false);
   const [isError, setIsError] = useState(false);
+  const shownToast = useRef<ActiveToast | null>(null);
+
+  // The toast names a recipe of this session, so it goes with it; leaving the screen keeps it.
+  useEffect(
+    () => () => {
+      const { current, dismiss } = useToastStore.getState();
+      if (queueSession() !== session && current === shownToast.current) dismiss();
+    },
+    [session],
+  );
+
+  const showRecipeToast = (toast: ToastInput) => {
+    useToastStore.getState().show(toast);
+    shownToast.current = useToastStore.getState().current;
+  };
 
   const load = useCallback(async () => {
     try {
@@ -72,7 +87,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
     setLogging(true);
     try {
       await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), selectedFoodDate()), () => {
-        showToast({
+        showRecipeToast({
           message: t('recipesList.logged', { servings: servings.toFixed(1), name: sheetFor.name }),
           tone: 'success',
         });
@@ -81,7 +96,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
       });
     } catch (e) {
       devWarn('[meals] recipes.log failed:', e);
-      showToast({ message: t('savedMeals.logFailed', { name: sheetFor.name }), tone: 'error' });
+      showRecipeToast({ message: t('savedMeals.logFailed', { name: sheetFor.name }), tone: 'error' });
     } finally {
       setLogging(false);
     }
