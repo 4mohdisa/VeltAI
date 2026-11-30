@@ -138,6 +138,15 @@ const LEAVING: [string, () => Promise<unknown>][] = [
   ['account switch', () => setQueueAccount('user-b')],
 ];
 
+const WRONG_SHAPES: [string, unknown][] = [
+  ['a reply with no id', {}],
+  ['an id that is not text', { id: 1 }],
+  ['a list', [{ id: 'fb_1' }]],
+  ['a text reply', 'fb_1'],
+  ['a null body', null],
+  ['no body', undefined],
+];
+
 describe('the reply to a send', () => {
   async function sendAndHold() {
     let settleReply: { resolve: (v: unknown) => void; reject: (e: Error) => void } | undefined;
@@ -153,6 +162,7 @@ describe('the reply to a send', () => {
     };
     return {
       tree,
+      answer: (reply: unknown) => after(() => settleReply?.resolve(reply)),
       accept: () => after(() => settleReply?.resolve({ id: 'fb_1' })),
       refuse: () => after(() => settleReply?.reject(new Error('offline'))),
     };
@@ -171,6 +181,26 @@ describe('the reply to a send', () => {
     await refuse();
     expect(toast()).toMatchObject({ message: en.feedback.error, tone: 'error' });
     expect(router.back).not.toHaveBeenCalled();
+  });
+
+  describe.each(WRONG_SHAPES)('%s', (_label, reply) => {
+    test('is a failed send: the error toast, no back, and the form kept to send again', async () => {
+      const { tree, answer } = await sendAndHold();
+      await answer(reply);
+      expect(toast()).toMatchObject({ message: en.feedback.error, tone: 'error' });
+      expect(router.back).not.toHaveBeenCalled();
+      expect(byLabel(tree, en.feedback.messageLabel).props.value).toBe('The scan froze');
+      expect(byLabel(tree, en.feedback.categoryBug, 'button').props.accessibilityState.selected).toBe(true);
+      expect(sendButton(tree).props.accessibilityState.disabled).toBe(false);
+    });
+
+    test.each(LEAVING)('after a %s: no toast and no back', async (_leaving, leave) => {
+      const { answer } = await sendAndHold();
+      await leave();
+      await answer(reply);
+      expect(toast()).toBeNull();
+      expect(router.back).not.toHaveBeenCalled();
+    });
   });
 
   describe.each(LEAVING)('after a %s', (_label, leave) => {

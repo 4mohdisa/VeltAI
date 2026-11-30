@@ -14769,3 +14769,7 @@
 - 2026-12-01 03:24 Kept the shape check for help and feedback sends as the next task so this round stays one component.
 - 2026-12-01 03:24 Compressed the notes to under 600 words; merged repeats and removed finished rounds, keeping every open item and decision.
 - 2026-12-01 03:24 Kept Jev signals advisory; not mentioned in the prompt.
+- 2026-12-01 03:25 Chose feedback.tsx first because the latest report and the handover both list it as the next surface, and the task allows one file per round.
+- 2026-12-01 03:25 Loop note said a blocker repeated twice, but round 773 reports BLOCKED: none, so there is no repeated blocker to park this round. Nothing added to Blocked on Isa.
+- 2026-12-01 03:25 Round 771 stale note in PHASE4_ROWS.md is left to the manager; not a code task.
+- 2026-12-01 03:25 Kept the rating form for round 775 so each round touches one file.
