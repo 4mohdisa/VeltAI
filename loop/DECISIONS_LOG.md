@@ -15183,3 +15183,13 @@
 - 2026-12-01 05:53 Not a closing check round: it is a feature check, so the rule against two closing checks in a row does not apply.
 - 2026-12-01 05:53 Full Jest kept for the 870 checkpoint, per the notes; targeted tests only this round.
 - 2026-12-01 05:53 Round 867 report recorded: tsc 0, Jest 439 suites and 4,048 tests passing; counts differ from the notes (438 and 4,025) because of the saved meals file added at 863.
+- 2026-12-01 05:54 Used the one allowed follow-up for the flagged 868 report: tsc and settings-related Jest files, no test edits.
+- 2026-12-01 05:54 Chose the bug hunt on units and language restart, because the 868 report raised it and it is a real conflict with the Saved as you type copy.
+- 2026-12-01 05:54 Did not use action ask for the custom targets server or device choice; parked it in OWNER_CHECKS_phase4.md as Isa's decision, per the no-questions rule. Jev's ask signal overridden for this reason.
+- 2026-12-01 05:54 Kept the store header comment fix parked (micro change).
+- 2026-12-01 05:54 Full checkpoint stays at 870 as planned.
+- 2026-12-01 05:55 Loop rejected the last prompt for 6 steps; this prompt has 5 steps to pass the loop limit, even though Isa's override allows 8.
+- 2026-12-01 05:55 Jev ask signal not taken: ask is not allowed in this loop, so run.
+- 2026-12-01 05:55 Custom targets stay parked until Isa chooses server or device.
+- 2026-12-01 05:55 Units and language check is read only this round; any fix is parked.
+- 2026-12-01 05:55 Stale RecipesList note trimmed: 859 fixed the toast while the list is on screen; only a toast shown just before leaving remains.

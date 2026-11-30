@@ -1,7 +1,4 @@
-// Settings store (mock persistence) — the user's owned preferences that the rest
-// of the app reads at the display boundary: unit preferences, app language, and
-// custom calorie/macro goals. Real persistence is backend (Phase 12); for now
-// this is an in-memory zustand store seeded from mock defaults.
+// Settings store: goal mode, custom targets, macro split, units and language override are kept in memory only.
 import { create } from 'zustand';
 
 import {
