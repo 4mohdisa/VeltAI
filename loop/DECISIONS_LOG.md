@@ -14559,3 +14559,7 @@
 - 2026-12-01 02:00 Round 730 picks the Keychain fix (open item 2): it is new work, not a follow-up, so the override 6 limit on closing checks does not apply.
 - 2026-12-01 02:00 Round 729 checkpoint flag: one follow-up was already used on the round 728 task; no further closing check this round.
 - 2026-12-01 02:00 Jev's 89% run vote agrees with the choice; ask and stop are not taken (exit rule not met, Isa forbids ask).
+- 2026-12-01 02:05 Chose the flagged follow-up first: the automatic flag allows one follow-up round for this task, and the report did not show a clean full gate run for the changed files. Rule 6 applies.
+- 2026-12-01 02:05 The follow-up is a verification round, not a closing check on top of another closing check, since round 730 was an implementation round.
+- 2026-12-01 02:05 Notification settings protection and open item 2 move to rounds 732 and 733, after the flag is cleared.
+- 2026-12-01 02:05 Jev's advice to run the next task (75%) matches this choice. The risk score of 1.4 is high but the change is confined to a read path already tested.
