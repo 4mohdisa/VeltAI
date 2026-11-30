@@ -14953,3 +14953,11 @@
 - 2026-12-01 04:44 The 816 ai-consent change stays marked done. Only the unrun checks are open.
 - 2026-12-01 04:44 The withdrawal copy and the rulings at OWNER_CHECKS lines 194 and 195 stay on Blocked on Isa. Not treated as approved.
 - 2026-12-01 04:44 Round 816 notes gap (774 to 815) stays parked as housekeeping for a later round.
+- 2026-12-01 04:45 Chose candidate 1 because the notes list it as the next task and the last report flagged it; it is a small, contained change.
+- 2026-12-01 04:45 Withdrawal notice copy left unchanged because copy is Blocked on Isa.
+- 2026-12-01 04:45 Rulings in OWNER_CHECKS_phase4.md lines 194 and 195 kept as they are; this round does not change undo-on-restart behaviour.
+- 2026-12-01 04:45 Only changed and related Jest files run this round; full checkpoint next time the loop asks.
+- 2026-12-01 04:45 Jev's signal (run 85%, risk 1.6 of 2) agrees with running a small task; no override.
+- 2026-12-01 04:46 Loop rejected the last prompt for 7 numbered steps (max 5). Rewrote it to 5 steps and kept the same task (round 818 in progress: privacy.tsx toast). The brief text allows 8 steps, but the loop enforces 5, so the loop rule wins.
+- 2026-12-01 04:46 Kept the in-progress privacy.tsx toast fix as the next task. It is small, finishes an open item, and the Jev signal favours running (84%).
+- 2026-12-01 04:46 Did not run the full Jest suite this round. Full suite is for the next checkpoint round, to limit churn.
