@@ -9,7 +9,7 @@ import { fetchWeekLogs } from '@/lib/data/hooks';
 import { queueAccount, queueSession } from '@/lib/offline/queue';
 import { hydrateNotificationSettings, useSettingsStore } from '@/lib/settings/store';
 import { deleteItem, getItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
-import { applySchedule, notificationPermission } from './device';
+import { applySchedule, clearReminders, notificationPermission } from './device';
 import { localMealTimes } from './mealTimes';
 import { scheduleNotifications } from './schedule';
 import type { MealLogTimes, NotificationSettings } from './types';
@@ -35,7 +35,7 @@ function watchSession(): () => boolean {
 }
 
 /** Returns the day key for `now`; schedules only on a new day with permission granted,
- *  and in the session that asked. */
+ *  and in the session that asked. One that ends meanwhile leaves no reminders. */
 export async function ensureDailySchedule(input: DailyScheduleInput): Promise<string> {
   const { now, timeZone, settings, mealLogTimes, lastDayKey } = input;
   const hasLeft = watchSession();
@@ -43,6 +43,7 @@ export async function ensureDailySchedule(input: DailyScheduleInput): Promise<st
   if (key === lastDayKey) return key;
   if ((await notificationPermission()) && !hasLeft()) {
     await applySchedule(scheduleNotifications(now, timeZone, settings, mealLogTimes));
+    if (hasLeft()) await clearReminders();
   }
   return key;
 }

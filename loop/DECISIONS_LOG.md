@@ -14618,3 +14618,10 @@
 - 2026-12-01 02:33 The failed Keychain delete of the day key stays parked under item 12; it touches a different code path and the prompt is limited to one task.
 - 2026-12-01 02:33 Full Jest suite waits for checkpoint 745; this round runs only the daily files and tsc.
 - 2026-12-01 02:33 Scope kept to daily.ts and its new test file; no changes to protected files or _layout.tsx.
+- 2026-12-01 02:35 Chose the clearReminders follow up: the report flags it as the next fix, it is small, and it stops reminders firing for a signed out account. Item 4 comes next.
+- 2026-12-01 02:35 The automatic flag on the last report is closed: the report shows tsc 0 and the daily Jest suites passing.
+- 2026-12-01 02:35 Kept checkpoint 745 as planned; no full suite this round.
+- 2026-12-01 02:36 Rewrote the rejected prompt to 5 numbered steps (the loop maximum) and added the loop/phase4 branch rule.
+- 2026-12-01 02:36 Kept item 3 as the pick: it is the open follow up to round 742 and the latest report's NEXT.
+- 2026-12-01 02:36 Ran only the daily tests and lint this round; the full suite waits for checkpoint 745.
+- 2026-12-01 02:36 Jev suggested run at 98%. Taken: run. Its ask and stop options were not taken, as before.

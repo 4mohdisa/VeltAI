@@ -11,7 +11,7 @@ import { fetchWeekLogs } from '@/lib/data/hooks';
 import { setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import { rescheduleToday, runDailySchedule } from './daily';
-import { applySchedule, notificationPermission } from './device';
+import { applySchedule, clearReminders, notificationPermission } from './device';
 import { scheduleNotifications } from './schedule';
 import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings } from './types';
 
@@ -63,6 +63,7 @@ jest.mock('./pushToken', () => ({ removePushToken: jest.fn(async () => undefined
 jest.mock('@/lib/data/hooks', () => ({ fetchWeekLogs: jest.fn() }));
 
 const schedule = jest.mocked(applySchedule);
+const clear = jest.mocked(clearReminders);
 const permission = jest.mocked(notificationPermission);
 const weekLogs = jest.mocked(fetchWeekLogs);
 const planned = (settings: NotificationSettings) => scheduleNotifications(MORNING, ZONE, settings, {});
@@ -92,6 +93,7 @@ beforeEach(async () => {
   jest.setSystemTime(MORNING);
   permission.mockReset().mockResolvedValue(true);
   schedule.mockReset().mockResolvedValue(undefined);
+  clear.mockReset().mockResolvedValue(undefined);
   weekLogs.mockReset().mockResolvedValue([]);
   mockHolds.clear();
   mockKeychain.clear();
@@ -179,6 +181,27 @@ test('a sign-out while the reminders are being set saves no day key', async () =
   await run;
   expect(schedule).toHaveBeenCalledTimes(1);
   expect(mockDayKeyWrites).toEqual([]);
+});
+
+test('a sign-out while the reminders are being set leaves none of them', async () => {
+  const onDevice: string[] = [];
+  const { wait, release } = held();
+  schedule.mockImplementationOnce(async () => {
+    onDevice.push('before the sign-out');
+    await wait;
+    onDevice.push('after the sign-out');
+  });
+  const run = runDailySchedule();
+  await settle();
+  clear.mockReset().mockImplementation(async () => void onDevice.splice(0));
+  await signOut();
+  expect(clear).toHaveBeenCalledTimes(1);
+  expect(onDevice).toEqual([]);
+  release();
+  await run;
+  expect(clear).toHaveBeenCalledTimes(2);
+  expect(schedule).toHaveBeenCalledTimes(1);
+  expect(onDevice).toEqual([]);
 });
 
 test('a sign-out with no run going schedules nothing and leaves no day key', async () => {
