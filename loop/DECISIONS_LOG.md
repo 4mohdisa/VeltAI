@@ -14917,3 +14917,11 @@
 - 2026-12-01 04:25 Moved to insights.tsx (item 14) because the round 808 report recommended it and it is a feature step, not a closing check.
 - 2026-12-01 04:25 privacy.tsx withdrawal issue recorded as a separate open item for its own round.
 - 2026-12-01 04:25 Full Jest checkpoint deferred to after item 14 is done, so it covers the Food, insights and consent changes together.
+- 2026-12-01 04:28 Chose candidate 1 over Jev's top pick (privacy.tsx): the automatic flag says round 809 tests were not run in full. Under the one-follow-up rule for a flagged task, the full Jest run is the only allowed follow-up, so it comes before the next feature.
+- 2026-12-01 04:28 Full Jest is a closing check, but the previous round was a feature round, so the no-two-closing-checks-in-a-row rule holds.
+- 2026-12-01 04:28 privacy.tsx (item 19) stays next, after this checkpoint, as the report recommends.
+- 2026-12-01 04:28 Full Jest, phase14Regression and the consent helper suites run in one pass, as the round 808 leftover asked.
+- 2026-12-01 04:28 No note added to PHASE4_ROWS.md this round. Housekeeping stays parked.
+- 2026-12-01 04:29 Kept the full Jest checkpoint over Jev's top pick (privacy.tsx, 81%): the notes require this checkpoint as the closing step for flagged round 809 before shared consent code is touched again, and a red run would change the plan for privacy.tsx.
+- 2026-12-01 04:29 Rewrote the rejected prompt to 5 numbered steps to meet the loop's limit of 5 steps per prompt.
+- 2026-12-01 04:29 Round 811 goes to privacy.tsx if this checkpoint is green (Jev's pick), so the deferral is one round only.
