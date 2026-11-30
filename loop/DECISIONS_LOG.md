@@ -15121,3 +15121,10 @@
 - 2026-12-01 05:34 Checkpoint chosen over RecipesList: the loop marks this round a checkpoint, and the last full Jest run was round 840 after 13 targeted-only rounds, so a full read-only run is needed before more changes.
 - 2026-12-01 05:34 Checkpoint changes no files, so no git, no simulator, no notes edits beyond the round counter.
 - 2026-12-01 05:34 Jev ranked RecipesList at 88%; kept the checkpoint for the reason above. RecipesList goes next round.
+- 2026-12-01 05:35 Round 854 picks RecipesList.tsx as the handover and last report recommend; it is the next open item in row 31.
+- 2026-12-01 05:35 Full Jest is not run this round; the next full checkpoint is round 855 as scheduled.
+- 2026-12-01 05:35 api.recipes.log has no step key; reported only, not changed, because it needs Isa's ruling and the queue.ts OK.
+- 2026-12-01 05:35 No shared account-switch helper, per the standing Isa ruling.
+- 2026-12-01 05:35 Prompt rewritten to 5 numbered steps after the loop rejection. The brief's 8-step limit is overridden by the loop's limit of 5.
+- 2026-12-01 05:35 Recipe log step key left out of the fix; it is a pending Isa ruling.
+- 2026-12-01 05:35 Took RecipesList first because the previous round read it and the session guard is already designed.

@@ -3,7 +3,7 @@
 // current slot. A failed list() with nothing loaded yet shows ErrorState with Retry,
 // not the empty copy. Refetches on focus so a recipe created on /food/new-recipe
 // shows up on return. `onNew` is wired by the parent screen.
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -22,10 +22,19 @@ import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { slotForNow } from '@/lib/data';
 import { selectedFoodDate } from '@/lib/data/foodStore';
+import { storeInSession } from '@/lib/data/session';
 import { api, type Recipe } from '@/lib/api';
 import { devWarn } from '@/lib/env';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
+// What is read and opened belongs to the session it was done in: a new one starts afresh,
+// and an answer that comes after it counts for nothing.
 export function RecipesList({ onNew }: { onNew: () => void }) {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <SessionRecipes key={session} session={session} onNew={onNew} />;
+}
+
+function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSession>; onNew: () => void }) {
   const { t } = useTranslation();
   const reduceMotion = useReduceMotion();
   const [recipes, setRecipes] = useState<Recipe[] | null>(null);
@@ -36,8 +45,10 @@ export function RecipesList({ onNew }: { onNew: () => void }) {
 
   const load = useCallback(async () => {
     try {
-      setRecipes(await api.recipes.list());
-      setIsError(false);
+      await storeInSession(api.recipes.list(), (list) => {
+        setRecipes(list);
+        setIsError(false);
+      });
     } catch (e) {
       devWarn('[meals] recipes.list failed:', e);
       setIsError(true);
@@ -57,16 +68,17 @@ export function RecipesList({ onNew }: { onNew: () => void }) {
   };
 
   const confirmLog = async () => {
-    if (!sheetFor) return;
+    if (!sheetFor || queueSession() !== session) return;
     setLogging(true);
     try {
-      await api.recipes.log(sheetFor.id, servings, slotForNow(), selectedFoodDate());
-      showToast({
-        message: t('recipesList.logged', { servings: servings.toFixed(1), name: sheetFor.name }),
-        tone: 'success',
+      await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), selectedFoodDate()), () => {
+        showToast({
+          message: t('recipesList.logged', { servings: servings.toFixed(1), name: sheetFor.name }),
+          tone: 'success',
+        });
+        setSheetFor(null);
+        void load();
       });
-      setSheetFor(null);
-      void load();
     } catch (e) {
       devWarn('[meals] recipes.log failed:', e);
       showToast({ message: t('savedMeals.logFailed', { name: sheetFor.name }), tone: 'error' });

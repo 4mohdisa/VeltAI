@@ -1,9 +1,12 @@
 // PHASE3_ROWS.md row 13, RecipesList no-data states. A failed recipes
 // load shows ErrorState, not "No recipes yet"; an empty list still shows
 // the empty copy; a loaded recipe shows its translated per-serving line.
+// Also an account switch: a read or log answered after it changes nothing for the
+// next account. The mocked session ends before it is announced, as in the queue.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import { RecipesList } from '@/components/food/RecipesList';
+import { useToastStore } from '@/components/display/toastStore';
 import { api, type Recipe } from '@/lib/api';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -25,7 +28,36 @@ jest.mock('@/lib/api', () => {
   return { ...actual, api: { ...actual.api, recipes: { list: jest.fn(), log: jest.fn() } } };
 });
 
+jest.mock('@/lib/offline/queue', () => {
+  let session = 1;
+  const listeners = new Set<() => void>();
+  return {
+    ...jest.requireActual('@/lib/offline/queue'),
+    queueSession: () => session,
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    endSession: () => {
+      session += 1;
+    },
+    announceSession: () => listeners.forEach((listener) => listener()),
+  };
+});
+
+const { endSession, announceSession } = jest.requireMock<{
+  endSession: () => void;
+  announceSession: () => void;
+}>('@/lib/offline/queue');
+
 const list = api.recipes.list as jest.Mock;
+const log = api.recipes.log as jest.Mock;
+
+beforeEach(() => {
+  list.mockReset();
+  log.mockReset();
+  useToastStore.getState().dismiss();
+});
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
@@ -82,4 +114,131 @@ test('a loaded recipe shows the translated per-serving line and a named Log labe
   const tree = await renderList();
   expect(hasText(tree, '400 kcal / serving · Makes 4')).toBe(true);
   expect(findAll(tree, (p) => p.accessibilityLabel === 'Log Chili').length).toBeGreaterThan(0);
+});
+
+const CURRY: Recipe = { ...CHILI, id: 'recipe-2', user_id: 'user-2', name: 'Curry' };
+const ERROR_COPY = 'We hit a snag loading this. Please try again.';
+
+type Held<T> = { promise: Promise<T>; resolve: (answer: T) => void; reject: (e: Error) => void };
+
+function hold<T>(): Held<T> {
+  let resolve!: Held<T>['resolve'];
+  let reject!: Held<T>['reject'];
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+async function settle(change: () => void) {
+  await act(async () => {
+    change();
+    await new Promise((r) => setImmediate(r));
+  });
+}
+
+async function pressLog(tree: Tree, label?: string) {
+  const buttons = findAll(tree, (p) => p.title === 'Log' && p.accessibilityLabel === label);
+  await settle(() => (buttons[0].props.onPress as () => void)());
+}
+
+const hasOpenSheet = (tree: Tree) => findAll(tree, (p) => p.visible === true).length > 0;
+
+async function switchAccount() {
+  await settle(() => {
+    endSession();
+    announceSession();
+  });
+}
+
+test('a list that arrives after an account switch is not shown, before or after the switch is announced', async () => {
+  const early = hold<Recipe[]>();
+  const late = hold<Recipe[]>();
+  list.mockReturnValueOnce(early.promise).mockReturnValueOnce(late.promise).mockResolvedValueOnce([CURRY]);
+  const tree = await renderList();
+
+  await settle(endSession);
+  await settle(() => early.resolve([CHILI]));
+  expect(hasText(tree, 'Chili')).toBe(false);
+  await settle(announceSession);
+  await switchAccount();
+  await settle(() => late.resolve([CHILI]));
+
+  expect(hasText(tree, 'Curry')).toBe(true);
+  expect(hasText(tree, 'Chili')).toBe(false);
+});
+
+test('a read that fails after an account switch shows no error, before or after the switch is announced', async () => {
+  const early = hold<Recipe[]>();
+  const late = hold<Recipe[]>();
+  list.mockReturnValueOnce(early.promise).mockReturnValueOnce(late.promise).mockResolvedValueOnce([]);
+  const tree = await renderList();
+
+  await settle(endSession);
+  await settle(() => early.reject(new Error('Network request failed')));
+  expect(hasText(tree, ERROR_COPY)).toBe(false);
+  await settle(announceSession);
+  await switchAccount();
+  await settle(() => late.reject(new Error('Network request failed')));
+
+  expect(hasText(tree, 'No recipes yet')).toBe(true);
+  expect(hasText(tree, ERROR_COPY)).toBe(false);
+});
+
+test('an account switch clears the list and the open sheet', async () => {
+  list.mockResolvedValueOnce([CHILI]).mockResolvedValueOnce([CURRY]);
+  const tree = await renderList();
+  await pressLog(tree, 'Log Chili');
+  expect(hasOpenSheet(tree)).toBe(true);
+
+  await switchAccount();
+
+  expect(hasOpenSheet(tree)).toBe(false);
+  expect(hasText(tree, 'Chili')).toBe(false);
+  expect(hasText(tree, 'Curry')).toBe(true);
+});
+
+test('Log in the sheet of a session that is over sends nothing', async () => {
+  list.mockResolvedValueOnce([CHILI]).mockResolvedValueOnce([CURRY]);
+  const tree = await renderList();
+  await pressLog(tree, 'Log Chili');
+
+  await settle(endSession);
+  await pressLog(tree);
+  await settle(announceSession);
+
+  expect(log).not.toHaveBeenCalled();
+});
+
+test.each([
+  ['saved', (held: Held<unknown>) => held.resolve({ created: 1 })],
+  ['failed', (held: Held<unknown>) => held.reject(new Error('Network request failed'))],
+])('a log %s after an account switch shows no toast and reloads no list', async (_outcome, answer) => {
+  const held = hold<unknown>();
+  list.mockResolvedValueOnce([CHILI]).mockResolvedValueOnce([CURRY]);
+  log.mockReturnValueOnce(held.promise);
+  const tree = await renderList();
+  await pressLog(tree, 'Log Chili');
+  await pressLog(tree);
+  expect(log).toHaveBeenCalledTimes(1);
+
+  await switchAccount();
+  await settle(() => answer(held));
+
+  expect(useToastStore.getState().current).toBeNull();
+  expect(list).toHaveBeenCalledTimes(2);
+  expect(hasText(tree, 'Curry')).toBe(true);
+});
+
+test('a log saved in the same session shows the toast, closes the sheet and reloads the list', async () => {
+  list.mockResolvedValue([CHILI]);
+  log.mockResolvedValueOnce({ created: 1 });
+  const tree = await renderList();
+  await pressLog(tree, 'Log Chili');
+  await pressLog(tree);
+
+  expect(useToastStore.getState().current).toMatchObject({ tone: 'success' });
+  expect(hasOpenSheet(tree)).toBe(false);
+  expect(list).toHaveBeenCalledTimes(2);
 });
