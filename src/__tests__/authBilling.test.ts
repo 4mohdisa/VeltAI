@@ -14,6 +14,7 @@ import {
 import { transition } from '@/lib/auth/machine';
 import { registerSignOutExecutor, executeSignOut } from '@/lib/auth/signOutSeam';
 import { isClerkEnabled, clerkTokenCache } from '@/lib/auth/clerkEnv';
+import { LAUNCH_READ_MS } from '@/lib/storage/launchRead';
 import { getItem } from '@/lib/storage/secureStore';
 import {
   __setPurchasesModule,
@@ -136,8 +137,8 @@ describe('clerk-absent dev mode', () => {
     test('a token of another key does not', async () => {
       await clerkTokenCache.saveToken('clerk_jwt_one', 'tok-1');
       refuse();
-      const rejected = expect(clerkTokenCache.getToken('clerk_jwt_other')).rejects.toThrow('keychain');
-      await jest.runAllTimersAsync();
+      const rejected = expect(clerkTokenCache.getToken('clerk_jwt_other')).rejects.toThrow('Keychain read too slow');
+      await jest.advanceTimersByTimeAsync(LAUNCH_READ_MS);
       await rejected;
     });
 
@@ -151,11 +152,31 @@ describe('clerk-absent dev mode', () => {
       expect(await token).toBe('tok-1');
     });
 
+    test('a token saved while the launch read is out stands over its late answer', async () => {
+      let answer: (token: string) => void = () => undefined;
+      read = jest
+        .spyOn(SecureStore, 'getItemAsync')
+        .mockReturnValueOnce(new Promise<string>((resolve) => (answer = resolve)));
+      const token = clerkTokenCache.getToken('clerk_jwt_late');
+      await clerkTokenCache.saveToken('clerk_jwt_late', 'tok-2');
+      answer('tok-1');
+      expect(await token).toBe('tok-2');
+      expect(await clerkTokenCache.getToken('clerk_jwt_late')).toBe('tok-2');
+    });
+
+    test('overlapping launch reads share one', async () => {
+      await SecureStore.setItemAsync('clerk_jwt_shared', 'tok-1');
+      read = jest.spyOn(SecureStore, 'getItemAsync');
+      const tokens = [clerkTokenCache.getToken('clerk_jwt_shared'), clerkTokenCache.getToken('clerk_jwt_shared')];
+      expect(await Promise.all(tokens)).toEqual(['tok-1', 'tok-1']);
+      expect(read).toHaveBeenCalledTimes(1);
+    });
+
     test('at launch one that stays unreadable rejects, so Clerk sends nothing, and the token is kept', async () => {
       await SecureStore.setItemAsync('clerk_jwt_unread', 'tok-1');
       refuse();
-      const rejected = expect(clerkTokenCache.getToken('clerk_jwt_unread')).rejects.toThrow('keychain');
-      await jest.runAllTimersAsync();
+      const rejected = expect(clerkTokenCache.getToken('clerk_jwt_unread')).rejects.toThrow('Keychain read too slow');
+      await jest.advanceTimersByTimeAsync(LAUNCH_READ_MS);
       await rejected;
       expect(read.mock.calls.length).toBeGreaterThan(1);
       read.mockRestore();

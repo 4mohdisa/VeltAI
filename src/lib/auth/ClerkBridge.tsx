@@ -13,9 +13,11 @@
 //   7. tells the offline queue whose writes it may send, and sends them at sign-in
 //   8. gives the onboarding answers on the device to the account that signs in, or
 //      clears another's
+//   9. restores the session when the launch went on without a slow or failed token read
 // Clerk is the source of truth for identity; the machine derives app state.
 import { useEffect, useRef } from 'react';
-import { useAuth } from '@clerk/clerk-expo';
+import { getClerkInstance, useAuth } from '@clerk/clerk-expo';
+import { router } from 'expo-router';
 
 import { api, setAuthTokenProvider, setTokenAccount, setTokenRefreshHandler, setUnauthorizedHandler } from '@/lib/api';
 import { onAuthUserChanged } from '@/lib/billing/purchases';
@@ -26,6 +28,18 @@ import { claimOnboardingAnswers } from '@/lib/stores/onboarding';
 import { useAppState, configureAuthRuntime } from './appState';
 import { classifyConnectivity } from './machine';
 import { consumeAppSignOut, registerSignOutExecutor } from './signOutSeam';
+import { takeLateToken } from './tokenCache';
+
+/** Clerk loaded signed out without its token. With the token found, asks Clerk again and
+ *  hands a session it answers with to the launch gate. A failure leaves the token stored. */
+async function restoreSession(): Promise<void> {
+  const clerk = getClerkInstance();
+  await clerk.client?.reload();
+  const session = clerk.client?.lastActiveSessionId;
+  if (!session || clerk.session) return;
+  await clerk.setActive({ session });
+  if (clerk.session) router.replace('/');
+}
 
 export function ClerkBridge(): null {
   const { isLoaded, isSignedIn, userId, getToken, signOut } = useAuth();
@@ -57,6 +71,12 @@ export function ClerkBridge(): null {
       registerSignOutExecutor(null);
     };
   }, [getToken, signOut, dispatch]);
+
+  useEffect(() => {
+    void takeLateToken()
+      ?.then((token) => (token === null ? undefined : restoreSession()))
+      .catch(() => undefined);
+  }, []);
 
   // Identity transitions. NOTE deliberate asymmetry (see DECISIONS): the signup
   // screen owns post-SIGN-IN routing (it checks the server's onboarding status —

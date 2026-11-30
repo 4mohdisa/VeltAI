@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 738)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop limit), one task, state branch rule, end with report format.
+# Lume Loop Notes: Phase 4 (round 739)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, one task, state branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Checkpoints: 738 (tsc, full Jest, running now), 740 scheduled.
+Clean bug hunt rounds: 0 of 10. Checkpoints: 738 passed (tsc 0, Jest 416 suites, 3,128 tests). Next scheduled 740.
 Offline launch: reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache approval. launchOffline.render.test.tsx holds it as test.failing.
 
 ## Blocked on Isa (do not retry)
@@ -27,9 +27,8 @@ Offline launch: reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache a
 
 ## Open work (row 31), in order
 1. Offline launch: waits for Clerk cache answer. If approved: add cache, test reconnect, sign out clearing, offline wait, failed Keychain read.
-2. DONE 736: notification settings after failed read.
-2b. DONE 737: daily.ts reminders after failed read. Skip run, no day key saved. Round 738: full tsc and Jest checkpoint (the one follow-up).
-3. NEXT (round 739): Keychain unreadable over 1 s at launch starts signed out, token kept.
+2. DONE 736 notification settings after failed read. DONE 737 daily.ts reminders after failed read. DONE 738 checkpoint.
+3. NOW (round 739): Keychain read over 1 s or failed at launch starts signed out, token kept, no write over stored data.
 2c. Settings change during a running daily run joins it; reminders may not reflect it until a later day (daily.ts).
 2d. Sign out after settings read but before scheduling can schedule default reminders and save day key (daily.ts).
 4. Edit answered by unreadable 2xx or late 5xx not queued; next edit can conflict.
@@ -67,9 +66,9 @@ Sign out: workout after another sign in counts under that account (queue.ts). Pl
 - Null token does not end session; only a server 401 does. ClerkBridge never dispatches SIGNED_IN.
 - Launch links go to the gate first and may drop the screen they name. Links to a running app keep their screen.
 - Self 409: fetch row; if it matches a recorded try, adopt and resend once; else real conflict.
-- Flag rule: one follow up per flagged task; never two closing-check rounds in a row.
-- Checkpoints: 720, 726, 729, 731, 734, 735 passed; 738 running; next scheduled 740.
-- Offline launch Clerk cache parked until Isa approves (735).
+- Flag rule: one follow up per flagged task; never two closing-check rounds in a row. A report showing tsc and Jest passed closes the flag.
+- Checkpoints: 720, 726, 729, 731, 734, 735, 738 passed; next scheduled 740.
+- Offline launch Clerk cache parked until Isa approves.
 - Jev ask and stop suggestions not taken: exit rule not met, and Isa forbids ask.
 - React Compiler on in Jest for app source only.
 
@@ -80,4 +79,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 738: full tsc and Jest checkpoint for item 2b (this round). Round 739: item 3 (Keychain over 1 s at launch). Round 740: scheduled checkpoint. Then items 2c and 2d after item 3.
+Round 739: item 3 (Keychain over 1 s at launch). Round 740: scheduled checkpoint (tsc and full Jest). Then items 2c and 2d, then 4 onward.

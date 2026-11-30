@@ -7,6 +7,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
 import i18n from '@/lib/i18n';
+import { withinLaunchLimit } from '@/lib/storage/launchRead';
 import { secureStorage } from './secureStorage';
 import type {
   ActivityLevel,
@@ -120,13 +121,13 @@ async function savedAnswers(name: string): Promise<{ raw: string; state: Partial
   }
 }
 
-// The last read failed, so what is saved is not known and must not be written over.
+// The last read failed or was too slow for the launch, so what is saved is not known and must not be written over.
 let unread = false;
 
 /** Finishes loading even so: the launch gate waits on it. */
 async function readAnswers(name: string): Promise<string | null> {
   try {
-    const saved = await savedAnswers(name);
+    const saved = await withinLaunchLimit(savedAnswers(name));
     unread = false;
     return saved?.raw ?? null;
   } catch {

@@ -75,6 +75,8 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 - [ ] Row 27 2 hour run (needs Maestro, see Row 23, and a simulator sign in): open the app, run `caffeinate -i node scripts/soak-watch.mjs --pid <Lume app PID>`, start `.maestro/row27_soak.yaml` (command in its header), and keep its output outside the repo.
 - Offline direct open of a gym workout cannot save until reconnect, and closing the app loses it. Save anyway on the already-logged sheet is kept as a confirm (decision 604).
 
+- [ ] Row 31 item 3: on a real iPhone, sign in, restart the phone and open Lume straight after the first unlock. It must reach the tabs, or show onboarding briefly and then the tabs, without asking you to sign in again (real Keychain timing cannot be checked in tests).
+
 ## 4. Store metadata
 
 - [ ] **Row 12a App Store privacy label.** Answer the App Store Connect privacy questions to match `app.json` `ios.privacyManifests` and `PRIVACY_DATA.md`: product interaction (linked, analytics), other diagnostic data (linked, app functionality and analytics), crash data (not linked), customer support, photos, health, fitness and other user content (linked, app functionality), no tracking. Account data (email and name through Clerk, user ID) is not in `PRIVACY_DATA.md` or the manifest yet; decide how to declare it.

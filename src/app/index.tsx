@@ -29,6 +29,7 @@ import { classifyConnectivity } from '@/lib/auth/machine';
 import { storeInSession } from '@/lib/data/hooks';
 import { isClerkEnabled } from '@/lib/auth/clerkEnv';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
+import { withinLaunchLimit } from '@/lib/storage/launchRead';
 import { getHasCompletedOnboarding } from '@/lib/storage/secureStore';
 import { resumeTarget } from '@/lib/onboarding/resume';
 import { paywallHref } from '@/lib/nav';
@@ -82,7 +83,7 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
         return;
       }
 
-      const locallyCompleted = store.completed || (await getHasCompletedOnboarding());
+      const locallyCompleted = store.completed || (await withinLaunchLimit(getHasCompletedOnboarding()).catch(() => false));
 
       try {
         let onRecord = false;

@@ -14596,3 +14596,7 @@
 - 2026-12-01 02:21 Kept round 738 as the scheduled checkpoint for item 2b. It is the one allowed follow-up for that flagged task. The previous round was implementation, so no two closing-check rounds run in a row.
 - 2026-12-01 02:21 Items 2c and 2d stay after item 3, as the notes order says. Both are only spotted from reading code.
 - 2026-12-01 02:21 Fixes are limited to files touched by item 2b. Failures elsewhere go to BLOCKED, so the checkpoint does not widen scope.
+- 2026-12-01 02:22 Chose item 3 over the report's NEXT (analytics buffer), because the notes set item 3 for round 739 and the analytics buffer was parked in round 737 and is queued after item 3.
+- 2026-12-01 02:22 Treated the automatic 'partly done' flag on round 738 as already closed: the report shows tsc 0 errors and Jest 416 of 416 suites passing, so no closing-check round is spent on it.
+- 2026-12-01 02:22 Did not take the Jev ask or stop suggestion: the exit rule is not met and Isa forbids asking. Confidence is low, so the task is kept small.
+- 2026-12-01 02:22 Kept the offline launch Clerk cache parked: _layout.tsx is out of scope without Isa's approval.
