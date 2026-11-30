@@ -14571,3 +14571,6 @@
 - 2026-12-01 02:08 Kept the closing checks to one round: the full suite run is the only closing check for this task.
 - 2026-12-01 02:08 Added the launch-with-no-network and Keychain-at-launch concerns from the 732 report to open work, because they may matter more than the settings.
 - 2026-12-01 02:08 Jev suggested ask 5% and stop 5%: not taken. Isa forbids asking, and the exit rule is not met.
+- 2026-12-01 02:09 Chose item 3 over item 2: the last report flags it as affecting anyone who opens the app offline, which likely matters more than a settings save after a failed read. Jev ranked run at 78%, so no second look needed.
+- 2026-12-01 02:09 Round 733 full tsc and Jest are already done per the latest report (413 suites, 3,101 tests green), so the Clerk follow up is closed.
+- 2026-12-01 02:09 This round runs only changed tests; the full checkpoint moves to round 735 because the 734 slot is used by item 3.
