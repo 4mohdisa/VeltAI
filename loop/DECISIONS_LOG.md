@@ -14485,3 +14485,8 @@
 - 2026-12-01 01:13 Round 711 method is property tests on queue logic, per the one method per round cycle and the handover NEXT line.
 - 2026-12-01 01:13 hydrateFoodLog session check (the previous round's recommendation) queued for round 712 as a read after sign out fix, since it is a separate privacy fix and this round's method is property tests.
 - 2026-12-01 01:13 Jev ranked run first (49%); no override. Kept run, not ask or stop, because exit rule is not met and no owner step is needed.
+- 2026-12-01 01:20 Chose candidate 1: it is the recorded next step from round 711, small, and has a clear fix that reuses the existing account check.
+- 2026-12-01 01:20 Candidate 2 parked for this round: it needs a stored record of each try, which is a design change larger than one bug hunt round.
+- 2026-12-01 01:20 Full Jest run required after the shared hook change, per the gotcha that narrow runs miss failures.
+- 2026-12-01 01:20 No simulator this round: simulator flows run only in row 23 and the soak rows (override 7).
+- 2026-12-01 01:20 Round 711 result recorded as fixed: edit queued with an add or scan confirm stays queued when its follow up PATCH meets 429 or 5xx.

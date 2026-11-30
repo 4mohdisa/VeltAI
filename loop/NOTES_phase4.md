@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 711)
+# Lume Loop Notes: Phase 4 (round 712)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, name the branch.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 710 done: scan confirm 401 queued under starting account (mutations.ts, api.ts, ClerkBridge.tsx). Full Jest 406 suites, 2,872 tests green.
-Round 711 (now): bug hunt, property tests on queue logic.
+Round 711 done: queue fault property test (300 seeds x 30 steps, 4,000 seeds checked). Fixed: queued edit lost when replay landed and follow up PATCH met 429 or 5xx (mutations.ts). Full Jest 407 suites, 2,876 tests green.
+Round 712 (now): hydrateFoodLog session check.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -26,14 +26,14 @@ Round 711 (now): bug hunt, property tests on queue logic.
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31)
-1. Bug hunt rounds 711 on, one method per round (property tests, Maestro, diff review, verify, read code). Exit: 10 clean rounds in a row, all gates green.
-2. Round 711: queue property tests extended with 401, 404, 409, 5xx, timeouts, restarts, gym sequences.
-3. Round 712 (next): hydrateFoodLog session check (a read after sign out can show the previous account's food).
+1. Bug hunt, one method per round (property tests, Maestro, diff review, verify, read code). Exit: 10 clean rounds in a row, all gates green.
+2. Round 712 (now): hydrateFoodLog session check (a read answered after sign out can show the previous account's food).
+3. Next: edit saved but answer lost, then next edit gets 409 against itself. Needs a stored record of each try sent. Design first, then a round.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-- Sign out: hydrateFoodLog has no session check (round 712). Workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md says edits to a server food are not queued (out of date). Two sign out test titles out of date. Saved food changes and streak freezes never use the queue.
+- Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md says edits to a server food are not queued (out of date). Two sign out test titles out of date. Saved food changes and streak freezes never use the queue.
 - Scan confirm: Save all gives its haptic and opens the rating prompt before the confirm is answered; scan_confirmed counted then too. A refused food add still stays on screen as logged.
-- Queue: add counted twice until replay; add during week load can go missing; pipeline timeout where server took scan; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; scan confirm no version check; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g; kept edit vs newer queued edit same food uses older values.
+- Queue: add counted twice until replay; add during week load can go missing; pipeline timeout where server took scan; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; scan confirm no version check; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g; kept edit vs newer queued edit same food uses older values; edit saved but answer lost gives 409 on next edit.
 - Discard: corrected_count includes discards (protected test); AccuracySummary lists a food as over and under; discard signals lost offline.
 - Midnight: Nutrition past-day meals in Meals today; weekly chart reads week twice; Summary Macros 0 on past day; GET /api/gym/today sends no date; workout across midnight saved under new day.
 - Other: Retry-After unread; search with both sources down looks like no results; AU table macros as 0; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 20260719000001, 20260911000001, 20261130000001; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap.
@@ -60,6 +60,7 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Queue entries carry account id; legacy entries dropped on purge. Another account's sign in drops the first account's unsent writes.
 - Round 709: writes keep under the starting account on 5xx, timeout, lost connection or 401; 4xx not kept; another account's write dropped.
 - Round 710: scan confirm 401 queued via queueMealCreate and runOrQueue; API client stops a re-send when the account changed.
+- Round 711: a queued edit stays queued when its follow up PATCH meets 429 or 5xx.
 - Jev suggested stop at rounds 630, 641, 687, 704. Not stopped: exit rule not met.
 - Scan-then-sign-out stays blocked.
 - Prompts capped at 5 numbered steps after loop rejection.
@@ -68,4 +69,4 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --ci. Full Jest after shared changes; narrow runs miss failures. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. New food id per test where saves are remembered. Timezone env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Never print env values.
 
 ## Next
-Round 711 queue property tests. Round 712: hydrateFoodLog session check. Then bug hunt from round 713 (Maestro, diff review, verify, read code).
+Round 712: hydrateFoodLog session check. Then round 713 on: edit-then-409 design (stored record of each try). Bug hunt methods continue (Maestro, diff review, verify, read code).

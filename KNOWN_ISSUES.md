@@ -111,3 +111,4 @@ Open and parked items, one per line. Items whose fix is in the code were removed
 - Two test titles are out of date: "sign-out empties" in expiredSessionFirstSave.test.ts and quickAddMeal401Queue.test.ts hold only for writes with no account id.
 - An edit that is saved but whose answer is lost, followed by another edit of the same food before the replay, meets a 409 against itself: "Couldn't save your change", and the edit stays on screen until it is saved again (sendHeldEdits in src/lib/data/mutations.ts). Found in round 711; queueFaultProperties.test.ts allows it.
 - **Fixed (1 Dec 2026, round 711).** An edit queued with an add or scan confirm was lost when the replay landed and its PATCH then met a 429 or 5xx (sendHeldEdits in src/lib/data/mutations.ts).
+- **Fixed (1 Dec 2026, round 712).** hydrateFoodLog had no session check, so a read answered after a sign-out could show the old account's food to the next one (src/lib/data/hooks.ts).

@@ -39,7 +39,7 @@ import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } fr
 import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
-import { loadQueue, pendingCount, queuedWrites, subscribe, whenLanded } from '@/lib/offline/queue';
+import { loadQueue, pendingCount, queuedWrites, queueSession, subscribe, whenLanded } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
 import {
@@ -201,8 +201,9 @@ function withLocalChanges(rows: FoodLog[]): FoodLog[] {
 /** Fetch one day's food log and merge it over what the store already holds for
  *  that day. Defaults to the day the UI is showing. Note the endpoint takes ONE
  *  exact date and no range (backend/internal/food/handlers.go), so a day is the
- *  smallest unit we can ask for. */
+ *  smallest unit we can ask for. An answer that comes after a sign-out is dropped. */
 export async function hydrateFoodLog(date?: string): Promise<void> {
+  const startedIn = queueSession();
   const day = date ?? useFoodStore.getState().selectedDate;
   // Not only after the fetch, so a queued row shows when it fails (offline).
   const [rows, queuedBefore] = await Promise.all([
@@ -212,6 +213,7 @@ export async function hydrateFoodLog(date?: string): Promise<void> {
       return showQueued(day);
     }),
   ]);
+  if (queueSession() !== startedIn) return;
   const queued = new Set([...queuedBefore, ...showQueued(day)]);
   const { byDate, setDayMeals } = useFoodStore.getState();
   setDayMeals(day, mergeMeals(mealsFromLogs(withLocalChanges(rows)), byDate[day] ?? [], queued));
