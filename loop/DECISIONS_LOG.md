@@ -14983,3 +14983,8 @@
 - 2026-12-01 04:49 Chose the item 17 follow-up first: the last report left two consent suites and tsc unrun, and this is the one allowed follow-up for that task.
 - 2026-12-01 04:49 Item 10 follows next round, as the notes say; it is not mixed into this round's closing checks.
 - 2026-12-01 04:49 Kept the withdrawal rulings and the copy items with Isa; no change to them here.
+- 2026-12-01 04:50 Chose item 10 because the last report recommended it and it is a real data duplication risk, ahead of the Brain card display bug.
+- 2026-12-01 04:50 Kept withdrawal rulings and copy items on Blocked on Isa; not treated as approved.
+- 2026-12-01 04:50 Round 823 follow-up counted as closed (tsc 0, two consent suites green); no second closing check round.
+- 2026-12-01 04:50 Full Jest checkpoint deferred to the next checkpoint round, per the time box and speed rules.
+- 2026-12-01 04:50 Jev's advisory signals noted (run 87%, last task clean 90%); kept run action, not mentioned to Claude Code.
