@@ -15168,3 +15168,14 @@
 - 2026-12-01 05:51 Kept the run to tsc plus Jest on matched files, not full suites, because the full checkpoint is due at 870.
 - 2026-12-01 05:51 Jev ranks run at 83% and it matches the brief's rule, so no reason to change the pick.
 - 2026-12-01 05:51 Capped the follow-up at two attempts, then park, under override 6 and the two-failure rule.
+- 2026-12-01 05:52 Chose the custom goals persistence check because the notes list it as next after the 864 follow-up, and it may be a data loss bug.
+- 2026-12-01 05:52 864 follow-up is closed: six saved meals and recipe test files pass (35 tests), no fix needed.
+- 2026-12-01 05:52 Fix only if small and user data would be lost; otherwise record the finding, to avoid a large unplanned change in a bug hunt round.
+- 2026-12-01 05:52 Rewrote the rejected prompt within the 8 step limit, stated the loop/phase4 branch rule and removed the 6-step count error.
+- 2026-12-01 05:52 865 is a persistence check: fix only if the change is small (about 60 lines), otherwise park it, per the notes.
+- 2026-12-01 05:52 Chose 865 over the RecipesList bug because it is the next item in the notes and may lose user data.
+- 2026-12-01 05:52 Kept the 870 full checkpoint; no full suite this round.
+- 2026-12-01 05:52 Round 867 is the full checkpoint the loop note asks for: full tsc and full app Jest, no file changes.
+- 2026-12-01 05:52 Prompt cut to 5 numbered steps and given the branch rule, after the loop rejected the last prompt.
+- 2026-12-01 05:52 Custom goals check (865) moves to round 868, since this round must change nothing.
+- 2026-12-01 05:52 Jest run uses --ci with no snapshot updates, per the standing rule.
