@@ -14343,3 +14343,6 @@
 - 2026-12-01 00:00 Scan removed before the pipeline answers parked under Blocked on Isa, per the loop note (same blocker twice). Not an Isa decision; revisit after row 31 item 7.
 - 2026-12-01 00:00 Next surface chosen: weekly totals reload and queued deletes (row 31 item 3), because it does not depend on the parked scan task.
 - 2026-12-01 00:00 Round 683 uses only the changed-file Jest run and tsc, not a full suite, under the speed override.
+- 2026-12-01 00:03 Round 684: full Jest checkpoint chosen over the scan sign out fix. The last two narrow rounds each left a failure that only the full run found, and the round 683 report asks for this next.
+- 2026-12-01 00:03 Round 684: the expired session and food delete items stay open for later rounds. The full run comes first so any regression is caught before more changes stack on top.
+- 2026-12-01 00:03 Round 684: test only fixes are allowed in this round when a failure pins old wording or a mock shape. Product behaviour is not changed without a failing test that shows the bug.
