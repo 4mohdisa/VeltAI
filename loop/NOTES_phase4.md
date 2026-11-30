@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 739)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: up to 8 numbered steps, one task, state branch rule, end with report format.
+# Lume Loop Notes: Phase 4 (round 740, prompt rewritten)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop script limit), one task, state branch rule, end with report format.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Checkpoints: 738 passed (tsc 0, Jest 416 suites, 3,128 tests). Next scheduled 740.
-Offline launch: reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache approval. launchOffline.render.test.tsx holds it as test.failing.
+Clean bug hunt rounds: 0 of 10. Checkpoints passed: 738. Round 740: checkpoint prompt rejected (8 steps), rewritten to 5, rerunning. Next checkpoint: 745.
+Offline launch (row 31): reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache approval. launchOffline.render.test.tsx holds it as test.failing.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -19,6 +19,7 @@ Offline launch: reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache a
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md: queue keys, idempotency, pool size, migrations, privacy wording.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns.
+- Owner check: real iPhone Keychain launch check (row 31 item 3).
 
 ## Decisions from Isa
 - Scan model APPROVED (gemini-3.5-flash-lite).
@@ -27,22 +28,22 @@ Offline launch: reproduced, not fixed. Needs _layout.tsx and Isa's Clerk cache a
 
 ## Open work (row 31), in order
 1. Offline launch: waits for Clerk cache answer. If approved: add cache, test reconnect, sign out clearing, offline wait, failed Keychain read.
-2. DONE 736 notification settings after failed read. DONE 737 daily.ts reminders after failed read. DONE 738 checkpoint.
-3. NOW (round 739): Keychain read over 1 s or failed at launch starts signed out, token kept, no write over stored data.
-2c. Settings change during a running daily run joins it; reminders may not reflect it until a later day (daily.ts).
-2d. Sign out after settings read but before scheduling can schedule default reminders and save day key (daily.ts).
-4. Edit answered by unreadable 2xx or late 5xx not queued; next edit can conflict.
-5. After 429 or 5xx drops a first edit, value stays on screen until refresh.
-6. Replay before food on screen, answer lost: next edit can conflict.
-7. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Wrong but right-type saved value accepted.
-8. Server rejecting a token Clerk accepts never ends session (401). Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
-9. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
-10. Analytics buffer overwritten after failed read.
-11. Failed Keychain delete at sign out ignored; notification settings (incl. promo opt in) could reach next account.
-12. Memory-only saves lost if Keychain unreadable until app closes. Taking back a save while queue unread can return.
-13. Onboarding restart at Welcome after failed read.
-14. Owner check: real Clerk sign in, revoked session, return after 30 min airplane mode.
-15. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
+2. DONE: 736 notification settings after failed read; 737 daily.ts reminders after failed read; 738 checkpoint; 739 launch Keychain read over 1 s starts signed out, token kept (launchRead.ts, tokenCache.ts).
+3. Round 740: checkpoint rerun (tsc and full Jest), rewritten prompt.
+4. NEXT (741): 2c. Settings change during a running daily run joins it; reminders may not reflect it until a later day (daily.ts).
+5. 2d. Sign out after settings read but before scheduling can schedule default reminders and save day key (daily.ts).
+6. Edit answered by unreadable 2xx or late 5xx not queued; next edit can conflict.
+7. After 429 or 5xx drops a first edit, value stays on screen until refresh.
+8. Replay before food on screen, answer lost: next edit can conflict.
+9. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Wrong but right-type saved value accepted.
+10. Server rejecting a token Clerk accepts never ends session (401). Gate trusts local completed flag. Onboarding user becomes signedIn after refresh. Sign in after offline launch may loop (untested).
+11. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
+12. Analytics buffer overwritten after failed read.
+13. Failed Keychain delete at sign out ignored; notification settings (incl. promo opt in) could reach next account.
+14. Memory-only saves lost if Keychain unreadable until app closes. Taking back a save while queue unread can return.
+15. Onboarding restart at Welcome after failed read.
+16. Owner check: real Clerk sign in, revoked session, return after 30 min airplane mode.
+17. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 Row 31 needs one line per fix in PHASE4_ROWS.md.
 
@@ -62,12 +63,12 @@ Sign out: workout after another sign in counts under that account (queue.ts). Pl
 - Writes keep under starting account on 5xx, timeout, lost connection or 401; 4xx not kept; another account's write dropped. Late reads after sign out or switch dropped.
 - Late 401 after switch must not end new account's session. API client never re-sends a 401 as another account.
 - Onboarding answers bound to the account that gave them. Corrupt lume.onboarding reads as no answers; not deleted.
-- Keychain: failed read is not nothing saved; saves re-read first and never overwrite stored data.
+- Keychain: failed read is not nothing saved; saves re-read first and never overwrite stored data. Launch read over 1 s starts signed out; token kept; a later token restores session.
 - Null token does not end session; only a server 401 does. ClerkBridge never dispatches SIGNED_IN.
 - Launch links go to the gate first and may drop the screen they name. Links to a running app keep their screen.
 - Self 409: fetch row; if it matches a recorded try, adopt and resend once; else real conflict.
 - Flag rule: one follow up per flagged task; never two closing-check rounds in a row. A report showing tsc and Jest passed closes the flag.
-- Checkpoints: 720, 726, 729, 731, 734, 735, 738 passed; next scheduled 740.
+- Checkpoints: 720, 726, 729, 731, 734, 735, 738 passed; 740 rerun; next 745.
 - Offline launch Clerk cache parked until Isa approves.
 - Jev ask and stop suggestions not taken: exit rule not met, and Isa forbids ask.
 - React Compiler on in Jest for app source only.
@@ -79,4 +80,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope for row 31 without Isa's approval.
 
 ## Next
-Round 739: item 3 (Keychain over 1 s at launch). Round 740: scheduled checkpoint (tsc and full Jest). Then items 2c and 2d, then 4 onward.
+Round 740: checkpoint (tsc and full Jest), rewritten to 5 steps. Round 741: item 4 (2c), then 2d, then items 6 onward. Bug hunt rounds start after row 31 items are done.

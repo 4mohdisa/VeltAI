@@ -14600,3 +14600,12 @@
 - 2026-12-01 02:22 Treated the automatic 'partly done' flag on round 738 as already closed: the report shows tsc 0 errors and Jest 416 of 416 suites passing, so no closing-check round is spent on it.
 - 2026-12-01 02:22 Did not take the Jev ask or stop suggestion: the exit rule is not met and Isa forbids asking. Confidence is low, so the task is kept small.
 - 2026-12-01 02:22 Kept the offline launch Clerk cache parked: _layout.tsx is out of scope without Isa's approval.
+- 2026-12-01 02:29 Chose the checkpoint over 2c: it is scheduled for round 740 and the item 3 change touched shared auth and launch code, so a full run is needed before more work.
+- 2026-12-01 02:29 Jev said run 62%. Agreed; no reason to override.
+- 2026-12-01 02:29 Loop flag on round 739 closed: its report shows tsc 0 and Jest passing on the 30 related suites, which the rules count as closed. The full suite is run in this round.
+- 2026-12-01 02:29 Next checkpoint after 740 set at round 745 (about every 5 rounds).
+- 2026-12-01 02:29 Round 740 is a checkpoint, not a closing check for item 3, so the two closing-check rule does not apply.
+- 2026-12-01 02:29 Rewrote the rejected round 740 prompt to 5 numbered steps, the loop maximum. Isa's override of 8 steps does not match the loop script, so the script limit wins.
+- 2026-12-01 02:29 Kept round 740 as a gate only checkpoint, since the last report was a feature fix and no closing check ran twice in a row for one task.
+- 2026-12-01 02:29 Kept the next checkpoint at 745 and the row 31 order unchanged.
+- 2026-12-01 02:29 Kept all owner checks and blocked items parked; none needed a new decision from Isa.
