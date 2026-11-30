@@ -7,6 +7,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { api } from '@/lib/api';
+import { isExercises, isPatterns, isProgress, isSchedule, isTemplates, isToday } from './gymShapes';
+import { readInSession } from './session';
 import type {
   ExerciseFilters,
   ExerciseLibraryItem,
@@ -21,8 +23,14 @@ import type {
  *  returned refetch() re-runs it on demand. loading starts true and only clears
  *  asynchronously (in .finally), so there's no synchronous setState-in-effect.
  *  isError says whether the last read failed, so a caller can tell the
- *  fallback apart from a real empty result. */
-export function useApi<T>(fetcher: () => Promise<T>, fallback: T, deps: readonly unknown[] = []): {
+ *  fallback apart from a real empty result. A read answered after its user signed
+ *  out, or with a body `isShape` rejects, is a failed read. */
+export function useApi<T>(
+  fetcher: () => Promise<T>,
+  fallback: T,
+  deps: readonly unknown[] = [],
+  isShape: (answer: unknown) => boolean = () => true,
+): {
   data: T;
   loading: boolean;
   isError: boolean;
@@ -49,14 +57,16 @@ export function useApi<T>(fetcher: () => Promise<T>, fallback: T, deps: readonly
   // the latest values before any effect (a focus revalidate included) runs.
   const fetcherRef = useRef(fetcher);
   const fallbackRef = useRef(fallback);
+  const isShapeRef = useRef(isShape);
   useLayoutEffect(() => {
     fetcherRef.current = fetcher;
     fallbackRef.current = fallback;
+    isShapeRef.current = isShape;
   });
 
   useEffect(() => {
     let active = true;
-    fetcher()
+    readInSession(fetcher(), isShape)
       .then((d) => {
         if (!active) return;
         setData(d);
@@ -73,7 +83,7 @@ export function useApi<T>(fetcher: () => Promise<T>, fallback: T, deps: readonly
     return () => {
       active = false;
     };
-    // fetcher/fallback are intentionally excluded — the caller's `deps` + nonce
+    // fetcher/fallback/isShape are intentionally excluded — the caller's `deps` + nonce
     // control when the fetch re-runs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, nonce]);
@@ -91,8 +101,7 @@ export function useApi<T>(fetcher: () => Promise<T>, fallback: T, deps: readonly
   // useFocusEffect/useCallback deps array won't have that effect re-fire on
   // every re-render revalidate's own resolution causes.
   const revalidate = useCallback(() => {
-    fetcherRef
-      .current()
+    readInSession(fetcherRef.current(), isShapeRef.current)
       .then((d) => {
         setData(d);
         setIsError(false);
@@ -113,7 +122,7 @@ export function useToday(): {
   refetch: () => void;
   revalidate: () => void;
 } {
-  const { data, loading, isError, refetch, revalidate } = useApi<TodayWorkout | null>(() => api.gym.getToday(), null);
+  const { data, loading, isError, refetch, revalidate } = useApi<TodayWorkout | null>(() => api.gym.getToday(), null, [], isToday);
   return { today: data, loading, isError, refetch, revalidate };
 }
 
@@ -124,7 +133,7 @@ export function useSchedule(): {
   refetch: () => void;
   revalidate: () => void;
 } {
-  const { data, loading, isError, refetch, revalidate } = useApi<WeeklySchedule>(() => api.gym.getSchedule(), []);
+  const { data, loading, isError, refetch, revalidate } = useApi<WeeklySchedule>(() => api.gym.getSchedule(), [], [], isSchedule);
   return { schedule: data, loading, isError, refetch, revalidate };
 }
 
@@ -135,7 +144,7 @@ export function useTemplates(): {
   refetch: () => void;
   revalidate: () => void;
 } {
-  const { data, loading, isError, refetch, revalidate } = useApi<WorkoutTemplate[]>(() => api.gym.getTemplates(), []);
+  const { data, loading, isError, refetch, revalidate } = useApi<WorkoutTemplate[]>(() => api.gym.getTemplates(), [], [], isTemplates);
   return { templates: data, loading, isError, refetch, revalidate };
 }
 
@@ -147,7 +156,7 @@ export function useExercises(filters?: ExerciseFilters): {
   // Serialize the filter object into the dependency list so the fetch re-runs
   // when the caller changes category/search.
   const key = JSON.stringify(filters ?? {});
-  const { data, loading, isError } = useApi<ExerciseLibraryItem[]>(() => api.gym.getExercises(filters), [], [key]);
+  const { data, loading, isError } = useApi<ExerciseLibraryItem[]>(() => api.gym.getExercises(filters), [], [key], isExercises);
   return { exercises: data, loading, isError };
 }
 
@@ -157,7 +166,7 @@ export function useGymPatterns(): {
   isError: boolean;
   refetch: () => void;
 } {
-  const { data, loading, isError, refetch } = useApi<GymPatterns | null>(() => api.gym.getGymPatterns(), null);
+  const { data, loading, isError, refetch } = useApi<GymPatterns | null>(() => api.gym.getGymPatterns(), null, [], isPatterns);
   return { patterns: data, loading, isError, refetch };
 }
 
@@ -171,6 +180,7 @@ export function useExerciseProgress(name: string, limit?: number): {
     () => (name ? api.gym.getExerciseProgress(name, limit) : Promise.resolve(null)),
     null,
     [name, limit],
+    isProgress,
   );
   return { progress: data, loading, isError, refetch };
 }

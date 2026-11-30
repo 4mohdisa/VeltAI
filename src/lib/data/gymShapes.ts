@@ -1,0 +1,62 @@
+// What the gym screens need of a gym answer. Its declared type is only a promise: a 2xx
+// body of another shape (an array, a plain {}, a missing field) would crash them, or pass
+// for an empty result. Other fields are display only and may be absent.
+import type { GymPatterns } from '@/lib/api';
+
+type Check = (v: unknown) => boolean;
+type Fields = Record<string, unknown>;
+
+const isText: Check = (v) => typeof v === 'string';
+const isNumber: Check = (v) => typeof v === 'number';
+const isFlag: Check = (v) => typeof v === 'boolean';
+const isObject = (v: unknown): v is Fields => typeof v === 'object' && v !== null && !Array.isArray(v);
+const orNull =
+  (check: Check): Check =>
+  (v) => v === null || check(v);
+const listOf =
+  (check: Check): Check =>
+  (v) => Array.isArray(v) && v.every(check);
+const withFields =
+  (checks: Record<string, Check>): Check =>
+  (v) => isObject(v) && Object.entries(checks).every(([field, check]) => check(v[field]));
+
+const isNamed = withFields({ id: isText, name: isText });
+const isTemplate = withFields({ id: isText, name: isText, exercises: listOf(isObject) });
+
+export const isGymSessions = listOf(
+  withFields({
+    id: isText,
+    date: isText,
+    duration_minutes: (v) => v == null || isNumber(v),
+    exercises: (v) => v == null || listOf(withFields({ name: isText }))(v),
+  }),
+);
+
+export const isToday = orNull(
+  withFields({ is_rest_day: isFlag, template: orNull(isNamed), exercises: listOf(isObject) }),
+);
+
+export const isSchedule = listOf(
+  withFields({ day_of_week: isNumber, is_rest_day: isFlag, template: orNull(isTemplate) }),
+);
+
+export const isTemplates = listOf(isTemplate);
+
+export const isExercises = listOf(isNamed);
+
+export const isProgress = orNull(
+  withFields({ history: listOf(withFields({ date: isText })), personal_best: orNull(isObject), trend: isText }),
+);
+
+export const isGymPatternsShape = withFields({
+  most_trained_muscles: listOf(isText),
+  least_trained_muscles: listOf(isText),
+  avg_sessions_per_week: isNumber,
+  adherence_rate: isNumber,
+  customization_rate: isNumber,
+  most_missed_day: orNull(isText),
+  muscle_volume_map: orNull(isObject),
+  last_rebuilt: orNull(isText),
+}) as (p: unknown) => p is GymPatterns;
+
+export const isPatterns = orNull(isGymPatternsShape);

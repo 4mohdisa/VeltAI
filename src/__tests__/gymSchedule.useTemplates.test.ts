@@ -34,3 +34,12 @@ test('useTemplates reports no error when the load succeeds', async () => {
   mockGetTemplates.mockResolvedValueOnce(TEMPLATES);
   expect(await readHook(useTemplates)).toMatchObject({ templates: TEMPLATES, loading: false, isError: false });
 });
+
+test.each<[string, unknown]>([
+  ['an object', TEMPLATES[0]],
+  ['null', null],
+  ['one good and one bad', [TEMPLATES[0], { ...TEMPLATES[0], exercises: null }]],
+])('useTemplates rejects %s: the empty value, as a failed read', async (_label, answer) => {
+  mockGetTemplates.mockResolvedValueOnce(answer);
+  expect(await readHook(useTemplates)).toMatchObject({ templates: [], loading: false, isError: true });
+});

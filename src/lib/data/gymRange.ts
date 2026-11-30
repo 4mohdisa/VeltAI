@@ -14,6 +14,8 @@ import { dateLocale, formatHoursMinutes } from '@/lib/formatting';
 import { todayISO } from './mappers';
 import { lastNDates } from './energyRange';
 import { fromIso, monthGrid } from './foodDays';
+import { isGymSessions } from './gymShapes';
+import { readInSession } from './session';
 import type { GymSession } from '@/lib/api';
 
 /** Sessions logged on one calendar day, in the order the API returned them. */
@@ -87,8 +89,7 @@ export function useGymRange(days: number, end: string = todayISO()): GymRange {
 
   useEffect(() => {
     let active = true;
-    api.gym
-      .listSessions({ from, to: end })
+    readInSession(api.gym.listSessions({ from, to: end }), isGymSessions)
       .then((rows) => {
         if (!active) return;
         setSessions(rows);
@@ -263,8 +264,7 @@ export function useGymMonth(month: string): GymMonth {
 
   useEffect(() => {
     let active = true;
-    api.gym
-      .listSessions({ from, to })
+    readInSession(api.gym.listSessions({ from, to }), isGymSessions)
       .then((rows) => {
         if (active) setResult({ key, sessions: rows, error: false });
       })

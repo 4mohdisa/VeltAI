@@ -32,3 +32,18 @@ test('useToday reports no error when the load succeeds', async () => {
   mockGetToday.mockResolvedValueOnce(WORKOUT);
   expect(await readHook(useToday)).toMatchObject({ today: WORKOUT, loading: false, isError: false });
 });
+
+test.each<[string, unknown]>([
+  ['a list', [WORKOUT]],
+  ['an empty object', {}],
+  ['exercises that are not a list', { ...WORKOUT, exercises: {} }],
+  ['a template with no name', { ...WORKOUT, template: { id: 't1' } }],
+])('useToday rejects %s: the empty value, as a failed read', async (_label, answer) => {
+  mockGetToday.mockResolvedValueOnce(answer);
+  expect(await readHook(useToday)).toMatchObject({ today: null, loading: false, isError: true });
+});
+
+test('useToday takes null for a real empty answer', async () => {
+  mockGetToday.mockResolvedValueOnce(null);
+  expect(await readHook(useToday)).toMatchObject({ today: null, loading: false, isError: false });
+});

@@ -46,3 +46,12 @@ test('useExerciseProgress with an empty name skips the API and reports no error'
   });
   expect(mockGetExerciseProgress).not.toHaveBeenCalled();
 });
+
+test.each<[string, unknown]>([
+  ['a list', [PROGRESS]],
+  ['history that is not a list', { ...PROGRESS, history: null }],
+  ['an entry with no date', { ...PROGRESS, history: [{ weight: 60 }] }],
+])('useExerciseProgress rejects %s: the empty value, as a failed read', async (_label, answer) => {
+  mockGetExerciseProgress.mockResolvedValueOnce(answer);
+  expect(await readHook(() => useExerciseProgress('Bench press'))).toMatchObject({ progress: null, loading: false, isError: true });
+});

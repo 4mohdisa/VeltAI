@@ -33,3 +33,17 @@ test('useGymPatterns reports no error when the load succeeds', async () => {
   mockGetGymPatterns.mockResolvedValueOnce(PATTERNS);
   expect(await readHook(useGymPatterns)).toMatchObject({ patterns: PATTERNS, loading: false, isError: false });
 });
+
+test.each<[string, unknown]>([
+  ['a list', []],
+  ['an empty object', {}],
+  ['a rate that is text', { ...PATTERNS, adherence_rate: '0.8' }],
+])('useGymPatterns rejects %s: the empty value, as a failed read', async (_label, answer) => {
+  mockGetGymPatterns.mockResolvedValueOnce(answer);
+  expect(await readHook(useGymPatterns)).toMatchObject({ patterns: null, loading: false, isError: true });
+});
+
+test('useGymPatterns takes null for a real empty answer', async () => {
+  mockGetGymPatterns.mockResolvedValueOnce(null);
+  expect(await readHook(useGymPatterns)).toMatchObject({ patterns: null, loading: false, isError: false });
+});

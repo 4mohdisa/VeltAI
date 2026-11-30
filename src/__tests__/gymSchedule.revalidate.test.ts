@@ -6,6 +6,7 @@ import { createElement } from 'react';
 import TestRenderer from 'react-test-renderer';
 
 import { useApi, useToday } from '@/lib/data/gymSchedule';
+import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 
 import { mountHook } from './helpers/useApiHarness';
 
@@ -190,5 +191,89 @@ test('useApi keeps revalidate stable across a re-render and revalidates with the
   await settle();
   expect(fetcher).toHaveBeenLastCalledWith('squat');
   expect(hook.latest()).toMatchObject({ data: ['squat'], loading: false, isError: false });
+  hook.unmount();
+});
+
+// PHASE4_ROWS.md row 31: a read answered after its user left is not shown.
+describe('a read still out when its user leaves', () => {
+  const LEAVE: [string, () => Promise<void>][] = [
+    ['signs out', closeQueueSession],
+    ['is replaced by another account', () => setQueueAccount('user-b')],
+  ];
+  const held = <T>() => {
+    let resolve: (answer: T) => void = () => undefined;
+    let reject: (e: Error) => void = () => undefined;
+    const answer = new Promise<T>((res, rej) => ([resolve, reject] = [res, rej]));
+    return { answer, resolve, reject };
+  };
+
+  beforeEach(async () => {
+    await __resetForTests();
+    await setQueueAccount('user-a');
+  });
+
+  test.each(LEAVE)('useApi drops the answer when the user %s', async (_label, leave) => {
+    const read = held<string[]>();
+    const api = await mountApi(() => read.answer);
+    await leave();
+    read.resolve(['Back Squat']);
+    await settle();
+    expect(api.current()).toMatchObject({ data: [], loading: false, isError: true });
+    api.unmount();
+  });
+
+  test.each(LEAVE)('useApi drops the failure when the user %s, and still stops loading', async (_label, leave) => {
+    const read = held<string[]>();
+    const api = await mountApi(() => read.answer);
+    await leave();
+    read.reject(NETWORK_DOWN);
+    await settle();
+    expect(api.current()).toMatchObject({ data: [], loading: false, isError: true });
+    api.unmount();
+  });
+
+  test.each(LEAVE)('revalidate drops the answer, and what was on screen, when the user %s', async (_label, leave) => {
+    const read = held<string[]>();
+    const fetcher = jest.fn<Promise<string[]>, []>().mockResolvedValueOnce(['Back Squat']).mockReturnValueOnce(read.answer);
+    const api = await mountApi(fetcher);
+    TestRenderer.act(() => api.current()?.revalidate());
+    await leave();
+    read.resolve(['Deadlift']);
+    await settle();
+    expect(api.current()).toMatchObject({ data: [], isError: true });
+    api.unmount();
+  });
+
+  test('the next read, as the account now signed in, is shown', async () => {
+    const read = held<string[]>();
+    const fetcher = jest.fn<Promise<string[]>, []>().mockReturnValueOnce(read.answer).mockResolvedValueOnce(['Row']);
+    const api = await mountApi(fetcher);
+    await setQueueAccount('user-b');
+    read.resolve(['Back Squat']);
+    await settle();
+    TestRenderer.act(() => api.current()?.refetch());
+    await settle();
+    expect(api.current()).toMatchObject({ data: ['Row'], loading: false, isError: false });
+    api.unmount();
+  });
+
+  test('a read answered in the same account is shown', async () => {
+    const read = held<string[]>();
+    const api = await mountApi(() => read.answer);
+    await setQueueAccount('user-a');
+    read.resolve(['Back Squat']);
+    await settle();
+    expect(api.current()).toMatchObject({ data: ['Back Squat'], loading: false, isError: false });
+    api.unmount();
+  });
+});
+
+test('revalidate rejects an answer of the wrong shape', async () => {
+  mockGetToday.mockResolvedValueOnce(WORKOUT).mockResolvedValueOnce([WORKOUT]);
+  const hook = await mountHook(useToday, undefined);
+  expect(hook.latest()?.today).toEqual(WORKOUT);
+  TestRenderer.act(() => hook.latest()?.revalidate());
+  await settle();
+  expect(hook.latest()).toMatchObject({ today: null, loading: false, isError: true });
   hook.unmount();
 });

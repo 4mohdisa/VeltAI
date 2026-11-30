@@ -26,3 +26,14 @@ test('useSchedule reports no error when the load succeeds', async () => {
   mockGetSchedule.mockResolvedValueOnce(SCHEDULE);
   expect(await readHook(useSchedule)).toMatchObject({ schedule: SCHEDULE, loading: false, isError: false });
 });
+
+test.each<[string, unknown]>([
+  ['an object', { days: SCHEDULE }],
+  ['null', null],
+  ['a day that is text', ['Sunday']],
+  ['a day with no number', [{ ...SCHEDULE[0], day_of_week: '0' }]],
+  ['a template with no exercises', [{ ...SCHEDULE[0], template: { id: 't1', name: 'Push' } }]],
+])('useSchedule rejects %s: the empty value, as a failed read', async (_label, answer) => {
+  mockGetSchedule.mockResolvedValueOnce(answer);
+  expect(await readHook(useSchedule)).toMatchObject({ schedule: [], loading: false, isError: true });
+});

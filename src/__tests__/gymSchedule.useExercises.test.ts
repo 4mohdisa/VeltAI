@@ -37,3 +37,12 @@ test('useExercises reports no error when the load succeeds', async () => {
   mockGetExercises.mockResolvedValueOnce(EXERCISES);
   expect(await readHook(() => useExercises())).toMatchObject({ exercises: EXERCISES, loading: false, isError: false });
 });
+
+test.each<[string, unknown]>([
+  ['an object', EXERCISES[0]],
+  ['null', null],
+  ['a name that is not text', [{ ...EXERCISES[0], name: 5 }]],
+])('useExercises rejects %s: the empty value, as a failed read', async (_label, answer) => {
+  mockGetExercises.mockResolvedValueOnce(answer);
+  expect(await readHook(() => useExercises())).toMatchObject({ exercises: [], loading: false, isError: true });
+});

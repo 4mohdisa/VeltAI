@@ -23,6 +23,7 @@ import {
   type FoodSearchHit,
 } from './mappers';
 import { addDays, isoDate } from './foodDays';
+import { storeInSession } from './session';
 import {
   FOOD_LOGS_PATH,
   gymSessionQueuedFor,
@@ -39,7 +40,7 @@ import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } fr
 import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
-import { loadQueue, pendingCount, queuedWrites, queueSession, subscribe, whenLanded } from '@/lib/offline/queue';
+import { loadQueue, pendingCount, queuedWrites, subscribe, whenLanded } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
 import {
@@ -50,6 +51,8 @@ import {
   type GymSession,
   type MacroKey,
 } from '@/lib/mock/data';
+
+export { storeInSession };
 
 export type Async<T> = { data: T; isLoading: boolean; error: Error | null; refetch: () => void };
 
@@ -204,24 +207,6 @@ async function listFoodLogs(date: string): Promise<FoodLog[]> {
   const { ownEdits } = useFoodStore.getState();
   const isReplaced = ({ id, version }: FoodLog) => version !== undefined && ownEdits[id]?.replaced.includes(version);
   return rows.some(isReplaced) ? api.foodLogs.list({ date }) : rows;
-}
-
-/** Put what a request answers in the stores, unless its user has signed out by then.
- *  False when it was dropped, a failure included: a 401 of a session that is over says
- *  nothing about the next one. */
-export async function storeInSession<T>(request: Promise<T>, store: (answer: T) => void): Promise<boolean> {
-  const startedIn = queueSession();
-  const left = () => queueSession() !== startedIn;
-  let answer: T;
-  try {
-    answer = await request;
-  } catch (e) {
-    if (left()) return false;
-    throw e;
-  }
-  if (left()) return false;
-  store(answer);
-  return true;
 }
 
 // Module-level hydrators (stable identities for useHydration's deps).

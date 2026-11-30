@@ -14649,3 +14649,16 @@
 - 2026-12-01 02:45 Kept the self 409 rule from DECISIONS.md as the fallback so the fix reuses existing behaviour.
 - 2026-12-01 02:45 Notes rewritten under 600 words: finished items removed, repeats merged.
 - 2026-12-01 02:45 Item 3 release blocker (migration 20261201000002) kept at the top of Blocked on Isa.
+- 2026-12-01 02:50 Flag from round 748 closed: its report showed tsc 0 errors and the changed Jest file plus wider data tests passing, per the rule that such a report closes the flag. No follow-up round spent on it.
+- 2026-12-01 02:50 Chose item 5 now and the checkpoint at round 750, as the notes schedule. A checkpoint now would be a closing check straight after a closing check, which the flag rule forbids.
+- 2026-12-01 02:50 Notes rewritten under 600 words: finished items removed, repeats merged, Parked list condensed. Full detail stays in KNOWN_ISSUES.md.
+- 2026-12-01 02:50 Kept the 8 numbered step limit from Isa's override 5; the prompt uses 6 steps, within the limit.
+- 2026-12-01 02:50 Resent item 5 as a rewritten prompt because the last one was rejected for 6 steps, a missing branch rule and more than one component. Kept to 5 steps, one module family, branch rule included, satisfying both the 5 step limit in the loop note and the 8 step override.
+- 2026-12-01 02:50 Kept item 5 ahead of the round 750 checkpoint, per the existing plan; the checkpoint runs next round.
+- 2026-12-01 02:50 Chose item 5 over item 6 because it is the open item already in progress and is a smaller, self contained change.
+- 2026-12-01 02:50 Jev ranked run at 61%; agreed with run. No ask or stop, since Isa forbids questions and the exit rule is not met.
+- 2026-12-01 02:50 Ignored the Jev risk score (1.5) as advisory: the change is local and tested, no hosted service is touched.
+- 2026-12-01 02:50 Rewrote round 749 prompt after rejection: one module family (gym reads), five steps, branch rule included.
+- 2026-12-01 02:50 Split row 31 item 5 into part 1 (gymRange, gymSchedule) and part 2 (energyRange, aiBrain) so each prompt stays in one family.
+- 2026-12-01 02:50 Round 750 stays a full checkpoint (tsc and full Jest covering 747 to 749), as planned; not moved.
+- 2026-12-01 02:50 Jev ask suggestion not taken: exit rule not met and Isa forbids ask.
