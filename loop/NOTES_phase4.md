@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 722)
+# Lume Loop Notes: Phase 4 (round 723)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, ONE task per prompt, must state the branch rule.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 720: checkpoint, tsc 0, Jest 411 suites, 3,031 tests green.
-Round 721: AUTH_DISPATCH_DESIGN.md written. Prompt rejected (no branch rule); rewritten for 722.
+Round 720: checkpoint green (tsc 0, 411 suites, 3,031 tests).
+Round 722: SIGNED_IN, COLD_START, ONBOARDING_COMPLETED dispatched. Claude Code followed DECISIONS.md and did not write AUTH_DISPATCH_DESIGN.md. Choices made in code: machine no longer routes on these events; offline null token does not end a session.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -15,7 +15,7 @@ Round 721: AUTH_DISPATCH_DESIGN.md written. Prompt rejected (no branch rule); re
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
-- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (rounds 709, 710); onboarding answers signed out mixed with another person's kept answers are cleared on sign in (round 716).
+- Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; drop of another account's write after sign in (rounds 709, 710); onboarding answers signed out mixed with another person's kept answers are cleared on sign in (round 716); wiring and offline rule from round 722 (design file was missing).
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Design calls in OWNER_CHECKS_phase4.md: queue keys, idempotency, pool size, migrations, privacy wording.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns. Check PRIVACY_DATA.md wording.
@@ -26,11 +26,12 @@ Round 721: AUTH_DISPATCH_DESIGN.md written. Prompt rejected (no branch rule); re
 - Row 28 stays BUILT. Overrides 1 to 7 stand.
 
 ## Open work (row 31)
-1. Bug hunt, one method per round. Exit: 10 clean rounds in a row, all gates green.
-2. SIGNED_IN, COLD_START, ONBOARDING_COMPLETED not dispatched. Round 722: wire per AUTH_DISPATCH_DESIGN.md.
-3. Then: edit saved but answer lost, then next edit gets 409 against itself. Needs a stored record of each try sent. Design first, then a round.
+1. Round 723: review auth dispatch, write AUTH_DISPATCH_DESIGN.md from the code, fix null token refresh signing out offline.
+2. On a device with real Clerk (owner): sign in, revoked session, return after 30 minutes in airplane mode.
+3. Edit saved but answer lost, then next edit gets 409 against itself. Needs stored record of each try sent. Design first, then a round.
 4. Keychain read that fails once reads as no answers, so next save overwrites good ones.
 5. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown still accepted.
+6. Spotted: deep link at launch may skip launch gate, leaving machine in unknown (unchecked). A server rejecting a token Clerk accepts never ends the session.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 - Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Two sign out test titles out of date. Saved food changes and streak freezes never use the queue.
@@ -64,15 +65,15 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 709: writes keep under starting account on 5xx, timeout, lost connection or 401; 4xx not kept; another account's write dropped.
 - Round 710: scan confirm 401 queued; API client stops re-send when account changed.
 - Round 711: queued edit stays queued when follow up PATCH meets 429 or 5xx.
-- Round 712 to 714: late food log, shared store and paywall reads answered after sign out or account change dropped (storeInSession).
+- Round 712 to 714: late reads after sign out or account change dropped (storeInSession).
 - Round 715: late 401 after account switch must not end the new account's session.
 - Round 716: onboarding answers bound to the account that gave them.
 - Round 717: appState silent check and refresh follow the same account rule.
 - Round 718: corrupt or wrong shape lume.onboarding reads as no answers; bad value ignored, not deleted.
 - Round 719: launch gate no longer hangs on corrupt onboarding.
-- Jev suggested stop at 630, 641, 687, 704, 714, 718; ask at 719, 720, 721. Not stopped: exit rule not met. Ask forbidden by Isa; design calls made here.
+- Round 722 as built (owner review pending): SIGNED_IN, COLD_START, ONBOARDING_COMPLETED dispatched; machine does not route on them; offline null token does not end a session, only a server 401 does.
+- Jev suggested stop at 630, 641, 687, 704, 714, 718; ask at 719 to 721. Not stopped: exit rule not met. Ask forbidden by Isa; design calls made here.
 - Round 720: one-task checkpoint after a prompt covered more than one component.
-- Round 721: SIGNED_IN design done before wiring, in AUTH_DISPATCH_DESIGN.md.
 - Scan-then-sign-out stays blocked.
 - Prompts capped at 5 numbered steps and one task, and must state the branch rule.
 
@@ -80,4 +81,4 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --ci. Full Jest after shared changes. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. New food id per test where saves are remembered. Timezone env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Never print env values. Render tests must be *.render.test.tsx. No fast-check.
 
 ## Next
-Round 722: wire SIGNED_IN, COLD_START and ONBOARDING_COMPLETED per AUTH_DISPATCH_DESIGN.md. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).
+Round 723: auth dispatch design file and null token fix. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).

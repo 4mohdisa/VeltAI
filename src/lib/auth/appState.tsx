@@ -26,7 +26,7 @@ import { subscribe as subscribeQueue } from '@/lib/offline/queue';
 // --- Injectable runtime seams (Clerk lands here later) -----------------------
 
 type AuthRuntime = {
-  /** Attempt a silent token refresh. Resolve true on success. */
+  /** Attempt a silent token refresh. Resolve false only when the session is over. */
   refresh: () => Promise<boolean>;
   /** Silently validate the current session. Resolve true when still valid. */
   validate: () => Promise<boolean>;

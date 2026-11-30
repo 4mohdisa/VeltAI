@@ -301,6 +301,28 @@ describe('a 401 in mid use', () => {
     expect(states).toEqual(['unknown', 'signedIn', 'expired', 'signedIn']);
     expectSessionKept();
   });
+
+  test.each([
+    ['the network is gone', offline],
+    ['the server is down', () => answer(503, { data: null, error: 'down' })],
+    ['the server accepts the session', () => onboarded(true)],
+  ])('a refresh that gets no token ends nothing when %s', async (_name, then) => {
+    let answerRefresh: (token: string | null) => void = () => undefined;
+    mockGetToken
+      .mockResolvedValueOnce('fake-token') // the request's own token
+      .mockResolvedValueOnce(null) // the API client's refresh
+      .mockImplementationOnce(() => new Promise((resolve) => (answerRefresh = resolve))) // the machine's
+      .mockResolvedValue(null);
+    await use();
+    expect(authState).toBe('expired');
+
+    then();
+    await act(async () => answerRefresh(null));
+    await pass(10_000);
+    expect(states).toEqual(['unknown', 'signedIn', 'expired', 'signedIn']);
+    expectSessionKept();
+    expect(showToast).not.toHaveBeenCalled();
+  });
 });
 
 describe('the 30 minute check', () => {

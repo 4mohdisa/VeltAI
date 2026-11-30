@@ -38,21 +38,19 @@ export function ClerkBridge(): null {
     setAuthTokenProvider(() => getToken().catch(() => null));
     setTokenRefreshHandler(() => getToken({ skipCache: true }).catch(() => null));
     setUnauthorizedHandler(() => dispatch({ type: 'UNAUTHORIZED' }));
-    configureAuthRuntime({
-      refresh: async () => (await getToken({ skipCache: true }).catch(() => null)) != null,
-      // Offline, Clerk answers null for a live session, so only the server ends one.
-      validate: async () => {
-        let hasToken = false;
-        const sameSession = await storeInSession(getToken().catch(() => null), (token) => {
-          hasToken = token != null;
-        });
-        if (hasToken || !sameSession) return true;
-        return api.onboarding.get().then(
-          () => true,
-          (e) => classifyConnectivity(e) !== 'sessionExpired',
-        );
-      },
-    });
+    // Offline, Clerk answers null for a live session, so only the server ends one.
+    const isLive = async (options?: { skipCache: boolean }): Promise<boolean> => {
+      let hasToken = false;
+      const sameSession = await storeInSession(getToken(options).catch(() => null), (token) => {
+        hasToken = token != null;
+      });
+      if (hasToken || !sameSession) return true;
+      return api.onboarding.get().then(
+        () => true,
+        (e) => classifyConnectivity(e) !== 'sessionExpired',
+      );
+    };
+    configureAuthRuntime({ refresh: () => isLive({ skipCache: true }), validate: () => isLive() });
     registerSignOutExecutor(() => signOut().then(() => undefined));
     return () => {
       setTokenRefreshHandler(null);

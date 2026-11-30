@@ -14529,3 +14529,7 @@
 - 2026-12-01 01:40 Round 722: follow AUTH_DISPATCH_DESIGN.md; where it conflicts with DECISIONS.md, DECISIONS.md wins and the conflict is recorded.
 - 2026-12-01 01:40 Round 722: full Jest suite run because the auth state is shared (gotcha rule).
 - 2026-12-01 01:40 Round 722: Jev ran 52% for run; agreed with the design-first order already in the notes.
+- 2026-12-01 01:46 Round 723: ask not used (Isa forbids it). The 722 wiring is already in the code, so the design file is written from the code after the fact for Isa to review.
+- 2026-12-01 01:46 Round 723: the null token fix follows the offline rule Claude Code chose (only a server 401 ends a session). It is the only open item in the auth path that can sign someone out offline.
+- 2026-12-01 01:46 Round 723: Jev's ask suggestion overridden. The choice is to review and continue, not to stop, because exit rule not met and the risk is contained to one test-covered fix.
+- 2026-12-01 01:46 Round 723: the loop notes said AUTH_DISPATCH_DESIGN.md existed; corrected, it is created in this round.

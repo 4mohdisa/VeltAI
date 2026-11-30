@@ -70,6 +70,11 @@ async function send(event: AuthEvent) {
   await settle();
 }
 
+/** A null token alone can mean offline: the server's 401 is what ends a session. */
+const serverRefuses = () =>
+  jest.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('{"error":"invalid token"}', { status: 401 }));
+afterEach(() => jest.restoreAllMocks());
+
 function expectAnswersKept() {
   const s = useOnboardingStore.getState();
   expect(s.goal).toBe('lose');
@@ -95,8 +100,10 @@ test('a refresh failure keeps the answers and sends the user to sign in with the
   await settle();
   await send({ type: 'SIGNED_IN', hasCompletedOnboarding: false });
   mockGetToken.mockResolvedValue(null);
+  serverRefuses();
 
   await send({ type: 'UNAUTHORIZED' });
+  await settle();
 
   expectAnswersKept();
   expect(router.replace).toHaveBeenCalledWith(SIGN_IN);
@@ -251,7 +258,10 @@ describe('a session check or refresh answered late', () => {
     await send({ type: 'UNAUTHORIZED' });
     await answerOld('fake-token-a');
     expect(authState).toBe('expired');
+    mockGetToken.mockResolvedValue(null);
+    serverRefuses();
     await answerNew(null);
+    await settle();
     expect(authState).toBe('signedOut');
     expect(mockSignOut).toHaveBeenCalledTimes(1);
   });
@@ -262,11 +272,9 @@ describe('a session check or refresh answered late', () => {
     const answer = holdToken();
     await send(event);
     mockGetToken.mockResolvedValue(null);
-    // The silent check asks the server too: a null token alone can mean offline.
-    const refused = jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"error":"invalid token"}', { status: 401 }));
+    serverRefuses();
     await answer(null);
     await settle();
-    refused.mockRestore();
     expect(authState).toBe('signedOut');
     expect(mockSignOut).toHaveBeenCalledTimes(1);
     expect(router.replace).toHaveBeenCalledWith(SIGN_IN);
