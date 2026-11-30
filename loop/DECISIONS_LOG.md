@@ -14513,3 +14513,10 @@
 - 2026-12-01 01:35 Did not pick the auth machine SIGNED_IN design: it changes a path DECISIONS.md forbids and Isa has not decided it, so it stays a design item in NEXT.
 - 2026-12-01 01:35 Jev suggested ask at 77%. Ask is not allowed by the brief, so the loop continues. Risk 1.6 of 2 is moderate and the task is contained, so run is kept.
 - 2026-12-01 01:35 Exit rule not met (0 of 10 clean rounds), so no stop. Jev stop suggestions at rounds 630, 641, 687, 704, 714 and now 718 were not taken.
+- 2026-12-01 01:38 Jev said ask 83%. Kept run: the brief forbids action ask, and the signal design is a call the loop can make with a clear fallback (park to OWNER_CHECKS if DECISIONS.md rules it out).
+- 2026-12-01 01:38 Round 718 closed as BUILT: corrupt lume.onboarding now reads as no saved answers; 41 new tests, full Jest 411 suites green.
+- 2026-12-01 01:38 Preferred route for SIGNED_IN: a root hook module watching Clerk state, not ClerkBridge, which keeps DECISIONS.md intact.
+- 2026-12-01 01:38 Edit then 409 and the Keychain overwrite stay queued behind the signal task, as the notes order says.
+- 2026-12-01 01:38 Round 720 is a one-task checkpoint (type check and full Jest, no edits) because the last prompt was rejected for asking for more than one component.
+- 2026-12-01 01:38 Jev ranked ask first. Ask is forbidden by Isa, so the SIGNED_IN design call stays with the loop and is scheduled for the next round as a single written design task.
+- 2026-12-01 01:38 Jev's risk reading (1.4 of 2) is noted. No new risk is taken this round because the round changes no files.

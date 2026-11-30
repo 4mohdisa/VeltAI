@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 718)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, name the branch.
+# Lume Loop Notes: Phase 4 (round 720)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps, ONE task per prompt (a prompt with more than one screen or component is rejected).
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
 Clean bug hunt rounds: 0 of 10.
-Round 717 done: appState silent check and refresh bound to the account that started them. Full Jest 410 suites, 2,990 tests green.
-Round 718 (now): corrupt lume.onboarding must not hang the launch gate.
+Round 719 done: corrupt lume.onboarding reads as no answers, launch gate no longer hangs. 41 new tests. Full Jest 411 suites, 3,031 tests green.
+Round 720 (now): checkpoint. Full tsc and full app Jest, no file changes.
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. gemini-3.5-flash-lite set locally. Needs one live scan by Isa.
@@ -27,10 +27,10 @@ Round 718 (now): corrupt lume.onboarding must not hang the launch gate.
 
 ## Open work (row 31)
 1. Bug hunt, one method per round (property tests, Maestro, diff review, verify, read code). Exit: 10 clean rounds in a row, all gates green.
-2. Round 718: corrupt lume.onboarding never finishes loading (src/lib/stores/onboarding.ts, src/app/index.tsx).
-3. Design first: how the auth machine learns of sign in. Nothing dispatches SIGNED_IN, COLD_START or ONBOARDING_COMPLETED outside tests. DECISIONS.md forbids ClerkBridge dispatching SIGNED_IN. Until decided, mid use 401 and the 30 minute check do nothing in the machine.
-4. Then: edit saved but answer lost, then next edit gets 409 against itself. Needs a stored record of each try sent. Design first, then a round.
-5. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain).
+2. SIGNED_IN, COLD_START and ONBOARDING_COMPLETED are not dispatched anywhere. Round 721: write the design only (where the root hook sits, what it dispatches, why ClerkBridge stays out). If DECISIONS.md forbids it, park in OWNER_CHECKS_phase4.md.
+3. Then wire it (one round). Then: edit saved but answer lost, then next edit gets 409 against itself. Needs a stored record of each try sent. Design first, then a round.
+4. Keychain read that fails once reads as no answers, so the next save overwrites good ones.
+5. Later: reads outside hooks.ts (gymRange, energyRange, gymSchedule, aiBrain). Saved value of right type but unknown (removed goal, dead onboarding step) still accepted.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
 - Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md says edits to a server food are not queued (out of date). Two sign out test titles out of date. Saved food changes and streak freezes never use the queue.
@@ -39,7 +39,7 @@ Round 718 (now): corrupt lume.onboarding must not hang the launch gate.
 - Queue: add counted twice until replay; add during week load can go missing; pipeline timeout where server took scan; gym/session.tsx:655 replace stacks tabs; already_checked_in not tied to date; scan confirm no version check; server 4xx on confirm drops unsent changes; label scan drops fibre, treats ml as g; kept edit vs newer queued edit same food uses older values.
 - Discard: corrected_count includes discards (protected test); AccuracySummary lists a food as over and under; discard signals lost offline.
 - Midnight: Nutrition past-day meals in Meals today; weekly chart reads week twice; Summary Macros 0 on past day; GET /api/gym/today sends no date; workout across midnight saved under new day.
-- Other: Retry-After unread; search with both sources down looks like no results; AU table macros as 0; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 20260719000001, 20260911000001, 20261130000001; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap; PRIVACY_DATA.md not checked against unsent saves in Keychain; continueAfterAuth no late 401 check.
+- Other: Retry-After unread; search with both sources down looks like no results; AU table macros as 0; Retention Apple webhook unsigned; getAnomalies and dismissAnomaly routes missing; 53 console blocks in Jest; 49 id::text queries; 39 npm findings; migrations doc missing 20260719000001, 20260911000001, 20261130000001; null or {} Gemini output accepted; scan cost unmeasured; failed scans not counted in cap; PRIVACY_DATA.md not checked against unsent saves in Keychain.
 
 ## Protected
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited.
@@ -66,14 +66,16 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Round 711: a queued edit stays queued when its follow up PATCH meets 429 or 5xx.
 - Round 712 to 714: late food log, shared store and paywall reads answered after sign out or account change are dropped (storeInSession).
 - Round 715: late 401 after account switch must not end the new account's session.
-- Round 716: onboarding answers bound to the account that gave them. Chosen over appState late check: privacy.
+- Round 716: onboarding answers bound to the account that gave them.
 - Round 717: appState silent check and refresh follow the same account rule.
-- Jev suggested stop at rounds 630, 641, 687, 704, 714, 718. Not stopped: exit rule not met.
+- Round 718: corrupt or wrong shape lume.onboarding reads as no answers; the bad value is ignored, not deleted.
+- Jev suggested stop at rounds 630, 641, 687, 704, 714, 718, and asked for ask at 719 and 720. Not stopped: exit rule not met. Ask is forbidden by Isa; design calls are made here.
+- Round 720: one-task checkpoint after a prompt was rejected for covering more than one component.
 - Scan-then-sign-out stays blocked.
-- Prompts capped at 5 numbered steps.
+- Prompts capped at 5 numbered steps and one task.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Use jest --ci. Full Jest after shared changes; narrow runs miss failures. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. New food id per test where saves are remembered. Timezone env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Never print env values. Render tests must be *.render.test.tsx. No fast-check.
 
 ## Next
-Round 718: corrupt onboarding store. Then design the SIGNED_IN signal. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).
+Round 721: write the SIGNED_IN dispatch design only. Then wire it. Then edit-then-409 design. Bug hunt methods continue (Maestro, diff review, verify, read code).
