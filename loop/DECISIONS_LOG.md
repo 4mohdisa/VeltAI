@@ -14750,3 +14750,8 @@
 - 2026-12-01 03:19 Round 770 stays the full checkpoint as planned. Round 769 is not a closing check, so the flag rule does not apply.
 - 2026-12-01 03:19 Folded the missing row 31 log lines for rounds 759 and 766 into this round, so the progress file is current.
 - 2026-12-01 03:19 Help and feedback reply shape check left for a later bug hunt round to keep this prompt to one component.
+- 2026-12-01 03:21 Round 770 is the scheduled checkpoint from the notes, so it goes first; the other two are small and follow in the bug hunt.
+- 2026-12-01 03:21 Jev ranks the same top task (run, 95%); no reason to override.
+- 2026-12-01 03:21 Checkpoint runs tsc, full Jest and Go with race only; simulator and Maestro stay in row 23 and the soak rows per Isa's override 7.
+- 2026-12-01 03:21 Round 769 bug fix is logged in row 31 now, because the handover shows no line for it.
+- 2026-12-01 03:21 The notes file is rewritten under 600 words, with finished work merged or deleted, as the loop note asked.
