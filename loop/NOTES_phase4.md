@@ -1,11 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 780)
+# Lume Loop Notes: Phase 4 (round 781)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
-Clean bug hunt rounds: 0 of 10. Round 769 found the leaving Send bug (fixed). Round 779 found spotted items (a) to (c).
-Last full checkpoint: 770 (tsc 0; Jest 422 suites, 3,554 tests; Go 49 ok).
-Round 780: full checkpoint (tsc, full Jest, Go with race). Prompt rewritten after loop rejected 6 steps (cap 5).
+Clean bug hunt rounds: 0 of 10. Last full checkpoint: 780 (tsc 0; Jest 422 suites, 3,605 tests; Go 49 ok with race).
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -28,7 +26,7 @@ Round 780: full checkpoint (tsc, full Jest, Go with race). Prompt rewritten afte
 
 ## Open work (row 31)
 1. Offline launch: waits for Clerk cache approval.
-5. Feedback sends share storeInSession, readInSession, isSaved in session.ts. All four done (776 to 779).
+5. Feedback sends share storeInSession, readInSession, isSaved in session.ts. Done (776 to 779).
 6. Server 401 on a token Clerk accepts never ends session. Gate trusts local completed flag. Sign in after offline launch may loop (untested).
 7. Link before gate answers may open screen while unknown. Protected screens have no link guard. Strava return has no screen while running.
 8. Analytics buffer overwritten after failed read.
@@ -37,7 +35,7 @@ Round 780: full checkpoint (tsc, full Jest, Go with race). Prompt rewritten afte
 11. Onboarding restarts at Welcome after failed read.
 12. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 13. Late session restore tried once; no network keeps app signed out until relaunch.
-Spotted in 779: (a) retry case: chip records prompt on show, so a failed send is throttled 30 days and the error says try again with no way to; (b) malformed reply to a saved send invites a duplicate on the three forms; (c) FeatureRatingForm ignores false from saveFeedbackPromptState.
+Spotted in 779 (round 781 to 783): (a) chip retry: prompt recorded on show, so a failed send is throttled 30 days while the error says try again. (b) malformed reply to a saved send invites a duplicate on the three forms. (c) FeatureRatingForm ignores false from saveFeedbackPromptState.
 Then bug hunt, one method per round: Maestro, diff review, verify, read code.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
@@ -73,5 +71,5 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 780: full checkpoint (tsc, full Jest, Go with race, LUME_TEST_DATABASE_URL set). Round 781: fix spotted items (a) to (c) in row 31, one file per round. Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 781: item (a) chip retry in FeatureFeedbackChip.tsx, one file. Round 782: item (c) FeatureRatingForm false from saveFeedbackPromptState. Round 783: item (b) malformed reply duplicate. Then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
 Spotted, not fixed: signed-out foreground schedules default reminders; Today energy card has no error state; brain profile card ignores isError; mounted screens keep loaded data after account switch; gymShapes.ts rename.

@@ -14800,3 +14800,6 @@
 - 2026-12-01 03:31 Rewrote the rejected checkpoint prompt with 5 numbered steps. The loop cap of 5 applies, even though the brief's override 5 allows 8.
 - 2026-12-01 03:31 Kept round 780 as the full checkpoint, as planned in the last notes, before the spotted items (a) to (c).
 - 2026-12-01 03:31 Did not start bug hunt until the checkpoint is recorded; the checkpoint itself is not a bug hunt round.
+- 2026-12-01 03:32 Picked spotted item (a) first: it is the user visible bug, a failed send says try again but cannot, and it was the first item named in the last report.
+- 2026-12-01 03:32 One file per round for the spotted items, as planned in round 780. Shared helpers stay unchanged this round; any change needed there is parked under BLOCKED.
+- 2026-12-01 03:32 Notes trimmed to fit the 600 word limit. No task removed; owner items kept verbatim in meaning.
