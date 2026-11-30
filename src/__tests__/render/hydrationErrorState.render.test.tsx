@@ -13,7 +13,7 @@ import { useDashboard, useFoodLog, useGym } from '@/lib/data';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { setQueueAccount } from '@/lib/offline/queue';
-import { act, renderScreen } from './helpers';
+import { act, renderScreen, unmountAll } from './helpers';
 
 const json = (data: unknown) => Promise.resolve({ ok: true, status: 200, json: async () => ({ data, error: null }) });
 const STREAK = { current_streak: 7, longest_streak: 9, total_days: 9, last_gym_date: '2026-09-13', freeze_used: false, last_freeze_date: null };
@@ -118,6 +118,8 @@ describe('row 31, item 11: another account', () => {
       await new Promise((r) => setTimeout(r, 20));
     });
 
+  let finishHeld: (() => Promise<void>)[] = [];
+
   /** Requests from here on stay on the wire until they are answered with a streak of `days`. */
   function hold() {
     const onWire: ((days: number) => void)[] = [];
@@ -130,13 +132,12 @@ describe('row 31, item 11: another account', () => {
         }),
     );
     (globalThis as unknown as { fetch: unknown }).fetch = fetchMock;
-    return {
-      fetchMock,
-      answer: async (days: number) => {
-        onWire.splice(0).forEach((land) => land(days));
-        await tick();
-      },
+    const answer = async (days: number) => {
+      onWire.splice(0).forEach((land) => land(days));
+      await tick();
     };
+    finishHeld.push(() => answer(0));
+    return { fetchMock, answer };
   }
 
   async function openAsA(): Promise<State[]> {
@@ -148,7 +149,13 @@ describe('row 31, item 11: another account', () => {
   }
 
   beforeEach(() => setQueueAccount('user-a'));
-  afterEach(() => act(() => setQueueAccount(null)));
+  // A request left on the wire would keep Jest open until it times out.
+  afterEach(async () => {
+    unmountAll();
+    for (const finish of finishHeld) await finish();
+    finishHeld = [];
+    await setQueueAccount(null);
+  });
 
   test('a switch drops the data, shows loading and reads again', async () => {
     const seen = await openAsA();

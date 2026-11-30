@@ -1,13 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 804)
+# Lume Loop Notes: Phase 4 (round 805)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro sign in), 31 (soak). Row 28 BUILT by time box.
 Round 800 checkpoint green: tsc 0, Jest 427 suites, 3,695 tests.
-Round 802: item 14 follow-up done, no failures.
-Round 803: rejected by loop (8 steps, max 5). Retried in 804 as 5 steps.
+Round 804: useWeeklyMacros and useHydration follow the account. Flagged (tests not run beyond 2 suites). Round 805: one follow-up, full Jest checkpoint.
 Clean bug hunt rounds: 0 of 10.
-Prompt rule: one module group, or one screen or one component group per round, max 5 numbered steps (loop limit). Name loop/phase4.
+Prompt rule: one module group, or one screen or one component group per round, max 5 numbered steps. Name loop/phase4.
 
 ## Blocked on Isa (do not retry)
 - RELEASE BLOCKER: apply 20261201000002 to hosted Supabase before row 31 item 3 ships.
@@ -22,7 +21,7 @@ Prompt rule: one module group, or one screen or one component group per round, m
 - Pins: expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4.
 - Privacy: unsent food names stay in Keychain after sign out until that user returns.
 - Owner checks: real iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane mode return.
-- AI consent: existing users asked once more after the account keyed update (no owner on old value).
+- AI consent: existing users asked once more after the account keyed update.
 
 ## Decisions (compressed)
 - Local Postgres and sandbox keys only. Deploys are Isa's.
@@ -30,7 +29,7 @@ Prompt rule: one module group, or one screen or one component group per round, m
 - Onboarding: target optional; calorie floor 1500 (1200 female). 402 opens /onboarding/paywall.
 - Deletion: Clerk first, then rows; Clerk 404 counts as deleted.
 - AI consent gated on server. Live AI only in row 20, LUME_TEST_LIVE_AI=1, max 30 a day.
-- AI consent per account: record holds owner, choice, time, version. Old '1', missing or other owner = not given. Local dev mode owner 'local'.
+- AI consent per account: owner, choice, time, version. Old '1', missing or other owner = not given.
 - Only src/lib/billing/purchases.ts imports RevenueCat. Trial only when store says eligible. No price text in Apple messages. Retention flag off.
 - No food, body or workout values in analytics. Analytics and notifications off by default.
 - Health null when not granted. Snapshots by hand, never -u. Rows 16-17: rollback is forward fix only.
@@ -40,7 +39,7 @@ Prompt rule: one module group, or one screen or one component group per round, m
 - Launch links go to gate first and may drop the named screen.
 - Prompt is recorded when the chip shows. Host returns false only for a failed send.
 - Direct account switch (session.ts): stores empty for food, gym, user, settings; signed-out entries kept.
-- Account switch pattern: hooks clear data and error, set loading and read again. Done in energy.ts, energyRange.ts, gymRange.ts, gymSchedule.ts, aiBrain.ts. Round 804: useWeeklyMacros and useHydration (hooks.ts). No shared helper yet (needs Isa's approval).
+- Account switch pattern: hooks clear data and error, set loading and read again. Done in energy.ts, energyRange.ts, gymRange.ts, gymSchedule.ts, aiBrain.ts, useWeeklyMacros, useHydration. No shared helper yet (needs Isa's approval).
 - Flag rule: one follow-up per flagged task; never two closing-check rounds in a row.
 - Jev signals: advisory only; not mentioned to Claude Code.
 
@@ -55,15 +54,16 @@ Prompt rule: one module group, or one screen or one component group per round, m
 8. Held edits lost on restart after real conflict. Sending twice may run server learning twice.
 9. Late session restore tried once; no network keeps app signed out until relaunch.
 10. Malformed 2xx reply to a saved send invites duplicate (chip and three forms).
-11. Mounted hooks keep old account data. Done: energy, energyRange, gymRange, gymSchedule, aiBrain. In progress round 804: useWeeklyMacros, useHydration.
+11. Mounted hooks keep old account data. Done in all listed hooks. Full Jest checkpoint pending (round 805).
 12. Direct switch skips rest of resetAllStores: analytics, notification settings, reminders, feature use, scan pollers may carry over.
 13. Feedback and leaving screens: text or reason from A stays after direct switch.
-14. AI consent: keyed to account. Still open: food.tsx asks once on mount and keeps the answer; insights.tsx and privacy.tsx keep loaded answer; consent save failing after user left ends without error.
+14. AI consent: food.tsx asks once on mount and keeps the answer; insights.tsx and privacy.tsx keep loaded answer; consent save failing after user left ends without error.
 15. useAIQuery 'unavailable' state stays after a switch until next question.
 16. Signing out changes session before Clerk ends it: a mounted card may read as the leaving user once.
+17. Sub-millisecond read after direct switch can get A's data before queue reports the new account.
 
 ## Parked (full list KNOWN_ISSUES.md; fix only in its row)
-Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error and console.warn blocks in Jest (act warnings, 8 of 18 untraced); 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. Repeated account switch block in several files: candidate shared hook in session.ts (needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 785, 790, 796 to 800. Consent save failing after user left ends without error (item 14).
+Brain profile card ignores isError; Today energy card shows no error; training screen shows no error. Sign out: workout after another sign in counts under that account (queue.ts). Plan and preferences show saved or failed after sign out. ARCHITECTURE.md out of date. Saved food changes and streak freezes never use queue. Scan confirm: Save all opens rating prompt before confirm answered. Discard: corrected_count includes discards. Midnight: Nutrition past-day meals; GET /api/gym/today sends no date. Retry-After unread; search with both sources down looks like no results; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; console.error and console.warn blocks in Jest; 49 id::text queries; 39 npm findings. Foreground while signed out schedules default reminders. gymShapes.ts rename to energyShapes.ts. Always-failing edit or delete retries silently. Unknown feedback category has blank title. Prompt not stored: form throttle ends on unmount. Chip send failing before its prompt save lands: prompt stays recorded. Unset LUME_TEST_DATABASE_URL: db:reset refuses, TestPG skips silently. Settings reset also resets units and language in memory. Queue reports new account only after Keychain save. Account switch block repeated in six files: candidate shared hook in session.ts (needs approval). PHASE4_ROWS.md lacks notes for rounds 774 to 785, 790, 796 to 800, 804.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, never -u. Full Jest at checkpoints. LUME_TEST_DATABASE_URL points at lume_test_local on 127.0.0.1. Timezone mock: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide). Render tests are *.render.test.tsx. Offline, Clerk getToken returns null. No git commands by Claude Code. launchOffline known bug is test.failing. Consent change: everyone who already consented is asked once more.
@@ -72,4 +72,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). jest --ci, 
 src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions defaults in src/lib/api.ts, backend/tests/scan/learning_store_pg_test.go, foodDays.test.ts (add branches only), loop files, .claude/settings.json, storekit/. Existing migrations never edited. src/app/_layout.tsx not in scope without Isa's approval.
 
 ## Next
-Round 804: item 11 hooks.ts (useWeeklyMacros, useHydration), tsc, ESLint, changed Jest files only. If green, round 805: item 14 food.tsx, insights.tsx, privacy.tsx consent answer re-read on switch. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.
+Round 805: full Jest checkpoint (tsc, full jest --ci, changed suites, ESLint on hooks.ts). If green, round 806: item 14 food.tsx, insights.tsx, privacy.tsx consent answer re-read on switch. Then item 10 malformed 2xx duplicate, then Brain card isError, then bug hunt rounds, one method per round. Exit rule: 10 clean bug hunt rounds in a row, all gates green.

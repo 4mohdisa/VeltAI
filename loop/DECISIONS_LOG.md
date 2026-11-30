@@ -14896,3 +14896,7 @@
 - 2026-12-01 04:11 Previous prompt rejected by the loop for 8 numbered steps (limit 5). Rewrote to 5 steps, one hook group, same task.
 - 2026-12-01 04:11 Kept the item 11 task as the recommended next step; Jev ranks run at 95%, so no reason to change course.
 - 2026-12-01 04:11 No shared account switch helper added (still needs Isa's approval).
+- 2026-12-01 04:15 Chose the full Jest checkpoint: the automatic flag on round 804 says tests were not run, and round 804 itself lists full Jest as the recommended next task. This is the one allowed follow-up for that task under override 6.
+- 2026-12-01 04:15 Kept the prompt to 5 numbered steps, the loop limit noted in state.
+- 2026-12-01 04:15 Did not fix unrelated failures in the checkpoint. They are parked, with file names, so the hook change stays small.
+- 2026-12-01 04:15 Did not add the missing PHASE4_ROWS.md notes in this round. They go into the next row note to keep this round to one task.
