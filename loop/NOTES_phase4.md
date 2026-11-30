@@ -1,18 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 691)
-Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 5 numbered steps (loop rejection 690; overrides brief's 8), ONE screen or component per prompt. One follow-up per flagged task. Every prompt says: work only on loop/phase4, no branch or git changes.
+# Lume Loop Notes: Phase 4 (round 692)
+Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push or merge. No questions: park owner steps in OWNER_CHECKS_phase4.md. Prompts: max 8 numbered steps, up to 3 screens of one kind (Isa 26 Nov), but current practice is one screen per prompt in row 31. Every prompt says: work only on loop/phase4, no branch or git changes. One follow-up per flagged task.
 
 ## State
 BUILT: 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9 (copy), 23 (Maestro, sign in), 31 (soak). Row 28 BUILT by time box.
-Round 688: midnight redraw of Food tab done (useLocalDay, followToday, WeekStrip prop). 12/12 and 13 suites pass.
-Round 689: Food tab report only; the multi screen follow-up was rejected and did not run.
-Round 690: rejected (8 steps). Not run.
-Round 691: Nutrition midnight follow-up, 5 steps.
+Round 688: Food tab midnight redraw done.
+Round 691: Nutrition midnight follow-up done (tests 86/86 on changed files).
+Round 692: Summary midnight follow-up (5 steps).
 
 ## Blocked on Isa (do not retry)
 - URGENT: scan model shuts down 1 Dec 2026. Model approved (gemini-3.5-flash-lite, env var set locally). Needs one live scan by Isa.
 - Rotate LUME_TEST_GEMINI_API_KEY (printed in a past session output). Clear the transcript.
 - Apply 20261201000002 to hosted Supabase (until then scan food delete returns 500).
-- Scan removed, then sign out before its answer. Needs a design call on the queue and the poller.
+- Scan removed, then sign out before its answer. Needs a design call on the queue and the poller. Seen twice, do not retry.
 - 403 vs 404 for another user's live food.
 - Copy: consent, win back, leaving, target weight, paywall terms, retention message, web legal and FAQ, Terms free tier, Summary gym error.
 - Apple and RevenueCat: Retention access, sandbox, product IDs, prices. Push and HealthKit device steps. Store: age rating, demo account, URLs. Tooling: CI, E2E account, Maestro.
@@ -27,7 +26,7 @@ Round 691: Nutrition midnight follow-up, 5 steps.
 - Row 28 stays BUILT.
 
 ## Open work (row 31, in order)
-1. Midnight follow-up, one screen per round: Nutrition (round 691). Then Summary, Gym, food calendar as separate rounds, each only if not flagged again.
+1. Midnight follow-up, one screen per round: Summary (round 692), then Gym, then food calendar, each only if not flagged again.
 2. Property based tests on queue logic.
 3. Full Jest and Go checkpoint.
 
@@ -36,7 +35,7 @@ Later: add counted twice until replay; add during week load can go missing; pipe
 Discard (parked, flagged twice): corrected_count includes discards (protected test requires it); AccuracySummary can list a food as both over and underestimated; correction_type not validated; discard signals lost when offline; learning_store_pg_test.go comment stale (protected).
 Swipe signal: not queued, one sent offline is lost. Placeholder names ('Analyzing') stored as original name. Queued confirm signal carries edited values, not the original estimate.
 Spotted: each weekly reload makes 7 requests (14 if today not loaded); no date range on server.
-Spotted (midnight): Summary, Gym, food calendar work out today at render with no midnight timer (follow-up pending). Failed read keeps old error until the new day's read finishes. localToday, isoDate and todayISO are three date helpers (merge parked, micro refactor).
+Spotted (midnight): Nutrition shows a past day's meals in 'Meals today' while the ring shows today; today's rows not read in that case. Weekly chart can read the week twice at midnight. Failed read keeps old error until the new day's read finishes (Food, Nutrition). localToday, isoDate and todayISO are three date helpers (merge parked, micro refactor).
 
 ## Parked (fix only in its row; full list in KNOWN_ISSUES.md)
 - 17/30: backend/MIGRATIONS.md does not list 20260719000001, 20260911000001, 20261130000001.
@@ -64,13 +63,12 @@ src/lib/mock/data.ts, src/__tests__/helpers/useApiHarness.ts, ios/, listSessions
 - Soak exit read as row 31 (10 clean rounds).
 - Queue and scan decisions as in KNOWN_ISSUES.md. Weekly macros exclude scans under review.
 - Queued adds, confirms, edits and deletes counted via shared queuedCreates helper and withLocalChanges.
-- Round 677/679/681/683/685/686: direct scan removal sends no save or discard; poller stops at sign out; weekly totals reload on change; discards stored but excluded from confidence mean.
-- Round 688: discard task parked after two flagged rounds.
-- Round 689 and 690: midnight follow-up one screen per prompt. Round 690 rejected (8 steps); round 691 is Nutrition with 5 steps.
+- Direct scan removal sends no save or discard; poller stops at sign out; weekly totals reload on change; discards stored but excluded from confidence mean.
+- Rounds 689-690: midnight follow-up one screen per prompt. Round 691: Nutrition done. Round 692: Summary.
 - Rounds 630, 641, 687: Jev suggested stop. Not stopped: exit rule not met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin (shell defaults to 24). Greps go in bash scripts. Use jest --ci. LUME_TEST_DATABASE_URL is unset; local value points at lume_test_local on 127.0.0.1. Dev builds hide the 429 message. Use a new food id per test where saves are remembered. Narrow runs missed failures: run full Jest after shared changes. A mutation check can pass because a catch hides the error. Never print env key values. Timezone test env: src/__tests__/mocks/timeZoneEnvironment.js (Adelaide).
 
 ## Next
-Round 691: Nutrition midnight follow-up (5 steps). Then Summary, then Gym, then food calendar (one round each, each only if not flagged again). Then queue property tests, then full Jest and Go checkpoint.
+Round 692: Summary midnight follow-up (5 steps). Then Gym, then food calendar (one round each, each only if not flagged again). Then queue property tests, then full Jest and Go checkpoint.

@@ -60,9 +60,13 @@ export function useEnergyBalance(date?: string): {
   return { balance: data, loading, refetch };
 }
 
-export function useEnergyWeek(): { week: WeeklyEnergyBalance | null; loading: boolean; refetch: () => void } {
-  // Same local-calendar anchoring for the 7-day window.
-  const end = todayISO();
+export function useEnergyWeek(end: string = todayISO()): {
+  week: WeeklyEnergyBalance | null;
+  loading: boolean;
+  refetch: () => void;
+} {
+  // Same local-calendar anchoring for the 7-day window. A screen that stays open past
+  // midnight passes its day: the React Compiler keeps the default from the first render.
   const { data, loading, refetch } = useApi<WeeklyEnergyBalance>(fetchWeek, end);
   return { week: data, loading, refetch };
 }

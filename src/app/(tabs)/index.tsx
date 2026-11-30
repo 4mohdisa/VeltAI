@@ -6,7 +6,7 @@
 // The scroll deliberately runs under the status bar (no top safe-area edge) so
 // the FloatingHeader has something to blur — same treatment as Screen's
 // 'floating' variant, hand-rolled here because this screen owns its own scroll.
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -35,11 +35,13 @@ import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { formatWeekdayDate } from '@/lib/formatting';
 import { useDashboard, useFibreConsumed, logGymSession } from '@/lib/data';
+import { fromIso } from '@/lib/data/foodDays';
+import { useFoodStore } from '@/lib/data/foodStore';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { useEnergyWeek } from '@/lib/data/energy';
 import { useGymRange } from '@/lib/data/gymRange';
-import { todayISO } from '@/lib/data/mappers';
 import { todayRow, workoutsWeek } from '@/lib/data/summaryCards';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 
 /** Four macro rows' worth of height, so the loading block does not resize the
  *  card when the real rows arrive. */
@@ -49,6 +51,9 @@ export default function DashboardScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const energyUnit = useUnitPreferences().energy;
+  const today = useLocalDay();
+  const followToday = useFoodStore((s) => s.followToday);
+  useEffect(followToday, [followToday, today]);
   const {
     data: { streak, macros, plan },
     foodLoading,
@@ -63,24 +68,33 @@ export default function DashboardScreen() {
   const fibreConsumed = useFibreConsumed();
   const gymLogged = currentStreak(streak).gymLoggedToday;
   // Real logged duration for today (undefined until logged — card renders without it).
-  const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.day === todayISO())?.durationMin);
+  const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.day === today)?.durationMin);
   const [refreshing, setRefreshing] = useState(false);
   const nextMeal = plan.find((p) => p.kind === 'meal');
   // V16 data: one 7-day energy window feeds Energy balance (today = its last
   // day) and This week; the last 7 days of sessions feed Workouts. A failed read
   // is an error state on the card, never a zero.
-  const today = todayISO();
-  const { week, loading: weekLoading, refetch: refetchWeek } = useEnergyWeek();
+  const { week, loading: weekLoading, refetch: refetchWeek } = useEnergyWeek(today);
   const weekError = !weekLoading && week == null;
-  const gymWeek = useGymRange(7);
+  const gymWeek = useGymRange(7, today);
   const { refetch: refetchGymWeek } = gymWeek;
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
+  const reload = useCallback(() => {
     refetch();
     refetchWeek();
     refetchGymWeek();
-    setTimeout(() => setRefreshing(false), 800);
   }, [refetch, refetchWeek, refetchGymWeek]);
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    reload();
+    setTimeout(() => setRefreshing(false), 800);
+  }, [reload]);
+  // Every card is about today, so a new day is a new read.
+  const readOn = useRef(today);
+  useEffect(() => {
+    if (readOn.current === today) return;
+    readOn.current = today;
+    reload();
+  }, [today, reload]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: surface.backgroundAlt }} edges={[]}>
@@ -94,14 +108,14 @@ export default function DashboardScreen() {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={color.black} />}
       >
-        {/* Title block — eyebrow (the real device date), large title, streak line. */}
+        {/* Title block — eyebrow (the device's date), large title, streak line. */}
         <View style={{ gap: 2, paddingHorizontal: space.xs, paddingBottom: 6 }}>
           <Text
             variant="label"
             color={color.secondaryLabel}
             style={{ textTransform: 'uppercase', letterSpacing: 1.1 }}
           >
-            {formatWeekdayDate(new Date())}
+            {formatWeekdayDate(fromIso(today))}
           </Text>
           <Text variant="title1" color={color.label} accessibilityRole="header" style={{ paddingRight: 52, letterSpacing: -0.6 }}>
             {t('dashboard.summaryTitle')}

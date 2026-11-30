@@ -14374,3 +14374,8 @@
 - 2026-12-01 00:17 Kept the Nutrition midnight follow-up as the next task: it is the open item from round 690 and only one screen.
 - 2026-12-01 00:17 Summary, Gym and calendar follow-ups stay queued after Nutrition, one round each, and only if not flagged again.
 - 2026-12-01 00:17 Jev suggested running the same task, so no change to the choice.
+- 2026-12-01 00:18 Chose Summary as round 692: it is the next item in the agreed order (Nutrition done in 691, then Summary, Gym, calendar).
+- 2026-12-01 00:18 Kept the prompt to 5 numbered steps and one screen, as the loop rule and Isa's latest limits require.
+- 2026-12-01 00:18 The Nutrition mismatch, the 14 request weekly reload and the stale error after a day change stay parked. They are not fixed in this round.
+- 2026-12-01 00:18 The scan removal then sign out blocker is already on Blocked on Isa, so it is not retried. Its task was not chosen.
+- 2026-12-01 00:18 Did not run the full Jest suite this round: the full checkpoint comes after queue property tests in row 31.

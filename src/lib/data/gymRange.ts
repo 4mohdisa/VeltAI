@@ -67,7 +67,7 @@ export function minutesByDate(sessions: GymSession[], dates: string[]): (number 
 
 export type GymRange = {
   sessions: GymSession[];
-  /** The `days` calendar days ending today, oldest first. */
+  /** The `days` calendar days ending on `end`, oldest first. */
   dates: string[];
   loading: boolean;
   /** The read failed. A caller must say so, never show "no sessions" (V16). */
@@ -75,9 +75,9 @@ export type GymRange = {
   refetch: () => void;
 };
 
-/** The last `days` days of logged gym sessions. */
-export function useGymRange(days: number): GymRange {
-  const end = todayISO();
+/** The `days` days of logged gym sessions up to `end`. A screen that stays open past
+ *  midnight passes its day, as for useEnergyWeek. */
+export function useGymRange(days: number, end: string = todayISO()): GymRange {
   const dates = useMemo(() => lastNDates(end, days), [end, days]);
   const [sessions, setSessions] = useState<GymSession[]>([]);
   const [loading, setLoading] = useState(true);
