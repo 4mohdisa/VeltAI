@@ -14900,3 +14900,11 @@
 - 2026-12-01 04:15 Kept the prompt to 5 numbered steps, the loop limit noted in state.
 - 2026-12-01 04:15 Did not fix unrelated failures in the checkpoint. They are parked, with file names, so the hook change stays small.
 - 2026-12-01 04:15 Did not add the missing PHASE4_ROWS.md notes in this round. They go into the next row note to keep this round to one task.
+- 2026-12-01 04:21 Round 805 checkpoint treated as green: full Jest passed 427 suites and 3,703 tests before the test-only fix; the fix touched only a test file, and the two affected suites now pass.
+- 2026-12-01 04:21 Chose the consent re-read (item 14) next, as the notes and the latest report recommend; it is a direct account-switch leak, the highest risk item left in the list.
+- 2026-12-01 04:21 Full Jest checkpoint not rerun this round to keep the round small; it runs at the next checkpoint.
+- 2026-12-01 04:21 Gave Claude Code the file names it must find by grep rather than paths, because the exact paths were not in the notes.
+- 2026-12-01 04:21 Rewrote the rejected prompt to cover one screen (food.tsx) only, because the loop rejected the three-screen prompt; insights.tsx and privacy.tsx move to the next two rounds.
+- 2026-12-01 04:21 Kept the consent fix to the existing account switch pattern and no shared helper, because a shared helper needs Isa's approval.
+- 2026-12-01 04:21 Ran only the type check, ESLint and targeted Jest, because the last full checkpoint was round 805 and this is not a checkpoint round.
+- 2026-12-01 04:21 Recorded the missing PHASE4_ROWS.md notes as an open housekeeping item, not as this round's task, to keep the round to one screen.

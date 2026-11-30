@@ -11,7 +11,7 @@
 // scroll, a calories card at the top, and each meal's rows grouped as a WHITE
 // elevated card. A logged row and a search result open the same detail sheet
 // (architecture item 4).
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, RefreshControl, SectionList, View, type TextInput } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -69,6 +69,7 @@ import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/de
 import { searchErrorKey } from '@/lib/food/searchError';
 import { useInsights } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
+import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { DietaryRequirement, ScanFeedbackRating, ScanItemStatus } from '@/lib/types';
 import type { MealSlot } from '@/lib/mock/data';
@@ -205,8 +206,14 @@ export default function FoodLogScreen() {
   // keeps only the fade (HIG §7.3), same rule AddMenu follows.
   // 5.1.2(i): the insights read waits for AI consent, as the Insights screen
   // does. Without it the banner slot stays empty; consent is asked where an AI
-  // feature starts (Insights, scans, Ask Lume).
+  // feature starts (Insights, scans, Ask Lume). Another account is asked about again.
   const [aiConsent, setAiConsent] = useState(false);
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [askedAs, setAskedAs] = useState(account);
+  if (askedAs !== account) {
+    setAskedAs(account);
+    setAiConsent(false);
+  }
   useEffect(() => {
     let active = true;
     void hasAiConsent().then((ok) => {
@@ -215,7 +222,7 @@ export default function FoodLogScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [account]);
   const reduceMotion = useReduceMotion();
   const rowEntering = reduceMotion ? FadeIn.duration(motion.duration.snap) : FadeInDown.duration(motion.duration.snap);
   const rowExiting = reduceMotion ? FadeOut.duration(motion.duration.snap) : FadeOutUp.duration(motion.duration.snap);
