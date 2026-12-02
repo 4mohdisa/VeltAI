@@ -15725,3 +15725,11 @@
 - 2026-12-03 05:05 The loop flag on wording (rows must say built, not verified) is handled by a one-grep wording check inside round 989, not a separate round, to respect the closing-check limit.
 - 2026-12-03 05:05 Chose candidate 1 because it is the planned method 1 target in NOTES and touches a real account-switch risk. Jev ranked run highest; agreed.
 - 2026-12-03 05:05 Row 23 stays parked: no simulator or Maestro until row 23, per Isa's override 7.
+- 2026-12-03 05:07 Chose integrations.tsx hunt (planned NEXT) over the savePlan test, because the savePlan test adds coverage but no fix, and the hunt method is what the row 31 exit needs.
+- 2026-12-03 05:07 Round 989 fixed a real bug (delete account), so the contiguous clean streak restarts at 0 of 10. The 989 decision on counting from 987 is kept only for the record.
+- 2026-12-03 05:07 Kept the fix pattern from delete-account.tsx (account comparison, not session check) because it is already tested and reviewed.
+- 2026-12-03 05:07 No shared hook added: Isa has not approved useSendOnce or a shared account-switch hook.
+- 2026-12-03 05:07 Rewrote the rejected prompt to 5 numbered steps (the loop's limit), keeping the same task.
+- 2026-12-03 05:07 Kept integrations.tsx as the pick because the handover says it is the open method 1 round for 990.
+- 2026-12-03 05:07 Left the savePlan test as NEXT for round 991, one row step per round.
+- 2026-12-03 05:07 No closing sweep this round, so the rule against two closing checks in a row is respected.
