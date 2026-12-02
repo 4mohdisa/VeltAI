@@ -15888,3 +15888,8 @@
 - 2026-12-03 05:53 Jev suggested ask (78%). Isa asked for no questions, so ask is not used. Stop is not warranted: no gate is red and no production service is touched.
 - 2026-12-03 05:53 Jev said the last task was probably not clean (19%). Accepted: the follow-up is the way to close it; if it is flagged again, the leftovers go to Parked.
 - 2026-12-03 05:53 Row 27 soak flow selector fixed in this round rather than waiting for Row 27, because the guard should cover every flow file.
+- 2026-12-03 05:54 Row 9 chosen as the one-round closing check: it is the only PARTIAL row besides 31 and the notes list it next; scope limited to the two known leaving.tsx bugs.
+- 2026-12-03 05:54 Row 23 marked BUILT with owner check pending: its flows are written and the Maestro guard passes; the simulator run needs the Maestro install, which the brief allows to be parked.
+- 2026-12-03 05:54 Row 23 follow-up round counted as closed: both cleanups (install note dedupe, soak email selector and guard coverage) passed 40 of 40 Maestro tests.
+- 2026-12-03 05:54 Action run, not ask: Isa does not answer questions; no stop condition is met (row 31 is BUILT, rows 9 and 23 are the open PARTIAL rows).
+- 2026-12-03 05:54 Jev signalled ask at 70%: ignored, because asking is not allowed; Jev's stop reading is not a stop condition either.

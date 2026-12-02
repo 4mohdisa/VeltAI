@@ -3,7 +3,7 @@
 // one-choice reason survey sent through POST /api/feedback (the reason key only),
 // Keep my plan and Manage subscription. Nothing on this screen is sent to analytics.
 import { router } from 'expo-router';
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -80,8 +80,13 @@ function Leaving() {
   const [reason, setReason] = useState('');
   const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent'>('idle');
 
+  // `sending` shows on the next render only, so a second tap in the same frame would post
+  // the reason again. The screen is keyed by session, so it starts clear.
+  const sendingRef = useRef(false);
   // The reason key only: no free text, so nothing the user typed leaves the device.
   const sendReason = async () => {
+    if (sendingRef.current) return;
+    sendingRef.current = true;
     setSendState('sending');
     try {
       const request = api.feedback.post({ category: 'account', message: `leaving_reason:${reason}` });
@@ -92,6 +97,8 @@ function Leaving() {
     } catch {
       setSendState('idle');
       showToast({ message: t('subscription.leaving.sendFailed'), tone: 'error' });
+    } finally {
+      sendingRef.current = false;
     }
   };
 
