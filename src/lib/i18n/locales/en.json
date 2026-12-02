@@ -198,6 +198,7 @@
       "minutesAgo": "{{count}}m ago",
       "hoursAgo": "{{count}}h ago",
       "daysAgo": "{{count}}d ago",
+      "syncTimeUnknown": "at an unknown time",
       "syncNow": "Sync now",
       "disconnect": "Disconnect",
       "connect": "Connect {{name}}",

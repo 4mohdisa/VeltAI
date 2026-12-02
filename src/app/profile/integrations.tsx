@@ -76,10 +76,12 @@ const PROVIDER_CHIP_TINT = 0.14;
 const PROVIDER_GLYPH_SIZE = 19;
 const PROVIDER_GLYPH_STROKE = 1.9;
 
-// ago renders a compact relative time; '' for a null timestamp.
-function ago(iso: string | null | undefined, t: TFunction): string {
-  if (!iso) return '';
-  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+/** A compact relative time. A date that cannot be read says so, and one ahead of the
+ *  clock reads as just now. */
+export function ago(iso: string, t: TFunction): string {
+  const at = new Date(iso).getTime();
+  if (Number.isNaN(at)) return t('profile.integrations.syncTimeUnknown');
+  const mins = Math.max(0, Math.round((Date.now() - at) / 60000));
   if (mins < 1) return t('profile.integrations.justNow');
   if (mins < 60) return t('profile.integrations.minutesAgo', { count: mins });
   const hrs = Math.round(mins / 60);

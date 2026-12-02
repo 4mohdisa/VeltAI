@@ -15658,3 +15658,7 @@
 - 2026-12-03 04:45 Round 974 changed source (Strava and WHOOP page closes on account switch, local fix). It counts as a source change, not a clean hunt round, so the exit streak stays at 7 of 10.
 - 2026-12-03 04:45 The same-frame Connect double tap is parked for a decision: it repeats a request, so it may fall under the same-frame rule.
 - 2026-12-03 04:45 ago() unreadable date is parked as a small copy and parsing fix for a later method 3 round.
+- 2026-12-03 04:47 976: method 3 (property tests) on the Integrations ago() helper. It is a pure logic module and it fixes the parked empty-time flaw, so it is a small local fix.
+- 2026-12-03 04:47 Connect same-frame double tap not fixed: a seventh copy of the ref guard would be added, and the shared useSendOnce hook needs Isa's OK. Parked.
+- 2026-12-03 04:47 Jev ranked asking Isa first (75%). Asking is not allowed, so the run action was kept. Jev's second choice (isReadyLog) is kept for a later round.
+- 2026-12-03 04:47 No exit count for 976: it is a logic fix with property tests, not a clean hunt round.
