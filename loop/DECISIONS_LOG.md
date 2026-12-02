@@ -15429,3 +15429,7 @@
 - 2026-12-03 03:11 Chose the calories comma fix over the planned 922 item editor limit check: it is a live bug that blocks Save on a valid number, and the report recommends it.
 - 2026-12-03 03:11 Kept the planned limit checks (item editor, saved meals log) as 923 and 924.
 - 2026-12-03 03:11 Kept custom food over-limit check from 921 as done; no change to it.
+- 2026-12-03 03:12 Row 32 is FIRST PRIORITY per Isa (2 Dec 2026) and has been skipped for many rounds; Claude Code's last report also recommends it. Chose it over the planned food detail limit check (old 923).
+- 2026-12-03 03:12 The Simulator launch in row 32 is parked to row 23, per override 7 (no simulator flow outside row 23 and the soak). The capture uses expo export and Metro bundle output instead.
+- 2026-12-03 03:12 Row 32 marked PARTIAL until its launch errors are fixed; row 31 stays PARTIAL and resumes after row 32.
+- 2026-12-03 03:12 Old round 922 comma fix is accepted and recorded in row 31's log. Jev advisory (run 61%) agrees with running; no conflict to resolve.
