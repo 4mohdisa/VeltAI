@@ -15825,3 +15825,16 @@
 - 2026-12-03 05:34 Kept the storeInSession refactor parked: it is a shared helper change and needs Isa's OK.
 - 2026-12-03 05:34 Counted round 1011 as clean: exit streak now 3 of 10 (1009, 1010, 1011).
 - 2026-12-03 05:34 Kept the Blocked on Isa list unchanged; no new owner step appeared.
+- 2026-12-03 05:35 Chose energy.ts (1013) as the planned next hunt step; the left() grep from the last report is queued after gymSchedule.ts.
+- 2026-12-03 05:35 Kept the fix local to energy.ts with no shared hook, per the existing rule on shared hooks needing Isa's OK.
+- 2026-12-03 05:35 Counted rounds 1010 to 1012 as clean for the exit streak, as the last report says; the streak is now 6 of 10 if 1012 counts and 1013 stays clean.
+- 2026-12-03 05:35 Notes rewritten to include rounds 1003 to 1012 so the next handover has the full state.
+- 2026-12-03 05:35 Rewrote the rejected prompt so it names the loop/phase4 branch rule first, confirms it through .git/HEAD, and forbids git commands and branch switches.
+- 2026-12-03 05:35 Chose energy.ts useApi (candidate 1) because the handover names it as the next hunt and Jev ranks it as the top action.
+- 2026-12-03 05:35 Kept the prompt at 7 numbered steps, within the 8 step limit.
+- 2026-12-03 05:35 Used an account comparison guard, not useSendOnce, because shared helpers need Isa's OK.
+- 2026-12-03 05:35 Added no simulator or Maestro work, since those start only in row 23.
+- 2026-12-03 05:36 Rejected prompt had 8 numbered steps; the loop enforces a maximum of 5, so this prompt has 5. This overrides the brief's 8-step limit, which the loop does not accept.
+- 2026-12-03 05:36 Chose the left() grep over energy.ts. Reason: Claude Code's last NEXT recommended it, Jev ranks it at 81%, and it covers the same late-success-after-switch bug class that just produced a real test. energy.ts stays next (round 1014).
+- 2026-12-03 05:36 Exit streak recorded as 1009 to 1012 clean (4 of 10 needed). The report's count of 1010 to 1012 is consistent with this.
+- 2026-12-03 05:36 Round 1013 counts as a new attempt, since the rejected prompt never ran.
