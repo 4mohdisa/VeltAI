@@ -15308,3 +15308,7 @@
 - 2026-12-03 02:29 Strava/WHOOP page: no code change. The 894 report showed the page already clears A's data on a switch; closing screens on an account change is an app-wide product decision, so it goes to Blocked on Isa.
 - 2026-12-03 02:29 Round 895 is a fix round, not a clean hunt round, so the clean-round count stays at 0.
 - 2026-12-03 02:29 Ask Lume 402/403, number parser and the 18 act() warnings stay parked: they need new screen state or Isa's OK on shared code.
+- 2026-12-03 02:30 Jev ranked the stray comment first (88%). I looked again and kept it as the pick: it is a one line, zero risk change that finishes in one round, which fits the low confidence advice (0.62) to prefer a smaller task.
+- 2026-12-03 02:30 Jev's ask at 75% is advisory only. Isa said never ask, so I ran the task instead.
+- 2026-12-03 02:30 Ask Lume 402/403 stays parked. It needs a new screen state, which may count as a UI change needing Isa's OK.
+- 2026-12-03 02:30 Round 895 was a bug fix (Preferences rebuild on account switch), so the clean hunt streak stays at 0 of 10.

@@ -23,7 +23,8 @@ type Segment = 'meals' | 'recipes';
 
 export default function MealsScreen() {
   const { t } = useTranslation();
-  // Feature entered — one mount event per major surface, so "which features\n  // does anyone actually open?" is answerable without a per-screen scheme.
+  // Feature entered — one mount event per major surface, so "which features
+  // does anyone actually open?" is answerable without a per-screen scheme.
   useEffect(() => track('feature_used', { name: 'saved_meals' }), []);
 
   const [segment, setSegment] = useState<Segment>('meals');
