@@ -15325,3 +15325,16 @@
 - 2026-12-03 02:35 Chose the template duration bug over act warnings: it is a user visible save bug and the last report recommended it, and it needs no shared parser, so it stays local.
 - 2026-12-03 02:35 Round 899 is a bug fix round, not a closing check, so the closing check limit does not apply.
 - 2026-12-03 02:35 Notes were compressed to stay under 600 words; no item was dropped, only merged.
+- 2026-12-03 02:37 Round 900 handles the automatic 'files outside the named task' flag from round 899 first, as the loop note asks. This is the one allowed follow-up for that task, not a second closing check in a row.
+- 2026-12-03 02:37 Jev ranked label scan fibre first (87%). I kept the scope check first because the loop note says to deal with the flag before moving on, and Jev's signal is advisory. Label scan is the next round.
+- 2026-12-03 02:37 The backend change in schedule.go was needed for the duration fix (the app alone cannot clear the value), so it stays and is recorded here.
+- 2026-12-03 02:37 The template exercise PATCH may have the same missing key problem. It is unverified and is parked as a candidate, not fixed.
+- 2026-12-03 02:37 No git commands in the prompt. The loop commits after each round.
+- 2026-12-03 02:38 Accepted round 899's backend change in schedule.go as needed for the template duration fix; the automatic scope flag is closed with no follow-up.
+- 2026-12-03 02:38 Chose the label scan fibre fix (next typed-number leftover, named in the handover) over the act() warnings, which are noise, not behaviour.
+- 2026-12-03 02:38 Kept the fix local to label-scan.tsx because a shared number parser still needs Isa's approval.
+- 2026-12-03 02:38 Sent the prompt with the branch rule first, after the loop rejected the earlier prompt for leaving it out.
+- 2026-12-03 02:38 Round 901 prompt rewritten to 5 numbered steps after the loop rejected the 8-step version (loop limit 5 applies to this prompt).
+- 2026-12-03 02:38 Label scan fibre fix first: it is the next item in NEXT and is a small local change.
+- 2026-12-03 02:38 No shared number parser: the fix stays in label-scan.tsx, as Isa's ruling requires.
+- 2026-12-03 02:38 Compressed the notes to keep them under 600 words; no finished work removed from the record, only merged.

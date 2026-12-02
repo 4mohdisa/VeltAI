@@ -151,7 +151,8 @@ export default function LabelScanScreen() {
     const p = num(protein);
     const c = num(carbs);
     const f = num(fat);
-    const fb = num(fibre);
+    // An empty fibre field is unknown, so it is left out rather than saved as 0 g.
+    const fb = fibre.trim() === '' ? undefined : num(fibre) * qty;
     // A typed "1 cup" or "2 tbsp" is stored in ml at Australian sizes, not as
     // 1 g; grams stay grams.
     const serving = servingToCanonical(qty * size, servingUnit);
@@ -165,7 +166,7 @@ export default function LabelScanScreen() {
       protein: p * qty,
       carbs: c * qty,
       fat: f * qty,
-      fibre: fb * qty,
+      fibre: fb,
       source: 'label_scan',
     };
     let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };

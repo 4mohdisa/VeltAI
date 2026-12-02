@@ -34,6 +34,19 @@ jest.mock('@/lib/api', () => ({
   },
 }));
 
+// The save is checked at the screen's one write call; the body is its third argument.
+const mockSaveFoodLog = jest.fn();
+jest.mock('@/lib/data', () => ({
+  ...jest.requireActual('@/lib/data'),
+  saveFoodLog: (...args: unknown[]) => mockSaveFoodLog(...args),
+}));
+
+jest.mock('@/components/display/LoadingSkeleton', () => ({
+  Skeleton: () => null,
+  SkeletonCard: () => null,
+  SkeletonList: () => null,
+}));
+
 // Consent is granted here unless a test says otherwise, so the capture path
 // under test is reached; without it the screen opens /ai-consent instead
 // (same stand-in as aiQuery.render.test.tsx / photoScan.render.test.tsx).
@@ -66,6 +79,7 @@ const pressCapture = (tree: ReturnType<typeof renderScreen>) => {
 };
 
 beforeEach(() => {
+  mockSaveFoodLog.mockReset().mockResolvedValue({ id: 'row-1' });
   mockScanLabel.mockClear();
   mockTakePicture.mockClear();
   useToastStore.getState().dismiss();
@@ -161,4 +175,42 @@ test('without consent, pressing capture opens /ai-consent, takes no photo and se
   expect(router.push).toHaveBeenCalledWith('/ai-consent');
   expect(mockTakePicture).not.toHaveBeenCalled();
   expect(mockScanLabel).not.toHaveBeenCalled();
+});
+
+test.each([
+  ['an empty fibre field saves no fibre, never 0 g', '', undefined],
+  ['a decimal comma in fibre saves as a point', '2,5', 2.5],
+])('%s', async (_label, typed, saved) => {
+  mockTakePicture.mockResolvedValue({ base64: 'b64-fibre' });
+  mockScanLabel.mockResolvedValue({
+    food_name: 'Rolled Oats',
+    serving_size_g: 100,
+    calories_per_100g: 370,
+    protein_per_100g: 13,
+    carbs_per_100g: 60,
+    fat_per_100g: 7,
+    fibre_per_100g: 10,
+    confidence: 90,
+  });
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <LabelScanScreen />
+    </SafeAreaProvider>,
+  );
+  pressCapture(tree);
+  await settle();
+  await settle();
+
+  act(() => {
+    (findAll(tree, (p) => p.accessibilityLabel === 'Fibre (g)' && typeof p.onChangeText === 'function')[0].props.onChangeText as (v: string) => void)(typed);
+  });
+  await act(async () => {
+    (findAll(tree, (p) => p.title === 'Save to food log')[0].props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
+  const body = mockSaveFoodLog.mock.calls[0][2] as Record<string, unknown>;
+  expect(body.fibre).toBe(saved);
+  expect(body.calories).toBe(370);
 });
