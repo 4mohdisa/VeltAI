@@ -50,6 +50,18 @@ test('the same account signing back in during the save is not shown its answer',
   expect(useUserStore.getState().profile).toEqual(profile);
 });
 
+test('a PATCH answered after a direct switch to another account sends nothing to B', async () => {
+  const answer = holdNext();
+  const saving = saveFoodPreferences({ cuisines: ['western'], dietary: ['vegan'] });
+  await settle();
+  await setQueueAccount('user-b');
+  const { profile } = useUserStore.getState();
+  await answer(saved);
+  await expect(saving).resolves.toBe(false);
+  expect(patches()).toHaveLength(1);
+  expect(useUserStore.getState().profile).toEqual(profile);
+});
+
 test('a save that fails after the switch resolves quietly and is not sent again', async () => {
   const answer = holdNext();
   const saving = saveFoodPreferences({ dietary: ['vegan'] });

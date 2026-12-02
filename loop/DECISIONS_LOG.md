@@ -15821,3 +15821,7 @@
 - 2026-12-03 05:33 Chose the savePlan task (1011) first, as listed first under NEXT in the notes. gymSchedule follows at 1012.
 - 2026-12-03 05:33 Kept the energy and useApi duplication under Blocked, since shared hooks need Isa's OK.
 - 2026-12-03 05:33 Compressed the notes to fit the 600 word limit. Kept all open bugs, blocked items and gotchas.
+- 2026-12-03 05:34 Chose saveFoodPreferences: same guard as savePlan, which is already the newest verified path, and the report named it as the next hunt.
+- 2026-12-03 05:34 Kept the storeInSession refactor parked: it is a shared helper change and needs Isa's OK.
+- 2026-12-03 05:34 Counted round 1011 as clean: exit streak now 3 of 10 (1009, 1010, 1011).
+- 2026-12-03 05:34 Kept the Blocked on Isa list unchanged; no new owner step appeared.
