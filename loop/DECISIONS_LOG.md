@@ -15717,3 +15717,6 @@
 - 2026-12-03 05:03 Kept the rotation: methods 1, 2, 3, 4 in order, one per round, no closing checks back to back.
 - 2026-12-03 05:03 Jev ranked run 80% and risk 0.9; the run decision is kept. Risk is handled by the no git, no push and branch check rules in the prompt.
 - 2026-12-03 05:03 Prompt limited to 5 numbered steps and one screen, per the notes limit.
+- 2026-12-03 05:04 Picked the gate check: the 987 report was flagged for tests not run, and the exit rule needs every gate green before 987 counts as a clean hunt round.
+- 2026-12-03 05:04 Deferred the delete-account hunt to round 989 so this round does not spend two rounds on closing checks.
+- 2026-12-03 05:04 Jev said ask 60%, but action ask is not allowed; chose run and kept the stop option for a real red gate that needs Isa.
