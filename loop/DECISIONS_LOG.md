@@ -15418,3 +15418,7 @@
 - 2026-12-03 03:06 919: chose quick add limit check, the next step in the open limit-check list. Jev run signal (97%) agrees.
 - 2026-12-03 03:06 Recipe log whole-recipe check accepted as is (no per-row data in the recipe list); a huge recipe under the row limits is still refused above 20,000 kcal or 2,000 g.
 - 2026-12-03 03:06 Spotted issues stay parked: blank or '.' macros, pasted -5, 1,234 parsing, onboarding comma decimal, Done label, fibre 0 g, ask Lume 402/403.
+- 2026-12-03 03:07 Round 920 is the planned hunt round on onboarding; the custom food limit check is next, since it is a real over-limit save path.
+- 2026-12-03 03:07 Quick add limit check (919) accepted: checks the same entry object that is saved, no copied limits beyond the shared helper.
+- 2026-12-03 03:07 Limit checks for custom food, food detail item editor and saved meals log stay open and are queued after the hunt round, one per round.
+- 2026-12-03 03:07 Recipe log server limit and the other Isa rulings stay on Blocked on Isa; not retried.

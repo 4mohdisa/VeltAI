@@ -40,9 +40,9 @@ const wholeInRange = (text: string, min: number, max: number): boolean => {
 const kgToText = (kg: number | null | undefined, unit: WeightUnit): string =>
   kg == null ? '' : String(unit === 'lb' ? round1(kg / 0.453592) : kg);
 
-// A typed weight as a positive number, or null. A comma-decimal keyboard types
-// 2,5; parseFloat alone stops at the comma and reads 2.
-const parseWeight = (text: string): number | null => {
+// A typed weight or height in cm as a positive number, or null. A comma-decimal
+// keyboard types 2,5; parseFloat alone stops at the comma and reads 2.
+const parseDecimal = (text: string): number | null => {
   const n = parseFloat(text.replace(',', '.'));
   return Number.isFinite(n) && n > 0 ? n : null;
 };
@@ -86,8 +86,8 @@ export default function MeasurementsScreen() {
 
   const heightToCm = (): number | null => {
     if (heightUnit === 'cm') {
-      const n = parseFloat(heightCmText);
-      return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+      const n = parseDecimal(heightCmText);
+      return n == null ? null : Math.round(n);
     }
     const ft = parseFloat(feetText);
     const inch = parseFloat(inchesText);
@@ -96,7 +96,7 @@ export default function MeasurementsScreen() {
   };
 
   const toKg = (text: string): number | null => {
-    const n = parseWeight(text);
+    const n = parseDecimal(text);
     if (n == null) return null;
     return weightUnit === 'kg' ? round1(n) : round1(n * 0.453592);
   };
@@ -117,7 +117,7 @@ export default function MeasurementsScreen() {
   const changeWeightUnit = (next: WeightUnit) => {
     if (next === weightUnit) return;
     const convert = (text: string): string => {
-      const n = parseWeight(text);
+      const n = parseDecimal(text);
       if (n == null) return text;
       return String(round1(next === 'lb' ? n / 0.453592 : n * 0.453592));
     };
@@ -130,8 +130,8 @@ export default function MeasurementsScreen() {
   const changeHeightUnit = (next: HeightUnit) => {
     if (next === heightUnit) return;
     if (next === 'ftin') {
-      const cm = parseFloat(heightCmText);
-      if (Number.isFinite(cm) && cm > 0) {
+      const cm = parseDecimal(heightCmText);
+      if (cm != null) {
         const totalIn = cm / 2.54;
         setFeetText(String(Math.floor(totalIn / 12)));
         setInchesText(String(Math.round(totalIn % 12)));
@@ -217,8 +217,8 @@ export default function MeasurementsScreen() {
     if (heightEmpty) return submitted ? t('onboarding.measurements.heightRequired') : undefined;
     if (heightUnit === 'cm') {
       if (heightCmText.trim() === '') return undefined;
-      const n = parseFloat(heightCmText);
-      return Number.isFinite(n) && n >= 100 && n <= 250
+      const n = parseDecimal(heightCmText);
+      return n != null && n >= 100 && n <= 250
         ? undefined
         : t('onboarding.measurements.heightRangeCm', { min: 100, max: 250 });
     }

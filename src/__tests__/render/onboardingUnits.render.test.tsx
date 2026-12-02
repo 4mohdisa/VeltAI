@@ -41,3 +41,10 @@ test('unparseable input is left as typed and never saved as a weight', () => {
   expect(typeThenSwitchToLb('abc')).toBe('abc');
   expect(useOnboardingStore.getState().weight_kg).toBeNull();
 });
+
+test('a comma-decimal height in cm is read as a point, not cut at the comma', () => {
+  const tree = renderScreen(<MeasurementsScreen />);
+  const heightBox = findAll(tree, (p) => p.accessibilityLabel === m.heightCmA11y && typeof p.onChangeText === 'function')[0];
+  act(() => (heightBox.props.onChangeText as (v: string) => void)('172,5'));
+  expect(useOnboardingStore.getState().height_cm).toBe(173);
+});

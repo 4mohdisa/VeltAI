@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 919)
+# Lume Loop Notes: Phase 4 (round 920)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch branches. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-Round 919: quick add limit check (one component, render test). Then 920: hunt round (onboarding, read code for bugs). Never two closing-check rounds in a row.
+Round 920: hunt round (onboarding, read code for bugs). 921: limit check on custom food save (overEntryLimit, same as quick add). 922: limit check on food detail item editor and saved meals log. Never two closing-check rounds in a row.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9, 23, 31.
-Last gates: 914 Go race 49 ok. Last full Jest at 910: 444 suites, 4,111 tests. tsc 0 (918 checked).
+Last gates: 914 Go race 49 ok. Last full Jest at 910: 444 suites, 4,111 tests. tsc 0 (919 checked).
 Clean hunt rounds: 0 of 10. Streak resets at 881 to 899, 906 and 915 (fix).
 
 ## Limits
@@ -25,11 +25,11 @@ Max 5 numbered steps per prompt. One screen or component per prompt. One follow-
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: bugs 12, 13, 16, 18, 19, 14, 20; hunt rounds 850 to 914; 913 label scan minus, length limit 6, lone point fibre; 914 Go race clean; 915 label scan refuses over-limit entries; 916 same change confirmed; 917 scan confirm refuses the whole batch if any item is over the limit; 918 recipe log refuses over-limit totals in the app (RecipesList, mutations.recipeLogOverEntryLimit), no server change.
+Done: bugs 12, 13, 16, 18, 19, 14, 20; hunt rounds 850 to 914; 913 label scan minus, length limit 6, lone point fibre; 914 Go race clean; 915 label scan refuses over-limit entries; 916 same change confirmed; 917 scan confirm refuses the whole batch if any item is over the limit; 918 recipe log refuses over-limit totals in the app (no server change); 919 quick add refuses over 20,000 kcal before any request or queue write.
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 20 custom targets, goal mode, units memory only.
 Ask Lume: 402 shows no answer and loses the question; 403 clears it (parked).
-Typed-number leftovers: 1,234 reads as 1.234 (parser parked until approved); height cm and feet/inches ignore comma decimal (onboarding); typed 0 macros save as 0 (Isa question); pasted -5 macro saves as 0 silently; blank or '.' macros save as 0 on label scan.
-Limit checks: scan confirm done (917); recipe log done (918); quick add (919).
+Typed-number leftovers: 1,234 reads as 1.234 (parser parked until approved); height cm and feet/inches ignore comma decimal (onboarding, round 920 checks); typed 0 macros save as 0 (Isa question); pasted -5 macro saves as 0 silently; blank or '.' macros save as 0 on label scan.
+Limit checks: scan confirm done (917); recipe log done (918); quick add done (919). Open: custom food, food detail item editor, saved meals log.
 Exit: 10 clean hunt rounds, all gates green.
 
 ## Spotted, not fixed
@@ -39,7 +39,7 @@ Toast after leaving My Meals or SavedMealsList (minor). 403 on covered ai-consen
 Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block repeated in six files (shared hook needs Isa OK); Strava/WHOOP page stays open on account switch; template-exercise PATCH cannot clear optional fields; react-test-renderer deprecation notice (Isa to schedule).
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Keyed sessions: key={session}. Double send guard: sending ref before the send, cleared in finally. Drag during a send is refused and springs back. Shared number parser and shared hooks need Isa's OK, so fixes stay local. Limit checks use src/lib/food/entryLimits.ts (copied from backend handlers, like confidence.ts). Recipe limit checks the whole recipe, not each row (the list has no ingredients). Jev advisory only, never mentioned to Claude Code.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Keyed sessions: key={session}. Double send guard: sending ref before the send, cleared in finally. Drag during a send is refused and springs back. Shared number parser and shared hooks need Isa's OK, so fixes stay local. Limit checks use src/lib/food/entryLimits.ts (copied from backend handlers, like confidence.ts). Recipe limit checks the whole recipe, not each row. Jev advisory only, never mentioned to Claude Code.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone mock: Adelaide. Render tests are *.render.test.tsx. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Reanimated mock re-creates shared values each render: record withTiming via jest.mock of 'react-native-reanimated/mock'. Fire gestures with react-native-gesture-handler/jest-utils (fling velocity over 800). Tests never go under src/app. zsh does not split variables: use arrays or xargs. Branch check: read .git/HEAD, never run git. Loop rejects prompts with more than 5 numbered steps or more than one screen. Report git slips to the loop; do not repeat them.
