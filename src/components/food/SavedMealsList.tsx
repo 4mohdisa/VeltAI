@@ -1,9 +1,10 @@
 // Saved meals list (Task 2) — one card per saved meal with a one-tap [Log now]
 // that logs every item into today's current slot. A failed list() with nothing
 // loaded yet shows ErrorState with Retry, not the empty copy; with meals shown it
-// keeps them under LoadFailedNotice. A failed log() shows an error toast.
+// keeps them under LoadFailedNotice. A failed log() shows an error toast. The list's toast
+// goes when the list is left.
 // Refetches on focus so a meal logged elsewhere (or a new recipe) stays fresh.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -60,15 +61,6 @@ function SessionMeals({ session }: { session: number }) {
   const [isError, setIsError] = useState(false);
   const shownToast = useRef<ActiveToast | null>(null);
 
-  // The toast names a meal of this session, so it goes with it; leaving the screen keeps it.
-  useEffect(
-    () => () => {
-      const { current, dismiss } = useToastStore.getState();
-      if (queueSession() !== session && current === shownToast.current) dismiss();
-    },
-    [session],
-  );
-
   const showMealToast = (toast: ToastInput) => {
     useToastStore.getState().show(toast);
     shownToast.current = useToastStore.getState().current;
@@ -90,6 +82,11 @@ function SessionMeals({ session }: { session: number }) {
   useFocusEffect(
     useCallback(() => {
       void load();
+      // The toast names a meal of this list, so it goes when the list does.
+      return () => {
+        const { current, dismiss } = useToastStore.getState();
+        if (current === shownToast.current) dismiss();
+      };
     }, [load]),
   );
 

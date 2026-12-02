@@ -15204,3 +15204,14 @@
 - 2026-12-01 06:00 SavedMealsList toast fix moves to the next round, as the 871 report recommends, if the follow-up is clean.
 - 2026-12-01 06:00 The follow-up is one closing check round, and the previous round was a fix, so the two-closing-checks rule is not broken.
 - 2026-12-01 06:00 Full Jest is still due at checkpoint 880 (Go with -count=1).
+- 2026-12-03 01:59 Chose SavedMealsList toast clear: Jev's pick and the next item in the notes. It is a fix, not a closing check, so it does not break the rule against two closing-check rounds in a row.
+- 2026-12-03 01:59 RecipesList 872 follow-up has no recorded result. Not repeated now; it is carried to the 880 checkpoint to verify tsc, eslint and the affected Jest files.
+- 2026-12-03 01:59 Notes trimmed to the 600-word limit. Blocked on Isa, rulings and parked items are kept as one-line entries, no content dropped.
+- 2026-12-03 02:00 Rewrote the rejected prompt to 5 numbered steps, the loop script limit, instead of Isa's 8 step override, because the script rejects anything above 5.
+- 2026-12-03 02:00 Kept Jev's SavedMealsList pick (873) ahead of the 880 checkpoint, as already recorded.
+- 2026-12-03 02:00 Kept the 872 RecipesList follow-up unverified until checkpoint 880, to avoid two closing check rounds in a row.
+- 2026-12-03 02:00 Compressed the notes to fit the 600 word limit. Open bugs and rulings are unchanged.
+- 2026-12-03 02:00 Rewrote the rejected prompt: it now states the loop/phase4 branch rule first, forbids every branch and git action, and asks for a read-only branch check that stops on any other branch.
+- 2026-12-03 02:00 Kept 5 steps per prompt to match the loop script limit in the notes.
+- 2026-12-03 02:00 Chose 873 because it is in progress and carries the 871 fix pattern; the 872 follow-up stays carried to checkpoint 880.
+- 2026-12-03 02:00 Full Jest and Go checks wait for checkpoint 880 to keep the round small.

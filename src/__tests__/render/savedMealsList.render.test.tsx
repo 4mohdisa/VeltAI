@@ -1,14 +1,30 @@
 // PHASE3_ROWS.md row 13, SavedMealsList no-data states. A failed saved-meals
 // load shows ErrorState, not "No saved meals yet"; an empty list still shows
-// the empty copy.
+// the empty copy. PHASE4_ROWS.md row 31: a failed refresh on return shows the
+// notice, and the list's toast goes when the list is left.
+import { useToastStore } from '@/components/display/toastStore';
 import { SavedMealsList } from '@/components/food/SavedMealsList';
-import { api } from '@/lib/api';
-import { act, findAll, renderScreen } from './helpers';
+import { api, type SavedMeal } from '@/lib/api';
+import en from '@/lib/i18n/locales/en.json';
+import { act, findAll, renderScreen, unmountAll } from './helpers';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
-  useFocusEffect: (cb: () => void) => jest.requireActual('react').useEffect(cb, [cb]),
+  useFocusEffect: (cb: () => void) => {
+    const { useEffect, useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
+    const isFocused = useSyncExternalStore(mockFocus.subscribe, () => mockFocus.isFocused);
+    useEffect(() => (isFocused ? cb() : undefined), [cb, isFocused]);
+  },
 }));
+
+const mockFocus = {
+  isFocused: true,
+  listeners: new Set<() => void>(),
+  subscribe: (listener: () => void) => {
+    mockFocus.listeners.add(listener);
+    return () => mockFocus.listeners.delete(listener);
+  },
+};
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 
@@ -24,12 +40,32 @@ jest.mock('@/lib/api', () => {
 });
 
 const list = api.savedMeals.list as jest.Mock;
+const log = api.savedMeals.log as jest.Mock;
+
+const settle = (step: () => unknown = () => undefined) =>
+  act(async () => {
+    await step();
+    await new Promise((r) => setImmediate(r));
+  });
+
+const setFocused = (isFocused: boolean) =>
+  settle(() => {
+    mockFocus.isFocused = isFocused;
+    mockFocus.listeners.forEach((listener) => listener());
+  });
+
+beforeEach(() => {
+  mockFocus.isFocused = true;
+  list.mockReset();
+  log.mockReset();
+  useToastStore.getState().dismiss();
+});
+
+afterEach(unmountAll);
 
 async function renderList() {
   const tree = renderScreen(<SavedMealsList />);
-  await act(async () => {
-    await new Promise((r) => setImmediate(r));
-  });
+  await settle();
   return tree;
 }
 
@@ -48,4 +84,71 @@ test('an empty list with no error shows the empty copy', async () => {
   const tree = await renderList();
   expect(hasText(tree, 'No saved meals yet')).toBe(true);
   expect(hasText(tree, 'We hit a snag loading this. Please try again.')).toBe(false);
+});
+
+const BOWL: SavedMeal = {
+  id: 'meal-1',
+  user_id: 'user-1',
+  name: 'Bowl',
+  meal_type: 'breakfast',
+  total_calories: 420,
+  total_protein: 28,
+  total_carbs: 45,
+  total_fat: 12,
+  total_fibre: 6,
+  items: [],
+  logged_count: 2,
+  last_logged: null,
+  auto_generated: false,
+  created_at: '2026-11-01T12:00:00Z',
+};
+
+const pressLog = (tree: Tree) =>
+  settle(findAll(tree, (p) => p.title === en.savedMeals.logNow)[0].props.onPress as () => void);
+
+test('a failed refresh on return keeps the meals under a notice, and Try again reads again', async () => {
+  list.mockResolvedValueOnce([BOWL]).mockRejectedValueOnce(new Error('Network request failed'));
+  const tree = await renderList();
+  expect(hasText(tree, en.errorState.message)).toBe(false);
+
+  await setFocused(false);
+  await setFocused(true);
+  expect(hasText(tree, 'Bowl')).toBe(true);
+  expect(hasText(tree, en.errorState.message)).toBe(true);
+
+  list.mockResolvedValueOnce([BOWL]);
+  const retry = findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function')[0];
+  await settle(retry.props.onPress as () => void);
+  expect(list).toHaveBeenCalledTimes(3);
+  expect(hasText(tree, en.errorState.message)).toBe(false);
+});
+
+describe.each([
+  ['another screen opens over the list', () => setFocused(false)],
+  ['the list is closed', () => settle(unmountAll)],
+])('%s', (_label, leave) => {
+  test.each([
+    ['success', () => log.mockResolvedValueOnce({ created: 1 })],
+    ['error', () => log.mockRejectedValueOnce(new Error('Network request failed'))],
+  ])("the list's %s toast goes", async (tone, answer) => {
+    list.mockResolvedValue([BOWL]);
+    answer();
+    const tree = await renderList();
+    await pressLog(tree);
+    expect(useToastStore.getState().current).toMatchObject({ tone });
+
+    await leave();
+    expect(useToastStore.getState().current).toBeNull();
+  });
+
+  test('a toast of another part of the app stays', async () => {
+    list.mockResolvedValue([BOWL]);
+    log.mockResolvedValueOnce({ created: 1 });
+    const tree = await renderList();
+    await pressLog(tree);
+    useToastStore.getState().show({ message: 'Other' });
+
+    await leave();
+    expect(useToastStore.getState().current).toMatchObject({ message: 'Other' });
+  });
 });

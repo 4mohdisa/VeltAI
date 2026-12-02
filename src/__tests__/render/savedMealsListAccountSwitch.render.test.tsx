@@ -221,15 +221,12 @@ describe('while the queue still stores the switch to B', () => {
 });
 
 describe('in the same account', () => {
-  test('a log shows its toast, which stays when the list is left', async () => {
+  test('a log shows its toast, which stays while the list is on screen', async () => {
     const tree = await render();
     await pressLog(tree);
     expect(log).toHaveBeenCalledTimes(1);
     expect(log).toHaveBeenCalledWith('meal-1', expect.any(String), expect.any(String));
     expect(list).toHaveBeenCalledTimes(2);
-    expect(toast()).toMatchObject(LOGGED);
-
-    await settleAfter(unmountAll);
     expect(toast()).toMatchObject(LOGGED);
   });
 
