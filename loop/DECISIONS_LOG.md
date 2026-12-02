@@ -15662,3 +15662,7 @@
 - 2026-12-03 04:47 Connect same-frame double tap not fixed: a seventh copy of the ref guard would be added, and the shared useSendOnce hook needs Isa's OK. Parked.
 - 2026-12-03 04:47 Jev ranked asking Isa first (75%). Asking is not allowed, so the run action was kept. Jev's second choice (isReadyLog) is kept for a later round.
 - 2026-12-03 04:47 No exit count for 976: it is a logic fix with property tests, not a clean hunt round.
+- 2026-12-03 04:49 Jev put ask at 83%. Kept run: the brief says never ask and that Isa chose park and carry on. No new question is raised.
+- 2026-12-03 04:49 976 found and fixed a bug in the unreadable-date path, so it does not count toward the exit streak. Streak stays at 7 of 10.
+- 2026-12-03 04:49 977 is method 4 review on the Integrations diff, the method the notes listed next after the method 3 round. It is not a closing check, so no two closing checks run in a row.
+- 2026-12-03 04:49 Same-frame double tap on Connect still waits for Isa's OK on useSendOnce. Not started.

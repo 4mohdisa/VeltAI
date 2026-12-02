@@ -160,11 +160,11 @@ function Integrations({ session }: { session: number }) {
       async () => {
         // The page links the account that asked, so it opens for no other.
         const { url } = await readInSession(p.connect(), () => true);
+        pageOpen.current = true;
         // The return URL must use the scheme app.json actually registers. It was
         // once hardcoded on both sides to a scheme app.json did NOT register, so
         // a callback that escaped the auth session had nowhere to return to.
         // APP_SCHEME reads app.json, so a rename cannot re-open that gap.
-        pageOpen.current = true;
         try {
           return await WebBrowser.openAuthSessionAsync(url, `${APP_SCHEME}://integrations/${p.key}/success`);
         } finally {
