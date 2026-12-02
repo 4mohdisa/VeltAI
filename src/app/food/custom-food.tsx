@@ -31,7 +31,7 @@ export default function CustomFoodScreen() {
   const [macros, setMacros] = useState<Macros>({ calories: '', protein: '', carbs: '', fat: '', fibre: '' });
 
   const set = (key: keyof Macros) => (value: string) => setMacros((m) => ({ ...m, [key]: value }));
-  const calorieNum = Number(macros.calories);
+  const calorieNum = num(macros.calories);
   // Inline validation (AUDIT_REPORT.md M8): calories must parse to a positive number.
   const calorieError = macros.calories.trim() !== '' && !(calorieNum > 0) ? t('customFood.calorieError') : undefined;
   const canSave = name.trim().length > 0 && calorieNum > 0;

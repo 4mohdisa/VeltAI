@@ -15426,3 +15426,6 @@
 - 2026-12-03 03:09 Kept to 5 numbered steps and one screen, per the loop limits in the notes.
 - 2026-12-03 03:09 No simulator flow this round; it belongs to row 23 and the soak rows.
 - 2026-12-03 03:09 Round 920 height comma fix accepted as done (the 920 report shows a new test that failed before the fix and passes now).
+- 2026-12-03 03:11 Chose the calories comma fix over the planned 922 item editor limit check: it is a live bug that blocks Save on a valid number, and the report recommends it.
+- 2026-12-03 03:11 Kept the planned limit checks (item editor, saved meals log) as 923 and 924.
+- 2026-12-03 03:11 Kept custom food over-limit check from 921 as done; no change to it.
