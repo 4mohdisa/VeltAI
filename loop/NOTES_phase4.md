@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1027, STOPPED)
+# Lume Loop Notes: Phase 4 (round 1028, STOPPED)
 Goal met: every row BUILT, soak exit met at 1021. Branch loop/phase4 only. Never push, merge or switch. Owner steps are in OWNER_CHECKS_phase4.md.
 
 ## NEXT
@@ -31,7 +31,7 @@ Strava and WHOOP errors give no reason. Scan card cannot explain over-limit. Toa
 Row 23 simulator runs and selector fixes (Maestro needed). Optional leaving Maestro flow (row 9). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt (trackScanStart, mutations.ts:161). GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. account.tsx keys guard by session number. savePlan and saveFoodPreferences startedIn/left. session.ts: new-account answers read before writes stored gets emptied.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps fixed with refs. Shared hooks need Isa's OK. Loop stopped at round 1027 because the goal is met.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps fixed with refs. Shared hooks need Isa's OK. Loop stopped at round 1028 because the goal is met.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code, not a password.
