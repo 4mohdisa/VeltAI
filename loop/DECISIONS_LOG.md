@@ -15625,3 +15625,7 @@
 - 2026-12-03 04:20 Chose the notification device write hunt as NEXT in the notes, as planned at round 965. The handover's privacy.tsx hunt is older and not chosen.
 - 2026-12-03 04:20 Kept the rule of one method per round and no simulator until row 23.
 - 2026-12-03 04:20 Adding an en-only string is allowed under the English-only override; es and fr are not touched.
+- 2026-12-03 04:23 967: chose the reschedule fix over the planned privacy.tsx hunt, because the last report left it open as a silent failure in the same area that was just fixed.
+- 2026-12-03 04:23 967: no user message for a failed reschedule; it retries on the next foreground. A message would alarm the user for a retry that normally works.
+- 2026-12-03 04:23 967: Jev suggested ask (54%); ask is not allowed under the loop rules, so the round runs. Jev is advisory only.
+- 2026-12-03 04:23 967: the privacy.tsx hunt moves to 968.
