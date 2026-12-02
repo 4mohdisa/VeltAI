@@ -15231,3 +15231,7 @@
 - 2026-12-03 02:05 Fixes limited to one-line logic fixes with one Jest assertion; anything larger goes to Spotted, not fixed.
 - 2026-12-03 02:05 Act warnings fix deferred: it is test polish and parked under the 15-round rule unless a hunt round finds a real bug behind them.
 - 2026-12-03 02:05 Checkpoint 878 was green; no full suite this round, changed-file tests only.
+- 2026-12-03 02:08 Closed the flagged 879 typed-number sweep as partly done: its leftovers are parked below, because each one needs Isa's approval for the shared parser or is a copy change. No more rounds on it, per override 6.
+- 2026-12-03 02:08 Chose the property test hunt (880) over the gym parameter fix: the fix would add a fourth copy of the comma code, which Isa has not approved.
+- 2026-12-03 02:08 Round 879 found a real bug (fixed), so it does not count as a clean hunt round. The clean count stays 0 of 10.
+- 2026-12-03 02:08 Thousands separator 1,234 is a known issue, so the property test does not assert it. It is recorded as Spotted.
