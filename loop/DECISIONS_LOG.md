@@ -15347,3 +15347,11 @@
 - 2026-12-03 02:40 Template PATCH check and servings sheet drag are queued for the next hunt rounds in rotation.
 - 2026-12-03 02:40 Ask Lume 402/403 stays parked until Isa approves a screen state.
 - 2026-12-03 02:40 Kept the Jev second opinion advisory only; it ranked the template PATCH check first, but a test cleanup first keeps the gate output clean for the hunt rounds that follow.
+- 2026-12-03 02:41 Chose hunt 904 (template PATCH) as planned in the notes; the remaining 6 act() warnings wait for the next full Jest checkpoint, since their files are outside this task.
+- 2026-12-03 02:41 Hunt round rotates one method per round: read code this round.
+- 2026-12-03 02:41 No file changes outside the template exercise path unless a fault is confirmed by a test.
+- 2026-12-03 02:42 Rewrote the rejected prompt to 5 numbered steps (the loop limit), keeping the round 904 hunt goal and all rules.
+- 2026-12-03 02:42 Kept round 904 as the planned hunt, with the act() checkpoint after 905, as set in the last notes.
+- 2026-12-03 02:42 Asked for a failing test before any fix, per the bug hunt rule, so the hunt stays test first.
+- 2026-12-03 02:42 Kept the schema and shared helper changes as BLOCKED, since Isa has not approved them.
+- 2026-12-03 02:42 Notes trimmed to fit the 600 word limit. Finished work removed, open items kept.
