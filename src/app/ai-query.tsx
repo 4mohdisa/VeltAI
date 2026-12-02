@@ -2,7 +2,7 @@
 // answer. Suggestion chips fill the input (never auto-send). Every AI path
 // degrades: `ask` never throws, and a 503/error surfaces the unavailable state
 // only after the user has actually sent a question.
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { track } from '@/lib/analytics';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -31,7 +31,8 @@ const SUGGESTION_KEYS = [
 // starts afresh, and an answer that comes after it counts for nothing.
 export default function AIQueryScreen() {
   const session = useSyncExternalStore(subscribe, queueSession);
-  // Feature entered — one mount event per major surface, so "which features\n  // does anyone actually open?" is answerable without a per-screen scheme.
+  // Feature entered — one mount event per major surface, so "which features
+  // does anyone actually open?" is answerable without a per-screen scheme.
   useEffect(() => track('feature_used', { name: 'ai_brain' }), []);
 
   return <AskLume key={session} session={session} />;
@@ -44,31 +45,40 @@ function AskLume({ session }: { session: number }) {
   const [question, setQuestion] = useState<string | null>(null);
   const [answer, setAnswer] = useState('');
   const [attempted, setAttempted] = useState(false);
+  // Set from the first press until its send ends: `loading` only turns on inside
+  // ask(), after the consent read, so a second press or Return in that gap must
+  // not send the question again.
+  const sending = useRef(false);
 
   const canSend = input.trim().length > 0 && !loading;
 
   const onSend = async () => {
     const q = input.trim();
-    if (!q || loading) return;
-    // 5.1.2(i): the question + data summary are processed by Google Gemini —
-    // the consent screen comes before the first send. The typed question stays
-    // in the field, so after accepting the user sends it again.
-    if (!(await hasAiConsent())) {
-      if (queueSession() === session) navigate('/ai-consent');
-      return;
+    if (!q || loading || sending.current) return;
+    sending.current = true;
+    try {
+      // 5.1.2(i): the question + data summary are processed by Google Gemini —
+      // the consent screen comes before the first send. The typed question stays
+      // in the field, so after accepting the user sends it again.
+      if (!(await hasAiConsent())) {
+        if (queueSession() === session) navigate('/ai-consent');
+        return;
+      }
+      if (queueSession() !== session) return;
+      setAttempted(true);
+      setQuestion(q);
+      setAnswer('');
+      setInput('');
+      const res = await ask(q); // never throws; '' on unavailable
+      if (queueSession() !== session) return;
+      if (res === null) {
+        setInput(q);
+        return;
+      }
+      setAnswer(res);
+    } finally {
+      sending.current = false;
     }
-    if (queueSession() !== session) return;
-    setAttempted(true);
-    setQuestion(q);
-    setAnswer('');
-    setInput('');
-    const res = await ask(q); // never throws; '' on unavailable
-    if (queueSession() !== session) return;
-    if (res === null) {
-      setInput(q);
-      return;
-    }
-    setAnswer(res);
   };
 
   return (

@@ -84,6 +84,29 @@ test('without consent, Send opens the consent screen, sends nothing and keeps th
   expect(findAll(tree, (p) => p.accessibilityLabel === 'Ask a question')[0].props.value).toBe("How's my protein this week?");
 });
 
+test('two presses in the same moment ask once', async () => {
+  const ask = jest.fn(() => Promise.resolve('Your protein is on track this week.'));
+  (useAIQuery as jest.Mock).mockReturnValue({ ask, loading: false, unavailable: false });
+
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <AIQueryScreen />
+    </SafeAreaProvider>,
+  );
+
+  const input = findAll(tree, (p) => p.accessibilityLabel === 'Ask a question')[0];
+  act(() => (input.props.onChangeText as (t: string) => void)("How's my protein this week?"));
+
+  const send = findAll(tree, (p) => p.accessibilityLabel === 'Send')[0];
+  act(() => {
+    (send.props.onPress as () => void)();
+    (send.props.onPress as () => void)();
+  });
+  await settle();
+
+  expect(ask).toHaveBeenCalledTimes(1);
+});
+
 describe('Fix 15b: Back always has somewhere to go', () => {
   const pressBack = () => {
     const tree = renderScreen(

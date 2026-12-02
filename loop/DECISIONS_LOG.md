@@ -15240,3 +15240,7 @@
 - 2026-12-03 02:09 Jev's ask signal is not taken: ask is not allowed, so a small hunt runs instead.
 - 2026-12-03 02:09 Number bar leftovers (thousands separator, dropped minus, silent cap, dropped e, lone point) are parked until Isa approves the shared parser.
 - 2026-12-03 02:09 Full Jest checkpoint moved to round 885 (last full run 878).
+- 2026-12-03 02:11 Chose the double send fix first: each extra send is a paid AI call, so it has the highest cost impact.
+- 2026-12-03 02:11 402 and 403 are parked for a later round: each needs a new screen state, more than a one line change.
+- 2026-12-03 02:11 Round 881 found bugs, so the clean hunt count stays at 0 of 10. Round 882 is a fix round and does not count as a hunt round.
+- 2026-12-03 02:11 No live AI calls: the test uses mocks, within the 30 per day limit.
