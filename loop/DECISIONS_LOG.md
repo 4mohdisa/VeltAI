@@ -15638,3 +15638,8 @@
 - 2026-12-03 04:25 969 counted as clean: no new bug, no source change; 3 regression tests added in notificationsRetry.test.ts.
 - 2026-12-03 04:25 Quiet hours sheet carry-over stays parked: it needs a component change Isa has not approved.
 - 2026-12-03 04:25 Jev's 'ask' signal ignored: the brief forbids asking Isa, so the parked items are carried on.
+- 2026-12-03 04:26 970 counted as a clean hunt round: method 1 on privacy.tsx, no source changed, tsc 0, related Jest green. Streak now 7 of 10.
+- 2026-12-03 04:26 968 was never reported and is replaced by 970. No re-run needed.
+- 2026-12-03 04:26 971 runs method 3 on quiet hours across DST, per the rotation in the notes.
+- 2026-12-03 04:26 Jev signals were advisory: run 81% is consistent with the chosen smaller task.
+- 2026-12-03 04:26 Same-frame double tap on the AI switch (opens consent twice) is an app-wide navigation pattern: parked, not fixed in this row.

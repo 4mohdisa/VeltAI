@@ -122,6 +122,13 @@ function candidatesFor(date: LocalDate, settings: NotificationSettings, logs: Me
   return out;
 }
 
+/** The candidate at the wall clock time it fires: a time skipped by spring forward moves past
+ *  the gap first, so quiet hours judge the minute it really fires at. */
+function firing(c: Candidate, timeZone: string): Candidate {
+  const w = wallClock(zonedInstant(c.date, c.min, timeZone).getTime(), timeZone);
+  return { ...c, date: { y: w.y, m: w.m, d: w.d }, min: w.min };
+}
+
 /** Move a candidate out of quiet hours, or drop it (null) when its category says so. */
 function applyQuietHours(c: Candidate, q: QuietHours | null): Candidate | null {
   if (!q || q.start === q.end || !inQuiet(q, c.min)) return c;
@@ -141,7 +148,7 @@ export function scheduleNotifications(
   // Yesterday too: quiet hours past midnight can move its reminders into today.
   return [addDays(today, -1), today, addDays(today, 1)]
     .flatMap((date) => candidatesFor(date, settings, logs))
-    .map((c) => applyQuietHours(c, settings.quietHours))
+    .map((c) => applyQuietHours(firing(c, timeZone), settings.quietHours))
     .filter((c): c is Candidate => c !== null)
     .map(({ date, min, ...n }) => ({ ...n, fireAt: zonedInstant(date, min, timeZone) }))
     .filter((n) => n.fireAt.getTime() > now.getTime())
