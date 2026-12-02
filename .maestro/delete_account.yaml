@@ -1,0 +1,25 @@
+# Row 23: a signed-in user deletes their account. This deletes the E2E_EMAIL account and all
+# its data in the local database and the Clerk development instance: run it last, with a
+# throwaway account. Needs the local backend and seeded users.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/delete_account.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn: "Profile and settings"
+- scrollUntilVisible:
+    element: "Delete my account"
+- tapOn: "Delete my account"
+- assertVisible: "What will be deleted"
+- tapOn: "I understand, continue"
+- assertVisible: "Are you sure?"
+- tapOn: "Confirmation"
+- inputText: "DELETE"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/delete_account_confirm
+- tapOn: "Delete account"
+- extendedWaitUntil:
+    visible: "Your account has been deleted."
+    timeout: 30000
+- assertVisible: "Get Started"

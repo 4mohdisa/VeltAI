@@ -1,0 +1,14 @@
+# Signs in when the app shows the welcome screen; does nothing when already signed in.
+# Needs the local backend and seeded users.
+appId: fit.lume.app
+---
+- runFlow:
+    when:
+      visible: "Sign in"
+    commands:
+      - tapOn: "Sign in"
+      - runFlow: email_code.yaml
+- extendedWaitUntil:
+    visible:
+      id: "tab-index"
+    timeout: 30000

@@ -1,0 +1,37 @@
+# Row 23: a new user goes from the welcome screen through onboarding and logs a first meal.
+# Needs the local backend and seeded users, and a fresh E2E_EMAIL (a Clerk development
+# +clerk_test address) that has never finished onboarding. The answers screens are tapped
+# through with their first option; the paywall continues without billing in development.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/new_user_first_meal.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp:
+    clearState: true
+- tapOn: "Get Started"
+- assertVisible: "What's your main goal?"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/new_user_goal
+- tapOn: "Continue"
+- assertVisible: "How active are you?"
+- tapOn: "Continue"
+- assertVisible: "A few more details"
+- tapOn: "Continue"
+- runFlow: shared/email_code.yaml
+- extendedWaitUntil:
+    visible: "Everything's ready for you"
+    timeout: 30000
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/new_user_paywall
+- tapOn: "Start free trial"
+- extendedWaitUntil:
+    visible: "You're all set"
+    timeout: 30000
+- tapOn: "Continue"
+- tapOn:
+    id: "tab-food"
+- assertVisible: "No meals yet"
+- tapOn: "Add meal"
+- tapOn: "Quick add"
+- tapOn: "Add .*"
+- assertVisible: ".* added to .*"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/new_user_first_meal

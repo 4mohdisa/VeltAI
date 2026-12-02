@@ -1,0 +1,16 @@
+# Row 23: a signed-in user exports their data from Profile, which opens the share sheet.
+# Needs the local backend and seeded users. The share sheet is closed without sending anything.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/export.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn: "Profile and settings"
+- scrollUntilVisible:
+    element: "Export my data"
+- tapOn: "Export my data"
+- assertNotVisible: "Couldn't export your data. Check your connection and try again."
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/export_share_sheet
+- tapOn: "Close"

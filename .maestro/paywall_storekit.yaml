@@ -1,0 +1,23 @@
+# Row 23: the onboarding paywall with the local StoreKit configuration (RevenueCat sandbox).
+# Needs the local backend and seeded users, a fresh E2E_EMAIL (a Clerk development +clerk_test
+# address) that has never finished onboarding, and the app run with the StoreKit config file.
+# No real purchase is made: StoreKit testing confirms the trial on the simulator.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/paywall_storekit.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp:
+    clearState: true
+- tapOn: "Sign in"
+- runFlow: shared/email_code.yaml
+- extendedWaitUntil:
+    visible: "Everything's ready for you"
+    timeout: 30000
+- assertVisible: "Already subscribed? Restore purchases"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/paywall
+- tapOn: "Start free trial"
+- extendedWaitUntil:
+    visible: "You're all set — welcome to Lume Pro!"
+    timeout: 60000
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/paywall_subscribed

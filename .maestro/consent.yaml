@@ -1,0 +1,21 @@
+# Row 23: a signed-in user turns AI processing off in Privacy, then allows it again.
+# Needs the local backend and seeded users, with AI consent already given.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/consent.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn: "Profile and settings"
+- scrollUntilVisible:
+    element: "Privacy"
+- tapOn: "Privacy"
+- assertVisible: "AI processing"
+- tapOn: "Allow AI processing"
+- assertVisible: "AI processing turned off.*"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/consent_off
+- tapOn: "Allow AI processing"
+- assertVisible: "Before Lume uses AI"
+- tapOn: "Allow"
+- assertVisible: "AI processing"

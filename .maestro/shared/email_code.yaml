@@ -1,0 +1,12 @@
+# Enters E2E_EMAIL on the sign up or sign in screen, then E2E_PASSWORD as the email code.
+# Needs the local backend and seeded users. Sign in is a one-time email code, not a password,
+# so E2E_EMAIL must be a Clerk development address with +clerk_test in it, whose code is fixed.
+appId: fit.lume.app
+---
+- tapOn: "Continue with email →"
+- tapOn: "Email"
+- inputText: ${E2E_EMAIL}
+- tapOn: "Send code"
+- tapOn: "Code"
+- inputText: ${E2E_PASSWORD}
+- tapOn: "Verify"

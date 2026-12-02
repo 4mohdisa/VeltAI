@@ -15878,3 +15878,8 @@
 - 2026-12-03 05:48 Jev put 85% on ask. Not used: the brief forbids ask, and the only open question is already parked on Blocked on Isa with its exact code reference, so asking again adds nothing. Run chosen because the flagged task has been closed with a clear report, and the planned checkpoint is the next step.
 - 2026-12-03 05:48 Flagged 1020 task got its one follow-up through the report's own check (case c explained and parked). It is not spent again on the same deleteFoodItem hunt.
 - 2026-12-03 05:48 The dropped-write rule stays as designed. Changing mayQueue would be a product decision for Isa, so no source change.
+- 2026-12-03 05:50 Row 31 marked BUILT: checkpoint 1021 is green (tsc 0 errors, 478 suites and 4,377 tests, Go race 49 ok) and rounds 1010 to 1015 and 1017 to 1020 are 10 clean rounds in a row.
+- 2026-12-03 05:50 Dropped-write rule (queue.ts mayQueue:97, keepWrite) stays as designed and parked on Blocked on Isa. Marking row 31 BUILT does not approve it.
+- 2026-12-03 05:50 Jev suggested ask or stop. Not followed: the stop rule needs every row BUILT or EXACT, and rows 9 and 23 are still PARTIAL. Ask is never used. Run chosen.
+- 2026-12-03 05:50 Row 23 is the next PARTIAL row. Maestro is treated as missing until the 'which maestro' check says otherwise; flows are written now and run later.
+- 2026-12-03 05:50 Hunt stops for now because row 31 is BUILT. Scan pipeline hunt is parked as a later candidate.

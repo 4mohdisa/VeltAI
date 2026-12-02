@@ -1,0 +1,18 @@
+# Row 23: a signed-in user opens the notification settings in Profile and sets quiet hours.
+# Needs the local backend and seeded users. No notification is sent.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/notification_settings.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn: "Profile and settings"
+- scrollUntilVisible:
+    element: "Notifications"
+- assertVisible: "Meal reminders"
+- tapOn: "Quiet hours"
+- assertVisible:
+    id: "quiet-hours-sheet"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/notification_quiet_hours
+- tapOn: "Done"

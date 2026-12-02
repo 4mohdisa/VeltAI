@@ -1,0 +1,17 @@
+# Row 23: a signed-in user opens Goals, switches to their own targets and back to Lume's.
+# Needs the local backend and seeded users.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/goals.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn: "Profile and settings"
+- tapOn: "Goals"
+- assertVisible: "Daily calorie target"
+- tapOn: "Set my own"
+- assertVisible: "Macro targets"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/goals_own
+- tapOn: "Use AI recommendation"
+- assertVisible: "Set by Lume"

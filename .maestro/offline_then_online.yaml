@@ -1,0 +1,31 @@
+# Row 23: a meal quick-added while the server is unreachable is kept, and syncs once it is back.
+# Needs the local backend and seeded users. Run twice, stopping the local backend before the
+# first run and starting it again before the second:
+#   maestro test -e PHASE=offline -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/offline_then_online.yaml
+#   maestro test -e PHASE=online  -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/offline_then_online.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn:
+    id: "tab-food"
+
+- runFlow:
+    when:
+      true: ${PHASE == 'offline'}
+    commands:
+      - tapOn: "Add meal"
+      - tapOn: "Quick add"
+      - tapOn: "Add .*"
+      - assertVisible: "Added .* will sync when you're back online."
+      - takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/offline_queued
+
+- runFlow:
+    when:
+      true: ${PHASE == 'online'}
+    commands:
+      - assertNotVisible: "No meals yet"
+      - assertNotVisible: "A queued change couldn't sync and was discarded."
+      - takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/online_synced

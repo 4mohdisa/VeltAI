@@ -1,0 +1,20 @@
+# Row 23: a signed-in user logs a meal by searching the food list.
+# Needs the local backend and seeded users (the seeded food database).
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/log_meal.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn:
+    id: "tab-food"
+- tapOn: "Add meal"
+- tapOn: "Search foods…"
+- inputText: "Oats"
+- tapOn:
+    text: "Oats.*"
+    index: 0
+- tapOn: "Add to .*"
+- assertVisible: ".* added to .*"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/log_meal

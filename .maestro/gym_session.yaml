@@ -1,0 +1,20 @@
+# Row 23: a signed-in user starts today's workout, ticks one exercise and finishes it.
+# Needs the local backend and seeded users, with a template scheduled for today.
+#   maestro test -e E2E_EMAIL=... -e E2E_PASSWORD=... .maestro/gym_session.yaml
+appId: fit.lume.app
+env:
+  MAESTRO_SCREENSHOT_DIR: /tmp/lume_r23
+---
+- launchApp
+- runFlow: shared/sign_in.yaml
+- tapOn:
+    id: "tab-gym"
+- tapOn: "Start workout"
+- tapOn:
+    text: "Log"
+    index: 0
+- tapOn: "Finish workout"
+- assertVisible: "How did it go?"
+- takeScreenshot: ${MAESTRO_SCREENSHOT_DIR}/gym_session
+- tapOn: "Log this session"
+- assertVisible: "Logged today"
