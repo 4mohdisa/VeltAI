@@ -1,7 +1,9 @@
 // PHASE4_ROWS.md row 31: an edit's PATCH still on the wire when another account signs in
-// directly (no sign-out) is answered for the account that made it. The answer must not reach
-// the next account's store, and the edit must not be sent or queued again. foodOfflineEdit
-// covers a sign-out first. Real store, queue and API client; fetch is mocked (foodServerMock.ts).
+// directly (no sign-out) is answered for the account that made it. The answer, a 409 included,
+// must not reach the next account's store or show it a message, and the edit must not be sent,
+// queued or read again. foodOfflineEdit covers a sign-out first, and a 409 in one account.
+// Real store, queue and API client; fetch is mocked (foodServerMock.ts).
+import { useToastStore } from '@/components/display/toastStore';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
 import { editFoodItem } from '@/lib/data/mutations';
@@ -16,7 +18,7 @@ const ID = '33333333-3333-4333-8333-000000000001';
 let server: FoodServer;
 const settle = () => new Promise((r) => setImmediate(r));
 const fetchMock = () => globalThis.fetch as unknown as jest.Mock;
-const patchCalls = () => fetchMock().mock.calls.filter(([, init]) => init?.method === 'PATCH');
+const calls = (method: string) => fetchMock().mock.calls.filter(([, init]) => init?.method === method);
 
 /** Hold the next request until the returned function lets the server answer it. */
 function holdNext(): () => Promise<unknown> {
@@ -34,6 +36,7 @@ function holdNext(): () => Promise<unknown> {
 beforeEach(async () => {
   await __resetForTests();
   useFoodStore.getState().reset();
+  useToastStore.getState().dismiss();
   server = installFoodServer();
   server.rows = [
     {
@@ -60,16 +63,24 @@ beforeEach(async () => {
   await hydrateFoodLog(DAY);
 });
 
-test("an edit's PATCH answered after a direct switch to another account changes nothing for B", async () => {
+test.each([
+  { answer: 'success', meanwhile: () => undefined },
+  // Another device changed the row, so the server refuses A's version.
+  { answer: 'a 409', meanwhile: () => Object.assign(server.rows[0], { protein: 20, version: '9' }) },
+])("an edit's PATCH answered with $answer after a direct switch to another account changes nothing for B", async ({ meanwhile }) => {
   const answer = holdNext();
   editFoodItem(ID, { calories: 300 });
   await settle();
   await setQueueAccount('user-b');
   const { byDate, heldEdits, ownEdits } = useFoodStore.getState();
+  const reads = calls('GET').length;
 
+  meanwhile();
   await answer();
   expect(server.patches).toEqual([{ calories: 300, version: '1' }]);
-  expect(patchCalls()).toHaveLength(1);
+  expect(calls('PATCH')).toHaveLength(1);
+  expect(calls('GET')).toHaveLength(reads);
   expect(useFoodStore.getState()).toMatchObject({ byDate, heldEdits, ownEdits });
+  expect(useToastStore.getState().current).toBeNull();
   expect(pendingCount()).toBe(0);
 });

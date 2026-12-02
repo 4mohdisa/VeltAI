@@ -15858,3 +15858,7 @@
 - 2026-12-03 05:42 Chose the mutations.ts unguarded sync starters because the previous report named them as the next step and they can write into the wrong account's store.
 - 2026-12-03 05:42 Kept the one-round limit per flagged task. Checkpoint 1016 is clean and does not count toward the 10-round exit streak.
 - 2026-12-03 05:42 Kept the prompt to 5 numbered steps and up to 3 screens or components of one kind, as the limits require.
+- 2026-12-03 05:43 Round 1017 was flagged for no type check or tests run. It changed no code, so no check was needed. Treated as the one allowed follow-up, and the flag is closed. This round runs only the new test.
+- 2026-12-03 05:43 Chose the 409 branch over energy.ts because the report named it as the next hunt and it is a write path with a known test gap.
+- 2026-12-03 05:43 Clean streak counts 1010 to 1015 and 1017 as 7 of 10. Checkpoints 1006 and 1016 do not count.
+- 2026-12-03 05:43 unsaveFood delete dropped during a create still in flight is a product question for Isa. It stays on Blocked on Isa, not a hunt fix.
