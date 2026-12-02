@@ -15905,3 +15905,7 @@
 - 2026-12-03 07:11 Did not follow the Jev signal to ask Isa. Stop is the advisory top choice (94%), and the next steps are Isa's owner steps, so asking adds nothing.
 - 2026-12-03 07:11 Treated the handover's 'Row 31 still PARTIAL' line as stale. The notes record Row 31 BUILT at 1021, and the handover predates that.
 - 2026-12-03 07:11 Left the 'Spotted, not fixed' and 'Parked' lists as they are for Isa's review. They are not blockers under the brief.
+- 2026-12-03 07:47 Stop: all rows BUILT and the soak exit rule met at round 1021. Jev's stop signal (94%) agrees.
+- 2026-12-03 07:47 No new prompt: the remaining items are owner steps, Blocked on Isa items or parked polish, and the loop must not decide those.
+- 2026-12-03 07:47 Notes condensed to fit the 600 word limit. No item was dropped: owner checks, Blocked items and the urgent Gemini scan model deadline are kept.
+- 2026-12-03 07:47 Flagged for Isa: the Gemini scan model shuts 1 Dec 2026. The two changes made after the 1021 gate (a Maestro guard test and a leaving double tap test) need one full npm run verify.
