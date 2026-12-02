@@ -15666,3 +15666,11 @@
 - 2026-12-03 04:49 976 found and fixed a bug in the unreadable-date path, so it does not count toward the exit streak. Streak stays at 7 of 10.
 - 2026-12-03 04:49 977 is method 4 review on the Integrations diff, the method the notes listed next after the method 3 round. It is not a closing check, so no two closing checks run in a row.
 - 2026-12-03 04:49 Same-frame double tap on Connect still waits for Isa's OK on useSendOnce. Not started.
+- 2026-12-03 04:50 Chose the method 1 review on integrations.tsx because the latest report and handover both name it as next, and the Strava and WHOOP close on switch was not confirmed in code.
+- 2026-12-03 04:50 Jev said ask at 48%, but the brief forbids ask. Ran the task and parked the open questions, as Isa chose.
+- 2026-12-03 04:50 Kept es and fr untouched. Removing savedOffline from es and fr is not allowed under the English-only override, so it stays parked.
+- 2026-12-03 04:50 Counted round 977 as a review round (not a clean hunt round). Round 978 is a method 1 round, so it can count if it finds no new bug.
+- 2026-12-03 04:51 Round 979 is a full checkpoint: tsc and the full app Jest run with no file changes, because the loop asked for it after the rejected prompt.
+- 2026-12-03 04:51 The prompt now names the loop/phase4 branch and says to confirm it by reading .git/HEAD, as the rejection asked. It runs no git command, to keep the no-git rule.
+- 2026-12-03 04:51 Jev suggested ask at 50 percent. Kept run, because the brief never allows ask.
+- 2026-12-03 04:51 Exit streak stays at 7 of 10. A checkpoint round is not a hunt round and does not count.
