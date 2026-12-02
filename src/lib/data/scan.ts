@@ -6,7 +6,7 @@ import { api, ApiError, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { activePollers, deleteFoodItem, logMeal, queueMealCreate, removedScans, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
 import { barcodeProductFromApi, SLOTS } from './mappers';
-import { findFoodItem, useFoodStore } from './foodStore';
+import { findFoodItem, useFoodStore, type StoredFoodItem } from './foodStore';
 import { startScanPoller } from './scanPoller';
 import { aiDetectedItems, type DetectedItem } from '@/lib/mock/ai';
 import { exampleBarcodeProduct, lookupBarcode, type BarcodeProduct } from '@/lib/food/barcode';
@@ -17,6 +17,7 @@ import { showToast } from '@/components/display/toastStore';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { newQueueKey } from '@/lib/offline/queue';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 
 // In-flight scan chains. Starting a scan is deliberately fire-and-forget — the
 // capture screen navigates away immediately and the store row is filled in
@@ -426,6 +427,25 @@ const warn = (label: string) => (e: unknown) => {
   devWarn(`[scan] ${label}:`, e);
 };
 
+// Macros were kept fixed at the estimate weight while reviewing; scale to the
+// chosen weight exactly once, at save, so there's no repeated-rounding drift.
+function scaledMacros(item: StoredFoodItem) {
+  const est = item.estimatedWeightG && item.estimatedWeightG > 0 ? item.estimatedWeightG : item.quantityG || 1;
+  const factor = item.quantityG / est;
+  return {
+    calories: Math.round(item.calories * factor),
+    protein: Math.round(item.protein * factor),
+    carbs: Math.round(item.carbs * factor),
+    fat: Math.round(item.fat * factor),
+  };
+}
+
+/** True when a reviewed scan row, at its chosen weight, is over the server's per-entry bound. */
+export function scanOverEntryLimit(itemId: string): boolean {
+  const found = findFoodItem(itemId);
+  return !!found && overEntryLimit({ ...scaledMacros(found.item), quantity: found.item.quantityG });
+}
+
 /**
  * Persist a reviewed scan row. Scales the stored (per-estimate) macros to the
  * user's chosen weight, records a /correction when the name or weight changed
@@ -440,16 +460,7 @@ export function saveScannedItem(itemId: string): void {
   if (!found) return;
   const { item, slot, day } = found;
 
-  // Macros were kept fixed at the estimate weight while reviewing; scale to the
-  // chosen weight exactly once, here, so there's no repeated-rounding drift.
-  const est = item.estimatedWeightG && item.estimatedWeightG > 0 ? item.estimatedWeightG : item.quantityG || 1;
-  const factor = item.quantityG / est;
-  const scaled = {
-    calories: Math.round(item.calories * factor),
-    protein: Math.round(item.protein * factor),
-    carbs: Math.round(item.carbs * factor),
-    fat: Math.round(item.fat * factor),
-  };
+  const scaled = scaledMacros(item);
 
   const snapshot = scanEstimates.get(itemId);
   if (item.scanSessionId && snapshot) {

@@ -53,6 +53,7 @@ import {
   editFoodItem,
   deleteFoodItem,
   saveScannedItem,
+  scanOverEntryLimit,
   discardScannedItem,
   submitScanFeedback,
   logMeal,
@@ -312,6 +313,11 @@ export default function FoodLogScreen() {
   // Plain handlers — the React Compiler memoizes them; manual useCallback here
   // trips the preserve-manual-memoization rule (setters aren't listed as deps).
   const onSaveAll = () => {
+    // One over the server's per-entry bound would be refused; nothing is saved until its weight is lowered.
+    if (readyItems.some((i) => scanOverEntryLimit(i.id))) {
+      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
     const session = readyItems.find((i) => i.scanSessionId)?.scanSessionId ?? '';
     readyItems.forEach((i) => saveScannedItem(i.id));
     haptics.success();

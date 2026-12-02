@@ -15403,3 +15403,10 @@
 - 2026-12-03 02:59 Chose the label scan over-limit guard: it is the NEXT item from the 914 report and an open bug in the notes, it is small and local, and it needs only one English string.
 - 2026-12-03 02:59 Round 914 Go race checkpoint accepted as clean (49 packages ok, no files changed), so the next round is not a closing check.
 - 2026-12-03 02:59 Kept the rule of no ask: the Blocked on Isa items stay parked and are not retried.
+- 2026-12-03 03:01 Chose the over-limit fix over a hunt round: the backend comment says these screens share the limits, so a silent server rejection is a concrete bug on the same path as round 915.
+- 2026-12-03 03:01 Allowed one new generic en key (food.entryTooLarge) only if the existing label scan wording does not fit, because the rule is English strings only and the key is not a copy change for Isa to approve.
+- 2026-12-03 03:01 Did not mention Jev in the prompt; treated the Jev risk score as advisory and kept the run because the change is local, tested and reversible.
+- 2026-12-03 03:01 The 'Blank or . macros save as 0' and 'pasted -5 saves as 0' issues stay parked for Isa, as they need a product ruling.
+- 2026-12-03 03:01 917: one screen per prompt after the loop rejected a prompt that covered two. Scan confirm first, since it is the photo path and the largest risk of over-limit saves.
+- 2026-12-03 03:01 917: recipe log and quick add move to the next rounds, one each, in the same way.
+- 2026-12-03 03:01 917: no git in the prompt at all, including read-only git commands, after the 916 slip.
