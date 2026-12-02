@@ -15200,3 +15200,7 @@
 - 2026-12-01 05:58 871: write path explicitly out of scope for this round; any change there is parked for a later round.
 - 2026-12-01 05:58 870 checkpoint accepted as green; Jev's ask was not followed (brief forbids ask, checkpoint is mechanical).
 - 2026-12-01 05:58 Go checkpoints from now on use -count=1 so no result comes from cache (from 870 report).
+- 2026-12-01 06:00 Chose the RecipesList follow-up over Jev's SavedMealsList pick because the loop rule says a flagged task gets one follow-up before the next task; the flag concerns 871's unrun checks.
+- 2026-12-01 06:00 SavedMealsList toast fix moves to the next round, as the 871 report recommends, if the follow-up is clean.
+- 2026-12-01 06:00 The follow-up is one closing check round, and the previous round was a fix, so the two-closing-checks rule is not broken.
+- 2026-12-01 06:00 Full Jest is still due at checkpoint 880 (Go with -count=1).
