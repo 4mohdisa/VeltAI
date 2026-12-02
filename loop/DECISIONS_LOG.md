@@ -15720,3 +15720,8 @@
 - 2026-12-03 05:04 Picked the gate check: the 987 report was flagged for tests not run, and the exit rule needs every gate green before 987 counts as a clean hunt round.
 - 2026-12-03 05:04 Deferred the delete-account hunt to round 989 so this round does not spend two rounds on closing checks.
 - 2026-12-03 05:04 Jev said ask 60%, but action ask is not allowed; chose run and kept the stop option for a real red gate that needs Isa.
+- 2026-12-03 05:05 988 follow-up was green (tsc 0, two leaving render suites 44 of 44), so 987 counts as a clean hunt round.
+- 2026-12-03 05:05 The exit rule says 10 rounds in a row. Rounds 980, 981, 985 and 986 changed code, so the contiguous clean streak restarts at 987 (now 1). Earlier notes counted non-contiguous rounds; that count is retired.
+- 2026-12-03 05:05 The loop flag on wording (rows must say built, not verified) is handled by a one-grep wording check inside round 989, not a separate round, to respect the closing-check limit.
+- 2026-12-03 05:05 Chose candidate 1 because it is the planned method 1 target in NOTES and touches a real account-switch risk. Jev ranked run highest; agreed.
+- 2026-12-03 05:05 Row 23 stays parked: no simulator or Maestro until row 23, per Isa's override 7.

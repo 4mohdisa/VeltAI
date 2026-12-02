@@ -18,6 +18,7 @@ import { useAppState } from '@/lib/auth/appState';
 import { api } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
+import { queueAccount } from '@/lib/offline/queue';
 
 /** The design's side padding on this screen. No token covers it. */
 const SIDE_PADDING = 24;
@@ -56,11 +57,17 @@ export default function DeleteAccountScreen() {
     if (sendingRef.current) return;
     sendingRef.current = true;
     setDeleting(true);
+    // The answer belongs to the account that asked. Its own sign-out (the deletion can end
+    // the session first) still finishes the flow; another account signed in by then is left alone.
+    const askedBy = queueAccount();
+    const anotherSignedIn = () => queueAccount() !== undefined && queueAccount() !== askedBy;
     try {
       await api.profile.delete();
+      if (anotherSignedIn()) return;
       showToast({ message: t('settings.deleteAccountDetails.deleted'), tone: 'success' });
       dispatch({ type: 'ACCOUNT_DELETED' });
     } catch {
+      if (anotherSignedIn()) return;
       // Never the server's text: it is written for logs, not for the user.
       showToast({ message: t('settings.deleteAccountDetails.failed'), tone: 'error' });
       sendingRef.current = false;
