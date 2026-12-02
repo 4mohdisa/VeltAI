@@ -15674,3 +15674,8 @@
 - 2026-12-03 04:51 The prompt now names the loop/phase4 branch and says to confirm it by reading .git/HEAD, as the rejection asked. It runs no git command, to keep the no-git rule.
 - 2026-12-03 04:51 Jev suggested ask at 50 percent. Kept run, because the brief never allows ask.
 - 2026-12-03 04:51 Exit streak stays at 7 of 10. A checkpoint round is not a hunt round and does not count.
+- 2026-12-03 04:52 979 checkpoint clean (tsc 0, Jest 464 suites and 4,308 tests). No count toward the exit streak.
+- 2026-12-03 04:52 980 uses method 1 on integrations.tsx, which the handover named as next. Method 1 is the one-method-per-round rule for the hunt.
+- 2026-12-03 04:52 The Connect double tap stays parked until Isa approves useSendOnce, so this round does not copy the ref guard.
+- 2026-12-03 04:52 Prompt sets one round scope and avoids shared helpers, so it needs no Isa OK.
+- 2026-12-03 04:52 Jev advisory: run 77 percent with confidence 0.66, which agrees with the plan.

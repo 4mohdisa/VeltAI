@@ -154,34 +154,41 @@ function Integrations({ session }: { session: number }) {
     }
   };
 
-  const onConnect = (p: OAuthProvider) =>
-    run(
+  const onConnect = (p: OAuthProvider) => {
+    // The return URL must use the scheme app.json actually registers. It was
+    // once hardcoded on both sides to a scheme app.json did NOT register, so
+    // a callback that escaped the auth session had nowhere to return to.
+    // APP_SCHEME reads app.json, so a rename cannot re-open that gap. The backend
+    // returns to .../success or .../error, so the page waits for either.
+    const returnTo = `${APP_SCHEME}://integrations/${p.key}/`;
+    const connectFailed = () =>
+      showToast({ message: t('profile.integrations.connectFailed', { name: p.name }), tone: 'error' });
+    return run(
       p,
       async () => {
         // The page links the account that asked, so it opens for no other.
         const { url } = await readInSession(p.connect(), () => true);
         pageOpen.current = true;
-        // The return URL must use the scheme app.json actually registers. It was
-        // once hardcoded on both sides to a scheme app.json did NOT register, so
-        // a callback that escaped the auth session had nowhere to return to.
-        // APP_SCHEME reads app.json, so a rename cannot re-open that gap.
         try {
-          return await WebBrowser.openAuthSessionAsync(url, `${APP_SCHEME}://integrations/${p.key}/success`);
+          return await WebBrowser.openAuthSessionAsync(url, returnTo);
         } finally {
           pageOpen.current = false;
         }
       },
       (result) => {
-        if (result.type === 'success') track('integration_connected', { provider: p.key });
+        if (result.type !== 'success') return;
+        if (result.url === `${returnTo}success`) track('integration_connected', { provider: p.key });
+        else connectFailed();
       },
       (e) => {
         if (e instanceof ApiError && e.status === 503) {
           showToast({ message: t('profile.integrations.unavailable', { name: p.name }), tone: 'info' });
         } else {
-          showToast({ message: t('profile.integrations.connectFailed', { name: p.name }), tone: 'error' });
+          connectFailed();
         }
       },
     );
+  };
 
   const onSync = (p: OAuthProvider) =>
     run(

@@ -8,6 +8,7 @@ import IntegrationsScreen from '@/app/profile/integrations';
 import { Skeleton } from '@/components/display/LoadingSkeleton';
 import { useToastStore } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
+import { APP_SCHEME } from '@/lib/appVersion';
 import en from '@/lib/i18n/locales/en.json';
 import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { setItem } from '@/lib/storage/secureStore';
@@ -51,6 +52,7 @@ const copy = en.profile.integrations;
 const CONNECT = copy.connect.replace('{{name}}', 'Strava');
 const CONNECTED = [{ provider: 'strava', connected: true, last_sync_at: null }];
 const NONE: typeof CONNECTED = [];
+const RETURN_TO = `${APP_SCHEME}://integrations/strava/`;
 const browser = jest.mocked(WebBrowser.openAuthSessionAsync);
 const closePage = jest.mocked(WebBrowser.dismissAuthSession);
 
@@ -221,7 +223,7 @@ describe.each(LEAVING)('%s', (_label, leave) => {
     const listOfB = hold(mockList);
     await settleAfter(leave);
     expect(closePage).toHaveBeenCalledTimes(1);
-    await settleAfter(() => page.answer({ type: 'success' }));
+    await settleAfter(() => page.answer({ type: 'success', url: `${RETURN_TO}success` }));
     expect(track).not.toHaveBeenCalled();
     expect(mockList).toHaveBeenCalledTimes(2);
     await expectOnlyB(tree, listOfB);
@@ -316,16 +318,20 @@ describe('in the same account', () => {
   });
 
   test.each([
-    ['success', 1],
-    ['cancel', 0],
-  ])('a connect that ends in %s is counted %i times, and the list read again', async (type, events) => {
+    { end: 'success', page: { type: 'success', url: `${RETURN_TO}success` }, events: 1, failed: false },
+    { end: 'error', page: { type: 'success', url: `${RETURN_TO}error` }, events: 0, failed: true },
+    { end: 'cancel', page: { type: 'cancel' }, events: 0, failed: false },
+  ])('a connect that ends in $end is counted $events times, and the list read again', async ({ page, events, failed }) => {
     mockList.mockResolvedValue(NONE);
     mockConnect.mockResolvedValue({ url: 'https://strava.test/a' });
-    browser.mockResolvedValueOnce({ type } as never);
+    browser.mockResolvedValueOnce(page as never);
     const tree = await render();
     await press(tree, CONNECT);
-    expect(browser.mock.calls[0][0]).toBe('https://strava.test/a');
+    expect(browser.mock.calls[0]).toEqual(['https://strava.test/a', RETURN_TO]);
     expect(track).toHaveBeenCalledTimes(events);
+    expect(toast()).toEqual(
+      failed ? expect.objectContaining({ message: copy.connectFailed.replace('{{name}}', 'Strava'), tone: 'error' }) : null,
+    );
     expect(mockList).toHaveBeenCalledTimes(2);
     expectB(tree);
     await settleAfter(() => setQueueAccount('user-b'));
