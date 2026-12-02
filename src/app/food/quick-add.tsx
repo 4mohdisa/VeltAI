@@ -35,6 +35,7 @@ import { selectedFoodDate } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 
 /** The design's figure: 250 kcal to start, ±50 on the discs, four add-on presets. */
 const DEFAULT_KCAL = 250;
@@ -59,9 +60,14 @@ export default function QuickAddScreen() {
 
   const add = async () => {
     if (submitting) return;
-    setSubmitting(true);
     const name = 'Quick add';
     const item = { name, quantityG: 0, calories: kcal, protein: 0, carbs: 0, fat: 0 };
+    // The presets and + have no ceiling; the server would refuse it, or offline it would show until then.
+    if (overEntryLimit(item)) {
+      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
+    setSubmitting(true);
     const savedMessage = t('foodLog.addedToMeal', {
       energy: formatCalories(kcal),
       slot: mealSlotName(t, mealType).toLowerCase(),

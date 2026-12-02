@@ -15414,3 +15414,7 @@
 - 2026-12-03 03:04 Quick add is held for round 919 so only one screen changes per round.
 - 2026-12-03 03:04 Prompt uses 5 numbered steps and one screen (recipe log), per the loop limits.
 - 2026-12-03 03:04 Notes trimmed under 600 words; closed items removed; open items kept with their owner.
+- 2026-12-03 03:06 918: recipe log limit is enforced in the app only; the server does not check recipe logs. Logged as an Isa ruling with the proposed fix (ValidateItemValues per scaled row in LogRecipe).
+- 2026-12-03 03:06 919: chose quick add limit check, the next step in the open limit-check list. Jev run signal (97%) agrees.
+- 2026-12-03 03:06 Recipe log whole-recipe check accepted as is (no per-row data in the recipe list); a huge recipe under the row limits is still refused above 20,000 kcal or 2,000 g.
+- 2026-12-03 03:06 Spotted issues stay parked: blank or '.' macros, pasted -5, 1,234 parsing, onboarding comma decimal, Done label, fibre 0 g, ask Lume 402/403.
