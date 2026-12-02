@@ -1,11 +1,14 @@
 # Lume Loop Notes: Phase 4 (round 1028, STOPPED)
-Goal met: every row BUILT, soak exit met at 1021. Branch loop/phase4 only. Never push, merge or switch. Owner steps are in OWNER_CHECKS_phase4.md.
+Goal met: every row BUILT, soak exit met at round 1021. Branch loop/phase4 only. Never push, merge or switch. Owner steps are in OWNER_CHECKS_phase4.md.
 
-## NEXT
-Nothing for the loop. Isa's order: (1) URGENT: the Gemini scan model shuts 1 Dec 2026. Run one live scan and rotate LUME_TEST_GEMINI_API_KEY. (2) Run npm run verify once. The last two tests were added after the 1021 gate. (3) Maestro install and E2E account (+clerk_test address). (4) Apple, RevenueCat and hosted steps.
+## NEXT (Isa)
+1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan and rotate LUME_TEST_GEMINI_API_KEY.
+2. Run npm run verify once. The last two tests were added after the 1021 gate.
+3. Install Maestro and set a +clerk_test E2E_EMAIL (sign in is an email code).
+4. Apple, RevenueCat and hosted steps (OWNER_CHECKS_phase4.md).
 
 ## State
-All rows BUILT. EXACT not reached: simulator flows need Maestro. Row 31 BUILT at 1021, Row 9 at 1024, Row 23 at 1024 (owner check pending).
+All rows BUILT. EXACT not reached: simulator flows need Maestro.
 Owner check pending: 20, 23, 26, 27, 32.
 Gates at 1021: tsc 0 errors. Jest 478 suites, 4,377 tests pass. Go race 49 ok, 2,036 TestPG ran, 0 skipped.
 
@@ -17,7 +20,7 @@ Gates at 1021: tsc 0 errors. Jest 478 suites, 4,377 tests pass. Go race 49 ok, 2
 - Launch: Expo SDK 57; Clerk peers and pin; nested react-native-screens 4.30.1; npm 35 findings.
 - Server limits: recipe log, saved foods and edits, saved meal create and log. Schema: fibre nullable.
 - Shared helpers (need OK): useSendOnce, number parser, date helpers, account switch hook, list hook, relativeTime vs ago, queue keys, screen parsers.
-- Product: custom targets, goal mode, macro split, units persistence, typed 0 macros, pasted -5, 1,234 reads as 1.234, energy card failed read looks empty, unsaved food delete during an in-flight save after a switch (queue or drop?).
+- Product: custom targets, goal mode, macro split, units persistence, typed 0 macros, pasted -5, 1,234 reads as 1.234, energy card failed read looks empty, unsaved food delete during an in-flight save after a switch.
 - Copy (es and fr off limits): consent, win back, leaving and usage sentence, paywall terms, retention, legal, FAQ, Summary gym error, withdrawal notice, syncTimeUnknown.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; pins expo 56.0.24, expo-router 56.2.22; unsent food names in Keychain after sign out; same-day notifications after late permission grant.
 - Apple, RevenueCat, tooling: Retention access, sandbox, product IDs, push and HealthKit device steps, age rating, demo account, URLs, CI, E2E account, Maestro install.

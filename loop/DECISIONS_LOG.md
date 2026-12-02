@@ -15918,3 +15918,6 @@
 - 2026-12-03 09:37 The post-1021 changes (Maestro guard test, leaving double-tap test) are not covered by a full gate run. Isa runs npm run verify once. This is listed first in NEXT, not run by the loop, because no further loop rounds are planned.
 - 2026-12-03 09:37 Kept the Gemini model deadline (1 Dec 2026) at the top of NEXT. It is the only item with a date that can break the app.
 - 2026-12-03 09:37 Kept all Blocked on Isa items unchanged. None were approved or decided in this round.
+- 2026-12-03 10:13 Stopped at round 1028 with no new task: the goal condition is met, and the only open items need Isa or a dashboard step.
+- 2026-12-03 10:13 Kept the Blocked on Isa and Parked lists as they are, so Isa sees every open question in one place.
+- 2026-12-03 10:13 Flagged the 1 Dec 2026 Gemini deadline as the first item for Isa because it breaks photo scan on that date.
