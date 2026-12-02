@@ -67,7 +67,13 @@ function Preferences() {
     setDraft(field === 'dietary' ? food.data.dietary : food.data.cuisines);
     setEditing(field);
   };
+  // `saving` shows on the next render only, so a second tap in the same frame would send
+  // the save again and show a second toast. The screen is keyed by session, so a save
+  // left over from the last session never holds up this one.
+  const sending = useRef(false);
   const save = async () => {
+    if (sending.current) return;
+    sending.current = true;
     const sheet = opened.current;
     setSaving(true);
     try {
@@ -80,6 +86,7 @@ function Preferences() {
     } catch {
       showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
     } finally {
+      sending.current = false;
       setSaving(false);
     }
   };

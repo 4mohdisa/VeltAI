@@ -15755,3 +15755,7 @@
 - 2026-12-03 05:13 Chose the account details Save double tap as round 997. It is a concrete, small bug on a user-facing screen. It sits in the spotted list and needs no shared hook, so it stays inside the Isa OK rule.
 - 2026-12-03 05:13 Export double tap stays in the spotted list for row 23, since it needs a simulator check.
 - 2026-12-03 05:13 Kept the blocked list unchanged. Nothing new needs Isa.
+- 2026-12-03 05:14 Round 997 found a bug (account Save double tap sent twice and showed two toasts). Fixed with a session keyed ref. Round 997 does not count as clean, so the exit streak restarts at 0.
+- 2026-12-03 05:14 Chose candidate 1 because the latest report's NEXT names it and it is the next hunt method. Jev's ask and stop advice is not followed: the loop never asks, and the task is small.
+- 2026-12-03 05:14 The Preferences hunt stays inside one file with a local guard. The shared useSendOnce hook still needs Isa's OK, so it is not used.
+- 2026-12-03 05:14 Row 31 stays PARTIAL. Its exit rule is still 10 contiguous clean hunt rounds.
