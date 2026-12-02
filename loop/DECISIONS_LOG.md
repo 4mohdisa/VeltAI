@@ -15692,3 +15692,12 @@
 - 2026-12-03 04:56 Cut the prompt to 5 numbered steps because the loop rejected the 8 step prompt.
 - 2026-12-03 04:56 Simulator and Maestro use allowed in row 31 (soak), so method 3 may run them.
 - 2026-12-03 04:56 Shared hook and account switch changes stay parked until Isa's OK.
+- 2026-12-03 04:58 983 counted as a clean hunt round: the walk found no bug, and the only change was a new render test. Exit streak is now 8 of 10.
+- 2026-12-03 04:58 Removed the Strava and WHOOP page-close item from Parked: the latest report confirms it was fixed in round 974 and is covered by tests.
+- 2026-12-03 04:58 Declined the request to run Maestro now: the simulator and Maestro are for row 23 only. The Integrations walk stays a render test and will be added as a Maestro flow in row 23.
+- 2026-12-03 04:58 Chose goals.tsx over account.tsx and privacy.tsx: the goals plan save after an account switch is an open, unchecked risk. The other two need the shared useSendOnce hook, which Isa has not approved.
+- 2026-12-03 04:58 Method 1 this round (reading code), so no closing checks (grep, lint, trace) on the same task in a row.
+- 2026-12-03 04:59 The loop rejected the previous prompt for six numbered steps, so this prompt uses five steps, which is the limit the loop enforces (the brief says eight, but the loop rejects anything over five).
+- 2026-12-03 04:59 Picked the NOTES NEXT item (goals plan save after account switch) because it is the only open bug trace listed for this round.
+- 2026-12-03 04:59 No simulator or Maestro this round: they are for row 23 and the soak exit only, and Maestro is not installed.
+- 2026-12-03 04:59 Shared hooks (useSendOnce, account switch hook) stay parked until Isa approves them, so any fix uses the existing session pattern.
