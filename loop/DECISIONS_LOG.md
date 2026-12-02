@@ -15874,3 +15874,7 @@
 - 2026-12-03 05:46 Dropped energy.ts from the hunt targets, as the Claude Code report asked (checked in 1010, 1014 and 1019, all clean).
 - 2026-12-03 05:46 Kept the 10-round exit plan: 1020 clean would give 10 contiguous clean rounds only if the counting rule holds, so 1021 is a full checkpoint before row 31 is marked BUILT.
 - 2026-12-03 05:46 Chose deleteFoodItem over swapSavedId because it touches the account-switch write guard, the bug class that has produced most fixes.
+- 2026-12-03 05:48 Round 1020 counted as clean: no new code bug was found, and the dropped 503 write follows the documented queue rule (queue.ts:211). The open question goes to Isa under Blocked, so the streak is 10 of 10 pending the 1021 checkpoint.
+- 2026-12-03 05:48 Jev put 85% on ask. Not used: the brief forbids ask, and the only open question is already parked on Blocked on Isa with its exact code reference, so asking again adds nothing. Run chosen because the flagged task has been closed with a clear report, and the planned checkpoint is the next step.
+- 2026-12-03 05:48 Flagged 1020 task got its one follow-up through the report's own check (case c explained and parked). It is not spent again on the same deleteFoodItem hunt.
+- 2026-12-03 05:48 The dropped-write rule stays as designed. Changing mayQueue would be a product decision for Isa, so no source change.
