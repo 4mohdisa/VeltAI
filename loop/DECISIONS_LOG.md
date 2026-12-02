@@ -15269,3 +15269,8 @@
 - 2026-12-03 02:18 Unparked the SavedMealsList double send as a bug fix, not a product change: a sending guard is the same pattern already applied in Ask Lume (882) and RecipesList (886), low risk, and the earlier park note asked for Isa's go-ahead that a double-tap guard does not need.
 - 2026-12-03 02:18 Chose the guard over the Ask Lume 402 and 403 paths because those need new state, which the notes mark as parked.
 - 2026-12-03 02:18 Full Jest checkpoint stays for later; the last full run was at 885 and this round is a targeted fix.
+- 2026-12-03 02:19 Round 887 SavedMealsList double send fixed per-meal (sending ref of meal ids), not a single flag, because two meals can log at once; reason: existing test requires separate spinners. Streak reset to 0 of 10.
+- 2026-12-03 02:19 Round 888 picks the read-code hunt on the spotted My Meals bug: it is a real, unfixed bug with a small scope, and it fits the hunt method rotation.
+- 2026-12-03 02:19 Ask Lume 402 and 403, act warnings and typed-number bugs stay parked: they need new state or Isa's parser ruling.
+- 2026-12-03 02:19 Shared number parser and account switch hook stay on Blocked on Isa; not touched.
+- 2026-12-03 02:19 Jev signals treated as advisory only. Kept run over ask because the loop never asks Isa.
