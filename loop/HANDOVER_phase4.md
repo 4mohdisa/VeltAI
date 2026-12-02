@@ -1,50 +1,39 @@
-LUME HANDOVER: loop/phase4, after round 1009
+LUME HANDOVER: loop/phase4, after round 1023 (row 9 closing check)
 
-Rules: work only on loop/phase4. Confirm the branch by reading .git/HEAD, and run no git commands. Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Run Jest with --ci, never -u. English only: never touch es or fr. Tests go under src/__tests__, never under src/app. No simulator or Maestro until row 23. Never use port 8081. For timeouts use perl -e 'alarm N; exec @ARGV'. Don't edit NOTES_phase4.md or PHASE4_ROWS.md unless asked; the loop updates them.
+Rules: work only on loop/phase4. Confirm the branch by reading .git/HEAD, and run no git commands. Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Run Jest with --ci, never -u. English only: never touch es or fr. Tests go under src/__tests__, never under src/app. Never use port 8081. For timeouts use perl -e 'alarm N; exec @ARGV'. Edit NOTES_phase4.md or PHASE4_ROWS.md only when asked.
 
-Rows: none changed status. Row 31 (bug hunt) is PARTIAL; exit needs 10 clean rounds in a row. Row 32 is BUILT, owner check pending.
+Rows: row 9 (cancel and retention) is now BUILT. Row 31 (bug hunt) is still PARTIAL; rounds 1010 to 1020 found no code bug, which makes 10 if Isa counts 1020 as clean. Row 23 step 1 is written but not run. Row 32 is BUILT, owner check pending.
 
-Last checkpoint (1006): tsc 0 errors; 476 suites and 4,356 tests passing.
+Last checkpoint (1021): tsc 0 errors, Jest 478 suites and 4,377 tests, go test -race 49 packages ok, 2,036 TestPG run on lume_test_local. Since then: a Maestro guard test (40) and a leaving double-tap test (2).
 
-Clean rounds: 993, 995, 996, 1000, 1004, 1009.
-
-Fixed rounds, each with a new render test:
-- Same-frame double tap sent twice or showed two toasts:
-  - 997 src/app/profile/account.tsx
-  - 998 preferences.tsx
-  - 999 feedback.tsx (it also went back two screens)
-  - 1001 src/components/feedback/FeatureRatingForm.tsx
-  - 1003 FeatureFeedbackChip.tsx
-  - 1005 src/app/profile/integrations.tsx (per-provider Set ref in run(); covers Connect, Sync and Disconnect)
-- 1008 delete-account.tsx: the spinner stuck after another account signed in. Fixed with an in-render reset on a new signed-in account, plus a guard that holds the account being deleted (null means idle).
-
-Tests added under src/__tests__: data/*SessionSwitch.test.ts and render/*DoubleTap.render.test.tsx. deleteAccountSwitch and feedbackAccountSwitch were extended.
+Built this session:
+- src/app/profile/leaving.tsx: Send reason posted twice on a same-frame double tap. Fixed with sendingRef; pinned in src/__tests__/render/leaving.retention.render.test.tsx.
+- Ten Row 23 flows in .maestro/, plus shared/sign_in.yaml and shared/email_code.yaml. src/__tests__/maestro/maestroFlows.test.ts checks the ten exist and that every .maestro yaml uses only local hosts and example.test emails.
+- row27_soak.yaml now taps "Email" (the input's accessibility label). OWNER_CHECKS_phase4.md has one "Maestro install" entry.
+- Session-switch tests: energyAccountSwitch.render, gymSchedule.revalidate, data/savePlanSessionSwitch, data/saveFoodPreferencesSessionSwitch, data/editFoodItemSessionSwitch (success and 409), data/deleteFoodItemSwitch.
 
 Decisions:
-- A double tap is a bug only if it writes twice or shows a second toast or sheet.
-- Screens keyed by session use a true/false ref; account.tsx (not keyed) stores the session number.
-- Integrations' Connect double tap was fixed locally, not with useSendOnce. Drop it if Isa disagrees.
-- The delete guard compares accounts, not sessions.
+- Extend the existing test file that has the harness rather than copy it into a new one.
+- Same-frame double taps get local refs, not useSendOnce.
+- After a direct account switch, a retryable failed write is dropped (keepWrite and mayQueue in src/lib/offline/queue.ts). This is the queue's documented design; it was pinned, not changed.
 
 Gotchas:
-- phase14Regression pins delete-account: the failure branch must contain setDeleting(false) and no ACCOUNT_DELETED.
-- In delete-account, undefined is a real account value (signed out), so idle is null.
+- Sign-in is an email code, not a password. Flows type E2E_PASSWORD as the code, which works only with a Clerk development +clerk_test address. row27_soak's header still says E2E_PASSWORD is unused.
+- Late-answer guards are often layered: removing one guard rarely makes a test fail.
 - Answer every held request, or Jest waits 15 s.
-- Call promise-returning press handlers without awaiting.
-- Notes may change mid-round, so re-read before editing.
 
 Needs Isa:
-- useSendOnce (now about a dozen local guards).
-- The macro split (client and backend derive.go together).
-- What goals.source should mean.
-- Typed-number parsing.
-- Expo SDK 57, npm audit, es and fr text.
+- Install Maestro and set a +clerk_test E2E_EMAIL.
+- delete_account.yaml needs a throwaway account. new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
+- Should A's dropped writes (delete, edit, unsave) be kept for A?
+- Leaving copy and usage sentence.
+- Older questions: useSendOnce, storeInSession refactor, macro split, goals.source, typed-number parsing, Expo SDK 57, npm audit, es and fr text, energy error versus empty state.
 
 Spotted, not fixed:
-- Notes not yet updated for rounds 1003 to 1009. Round 1008 closes the "delete screen not keyed by session" item, and 1005 closes "Connect opens two sign-in pages".
+- The hard-coded "you@example.com" placeholder in src/app/onboarding/signup.tsx isn't translated.
+- swapSavedId copies the whole savedFoods list even when nothing matches.
 - Six notification tests sit under src/lib/notifications.
-- Two separate useApi hooks (gymSchedule.ts and energy.ts).
-- Support mailto double tap may open two Mail drafts (check in row 23).
-- Hermes date parsing; half-down rounding; Strava and WHOOP error reason.
+- There are two separate useApi hooks (gymSchedule.ts and energy.ts).
+- Notes are not updated for rounds 1003 to 1023.
 
-Next: hunt src/lib/data/energy.ts's own useApi (line 17) for a late answer after an account switch and for a stuck spinner.
+Next: once Maestro is installed, run .maestro/log_meal.yaml on the iPhone 17 Pro (iOS 26.5) simulator and fix any selector that doesn't match. Then add a leaving flow for row 9.
