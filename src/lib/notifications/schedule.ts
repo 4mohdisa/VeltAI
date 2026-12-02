@@ -104,7 +104,8 @@ const addDays = (date: LocalDate, days: number): LocalDate => {
   return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
 };
 
-type Candidate = Omit<ScheduledNotification, 'fireAt'> & { date: LocalDate; min: LocalMinutes };
+/** `at` is the instant once resolved, and goes when quiet hours move the candidate. */
+type Candidate = Omit<ScheduledNotification, 'fireAt'> & { date: LocalDate; min: LocalMinutes; at?: Date };
 
 function candidatesFor(date: LocalDate, settings: NotificationSettings, logs: MealLogTimes): Candidate[] {
   const weekday = new Date(Date.UTC(date.y, date.m - 1, date.d)).getUTCDay();
@@ -125,8 +126,9 @@ function candidatesFor(date: LocalDate, settings: NotificationSettings, logs: Me
 /** The candidate at the wall clock time it fires: a time skipped by spring forward moves past
  *  the gap first, so quiet hours judge the minute it really fires at. */
 function firing(c: Candidate, timeZone: string): Candidate {
-  const w = wallClock(zonedInstant(c.date, c.min, timeZone).getTime(), timeZone);
-  return { ...c, date: { y: w.y, m: w.m, d: w.d }, min: w.min };
+  const at = zonedInstant(c.date, c.min, timeZone);
+  const w = wallClock(at.getTime(), timeZone);
+  return { ...c, date: { y: w.y, m: w.m, d: w.d }, min: w.min, at };
 }
 
 /** Move a candidate out of quiet hours, or drop it (null) when its category says so. */
@@ -135,7 +137,7 @@ function applyQuietHours(c: Candidate, q: QuietHours | null): Candidate | null {
   if (QUIET_POLICY[c.category] === 'drop') return null;
   // Past midnight in a wrapping window, the end falls on the next day.
   const nextDay = q.start > q.end && c.min >= q.start;
-  return { ...c, date: nextDay ? addDays(c.date, 1) : c.date, min: q.end };
+  return { ...c, date: nextDay ? addDays(c.date, 1) : c.date, min: q.end, at: undefined };
 }
 
 export function scheduleNotifications(
@@ -150,7 +152,7 @@ export function scheduleNotifications(
     .flatMap((date) => candidatesFor(date, settings, logs))
     .map((c) => applyQuietHours(firing(c, timeZone), settings.quietHours))
     .filter((c): c is Candidate => c !== null)
-    .map(({ date, min, ...n }) => ({ ...n, fireAt: zonedInstant(date, min, timeZone) }))
+    .map(({ date, min, at, ...n }) => ({ ...n, fireAt: at ?? zonedInstant(date, min, timeZone) }))
     .filter((n) => n.fireAt.getTime() > now.getTime())
     .sort((a, b) => a.fireAt.getTime() - b.fireAt.getTime());
 }

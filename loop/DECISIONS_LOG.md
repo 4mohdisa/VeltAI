@@ -15646,3 +15646,7 @@
 - 2026-12-03 04:40 Chose the named regression test as a one-round follow-up to 971 (allowed once per flagged task), then method 4 next, as the notes say.
 - 2026-12-03 04:40 The new test must not change source; a failure is recorded and parked, not fixed, because this round is a closing check.
 - 2026-12-03 04:40 The 02:30 to 03:00 spring-forward behaviour is documented in the file comment, so it is pinned as is and not changed.
+- 2026-12-03 04:41 Chose method 4 on the notification files: it is the next step in the notes and the latest report's NEXT, and it is a review with no shared module change.
+- 2026-12-03 04:41 Shared date helpers stay out of scope: shared helpers need Isa's OK, so the round records a proposal only.
+- 2026-12-03 04:41 Round 973 does not count toward the exit streak: it is a review round, not a clean hunt round.
+- 2026-12-03 04:41 Jev's 18% ask signal is advisory and ignored: the brief forbids questions, so the loop parks the shared helper decision instead.
