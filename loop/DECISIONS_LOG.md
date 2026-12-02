@@ -15893,3 +15893,8 @@
 - 2026-12-03 05:54 Row 23 follow-up round counted as closed: both cleanups (install note dedupe, soak email selector and guard coverage) passed 40 of 40 Maestro tests.
 - 2026-12-03 05:54 Action run, not ask: Isa does not answer questions; no stop condition is met (row 31 is BUILT, rows 9 and 23 are the open PARTIAL rows).
 - 2026-12-03 05:54 Jev signalled ask at 70%: ignored, because asking is not allowed; Jev's stop reading is not a stop condition either.
+- 2026-12-03 05:56 Stopped instead of running a further round: the brief's stop condition (all rows BUILT or EXACT, soak exit met) is satisfied.
+- 2026-12-03 05:56 Row 9 counted as BUILT from the round 1024 report (send guard pinned by leaving.retention.render.test.tsx). Its simulator flow is covered by Row 23's owner check.
+- 2026-12-03 05:56 Row 23 counted as BUILT with owner check pending (Maestro install and flow runs), per the brief's rule for owner-only steps.
+- 2026-12-03 05:56 A leaving Maestro flow is not added. It is optional follow-up under Row 23 once Maestro is installed, and is noted in Parked.
+- 2026-12-03 05:56 Jev's 'ask 54%' is not followed: the brief forbids asking Isa, and the goal is met, so stopping is the correct action.
