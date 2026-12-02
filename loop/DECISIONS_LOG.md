@@ -15367,3 +15367,7 @@
 - 2026-12-03 02:45 Prompt rewritten to 5 numbered steps to meet the loop's limit; the 8 step version was rejected.
 - 2026-12-03 02:45 Checkpoint stays at 907 so 905 and 906 are not both closing checks.
 - 2026-12-03 02:45 No shared helpers or parser, because those need Isa's OK.
+- 2026-12-03 02:49 907 is the planned checkpoint: the act() fixes (905) and BottomSheet fix (906) have never had a full run, so it goes first.
+- 2026-12-03 02:49 Jev's second opinion (run) agrees. No change.
+- 2026-12-03 02:49 Prompt limited to 5 steps, no simulator, no git, no es or fr edits, per the loop limits.
+- 2026-12-03 02:49 Ask Lume 402/403 stays parked: it needs a new screen state, which is too big for a checkpoint round.
