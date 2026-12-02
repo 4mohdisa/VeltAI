@@ -30,14 +30,13 @@ export type NumberEntryBarProps = {
 
 // The native keyboard feeds the whole string: a decimal comma (es/fr keyboards)
 // reads as a point, strip what the mode disallows, keep a single decimal group,
-// drop leading zeros, cap the length.
-function sanitise(raw: string, mode: NumberEntryMode, maxLength: number): string {
+// drop leading zeros.
+function sanitise(raw: string, mode: NumberEntryMode): string {
   return raw
     .replace(/,/g, mode === 'decimal' ? '.' : '')
     .replace(mode === 'decimal' ? /[^0-9.]/g : /[^0-9]/g, '')
     .replace(/^(\d*\.\d*).*$/, '$1')
-    .replace(/^0+(?=\d)/, '')
-    .slice(0, maxLength);
+    .replace(/^0+(?=\d)/, '');
 }
 
 export function NumberEntryBar({
@@ -49,6 +48,8 @@ export function NumberEntryBar({
   maxLength = 6,
 }: NumberEntryBarProps) {
   const insets = useSafeAreaInsets();
+  // A point with no digit is no number yet, so it cannot be done; empty is the design's 0.
+  const isUnfinished = value !== '' && !/\d/.test(value);
 
   return (
     <View
@@ -78,7 +79,10 @@ export function NumberEntryBar({
           inputMode={mode}
           value={value}
           onChangeText={(raw) => {
-            const next = sanitise(raw, mode, maxLength);
+            // No field takes a negative, and a key past the cap is refused, not cut later:
+            // a refused change is never passed on, so the input shows `value` again.
+            const next = sanitise(raw, mode);
+            if (raw.includes('-') || next.length > maxLength) return;
             onChange(next, parseFloat(next || '0') || 0);
           }}
           placeholder="0"
@@ -95,6 +99,7 @@ export function NumberEntryBar({
       </View>
       <Pressable
         onPress={onDone}
+        disabled={isUnfinished}
         minTapTarget={false}
         hitSlop={8}
         style={{

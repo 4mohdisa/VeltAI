@@ -15312,3 +15312,8 @@
 - 2026-12-03 02:30 Jev's ask at 75% is advisory only. Isa said never ask, so I ran the task instead.
 - 2026-12-03 02:30 Ask Lume 402/403 stays parked. It needs a new screen state, which may count as a UI change needing Isa's OK.
 - 2026-12-03 02:30 Round 895 was a bug fix (Preferences rebuild on account switch), so the clean hunt streak stays at 0 of 10.
+- 2026-12-03 02:31 Round 896 stray comment fix is done and removed from NEXT, since the report shows it was fixed and tsc and tests were green.
+- 2026-12-03 02:31 Chose NumberEntryBar over the servings sheet and act warnings: it is a real data entry bug on a core path and the fix stays inside one file, so no shared helper approval is needed.
+- 2026-12-03 02:31 Ask Lume 402 and 403 stay parked: they need a new screen state Isa has not approved.
+- 2026-12-03 02:31 Round 896 counted as a fix, so the clean hunt streak stays at 0 of 10.
+- 2026-12-03 02:31 Jev ranked the stray comment first earlier; that was already done, so the advisory pick moved to the next open bug. Jev's risk reading (1.1 of 2) is noted, with no stop needed.
