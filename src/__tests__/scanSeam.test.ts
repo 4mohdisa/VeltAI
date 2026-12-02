@@ -451,6 +451,26 @@ describe('updateFoodLogStatus', () => {
     expect(pick(row)).toEqual(want);
   });
 
+  // A 'ready' poll answer the row cannot show is a failed scan: the failed card with
+  // Retry, no undefined name or figure in the row, and no second poller.
+  test.each<[string, Record<string, unknown>]>([
+    ['food_name missing', { food_name: undefined }],
+    ['food_name not text', { food_name: 42 }],
+    ['calories as text', { calories: '250' }],
+    ['calories NaN', { calories: Number.NaN }],
+    ['a macro missing', { protein: undefined }],
+    ['quantity as text', { quantity: '150' }],
+  ])('ready with %s shows the failed card', async (_label, broken) => {
+    pipelineMock.mockResolvedValue({ log_id: 'log-1', scan_session_id: 'sess-1', status: 'analyzing' });
+    const pre = idsNow();
+    startPhotoScan('IMG');
+    await flush();
+    const onReady = pollerMock.mock.calls[0][1] as (log: FoodLog) => void;
+    onReady(makeLog(broken as Partial<FoodLog>));
+    expect(newSince(pre)[0]).toMatchObject({ name: 'Scan failed', status: 'failed', calories: 0, protein: 0 });
+    expect(pollerMock).toHaveBeenCalledTimes(1);
+  });
+
   test('failed keeps the row and surfaces the failed card', () => {
     const id = pendingRow();
     updateFoodLogStatus(id, 'failed');

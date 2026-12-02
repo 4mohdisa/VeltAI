@@ -136,8 +136,18 @@ const toItem = (d: DetectedItem) => ({
 
 const pendingPlaceholder = { name: 'Analyzing…', quantityG: 0, calories: 0, protein: 0, carbs: 0, fat: 0 };
 
+const isFilledText = (v: unknown) => isText(v) && v !== '';
 // A start answer with no row to poll would show 'Analyzing…' until the poller's deadline.
-const isPipelineStart = withFields({ log_id: (v) => isText(v) && v !== '' });
+const isPipelineStart = withFields({ log_id: isFilledText });
+// What the review row reads of a 'ready' log; anything else would put undefined in it.
+const isReadyLog = withFields({
+  food_name: isFilledText,
+  quantity: (v) => v == null || Number.isFinite(v),
+  calories: Number.isFinite,
+  protein: Number.isFinite,
+  carbs: Number.isFinite,
+  fat: Number.isFinite,
+});
 
 /** Wait for the pipeline to take a scan, then poll its server row. A row removed
  *  before that answer is not polled: deleteFoodItem deletes it on the server. */
@@ -262,7 +272,7 @@ export function updateFoodLogStatus(
 ): void {
   const store = useFoodStore.getState();
   const entry = scanEntryOf(localId);
-  if (status === 'ready' && log) {
+  if (status === 'ready' && log && isReadyLog(log)) {
     // Every scan that reaches a usable estimate, whatever the entry point. The
     // pair (scan_started, scan_completed) is what makes success rate answerable
     // — before this, a scan that died in the poller emitted nothing at all.
@@ -314,7 +324,7 @@ export function updateFoodLogStatus(
     });
     return;
   }
-  // 'failed' (or 'ready' with no payload): surface the failed card, keep the row.
+  // 'failed' (or 'ready' with no usable payload): surface the failed card, keep the row.
   // The reason is a fixed tag, never a server message — an error string can
   // carry a food name or an id, and nothing free-text may enter an event.
   track('scan_failed', { entry, reason: status === 'ready' ? 'empty_result' : reason });

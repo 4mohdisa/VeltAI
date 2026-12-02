@@ -15488,3 +15488,11 @@
 - 2026-12-03 03:38 Recorded bug 11 and the ready-poll gap in notes; no shared helper introduced.
 - 2026-12-03 03:38 Set the step limit to 8 numbered steps and up to 3 screens per prompt, per Isa's 26 Nov override, replacing the old 5 step line in notes.
 - 2026-12-03 03:38 Jev advisory: its 81% for run agrees with the choice; no override.
+- 2026-12-03 03:39 Chose the poll answer fix (candidate 1) over the planned hunt round 937: it is a concrete, reported bug from the 936 report and it sits directly next to the fix just made.
+- 2026-12-03 03:39 Hunt round moves to 938. It is not a closing check, so the two-rounds-in-a-row closing-check rule is not broken.
+- 2026-12-03 03:39 Bug 11 (scan start with no log_id) is closed by round 936 and removed from the open list.
+- 2026-12-03 03:39 Full Jest suite deferred to the next checkpoint round; this round runs only tsc, eslint on changed files and the changed test file.
+- 2026-12-03 03:39 Blocked-on-Isa items unchanged. None of them is needed for this task.
+- 2026-12-03 03:39 Loop rejected the last prompt for 8 numbered steps (max 5). Prompts now use at most 5 steps, overriding Isa's 8 step limit for this loop.
+- 2026-12-03 03:39 937 stays the pick: a reported bug that fills the review row with undefined. Jev ranked a hunt round first at 95%, but the concrete bug takes priority.
+- 2026-12-03 03:39 Poll fix reuses the start-answer helpers and the failed path, so no new failure path is added.
