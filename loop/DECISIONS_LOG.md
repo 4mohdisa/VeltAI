@@ -15914,3 +15914,7 @@
 - 2026-12-03 09:00 Stopped at round 1028 because the goal is met, following the notes' NEXT section (nothing for the loop).
 - 2026-12-03 09:00 Kept Row 31 as BUILT. The handover text still says PARTIAL, but the later notes at round 1027 record BUILT, and the notes take precedence.
 - 2026-12-03 09:00 Did not run another round for npm run verify. Isa or the next session should run it, since the last two tests were added after the 1021 gate.
+- 2026-12-03 09:37 Stopped at round 1028 as the notes already record. The goal was met at 1021 and no new work is left for the loop.
+- 2026-12-03 09:37 The post-1021 changes (Maestro guard test, leaving double-tap test) are not covered by a full gate run. Isa runs npm run verify once. This is listed first in NEXT, not run by the loop, because no further loop rounds are planned.
+- 2026-12-03 09:37 Kept the Gemini model deadline (1 Dec 2026) at the top of NEXT. It is the only item with a date that can break the app.
+- 2026-12-03 09:37 Kept all Blocked on Isa items unchanged. None were approved or decided in this round.
