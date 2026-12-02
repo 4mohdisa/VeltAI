@@ -2,6 +2,7 @@
 // answered after another account signed in. ACCOUNT_DELETED signs out whoever is signed in,
 // so the answer of A's delete must neither tell B their account went nor sign B out. A's own
 // sign-out before the answer (the deletion can end the session first) still finishes the flow.
+// Round 1008: B never sees A's spinner, and can delete their own account meanwhile.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import DeleteAccountScreen from '@/app/profile/delete-account';
@@ -60,6 +61,13 @@ async function deleteHeld() {
       <DeleteAccountScreen />
     </SafeAreaProvider>,
   );
+  confirm(tree);
+  expect(mockDelete).toHaveBeenCalledTimes(1);
+  return { tree, answer: () => act(async () => answer()), fail: () => act(async () => fail()) };
+}
+
+/** Steps through the flow, types DELETE and presses Delete. */
+function confirm(tree: Tree) {
   press(tree, copy.continue);
   press(tree, copy.understandContinue);
   const field = findAll(tree, (p) => p.placeholder === copy.confirmWord && typeof p.onChangeText === 'function')[0];
@@ -67,8 +75,6 @@ async function deleteHeld() {
     (field.props.onChangeText as (v: string) => void)(copy.confirmWord);
   });
   press(tree, copy.confirmButton);
-  expect(mockDelete).toHaveBeenCalledTimes(1);
-  return { answer: () => act(async () => answer()), fail: () => act(async () => fail()) };
 }
 
 beforeEach(async () => {
@@ -106,4 +112,21 @@ test("A's delete failing in the same account is told", async () => {
   await request.fail();
   expect(mockShowToast).toHaveBeenCalledWith({ message: copy.failed, tone: 'error' });
   expect(mockDispatch).not.toHaveBeenCalled();
+});
+
+test.each(['answer', 'fail'] as const)("B signing in during A's delete (%s) sees no spinner and can delete their own account", async (end) => {
+  const request = await deleteHeld();
+  await act(() => setQueueAccount('user-b'));
+  expect(buttonWithTitle(request.tree, copy.continue)).toBeDefined();
+  expect(buttonWithTitle(request.tree, en.common.cancel)!.props.disabled).toBe(false);
+
+  mockDelete.mockResolvedValueOnce(undefined);
+  confirm(request.tree);
+  expect(mockDelete).toHaveBeenCalledTimes(2);
+  await act(async () => {});
+  expect(mockDispatch).toHaveBeenCalledTimes(1);
+
+  await request[end]();
+  expect(mockShowToast).toHaveBeenCalledTimes(1);
+  expect(mockDispatch).toHaveBeenCalledTimes(1);
 });

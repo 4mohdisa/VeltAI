@@ -15796,3 +15796,12 @@
 - 2026-12-03 05:25 Removed the parked 'Connect double tap opens two sign-in pages' item. Round 1005 fixed it locally in integrations.tsx without useSendOnce, per the loop rule to fix confirmed bugs locally.
 - 2026-12-03 05:25 Kept the 1005 integrations fix. The report offered to drop it only if Isa wanted useSendOnce, and he has not said so.
 - 2026-12-03 05:25 Compressed NOTES to under 600 words. Nothing was dropped from Blocked on Isa or the open bug list.
+- 2026-12-03 05:26 Chose the gymSchedule and feedback hunt as the next NEXT item in the notes; the 1006 checkpoint was green, so no full run this round.
+- 2026-12-03 05:26 Kept the hunt to 8 steps and no full Jest run, because only a checkpoint round needs the full suite.
+- 2026-12-03 05:26 Left the delete-account keying bug for the round after, so this round stays to one screen group.
+- 2026-12-03 05:26 Kept Row 31 PARTIAL: the exit rule (10 contiguous clean hunt rounds) is not met yet (streak 0 of 10).
+- 2026-12-03 05:26 Left all Blocked on Isa items unchanged, including the macro split, goals.source and typed-number parsing, because each needs his decision.
+- 2026-12-03 05:27 Rejected my earlier prompt because it had 8 numbered steps; the current limit is 5, so this prompt has 5.
+- 2026-12-03 05:27 Accepted Jev's pick 1008 over my 1007: it is a confirmed open bug already recorded in Spotted, with a visible stuck spinner, while the 1007 read hunt is speculative.
+- 2026-12-03 05:27 Kept the existing account-comparison rule from round 990 for the guard, so no new shared hook is needed (shared hooks need Isa's OK).
+- 2026-12-03 05:27 Did not touch es or fr strings or any Isa-blocked item.

@@ -3,7 +3,7 @@
 // DELETE, (4) final. On confirm → server deletes Clerk identity + all rows →
 // dispatch ACCOUNT_DELETED (machine purges every store/queue, ends the Clerk
 // session, RevenueCat identity resets via the bridge, routes to onboarding).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useNavigation } from 'expo-router';
 import { Trans, useTranslation } from 'react-i18next';
@@ -18,7 +18,7 @@ import { useAppState } from '@/lib/auth/appState';
 import { api } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
-import { queueAccount } from '@/lib/offline/queue';
+import { queueAccount, subscribe } from '@/lib/offline/queue';
 
 /** The design's side padding on this screen. No token covers it. */
 const SIDE_PADDING = 24;
@@ -35,8 +35,20 @@ export default function DeleteAccountScreen() {
   const [deleting, setDeleting] = useState(false);
   const leavingRef = useRef(false); // true once Cancel leaves the flow (skip the guard)
   // `deleting` reaches the button only on the next render, so a second press in the
-  // same moment must not send a second delete.
-  const sendingRef = useRef(false);
+  // same moment must not send a second delete. Holds the account being deleted, so
+  // another account that signs in meanwhile can still delete its own.
+  const sendingFor = useRef<string | undefined | null>(null);
+
+  // The flow belongs to the account it was begun in: another one signed in starts afresh,
+  // with no spinner. A sign-out does not, as the delete's own sign-out finishes the flow.
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [shownFor, setShownFor] = useState(account);
+  if (account !== undefined && account !== shownFor) {
+    setShownFor(account);
+    setStep(0);
+    setConfirmText('');
+    setDeleting(false);
+  }
 
   // Back (header tap, swipe, hardware) steps BACK through the flow instead of
   // popping the whole screen; the `deleting` guard lets the post-delete route
@@ -54,12 +66,12 @@ export default function DeleteAccountScreen() {
   // user retry — never sign them out believing they deleted an account that's
   // still on the server.
   const finish = async () => {
-    if (sendingRef.current) return;
-    sendingRef.current = true;
-    setDeleting(true);
     // The answer belongs to the account that asked. Its own sign-out (the deletion can end
     // the session first) still finishes the flow; another account signed in by then is left alone.
     const askedBy = queueAccount();
+    if (sendingFor.current === askedBy) return;
+    sendingFor.current = askedBy;
+    setDeleting(true);
     const anotherSignedIn = () => queueAccount() !== undefined && queueAccount() !== askedBy;
     try {
       await api.profile.delete();
@@ -70,8 +82,9 @@ export default function DeleteAccountScreen() {
       if (anotherSignedIn()) return;
       // Never the server's text: it is written for logs, not for the user.
       showToast({ message: t('settings.deleteAccountDetails.failed'), tone: 'error' });
-      sendingRef.current = false;
       setDeleting(false);
+    } finally {
+      if (sendingFor.current === askedBy) sendingFor.current = null;
     }
   };
 
