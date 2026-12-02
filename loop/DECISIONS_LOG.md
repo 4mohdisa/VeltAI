@@ -15847,3 +15847,11 @@
 - 2026-12-03 05:39 Clean streak reconciled as 1009 to 1014 (six rounds), because notes say 1009 to 1013 clean and the report says 1014 clean. Re-check at the next checkpoint.
 - 2026-12-03 05:39 Kept the single-task rule: one hook, one test file, no source change unless a real bug is found.
 - 2026-12-03 05:39 Shared hooks stay untouched: gymSchedule useApi is a local hook, so no Isa OK is needed for this round.
+- 2026-12-03 05:40 Chose candidate 1 because it is the next item in the notes and the Claude Code report flagged it as unchecked. Jev ranks the run action at 87%, so no change.
+- 2026-12-03 05:40 Row 31 exit streak restated as clean rounds 1010 to 1015 (6 in a row, per the 1015 report). The earlier note said 1009 to 1014; the report is more recent. Need 10 contiguous clean rounds.
+- 2026-12-03 05:40 Notes merged for rounds 1003 to 1015 as the handover asked. Finished items closed; open items kept.
+- 2026-12-03 05:40 Kept the rule that shared hooks and useSendOnce need Isa's OK. This round uses local guards only.
+- 2026-12-03 05:41 The loop rejected the previous 8-step prompt, so this prompt has 5 numbered steps, the maximum the loop enforces (the brief allows 8; the loop rule wins for this round).
+- 2026-12-03 05:41 Round 1016 is a checkpoint with no file changes, as the loop note asks. It does not count toward the 10-round clean hunt streak.
+- 2026-12-03 05:41 Streak stays at 6 (1010 to 1015). Hunt rounds restart the count after this checkpoint.
+- 2026-12-03 05:41 Notes trimmed under 600 words. Rounds 1003 to 1015 are folded into the Fixed and State lines.
