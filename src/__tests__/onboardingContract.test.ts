@@ -110,9 +110,13 @@ test('an unanswered sex is blocked rather than silently sent as "other"', () => 
 // gitSha: null because nothing set EXPO_PUBLIC_GIT_SHA, while an in-code
 // comment claimed eas.json did. app.config.js now stamps it into `extra`.
 describe('app build identity', () => {
+  // Expo calls app.config.js with app.json's `expo` object as `config`.
+  const appJson = require('../../app.json') as { expo: Record<string, unknown> };
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const resolveConfig = () => require('../../app.config.js')({ config: appJson.expo });
+
   test('app.config.js stamps a real git SHA into extra', () => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const config = require('../../app.config.js')() as {
+    const config = resolveConfig() as {
       extra?: { gitSha?: unknown; gitDirty?: unknown };
       name?: string;
       ios?: { bundleIdentifier?: string };
@@ -125,9 +129,7 @@ describe('app build identity', () => {
   });
 
   test('the dynamic config preserves every static field from app.json', () => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const config = require('../../app.config.js')() as Record<string, unknown>;
-    const appJson = require('../../app.json') as { expo: Record<string, unknown> };
+    const config = resolveConfig() as Record<string, unknown>;
     for (const key of Object.keys(appJson.expo)) {
       if (key === 'extra') continue; // extended on purpose
       expect(config[key]).toEqual(appJson.expo[key]);

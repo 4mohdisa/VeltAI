@@ -2,7 +2,7 @@
 
 Step 1 of 4: capture only, nothing fixed. Captured 2026-12-03 03:13 ACDT on branch loop/phase4, Node v22.23.5, in the repo root.
 
-Status for every item below: OPEN (step 1 records them; fixing starts in step 2).
+Status: step 1 recorded every item as OPEN. Step 2 (round 925) results are in the Step 2 section and on each Group 1 item.
 
 ## Commands
 
@@ -24,13 +24,33 @@ Notes:
 ## Group 1
 
 1. expo-doctor, app.json line 10: `✖ Check Expo config (app.json/ app.config.js) schema` / `Field: newArchEnabled - Additional property "newArchEnabled" is not allowed.`
+   - FIXED (925): removed `newArchEnabled` from app.json. app.config.js never set it; SDK 56 always runs the New Architecture, so no copy is kept.
 2. expo-doctor, app.json and app.config.js: `✖ Check Expo config for common issues` / `You have an app.json file in your project, but your app.config.js is not using the values from it.`
+   - FIXED (925): app.config.js now builds on the `config` Expo passes in (app.json's values) instead of re-requiring app.json; app.json stays the single source. The onboardingContract test passes `{ config }` the same way.
 3. expo-doctor, package.json (not listed): `✖ Check that required peer dependencies are installed` / `Missing peer dependency: expo-auth-session` / `Required by: @clerk/clerk-expo`
+   - OPEN: needs Isa. Installing expo-auth-session is a Clerk peer decision (the copy npm nests is SDK 57).
 4. expo-doctor, package.json (not listed): `Missing peer dependency: react-dom` / `Required by: @clerk/clerk-expo`
+   - OPEN: needs Isa. Clerk peer dependency, same decision as item 3.
 5. expo-doctor, package.json (not listed): `Missing peer dependency: expo-constants` / `Required by: expo-router`
+   - FIXED (925): `npx expo install expo-constants` added `"expo-constants": "~56.0.27"` to dependencies; `require.resolve('expo-constants')` resolves.
 6. expo-doctor, node_modules: `✖ Check that no duplicate dependencies are installed` / `Found duplicates for expo-linking:` / `expo-linking@56.0.14 (at: node_modules/expo-linking)` / `expo-linking@57.0.4 (at: node_modules/expo-auth-session/node_modules/expo-linking)`
+   - OPEN: the SDK 57 copy is nested under expo-auth-session; it goes away with the item 3 decision (needs Isa).
 7. expo-doctor, node_modules: `Found duplicates for expo-web-browser:` / `expo-web-browser@56.0.5 (at: node_modules/expo-web-browser)` / `expo-web-browser@57.0.2 (at: node_modules/expo-auth-session/node_modules/expo-web-browser)`
+   - OPEN: same cause as item 6 (needs Isa).
 8. expo-doctor, node_modules: `Found duplicates for expo-application:` / `expo-application@56.0.3 (at: node_modules/expo-application)` / `expo-application@57.0.2 (at: node_modules/expo-auth-session/node_modules/expo-application)`
+   - OPEN: same cause as item 6 (needs Isa).
+
+## Step 2 (round 925)
+
+Kept: app.json is the one source for static config; app.config.js only adds `extra.gitSha` and `extra.gitDirty`.
+
+Also done in this round, as asked (these items sit in Groups 2 and 3 below):
+- FIXED item 11: `@types/jest` set to exactly `29.5.14` in devDependencies; package-lock.json updated by npm install.
+- FIXED items 13 to 23 (the 11 patch mismatches), applied with `npx expo install`: @expo/ui ~56.0.26, expo ~56.0.24, expo-blur ~56.0.4, expo-image ~56.0.13, expo-linking ~56.0.19, expo-router ~56.2.22, expo-sharing ~56.0.27, expo-splash-screen ~56.0.16, expo-symbols ~56.0.7, expo-web-browser ~56.0.6, jest-expo ~56.0.6.
+- OPEN item 12: react-native-screens 4.25.2 to ~4.26.0 is a minor change, left for Isa. New since step 1: expo-router 56.2.22 asks for `^4.26.0`, so npm nests a second copy (`react-native-screens@4.30.1` at node_modules/expo-router/node_modules). Item 12 removes it.
+- `npx expo install --check` now reports only react-native-screens.
+
+expo-doctor after step 2 (expo-doctor@1.21.9): 18 of 22 checks passed, 4 failed (was 16 of 22). Still failing: Clerk peer dependencies (items 3, 4), duplicates (items 6 to 9 and the react-native-screens copy), Hermes V1 regression (item 10, now on expo@56.0.24), and the react-native-screens minor mismatch (item 12).
 
 ## Group 2
 

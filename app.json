@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "lume",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "fit.lume.app",

@@ -15437,3 +15437,8 @@
 - 2026-12-03 03:15 Jev ranked Row 32 step 2 first (99%). Kept the checkpoint for the reason above, which Jev cannot see. Row 32 step 2 is the next round.
 - 2026-12-03 03:15 Row 32 items 3 to 4 (Clerk peers expo-auth-session and react-dom) and item 10 (Expo SDK 57 for the Hermes regression) stay on Blocked on Isa. They are dependency decisions, not fixes for this loop to make alone.
 - 2026-12-03 03:15 Metro on port 8081 (PID 71538, about 18 hours old, not started by the loop) may serve a stale bundle. Noted for row 23. Not killed by the loop.
+- 2026-12-03 03:16 Round 925: row 32 step 2 chosen over the item editor limit check, because Isa made row 32 the first priority and the flagged checkpoint left a clean baseline (tsc 0, Jest 4,131 passing).
+- 2026-12-03 03:16 Step 2 is limited to Group 1 of LAUNCH_ERRORS.md and to 5 numbered steps, as the loop rule requires.
+- 2026-12-03 03:16 Expo SDK move is not in this prompt: it stays blocked on Isa (Hermes memory regression).
+- 2026-12-03 03:16 Jev's 'ask' signal is advisory only and not an allowed action; the round runs the next launch fix with a small scope.
+- 2026-12-03 03:16 Pins (expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4) kept, as Isa's confirm list says, so the fix does not change them.

@@ -14,8 +14,6 @@
 // than inventing a value.
 const { execSync } = require('node:child_process');
 
-const base = require('./app.json');
-
 function gitSha() {
   // EAS provides this on cloud builds; it is authoritative there.
   if (process.env.EAS_BUILD_GIT_COMMIT_HASH) return process.env.EAS_BUILD_GIT_COMMIT_HASH;
@@ -44,10 +42,10 @@ function gitDirty() {
   }
 }
 
-module.exports = () => ({
-  ...base.expo,
+module.exports = ({ config }) => ({
+  ...config,
   extra: {
-    ...(base.expo.extra ?? {}),
+    ...config.extra,
     gitSha: gitSha(),
     gitDirty: gitDirty(),
   },
