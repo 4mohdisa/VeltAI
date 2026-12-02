@@ -16,6 +16,7 @@ Fixed this session:
 - Template duration: the app sends null; the backend PATCH (backend/internal/gym/schedule.go) reads a raw value, so null clears and a missing key keeps.
 - src/app/food/label-scan.tsx: an empty fibre field is left out of the save.
 - All act() warnings fixed in test files only.
+- Round 908: src/components/gym/ParameterForm.tsx reads a single comma as a decimal point (2,5 kg is 2.5); anything else unparseable is still dropped. Test in src/__tests__/render/parameterForm.params.render.test.tsx.
 
 Decisions:
 - No shared number parser and no shared hooks without Isa's approval.
@@ -29,7 +30,6 @@ Gotchas:
 Open, not fixed:
 - Empty fibre is still stored as 0 g: the fibre column is not null default 0. Needs Isa (schema change).
 - The BottomSheet drag needs a device check in row 23.
-- ParameterForm drops comma decimals (recommended next).
 - 1,234 is read as 1.234.
 - Macros can be saved as 0.
 - The onboarding kg/lb switch drops a comma decimal.

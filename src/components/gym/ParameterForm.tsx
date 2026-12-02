@@ -35,14 +35,15 @@ function initialRaw(schema: ParameterSchema, planned?: LoggedParameters): RawVal
 }
 
 // toParams converts the raw form values into the API's typed parameter map,
-// dropping blank optionals.
+// dropping blank optionals and unparseable numbers.
 function toParams(schema: ParameterSchema, raw: RawValues): LoggedParameters {
   const out: LoggedParameters = {};
   for (const f of schema.fields) {
     const v = raw[f.key];
     if (v == null || v === '') continue;
     if (isNumeric(f.type)) {
-      const n = Number(v);
+      // A comma-decimal keyboard types 2,5; a second comma stays and fails below.
+      const n = Number(String(v).replace(',', '.'));
       if (Number.isFinite(n)) out[f.key] = n;
     } else if (f.type === 'toggle') {
       out[f.key] = Boolean(v);

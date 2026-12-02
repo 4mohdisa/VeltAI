@@ -47,3 +47,24 @@ test('sends the defaults on mount, then the last-logged pre-fill, then each edit
   });
   expect(onParamsChange).toHaveBeenLastCalledWith({ minutes: 45, incline: 4 });
 });
+
+test('reads a comma decimal as a point and still drops malformed input', async () => {
+  mockLastLogged.mockResolvedValue({ parameters: { incline: 4 } });
+  const onParamsChange = jest.fn();
+  const tree = renderScreen(<ParameterForm exerciseId="ex1" schema={schema} onParamsChange={onParamsChange} />);
+  await flush();
+
+  const type = async (from: string, to: string) => {
+    const field = findAll(tree, (p) => p.value === from && typeof p.onChangeText === 'function')[0];
+    await act(async () => {
+      (field.props.onChangeText as (v: string) => void)(to);
+    });
+  };
+
+  await type('4', '2,5');
+  expect(onParamsChange).toHaveBeenLastCalledWith({ minutes: 30, incline: 2.5 });
+  await type('2,5', '10,25');
+  expect(onParamsChange).toHaveBeenLastCalledWith({ minutes: 30, incline: 10.25 });
+  await type('10,25', '1,2,3');
+  expect(onParamsChange).toHaveBeenLastCalledWith({ minutes: 30 });
+});

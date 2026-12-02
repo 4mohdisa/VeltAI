@@ -15371,3 +15371,7 @@
 - 2026-12-03 02:49 Jev's second opinion (run) agrees. No change.
 - 2026-12-03 02:49 Prompt limited to 5 steps, no simulator, no git, no es or fr edits, per the loop limits.
 - 2026-12-03 02:49 Ask Lume 402/403 stays parked: it needs a new screen state, which is too big for a checkpoint round.
+- 2026-12-03 02:50 Round 907 checkpoint clean (tsc 0, Jest 444 suites and 4,110 tests, Go race 49 ok): clears the 905 flag.
+- 2026-12-03 02:50 Chose ParameterForm comma fix as round 908: a user-reachable typed-number bug, fix stays local, no shared parser needed.
+- 2026-12-03 02:50 Shared parser stays parked until Isa approves it, so 1,234 is not touched this round.
+- 2026-12-03 02:50 Jev recommended the same run action; kept the choice, which matches the notes plan.
