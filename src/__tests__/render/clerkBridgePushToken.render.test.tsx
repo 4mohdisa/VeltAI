@@ -26,16 +26,23 @@ const app = (): ReactElement => (
   </AppStateProvider>
 );
 
-test('no push token call before sign-in, one after, and none again in the same session', () => {
+// Signing in sets the queue's account, which settles after the render; each step waits for it.
+const show = (tree: ReturnType<typeof renderScreen>) =>
+  act(async () => {
+    tree.update(app());
+    await new Promise((r) => setImmediate(r));
+  });
+
+test('no push token call before sign-in, one after, and none again in the same session', async () => {
   const tree = renderScreen(app());
   expect(restore).not.toHaveBeenCalled();
 
   Object.assign(mockAuth, { isLoaded: true });
-  act(() => tree.update(app()));
+  await show(tree);
   expect(restore).not.toHaveBeenCalled();
 
   Object.assign(mockAuth, { isSignedIn: true, userId: 'user_a' });
-  act(() => tree.update(app()));
-  act(() => tree.update(app()));
+  await show(tree);
+  await show(tree);
   expect(restore).toHaveBeenCalledTimes(1);
 });

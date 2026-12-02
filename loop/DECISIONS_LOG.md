@@ -15342,3 +15342,8 @@
 - 2026-12-03 02:39 Chose candidate 1 because the fibre change may break two regression suites that read this screen; Jev's 61% run also points here.
 - 2026-12-03 02:39 Empty fibre still stores 0 g on the server until Isa rules on a nullable fibre column, so no schema change in this round.
 - 2026-12-03 02:39 Candidate 2 and 3 stay in Spotted, not fixed, for the next hunt rounds.
+- 2026-12-03 02:40 Round 902 follow-up used: both suites passed with no file changes, so the 901 flag is closed with no further follow-up.
+- 2026-12-03 02:40 Round 903 uses the NEXT item from the 902 report (act warnings). It is test-only, so it is not counted as a hunt round.
+- 2026-12-03 02:40 Template PATCH check and servings sheet drag are queued for the next hunt rounds in rotation.
+- 2026-12-03 02:40 Ask Lume 402/403 stays parked until Isa approves a screen state.
+- 2026-12-03 02:40 Kept the Jev second opinion advisory only; it ranked the template PATCH check first, but a test cleanup first keeps the gate output clean for the hunt rounds that follow.

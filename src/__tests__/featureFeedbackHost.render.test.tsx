@@ -180,7 +180,7 @@ describe('the reply to a thumb', () => {
 
   test('late in the same account: says it was sent', async () => {
     const land = await thumbAndHold();
-    await setQueueAccount('user-a');
+    await act(() => setQueueAccount('user-a'));
     expect(await land(SAVED)).toEqual({ toast: en.feedback.rating.sent, tracked: 1 });
   });
 
@@ -194,7 +194,9 @@ describe('the reply to a thumb', () => {
       ['a wrong-shaped reply', () => ({})],
     ])('%s is dropped: no toast, not counted', async (_kind, reply) => {
       const land = await thumbAndHold();
-      await leave();
+      await act(async () => {
+        await leave();
+      });
       expect(await land(reply())).toEqual({ toast: undefined, tracked: 0 });
     });
   });
@@ -217,7 +219,9 @@ describe('after a malformed reply to a thumb', () => {
     recordFeatureUse('photo_scan');
     const tree = await render();
     await press(tree, chip.thumbsUp);
-    await beforeReply();
+    await act(async () => {
+      await beforeReply();
+    });
     land(reply);
     await flush();
     const toast = useToastStore.getState().current?.message;
