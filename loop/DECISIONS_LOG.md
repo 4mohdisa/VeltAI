@@ -15355,3 +15355,8 @@
 - 2026-12-03 02:42 Asked for a failing test before any fix, per the bug hunt rule, so the hunt stays test first.
 - 2026-12-03 02:42 Kept the schema and shared helper changes as BLOCKED, since Isa has not approved them.
 - 2026-12-03 02:42 Notes trimmed to fit the 600 word limit. Finished work removed, open items kept.
+- 2026-12-03 02:42 Chose the checkpoint over the planned hunt because the automatic flag says the last report ran no type check or tests. Clearing that gate comes first.
+- 2026-12-03 02:42 Round 904 is not a closing check, so the rule against two closing check rounds in a row is not broken by this round.
+- 2026-12-03 02:42 Round 904 hunt result (template exercise PATCH clearing optional fields) is latent: no client sends it. Left as a note for Isa; no change made.
+- 2026-12-03 02:42 Hunt 905 (servings sheet drag) moves to the round after this checkpoint.
+- 2026-12-03 02:42 Changes limited to test files for the act() warnings; source changes are parked.

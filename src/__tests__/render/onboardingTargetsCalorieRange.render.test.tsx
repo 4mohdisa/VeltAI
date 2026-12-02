@@ -17,13 +17,13 @@ const tg = en.onboarding.targets;
 // Unspecified sex takes the higher 1,500 kcal floor.
 const rangeMessage = 'Enter a target between 1,500 and 10,000 kcal';
 
-function openSheet() {
+async function openSheet() {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <TargetsScreen />
     </SafeAreaProvider>,
   );
-  act(() => (buttonWithTitle(tree, tg.adjust)!.props.onPress as () => void)());
+  await act(async () => (buttonWithTitle(tree, tg.adjust)!.props.onPress as () => void)());
   return tree;
 }
 
@@ -42,8 +42,8 @@ beforeEach(() => {
   useOnboardingStore.setState({ age: 30, height_cm: 175, weight_kg: 75 });
 });
 
-test('a value below the floor shows the range and is not saved', () => {
-  const tree = openSheet();
+test('a value below the floor shows the range and is not saved', async () => {
+  const tree = await openSheet();
   const title = screenTitle(tree);
   type(tree, '800');
   save(tree);
@@ -55,15 +55,15 @@ test('a value below the floor shows the range and is not saved', () => {
   expect(screenTitle(tree)).toBe(title);
 });
 
-test('an empty value shows the range', () => {
-  const tree = openSheet();
+test('an empty value shows the range', async () => {
+  const tree = await openSheet();
   type(tree, '');
   save(tree);
   expect(allText(tree)).toContain(rangeMessage);
 });
 
-test('typing clears the message and an in-range value saves', () => {
-  const tree = openSheet();
+test('typing clears the message and an in-range value saves', async () => {
+  const tree = await openSheet();
   type(tree, '800');
   save(tree);
   type(tree, '2100');

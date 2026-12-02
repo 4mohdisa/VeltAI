@@ -165,7 +165,7 @@ test('a card read from the server can still be edited there after a refusal', as
   server.rows = [
     { id, date: DAY, meal_type: 'Lunch', food_name: 'Pasta', quantity: 100, unit: 'g', calories: 200, protein: 10, carbs: 30, fat: 4, source: 'scan', status: 'ready', scan_results: { scan_session_id: 's2' }, created_at: `${DAY}T02:00:00Z`, version: '1' } as unknown as FoodLog,
   ];
-  useFoodStore.getState().reset();
+  act(() => useFoodStore.getState().reset());
   await act(() => hydrateFoodLog(DAY));
   answerOnce(422);
   await saveAll();

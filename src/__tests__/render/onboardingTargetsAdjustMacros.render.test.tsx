@@ -27,13 +27,13 @@ beforeEach(() => {
   useOnboardingStore.setState({ age: 30, sex: 'male', height_cm: 180, weight_kg: 80, activity_level: 'moderate', goal: 'track' });
 });
 
-test('Adjust to a new calorie target recalculates the macros to within 2% of it', () => {
+test('Adjust to a new calorie target recalculates the macros to within 2% of it', async () => {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <TargetsScreen />
     </SafeAreaProvider>,
   );
-  act(() => (buttonWithTitle(tree, tg.adjust)!.props.onPress as () => void)());
+  await act(async () => (buttonWithTitle(tree, tg.adjust)!.props.onPress as () => void)());
   const field = findAll(tree, (p) => p.label === tg.caloriesLabel && typeof p.onChangeText === 'function')[0];
   act(() => (field.props.onChangeText as (t: string) => void)('1800'));
   act(() => (buttonWithTitle(tree, en.common.save)!.props.onPress as () => void)());

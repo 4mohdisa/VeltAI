@@ -136,7 +136,7 @@ describe("the logged card shows the length of today's workout, by date", () => {
   afterEach(() => {
     jest.useRealTimers();
     Object.assign(mockStreak, { gymLoggedToday: false, lastGymDate: null });
-    useGymStore.getState().reset();
+    act(() => useGymStore.getState().reset());
   });
 
   const shownLength = async (day: string, date: string) => {

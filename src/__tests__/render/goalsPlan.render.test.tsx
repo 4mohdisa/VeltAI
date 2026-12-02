@@ -180,7 +180,7 @@ test.each([200, 500])('a plan save answered %s after a switch to B shows B no to
   expect(putBodies).toHaveLength(1);
   expect(useToastStore.getState().current).toBeNull();
   expect({ profile: useUserStore.getState().profile, serverGoals: useSettingsStore.getState().serverGoals }).toEqual(before);
-  await setQueueAccount(null);
+  await act(() => setQueueAccount(null));
 });
 
 describe('a stored eat healthier goal', () => {
