@@ -60,9 +60,10 @@ export default function PreferencesScreen() {
   const save = async () => {
     setSaving(true);
     try {
-      await saveFoodPreferences(
+      const isSaved = await saveFoodPreferences(
         editing === 'dietary' ? { dietary: draft as DietaryRequirement[] } : { cuisines: draft as CuisineType[] },
       );
+      if (!isSaved) return;
       showToast({ message: t('preferences.food.saved'), tone: 'success' });
       setEditing(null);
     } catch {

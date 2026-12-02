@@ -782,10 +782,19 @@ export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: Activit
  * Save diet or cuisine from Profile with PATCH /api/onboarding/preferences,
  * which writes only that row. Not optimistic: the store changes once the save
  * succeeds, so a failure keeps the stored values and the caller shows it.
+ * Like savePlan, it resolves false with no store change and no error when the
+ * account changed while it ran.
  */
-export async function saveFoodPreferences(patch: { cuisines?: CuisineType[]; dietary?: DietaryRequirement[] }): Promise<void> {
+export async function saveFoodPreferences(patch: { cuisines?: CuisineType[]; dietary?: DietaryRequirement[] }): Promise<boolean> {
   const startedIn = queueSession();
-  const saved = await api.onboarding.preferences.update({ cuisines: patch.cuisines, dietary_requirements: patch.dietary });
-  if (queueSession() !== startedIn) return;
-  useUserStore.getState().setProfile({ cuisines: saved.cuisines, restrictions: saved.dietary_requirements });
+  const left = () => queueSession() !== startedIn;
+  try {
+    const saved = await api.onboarding.preferences.update({ cuisines: patch.cuisines, dietary_requirements: patch.dietary });
+    if (left()) return false;
+    useUserStore.getState().setProfile({ cuisines: saved.cuisines, restrictions: saved.dietary_requirements });
+    return true;
+  } catch (e) {
+    if (left()) return false;
+    throw e;
+  }
 }

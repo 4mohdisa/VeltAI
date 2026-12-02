@@ -15298,3 +15298,6 @@
 - 2026-12-03 02:25 Kept the hunt on the open goals bug, as the notes' NEXT list says, rather than the Ask Lume or typed-number items, since it is the named next target.
 - 2026-12-03 02:25 Ignored Jev's 'ask 10%' signal: the next step is clear from the notes, so no question for Isa is needed.
 - 2026-12-03 02:25 Fix must stay in the shared root (api.ts or goals data) with no new shared helper, per the standing decision on shared hooks.
+- 2026-12-03 02:27 893: chose the saveFoodPreferences fix because round 892 named it as the next lead and the fix pattern is already agreed and small. Jev also ranks run first.
+- 2026-12-03 02:27 893: the round is a bug fix, not a clean hunt round, so the clean round streak stays at 0 of 10.
+- 2026-12-03 02:27 893: if saveFoodPreferences is not flawed, the round ends after the read with no file changes and counts as a clean code read.
