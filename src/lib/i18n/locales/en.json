@@ -1032,6 +1032,7 @@
     "saved": "Saved to food log.",
     "savedOffline": "Saved — will sync when you’re back online.",
     "saveFailed": "Couldn’t save — check the values and try again.",
+    "amountTooLarge": "This amount is too large to log as one entry. Lower the serving count or the amount.",
     "reviewTitle": "Nutrition Label Scanned",
     "saveButton": "Save to food log",
     "confidenceHigh": "High confidence",

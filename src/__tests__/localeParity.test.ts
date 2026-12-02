@@ -56,6 +56,7 @@ const ENGLISH_ONLY = new Set([
   'onboarding.measurements.targetRequired',
   'onboarding.targets.caloriesRange',
   'onboarding.measurements.heightRangeIn',
+  'labelScan.amountTooLarge',
   'subscription.period.day_one',
   'subscription.period.day_other',
   'subscription.period.week_one',

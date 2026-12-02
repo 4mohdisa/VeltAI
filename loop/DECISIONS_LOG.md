@@ -15400,3 +15400,6 @@
 - 2026-12-03 02:58 Round 914: Go race checkpoint chosen, as the notes say. Round 913 was a fix round, not a closing check, so a checkpoint is allowed now.
 - 2026-12-03 02:58 Jev advisory run signal (60%) agrees with the notes; Jev not mentioned in the prompt.
 - 2026-12-03 02:58 Ask Lume 402 and 403 and the label scan server-limit pre-check stay parked: both need an approval or new copy that Isa has not given.
+- 2026-12-03 02:59 Chose the label scan over-limit guard: it is the NEXT item from the 914 report and an open bug in the notes, it is small and local, and it needs only one English string.
+- 2026-12-03 02:59 Round 914 Go race checkpoint accepted as clean (49 packages ok, no files changed), so the next round is not a closing check.
+- 2026-12-03 02:59 Kept the rule of no ask: the Blocked on Isa items stay parked and are not retried.

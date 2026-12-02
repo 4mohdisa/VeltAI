@@ -1,9 +1,12 @@
 // Label scan review (src/app/food/label-scan.tsx), typed numbers: a minus is not
-// saved, every number box caps its length, and a lone point in fibre is unknown,
-// not 0 g. Same harness as labelScan.render.test.tsx.
+// saved, every number box caps its length, a lone point in fibre is unknown, not
+// 0 g, and an entry over the server's bounds is never saved or queued. Same
+// harness as labelScan.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import LabelScanScreen from '@/app/food/label-scan';
+import { useToastStore } from '@/components/display/toastStore';
+import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
 const METRICS: Metrics = {
@@ -77,31 +80,48 @@ async function openReview() {
   return tree;
 }
 
-async function saveWith(typed: Record<string, string>) {
+async function typeAndSave(typed: Record<string, string>, servings = 1) {
   const tree = await openReview();
   for (const [label, text] of Object.entries(typed)) {
     act(() => (field(tree, label).props.onChangeText as (v: string) => void)(text));
   }
+  const stepper = findAll(tree, (p) => p.label === en.recipesList.servingsLabel && typeof p.onChange === 'function')[0];
+  act(() => (stepper.props.onChange as (v: number) => void)(servings));
   await act(async () => {
     (findAll(tree, (p) => p.title === 'Save to food log')[0].props.onPress as () => void)();
     await new Promise((r) => setImmediate(r));
   });
-  return mockSaveFoodLog.mock.calls[0][2] as Record<string, unknown>;
 }
+
+const savedBody = () => mockSaveFoodLog.mock.calls[0][2] as Record<string, unknown>;
 
 beforeEach(() => {
   mockSaveFoodLog.mockReset().mockResolvedValue({ id: 'row-1' });
+  useToastStore.getState().dismiss();
 });
 
 test('a minus is never saved: a negative protein saves as 0', async () => {
-  expect((await saveWith({ 'Protein (g)': '-5' })).protein).toBe(0);
+  await typeAndSave({ 'Protein (g)': '-5' });
+  expect(savedBody().protein).toBe(0);
 });
 
 test('a lone point in fibre is unknown, not 0 g', async () => {
-  expect((await saveWith({ 'Fibre (g)': '.' })).fibre).toBeUndefined();
+  await typeAndSave({ 'Fibre (g)': '.' });
+  expect(savedBody().fibre).toBeUndefined();
 });
 
 test('every number box caps its length', async () => {
   const tree = await openReview();
   expect(NUMBER_LABELS.map((l) => field(tree, l).props.maxLength)).toEqual(NUMBER_LABELS.map(() => 6));
+});
+
+test('an entry over the server bound is not saved or queued, and says why', async () => {
+  await typeAndSave({ 'Calories per serving': '9999.9' }, 20);
+  expect(mockSaveFoodLog).not.toHaveBeenCalled();
+  expect(useToastStore.getState().current).toMatchObject({ message: en.labelScan.amountTooLarge, tone: 'error' });
+});
+
+test('an entry at the bound saves as before', async () => {
+  await typeAndSave({ 'Calories per serving': '1000' }, 20);
+  expect(savedBody().calories).toBe(20000);
 });

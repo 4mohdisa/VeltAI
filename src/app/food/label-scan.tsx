@@ -34,6 +34,7 @@ import { selectedFoodDate } from '@/lib/data/foodStore';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { servingToCanonical } from '@/lib/units';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 
 type Phase = 'capture' | 'reading' | 'review';
@@ -149,7 +150,6 @@ export default function LabelScanScreen() {
   };
 
   const save = async () => {
-    setSubmitting(true);
     const qty = servings;
     const size = num(servingSize) || 100;
     const cal = num(calories);
@@ -175,6 +175,12 @@ export default function LabelScanScreen() {
       fibre: fb,
       source: 'label_scan',
     };
+    // The server would refuse it, and offline it would show in the day until then.
+    if (overEntryLimit(body)) {
+      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
+    setSubmitting(true);
     let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
     let row: { id: string } | null;
     try {
