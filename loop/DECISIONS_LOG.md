@@ -15862,3 +15862,6 @@
 - 2026-12-03 05:43 Chose the 409 branch over energy.ts because the report named it as the next hunt and it is a write path with a known test gap.
 - 2026-12-03 05:43 Clean streak counts 1010 to 1015 and 1017 as 7 of 10. Checkpoints 1006 and 1016 do not count.
 - 2026-12-03 05:43 unsaveFood delete dropped during a create still in flight is a product question for Isa. It stays on Blocked on Isa, not a hunt fix.
+- 2026-12-03 05:45 Chose energy.ts useApi because NOTES NEXT and the handover both name it. The round 1018 report suggests deleteFoodItem next, so that is queued as 1020.
+- 2026-12-03 05:45 Corrected the exit streak to 8 of 10 (1010 to 1015, 1017, 1018) because the report counts 1018 as clean. Two more contiguous clean rounds are needed. Checkpoints do not count.
+- 2026-12-03 05:45 Jev advice (run, 81%) agrees with the notes. Kept the run.
