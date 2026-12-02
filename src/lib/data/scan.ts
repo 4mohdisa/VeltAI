@@ -18,6 +18,7 @@ import { devWarn, isDevBuild } from '@/lib/env';
 import { newQueueKey } from '@/lib/offline/queue';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import i18n from '@/lib/i18n';
 import { isText, listOf, withFields } from './gymShapes';
 
 // In-flight scan chains. Starting a scan is deliberately fire-and-forget — the
@@ -333,8 +334,8 @@ export function updateFoodLogStatus(
 /**
  * Fallback when the async pipeline is unavailable: run the synchronous
  * /api/scan and confirm the result directly (no review step), so a no-key /
- * degraded backend still produces a usable log. If the sync call also fails,
- * the row flips to 'failed'. A row removed before the scan, or before its answer,
+ * degraded backend still produces a usable log. If the sync call also fails, or
+ * answers past the per-entry bound, the row flips to 'failed'. A row removed before the scan, or before its answer,
  * is not saved; /api/scan makes no food row, so there is none to delete.
  */
 function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, mimeType: string): void {
@@ -350,6 +351,12 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
         return;
       }
       const quantity = r.quantity ?? 0;
+      // No review step comes after this answer, so the per-entry bound is held here.
+      if (overEntryLimit({ ...r, quantity })) {
+        showToast({ message: i18n.t('labelScan.amountTooLarge'), tone: 'error' });
+        updateFoodLogStatus(localId, 'failed', null, 'over_limit');
+        return;
+      }
       const store = useFoodStore.getState();
       store.resolvePending(localId, {
         name: r.food_name,

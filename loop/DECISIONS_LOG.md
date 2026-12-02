@@ -15595,3 +15595,7 @@
 - 2026-12-03 04:10 The flagged report (958) was read only and ran no checks. This round carries the follow-up: it runs tsc and the related Jest tests, so the flag is closed by a real check, not a repeat read.
 - 2026-12-03 04:10 Bug 2 (scan.ts fallback limit) is parked until round 960. Default outcome when chosen: the failed card with the existing over-limit copy, the same as the review path. Recorded so no owner choice is needed.
 - 2026-12-03 04:10 Round 958 found two bugs, so it does not count as a clean hunt round.
+- 2026-12-03 04:12 Bug 1 accepted as fixed: storeInSession guard, reset on switch, 3 render tests added, related Jest green.
+- 2026-12-03 04:12 Bug 2 run now on the default already in notes (failed card with existing over-limit copy), instead of waiting for Isa's choice in the last report. Isa is away and the default was set earlier, so the loop is not blocked.
+- 2026-12-03 04:12 Chose bug 2 over Jev's ai-consent pick (Jev 68 percent ask): a confirmed bug in scan.ts has priority; ai-consent moves to 961. No question asked, per the no-ask rule.
+- 2026-12-03 04:12 Account Save double tap and duplicated account-switch reset stay parked; the shared hook still needs Isa's OK.
