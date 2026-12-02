@@ -15281,3 +15281,11 @@
 - 2026-12-03 02:21 Kept the prompt to 5 numbered steps because the loop rejected the last prompt for having 6, even though the brief allows 8.
 - 2026-12-03 02:21 Chose the api.ts hunt because it is the open item at round 889 in the notes and it is a possible data leak across accounts.
 - 2026-12-03 02:21 Left the My Meals sheet and toast findings unfixed: the report found no confirmed bug and the toast is minor.
+- 2026-12-03 02:22 Round 889 fixed a real bug in src/lib/api.ts (write for account A sent with B's token). The clean hunt count resets to 0 of 10.
+- 2026-12-03 02:22 Full checkpoint chosen because api.ts is on every request path and round 889 ran only apiClient.test.ts. Last full run was 885.
+- 2026-12-03 02:22 Prompt kept to 5 steps and no git, per the loop limits. Simulator not run (row 23 and soak only).
+- 2026-12-03 02:22 Jev ranked the same candidates with a similar ordering; kept the checkpoint on its concrete reason (shared request path, last full run at 885).
+- 2026-12-03 02:23 Rewrote the rejected prompt to name branch loop/phase4 and forbid branch changes and history-changing git commands, while keeping the no-git-in-prompts rule for everything else.
+- 2026-12-03 02:23 Chose the checkpoint because the api.ts change touches every request, and the report says only apiClient.test.ts ran.
+- 2026-12-03 02:23 Ask Lume and goals work parked this round so the checkpoint result is clean.
+- 2026-12-03 02:23 Kept the hunt cycle at round 891 onward, as the notes say. Clean hunt rounds stay at 0 of 10.
