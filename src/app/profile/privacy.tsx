@@ -46,6 +46,7 @@ export default function PrivacyScreen() {
     setAiConsent(null);
     setConsentedAt(null);
     setRevoking(false);
+    setExporting(false);
     setIsSignedOut(account === undefined);
   }
 
@@ -101,12 +102,14 @@ export default function PrivacyScreen() {
     setExporting(true);
     try {
       const data = await api.profile.export();
+      // A's data never opens in a share sheet once another account (or no one) is signed in.
+      if (queueAccount() !== account) return;
       const { action } = await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.privacyDetails.exportSubject') });
       if (action === Share.sharedAction) recordFeatureUse('export');
     } catch {
-      showToast({ message: t('settings.exportError'), tone: 'error' });
+      if (queueAccount() === account) showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {
-      setExporting(false);
+      if (queueAccount() === account) setExporting(false);
     }
   };
 

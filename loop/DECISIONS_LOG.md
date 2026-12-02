@@ -15575,3 +15575,7 @@
 - 2026-12-03 04:01 955 is a fix round for the NaN gap in overEntryLimit (planned at 954 notes). It does not count toward the clean hunt streak.
 - 2026-12-03 04:01 Chose the planned NaN guard over the Privacy hunt. Jev ranked the next action as run at 79%, and this is the already planned task, so the choice matches Jev.
 - 2026-12-03 04:01 Jev's 16% ask is not used: ask is not allowed by the brief.
+- 2026-12-03 04:03 Chose the Privacy hunt (method 1) for round 956 because the latest report and handover both name it as next; the day boundary property hunt (method 3) moves to round 957.
+- 2026-12-03 04:03 Round 955 changed code (entryLimits NaN guard), so it does not count toward the exit streak; streak stays at 3 of 10.
+- 2026-12-03 04:03 Parked the silent notification device write failure: it needs a Keychain case and is rare, so it stays on the spotted list.
+- 2026-12-03 04:03 Jev ranked run at 97%; kept run and the same candidate order.
