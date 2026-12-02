@@ -15500,3 +15500,10 @@
 - 2026-12-03 03:41 Jev's top pick (fallbackSyncScan shape check) moved to round 939, the next round, as the single follow-up after the checkpoint.
 - 2026-12-03 03:41 Checkpoint runs no simulator or Maestro, per Isa's override 7.
 - 2026-12-03 03:41 Previous round was a fix (937), so the closing-check rule for two rounds in a row does not apply to a checkpoint after a fix.
+- 2026-12-03 03:42 939: the red full-suite gate from round 930 is fixed first, because the loop note says to deal with a flagged report and a red gate is never a reason to stop.
+- 2026-12-03 03:42 fallbackSyncScan (Jev top pick) moved to 940. Jev ranked it first, but the failing test is a concrete gate failure and the fix is a one-file test edit.
+- 2026-12-03 03:42 The round 939 prompt limits checks to the two changed test files. A full suite run is due at the next checkpoint, not now.
+- 2026-12-03 03:42 Round 938 checkpoint result: tsc 0 errors; full Jest 452 suites, 1 failing test (sheetVariant assertion from 930). Recorded in notes.
+- 2026-12-03 03:42 939 chosen over the Jev top pick (fallbackSyncScan): a red full-suite gate is fixed before new bug work, as the loop requires.
+- 2026-12-03 03:42 Assertion-only edit to sheetVariant.test.ts allowed: it pins source text that our own round 930 changed, not English copy.
+- 2026-12-03 03:42 Prompt names the loop/phase4 branch and forbids git commands, to fix the rejected prompt while keeping the no-git rule.
