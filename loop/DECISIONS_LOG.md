@@ -15898,3 +15898,6 @@
 - 2026-12-03 05:56 Row 23 counted as BUILT with owner check pending (Maestro install and flow runs), per the brief's rule for owner-only steps.
 - 2026-12-03 05:56 A leaving Maestro flow is not added. It is optional follow-up under Row 23 once Maestro is installed, and is noted in Parked.
 - 2026-12-03 05:56 Jev's 'ask 54%' is not followed: the brief forbids asking Isa, and the goal is met, so stopping is the correct action.
+- 2026-12-03 06:33 Stopped at round 1026 because the goal is met. Jev ranks stop at 96%, and no concrete reason to continue is visible.
+- 2026-12-03 06:33 Kept every Isa-only item in Blocked on Isa and OWNER_CHECKS_phase4.md. None of them blocks the loop from stopping.
+- 2026-12-03 06:33 Condensed the notes to fit the 600-word limit. Parked and spotted-not-fixed items are kept as one line each.
