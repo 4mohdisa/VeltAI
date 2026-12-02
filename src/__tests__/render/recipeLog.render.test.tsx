@@ -16,6 +16,7 @@ import { act, allText, findAll, renderScreen } from './helpers';
 
 const mockList = jest.fn();
 const mockLog = jest.fn();
+const mockDayRows = jest.fn();
 jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
   api: {
@@ -24,6 +25,7 @@ jest.mock('@/lib/api', () => ({
       list: (...args: unknown[]) => mockList(...args),
       log: (...args: unknown[]) => mockLog(...args),
     },
+    foodLogs: { list: (...args: unknown[]) => mockDayRows(...args) },
   },
 }));
 
@@ -77,6 +79,7 @@ const settle = async () => {
 beforeEach(() => {
   mockList.mockClear();
   mockLog.mockClear();
+  mockDayRows.mockReset().mockResolvedValue([]);
   useToastStore.getState().dismiss();
 });
 
@@ -108,6 +111,8 @@ test('switching to Recipes and pressing Log, then confirming, calls api.recipes.
   });
 
   expect(mockLog).toHaveBeenCalledWith('r1', 1, slotForNow(), selectedFoodDate());
+  // The day is read again, so the food log shows the new entries.
+  expect(mockDayRows).toHaveBeenCalledWith({ date: selectedFoodDate() });
 });
 
 test('a failed api.recipes.log call shows the error toast and leaves the recipe list rendered', async () => {

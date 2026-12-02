@@ -5,6 +5,7 @@
 import { useToastStore } from '@/components/display/toastStore';
 import { SavedMealsList } from '@/components/food/SavedMealsList';
 import { api, type SavedMeal } from '@/lib/api';
+import { selectedFoodDate } from '@/lib/data/foodStore';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen, unmountAll } from './helpers';
 
@@ -36,11 +37,15 @@ jest.mock('@/components/display/LoadingSkeleton', () => ({
 
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
-  return { ...actual, api: { ...actual.api, savedMeals: { list: jest.fn(), log: jest.fn() } } };
+  return {
+    ...actual,
+    api: { ...actual.api, savedMeals: { list: jest.fn(), log: jest.fn() }, foodLogs: { list: jest.fn() } },
+  };
 });
 
 const list = api.savedMeals.list as jest.Mock;
 const log = api.savedMeals.log as jest.Mock;
+const dayRows = api.foodLogs.list as jest.Mock;
 
 const settle = (step: () => unknown = () => undefined) =>
   act(async () => {
@@ -58,6 +63,7 @@ beforeEach(() => {
   mockFocus.isFocused = true;
   list.mockReset();
   log.mockReset();
+  dayRows.mockReset().mockResolvedValue([]);
   useToastStore.getState().dismiss();
 });
 
@@ -121,6 +127,22 @@ test('a failed refresh on return keeps the meals under a notice, and Try again r
   await settle(retry.props.onPress as () => void);
   expect(list).toHaveBeenCalledTimes(3);
   expect(hasText(tree, en.errorState.message)).toBe(false);
+});
+
+test('a logged meal reads its day again, so the food log shows the new entries', async () => {
+  list.mockResolvedValue([BOWL]);
+  log.mockResolvedValueOnce({ entries_created: 0 });
+  const tree = await renderList();
+  await pressLog(tree);
+  expect(dayRows).toHaveBeenCalledWith({ date: selectedFoodDate() });
+});
+
+test('a failed log reads nothing again', async () => {
+  list.mockResolvedValue([BOWL]);
+  log.mockRejectedValueOnce(new Error('Network request failed'));
+  const tree = await renderList();
+  await pressLog(tree);
+  expect(dayRows).not.toHaveBeenCalled();
 });
 
 // Each item is logged as its own entry, so each is held to the per-entry bound.

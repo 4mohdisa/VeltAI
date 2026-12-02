@@ -15467,3 +15467,8 @@
 - 2026-12-03 03:28 Did not ask Isa about the saved food server limit: it stays parked under Blocked on Isa, and the secondary dish saves stay unchecked until he decides.
 - 2026-12-03 03:28 Jev suggested asking (28%). Not used: the brief forbids questions, and the open item is a parked owner step, so the loop carries on.
 - 2026-12-03 03:28 Round 930 is closed as done per the latest report, so the NEXT line moves forward to 931 and 932.
+- 2026-12-03 03:29 Chose the hunt round on meals.tsx because the Claude Code report recommended it and the closing check rule is not in play (last round was a limit check).
+- 2026-12-03 03:29 Kept the saved meal create limit check parked: it needs a shared limit helper and possibly a server change, and the report says it belongs with the server limits decision.
+- 2026-12-03 03:29 Kept NumberEntryBar Done label parked: it adds an en string and Isa has not approved new copy outside the existing rules.
+- 2026-12-03 03:29 Told Claude Code to fix only small confirmed bugs (under 20 lines, no new strings) to stay inside the time box.
+- 2026-12-03 03:29 Did not treat the Jev run signal as a reason to change the choice; Jev and the report agree.

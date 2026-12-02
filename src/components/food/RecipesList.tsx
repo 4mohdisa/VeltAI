@@ -22,7 +22,7 @@ import { Text } from '@/components/primitives/Text';
 import { useToastStore, type ActiveToast, type ToastInput } from '@/components/display/toastStore';
 import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
-import { recipeLogOverEntryLimit, slotForNow } from '@/lib/data';
+import { hydrateFoodLog, recipeLogOverEntryLimit, slotForNow } from '@/lib/data';
 import { selectedFoodDate } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type Recipe } from '@/lib/api';
@@ -91,14 +91,17 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
     }
     sending.current = true;
     setLogging(true);
+    const day = selectedFoodDate();
     try {
-      await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), selectedFoodDate()), () => {
+      await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), day), () => {
         showRecipeToast({
           message: t('recipesList.logged', { servings: servings.toFixed(1), name: sheetFor.name }),
           tone: 'success',
         });
         setSheetFor(null);
         void load();
+        // The food log reads a day only when it opens, so the new entries are read in now.
+        hydrateFoodLog(day).catch((e: unknown) => devWarn('[meals] food log refresh failed:', e));
       });
     } catch (e) {
       devWarn('[meals] recipes.log failed:', e);

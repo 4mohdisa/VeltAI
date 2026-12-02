@@ -24,7 +24,7 @@ import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { formatCalories } from '@/lib/formatting';
 import { overEntryLimit } from '@/lib/food/entryLimits';
-import { slotForNow } from '@/lib/data';
+import { hydrateFoodLog, slotForNow } from '@/lib/data';
 import { selectedFoodDate } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type SavedMeal } from '@/lib/api';
@@ -105,10 +105,13 @@ function SessionMeals({ session }: { session: number }) {
     }
     sending.current.add(meal.id);
     setLoggingIds((ids) => new Set(ids).add(meal.id));
+    const day = selectedFoodDate();
     try {
-      await storeInSession(api.savedMeals.log(meal.id, slotForNow(), selectedFoodDate()), () => {
+      await storeInSession(api.savedMeals.log(meal.id, slotForNow(), day), () => {
         showMealToast({ message: t('savedMeals.logged', { name: meal.name }), tone: 'success' });
         void load();
+        // The food log reads a day only when it opens, so the new entries are read in now.
+        hydrateFoodLog(day).catch((e: unknown) => devWarn('[meals] food log refresh failed:', e));
       });
     } catch (e) {
       devWarn('[meals] savedMeals.log failed:', e);
