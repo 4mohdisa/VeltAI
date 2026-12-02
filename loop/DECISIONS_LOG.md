@@ -15449,3 +15449,7 @@
 - 2026-12-03 03:22 Round 926 was the one allowed follow-up for row 32 step 2 and was flagged again, so the leftovers (nested react-native-screens 4.30.1, npm audit, Clerk version) are parked, not retried.
 - 2026-12-03 03:22 Row 32 step 3 (Group 2) goes next, as the brief orders row 32 before row 31 limit checks.
 - 2026-12-03 03:22 Jev signals gave run 66%, and the brief rules out ask, so run is chosen; no reason to override.
+- 2026-12-03 03:23 Flagged report (type check or tests not run): tsc was run (0 errors) and Jest was not needed because no code changed, so this round reruns tsc only and treats the flag as handled.
+- 2026-12-03 03:23 Step 4 is a status-only step, so it does not count as a second closing-check round for the same task: it records Group 3 and makes no lint or grep pass.
+- 2026-12-03 03:23 Item 24 is documented, not fixed: the 404 comes from the request URL, and the app entry is expo-router/entry.
+- 2026-12-03 03:23 Row 31 limit checks move to after row 32 Group 3, as the notes already say.

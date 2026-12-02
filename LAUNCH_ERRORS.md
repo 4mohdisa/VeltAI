@@ -80,10 +80,20 @@ expo-doctor after step 2 (expo-doctor@1.21.9): 18 of 22 checks passed, 4 failed 
 ## Group 3
 
 17. expo-doctor, package.json line 20: `expo-linking  expected ~56.0.19  found 56.0.14`
+   - FIXED (925): `~56.0.19`; 56.0.19 installed.
 18. expo-doctor, package.json line 23: `expo-router  expected ~56.2.22  found 56.2.11`
+   - FIXED (925): `~56.2.22`; 56.2.22 installed.
 19. expo-doctor, package.json line 26: `expo-sharing  expected ~56.0.27  found 56.0.23`
+   - FIXED (925): `~56.0.27`; 56.0.27 installed.
 20. expo-doctor, package.json line 27: `expo-splash-screen  expected ~56.0.16  found 56.0.14`
+   - FIXED (925): `~56.0.16`; 56.0.16 installed.
 21. expo-doctor, package.json line 29: `expo-symbols  expected ~56.0.7  found 56.0.6`
+   - FIXED (925): `~56.0.7`; 56.0.7 installed.
 22. expo-doctor, package.json line 30: `expo-web-browser  expected ~56.0.6  found 56.0.5`
+   - FIXED (925): `~56.0.6`; 56.0.6 installed.
 23. expo-doctor, package.json line 55: `jest-expo  expected ~56.0.6  found 56.0.5` / `13 packages out of date.`
+   - FIXED (925): devDependencies `~56.0.6`; 56.0.6 installed.
 24. Metro, request URL (HTTP 404 for `index.bundle?platform=ios&dev=true`; see the notes): `UnableToResolveError` / `Unable to resolve module ./index from /Users/mohammedisa/Development/projects-app/LumeAI/.:` / `None of these files exist:` / `* index(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css)` / `* index`
+   - DOCUMENTED, not fixed (927): the 404 comes from the request URL, not the app; package.json `"main": "expo-router/entry"` and no `index` file exists. Correct URL: `http://localhost:<port>/node_modules/expo-router/entry.bundle?platform=ios&dev=true` (HTTP 200 in step 1).
+
+Group 3 summary (round 927): 7 FIXED (items 17 to 23), 0 PARKED, 1 DOCUMENTED (item 24, a request URL issue with no app change needed).
