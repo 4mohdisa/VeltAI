@@ -99,7 +99,8 @@ function Integrations({ session }: { session: number }) {
   const [conns, setConns] = useState<IntegrationConnection[]>([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [busy, setBusy] = useState<string | null>(null);
+  // Each provider is busy on its own, so one's answer never ends another's spinner.
+  const [busy, setBusy] = useState<Record<string, boolean>>({});
   // The provider's page links the account that opened it, so it closes when that one leaves.
   const pageOpen = useRef(false);
 
@@ -141,13 +142,13 @@ function Integrations({ session }: { session: number }) {
 
   /** One action on a provider, then the list again. */
   const run = async <T,>(p: OAuthProvider, request: () => Promise<T>, onDone: (answer: T) => void, onFailed: (e: unknown) => void) => {
-    setBusy(p.key);
+    setBusy((was) => ({ ...was, [p.key]: true }));
     try {
       if (await storeInSession(request(), onDone)) await load();
     } catch (e) {
       onFailed(e);
     } finally {
-      if (queueSession() === session) setBusy(null);
+      if (queueSession() === session) setBusy((was) => ({ ...was, [p.key]: false }));
     }
   };
 
@@ -213,7 +214,7 @@ function Integrations({ session }: { session: number }) {
           PROVIDERS.map((p) => {
             const conn = statusOf(p.key);
             const connected = conn?.connected ?? false;
-            const working = busy === p.key;
+            const working = busy[p.key] === true;
             return (
               <Card key={p.key} variant="elevated">
                 <View style={{ gap: space.md }}>

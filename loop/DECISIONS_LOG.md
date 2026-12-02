@@ -15654,3 +15654,7 @@
 - 2026-12-03 04:43 Method 2 (random Maestro) waits for row 23, so the rotation goes method 1, then method 3 (property tests).
 - 2026-12-03 04:43 Fixes stay inside one file. Anything needing a shared hook or helper goes to Isa, as the rulings say.
 - 2026-12-03 04:43 973 shared date helper proposal stays on Blocked on Isa. No change made in 973 beyond the schedule.ts reuse of the instant.
+- 2026-12-03 04:45 Chose the per-provider busy state task, the same as Jev's top pick. It is the NEXT from round 974 and a real mid request Disconnect bug in the file method 1 is covering.
+- 2026-12-03 04:45 Round 974 changed source (Strava and WHOOP page closes on account switch, local fix). It counts as a source change, not a clean hunt round, so the exit streak stays at 7 of 10.
+- 2026-12-03 04:45 The same-frame Connect double tap is parked for a decision: it repeats a request, so it may fall under the same-frame rule.
+- 2026-12-03 04:45 ago() unreadable date is parked as a small copy and parsing fix for a later method 3 round.
