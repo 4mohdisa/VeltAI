@@ -15787,3 +15787,12 @@
 - 2026-12-03 05:23 Logged rounds 1003 and 1004 in the notes: 1003 was a bug fix (chip), 1004 was a clean hunt, so the exit streak is 1 of 10.
 - 2026-12-03 05:23 Kept the step list to five per the notes limit, though the brief allows eight.
 - 2026-12-03 05:23 Parked the misplaced test file move as a hygiene job for a later round, since it is not a bug.
+- 2026-12-03 05:25 Checkpoint round 1006 chosen because the loop note marks this round as a checkpoint; it is not a hunt round and does not count toward the exit streak.
+- 2026-12-03 05:25 Round 1005 bug (Connected apps double tap) fixed locally with a per-provider busy set in integrations.tsx; no shared hook, so no Isa OK needed for this one. The parked item 'Connect opens two sign-in pages' is closed by this fix; if Isa wants it held for useSendOnce, drop this change.
+- 2026-12-03 05:25 Exit streak reset to 0 because 1005 found a bug. 1004 was the last clean hunt round.
+- 2026-12-03 05:25 Notes trimmed to fit the 600 word limit: finished items deleted, repeats merged. Open items kept in full.
+- 2026-12-03 05:25 Rewrote the rejected prompt with 5 numbered steps (the limit is now 8 per the Isa override, but the rejection still applies, so keep it short).
+- 2026-12-03 05:25 Round 1006 is a checkpoint with no file changes, as NOTES said. It runs the full tsc and Jest once, since the last full run was at 992.
+- 2026-12-03 05:25 Removed the parked 'Connect double tap opens two sign-in pages' item. Round 1005 fixed it locally in integrations.tsx without useSendOnce, per the loop rule to fix confirmed bugs locally.
+- 2026-12-03 05:25 Kept the 1005 integrations fix. The report offered to drop it only if Isa wanted useSendOnce, and he has not said so.
+- 2026-12-03 05:25 Compressed NOTES to under 600 words. Nothing was dropped from Blocked on Isa or the open bug list.
