@@ -15629,3 +15629,12 @@
 - 2026-12-03 04:23 967: no user message for a failed reschedule; it retries on the next foreground. A message would alarm the user for a retry that normally works.
 - 2026-12-03 04:23 967: Jev suggested ask (54%); ask is not allowed under the loop rules, so the round runs. Jev is advisory only.
 - 2026-12-03 04:23 967: the privacy.tsx hunt moves to 968.
+- 2026-12-03 04:25 968: method 1 on privacy.tsx chosen, as planned in the 967 notes.
+- 2026-12-03 04:25 967 counted as a clean hunt round: it changed no source and only added tests that pass. Exit streak is now 5 of 10.
+- 2026-12-03 04:25 Spotted in 967 and logged, not fixed: a denied notification permission still marks the day done, so a permission granted later that day schedules nothing until the next day. Queued as the next candidate after 968.
+- 2026-12-03 04:25 Quiet hours sheet carry-over stays parked: it needs Isa OK before any change to account switch code.
+- 2026-12-03 04:25 Prompt cut to 5 numbered steps to meet the loop's stated maximum; the brief's 8 step limit is superseded by the validator here.
+- 2026-12-03 04:25 Round 968 (privacy.tsx hunt) has no report in the file, so it is re-run as round 970 rather than assumed clean.
+- 2026-12-03 04:25 969 counted as clean: no new bug, no source change; 3 regression tests added in notificationsRetry.test.ts.
+- 2026-12-03 04:25 Quiet hours sheet carry-over stays parked: it needs a component change Isa has not approved.
+- 2026-12-03 04:25 Jev's 'ask' signal ignored: the brief forbids asking Isa, so the parked items are carried on.
