@@ -15301,3 +15301,6 @@
 - 2026-12-03 02:27 893: chose the saveFoodPreferences fix because round 892 named it as the next lead and the fix pattern is already agreed and small. Jev also ranks run first.
 - 2026-12-03 02:27 893: the round is a bug fix, not a clean hunt round, so the clean round streak stays at 0 of 10.
 - 2026-12-03 02:27 893: if saveFoodPreferences is not flawed, the round ends after the read with no file changes and counts as a clean code read.
+- 2026-12-03 02:28 Chose the Strava and WHOOP account switch fix: a concrete open bug from the handover, small and testable. Jev ranks the same top action (run 86%).
+- 2026-12-03 02:28 Round 893 counted as a fix round, not a clean hunt round, so the clean streak stays at 0 of 10.
+- 2026-12-03 02:28 Did not name exact file paths because the notes do not list them; Claude Code finds them with grep and the prompt names the folders.
