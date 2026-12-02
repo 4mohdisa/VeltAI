@@ -15750,3 +15750,8 @@
 - 2026-12-03 05:12 Picked the hydrateFoodPreferences check from the 995 report NEXT over the notes' 996 suggestion: it is the same concrete session-switch risk just fixed for savePlan and saveFoodPreferences, and it is a read-only bug hunt with a small test.
 - 2026-12-03 05:12 Export double tap and account details Save guard moved to 997 candidates.
 - 2026-12-03 05:12 Round 994 never ran (rejected by loop), so it does not break the clean streak. Contiguous clean streak is 995 only; 996 needs to be clean to continue it.
+- 2026-12-03 05:13 Round 996 counted as a clean hunt round: hydrateFoodPreferences is guarded by storeInSession in hooks.ts:699, so no source change was needed. The prompt's file path (mutations.ts) was wrong; the code lives in hooks.ts.
+- 2026-12-03 05:13 Exit streak is now 2 of 10 contiguous clean rounds (995, 996).
+- 2026-12-03 05:13 Chose the account details Save double tap as round 997. It is a concrete, small bug on a user-facing screen. It sits in the spotted list and needs no shared hook, so it stays inside the Isa OK rule.
+- 2026-12-03 05:13 Export double tap stays in the spotted list for row 23, since it needs a simulator check.
+- 2026-12-03 05:13 Kept the blocked list unchanged. Nothing new needs Isa.

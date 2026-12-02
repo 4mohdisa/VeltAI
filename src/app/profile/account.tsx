@@ -4,7 +4,7 @@
 // this screen no longer carries a measurement toggle. (No "Change photo": a custom
 // avatar needs the native image picker, deferred to a later build — an initials
 // avatar is the v1, with no dead "coming soon" affordance.)
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -47,7 +47,13 @@ export default function AccountScreen() {
   // server has: the store is not kept across launches, and the next profile read
   // would put the old name back. A failed save keeps the typed name to try again;
   // a save answered after the account changed, or failed after it, says nothing.
+  // `saving` disables Save only on the next render, so a second tap in the same frame
+  // would send the name again and show a second toast. Keyed by session, so a save left
+  // over from the last one never holds up the next session's own.
+  const sendingIn = useRef<number | null>(null);
   const save = async () => {
+    if (sendingIn.current === session) return;
+    sendingIn.current = session;
     setSaving(true);
     const sentIn = session;
     const next = name.trim();
@@ -61,6 +67,7 @@ export default function AccountScreen() {
     } finally {
       // The next session's own save may be running by now.
       if (queueSession() === sentIn) setSaving(false);
+      if (sendingIn.current === sentIn) sendingIn.current = null;
     }
   };
 
