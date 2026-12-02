@@ -15591,3 +15591,7 @@
 - 2026-12-03 04:07 The round 957 report's server day key concern (app uses the phone time zone, server keys days its own way) is queued as 960 with the Go streak properties, because both need the server's day rule.
 - 2026-12-03 04:07 The handover's next step (privacy.tsx hunt) is kept as a later method 1 pass; ai-consent stays at 959 as the notes already say.
 - 2026-12-03 04:07 Clean round count: 957 is clean (tests only, no source change), so the exit streak is 4 of 10. Jev ranks run highest; 958 follows the plan.
+- 2026-12-03 04:10 Chose fix bug 1 (account.tsx) over Jev's ai-consent pick: round 958 confirmed a real cross-account data leak (A's name and draft reach B's profile), the report's own NEXT names it, and the same account switch path is shared with ai-consent, so the fix comes first. ai-consent moves to round 961.
+- 2026-12-03 04:10 The flagged report (958) was read only and ran no checks. This round carries the follow-up: it runs tsc and the related Jest tests, so the flag is closed by a real check, not a repeat read.
+- 2026-12-03 04:10 Bug 2 (scan.ts fallback limit) is parked until round 960. Default outcome when chosen: the failed card with the existing over-limit copy, the same as the review path. Recorded so no owner choice is needed.
+- 2026-12-03 04:10 Round 958 found two bugs, so it does not count as a clean hunt round.

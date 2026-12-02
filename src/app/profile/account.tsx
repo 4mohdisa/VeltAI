@@ -4,7 +4,7 @@
 // this screen no longer carries a measurement toggle. (No "Change photo": a custom
 // avatar needs the native image picker, deferred to a later build — an initials
 // avatar is the v1, with no dead "coming soon" affordance.)
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -19,8 +19,10 @@ import { showToast } from '@/components/display/toastStore';
 import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
 import { useUserProfile } from '@/lib/data';
+import { storeInSession } from '@/lib/data/session';
 import { useUserStore } from '@/lib/data/userStore';
 import { api } from '@/lib/api';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 export default function AccountScreen() {
   const { t } = useTranslation();
@@ -29,22 +31,36 @@ export default function AccountScreen() {
   const [draft, setName] = useState<string | null>(null);
   const name = draft ?? profile.name;
   const [saving, setSaving] = useState(false);
+
+  // The typed name belongs to the session it was typed in: a new one starts from its
+  // own saved name, and a save answered after it counts for nothing.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [typedIn, setTypedIn] = useState(session);
+  if (typedIn !== session) {
+    setTypedIn(session);
+    setName(null);
+    setSaving(false);
+  }
   const dirty = name.trim().length > 0 && name.trim() !== profile.name;
 
   // Persist the display name (AUDIT_REPORT.md M7). The store takes it only once the
   // server has: the store is not kept across launches, and the next profile read
-  // would put the old name back. A failed save keeps the typed name to try again.
+  // would put the old name back. A failed save keeps the typed name to try again;
+  // a save answered after the account changed, or failed after it, says nothing.
   const save = async () => {
     setSaving(true);
+    const sentIn = session;
     const next = name.trim();
     try {
-      await api.profile.update({ display_name: next });
-      useUserStore.getState().setProfile({ name: next });
-      showToast({ message: t('settings.accountDetails.nameUpdated'), tone: 'success' });
+      await storeInSession(api.profile.update({ display_name: next }), () => {
+        useUserStore.getState().setProfile({ name: next });
+        showToast({ message: t('settings.accountDetails.nameUpdated'), tone: 'success' });
+      });
     } catch {
       showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
     } finally {
-      setSaving(false);
+      // The next session's own save may be running by now.
+      if (queueSession() === sentIn) setSaving(false);
     }
   };
 
