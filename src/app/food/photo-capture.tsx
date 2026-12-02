@@ -48,12 +48,15 @@ export default function PhotoCaptureScreen() {
   const cameraRef = useRef<CameraView>(null);
   const [shots, setShots] = useState<Shot[]>([]);
   const [capturing, setCapturing] = useState(false);
+  // A second tap lands before `capturing` re-renders; Use clears it never, as the screen leaves.
+  const sending = useRef(false);
 
   const nextAngle: Angle = ANGLE_ORDER[Math.min(shots.length, 2)];
   const done = shots.length >= 3;
 
   const finish = (finalShots: Shot[]) => {
-    if (finalShots.length === 0) return;
+    if (finalShots.length === 0 || sending.current) return;
+    sending.current = true;
     startMultiPhotoScan(
       finalShots.map((s) => ({ image_base64: s.base64, mime_type: 'image/jpeg', angle: s.angle })),
       slotFromParam(slot),
@@ -69,15 +72,16 @@ export default function PhotoCaptureScreen() {
   };
 
   const capture = async () => {
-    if (capturing || done) return;
-    // 5.1.2(i): photos go to Google Gemini — the consent screen comes before
-    // the first capture; nothing is taken or uploaded without it.
-    if (!(await hasAiConsent())) {
-      navigate('/ai-consent');
-      return;
-    }
+    if (sending.current || done) return;
+    sending.current = true;
     setCapturing(true);
     try {
+      // 5.1.2(i): photos go to Google Gemini — the consent screen comes before
+      // the first capture; nothing is taken or uploaded without it.
+      if (!(await hasAiConsent())) {
+        navigate('/ai-consent');
+        return;
+      }
       const photo = await cameraRef.current?.takePictureAsync({ base64: true, quality: 0.6 });
       if (photo?.base64) {
         setShots((prev) => [...prev, { base64: photo.base64 as string, angle: nextAngle, uri: photo.uri }]);
@@ -98,6 +102,7 @@ export default function PhotoCaptureScreen() {
         showToast({ message: t('photoCapture.captureFailed'), tone: 'error' });
       }
     } finally {
+      sending.current = false;
       setCapturing(false);
     }
   };

@@ -15481,3 +15481,6 @@
 - 2026-12-03 03:33 Round 934 is a hunt round on the next food screen, as planned in NOTES. It is not a closing-check round, so the no-two-closing-checks rule holds.
 - 2026-12-03 03:33 No simulator or Maestro flow this round: it is not row 23 or a soak row.
 - 2026-12-03 03:33 Jev signals are advisory: low risk and a clean last task, so keep the planned hunt round.
+- 2026-12-03 03:35 935: photo-capture hunt chosen. It is the next uncovered food screen that starts the AI scan, and the notes name it as next. The clean hunt count stays at 0 of 10 because 934 found a bug.
+- 2026-12-03 03:35 935: barcode teardown item kept parked (not user reachable, flagged in 934).
+- 2026-12-03 03:35 935: prompt kept to 5 steps and one screen to respect the loop limit in the notes.

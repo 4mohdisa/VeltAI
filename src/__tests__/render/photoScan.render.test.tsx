@@ -372,3 +372,37 @@ test('without consent, Capture opens /ai-consent and takes no photo and sends no
   expect(mockPipelineMulti).not.toHaveBeenCalled();
   expect(mockAnalyze).not.toHaveBeenCalled();
 });
+
+// Double send guard: a second tap in the same moment, before the screen re-renders.
+test('two quick taps on Capture take one photo, not two shots of the same angle', async () => {
+  mockTakePicture.mockResolvedValue({ base64: 'b64-top' });
+  const tree = renderCapture();
+  const shutter = findAll(tree, (p) => p.accessibilityLabel === 'Capture photo')[0].props.onPress as () => void;
+  act(() => {
+    shutter();
+    shutter();
+  });
+  await settle();
+
+  expect(mockTakePicture).toHaveBeenCalledTimes(1);
+  expect(findAll(tree, (p) => p.title === 'Use this photo')).not.toHaveLength(0);
+});
+
+test('two quick taps on Use this photo start one scan, not two', async () => {
+  mockTakePicture.mockResolvedValue({ base64: 'b64-top' });
+  mockPipeline.mockResolvedValue({ log_id: 'log-top', scan_session_id: 'sess-top', status: 'analyzing' });
+  const tree = renderCapture();
+  press(tree, 'Capture photo');
+  await settle();
+  const use = findAll(tree, (p) => p.title === 'Use this photo')[0].props.onPress as () => void;
+  act(() => {
+    use();
+    use();
+  });
+  await act(async () => {
+    await scanChainsSettled();
+  });
+
+  expect(mockPipeline).toHaveBeenCalledTimes(1);
+  expect(useFoodStore.getState().meals.flatMap((m) => m.items).filter((i) => i.pending)).toHaveLength(1);
+});
