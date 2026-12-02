@@ -395,11 +395,6 @@ export const logMeal = (
   return id;
 };
 
-/** Save a log whose body the screen built itself (quick add, label scan), then
- *  show it. Unlike logMeal it waits for the server's answer: a refusal throws and
- *  leaves no row, null means queued. The row carries the queue key either way, so
- *  a refresh keeps it until it syncs (hydrateFoodLog). With `onExpired`, a save
- *  that met an expired session is queued too, instead of refused, and it is called. */
 /** True when logging `servings` of a recipe would put more in one log than the
  *  server's per-entry bound allows. The server writes one row per ingredient, each
  *  no larger than the whole, so a whole within the bound keeps every row within it.
@@ -415,6 +410,11 @@ export function recipeLogOverEntryLimit(recipe: Recipe, servings: number): boole
   });
 }
 
+/** Save a log whose body the screen built itself (quick add, label scan), then
+ *  show it. Unlike logMeal it waits for the server's answer: a refusal throws and
+ *  leaves no row, null means queued. The row carries the queue key either way, so
+ *  a refresh keeps it until it syncs (hydrateFoodLog). With `onExpired`, a save
+ *  that met an expired session is queued too, instead of refused, and it is called. */
 export async function saveFoodLog(
   slot: MealSlot,
   item: NewFoodItem,

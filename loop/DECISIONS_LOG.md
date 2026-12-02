@@ -15422,3 +15422,7 @@
 - 2026-12-03 03:07 Quick add limit check (919) accepted: checks the same entry object that is saved, no copied limits beyond the shared helper.
 - 2026-12-03 03:07 Limit checks for custom food, food detail item editor and saved meals log stay open and are queued after the hunt round, one per round.
 - 2026-12-03 03:07 Recipe log server limit and the other Isa rulings stay on Blocked on Isa; not retried.
+- 2026-12-03 03:09 Chose custom food save as round 921 because the notes name it as the next limit check, and it is the same pattern as quick add (919), so it is a small, low risk change.
+- 2026-12-03 03:09 Kept to 5 numbered steps and one screen, per the loop limits in the notes.
+- 2026-12-03 03:09 No simulator flow this round; it belongs to row 23 and the soak rows.
+- 2026-12-03 03:09 Round 920 height comma fix accepted as done (the 920 report shows a new test that failed before the fix and passes now).

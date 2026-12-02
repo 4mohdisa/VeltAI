@@ -17,6 +17,7 @@ import { slotFromParam } from '@/lib/data/scan';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 
 type Macros = { calories: string; protein: string; carbs: string; fat: string; fibre: string };
 
@@ -51,6 +52,11 @@ export default function CustomFoodScreen() {
       // A blank fibre field is "not known", which is not 0 g.
       ...(macros.fibre.trim() !== '' ? { fibre: num(macros.fibre) } : {}),
     };
+    // Per 100 g, and the meal log is 100 g: over the server's per-entry bound it would be refused.
+    if (overEntryLimit(food)) {
+      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
     saveFood({ ...food, servingG: 100 });
     if (slot) {
       const meal = slotFromParam(slot);
