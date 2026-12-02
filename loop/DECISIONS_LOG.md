@@ -15510,3 +15510,8 @@
 - 2026-12-03 03:44 940: chose the fallbackSyncScan shape check, the pending task in NOTES. It matches the Jev top pick (run). Reason: an unchecked save can write a food named undefined.
 - 2026-12-03 03:44 940: prompt limited to 5 steps, one screen kind, branch rule included (the earlier rejection was for a missing branch rule).
 - 2026-12-03 03:44 940: full Jest run deferred to the next checkpoint, per the 'Never two closing checks in a row' rule and the time box.
+- 2026-12-03 03:45 Chose 941 (trackScanStart null start answer) as the next step. It is the NEXT item in the notes and the reported spotted bug. It is a small, bounded fix.
+- 2026-12-03 03:45 Full Jest checkpoint moved to round 942, not this round, so this round stays a single step with changed-file tests only.
+- 2026-12-03 03:45 Jev top pick was a run action at 91%. Kept it, since it matches the planned order and no concrete reason to override appeared.
+- 2026-12-03 03:45 Prompt limited to 5 numbered steps and reuses isPipelineStart or the gymShapes helpers, so no new shape checker is written.
+- 2026-12-03 03:45 The stale scan.ts:318 comment in photoScan.render.test.tsx is left for a later comments pass. It is not a behaviour bug.

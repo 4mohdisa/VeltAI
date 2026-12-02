@@ -37,6 +37,7 @@ import {
   updateFoodLogStatus,
 } from '@/lib/data/scan';
 import { useFoodStore, type StoredFoodItem } from '@/lib/data/foodStore';
+import { hasPendingCreate } from '@/lib/data/mutations';
 import { aiDetectedItems } from '@/lib/mock/ai';
 
 // scan.ts guards its warns behind __DEV__; make sure it exists in the node env.
@@ -196,6 +197,36 @@ describe('startPhotoScan (async pipeline)', () => {
     expect(pollerMock).not.toHaveBeenCalled();
     expect(analyzeMock).not.toHaveBeenCalled();
     expect(newSince(pre)[0]).toMatchObject({ name: 'Scan failed', status: 'failed' });
+  });
+
+  // trackScanStart used to throw on these, so its pending create was never forgotten.
+  test.each([
+    ['no body', null],
+    ['an object with no log_id', { scan_session_id: 'sess-1', status: 'analyzing' }],
+  ])('a start answer with %s leaves no pending create', async (_label, answer) => {
+    pipelineMock.mockResolvedValue(answer);
+    const pre = idsNow();
+    startPhotoScan('IMG');
+    const [row] = newSince(pre);
+    await flush();
+    expect(hasPendingCreate(row.id)).toBe(false);
+    expect(newSince(pre)[0]).toMatchObject({ name: 'Scan failed', status: 'failed' });
+    expect(pipelineMock).toHaveBeenCalledTimes(1);
+    expect(analyzeMock).not.toHaveBeenCalled();
+  });
+
+  test('a valid start answer is tracked until it lands, then polled', async () => {
+    let answer!: (v: unknown) => void;
+    pipelineMock.mockReturnValue(new Promise((r) => (answer = r)));
+    const pre = idsNow();
+    startPhotoScan('IMG');
+    const [row] = newSince(pre);
+    expect(hasPendingCreate(row.id)).toBe(true);
+    answer({ log_id: 'log-1', scan_session_id: 'sess-1', status: 'analyzing' });
+    await flush();
+    expect(hasPendingCreate(row.id)).toBe(false);
+    expect(pollerMock.mock.calls[0][0]).toBe('log-1');
+    expect(newSince(pre)[0]).toMatchObject({ scanSessionId: 'sess-1', serverLogId: 'log-1' });
   });
 
   test('pipeline rejection falls back to sync /api/scan and confirms directly (no review)', async () => {

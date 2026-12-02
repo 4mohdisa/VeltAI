@@ -20,6 +20,7 @@ import type { EntryMethod, MealSlot, SavedFood } from '@/lib/mock/data';
 import { devWarn } from '@/lib/env';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { isText, withFields } from './gymShapes';
 
 const food = () => useFoodStore.getState();
 const gym = () => useGymStore.getState();
@@ -150,12 +151,17 @@ const reportRemovedScan = (itemId: string, item: StoredFoodItem): void => {
   else sendDiscardSignal(itemId);
 };
 
+export const isFilledText = (v: unknown) => isText(v) && v !== '';
+/** A start answer with no row to poll would show 'Analyzing…' until the poller's deadline. */
+export const isPipelineStart = withFields({ log_id: isFilledText });
+
 /** A pipeline scan waiting for its server row: removing the scan meanwhile deletes
  *  that row, and reports the discard, once it is known. Forgotten on the answer, which
- *  gives the row to the scan. */
+ *  gives the row to the scan; an answer with no row gives none. */
 export const trackScanStart = (localId: string, started: Promise<ScanPipelineStart>): void => {
   const create = started.then(
     (scan) => {
+      if (!isPipelineStart(scan)) return null;
       sendDiscardSignal(localId, scan.scan_session_id);
       return scan.log_id;
     },

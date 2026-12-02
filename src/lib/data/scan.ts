@@ -4,7 +4,7 @@
 // mock resolution is the offline experience (capture-first UX keeps working).
 import { api, ApiError, type FoodLog, type ScanPipelineStart } from '@/lib/api';
 import { track } from '@/lib/analytics';
-import { activePollers, deleteFoodItem, logMeal, queueMealCreate, removedScans, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
+import { activePollers, deleteFoodItem, isFilledText, isPipelineStart, logMeal, queueMealCreate, removedScans, SCAN_CONFIRM_PATH, stopPoller, supersedeFoodEdits, trackScanStart } from './mutations';
 import { barcodeProductFromApi, SLOTS } from './mappers';
 import { findFoodItem, useFoodStore, type StoredFoodItem } from './foodStore';
 import { startScanPoller } from './scanPoller';
@@ -136,9 +136,6 @@ const toItem = (d: DetectedItem) => ({
 
 const pendingPlaceholder = { name: 'Analyzing…', quantityG: 0, calories: 0, protein: 0, carbs: 0, fat: 0 };
 
-const isFilledText = (v: unknown) => isText(v) && v !== '';
-// A start answer with no row to poll would show 'Analyzing…' until the poller's deadline.
-const isPipelineStart = withFields({ log_id: isFilledText });
 // What the review row reads of a 'ready' log or a sync /api/scan answer; anything
 // else would put undefined in the row (and, for the sync answer, on the server).
 const isReadyLog = withFields({
