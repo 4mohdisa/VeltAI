@@ -12,6 +12,7 @@ import { APP_SCHEME } from '@/lib/appVersion';
 import en from '@/lib/i18n/locales/en.json';
 import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { setItem } from '@/lib/storage/secureStore';
+import { pickFrom } from '../helpers/seededPick';
 import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpers';
 
 const mockList = jest.fn();
@@ -336,5 +337,57 @@ describe('in the same account', () => {
     expectB(tree);
     await settleAfter(() => setQueueAccount('user-b'));
     expect(closePage).not.toHaveBeenCalled();
+  });
+});
+
+// Round 983: the row 23 Maestro walk (open the page, switch account, come back, tap Connect,
+// go back) in a seeded random order, three rounds per seed. The provider's page opens only
+// for the account signed in when Connect was tapped, closes when that account leaves, and a
+// late answer from it counts for nothing.
+describe('a random walk over switches, Connect and leaving the page', () => {
+  const STEPS = ['switch', 'connect then back', 'connect then switch', 'leave and return'] as const;
+
+  test.each([1, 983, 20261203])('seed %i', async (seed) => {
+    const pick = pickFrom(seed);
+    let account = 'user-a';
+    const opened: string[] = [];
+    let closes = 0;
+    mockList.mockResolvedValue(NONE);
+    mockConnect.mockImplementation(() => Promise.resolve({ url: `https://strava.test/${account}` }));
+    let tree = await render();
+
+    const switchAccount = async () => {
+      account = account === 'user-a' ? 'user-b' : 'user-a';
+      await settleAfter(() => setQueueAccount(account));
+    };
+
+    for (let round = 0; round < 3; round++) {
+      for (const step of STEPS.map(() => pick(STEPS))) {
+        if (step === 'switch') await switchAccount();
+        if (step === 'leave and return') {
+          unmountAll();
+          tree = await render();
+        }
+        if (step === 'connect then back') {
+          browser.mockResolvedValueOnce({ type: 'cancel' } as never);
+          await press(tree, CONNECT);
+          opened.push(account);
+        }
+        if (step === 'connect then switch') {
+          const page = hold(browser as unknown as jest.Mock);
+          await press(tree, CONNECT);
+          opened.push(account);
+          await switchAccount();
+          closes++;
+          await settleAfter(() => page.answer({ type: 'success', url: `${RETURN_TO}success` }));
+        }
+        expect({ seed, round, step, closes: closePage.mock.calls.length }).toEqual({ seed, round, step, closes });
+        expect(browser.mock.calls.map(([url]) => url)).toEqual(opened.map((who) => `https://strava.test/${who}`));
+        expect(track).not.toHaveBeenCalled();
+        expect(toast()).toBeNull();
+        expectB(tree);
+      }
+    }
+    expect(closes).toBeGreaterThan(0);
   });
 });

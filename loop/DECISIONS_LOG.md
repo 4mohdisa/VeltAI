@@ -15684,3 +15684,11 @@
 - 2026-12-03 04:54 Method 2 chosen over method 1 on a new target: the last method 1 round already covered integrations.tsx and the next file would repeat a reviewed area.
 - 2026-12-03 04:54 Same-frame Connect double tap stays parked: needs Isa's OK on useSendOnce.
 - 2026-12-03 04:54 Spotted-not-fixed items from the 980 report (Strava error return detail needs a backend change) recorded, not started.
+- 2026-12-03 04:56 Jev said ask at 90%. Not taken: the brief forbids action ask. The macro split decision is parked as an owner check in OWNER_CHECKS_phase4.md, and the loop carries on.
+- 2026-12-03 04:56 The macro split bug (deriveTargets.ts and derive.go must change together) is not fixed this round: it needs Isa's choice (raise the minimum target, cap protein, or warn). Recorded in Blocked on Isa.
+- 2026-12-03 04:56 Method 3 (random Maestro) is allowed because row 31 is a soak row. If Maestro or the simulator is missing, the flow is written and parked, not installed.
+- 2026-12-03 04:56 The 981 round counts as a changed-code round (test.failing pin added, no fix), so it does not count as a clean hunt round. Exit streak stays at 7 of 10.
+- 2026-12-03 04:56 Kept the planned method 3 target from 982 (integrations.tsx), since Jev's ask at 19 percent is not allowed by the rules.
+- 2026-12-03 04:56 Cut the prompt to 5 numbered steps because the loop rejected the 8 step prompt.
+- 2026-12-03 04:56 Simulator and Maestro use allowed in row 31 (soak), so method 3 may run them.
+- 2026-12-03 04:56 Shared hook and account switch changes stay parked until Isa's OK.
