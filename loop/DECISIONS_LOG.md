@@ -15338,3 +15338,7 @@
 - 2026-12-03 02:38 Label scan fibre fix first: it is the next item in NEXT and is a small local change.
 - 2026-12-03 02:38 No shared number parser: the fix stays in label-scan.tsx, as Isa's ruling requires.
 - 2026-12-03 02:38 Compressed the notes to keep them under 600 words; no finished work removed from the record, only merged.
+- 2026-12-03 02:39 Round 902 is the one allowed follow-up for the round 901 flag (tests not run beyond the changed file). Did not start a second follow-up.
+- 2026-12-03 02:39 Chose candidate 1 because the fibre change may break two regression suites that read this screen; Jev's 61% run also points here.
+- 2026-12-03 02:39 Empty fibre still stores 0 g on the server until Isa rules on a nullable fibre column, so no schema change in this round.
+- 2026-12-03 02:39 Candidate 2 and 3 stay in Spotted, not fixed, for the next hunt rounds.

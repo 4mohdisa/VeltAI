@@ -1,8 +1,8 @@
-# Lume Loop Notes: Phase 4 (round 901, retry)
+# Lume Loop Notes: Phase 4 (round 902)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch branches. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-Round 901 retry: label scan fibre empty saves 0 g (src/app/food/label-scan.tsx). The 8-step prompt was rejected (max 5 steps), so the rewritten prompt has 5 steps. Then 18 act warnings (featureFeedbackHost, clerkBridgePushToken tests). Then the servings sheet drag past close point during a send. Ask Lume 402/403 stays parked until a screen state is approved. One hunt method per round, rotating. Next checkpoint: full tsc and full Jest suite, no file changes.
+Round 902 (the one follow-up for the 901 flag): run phreg tests phase14Regression.test.ts and fibrePipeline.test.ts with jest --ci; fix only a source-text or fibre-0 assertion tied to the empty-fibre change. Then the 18 act warnings (featureFeedbackHost, clerkBridgePushToken tests). Then the servings sheet drag past close point during a send. Ask Lume 402/403 stays parked until a screen state is approved. One hunt method per round, rotating. Next checkpoint: full tsc and full Jest suite, no file changes.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9, 23, 31.
@@ -10,11 +10,12 @@ Gates at 890: tsc 0; Jest 441 suites, 4,083 tests; Go race 49 ok.
 Clean hunt rounds: 0 of 10. Streak reset at 881, 884, 886, 887, 889, 892, 893, 895 to 899.
 
 ## Limits
-Max 5 steps per prompt (loop rule). Up to 3 screens of one kind. One follow-up per flagged task, then park. Never two closing-check rounds in a row. No git in prompts. Branch rule in every prompt. No simulator until row 23 and soak. Go checkpoints use -count=1.
+Max 5 steps per prompt. Up to 3 screens of one kind. One follow-up per flagged task, then park. Never two closing-check rounds in a row. No git in prompts. Branch rule in every prompt. No simulator until row 23 and soak. Go checkpoints use -count=1.
 
 ## Blocked on Isa (do not retry)
 - Release: apply 20261201000002 to hosted Supabase before row 31 item 3. Backend deploys before app.
 - Urgent: scan model shuts 1 Dec 2026. Isa runs one live scan, rotates LUME_TEST_GEMINI_API_KEY, clears transcript.
+- Fibre: empty fibre saves 0 g until food log fibre is nullable (schema migration). Isa ruling needed.
 - Rulings: scan removed then sign out; 403 vs 404 for others' food; queue keys, idempotency, pool size, migrations; resend (keep); feedback dedup; queue.ts gap 2; gym exercise unique index; withdrawal (OWNER_CHECKS 194, 195); recipe and list step keys; shared number parser; shared account switch hook.
 - Account switch scope: should screens (Strava/WHOOP, others) close on an account switch app-wide?
 - Product: custom targets, goal mode, macro split, units persistence; typed 0 macros save as 0.
@@ -24,13 +25,13 @@ Max 5 steps per prompt (loop rule). Up to 3 screens of one kind. One follow-up p
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: 19, 14, bugs 12, 13, 16, 18, 20; hunt rounds 850 to 873, 876, 878, 879, 881 to 898; template duration clear (899, backend schedule.go change accepted); 901 scan fibre pending.
+Done: 19, 14, bugs 12, 13, 16, 18, 20; hunt rounds 850 to 873, 876, 878, 879, 881 to 898; template duration clear (899, backend schedule.go change accepted); 901 scan fibre (partial, see NEXT).
 Exit: 10 clean hunt rounds, all gates green.
 
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 19 failed withdrawal undone after restart. 20 custom targets, goal mode, units memory only.
 
 Ask Lume: 402 shows 'no answer' after paywall and loses the question; 403 clears it (parked, needs new state).
-Typed-number leftovers (parked until parser approved): gym parameter 1,5 dropped; kg to lb drops comma; 1,234 read as 1.234; macros typed 0 save as 0 (Isa question); template PATCH optional fields other than duration may drop cleared values (unverified). Label scan fibre: round 901.
+Typed-number leftovers (parked until parser approved): gym parameter 1,5 dropped; kg to lb drops comma; 1,234 read as 1.234; macros typed 0 save as 0 (Isa question); template PATCH optional fields other than duration may drop cleared values (unverified).
 
 ## Spotted, not fixed
 Toast after leaving My Meals or SavedMealsList (minor, SavedMealsList fixed). 403 on covered ai-consent shows Allow. createExercise validates before repeat key. 18 act warnings. On-screen content stays until the queue stores a switch (needs queue.ts). Fast A to B to A may keep B's data (not reproduced). Goals plan save after account switch may show wrong account. Servings sheet can be dragged past the close point during a send and stays there. NumberEntryBar Done label is hard-coded English (fine, English only). Simulator check of NumberEntryBar refusal and scrim guard still needed in row 23.
@@ -39,7 +40,7 @@ Toast after leaving My Meals or SavedMealsList (minor, SavedMealsList fixed). 40
 Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block repeated in six files (shared hook needs Isa OK); src/app/food/meals.tsx:26 literal in comment.
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Keyed sessions: key={session} via useSyncExternalStore plus storeInSession. Double send guard: sending ref before the send, cleared in finally. Account switch saves return true only for the starting account. Shared number parser and shared hooks need Isa's OK, so fixes stay local. Round 899: template duration fix needed a backend change in schedule.go; kept. Round 900: automatic scope flag on 899 closed with no follow-up. Round 901: prompt rewritten to 5 steps after loop rejection. Jev advisory only, never mentioned to Claude Code.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Keyed sessions: key={session} via useSyncExternalStore plus storeInSession. Double send guard: sending ref before the send, cleared in finally. Account switch saves return true only for the starting account. Shared number parser and shared hooks need Isa's OK, so fixes stay local. Round 899: template duration fix needed a backend change in schedule.go; kept. Round 900: automatic scope flag on 899 closed with no follow-up. Round 901: fibre change done, tests on changed file only, flagged; round 902 is the one follow-up. Jev advisory only, never mentioned to Claude Code.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone mock: Adelaide. Render tests are *.render.test.tsx and mock LoadingSkeleton. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Tests never go under src/app. zsh does not split variables: use arrays. Branch check: read .git/HEAD, never run git.
