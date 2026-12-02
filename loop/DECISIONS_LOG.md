@@ -15709,3 +15709,11 @@
 - 2026-12-03 05:01 985: picked Jev's candidate (Method 3, unit round trip and rounding). No conflicting reason: the notes already list it as the next hunt method, and the last round left nothing half built.
 - 2026-12-03 05:01 985: goals.source meaning moved to Blocked on Isa. The Profile plan save sends 'onboarding' and the backend stores any text. Needs Isa's call before any backend change.
 - 2026-12-03 05:01 985: Jev's risk was 1.2 of 2 and not dangerous. No hosted service or destructive step is involved, so the loop continues rather than stopping.
+- 2026-12-03 05:03 986: method 1 on integrations.tsx, as the notes plan says. Jev ranked run 80%; the chosen task matches the planned method rotation and is small.
+- 2026-12-03 05:03 SavePlan extra test from the 985 report is parked: it is an extra test with no bug, and the notes already park it.
+- 2026-12-03 05:03 Simulator and Maestro stay out of this round: row 31 may use them, but this round is a code read method.
+- 2026-12-03 05:03 986 prompt was rejected for not naming loop/phase4: 987 prompt now names the branch, checks .git/HEAD and bans git commands.
+- 2026-12-03 05:03 Method 2 chosen over method 4 because Maestro is not installed and simulator runs wait for row 23 and the soak.
+- 2026-12-03 05:03 Kept the rotation: methods 1, 2, 3, 4 in order, one per round, no closing checks back to back.
+- 2026-12-03 05:03 Jev ranked run 80% and risk 0.9; the run decision is kept. Risk is handled by the no git, no push and branch check rules in the prompt.
+- 2026-12-03 05:03 Prompt limited to 5 numbered steps and one screen, per the notes limit.
