@@ -15472,3 +15472,7 @@
 - 2026-12-03 03:29 Kept NumberEntryBar Done label parked: it adds an en string and Isa has not approved new copy outside the existing rules.
 - 2026-12-03 03:29 Told Claude Code to fix only small confirmed bugs (under 20 lines, no new strings) to stay inside the time box.
 - 2026-12-03 03:29 Did not treat the Jev run signal as a reason to change the choice; Jev and the report agree.
+- 2026-12-03 03:31 Chose the one allowed follow-up for the flagged round 932 report, because the sibling tests were not run and may warn.
+- 2026-12-03 03:31 Kept the fix to test files only, since the production change already passed its own tests and tsc.
+- 2026-12-03 03:31 Left the out of order load fix parked: it needs a request counter in two lists, which is a larger change than one follow-up round.
+- 2026-12-03 03:31 Kept Row 31 open; the clean hunt rounds count stays at 0 of 10.

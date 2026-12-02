@@ -26,7 +26,10 @@ jest.mock('@/components/display/LoadingSkeleton', () => ({
 
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
-  return { ...actual, api: { ...actual.api, savedMeals: { list: jest.fn(), log: jest.fn() } } };
+  return {
+    ...actual,
+    api: { ...actual.api, savedMeals: { list: jest.fn(), log: jest.fn() }, foodLogs: { list: jest.fn().mockResolvedValue([]) } },
+  };
 });
 
 jest.mock('@/lib/storage/secureStore', () => ({

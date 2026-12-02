@@ -21,6 +21,7 @@ jest.mock('@/lib/api', () => ({
       list: (...args: unknown[]) => mockList(...args),
       log: (...args: unknown[]) => mockLog(...args),
     },
+    foodLogs: { list: jest.fn().mockResolvedValue([]) },
   },
 }));
 
