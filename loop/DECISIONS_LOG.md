@@ -15515,3 +15515,7 @@
 - 2026-12-03 03:45 Jev top pick was a run action at 91%. Kept it, since it matches the planned order and no concrete reason to override appeared.
 - 2026-12-03 03:45 Prompt limited to 5 numbered steps and reuses isPipelineStart or the gymShapes helpers, so no new shape checker is written.
 - 2026-12-03 03:45 The stale scan.ts:318 comment in photoScan.render.test.tsx is left for a later comments pass. It is not a behaviour bug.
+- 2026-12-03 03:46 942 chose the full Jest checkpoint because mutations.ts is loaded by many suites and the last full run was round 938.
+- 2026-12-03 03:46 Failures caused by this session get one fix round; other failures are recorded and parked, not fixed, to stay within the time box.
+- 2026-12-03 03:46 No simulator or Maestro in this round (row 23 and soak only).
+- 2026-12-03 03:46 Ranked candidates 2 and 3 are spotted items for later hunt rounds, not part of the checkpoint.
