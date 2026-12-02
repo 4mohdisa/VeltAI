@@ -15317,3 +15317,8 @@
 - 2026-12-03 02:31 Ask Lume 402 and 403 stay parked: they need a new screen state Isa has not approved.
 - 2026-12-03 02:31 Round 896 counted as a fix, so the clean hunt streak stays at 0 of 10.
 - 2026-12-03 02:31 Jev ranked the stray comment first earlier; that was already done, so the advisory pick moved to the next open bug. Jev's risk reading (1.1 of 2) is noted, with no stop needed.
+- 2026-12-03 02:34 Picked the servings sheet scrim fix because the previous notes put it next after NumberEntryBar; it is a core entry bug in one component.
+- 2026-12-03 02:34 Kept the NumberEntryBar device check parked: simulator flows are for row 23 and the soak, and this round is a code fix.
+- 2026-12-03 02:34 Did not translate the hard-coded 'Done' label: the app is English only per Isa's override.
+- 2026-12-03 02:34 Did not run the full suite this round: the checkpoint is due at the next full round; the changed files are enough for this fix.
+- 2026-12-03 02:34 Ask Lume 402/403 stays parked until a screen state is approved by Isa.

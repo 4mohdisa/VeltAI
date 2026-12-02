@@ -165,7 +165,10 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
 
       <BottomSheet
         visible={sheetFor !== null}
-        onClose={() => setSheetFor(null)}
+        // A log in flight keeps its sheet: it closes itself when the log lands.
+        onClose={() => {
+          if (!sending.current) setSheetFor(null);
+        }}
         title={sheetFor ? t('recipesList.logName', { name: sheetFor.name }) : undefined}
       >
         <Stepper
