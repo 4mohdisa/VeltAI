@@ -15554,3 +15554,6 @@
 - 2026-12-03 03:55 Jev advisory suggested ask or stop at low confidence. Kept run: the checkpoint is read only and reversible, and stop is not warranted (no hosted service, no destructive step). We never ask Isa.
 - 2026-12-03 03:55 950 bug (account name saved before server accepted it) counts as a found bug, so the clean streak resets to 0 of 10.
 - 2026-12-03 03:55 Parked savedOffline key removal: localeParity now requires es and fr to have no keys missing from en. Removing it from en alone would leave extra keys in es and fr, so it waits for a parity test change that matches the override.
+- 2026-12-03 03:57 952: took Jev's candidate (Preferences method 1) over my planned method 2, because open bug 20 (units memory only) and the round 950 save fix both live on this save path. Property tests move to round 953.
+- 2026-12-03 03:57 952: round 951 checkpoint was a closing check, so 952 is a hunt round, not another check.
+- 2026-12-03 03:57 952: no shared number parser or account switch hook changes without Isa's OK.
