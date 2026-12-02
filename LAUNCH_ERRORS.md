@@ -49,7 +49,7 @@ Also done in this round, as asked (these items sit in Groups 2 and 3 below):
 - FIXED items 13 to 23 (the 11 patch mismatches), applied with `npx expo install`: @expo/ui ~56.0.26, expo ~56.0.24, expo-blur ~56.0.4, expo-image ~56.0.13, expo-linking ~56.0.19, expo-router ~56.2.22, expo-sharing ~56.0.27, expo-splash-screen ~56.0.16, expo-symbols ~56.0.7, expo-web-browser ~56.0.6, jest-expo ~56.0.6.
 - Item 12: see the Step 2 follow-up.
 
-expo-doctor after step 2 (expo-doctor@1.21.9): 18 of 22 checks passed, 4 failed (was 16 of 22). Still failing: Clerk peer dependencies (items 3, 4), duplicates (items 6 to 9 and the react-native-screens copy), Hermes V1 regression (item 10, now on expo@56.0.24), and the react-native-screens minor mismatch (item 12).
+expo-doctor at the row 32 closing check (round 929, expo-doctor@1.21.9): 19 of 22 checks passed, 3 failed (was 16 of 22 in step 1). Still failing, all parked for Isa: Clerk peer dependencies (items 3, 4), duplicates (items 6 to 9 and the nested react-native-screens 4.30.1 copy), Hermes V1 regression (item 10, on expo@56.0.24).
 
 ## Step 2 follow-up (round 925)
 

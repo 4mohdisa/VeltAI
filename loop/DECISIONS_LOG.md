@@ -15453,3 +15453,8 @@
 - 2026-12-03 03:23 Step 4 is a status-only step, so it does not count as a second closing-check round for the same task: it records Group 3 and makes no lint or grep pass.
 - 2026-12-03 03:23 Item 24 is documented, not fixed: the 404 comes from the request URL, and the app entry is expo-router/entry.
 - 2026-12-03 03:23 Row 31 limit checks move to after row 32 Group 3, as the notes already say.
+- 2026-12-03 03:24 Round 929 is the single allowed follow-up for the 928 flag: full Jest and expo-doctor were not run, so the row 32 close waits for them.
+- 2026-12-03 03:24 Row 32 is marked BUILT only if this round's gates are green; simulator launch is covered by row 23.
+- 2026-12-03 03:24 Jest pinned to --ci with no -u, per the standing rule.
+- 2026-12-03 03:24 Items needing Isa are gathered into one list in OWNER_CHECKS_phase4.md, so he reads one block.
+- 2026-12-03 03:24 Jev signal (run 71%, confidence 0.56) agrees with running a task; not mentioned to Claude Code.

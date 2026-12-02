@@ -194,6 +194,16 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 - [ ] **Row 31: a withdrawal answered after a switch to another account.** A withdraws, the account switches to B before the answer, the device record still says yes, and A's consent could be sent again after a restart (found by reading the code, not reproduced). Decide whether to store the withdrawal under A's name after A has left, which changes the round 799 rule.
 - [ ] **Row 31: a withdrawal finished after leaving the Privacy screen.** It is stored and its toast still shows, as the screen is not part of the answer. Decide whether leaving the screen should count as dropping it; in that case, as when A withdraws, the account switches to B before the answer and the device record still says yes, A's consent could be sent again after a restart.
 
+## Launch blockers (row 32)
+
+Details are in LAUNCH_ERRORS.md.
+
+- [ ] **Expo SDK 57 for the Hermes memory regression.** expo@56.0.24 ships Hermes V1 250829098.0.10; the fix needs expo@57.0.9 or later (or React Native 0.86.2). Item 10.
+- [ ] **Clerk peer dependencies expo-auth-session and react-dom.** @clerk/clerk-expo needs both and neither is installed directly; the SDK 57 copies of expo-constants, expo-linking, expo-web-browser and expo-application nested under expo-auth-session come from this. Items 3, 4, 6 to 9.
+- [ ] **Clerk 2.19.42 installed against the 2.20.4 pin.** package.json has `^2.19.31`. Decide whether to move to 2.20.4.
+- [ ] **Nested react-native-screens 4.30.1.** It is under expo-router from the earlier 4.25.2 install. The top level is now 4.26.2, which satisfies expo-router's `^4.26.0`, so `npm dedupe react-native-screens` should remove it.
+- [ ] **35 npm audit findings** (22 moderate, 12 high, 1 critical). Run `npm audit` to list them; `npm audit fix` has not been run.
+
 ## Post launch UI
 
 From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual changes, parked until after launch.
