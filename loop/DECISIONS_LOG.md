@@ -15865,3 +15865,12 @@
 - 2026-12-03 05:45 Chose energy.ts useApi because NOTES NEXT and the handover both name it. The round 1018 report suggests deleteFoodItem next, so that is queued as 1020.
 - 2026-12-03 05:45 Corrected the exit streak to 8 of 10 (1010 to 1015, 1017, 1018) because the report counts 1018 as clean. Two more contiguous clean rounds are needed. Checkpoints do not count.
 - 2026-12-03 05:45 Jev advice (run, 81%) agrees with the notes. Kept the run.
+- 2026-12-03 05:46 Chose the deleteFoodItem hunt: it is the open item in NEXT and would make the 10th clean hunt round if it finds nothing.
+- 2026-12-03 05:46 Dropped src/lib/data/energy.ts useApi from the target list: checked in rounds 1010, 1014 and 1019 with no bug found.
+- 2026-12-03 05:46 Did not touch the unsaved food delete during an in-flight save: it needs Isa's answer (queue for A or drop).
+- 2026-12-03 05:46 Round 1019 changed nothing and is counted as clean: 9 of 10 in the exit streak.
+- 2026-12-03 05:46 If 1020 is clean, round 1021 is a full checkpoint (tsc, full Jest, Go race) before row 31 is marked BUILT. The checkpoint does not count as a hunt round.
+- 2026-12-03 05:46 Rewrote the rejected prompt to 5 numbered steps (the loop limit), keeping the deleteFoodItem hunt from the NEXT list.
+- 2026-12-03 05:46 Dropped energy.ts from the hunt targets, as the Claude Code report asked (checked in 1010, 1014 and 1019, all clean).
+- 2026-12-03 05:46 Kept the 10-round exit plan: 1020 clean would give 10 contiguous clean rounds only if the counting rule holds, so 1021 is a full checkpoint before row 31 is marked BUILT.
+- 2026-12-03 05:46 Chose deleteFoodItem over swapSavedId because it touches the account-switch write guard, the bug class that has produced most fixes.
