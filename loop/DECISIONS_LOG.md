@@ -15532,3 +15532,10 @@
 - 2026-12-03 03:49 945: RecipesList gets the same latestLoad fix as SavedMealsList (944), because it is the open half of bug 21 and the smallest next step.
 - 2026-12-03 03:49 Clean hunt count stays at 1 of 10: a bug fix round does not count as a clean hunt round.
 - 2026-12-03 03:49 Kept the rejected-prompt lesson: one component per prompt, five steps at most.
+- 2026-12-03 03:51 946: chose the queued test fix (savedMeals.list mock) because 945 named it as the next step; it is a test fix, not a hunt round, so the clean hunt count stays at 1 of 10.
+- 2026-12-03 03:51 946: Jev ranked the same next action (run 99%); no reason to differ.
+- 2026-12-03 03:51 946: notes compressed under 600 words; no items removed from the Blocked, Parked or Decisions lists.
+- 2026-12-03 03:51 947: the previous prompt was rejected for not stating the loop/phase4 branch rule, so the new prompt opens with a branch check that reads .git/HEAD and stops on a mismatch.
+- 2026-12-03 03:51 947: the prompt uses up to 5 steps, within the 8 step limit from Isa's override, and covers one test file.
+- 2026-12-03 03:51 947: this is a test fix, not a hunt round, so the hunt count stays at 1 of 10.
+- 2026-12-03 03:51 947: the stale photoScan comment is parked and not added to this prompt, to keep the round to one task.

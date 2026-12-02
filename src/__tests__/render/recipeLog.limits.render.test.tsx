@@ -22,6 +22,7 @@ jest.mock('@/lib/api', () => ({
       log: (...args: unknown[]) => mockLog(...args),
     },
     foodLogs: { list: jest.fn().mockResolvedValue([]) },
+    savedMeals: { list: jest.fn(async () => []) },
   },
 }));
 
