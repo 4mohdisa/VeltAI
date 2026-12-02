@@ -15507,3 +15507,6 @@
 - 2026-12-03 03:42 939 chosen over the Jev top pick (fallbackSyncScan): a red full-suite gate is fixed before new bug work, as the loop requires.
 - 2026-12-03 03:42 Assertion-only edit to sheetVariant.test.ts allowed: it pins source text that our own round 930 changed, not English copy.
 - 2026-12-03 03:42 Prompt names the loop/phase4 branch and forbids git commands, to fix the rejected prompt while keeping the no-git rule.
+- 2026-12-03 03:44 940: chose the fallbackSyncScan shape check, the pending task in NOTES. It matches the Jev top pick (run). Reason: an unchecked save can write a food named undefined.
+- 2026-12-03 03:44 940: prompt limited to 5 steps, one screen kind, branch rule included (the earlier rejection was for a missing branch rule).
+- 2026-12-03 03:44 940: full Jest run deferred to the next checkpoint, per the 'Never two closing checks in a row' rule and the time box.

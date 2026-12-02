@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 940)
+# Lume Loop Notes: Phase 4 (round 941)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-939: sheetVariant.test.ts assertion matches onPress={save} in detail.tsx, plus foodDetail.limits.render.test.tsx. Running now.
-940: fallbackSyncScan answer shape in scan.ts. A malformed answer must not save a food named undefined (use the existing failed card, same pattern as 937).
-Then: trackScanStart null start answer (mutations.ts).
-Never two closing checks in a row. Next full Jest run at the next checkpoint.
+940: fallbackSyncScan answer shape in scan.ts. Running now. A malformed answer must show the failed card and save nothing.
+941: trackScanStart null start answer (mutations.ts). The sync catches it, but a pending entry is left behind.
+Then: a full Jest checkpoint run (the last full run was 938, with 1 failure fixed in 939).
+Never two closing checks in a row.
 
 ## State
 BUILT 37 of 39 (row 32 BUILT, owner check pending, 929). Owner check pending: 20, 26, 27, 32. PARTIAL: 9, 23, 31.
-Gates: tsc 0 (938). Full Jest 938: 452 suites, 4,153 tests, 1 failing (sheetVariant, from 930). Go race 49 ok (914). Clean hunt rounds: 0 of 10.
+Gates: tsc 0 (938). Full Jest 938: 452 suites, 4,153 tests, 1 failing, fixed in 939 (sheetVariant). Go race 49 ok (914). Clean hunt rounds: 0 of 10.
 
 ## Limits
 Max 5 numbered steps per prompt. Up to 3 screens of one kind. One follow-up per flagged task, then park. No git in prompts. No simulator until row 23 and soak.
@@ -29,20 +29,20 @@ Max 5 numbered steps per prompt. Up to 3 screens of one kind. One follow-up per 
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: bugs 11, 12, 13, 14, 16, 18, 19, 20; hunts 850 to 934; 934 barcode-scan; 935 photo-capture double tap; 936 scan start with no log_id; 937 poll 'ready' with bad fields; limit and comma fixes; checkpoint 924; Groups 1 to 3 (925, 927, 928); 930 to 933 limit checks, day refresh, mocks; 938 checkpoint found the 930 test break.
+Done: bugs 11, 12, 13, 14, 16, 18, 19, 20; hunts 850 to 934; 934 barcode-scan; 935 photo-capture double tap; 936 scan start with no log_id; 937 poll 'ready' with bad fields; limit and comma fixes; checkpoint 924; Groups 1 to 3 (925, 927, 928); 930 to 933 limit checks, day refresh, mocks; 938 checkpoint found the 930 test break; 939 test fixed.
 Open bugs: 1 offline launch waits Clerk cache. 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 20 custom targets, goal mode, units memory only. 22 fallbackSyncScan (940).
 Ask Lume: 402 shows no answer and loses the question; 403 clears it (parked).
 Typed numbers: NumberEntryBar Done label hard-coded English; custom food number fields no length limit; weight and height accept trailing junk (70abc reads as 70).
 Exit: 10 clean hunt rounds, all gates green.
 
 ## Spotted, not fixed
-trackScanStart throws on null start answer (sync catches, pending entry left). Saved meal create skips per-entry limit. Toast after leaving My Meals or SavedMealsList. 403 on covered ai-consent shows Allow. createExercise validates before repeat key. Queue must store switch before content clears. Fast A to B to A may keep B data (not reproduced). Goals plan save after account switch may show wrong account. Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro on 8081 (not ours, PID 71538) may serve stale bundle; lint with import rules; npx expo export. Barcode scan answer after teardown still opens sheet (parked 934). Out of order loads in SavedMealsList and RecipesList (needs request counter). recipeLog.limits.render.test.tsx renders My Meals without mocking savedMeals.list (parked).
+trackScanStart throws on null start answer (941). Saved meal create skips per-entry limit. Toast after leaving My Meals or SavedMealsList. 403 on covered ai-consent shows Allow. createExercise validates before repeat key. Queue must store switch before content clears. Fast A to B to A may keep B data (not reproduced). Goals plan save after account switch may show wrong account. Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro on 8081 (not ours, PID 71538) may serve stale bundle; lint with import rules; npx expo export. Barcode scan answer after teardown still opens sheet (parked 934). Out of order loads in SavedMealsList and RecipesList (needs request counter). recipeLog.limits.render.test.tsx renders My Meals without mocking savedMeals.list (parked).
 
 ## Parked
 Nested react-native-screens dedupe. Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block in six files (shared hook needs OK); Strava/WHOOP page stays open on switch; template PATCH; react-test-renderer deprecation (Isa to schedule); onboarding weight and height trailing junk.
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions key={session}. Shared number parser and hooks need Isa's OK. Limit checks use entryLimits.ts. Row 32 BUILT with owner check pending (929). Jev advisory only. Loop caps prompts at 5 steps. 939: red gate fixed before the Jev top pick (fallbackSyncScan), which moved to 940. 940: prompt rejected once for missing branch rule; rewritten with the branch rule.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions key={session}. Shared number parser and hooks need Isa's OK. Limit checks use entryLimits.ts. Row 32 BUILT with owner check pending (929). Jev advisory only. Loop caps prompts at 5 steps. 940: chose the fallbackSyncScan shape check (Jev top pick, run).
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Render tests are *.render.test.tsx. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Tests never under src/app. zsh: use arrays or xargs. Branch check: read .git/HEAD. Index.bundle 404: entry is expo-router/entry. Food store seeds saved foods: assert unchanged. Metro: not port 8081.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Render tests are *.render.test.tsx. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Tests never under src/app. zsh: use arrays or xargs. Branch check: read .git/HEAD. Index.bundle 404: entry is expo-router/entry. Food store seeds saved foods: assert unchanged. Metro: not port 8081. Source-text tests pin exact lines: grep src/__tests__ before changing a file.

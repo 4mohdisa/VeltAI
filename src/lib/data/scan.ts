@@ -139,7 +139,8 @@ const pendingPlaceholder = { name: 'Analyzing…', quantityG: 0, calories: 0, pr
 const isFilledText = (v: unknown) => isText(v) && v !== '';
 // A start answer with no row to poll would show 'Analyzing…' until the poller's deadline.
 const isPipelineStart = withFields({ log_id: isFilledText });
-// What the review row reads of a 'ready' log; anything else would put undefined in it.
+// What the review row reads of a 'ready' log or a sync /api/scan answer; anything
+// else would put undefined in the row (and, for the sync answer, on the server).
 const isReadyLog = withFields({
   food_name: isFilledText,
   quantity: (v) => v == null || Number.isFinite(v),
@@ -347,10 +348,15 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
     .then((r) => {
       const found = findFoodItem(localId);
       if (!found) return;
+      if (!isReadyLog(r)) {
+        updateFoodLogStatus(localId, 'failed', null, 'empty_result');
+        return;
+      }
+      const quantity = r.quantity ?? 0;
       const store = useFoodStore.getState();
       store.resolvePending(localId, {
         name: r.food_name,
-        quantityG: r.quantity,
+        quantityG: quantity,
         calories: r.calories,
         protein: r.protein,
         carbs: r.carbs,
@@ -368,7 +374,7 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
         date: found.day,
         meal_type: slot,
         food_name: r.food_name,
-        quantity: r.quantity,
+        quantity,
         unit: r.unit || 'g',
         calories: r.calories,
         protein: r.protein,

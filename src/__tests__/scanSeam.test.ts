@@ -227,6 +227,25 @@ describe('startPhotoScan (async pipeline)', () => {
     );
   });
 
+  // A malformed sync answer would save a food named undefined; it fails instead.
+  test.each([
+    ['a plain {}', {}],
+    ['no food_name', { ...syncScanResult, food_name: undefined }],
+    ['a food_name that is not text', { ...syncScanResult, food_name: 7 }],
+    ['an empty food_name', { ...syncScanResult, food_name: '' }],
+    ['missing calories', { ...syncScanResult, calories: undefined }],
+    ['no body', null],
+  ])('sync fallback answering %s flips the row to failed and saves nothing', async (_label, answer) => {
+    pipelineMock.mockRejectedValue(new Error('503'));
+    analyzeMock.mockResolvedValue(answer);
+    const pre = idsNow();
+    startPhotoScan('IMG');
+    await flush();
+    expect(analyzeMock).toHaveBeenCalledTimes(1);
+    expect(newSince(pre)[0]).toMatchObject({ name: 'Scan failed', status: 'failed' });
+    expect(confirmMock).not.toHaveBeenCalled();
+  });
+
   test('pipeline AND sync fallback both failing flips the row to failed', async () => {
     pipelineMock.mockRejectedValue(new Error('down'));
     analyzeMock.mockRejectedValue(new Error('down'));
