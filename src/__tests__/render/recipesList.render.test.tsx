@@ -263,6 +263,20 @@ test('a log saved in the same session shows the toast, closes the sheet and relo
   expect(list).toHaveBeenCalledTimes(2);
 });
 
+test("two presses on the sheet's Log in the same moment log the recipe once", async () => {
+  list.mockResolvedValue([CHILI]);
+  log.mockResolvedValue({ created: 1 });
+  const tree = await renderList();
+  await pressLog(tree, 'Log Chili');
+
+  const sheetLog = findAll(tree, (p) => p.title === 'Log' && p.accessibilityLabel === undefined)[0];
+  await settle(() => {
+    (sheetLog.props.onPress as () => void)();
+    (sheetLog.props.onPress as () => void)();
+  });
+  expect(log).toHaveBeenCalledTimes(1);
+});
+
 test('a failed refresh keeps the recipes under a notice, and Try again reads again', async () => {
   list.mockResolvedValueOnce([CHILI]).mockRejectedValueOnce(new Error('Network request failed'));
   const tree = await renderList();

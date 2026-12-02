@@ -15258,3 +15258,11 @@
 - 2026-12-03 02:15 Round 885 is a full checkpoint, not a hunt: consent.ts is shared and changed in 884, and the last full run was at 878.
 - 2026-12-03 02:15 Ask Lume 402 and 403 stay parked: the fix needs a new state, which is outside the current row budget.
 - 2026-12-03 02:15 RecipesList is next after the checkpoint, because it logs recipes and needs care with the write.
+- 2026-12-03 02:16 Chose the RecipesList hunt because the notes name it as the next hunt and it is the same self-heal risk class as the round 884 consent bug.
+- 2026-12-03 02:16 Ask Lume 402 and 403 is parked because it needs new state and a change to what ask() returns; a hunt round is smaller.
+- 2026-12-03 02:16 Clean hunt count stays at 0 of 10 because round 885 was a checkpoint, not a hunt.
+- 2026-12-03 02:16 Kept the one hunt method per round rule and the single follow-up limit.
+- 2026-12-03 02:17 Round 886 prompt rewritten to 5 numbered steps because the loop rejected the 8 step version; same task.
+- 2026-12-03 02:17 Kept the RecipesList hunt: Jev ranks it 73% to run cleanly and I have no reason it cannot see.
+- 2026-12-03 02:17 Notes trimmed under 600 words; owner items stay in OWNER_CHECKS_phase4.md and only the top parked items are kept here.
+- 2026-12-03 02:17 Prompt gives Claude Code no git commands and no simulator work, per the speed overrides.

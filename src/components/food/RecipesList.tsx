@@ -45,6 +45,9 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
   const [logging, setLogging] = useState(false);
   const [isError, setIsError] = useState(false);
   const shownToast = useRef<ActiveToast | null>(null);
+  // Set from the first press until its log ends: `logging` reaches the button only on the
+  // next render, so a second press in the same moment must not log the recipe again.
+  const sending = useRef(false);
 
   const showRecipeToast = (toast: ToastInput) => {
     useToastStore.getState().show(toast);
@@ -81,7 +84,8 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
   };
 
   const confirmLog = async () => {
-    if (!sheetFor || queueSession() !== session) return;
+    if (!sheetFor || sending.current || queueSession() !== session) return;
+    sending.current = true;
     setLogging(true);
     try {
       await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), selectedFoodDate()), () => {
@@ -96,6 +100,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
       devWarn('[meals] recipes.log failed:', e);
       showRecipeToast({ message: t('savedMeals.logFailed', { name: sheetFor.name }), tone: 'error' });
     } finally {
+      sending.current = false;
       setLogging(false);
     }
   };
