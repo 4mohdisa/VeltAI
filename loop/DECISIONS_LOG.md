@@ -15557,3 +15557,7 @@
 - 2026-12-03 03:57 952: took Jev's candidate (Preferences method 1) over my planned method 2, because open bug 20 (units memory only) and the round 950 save fix both live on this save path. Property tests move to round 953.
 - 2026-12-03 03:57 952: round 951 checkpoint was a closing check, so 952 is a hunt round, not another check.
 - 2026-12-03 03:57 952: no shared number parser or account switch hook changes without Isa's OK.
+- 2026-12-03 03:58 Chose candidate 1: the loop note requires the flagged gate to be dealt with, and it is this task's one allowed follow-up. Pairing it with one hunt step keeps the round useful without two closing checks in a row.
+- 2026-12-03 03:58 Jev ranked run highest (71%). Agreed, because the flag is still open.
+- 2026-12-03 03:58 Method 2 (property tests) moves to round 953, as planned in the notes.
+- 2026-12-03 03:58 Round 952 counts as provisionally clean. It counts toward the 10-round exit only once round 952b confirms tsc and Jest are green.
