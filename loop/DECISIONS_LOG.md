@@ -15550,3 +15550,7 @@
 - 2026-12-03 03:53 950: chose Account details for hunt method 1, the next Settings screen named in the 948 report.
 - 2026-12-03 03:53 950: kept the one hunt method per round rule; the stale comment fix stays parked, not its own round.
 - 2026-12-03 03:53 950: the prompt uses 5 numbered steps to match the enforced limit.
+- 2026-12-03 03:55 951 is the checkpoint the loop note asks for: type check and full Jest, no file changes, no git.
+- 2026-12-03 03:55 Jev advisory suggested ask or stop at low confidence. Kept run: the checkpoint is read only and reversible, and stop is not warranted (no hosted service, no destructive step). We never ask Isa.
+- 2026-12-03 03:55 950 bug (account name saved before server accepted it) counts as a found bug, so the clean streak resets to 0 of 10.
+- 2026-12-03 03:55 Parked savedOffline key removal: localeParity now requires es and fr to have no keys missing from en. Removing it from en alone would leave extra keys in es and fr, so it waits for a parity test change that matches the override.
