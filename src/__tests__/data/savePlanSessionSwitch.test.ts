@@ -42,6 +42,16 @@ test('the same account signing back in during the read gets no save', async () =
   expect(puts()).toEqual([]);
 });
 
+test('a read answered after a direct switch to another account sends no save', async () => {
+  const answer = holdNext();
+  const saving = savePlan({ goal: 'lose' });
+  await settle();
+  await setQueueAccount('user-b');
+  await answer(metrics);
+  await expect(saving).resolves.toBe(false);
+  expect(puts()).toEqual([]);
+});
+
 test('a read that fails after the switch resolves quietly and sends no save', async () => {
   const answer = holdNext();
   const saving = savePlan({ goal: 'muscle' });

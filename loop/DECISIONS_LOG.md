@@ -15813,3 +15813,11 @@
 - 2026-12-03 05:31 Counted 1009 as clean; exit streak is 1 of 10 (1005 to 1008 were bugs).
 - 2026-12-03 05:31 Closed notes items for fixes 1003, 1005 and 1008, which now have render tests.
 - 2026-12-03 05:31 Kept the energy hunt to one file so the shared useApi is not touched without Isa's OK.
+- 2026-12-03 05:32 Chose the NOTES NEXT item (1011) over the report's suggested gymSchedule hunt, which moves to 1012, because NOTES names it next.
+- 2026-12-03 05:32 Round 1010 counted as clean: the energy hook had no bug, and the test was extended with a sign out then B route. Exit streak is now 2 of 10.
+- 2026-12-03 05:32 Kept the energy hook's missing error flag as a question for Isa, not a bug fix, because it changes what screens show.
+- 2026-12-03 05:32 Did not run a full suite: 1011 is not a checkpoint round (last checkpoint 1006, next due at 1011+ per the loop script).
+- 2026-12-03 05:33 Rewrote the rejected prompt to 5 numbered steps, because the loop script enforces max 5 even though the brief allows 8.
+- 2026-12-03 05:33 Chose the savePlan task (1011) first, as listed first under NEXT in the notes. gymSchedule follows at 1012.
+- 2026-12-03 05:33 Kept the energy and useApi duplication under Blocked, since shared hooks need Isa's OK.
+- 2026-12-03 05:33 Compressed the notes to fit the 600 word limit. Kept all open bugs, blocked items and gotchas.
