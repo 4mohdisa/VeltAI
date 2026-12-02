@@ -15547,3 +15547,6 @@
 - 2026-12-03 03:52 949: the loop rejected the 948 prompt for having 6 numbered steps (limit 5). This prompt has 5 steps. Treated as the enforced limit, overriding the brief's 8.
 - 2026-12-03 03:52 948: account deletion screen chosen for hunt method 1 (as planned in the notes).
 - 2026-12-03 03:52 Parked the photoScan comment fix and the barcode-after-teardown item so this round stays one task.
+- 2026-12-03 03:53 950: chose Account details for hunt method 1, the next Settings screen named in the 948 report.
+- 2026-12-03 03:53 950: kept the one hunt method per round rule; the stale comment fix stays parked, not its own round.
+- 2026-12-03 03:53 950: the prompt uses 5 numbered steps to match the enforced limit.

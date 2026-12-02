@@ -31,17 +31,18 @@ export default function AccountScreen() {
   const [saving, setSaving] = useState(false);
   const dirty = name.trim().length > 0 && name.trim() !== profile.name;
 
-  // Persist the display name (AUDIT_REPORT.md M7): update the local store
-  // immediately (drives the avatar) and push to the backend best-effort.
+  // Persist the display name (AUDIT_REPORT.md M7). The store takes it only once the
+  // server has: the store is not kept across launches, and the next profile read
+  // would put the old name back. A failed save keeps the typed name to try again.
   const save = async () => {
     setSaving(true);
     const next = name.trim();
-    useUserStore.getState().setProfile({ name: next });
     try {
       await api.profile.update({ display_name: next });
+      useUserStore.getState().setProfile({ name: next });
       showToast({ message: t('settings.accountDetails.nameUpdated'), tone: 'success' });
     } catch {
-      showToast({ message: t('settings.accountDetails.savedOffline'), tone: 'warn' });
+      showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
     } finally {
       setSaving(false);
     }
