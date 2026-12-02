@@ -15458,3 +15458,7 @@
 - 2026-12-03 03:24 Jest pinned to --ci with no -u, per the standing rule.
 - 2026-12-03 03:24 Items needing Isa are gathered into one list in OWNER_CHECKS_phase4.md, so he reads one block.
 - 2026-12-03 03:24 Jev signal (run 71%, confidence 0.56) agrees with running a task; not mentioned to Claude Code.
+- 2026-12-03 03:25 Row 32 accepted as BUILT with owner check pending: the three expo-doctor failures (Clerk peers, duplicate packages, Hermes on expo 56.0.24) are all parked for Isa in OWNER_CHECKS_phase4.md.
+- 2026-12-03 03:25 Round 929 was the allowed closing check, so round 930 is a hunt round, not another closing check.
+- 2026-12-03 03:25 Lint with import rules and expo export are not re-run now. They were clean in 924 and 925 and are added to the row 23 simulator checklist.
+- 2026-12-03 03:25 Chose the food detail item editor limit check first because it is the next open limit check and a small, single component change.

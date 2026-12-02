@@ -54,6 +54,7 @@ import {
   useDetailSubject,
   type DetailItem,
 } from '@/lib/food/detailSubject';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 
@@ -542,6 +543,17 @@ function DetailForm({
     </View>
   );
 
+  // The pad has no ceiling; the server refuses an entry over its bound, and
+  // offline it would show in the day until then. The sheet stays open to fix it.
+  const save = () => {
+    const values = draft();
+    if (overEntryLimit({ ...values, quantity: values.quantityG })) {
+      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
+    onDone(values, slot);
+  };
+
   // Numbers are tap-to-edit once the sheet is in its editing mode. A review
   // (rename) sheet never is: only the name goes to `onDone` there.
   const editable = !nameOnly && manual;
@@ -741,7 +753,7 @@ function DetailForm({
           </View>
         ) : null}
 
-        <Button title={ctaLabel} onPress={() => onDone(draft(), slot)} />
+        <Button title={ctaLabel} onPress={save} />
 
         {secondary ? (
           <Button title={secondary.label} variant="secondary" icon={secondary.icon} onPress={() => secondary.run(draft())} />
