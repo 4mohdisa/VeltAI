@@ -15587,3 +15587,7 @@
 - 2026-12-03 04:05 Method 3 kept for 957 (Jev ranks run highest; no reason to change).
 - 2026-12-03 04:05 ai-consent accept side stays queued for 959; the consent review and privacy export fix from 956 are already recorded.
 - 2026-12-03 04:05 A test only change counts as a clean hunt round; any source change does not.
+- 2026-12-03 04:07 958 is method 2 (review) as planned in the notes; it is read only so it cannot add a regression and it does not repeat the test round 957 just did.
+- 2026-12-03 04:07 The round 957 report's server day key concern (app uses the phone time zone, server keys days its own way) is queued as 960 with the Go streak properties, because both need the server's day rule.
+- 2026-12-03 04:07 The handover's next step (privacy.tsx hunt) is kept as a later method 1 pass; ai-consent stays at 959 as the notes already say.
+- 2026-12-03 04:07 Clean round count: 957 is clean (tests only, no source change), so the exit streak is 4 of 10. Jev ranks run highest; 958 follows the plan.
