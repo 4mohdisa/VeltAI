@@ -1,18 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 962)
+# Lume Loop Notes: Phase 4 (round 963)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-962: hunt method 1, Preferences screen late save closing a newly opened sheet. Rewritten to 5 steps after the loop rejected the 8 step prompt. Tsc and related Jest.
-963: hunt method 3, server streak properties in backend/internal/gym (logged days in any order, one freeze bridges one missed day), and the day key: app uses phone time zone, server keys days its own way.
+963: checkpoint. Full tsc and full app Jest, no file changes. Method 3 deferred.
+964: method 1 hunt on Goals (src/app/profile/goals.tsx): Goal then Activity tapped in the same frame starts two saves (Jev pick, 91%). Also check the shared saving flag and the failed-save toast after a closed sheet.
+965: method 3, server streak properties in backend/internal/gym (logged days in any order, one freeze bridges one missed day), and the day key: app uses phone time zone, server keys days its own way.
 One method per round. Never two closing checks in a row.
 
 ## State
 BUILT 37 of 39 (row 32 BUILT, owner check pending). Owner check pending: 20, 26, 27, 32. PARTIAL: 9, 23, 31.
-Gates: tsc 0 (961). Related Jest 961: 2 suites, 40 tests pass. Full Jest 953: 453 suites, 4,166 tests pass. Go race 49 ok (914).
-Exit streak: 4 of 10 clean hunt rounds (952, 953, 954, 957). 950, 955, 956, 958, 959, 960, 961 do not count.
+Gates: tsc 0 (962). Related Jest 962: 6 suites, 18 tests pass. Full Jest 953: 453 suites, 4,166 tests pass. Go race 49 ok (914).
+Exit streak: 4 of 10 clean hunt rounds (952, 953, 954, 957). 950, 955, 956, 958, 959, 960, 961, 962 do not count.
 
 ## Limits
-Loop limit: up to 5 numbered steps per prompt (the loop rejects more), up to 3 screens or components of one kind. One follow-up per flagged task, then park. No git in prompts. Every prompt states the loop/phase4 branch rule. No simulator until row 23 and soak.
+Loop limit: up to 5 numbered steps per prompt, up to 3 screens or components of one kind. One follow-up per flagged task, then park. No git in prompts. Every prompt states the loop/phase4 branch rule. No simulator until row 23 and soak.
 
 ## Blocked on Isa (do not retry)
 - Release: apply 20261201000002 to hosted Supabase (backend deploys first).
@@ -29,20 +30,20 @@ Loop limit: up to 5 numbered steps per prompt (the loop rejects more), up to 3 s
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: bugs 1, 2, 11, 12, 13, 14, 16, 18, 19, 21, 22; hunts 850 to 943; 944 to 961 fixes and hunts; 961 ai-consent Allow same-frame double tap guard (sending ref, one save, one back).
+Done: bugs 1, 2, 11, 12, 13, 14, 16, 18, 19, 21, 22; hunts 850 to 943; 944 to 962 fixes and hunts; 962 Preferences late save: a sheet counter stops a late success closing a newly opened sheet (test added, fails before, passes after).
 Open bugs: 3 offline launch waits Clerk cache. 4 server 401 on accepted token never ends session. 5 link before gate may open unknown screen. 6 analytics buffer overwritten after failed read. 7 failed Keychain delete ignored. 8 memory-only saves lost if Keychain unreadable. 9 onboarding restarts after failed read. 10 held edits lost after conflict. 11 late session restore tried once. 12 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 13 custom targets, goal mode, units memory only.
 Ask Lume: 402 shows no answer and loses the question; 403 clears it (parked).
 Typed numbers: NumberEntryBar Done label hard-coded English; custom food number fields no length limit; weight and height accept trailing junk.
 Exit: 10 clean hunt rounds, all gates green.
 
 ## Spotted, not fixed
-Scan card cannot explain an over-limit failure (design change). isReadyLog does not check fibre type. Toast after leaving My Meals or SavedMealsList. 403 on covered ai-consent shows Allow. createExercise validates before repeat key. Queue must store switch before content clears. Fast A to B to A may keep B data (not reproduced). Goals plan save after account switch may show wrong account. Goal then Activity tapped in the same frame starts two saves (963 or later checks the shared save path). Barcode answer after teardown still opens sheet (parked 934). photoScan.render.test.tsx comment points at scan.ts:318, out of date. Save on account details has no double tap guard. Preferences: late success can close a newly opened sheet (962, being fixed). Notification device write failure is silent. Quiet hours sheet not keyed on session (parked). ai-consent: a share sheet open stays open through an account change. privacy.tsx withdraw and export use a state guard, so a same-frame double tap sends two requests (allowed). App day key uses phone time zone; server day key may differ near midnight (963). Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro on 8081 may serve stale bundle; lint with import rules; npx expo export. Ref guards copied in five files; shared useSendOnce needs Isa OK. Duplicates from 958: SavedMealsList and RecipesList share the session wrapper; account switch block in account.tsx and privacy.tsx (parked).
+Scan card cannot explain an over-limit failure (design change). isReadyLog does not check fibre type. Toast after leaving My Meals or SavedMealsList. 403 on covered ai-consent shows Allow. createExercise validates before repeat key. Queue must store switch before content clears. Fast A to B to A may keep B data (not reproduced). Goals plan save after account switch may show wrong account. Goal then Activity in the same frame starts two saves (964). Goals: saving flag shared across sheets, so a new Save spins until the old save lands (964). Failed save toast can show over a new sheet after its sheet closed (964, accurate, left). Barcode answer after teardown still opens sheet (parked 934). photoScan.render.test.tsx comment points at scan.ts:318, out of date. Save on account details has no double tap guard. Notification device write failure is silent. Quiet hours sheet not keyed on session (parked). ai-consent: a share sheet open stays open through an account change. privacy.tsx withdraw and export use a state guard, so a same-frame double tap sends two requests (allowed). App day key uses phone time zone; server day key may differ near midnight (965). Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro on 8081 may serve stale bundle; lint with import rules; npx expo export. Ref guards copied in five files; shared useSendOnce needs Isa OK. Duplicates from 958: SavedMealsList and RecipesList share the session wrapper; account switch block in account.tsx and privacy.tsx (parked).
 
 ## Parked
 savedOffline key removal (en, es, fr together; localeParity needs changing first). Nested react-native-screens dedupe. Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block in six files (shared hook needs OK); Strava/WHOOP page stays open on switch; template PATCH; react-test-renderer deprecation (Isa to schedule); onboarding weight and height trailing junk; units persistence via backend (bug 13, needs new route); screen parsers need export OK for direct tests; Account Save double tap guard (duplicate toast only).
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions key={session}. Shared number parser and hooks need Isa's OK. Limit checks use entryLimits.ts. Row 32 BUILT with owner check pending (929). Jev advisory only. 961: ai-consent accept guard added; bug real, not clean. 962: Jev's pick accepted; prompt rewritten to 5 steps after loop rejection; method 3 moves to 963.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions key={session}. Shared number parser and hooks need Isa's OK. Limit checks use entryLimits.ts. Row 32 BUILT with owner check pending (929). Jev advisory only. 962: Preferences late save fixed (bug real, not clean). 963: checkpoint round; Jev's Goals pick deferred to 964, not dropped.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Render tests are *.render.test.tsx. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Tests never under src/app. zsh: use arrays or xargs. Branch check: read .git/HEAD. Index.bundle 404: entry is expo-router/entry. Food store seeds saved foods: assert unchanged. Metro: not port 8081. Source-text tests pin exact lines: grep src/__tests__ before changing a file. fast-check not installed: use src/__tests__/helpers/seededPick.ts.

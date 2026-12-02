@@ -15609,3 +15609,7 @@
 - 2026-12-03 04:16 962: kept Jev's pick (Preferences late save) since the last report named it as the next task and it is an open known case.
 - 2026-12-03 04:16 962: the prompt asks for a before and after run of the new test, so the bug is proven real before it counts as found.
 - 2026-12-03 04:16 962: no shared hook or parser change; the sheet guard stays local to the screen.
+- 2026-12-03 04:17 963 is a checkpoint round because the loop note requires one now; the method 3 streak check moves to 965.
+- 2026-12-03 04:17 Jev ranked the Goals hunt first at 91%. Kept the checkpoint as the pick for this round only. Reason: the checkpoint is mandated and changes no files. The Goals hunt is next (964), so it is deferred, not dropped.
+- 2026-12-03 04:17 962 Preferences late save fix is counted as a bug found and fixed, so it does not count toward the exit streak.
+- 2026-12-03 04:17 Checkpoint runs the full type check and full app Jest, which the loop note requires.
