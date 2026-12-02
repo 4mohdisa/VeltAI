@@ -107,7 +107,8 @@ export default function NewTemplateScreen() {
     const est = Number.isFinite(durNum) && durNum > 0 ? durNum : undefined;
     try {
       if (editing && id) {
-        await api.gym.updateTemplate(id, { name: name.trim(), estimated_duration_minutes: est });
+        // null clears a duration the field was emptied of; a missing key would keep the old one.
+        await api.gym.updateTemplate(id, { name: name.trim(), estimated_duration_minutes: est ?? null });
       } else {
         const input: TemplateInput = {
           name: name.trim(),

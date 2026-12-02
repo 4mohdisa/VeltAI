@@ -2,6 +2,7 @@ package gym
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"sort"
@@ -307,8 +308,9 @@ func (h scheduleHandler) patchTemplate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in struct {
-		Name                     *string `json:"name"`
-		EstimatedDurationMinutes *int    `json:"estimated_duration_minutes"`
+		Name *string `json:"name"`
+		// Raw, so a missing key (keep) and null (clear) stay apart.
+		EstimatedDurationMinutes json.RawMessage `json:"estimated_duration_minutes"`
 	}
 	if err := httpx.Decode(r, &in); err != nil {
 		httpx.Error(w, http.StatusBadRequest, err.Error())
@@ -322,7 +324,12 @@ func (h scheduleHandler) patchTemplate(w http.ResponseWriter, r *http.Request) {
 		t.Name = *in.Name
 	}
 	if in.EstimatedDurationMinutes != nil {
-		t.EstimatedDurationMinutes = in.EstimatedDurationMinutes
+		var minutes *int
+		if err := json.Unmarshal(in.EstimatedDurationMinutes, &minutes); err != nil {
+			httpx.Error(w, http.StatusBadRequest, "estimated_duration_minutes must be a whole number or null")
+			return
+		}
+		t.EstimatedDurationMinutes = minutes
 	}
 	if err := h.s.UpdateTemplate(r.Context(), t); err != nil {
 		httpx.Error(w, http.StatusInternalServerError, "storage error")

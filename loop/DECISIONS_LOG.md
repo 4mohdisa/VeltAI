@@ -15322,3 +15322,6 @@
 - 2026-12-03 02:34 Did not translate the hard-coded 'Done' label: the app is English only per Isa's override.
 - 2026-12-03 02:34 Did not run the full suite this round: the checkpoint is due at the next full round; the changed files are enough for this fix.
 - 2026-12-03 02:34 Ask Lume 402/403 stays parked until a screen state is approved by Isa.
+- 2026-12-03 02:35 Chose the template duration bug over act warnings: it is a user visible save bug and the last report recommended it, and it needs no shared parser, so it stays local.
+- 2026-12-03 02:35 Round 899 is a bug fix round, not a closing check, so the closing check limit does not apply.
+- 2026-12-03 02:35 Notes were compressed to stay under 600 words; no item was dropped, only merged.

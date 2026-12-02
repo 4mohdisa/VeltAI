@@ -7,7 +7,7 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NewTemplateScreen from '@/app/gym/new-template';
-import { act, allText, buttonWithTitle, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 const mockGetTemplate = jest.fn();
 const mockCreateTemplate = jest.fn();
@@ -38,6 +38,12 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams(),
   usePathname: () => '/gym/new-template',
   Href: {},
+}));
+
+jest.mock('@/components/display/LoadingSkeleton', () => ({
+  Skeleton: () => null,
+  SkeletonCard: () => null,
+  SkeletonList: () => null,
 }));
 
 const METRICS: Metrics = {
@@ -104,4 +110,32 @@ test('editing a template and saving calls updateTemplate with the edited name an
 
   expect(mockUpdateTemplate).toHaveBeenCalledWith('t1', { name: 'Push day', estimated_duration_minutes: 45 });
   expect(mockCreateTemplate).not.toHaveBeenCalled();
+});
+
+test('clearing the duration of a template being edited saves it as no duration, not the old number', async () => {
+  mockParams.mockReturnValue({ id: 't1' });
+  mockGetTemplate.mockResolvedValue({
+    id: 't1',
+    user_id: 'u1',
+    name: 'Push day',
+    estimated_duration_minutes: 45,
+    created_at: '2026-11-01T00:00:00Z',
+    updated_at: '2026-11-01T00:00:00Z',
+    exercises: [],
+  });
+  mockUpdateTemplate.mockResolvedValue({});
+
+  const tree = renderWithInsets();
+  await settle();
+
+  act(() => {
+    const duration = findAll(tree, (p) => p.label === 'Duration (min, optional)' && typeof p.onChangeText === 'function')[0];
+    (duration.props.onChangeText as (text: string) => void)('');
+  });
+  await act(async () => {
+    (buttonWithTitle(tree, 'Save workout')!.props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(mockUpdateTemplate).toHaveBeenCalledWith('t1', { name: 'Push day', estimated_duration_minutes: null });
 });

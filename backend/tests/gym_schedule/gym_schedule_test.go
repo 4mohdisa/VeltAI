@@ -600,6 +600,17 @@ func TestPatchAndDeleteTemplate(t *testing.T) {
 	if patched.Name != "New" || patched.EstimatedDurationMinutes == nil || *patched.EstimatedDurationMinutes != 45 {
 		t.Fatalf("patched = %+v", patched)
 	}
+	// a missing duration keeps it; null clears it
+	kept := decode[gym.WorkoutTemplate](t, do(t, mux, "u1", "PATCH", "/api/gym/templates/"+tmpl.ID, map[string]any{"name": "Kept"}))
+	if kept.EstimatedDurationMinutes == nil || *kept.EstimatedDurationMinutes != 45 {
+		t.Fatalf("name-only patch changed the duration: %+v", kept)
+	}
+	cleared := decode[gym.WorkoutTemplate](t, do(t, mux, "u1", "PATCH", "/api/gym/templates/"+tmpl.ID,
+		map[string]any{"name": "Kept", "estimated_duration_minutes": nil}))
+	if cleared.EstimatedDurationMinutes != nil {
+		t.Fatalf("null did not clear the duration: %+v", cleared)
+	}
+	want(t, do(t, mux, "u1", "PATCH", "/api/gym/templates/"+tmpl.ID, map[string]any{"estimated_duration_minutes": "45"}), http.StatusBadRequest)
 	// empty name rejected
 	want(t, do(t, mux, "u1", "PATCH", "/api/gym/templates/"+tmpl.ID, map[string]any{"name": ""}), http.StatusBadRequest)
 

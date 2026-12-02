@@ -874,7 +874,8 @@ export type TemplateInput = {
   estimated_duration_minutes?: number;
   exercises: TemplateExerciseInput[];
 };
-export type TemplatePatch = { name?: string; estimated_duration_minutes?: number };
+/** `estimated_duration_minutes: null` clears the duration; leaving the key out keeps it. */
+export type TemplatePatch = { name?: string; estimated_duration_minutes?: number | null };
 export type ExerciseFilters = { category?: string; muscle?: string; type?: string; equipment?: string; q?: string };
 
 // --- Energy balance (intake vs BMR + exercise vs goal) ------------------------
