@@ -136,12 +136,20 @@ const toItem = (d: DetectedItem) => ({
 
 const pendingPlaceholder = { name: 'Analyzing…', quantityG: 0, calories: 0, protein: 0, carbs: 0, fat: 0 };
 
+// A start answer with no row to poll would show 'Analyzing…' until the poller's deadline.
+const isPipelineStart = withFields({ log_id: (v) => isText(v) && v !== '' });
+
 /** Wait for the pipeline to take a scan, then poll its server row. A row removed
  *  before that answer is not polled: deleteFoodItem deletes it on the server. */
 async function followPipeline(id: string, started: Promise<ScanPipelineStart>): Promise<void> {
   trackScanStart(id, started);
-  const { log_id, scan_session_id } = await started;
+  const answer = await started;
   if (!findFoodItem(id)) return;
+  if (!isPipelineStart(answer)) {
+    updateFoodLogStatus(id, 'failed');
+    return;
+  }
+  const { log_id, scan_session_id } = answer;
   // Row stays 'analyzing'; remember the session AND the server row id
   // (serverLogId is what deleteFoodItem deletes), then poll for 'ready'.
   useFoodStore.getState().updateScannedItem(id, { scanSessionId: scan_session_id, serverLogId: log_id });

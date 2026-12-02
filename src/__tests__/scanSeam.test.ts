@@ -181,6 +181,23 @@ describe('startPhotoScan (async pipeline)', () => {
     expect(newSince(pre)[0]).toMatchObject({ name: 'Scan failed', status: 'failed' });
   });
 
+  // A start answer the poller cannot follow fails at once: no 130 s of polling an
+  // undefined row, and no second paid scan through the sync fallback.
+  test.each([
+    ['a plain {}', {}],
+    ['an empty log_id', { log_id: '', scan_session_id: 'sess-1' }],
+    ['a log_id that is not text', { log_id: 7, scan_session_id: 'sess-1' }],
+    ['no body', null],
+  ])('%s flips the row to the failed card without polling', async (_label, answer) => {
+    pipelineMock.mockResolvedValue(answer);
+    const pre = idsNow();
+    startPhotoScan('IMG');
+    await flush();
+    expect(pollerMock).not.toHaveBeenCalled();
+    expect(analyzeMock).not.toHaveBeenCalled();
+    expect(newSince(pre)[0]).toMatchObject({ name: 'Scan failed', status: 'failed' });
+  });
+
   test('pipeline rejection falls back to sync /api/scan and confirms directly (no review)', async () => {
     pipelineMock.mockRejectedValue(new Error('503'));
     analyzeMock.mockResolvedValue(syncScanResult);

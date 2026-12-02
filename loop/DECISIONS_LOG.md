@@ -15484,3 +15484,7 @@
 - 2026-12-03 03:35 935: photo-capture hunt chosen. It is the next uncovered food screen that starts the AI scan, and the notes name it as next. The clean hunt count stays at 0 of 10 because 934 found a bug.
 - 2026-12-03 03:35 935: barcode teardown item kept parked (not user reachable, flagged in 934).
 - 2026-12-03 03:35 935: prompt kept to 5 steps and one screen to respect the loop limit in the notes.
+- 2026-12-03 03:38 Chose candidate 1: it is a concrete, small, user visible bug in the report's NEXT with a clear test; the hunt round is due next and the closing-check rule is respected.
+- 2026-12-03 03:38 Recorded bug 11 and the ready-poll gap in notes; no shared helper introduced.
+- 2026-12-03 03:38 Set the step limit to 8 numbered steps and up to 3 screens per prompt, per Isa's 26 Nov override, replacing the old 5 step line in notes.
+- 2026-12-03 03:38 Jev advisory: its 81% for run agrees with the choice; no override.

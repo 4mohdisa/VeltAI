@@ -1,16 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 935)
+# Lume Loop Notes: Phase 4 (round 936)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-935: hunt photo-capture.tsx (scan call path, consent gate, malformed 2xx).
-936: hunt round or closing check (never two closing checks in a row).
+936: scan start with no log_id fails at once (bug 11, scan.ts followPipeline).
+937: hunt round (read Ask Lume or consent gate code). Never two closing checks in a row.
 
 ## State
 BUILT 37 of 39 (row 32 BUILT, owner check pending, 929). Owner check pending: 20, 26, 27, 32. PARTIAL: 9, 23, 31.
-Gates: tsc 0 (934). Full Jest 929: 451 suites, 4,131 tests. Go race 49 ok (914). Clean hunt rounds: 0 of 10.
+Gates: tsc 0 (935). Last full Jest 929: 451 suites, 4,131 tests. Go race 49 ok (914). Clean hunt rounds: 0 of 10.
 
 ## Limits
-Max 5 numbered steps, one screen per prompt. One follow-up per flagged task, then park. No git in prompts. No simulator until row 23 and soak.
+Max 8 numbered steps, up to 3 screens of the same kind per prompt (Isa 26 Nov). One follow-up per flagged task, then park. No git in prompts. No simulator until row 23 and soak.
 
 ## Blocked on Isa (do not retry)
 - Release: apply 20261201000002 to hosted Supabase before row 31 item 3. Backend deploys first.
@@ -27,14 +27,14 @@ Max 5 numbered steps, one screen per prompt. One follow-up per flagged task, the
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: bugs 12, 13, 14, 16, 18, 19, 20; hunts 850 to 922; 934 barcode-scan (malformed 2xx now a failed lookup); limit and comma fixes; checkpoint 924; Groups 1 to 3 (925, 927, 928); 930 to 933 limit checks, day refresh, mocks.
-Open bugs: 1 offline launch waits Clerk cache. 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 20 custom targets, goal mode, units memory only.
+Done: bugs 12, 13, 14, 16, 18, 19, 20; hunts 850 to 934; 934 barcode-scan (malformed 2xx now a failed lookup); 935 photo-capture double tap fixes (shutter and Use photo); limit and comma fixes; checkpoint 924; Groups 1 to 3 (925, 927, 928); 930 to 933 limit checks, day refresh, mocks.
+Open bugs: 1 offline launch waits Clerk cache. 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 11 scan start answer with no log_id polled until 130 s (936). 20 custom targets, goal mode, units memory only.
 Ask Lume: 402 shows no answer and loses the question; 403 clears it (parked).
 Typed numbers: NumberEntryBar Done label hard-coded English; custom food number fields no length limit; weight and height accept trailing junk (70abc reads as 70).
 Exit: 10 clean hunt rounds, all gates green.
 
 ## Spotted, not fixed
-Saved meal create skips per-entry limit (over-limit meal saves, never logs). Toast after leaving My Meals or SavedMealsList. 403 on covered ai-consent shows Allow. createExercise validates before repeat key. Queue must store switch before content clears (queue.ts). Fast A to B to A may keep B data (not reproduced). Goals plan save after account switch may show wrong account. Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro on 8081 (not ours, PID 71538) may serve stale bundle; lint with import rules; npx expo export. Barcode scan answer after scanner teardown still opens sheet (not user reachable, parked 934). Out of order loads in SavedMealsList and RecipesList (needs request counter). recipeLog.limits.render.test.tsx renders My Meals without mocking savedMeals.list (flagged twice, parked).
+Saved meal create skips per-entry limit (over-limit meal saves, never logs). Toast after leaving My Meals or SavedMealsList. 403 on covered ai-consent shows Allow. createExercise validates before repeat key. Queue must store switch before content clears (queue.ts). Fast A to B to A may keep B data (not reproduced). Goals plan save after account switch may show wrong account. Ready poll answer with missing fields fills row with undefined name. Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro on 8081 (not ours, PID 71538) may serve stale bundle; lint with import rules; npx expo export. Barcode scan answer after scanner teardown still opens sheet (not user reachable, parked 934). Out of order loads in SavedMealsList and RecipesList (needs request counter). recipeLog.limits.render.test.tsx renders My Meals without mocking savedMeals.list (flagged twice, parked).
 
 ## Parked
 Nested react-native-screens dedupe (flagged twice). Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block in six files (shared hook needs OK); Strava/WHOOP page stays open on switch; template PATCH; react-test-renderer deprecation (Isa to schedule); onboarding weight and height trailing junk.
