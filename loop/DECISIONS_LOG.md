@@ -15570,3 +15570,8 @@
 - 2026-12-03 04:00 Counted 953 as a clean hunt round: the NaN in overEntryLimit cannot be reached by typed input and the server always sends numbers today. Clean streak is now 2 of 10. Recorded the guard gap for a later small round.
 - 2026-12-03 04:00 Did not re-ask Isa about exporting the screen parsers: already on Blocked on Isa (shared number parser). Method 2 stays at its test only scope until he answers.
 - 2026-12-03 04:00 NEXT set to the NaN guard after this round, as a small test first change, unless the hunt finds a live bug.
+- 2026-12-03 04:01 954 was a clean hunt round (Notifications settings, no code change). Counts toward the exit streak: 3 of 10 (952, 953, 954).
+- 2026-12-03 04:01 The automatic flag on 954 (type check or tests not run) is answered by 955, which runs tsc and the changed tests. No extra closing round for it.
+- 2026-12-03 04:01 955 is a fix round for the NaN gap in overEntryLimit (planned at 954 notes). It does not count toward the clean hunt streak.
+- 2026-12-03 04:01 Chose the planned NaN guard over the Privacy hunt. Jev ranked the next action as run at 79%, and this is the already planned task, so the choice matches Jev.
+- 2026-12-03 04:01 Jev's 16% ask is not used: ask is not allowed by the brief.

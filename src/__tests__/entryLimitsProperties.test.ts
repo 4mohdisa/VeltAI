@@ -64,3 +64,17 @@ test.each(FIELDS)('%s exactly at its bound is within it, one past is over', (fie
   expect(overEntryLimit({ ...zero, [field]: boundOf(field) })).toBe(false);
   expect(overEntryLimit({ ...zero, [field]: boundOf(field) + 0.01 })).toBe(true);
 });
+
+// Round 955: a total that is not a number (a missing server figure, scaled) is refused
+// like one past its bound, so it never reaches the server or the day.
+test.each(FIELDS)('%s: a total that is not a finite number is over, a normal one is judged by its bound', (field) => {
+  const zero: Entry = { calories: 0, protein: 0, carbs: 0, fat: 0 };
+  const cases: [number, boolean][] = [
+    [NaN, true],
+    [Infinity, true],
+    [-Infinity, true],
+    [boundOf(field) - 0.01, false],
+    [boundOf(field) + 0.01, true],
+  ];
+  for (const [total, isOver] of cases) expect(overEntryLimit({ ...zero, [field]: total })).toBe(isOver);
+});

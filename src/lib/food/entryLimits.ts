@@ -10,8 +10,12 @@ export const ENTRY_LIMITS = {
 
 type EntryTotals = { calories: number; protein: number; carbs: number; fat: number; fibre?: number; quantity?: number };
 
+/** A total the server would not take: past its bound, or not a number at all
+ *  (a server figure that is missing reads as NaN once scaled). */
+const isPast = (total: number, bound: number) => !Number.isFinite(total) || total > bound;
+
 /** True when any total of one entry is over the server's bound. */
 export const overEntryLimit = (e: EntryTotals): boolean =>
-  e.calories > ENTRY_LIMITS.calories ||
-  [e.protein, e.carbs, e.fat, e.fibre ?? 0].some((g) => g > ENTRY_LIMITS.macroG) ||
-  (e.quantity ?? 0) > ENTRY_LIMITS.quantity;
+  isPast(e.calories, ENTRY_LIMITS.calories) ||
+  [e.protein, e.carbs, e.fat, e.fibre ?? 0].some((g) => isPast(g, ENTRY_LIMITS.macroG)) ||
+  isPast(e.quantity ?? 0, ENTRY_LIMITS.quantity);
