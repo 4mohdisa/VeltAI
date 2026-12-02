@@ -15747,3 +15747,6 @@
 - 2026-12-03 05:11 Chose the saveFoodPreferences guard test because the latest report named it as the next task and it has no switch test yet.
 - 2026-12-03 05:11 Allowed a guard fix in mutations.ts only if the new test fails, to keep the change minimal.
 - 2026-12-03 05:11 Helpers are copied into the new test file, not shared, because shared helpers need Isa's OK.
+- 2026-12-03 05:12 Picked the hydrateFoodPreferences check from the 995 report NEXT over the notes' 996 suggestion: it is the same concrete session-switch risk just fixed for savePlan and saveFoodPreferences, and it is a read-only bug hunt with a small test.
+- 2026-12-03 05:12 Export double tap and account details Save guard moved to 997 candidates.
+- 2026-12-03 05:12 Round 994 never ran (rejected by loop), so it does not break the clean streak. Contiguous clean streak is 995 only; 996 needs to be clean to continue it.
