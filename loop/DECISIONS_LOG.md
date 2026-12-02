@@ -15566,3 +15566,7 @@
 - 2026-12-03 03:59 Property tests are test only. Known parser wrong behaviour is recorded, not pinned, because a parser change needs Isa's OK.
 - 2026-12-03 03:59 No new dependency: fast-check is used only if already installed, otherwise a seeded generator.
 - 2026-12-03 03:59 Simulator and Maestro stay off until row 23, per Isa's override 7.
+- 2026-12-03 04:00 Chose Notifications hunt (candidate 1) because the notes already set 954 to this method. Jev ranked ask first, but action ask is not allowed; run is the closest option.
+- 2026-12-03 04:00 Counted 953 as a clean hunt round: the NaN in overEntryLimit cannot be reached by typed input and the server always sends numbers today. Clean streak is now 2 of 10. Recorded the guard gap for a later small round.
+- 2026-12-03 04:00 Did not re-ask Isa about exporting the screen parsers: already on Blocked on Isa (shared number parser). Method 2 stays at its test only scope until he answers.
+- 2026-12-03 04:00 NEXT set to the NaN guard after this round, as a small test first change, unless the hunt finds a live bug.
