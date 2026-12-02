@@ -209,3 +209,21 @@ describe.each([
     expect(useToastStore.getState().current).toMatchObject({ message: 'Other' });
   });
 });
+
+test('a focus read answered after the read that follows a log does not bring back the older list', async () => {
+  const WRAP: SavedMeal = { ...BOWL, id: 'meal-2', name: 'Wrap' };
+  const held: ((meals: SavedMeal[]) => void)[] = [];
+  list.mockResolvedValueOnce([BOWL]).mockImplementation(() => new Promise((resolve) => held.push(resolve)));
+  log.mockResolvedValueOnce({ entries_created: 1 });
+  const tree = await renderList();
+
+  await setFocused(false);
+  await setFocused(true);
+  await pressLog(tree);
+  expect(held).toHaveLength(2);
+
+  const [focusRead, afterLogRead] = held;
+  await settle(() => afterLogRead([BOWL, WRAP]));
+  await settle(() => focusRead([BOWL]));
+  expect(hasText(tree, 'Wrap')).toBe(true);
+});

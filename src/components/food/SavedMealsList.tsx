@@ -71,14 +71,20 @@ function SessionMeals({ session }: { session: number }) {
     shownToast.current = useToastStore.getState().current;
   };
 
+  // The focus read and the read after a log may answer out of order: only the latest counts.
+  const latestLoad = useRef(0);
+
   const load = useCallback(async () => {
+    const thisLoad = ++latestLoad.current;
     try {
       await storeInSession(api.savedMeals.list(), (list) => {
+        if (thisLoad !== latestLoad.current) return;
         setMeals(list);
         setIsError(false);
       });
     } catch (e) {
       devWarn('[meals] savedMeals.list failed:', e);
+      if (thisLoad !== latestLoad.current) return;
       setIsError(true);
       setMeals((prev) => prev ?? []);
     }

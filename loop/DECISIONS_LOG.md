@@ -15523,3 +15523,9 @@
 - 2026-12-03 03:47 943 picks the saved meal create per-item limit: client side only, so no Isa approval needed, and it closes the gap the 942 report named as NEXT.
 - 2026-12-03 03:47 Barcode teardown and out of order loads stay parked: each needs a shared request counter or a teardown guard, which is larger than one round.
 - 2026-12-03 03:47 Server side per-entry limits stay on Blocked on Isa, unchanged.
+- 2026-12-03 03:48 943 saved meal create item dropped: no app caller exists, so a check there would be dead code. Server-side per-entry limits stay on Blocked on Isa.
+- 2026-12-03 03:48 944 picks the out-of-order load fix: it is a real user-facing bug with a clear fix that the handover lists as next.
+- 2026-12-03 03:48 Notes compressed to fit the 600 word limit. No items were dropped from Blocked on Isa or Parked.
+- 2026-12-03 03:48 944: the rejected prompt covered two components. Rewritten to SavedMealsList only. RecipesList moves to round 945 with the same pattern.
+- 2026-12-03 03:48 Saved meal create has no app caller (943 report), so it is dropped from the spotted list. The server-side per-entry check stays in Needs Isa.
+- 2026-12-03 03:48 Hunt count stays at 1 of 10. A bug fix round is not a clean round.
