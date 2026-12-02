@@ -75,6 +75,19 @@ test('regression: a meal reminder skipped forward by spring forward into quiet h
   expect(list.filter((n) => n.slot === 'Breakfast' && isoOf(wallClock(n.fireAt.getTime(), 'Europe/London')) === '2026-03-29')).toEqual([]);
 });
 
+test('regression: a reminder moved to a quiet hours end that spring forward skips fires at the first minute after the gap', () => {
+  // New York, 8 March 2026: 02:00 EST jumps to 03:00 EDT, so the 02:30 end does not exist that day.
+  // Quiet 16:00 to 02:30 moves Saturday's 17:00 workout to 02:30 on the 8th, which fires at 03:00 EDT.
+  // The next day has no gap: Sunday's workout and weekly summary move to 02:30 EDT on the 9th.
+  const deferred = { ...allOn({ start: 16 * 60, end: 2 * 60 + 30 }), enabled: { meal_reminder: false, workout_reminder: true, streak_at_risk: false, weekly_summary: true }, promotionalOptIn: false };
+  const list = scheduleNotifications(new Date('2026-03-07T17:00:00Z'), 'America/New_York', deferred, {});
+  expect(list.map((n) => [n.category, n.fireAt.toISOString()])).toEqual([
+    ['workout_reminder', '2026-03-08T07:00:00.000Z'],
+    ['workout_reminder', '2026-03-09T06:30:00.000Z'],
+    ['weekly_summary', '2026-03-09T06:30:00.000Z'],
+  ]);
+});
+
 describe.each(SEEDS)('seed %i', (seed) => {
   test.each(CASES)('%s on %s: no reminder fires inside quiet hours, and none twice', (zone, day) => {
     const pick = pickFrom(seed);

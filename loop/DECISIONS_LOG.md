@@ -15643,3 +15643,6 @@
 - 2026-12-03 04:26 971 runs method 3 on quiet hours across DST, per the rotation in the notes.
 - 2026-12-03 04:26 Jev signals were advisory: run 81% is consistent with the chosen smaller task.
 - 2026-12-03 04:26 Same-frame double tap on the AI switch (opens consent twice) is an app-wide navigation pattern: parked, not fixed in this row.
+- 2026-12-03 04:40 Chose the named regression test as a one-round follow-up to 971 (allowed once per flagged task), then method 4 next, as the notes say.
+- 2026-12-03 04:40 The new test must not change source; a failure is recorded and parked, not fixed, because this round is a closing check.
+- 2026-12-03 04:40 The 02:30 to 03:00 spring-forward behaviour is documented in the file comment, so it is pinned as is and not changed.
