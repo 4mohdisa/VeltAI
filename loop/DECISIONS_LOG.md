@@ -15539,3 +15539,11 @@
 - 2026-12-03 03:51 947: the prompt uses up to 5 steps, within the 8 step limit from Isa's override, and covers one test file.
 - 2026-12-03 03:51 947: this is a test fix, not a hunt round, so the hunt count stays at 1 of 10.
 - 2026-12-03 03:51 947: the stale photoScan comment is parked and not added to this prompt, to keep the round to one task.
+- 2026-12-03 03:52 947 counted as done: the savedMeals.list mock fix in recipeLog.limits.render.test.tsx passed its tests and the type check, so it is not a hunt round.
+- 2026-12-03 03:52 948 picks a hunt round (read a screen's code), since hunt rounds are what the exit rule needs and the comment fix is an alias or comment cleanup that is parked.
+- 2026-12-03 03:52 Account deletion chosen because it is a destructive, high risk path with several plausible bugs (double submit, sign out order, stale id) and it has not been listed as hunted in the notes.
+- 2026-12-03 03:52 Prompt scoped to one screen and its data function, under the 8 step and 3 screen limits, with the branch rule and no git stated.
+- 2026-12-03 03:52 Jev ranks run at 94 percent and the risk is low, so I kept the run choice.
+- 2026-12-03 03:52 949: the loop rejected the 948 prompt for having 6 numbered steps (limit 5). This prompt has 5 steps. Treated as the enforced limit, overriding the brief's 8.
+- 2026-12-03 03:52 948: account deletion screen chosen for hunt method 1 (as planned in the notes).
+- 2026-12-03 03:52 Parked the photoScan comment fix and the barcode-after-teardown item so this round stays one task.

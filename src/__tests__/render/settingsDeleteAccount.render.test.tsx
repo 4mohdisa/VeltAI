@@ -165,6 +165,25 @@ test('a 502 shows a plain error, never the server text, and does not sign out', 
   expect(buttonWithTitle(tree, 'Delete account')!.props.loading).toBe(false);
 });
 
+test('two presses in the same moment send one delete, and a failed one can be retried', async () => {
+  const { ApiError } = jest.requireActual<typeof import('@/lib/api')>('@/lib/api');
+  let fail!: (e: Error) => void;
+  mockDelete.mockReturnValueOnce(new Promise((_, reject) => (fail = reject))).mockResolvedValueOnce({ deleted: true });
+  const tree = render();
+  reachFinalStep(tree);
+  const onPress = buttonWithTitle(tree, 'Delete account')!.props.onPress as () => void;
+  act(() => {
+    onPress();
+    onPress();
+  });
+  expect(mockDelete).toHaveBeenCalledTimes(1);
+
+  await act(async () => fail(new ApiError(502, 'try again')));
+  await act(async () => (buttonWithTitle(tree, 'Delete account')!.props.onPress as () => void)());
+  expect(mockDelete).toHaveBeenCalledTimes(2);
+  expect(mockDispatch).toHaveBeenCalledWith({ type: 'ACCOUNT_DELETED' });
+});
+
 test('the final step asks to type DELETE, with only DELETE in bold', () => {
   const tree = render();
   press(tree, 'Continue');

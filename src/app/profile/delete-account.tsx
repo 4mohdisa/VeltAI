@@ -33,6 +33,9 @@ export default function DeleteAccountScreen() {
   const [confirmText, setConfirmText] = useState('');
   const [deleting, setDeleting] = useState(false);
   const leavingRef = useRef(false); // true once Cancel leaves the flow (skip the guard)
+  // `deleting` reaches the button only on the next render, so a second press in the
+  // same moment must not send a second delete.
+  const sendingRef = useRef(false);
 
   // Back (header tap, swipe, hardware) steps BACK through the flow instead of
   // popping the whole screen; the `deleting` guard lets the post-delete route
@@ -50,6 +53,8 @@ export default function DeleteAccountScreen() {
   // user retry — never sign them out believing they deleted an account that's
   // still on the server.
   const finish = async () => {
+    if (sendingRef.current) return;
+    sendingRef.current = true;
     setDeleting(true);
     try {
       await api.profile.delete();
@@ -58,6 +63,7 @@ export default function DeleteAccountScreen() {
     } catch {
       // Never the server's text: it is written for logs, not for the user.
       showToast({ message: t('settings.deleteAccountDetails.failed'), tone: 'error' });
+      sendingRef.current = false;
       setDeleting(false);
     }
   };
