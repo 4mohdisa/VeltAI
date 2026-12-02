@@ -329,3 +329,21 @@ describe.each([
     expect(useToastStore.getState().current).toMatchObject({ message: 'Other' });
   });
 });
+
+test('a focus read answered after the read that follows a log does not bring back the older list', async () => {
+  const focusRead = hold<Recipe[]>();
+  const afterLogRead = hold<Recipe[]>();
+  list.mockResolvedValueOnce([CHILI]).mockReturnValueOnce(focusRead.promise).mockReturnValueOnce(afterLogRead.promise);
+  log.mockResolvedValueOnce({ entries_created: 1 });
+  const tree = await renderList();
+
+  await setFocused(false);
+  await setFocused(true);
+  await pressLog(tree, 'Log Chili');
+  await pressLog(tree);
+  expect(list).toHaveBeenCalledTimes(3);
+
+  await settle(() => afterLogRead.resolve([CHILI, CURRY]));
+  await settle(() => focusRead.resolve([CHILI]));
+  expect(hasText(tree, 'Curry')).toBe(true);
+});

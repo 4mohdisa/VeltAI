@@ -15529,3 +15529,6 @@
 - 2026-12-03 03:48 944: the rejected prompt covered two components. Rewritten to SavedMealsList only. RecipesList moves to round 945 with the same pattern.
 - 2026-12-03 03:48 Saved meal create has no app caller (943 report), so it is dropped from the spotted list. The server-side per-entry check stays in Needs Isa.
 - 2026-12-03 03:48 Hunt count stays at 1 of 10. A bug fix round is not a clean round.
+- 2026-12-03 03:49 945: RecipesList gets the same latestLoad fix as SavedMealsList (944), because it is the open half of bug 21 and the smallest next step.
+- 2026-12-03 03:49 Clean hunt count stays at 1 of 10: a bug fix round does not count as a clean hunt round.
+- 2026-12-03 03:49 Kept the rejected-prompt lesson: one component per prompt, five steps at most.
