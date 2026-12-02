@@ -15433,3 +15433,7 @@
 - 2026-12-03 03:12 The Simulator launch in row 32 is parked to row 23, per override 7 (no simulator flow outside row 23 and the soak). The capture uses expo export and Metro bundle output instead.
 - 2026-12-03 03:12 Row 32 marked PARTIAL until its launch errors are fixed; row 31 stays PARTIAL and resumes after row 32.
 - 2026-12-03 03:12 Old round 922 comma fix is accepted and recorded in row 31's log. Jev advisory (run 61%) agrees with running; no conflict to resolve.
+- 2026-12-03 03:15 Round 924 is a checkpoint, as the loop note asks. Reason: the last report was flagged, and its Jest run was not done; the last full Jest run was at 910. Row 32 step 2 edits app.json and package.json, so it needs a known good baseline first.
+- 2026-12-03 03:15 Jev ranked Row 32 step 2 first (99%). Kept the checkpoint for the reason above, which Jev cannot see. Row 32 step 2 is the next round.
+- 2026-12-03 03:15 Row 32 items 3 to 4 (Clerk peers expo-auth-session and react-dom) and item 10 (Expo SDK 57 for the Hermes regression) stay on Blocked on Isa. They are dependency decisions, not fixes for this loop to make alone.
+- 2026-12-03 03:15 Metro on port 8081 (PID 71538, about 18 hours old, not started by the loop) may serve a stale bundle. Noted for row 23. Not killed by the loop.
