@@ -15496,3 +15496,7 @@
 - 2026-12-03 03:39 Loop rejected the last prompt for 8 numbered steps (max 5). Prompts now use at most 5 steps, overriding Isa's 8 step limit for this loop.
 - 2026-12-03 03:39 937 stays the pick: a reported bug that fills the review row with undefined. Jev ranked a hunt round first at 95%, but the concrete bug takes priority.
 - 2026-12-03 03:39 Poll fix reuses the start-answer helpers and the failed path, so no new failure path is added.
+- 2026-12-03 03:41 Checkpoint round chosen because the loop note requires a full type check and full Jest run this round and no file changes.
+- 2026-12-03 03:41 Jev's top pick (fallbackSyncScan shape check) moved to round 939, the next round, as the single follow-up after the checkpoint.
+- 2026-12-03 03:41 Checkpoint runs no simulator or Maestro, per Isa's override 7.
+- 2026-12-03 03:41 Previous round was a fix (937), so the closing-check rule for two rounds in a row does not apply to a checkpoint after a fix.
