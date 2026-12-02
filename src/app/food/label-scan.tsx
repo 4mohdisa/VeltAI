@@ -42,10 +42,15 @@ type Band = 'High' | 'Medium' | 'Low';
 const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
-const num = (s: string): number => {
-  const n = Number(s.replace(',', '.'));
-  return Number.isFinite(n) ? n : 0;
+// A typed amount: digits with at most one decimal point or comma (2,5 is 2.5).
+// Blank, a lone point, a minus or anything else is null.
+const amount = (s: string): number | null => {
+  const t = s.trim().replace(',', '.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
 };
+const num = (s: string): number => amount(s) ?? 0;
+// Same cap as NumberEntryBar's default.
+const AMOUNT_MAX_LENGTH = 6;
 // Task thresholds: >=80 High, >=50 Medium, else Low.
 const bandFor = (confidence: number): Band => (confidence >= 80 ? 'High' : confidence >= 50 ? 'Medium' : 'Low');
 const BAND_KEY: Record<Band, string> = {
@@ -151,8 +156,9 @@ export default function LabelScanScreen() {
     const p = num(protein);
     const c = num(carbs);
     const f = num(fat);
-    // An empty fibre field is unknown, so it is left out rather than saved as 0 g.
-    const fb = fibre.trim() === '' ? undefined : num(fibre) * qty;
+    // An empty or unreadable fibre field is unknown, so it is left out rather than saved as 0 g.
+    const fibrePer = amount(fibre);
+    const fb = fibrePer == null ? undefined : fibrePer * qty;
     // A typed "1 cup" or "2 tbsp" is stored in ml at Australian sizes, not as
     // 1 g; grams stay grams.
     const serving = servingToCanonical(qty * size, servingUnit);
@@ -244,18 +250,18 @@ export default function LabelScanScreen() {
 
         <View style={{ flexDirection: 'row', gap: space.md }}>
           <View style={{ flex: 2 }}>
-            <TextField label={t('food.servingSize')} value={servingSize} onChangeText={setServingSize} keyboardType="decimal-pad" />
+            <TextField label={t('food.servingSize')} value={servingSize} onChangeText={setServingSize} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
           </View>
           <View style={{ flex: 1 }}>
             <TextField label={t('exercisePicker.unit')} value={servingUnit} onChangeText={setServingUnit} autoCapitalize="none" />
           </View>
         </View>
 
-        <TextField label={t('labelScan.caloriesPerServing')} value={calories} onChangeText={setCalories} keyboardType="decimal-pad" />
-        <TextField label={t('labelScan.protein')} value={protein} onChangeText={setProtein} keyboardType="decimal-pad" />
-        <TextField label={t('labelScan.carbs')} value={carbs} onChangeText={setCarbs} keyboardType="decimal-pad" />
-        <TextField label={t('labelScan.fat')} value={fat} onChangeText={setFat} keyboardType="decimal-pad" />
-        <TextField label={t('labelScan.fibre')} value={fibre} onChangeText={setFibre} keyboardType="decimal-pad" />
+        <TextField label={t('labelScan.caloriesPerServing')} value={calories} onChangeText={setCalories} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+        <TextField label={t('labelScan.protein')} value={protein} onChangeText={setProtein} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+        <TextField label={t('labelScan.carbs')} value={carbs} onChangeText={setCarbs} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+        <TextField label={t('labelScan.fat')} value={fat} onChangeText={setFat} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+        <TextField label={t('labelScan.fibre')} value={fibre} onChangeText={setFibre} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
 
         <Stepper
           label={t('recipesList.servingsLabel')}

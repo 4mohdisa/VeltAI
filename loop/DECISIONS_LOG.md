@@ -15392,3 +15392,8 @@
 - 2026-12-03 02:54 Rewrote the round 912 prompt to 5 numbered steps because the loop rejected the 8 step version; the loop limit wins over the 8 step override until the loop is changed.
 - 2026-12-03 02:54 Kept the onboarding kg/lb fix as the pick (Jev agreed); it is the next user-reachable typed-number bug from the last report.
 - 2026-12-03 02:54 Used a local helper, not a shared parser, because shared parsers need Isa's OK.
+- 2026-12-03 02:56 Round 912 onboarding kg/lb comma fix accepted: the report shows 2,5 kg becomes 5.5 lb with a local helper and 3 render tests; the LoadingSkeleton mock was correctly left out as dead code.
+- 2026-12-03 02:56 Chose the label scan numeric hunt over the Go checkpoint: the checkpoint must not follow a closing check, and the last checkpoint at 907 is still green.
+- 2026-12-03 02:56 Macros typed 0 saving as 0 stays parked: it is a product question for Isa (Blocked on Isa).
+- 2026-12-03 02:56 Prompt kept to 5 numbered steps and one screen group, per the loop limit.
+- 2026-12-03 02:56 Jev's run advice (67%) agrees with the pick; no reason to override.

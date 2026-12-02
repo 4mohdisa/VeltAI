@@ -1,0 +1,107 @@
+// Label scan review (src/app/food/label-scan.tsx), typed numbers: a minus is not
+// saved, every number box caps its length, and a lone point in fibre is unknown,
+// not 0 g. Same harness as labelScan.render.test.tsx.
+import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
+
+import LabelScanScreen from '@/app/food/label-scan';
+import { act, findAll, renderScreen } from './helpers';
+
+const METRICS: Metrics = {
+  frame: { x: 0, y: 0, width: 393, height: 852 },
+  insets: { top: 59, left: 0, right: 0, bottom: 34 },
+};
+
+const mockScanLabel = jest.fn();
+jest.mock('@/lib/api', () => ({
+  ...jest.requireActual('@/lib/api'),
+  api: {
+    ...jest.requireActual('@/lib/api').api,
+    scan: { label: (...args: unknown[]) => mockScanLabel(...args) },
+  },
+}));
+
+const mockSaveFoodLog = jest.fn();
+jest.mock('@/lib/data', () => ({
+  ...jest.requireActual('@/lib/data'),
+  saveFoodLog: (...args: unknown[]) => mockSaveFoodLog(...args),
+}));
+
+jest.mock('@/components/display/LoadingSkeleton', () => ({
+  Skeleton: () => null,
+  SkeletonCard: () => null,
+  SkeletonList: () => null,
+}));
+
+jest.mock('@/lib/ai/consent', () => ({
+  hasAiConsent: jest.fn(() => Promise.resolve(true)),
+}));
+
+const mockTakePicture = jest.fn();
+jest.mock('expo-camera', () =>
+  jest.requireActual<typeof import('./cameraMock')>('./cameraMock').cameraMock(() => mockTakePicture),
+);
+
+const NUMBER_LABELS = ['Serving size', 'Calories per serving', 'Protein (g)', 'Carbs (g)', 'Fat (g)', 'Fibre (g)'];
+
+const settle = async () => {
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+};
+
+const field = (tree: ReturnType<typeof renderScreen>, label: string) =>
+  findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
+
+async function openReview() {
+  mockTakePicture.mockResolvedValue({ base64: 'b64' });
+  mockScanLabel.mockResolvedValue({
+    food_name: 'Rolled Oats',
+    serving_size_g: 100,
+    calories_per_100g: 370,
+    protein_per_100g: 13,
+    carbs_per_100g: 60,
+    fat_per_100g: 7,
+    fibre_per_100g: 10,
+    confidence: 90,
+  });
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <LabelScanScreen />
+    </SafeAreaProvider>,
+  );
+  act(() => {
+    (findAll(tree, (p) => p.accessibilityLabel === 'Capture label')[0].props.onPress as () => void)();
+  });
+  await settle();
+  await settle();
+  return tree;
+}
+
+async function saveWith(typed: Record<string, string>) {
+  const tree = await openReview();
+  for (const [label, text] of Object.entries(typed)) {
+    act(() => (field(tree, label).props.onChangeText as (v: string) => void)(text));
+  }
+  await act(async () => {
+    (findAll(tree, (p) => p.title === 'Save to food log')[0].props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+  return mockSaveFoodLog.mock.calls[0][2] as Record<string, unknown>;
+}
+
+beforeEach(() => {
+  mockSaveFoodLog.mockReset().mockResolvedValue({ id: 'row-1' });
+});
+
+test('a minus is never saved: a negative protein saves as 0', async () => {
+  expect((await saveWith({ 'Protein (g)': '-5' })).protein).toBe(0);
+});
+
+test('a lone point in fibre is unknown, not 0 g', async () => {
+  expect((await saveWith({ 'Fibre (g)': '.' })).fibre).toBeUndefined();
+});
+
+test('every number box caps its length', async () => {
+  const tree = await openReview();
+  expect(NUMBER_LABELS.map((l) => field(tree, l).props.maxLength)).toEqual(NUMBER_LABELS.map(() => 6));
+});
