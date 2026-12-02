@@ -212,6 +212,12 @@ describe('a read still out when its user leaves', () => {
     await setQueueAccount('user-a');
   });
 
+  // How a held revalidate ends, once its user has left.
+  const LATE: [string, (read: ReturnType<typeof held<string[]>>) => void][] = [
+    ['answer', (read) => read.resolve(['Deadlift'])],
+    ['failure', (read) => read.reject(NETWORK_DOWN)],
+  ];
+
   // The read that follows the change gets no answer.
   const UNANSWERED = new Promise<string[]>(() => undefined);
   const READING_AGAIN = { data: [], loading: true, isError: false };
@@ -260,10 +266,7 @@ describe('a read still out when its user leaves', () => {
     api.unmount();
   });
 
-  test.each<[string, (read: ReturnType<typeof held<string[]>>) => void]>([
-    ['answer', (read) => read.resolve(['Deadlift'])],
-    ['failure', (read) => read.reject(NETWORK_DOWN)],
-  ])("a late %s of revalidate changes nothing over the next account's data", async (_label, end) => {
+  test.each(LATE)("a late %s of revalidate changes nothing over the next account's data", async (_label, end) => {
     const read = held<string[]>();
     const fetcher = jest
       .fn<Promise<string[]>, []>()
@@ -277,6 +280,25 @@ describe('a read still out when its user leaves', () => {
     end(read);
     await settle();
     expect(api.current()).toMatchObject({ data: ['Row'], loading: false, isError: false });
+    api.unmount();
+  });
+
+  test.each(LATE)('a late %s of revalidate changes nothing once A is back after B', async (_label, end) => {
+    const read = held<string[]>();
+    const fetcher = jest
+      .fn<Promise<string[]>, []>()
+      .mockResolvedValueOnce(['Back Squat'])
+      .mockReturnValueOnce(read.answer)
+      .mockResolvedValueOnce(['Row'])
+      .mockResolvedValueOnce(['Bench press']);
+    const api = await mountApi(fetcher);
+    TestRenderer.act(() => api.current()?.revalidate());
+    await TestRenderer.act(() => setQueueAccount('user-b'));
+    await TestRenderer.act(() => setQueueAccount('user-a'));
+    expect(api.current()).toMatchObject({ data: ['Bench press'], loading: false, isError: false });
+    end(read);
+    await settle();
+    expect(api.current()).toMatchObject({ data: ['Bench press'], loading: false, isError: false });
     api.unmount();
   });
 

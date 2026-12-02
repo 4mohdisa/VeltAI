@@ -15842,3 +15842,8 @@
 - 2026-12-03 05:38 Round 1013 counts as clean: no bug found, one pinning test added (editFoodItemSessionSwitch), no source change.
 - 2026-12-03 05:38 Notes compressed to stay under 600 words. Blocked, parked and spotted items are kept, merged and shortened. Nothing was dropped that needs Isa.
 - 2026-12-03 05:38 The mutations.ts sync() starters move to NEXT after energy.ts and gymSchedule.ts, since both are on the handover list.
+- 2026-12-03 05:39 Picked candidate 1 because the notes NEXT list puts it at 1015 and it is a small, contained hook check.
+- 2026-12-03 05:39 Jev ranked the next action as run at 85%, which matches the choice; no reason to look again.
+- 2026-12-03 05:39 Clean streak reconciled as 1009 to 1014 (six rounds), because notes say 1009 to 1013 clean and the report says 1014 clean. Re-check at the next checkpoint.
+- 2026-12-03 05:39 Kept the single-task rule: one hook, one test file, no source change unless a real bug is found.
+- 2026-12-03 05:39 Shared hooks stay untouched: gymSchedule useApi is a local hook, so no Isa OK is needed for this round.

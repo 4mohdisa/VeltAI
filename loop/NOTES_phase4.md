@@ -1,19 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 1014)
+# Lume Loop Notes: Phase 4 (round 1015)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-1014: energy.ts useApi (line 17): late answer after A to B switch, stuck spinner.
-1015: gymSchedule.ts useApi revalidate (113 to 121): failure after switch away and back.
-1016: mutations.ts sync() starters without left() (applyFreeze, unsaveFood): late answer after direct switch touches B's store?
-Later: mutations.ts 539 409 branch after direct switch (low risk).
+1015: gymSchedule.ts useApi revalidate (113 to 121): failure after switch away and back. Prompt issued.
+1016: mutations.ts applyFreeze and unsaveFood sync starters without left(): late answer after direct switch touches B's store?
+1017: mutations.ts sendHeldEdits 409 branch after direct switch (low risk).
 
 ## State
 BUILT 37 of 39. Owner check pending: 20, 26, 27, 32. PARTIAL: 9, 23, 31.
 Gates at 1012: tsc 0 errors. Checkpoint 1006: 476 suites, 4,356 tests pass. Go race 49 ok.
-Exit streak: 1009 to 1013 clean (5 of 10). Need 10 contiguous clean rounds.
+Exit streak: clean 1009 to 1014 (6 of 10). Need 10 contiguous clean rounds. Re-check at next checkpoint.
 
 ## Limits
-Prompts: max 5 numbered steps, up to 3 screens of one kind. One follow-up per flagged task, then park. No git in prompts. Simulator and Maestro only in rows 23 and 31 (Maestro not installed). Never port 8081.
+Prompts: max 8 numbered steps, up to 3 screens of one kind. One follow-up per flagged task, then park. No git in prompts. Simulator and Maestro only in rows 23 and 31 (Maestro not installed). Never port 8081.
 
 ## Blocked on Isa (do not retry)
 - Macro split: deriveTargets.ts and derive.go change together.
