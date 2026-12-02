@@ -15901,3 +15901,7 @@
 - 2026-12-03 06:33 Stopped at round 1026 because the goal is met. Jev ranks stop at 96%, and no concrete reason to continue is visible.
 - 2026-12-03 06:33 Kept every Isa-only item in Blocked on Isa and OWNER_CHECKS_phase4.md. None of them blocks the loop from stopping.
 - 2026-12-03 06:33 Condensed the notes to fit the 600-word limit. Parked and spotted-not-fixed items are kept as one line each.
+- 2026-12-03 07:11 Stopped at round 1027 on the stop rule: all rows BUILT and the soak exit met at 1021. EXACT is not reached only because Maestro is not installed; BUILT satisfies the stop rule.
+- 2026-12-03 07:11 Did not follow the Jev signal to ask Isa. Stop is the advisory top choice (94%), and the next steps are Isa's owner steps, so asking adds nothing.
+- 2026-12-03 07:11 Treated the handover's 'Row 31 still PARTIAL' line as stale. The notes record Row 31 BUILT at 1021, and the handover predates that.
+- 2026-12-03 07:11 Left the 'Spotted, not fixed' and 'Parked' lists as they are for Isa's review. They are not blockers under the brief.
