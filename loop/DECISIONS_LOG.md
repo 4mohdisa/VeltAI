@@ -15773,3 +15773,10 @@
 - 2026-12-03 05:18 Told Claude Code to use a local ref guard, not useSendOnce, because the shared hook still needs Isa's OK.
 - 2026-12-03 05:18 Recorded the round as an upcoming check; the outcome gets written at round 1002.
 - 2026-12-03 05:18 Kept the two-round rule: this task gets its normal round, with no extra closing checks.
+- 2026-12-03 05:20 Chose 1002 from the notes NEXT list: it is a clean, bounded bug hunt step that counts toward the exit streak.
+- 2026-12-03 05:20 Kept the exit streak at 0 of 10 until this round reports clean.
+- 2026-12-03 05:20 Did not start the shared useSendOnce hook, since it needs Isa's OK.
+- 2026-12-03 05:20 Kept Maestro and simulator work for row 23 per Isa's override 7.
+- 2026-12-03 05:20 Rewrote the rejected prompt to 5 numbered steps, the loop limit. The brief's 8-step allowance is overridden by the loop script for this run.
+- 2026-12-03 05:20 Picked the featureFeedbackHost check because the notes NEXT line names it as 1003. The latest report's NEXT (hooks.ts grep) moves to 1004.
+- 2026-12-03 05:20 Compressed the notes to fit the 600 word limit. Open items, Blocked on Isa and gotchas are kept in full meaning.

@@ -29,6 +29,7 @@ export function FeatureFeedbackChip({
   const { t } = useTranslation();
   const [shown, setShown] = useState(false);
   const prompted = useRef<{ before: FeedbackPromptState; at: number } | null>(null);
+  const sendingRef = useRef(false);
   if (shown && duringAction) setShown(false);
 
   useEffect(() => {
@@ -56,10 +57,18 @@ export function FeatureFeedbackChip({
     await saveFeedbackPromptState({ ...stored, lastPromptAt, lastPromptByFeature });
   };
 
+  // `shown` hides the chip on the next render only, so a second thumb tap in the same
+  // frame would post the rating again and show a second toast.
   const rate = async (rating: FeatureRating) => {
+    if (sendingRef.current) return;
+    sendingRef.current = true;
     setShown(false);
-    const isSent = await onRate(rating).catch(() => true);
-    if (!isSent) await releasePrompt().catch(() => undefined);
+    try {
+      const isSent = await onRate(rating).catch(() => true);
+      if (!isSent) await releasePrompt().catch(() => undefined);
+    } finally {
+      sendingRef.current = false;
+    }
   };
 
   return (
