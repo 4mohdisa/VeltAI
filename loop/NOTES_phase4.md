@@ -1,14 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 913)
+# Lume Loop Notes: Phase 4 (round 914)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch branches. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-Round 913 (running): label-scan numeric fields hunt (comma decimal, minus, length, lone point, empty as 0). Local fixes only, render test, no shared parser. 5 steps.
-Then: Go race checkpoint (-count=1), not the round right after a closing check.
+Round 914 (running): Go race checkpoint (-count=1, TestPG on lume_test_local).
+Then: hunt round (label scan or onboarding, read code for bugs). Not a closing check straight after a checkpoint.
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9, 23, 31.
-Last full gates at 910: tsc 0; Jest 444 suites, 4,111 tests. Round 911: act() fixed in featureUse.test.ts.
-Round 912 done: onboarding kg/lb switch now reads 2,5 as 2.5 (parseWeight helper in measurements.tsx). Render test onboardingUnits.render.test.tsx (3 tests). Gates: tsc 0; 10 suites, 55 tests, 0 act() warnings.
+Last full gates at 910: tsc 0; Jest 444 suites, 4,111 tests. Round 913: label scan numeric fix, 3 render tests, tsc 0.
 Go race 49 ok at 907.
 Clean hunt rounds: 0 of 10. Streak reset at 881, 884, 886, 887, 889, 892, 893, 895 to 899, 906.
 
@@ -27,13 +26,13 @@ Loop accepts max 5 numbered steps per prompt. Up to 3 screens of one kind. One f
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: 19, 14, bugs 12, 13, 16, 18, 20; hunt rounds 850 to 873, 876, 878, 879, 881 to 898, 904; template duration clear (899); 901 scan fibre (partial); 902 no changes; 903 and 905 act() fixes; 904 no user-reachable bug; 906 servings sheet drag during a send; 907 checkpoint clean; 908 ParameterForm comma decimal; 909 prompt rejected (too many steps); 910 checkpoint; 911 featureUse.test.ts act() fixed; 912 onboarding kg/lb comma fixed.
+Done: 19, 14, bugs 12, 13, 16, 18, 20; hunt rounds 850 to 873, 876, 878, 879, 881 to 898, 904; template duration clear (899); 901 scan fibre (partial); 902 no changes; 903 and 905 act() fixes; 904 no user-reachable bug; 906 servings sheet drag during a send; 907 checkpoint clean; 908 ParameterForm comma decimal; 909 prompt rejected (too many steps); 910 checkpoint; 911 featureUse.test.ts act() fixed; 912 onboarding kg/lb comma fixed; 913 label scan minus, length limit 6 and lone point fibre fixed (3 render tests).
 Exit: 10 clean hunt rounds, all gates green.
 
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 19 failed withdrawal undone after restart. 20 custom targets, goal mode, units memory only.
 
 Ask Lume: 402 shows 'no answer' after paywall and loses the question; 403 clears it (parked, needs new state).
-Typed-number leftovers: 1,234 read as 1.234 (parser parked until approved); height cm and feet/inches ignore comma decimal; NumberEntryBar cuts over 6 characters; macros typed 0 save as 0 (Isa question).
+Typed-number leftovers: 1,234 read as 1.234 (parser parked until approved); height cm and feet/inches ignore comma decimal; NumberEntryBar cuts over 6 characters; macros typed 0 save as 0 (Isa question); pasted -5 macro saves as 0 silently; label scan can send a value the server rejects (20,000 kcal per entry) and shows the generic save failed.
 
 ## Spotted, not fixed
 Toast after leaving My Meals or SavedMealsList (minor). 403 on covered ai-consent shows Allow. createExercise validates before repeat key. On-screen content stays until the queue stores a switch (needs queue.ts). Fast A to B to A may keep B's data (not reproduced). Goals plan save after account switch may show wrong account. NumberEntryBar Done label is hard-coded English (fine, English only). Drag feel of servings sheet needs a device check in row 23. Simulator check of NumberEntryBar refusal and scrim guard still needed in row 23.
@@ -42,7 +41,7 @@ Toast after leaving My Meals or SavedMealsList (minor). 403 on covered ai-consen
 Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block repeated in six files (shared hook needs Isa OK); Strava/WHOOP page stays open on account switch; empty fibre stored as 0 g (Blocked); template-exercise PATCH cannot clear optional fields (latent); react-test-renderer deprecation notice (Isa to schedule).
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Keyed sessions: key={session} via useSyncExternalStore plus storeInSession. Double send guard: sending ref before the send, cleared in finally. Account switch saves return true only for the starting account. Shared number parser and shared hooks need Isa's OK, so fixes stay local. Drag during a send is refused and springs back; never closes mid-send. Round 912: onboarding kg/lb fix accepted. Round 913: label-scan hunt chosen over Go checkpoint. Jev advisory only, never mentioned to Claude Code.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Keyed sessions: key={session} via useSyncExternalStore plus storeInSession. Double send guard: sending ref before the send, cleared in finally. Account switch saves return true only for the starting account. Shared number parser and shared hooks need Isa's OK, so fixes stay local. Drag during a send is refused and springs back; never closes mid-send. Round 912: onboarding kg/lb fix accepted. Round 913: label-scan fix accepted. Round 914: Go race checkpoint chosen. Jev advisory only, never mentioned to Claude Code.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone mock: Adelaide. Render tests are *.render.test.tsx and mock LoadingSkeleton where the screen shows it. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Reanimated mock re-creates shared values each render: record withTiming via jest.mock of 'react-native-reanimated/mock'. Fire gestures with react-native-gesture-handler/jest-utils (fling velocity over 800). Tests never go under src/app. zsh does not split variables: use arrays or xargs. Branch check: read .git/HEAD, never run git. Loop rejects prompts with more than 5 numbered steps.

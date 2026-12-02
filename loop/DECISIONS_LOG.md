@@ -15397,3 +15397,6 @@
 - 2026-12-03 02:56 Macros typed 0 saving as 0 stays parked: it is a product question for Isa (Blocked on Isa).
 - 2026-12-03 02:56 Prompt kept to 5 numbered steps and one screen group, per the loop limit.
 - 2026-12-03 02:56 Jev's run advice (67%) agrees with the pick; no reason to override.
+- 2026-12-03 02:58 Round 914: Go race checkpoint chosen, as the notes say. Round 913 was a fix round, not a closing check, so a checkpoint is allowed now.
+- 2026-12-03 02:58 Jev advisory run signal (60%) agrees with the notes; Jev not mentioned in the prompt.
+- 2026-12-03 02:58 Ask Lume 402 and 403 and the label scan server-limit pre-check stay parked: both need an approval or new copy that Isa has not given.
