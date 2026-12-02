@@ -15266,3 +15266,6 @@
 - 2026-12-03 02:17 Kept the RecipesList hunt: Jev ranks it 73% to run cleanly and I have no reason it cannot see.
 - 2026-12-03 02:17 Notes trimmed under 600 words; owner items stay in OWNER_CHECKS_phase4.md and only the top parked items are kept here.
 - 2026-12-03 02:17 Prompt gives Claude Code no git commands and no simulator work, per the speed overrides.
+- 2026-12-03 02:18 Unparked the SavedMealsList double send as a bug fix, not a product change: a sending guard is the same pattern already applied in Ask Lume (882) and RecipesList (886), low risk, and the earlier park note asked for Isa's go-ahead that a double-tap guard does not need.
+- 2026-12-03 02:18 Chose the guard over the Ask Lume 402 and 403 paths because those need new state, which the notes mark as parked.
+- 2026-12-03 02:18 Full Jest checkpoint stays for later; the last full run was at 885 and this round is a targeted fix.

@@ -230,6 +230,16 @@ describe('in the same account', () => {
     expect(toast()).toMatchObject(LOGGED);
   });
 
+  test('two presses on Log now in the same moment log the meal once', async () => {
+    const tree = await render();
+    const [button] = logButtons(tree);
+    await settleAfter(() => {
+      button.onPress();
+      button.onPress();
+    });
+    expect(log).toHaveBeenCalledTimes(1);
+  });
+
   test.each(ENDS)('two logs at once keep their own spinners until their own %s', async (end) => {
     list.mockResolvedValue([BOWL, TOAST]);
     const first = holdLog();

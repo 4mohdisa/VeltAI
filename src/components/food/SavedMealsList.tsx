@@ -60,6 +60,10 @@ function SessionMeals({ session }: { session: number }) {
   const [loggingIds, setLoggingIds] = useState<ReadonlySet<string>>(new Set());
   const [isError, setIsError] = useState(false);
   const shownToast = useRef<ActiveToast | null>(null);
+  // The meals whose log is on its way: `loggingIds` reaches the buttons only on the next
+  // render, so a second press on the same meal in the same moment must not log it again.
+  // Per meal, as two different meals may log at once.
+  const sending = useRef(new Set<string>());
 
   const showMealToast = (toast: ToastInput) => {
     useToastStore.getState().show(toast);
@@ -91,7 +95,8 @@ function SessionMeals({ session }: { session: number }) {
   );
 
   const logNow = async (meal: SavedMeal) => {
-    if (queueSession() !== session) return;
+    if (sending.current.has(meal.id) || queueSession() !== session) return;
+    sending.current.add(meal.id);
     setLoggingIds((ids) => new Set(ids).add(meal.id));
     try {
       await storeInSession(api.savedMeals.log(meal.id, slotForNow(), selectedFoodDate()), () => {
@@ -102,6 +107,7 @@ function SessionMeals({ session }: { session: number }) {
       devWarn('[meals] savedMeals.log failed:', e);
       showMealToast({ message: t('savedMeals.logFailed', { name: meal.name }), tone: 'error' });
     } finally {
+      sending.current.delete(meal.id);
       setLoggingIds((ids) => new Set([...ids].filter((id) => id !== meal.id)));
     }
   };
