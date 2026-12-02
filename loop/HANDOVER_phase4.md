@@ -1,55 +1,48 @@
-LUME HANDOVER: loop/phase4, after round 955
+LUME HANDOVER: loop/phase4, after round 973
 
-Rules: work only on loop/phase4. Confirm the branch by reading .git/HEAD; run no git commands (the loop commits). Node 22 is at ~/.nvm/versions/node/v22.23.5/bin. Run Jest with --ci, never -u. English (en) only; never touch es or fr. Tests never go under src/app. In zsh, use arrays or xargs for file lists. No simulator or Maestro until row 23. Do not use port 8081.
+Rules: work only on loop/phase4. Confirm the branch by reading .git/HEAD, and run no git commands (the loop commits). Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Run Jest with --ci, never -u. English (en) only; never touch es or fr. Tests never go under src/app. No simulator or Maestro until row 23. Never use port 8081. macOS has no timeout command: use perl -e 'alarm N; exec @ARGV'.
 
 Rows:
-- Row 32 (launch errors) is BUILT, with an owner check pending.
-- Row 31 (bug hunt) is PARTIAL. Its exit needs 10 clean hunt rounds. Rounds 943, 952, Goals and 954 found no bug; the loop decides which of them count. Rounds 950 and 955 changed code, so they do not count.
-- Nothing is half-built.
+- Row 32 (launch errors): BUILT, owner check pending.
+- Row 31 (bug hunt): PARTIAL. Its exit needs 10 clean hunt rounds. This session, 957 and 970 were clean. 972 was a closing check, so it doesn't count. Every other round changed code. Nothing is half-built.
 
-Last state:
-- tsc: 0 errors.
-- Full Jest (round 953): 453 suites and 4,166 tests, all passing.
-- Round 955 related tests: 362 suites and 2,840 tests, all passing.
+Last state: tsc 0 errors. Full Jest at checkpoint 963: 458 suites, 4,252 tests passing. Round 973 related tests: 21 suites, 196 tests passing.
 
-Built this session:
-- scan.ts: a malformed fallbackSyncScan answer shows the failed card; isReadyLog is reused for it.
-- mutations.ts: isPipelineStart and isFilledText moved here; trackScanStart drops a null or malformed start answer.
-- SavedMealsList.tsx and RecipesList.tsx: a latestLoad counter, so only the latest read can change the list or the error state.
-- recipeLog.limits.render.test.tsx now mocks savedMeals.list.
-- profile/delete-account.tsx: a sendingRef double-tap guard.
-- profile/account.tsx: the name is stored only after the server accepts it; a failure shows preferences.food.saveFailed and keeps the typed name.
-- entryLimits.ts: overEntryLimit refuses NaN and ±Infinity.
-- New tests: entryLimitsProperties.test.ts and render/accountDetails.render.test.tsx.
-- OWNER_CHECKS_phase4.md: bug 20 (units are not kept across launches) parked for Isa.
+Built this session (each with tests under src/__tests__):
+- privacy.tsx: an export answered after an account switch opens no share sheet.
+- account.tsx: a save answered after a switch, and the typed name, no longer reach the next account (storeInSession, reset when the session changes).
+- scan.ts fallbackSyncScan: an answer over the per-entry limit shows the failed card and the labelScan.amountTooLarge toast.
+- ai-consent.tsx, goals.tsx: ref guards against a second tap in the same frame.
+- preferences.tsx: a save closes only the sheet it started in.
+- NotificationSettingsList.tsx and store.ts: setNotifications returns Promise<boolean>; a change the device refuses is undone, with the saveFailed toast.
+- schedule.ts: quiet hours are checked at the minute a reminder actually fires (firing()), and the instant is reused for fireAt.
+- Tests only: streakDayBoundary.properties, notificationsRetry, quietHoursDst.
 
 Decisions:
-- A malformed AI answer is never retried with a second paid call.
-- The client has no saved meal create path, so no limit check was added there.
-- A double tap that only sends the same request twice is not counted as a bug.
-- No shared number parser, shared hook or account-switch change without Isa's approval.
+- Same-frame double taps that only repeat a request are not bugs.
+- A failed reschedule retries quietly on the next foreground, with no message.
+- Shared hooks, shared parsers, shared date helpers and account-switch changes need Isa's OK.
+- Reused toasts: preferences.food.saveFailed and labelScan.amountTooLarge.
 
 Gotchas:
-- Source-text tests pin exact lines: scanConfidence, phase14Regression and sheetVariant. Grep src/__tests__ before changing a file.
-- Held requests must be answered, or Jest waits 15 seconds.
-- The parsers are private: NumberEntryBar sanitise, measurements parseDecimal, and num in detail.tsx and custom-food.tsx. Property tests can only reach them through a render, or after Isa approves exporting them.
+- Source-text pins: scanConfidence, phase14Regression, sheetVariant. Grep src/__tests__ before editing.
+- With the React Compiler, a key={session} wrapper breaks the profileEmptyStates mock; use the in-render reset (askedAs pattern).
+- Answer held requests in tests, or Jest waits 15 s.
 - fast-check is not installed; use src/__tests__/helpers/seededPick.ts.
-
-Spotted, not fixed:
-- A failed device write of notification settings is silent.
-- An open quiet hours sheet carries over an account switch (parked).
-- The settings.accountDetails.savedOffline key is unused; it must go from en, es and fr together.
-- Save on the Account details screen has no double-tap guard.
-- Goal then Activity tapped in the same frame starts two saves.
-- photoScan.render.test.tsx has an out-of-date scan.ts:318 comment.
-- A barcode lookup answered after its screen closes still opens the detail sheet (parked).
-- Known parser issues: 70abc reads as 70, 1,234 reads as 1.234, a pasted -5 becomes 0.
+- Node tests get an in-memory expo-notifications (src/__tests__/mocks/expoNotifications.ts).
 
 Needs Isa:
-- Expo SDK 57, the Clerk peers and version pin, the nested react-native-screens copy, and the 35 npm audit findings.
-- Server-side per-entry limits.
-- Bug 20: unit persistence.
-- Server storage for notification settings.
-- Exporting the parsers so they can be tested directly.
+- Shared date helpers: daily.ts dayKey to use wallClock; one UTC addDays module.
+- A shared useSendOnce (the ref guard is copied in six files).
+- A shared list hook for SavedMealsList and RecipesList.
+- Still open from before: Expo SDK 57, the Clerk peers and version pin, npm audit, server-side per-entry limits, unit persistence (bug 20), exporting the parsers.
 
-Next: a method 1 bug hunt round on src/app/profile/privacy.tsx (the AI consent toggle and data export).
+Spotted, not fixed:
+- Preferences: the saving spinner is shared across sheets.
+- Without notification permission the day is still marked done, so a permission granted later that day schedules nothing until the next day.
+- Notifications plan in UTC when the device zone can't be read.
+- isReadyLog doesn't check the type of fibre.
+- An open quiet hours sheet carries over an account switch (parked).
+- The settings.accountDetails.savedOffline key is unused; it must go from en, es and fr together.
+
+Next: method 1 on src/app/profile/integrations.tsx (the Strava and WHOOP page stays open on an account switch).
