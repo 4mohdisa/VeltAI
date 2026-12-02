@@ -15679,3 +15679,8 @@
 - 2026-12-03 04:52 The Connect double tap stays parked until Isa approves useSendOnce, so this round does not copy the ref guard.
 - 2026-12-03 04:52 Prompt sets one round scope and avoids shared helpers, so it needs no Isa OK.
 - 2026-12-03 04:52 Jev advisory: run 77 percent with confidence 0.66, which agrees with the plan.
+- 2026-12-03 04:54 Integrations Connect fix from 980 accepted: it is done and tested, so no follow-up round is spent on it.
+- 2026-12-03 04:54 The Android fallback check and the refused Strava login on device are parked to row 23, as the report says.
+- 2026-12-03 04:54 Method 2 chosen over method 1 on a new target: the last method 1 round already covered integrations.tsx and the next file would repeat a reviewed area.
+- 2026-12-03 04:54 Same-frame Connect double tap stays parked: needs Isa's OK on useSendOnce.
+- 2026-12-03 04:54 Spotted-not-fixed items from the 980 report (Strava error return detail needs a backend change) recorded, not started.
