@@ -118,6 +118,8 @@ test('SYMPTOM 1: height, weight and units persist in canonical form as they chan
   const type = (label: string, text: string) =>
     act(() => (findAll(tree, (p) => p.accessibilityLabel === label)[0].props.onChangeText as (t: string) => void)(text));
 
+  type('Current weight in kilograms', '70,5');
+  expect(useOnboardingStore.getState().weight_kg).toBe(70.5);
   type('Current weight in kilograms', '70');
   expect(useOnboardingStore.getState().weight_kg).toBe(70);
 

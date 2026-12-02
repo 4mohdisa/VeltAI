@@ -34,7 +34,7 @@ function saveRiceBowl(tree: ReturnType<typeof renderScreen>) {
   act(() => (buttonWithTitle(tree, 'Save food')!.props.onPress as () => void)());
 }
 
-test('filling the form and pressing Save food calls saveFood with the entered macros', () => {
+test('filling the form (a decimal comma reads as a point) and pressing Save food calls saveFood with the entered macros', () => {
   const tree = renderScreen(<CustomFoodScreen />);
 
   const nameField = findAll(tree, (p) => p.label === 'Name')[0];
@@ -44,7 +44,7 @@ test('filling the form and pressing Save food calls saveFood with the entered ma
   act(() => {
     (nameField.props.onChangeText as (v: string) => void)('Rice Bowl');
     (caloriesField.props.onChangeText as (v: string) => void)('500');
-    (proteinField.props.onChangeText as (v: string) => void)('20');
+    (proteinField.props.onChangeText as (v: string) => void)('20,5');
   });
 
   const save = buttonWithTitle(tree, 'Save food')!;
@@ -56,7 +56,7 @@ test('filling the form and pressing Save food calls saveFood with the entered ma
     name: 'Rice Bowl',
     servingG: 100,
     calories: 500,
-    protein: 20,
+    protein: 20.5,
     carbs: 0,
     fat: 0,
   });

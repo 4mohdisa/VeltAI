@@ -20,7 +20,7 @@ import { formatEnergy } from '@/lib/units';
 
 type Macros = { calories: string; protein: string; carbs: string; fat: string; fibre: string };
 
-const num = (s: string) => Math.max(0, Number(s) || 0);
+const num = (s: string) => Math.max(0, Number(s.replace(',', '.')) || 0);
 
 export default function CustomFoodScreen() {
   const { t } = useTranslation();

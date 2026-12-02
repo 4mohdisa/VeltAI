@@ -43,7 +43,7 @@ const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
 const num = (s: string): number => {
-  const n = Number(s);
+  const n = Number(s.replace(',', '.'));
   return Number.isFinite(n) ? n : 0;
 };
 // Task thresholds: >=80 High, >=50 Medium, else Low.

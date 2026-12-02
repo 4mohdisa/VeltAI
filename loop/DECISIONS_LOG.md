@@ -15226,3 +15226,8 @@
 - 2026-12-03 02:04 Ran the checkpoint now (878) rather than at 880, because the last full Jest run was at 870 and a clean full gate run is needed before the next hunt rounds.
 - 2026-12-03 02:04 Chose the checkpoint over a hunt round because the goals fix at 876 changed shared form code and only targeted tests have run since 870.
 - 2026-12-03 02:04 Did not ask Isa anything. The item on macros and fibre saved as 0 stays on Blocked on Isa as a product call.
+- 2026-12-03 02:05 Round 879 is a hunt round (method: read code), per the Next line and the latest report; it counts toward the 10 clean rounds only if it finds no new bug.
+- 2026-12-03 02:05 No per-screen parser and no shared number helper, per the standing decision that a shared helper needs Isa's approval.
+- 2026-12-03 02:05 Fixes limited to one-line logic fixes with one Jest assertion; anything larger goes to Spotted, not fixed.
+- 2026-12-03 02:05 Act warnings fix deferred: it is test polish and parked under the 15-round rule unless a hunt round finds a real bug behind them.
+- 2026-12-03 02:05 Checkpoint 878 was green; no full suite this round, changed-file tests only.

@@ -28,10 +28,12 @@ export type NumberEntryBarProps = {
   maxLength?: number;
 };
 
-// The native keyboard feeds the whole string: strip what the mode disallows,
-// keep a single decimal group, drop leading zeros, cap the length.
+// The native keyboard feeds the whole string: a decimal comma (es/fr keyboards)
+// reads as a point, strip what the mode disallows, keep a single decimal group,
+// drop leading zeros, cap the length.
 function sanitise(raw: string, mode: NumberEntryMode, maxLength: number): string {
   return raw
+    .replace(/,/g, mode === 'decimal' ? '.' : '')
     .replace(mode === 'decimal' ? /[^0-9.]/g : /[^0-9]/g, '')
     .replace(/^(\d*\.\d*).*$/, '$1')
     .replace(/^0+(?=\d)/, '')

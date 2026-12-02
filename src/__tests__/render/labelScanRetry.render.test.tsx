@@ -51,6 +51,7 @@ async function saveLabel() {
     act(() => (findAll(tree, (p) => p.accessibilityLabel === label)[0].props.onChangeText as (v: string) => void)(text));
   type('Food name', 'Muesli');
   type('Calories per serving', '180');
+  type(en.labelScan.protein, '12,5');
   await act(async () => {
     (buttonWithTitle(tree, en.labelScan.saveButton)!.props.onPress as () => void)();
     await jest.advanceTimersByTimeAsync(0);
@@ -112,6 +113,7 @@ test('a normal save posts once, keyed, with the label body, and returns to the F
         quantity: 100,
         unit: 'g',
         calories: 180,
+        protein: 12.5,
         source: 'label_scan',
       }),
     },

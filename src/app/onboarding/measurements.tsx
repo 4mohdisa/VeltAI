@@ -89,7 +89,7 @@ export default function MeasurementsScreen() {
   };
 
   const toKg = (text: string): number | null => {
-    const n = parseFloat(text);
+    const n = parseFloat(text.replace(',', '.'));
     if (!Number.isFinite(n) || n <= 0) return null;
     return weightUnit === 'kg' ? round1(n) : round1(n * 0.453592);
   };
