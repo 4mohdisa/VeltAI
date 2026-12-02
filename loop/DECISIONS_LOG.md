@@ -15304,3 +15304,7 @@
 - 2026-12-03 02:28 Chose the Strava and WHOOP account switch fix: a concrete open bug from the handover, small and testable. Jev ranks the same top action (run 86%).
 - 2026-12-03 02:28 Round 893 counted as a fix round, not a clean hunt round, so the clean streak stays at 0 of 10.
 - 2026-12-03 02:28 Did not name exact file paths because the notes do not list them; Claude Code finds them with grep and the prompt names the folders.
+- 2026-12-03 02:29 Chose the Preferences account switch fix: the handover NEXT item, local to one screen, no shared helper needed.
+- 2026-12-03 02:29 Strava/WHOOP page: no code change. The 894 report showed the page already clears A's data on a switch; closing screens on an account change is an app-wide product decision, so it goes to Blocked on Isa.
+- 2026-12-03 02:29 Round 895 is a fix round, not a clean hunt round, so the clean-round count stays at 0.
+- 2026-12-03 02:29 Ask Lume 402/403, number parser and the 18 act() warnings stay parked: they need new screen state or Isa's OK on shared code.

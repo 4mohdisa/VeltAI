@@ -1,8 +1,8 @@
-# Lume Loop Notes: Phase 4 (round 894)
+# Lume Loop Notes: Phase 4 (round 895)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch branches. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-Round 894: Strava and WHOOP page leaves on account switch. Then one hunt method per round, rotating (property tests, diff review, verify rerun, code read). Clean rounds count toward 10.
+Round 895: Preferences screen rebuild on account switch (src/app/profile/preferences.tsx), same keyed pattern as Goals and Integrations. Then one hunt method per round, rotating (property tests, diff review, verify rerun, code read). Clean rounds count toward 10.
 
 LOOP NOTE: max 5 numbered steps per prompt. Name files fully after a handover. Every prompt names the branch and forbids branch changes.
 
@@ -18,6 +18,7 @@ Max 5 steps per prompt. Max 3 screens of one kind. One follow-up per flagged tas
 - Release: apply 20261201000002 to hosted Supabase before row 31 item 3. Backend deploys before app.
 - Urgent: scan model shuts 1 Dec 2026. Isa runs one live scan, rotates LUME_TEST_GEMINI_API_KEY, clears transcript.
 - Rulings: scan removed then sign out; 403 vs 404 for others' food; queue keys, idempotency, pool size, migrations; resend (keep); feedback dedup; queue.ts gap 2; gym exercise unique index; withdrawal (OWNER_CHECKS 194, 195); recipe and list step keys; shared number parser; shared account switch hook.
+- Account switch scope: should screens (Strava/WHOOP, others) close on an account switch app-wide? No screen does today.
 - Product: custom targets, goal mode, macro split, units persistence; typed 0 macros save as 0.
 - Copy: consent, win back, leaving, paywall terms, retention, legal and FAQ, Summary gym error, withdrawal notice.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; launch links may drop named screen; pins expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4; unsent food names in Keychain after sign out.
@@ -25,7 +26,7 @@ Max 5 steps per prompt. Max 3 screens of one kind. One follow-up per flagged tas
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: 19, 14, bugs 12, 13, 16, 18, 20; rounds 850 to 873, 876, 878, 879, 881 to 891, 892 goals plan save, 893 diet and cuisine save (saveFoodPreferences returns true only for the starting account).
+Done: 19, 14, bugs 12, 13, 16, 18, 20; rounds 850 to 873, 876, 878, 879, 881 to 894. 894: Strava/WHOOP page confirmed already correct (no change).
 Exit: 10 clean hunt rounds, all gates green.
 
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates (feedback, gym exercise steps, scan confirm). 19 failed withdrawal undone after restart. 20 custom targets, goal mode, units memory only.
@@ -34,7 +35,7 @@ Ask Lume: 402 shows 'no answer' after paywall and loses the question; 403 clears
 Typed-number leftovers (parked until parser approved): gym parameter 1,5 dropped; label scan fibre emptied saves 0; pasted negative saved; kg to lb drops comma; template duration keeps old value; 1,234 read as 1.234.
 
 ## Spotted, not fixed
-Strava or WHOOP page stays open on switch (894 target). Sheet closes mid-log when scrim tapped; toast after leaving My Meals or SavedMealsList (minor). 403 on covered ai-consent shows Allow. createExercise validates before repeat key. 18 act warnings. On-screen content stays until the queue stores a switch (needs queue.ts). Fast A to B to A may keep B's data (not reproduced). The 401 retry path waits for a token too, looks safe, not re-checked. Stray literal '\n  //' comment at src/app/food/meals.tsx:26.
+Sheet closes mid-log when scrim tapped; toast after leaving My Meals or SavedMealsList (minor). 403 on covered ai-consent shows Allow. createExercise validates before repeat key. 18 act warnings. On-screen content stays until the queue stores a switch (needs queue.ts). Fast A to B to A may keep B's data (not reproduced). The 401 retry path waits for a token too, looks safe, not re-checked. Stray literal '\n  //' comment at src/app/food/meals.tsx:26.
 
 ## Parked
 Today energy card no error; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; 49 id::text queries; 39 npm findings; always-failing edit retries silently; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; account switch block repeated in six files (shared hook needs Isa OK); NumberEntryBar drops minus, cuts over 6 characters, reads lone point as 0; servings sheet closes on scrim tap during a log.

@@ -4,7 +4,7 @@
 // Everything reads/writes the settings store, which the rest of the app uses at
 // the display boundary. Every string on this screen goes through t() with en,
 // es and fr text.
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import { CUISINE_OPTIONS } from '@/components/onboarding/cuisines';
 import { DIETARY, nextDietary } from '@/components/onboarding/dietary';
 import { saveFoodPreferences, useFoodPreferences } from '@/lib/data';
 import { color, space } from '@/lib/design/tokens';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import type { CuisineType, DietaryRequirement } from '@/lib/types';
 import { UNIT_OPTIONS, systemOf, type UnitDimension } from '@/lib/units';
@@ -33,7 +34,13 @@ const DIMENSIONS: { key: UnitDimension; labelKey: string }[] = [
   { key: 'energy', labelKey: 'preferences.energy' },
 ];
 
+// An open diet or cuisine sheet belongs to the session it was opened in: a new one starts afresh.
 export default function PreferencesScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <Preferences key={session} />;
+}
+
+function Preferences() {
   const { t } = useTranslation();
   const units = useSettingsStore((s) => s.units);
   const setSystem = useSettingsStore((s) => s.setSystem);

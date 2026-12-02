@@ -1,6 +1,7 @@
 // PHASE4_ROWS.md row 31: a diet or cuisine save on Profile > Preferences
 // (src/app/profile/preferences.tsx) that is answered after an account switch
 // belongs to the account that started it, so the next account sees no toast.
+// An open diet sheet goes with the account it was opened in.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import PreferencesScreen from '@/app/profile/preferences';
@@ -8,7 +9,13 @@ import { useToastStore } from '@/components/display/toastStore';
 import { useUserStore } from '@/lib/data/userStore';
 import en from '@/lib/i18n/locales/en.json';
 import { setQueueAccount } from '@/lib/offline/queue';
-import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
+
+jest.mock('@/components/display/LoadingSkeleton', () => ({
+  Skeleton: () => null,
+  SkeletonCard: () => null,
+  SkeletonList: () => null,
+}));
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
@@ -73,4 +80,23 @@ test.each([200, 400])('a save answered %s after a switch to B shows B no toast a
 
   expect(useToastStore.getState().current).toBeNull();
   expect(useUserStore.getState().profile).toEqual(profile);
+});
+
+test("a diet sheet open for A closes on a switch to B, and B's values show", async () => {
+  const OF_B = { cuisines: ['western'], dietary_requirements: ['vegan'] };
+  const reads = [STORED, OF_B];
+  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) =>
+    url.includes('/api/onboarding/preferences') ? json(reads.shift()) : json({}),
+  );
+  const tree = render();
+  await settle();
+  await tap(pressable(tree, (l) => l.startsWith(`${en.preferences.food.dietary},`)));
+  expect(buttonWithTitle(tree, en.common.save)).toBeDefined();
+
+  await act(() => setQueueAccount('user-b'));
+  await settle();
+
+  expect(buttonWithTitle(tree, en.common.save)).toBeUndefined();
+  expect(allText(tree)).toContain(en.onboarding.dietary.options.vegan);
+  expect(allText(tree)).not.toContain(en.onboarding.dietary.options.halal);
 });
