@@ -15780,3 +15780,6 @@
 - 2026-12-03 05:20 Rewrote the rejected prompt to 5 numbered steps, the loop limit. The brief's 8-step allowance is overridden by the loop script for this run.
 - 2026-12-03 05:20 Picked the featureFeedbackHost check because the notes NEXT line names it as 1003. The latest report's NEXT (hooks.ts grep) moves to 1004.
 - 2026-12-03 05:20 Compressed the notes to fit the 600 word limit. Open items, Blocked on Isa and gotchas are kept in full meaning.
+- 2026-12-03 05:22 1003: FeatureFeedbackChip got the sendingRef guard because a same-frame double thumb tap posted and toasted twice. The guard sits in the chip's rate function, so both thumbs are covered with one change. Clean hunt streak stays 0 of 10.
+- 2026-12-03 05:22 1004: chose the hooks.ts session-gap read. It is a cheap code reading hunt, it could show cross account data, and it needs no Isa decision.
+- 2026-12-03 05:22 Jev ranks next action run at 93%, so kept the run. Its risk score is 1.3 of 2, so kept this round to one small fix with a test.
