@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { SettingsList, type SettingsRowProps } from '@/components/display/SettingsList';
+import { showToast } from '@/components/display/toastStore';
 import { Stepper } from '@/components/forms/Stepper';
 import { BottomSheet } from '@/components/navigation/BottomSheet';
 import { space } from '@/lib/design/tokens';
@@ -16,6 +17,7 @@ import { rescheduleToday } from '@/lib/notifications/daily';
 import type { LocalMinutes, NotificationCategory, NotificationSettings, QuietHours } from '@/lib/notifications/types';
 import { hydrateNotificationSettings, useSettingsStore } from '@/lib/settings/store';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import { queueSession } from '@/lib/offline/queue';
 
 const CATEGORIES: { category: NotificationCategory; icon: string }[] = [
   { category: 'meal_reminder', icon: 'restaurant-outline' },
@@ -45,19 +47,27 @@ export function NotificationSettingsList() {
   }, []);
 
   // The daily schedule reschedules only when permission is already granted and never prompts.
-  const save = (patch: Partial<NotificationSettings>) => {
-    setNotifications(patch);
+  // A change the device does not store is undone and told, in the session it was made in.
+  const save = (patch: Partial<NotificationSettings>, undo: Partial<NotificationSettings>) => {
+    const session = queueSession();
+    void setNotifications(patch).then((isStored) => {
+      if (isStored || queueSession() !== session) return;
+      void setNotifications(undo);
+      void rescheduleToday();
+      showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
+    });
     recordFeatureUse('notifications');
     void rescheduleToday();
   };
-  const toggle = (category: NotificationCategory, on: boolean) =>
-    save(category === 'promotional' ? { promotionalOptIn: on } : { enabled: { ...settings.enabled, [category]: on } });
+  const patchFor = (category: NotificationCategory, on: boolean): Partial<NotificationSettings> =>
+    category === 'promotional' ? { promotionalOptIn: on } : { enabled: { ...settings.enabled, [category]: on } };
+  const toggle = (category: NotificationCategory, on: boolean) => save(patchFor(category, on), patchFor(category, !on));
   const setQuiet = (edge: keyof QuietHours, min: LocalMinutes) => {
     if (!editing) return;
     const next = { ...editing, [edge]: min };
     const isValid = next.start !== next.end;
     setDraft(isValid ? {} : { ...draft, [edge]: min });
-    if (isValid) save({ quietHours: next });
+    if (isValid) save({ quietHours: next }, { quietHours: quiet });
   };
   const quietStepper = (edge: keyof QuietHours, hours: QuietHours) => (
     <Stepper

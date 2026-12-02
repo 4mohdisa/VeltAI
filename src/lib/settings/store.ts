@@ -68,8 +68,9 @@ type SettingsState = {
   setServerEntitlement: (entitlement: ServerEntitlement) => void;
   setMacroSplitBy: (by: MacroSplitBy) => void;
   /** Saved on the device at once, or after the saved settings are read if they are not
-   *  known; re-read by hydrateNotificationSettings. */
-  setNotifications: (patch: Partial<NotificationSettings>) => void;
+   *  known; re-read by hydrateNotificationSettings. Resolves whether the device then holds
+   *  every change made. */
+  setNotifications: (patch: Partial<NotificationSettings>) => Promise<boolean>;
   resetGoalsToAi: () => void;
   setAnalyticsEnabled: (enabled: boolean) => void;
   /** Sign-out: back to defaults. */
@@ -112,7 +113,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const { notifications } = get();
     set({ notifications: { ...notifications, ...patch } });
     unsaved = withPatch(unsaved, patch, notifications);
-    void saveNotificationSettings();
+    return saveNotificationSettings().then(() => Object.keys(unsaved).length === 0);
   },
   resetGoalsToAi: () => set({ customGoals: aiGoals() }),
   setAnalyticsEnabled: (analyticsEnabled) => {

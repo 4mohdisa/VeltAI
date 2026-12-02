@@ -15617,3 +15617,11 @@
 - 2026-12-03 04:18 Kept the shared double tap helper and shared hook out of scope: both need Isa's OK, so a local ref guard is used.
 - 2026-12-03 04:18 Left the failed save toast after a closed sheet unchanged: accurate, decided earlier.
 - 2026-12-03 04:18 Method 3 (streak properties) stays at 965. One method per round, no two closing checks in a row.
+- 2026-12-03 04:20 964 Goals same frame fix accepted: the Goal and Activity tap bug is fixed and tested. The shared saving flag stays in goals.tsx, so the 964 check is closed.
+- 2026-12-03 04:20 965 kept as method 3 (server streak properties) per the plan; the report's suggestion of notification settings moves to 966 as method 1.
+- 2026-12-03 04:20 Method 3 round allowed to fix a real bug it finds, since it can only add a failing test first.
+- 2026-12-03 04:20 Day key difference is recorded, not fixed, because it changes the API contract and needs Isa's OK.
+- 2026-12-03 04:20 Rewrote the rejected prompt to 5 numbered steps (the loop limit), dropping the 8-step override for this round.
+- 2026-12-03 04:20 Chose the notification device write hunt as NEXT in the notes, as planned at round 965. The handover's privacy.tsx hunt is older and not chosen.
+- 2026-12-03 04:20 Kept the rule of one method per round and no simulator until row 23.
+- 2026-12-03 04:20 Adding an en-only string is allowed under the English-only override; es and fr are not touched.
