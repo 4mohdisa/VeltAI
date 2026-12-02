@@ -4,7 +4,7 @@
 // Everything reads/writes the settings store, which the rest of the app uses at
 // the display boundary. Every string on this screen goes through t() with en,
 // es and fr text.
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -51,6 +51,8 @@ function Preferences() {
   const [editing, setEditing] = useState<FoodField | null>(null);
   const [draft, setDraft] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
+  // Counts the sheets opened, so a save closes only the sheet it was made in.
+  const opened = useRef(0);
   const canEdit = !food.isLoading && !food.error;
 
   const labelOf = (field: FoodField, value: string) =>
@@ -61,10 +63,12 @@ function Preferences() {
     return values.length ? values.map((v) => labelOf(field, v)).join(', ') : t('preferences.food.notSet');
   };
   const open = (field: FoodField) => {
+    opened.current += 1;
     setDraft(field === 'dietary' ? food.data.dietary : food.data.cuisines);
     setEditing(field);
   };
   const save = async () => {
+    const sheet = opened.current;
     setSaving(true);
     try {
       const isSaved = await saveFoodPreferences(
@@ -72,7 +76,7 @@ function Preferences() {
       );
       if (!isSaved) return;
       showToast({ message: t('preferences.food.saved'), tone: 'success' });
-      setEditing(null);
+      if (opened.current === sheet) setEditing(null);
     } catch {
       showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
     } finally {

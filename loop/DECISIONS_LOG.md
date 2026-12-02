@@ -15602,3 +15602,10 @@
 - 2026-12-03 04:14 961: took the NEXT line in the notes (ai-consent accept side) over the handover's privacy.tsx, because the notes are newer (after round 960).
 - 2026-12-03 04:14 960 result recorded: bug 2 fixed (over-limit scan answer on the fallback path shows the failed card and a toast, saves nothing). It changed code, so it does not count toward the clean streak.
 - 2026-12-03 04:14 Kept the rule that a same-frame double tap that only repeats one request is not counted as a bug unless it writes twice.
+- 2026-12-03 04:15 961: ai-consent Allow double tap fixed with a sending ref guard; the bug was real, so 961 does not count as a clean hunt round.
+- 2026-12-03 04:15 962: accepted Jev's pick (Preferences late save). The last report named it as NEXT, it is an open known case, and it is a method 1 read of code, so it fits the one-method-per-round rule. The method 3 streak check moves to 963.
+- 2026-12-03 04:15 Shared useSendOnce hook not started: it needs Isa's OK.
+- 2026-12-03 04:16 962: rewrote the rejected prompt to 5 numbered steps, the loop maximum, merging the file lookup, fix, test, checks and report into fewer steps.
+- 2026-12-03 04:16 962: kept Jev's pick (Preferences late save) since the last report named it as the next task and it is an open known case.
+- 2026-12-03 04:16 962: the prompt asks for a before and after run of the new test, so the bug is proven real before it counts as found.
+- 2026-12-03 04:16 962: no shared hook or parser change; the sheet guard stays local to the screen.
