@@ -15519,3 +15519,7 @@
 - 2026-12-03 03:46 Failures caused by this session get one fix round; other failures are recorded and parked, not fixed, to stay within the time box.
 - 2026-12-03 03:46 No simulator or Maestro in this round (row 23 and soak only).
 - 2026-12-03 03:46 Ranked candidates 2 and 3 are spotted items for later hunt rounds, not part of the checkpoint.
+- 2026-12-03 03:47 942 full Jest checkpoint: 452 suites, 4,162 tests, all pass, no change needed. Counted as clean verify round 1 of 10 (no new bug found).
+- 2026-12-03 03:47 943 picks the saved meal create per-item limit: client side only, so no Isa approval needed, and it closes the gap the 942 report named as NEXT.
+- 2026-12-03 03:47 Barcode teardown and out of order loads stay parked: each needs a shared request counter or a teardown guard, which is larger than one round.
+- 2026-12-03 03:47 Server side per-entry limits stay on Blocked on Isa, unchanged.
