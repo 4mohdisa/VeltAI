@@ -15701,3 +15701,8 @@
 - 2026-12-03 04:59 Picked the NOTES NEXT item (goals plan save after account switch) because it is the only open bug trace listed for this round.
 - 2026-12-03 04:59 No simulator or Maestro this round: they are for row 23 and the soak exit only, and Maestro is not installed.
 - 2026-12-03 04:59 Shared hooks (useSendOnce, account switch hook) stay parked until Isa approves them, so any fix uses the existing session pattern.
+- 2026-12-03 05:00 Round 984 was a clean hunt round (method 1, no bug, no change). Counted toward the 10 clean rounds.
+- 2026-12-03 05:00 The automatic 'tests not run' flag for 984 gets its one follow-up here: run tsc and the four goals tests.
+- 2026-12-03 05:00 Method 4 (diff and regression review) chosen next. Method 2 needs row 23 and is not allowed yet.
+- 2026-12-03 05:00 The extra savePlan test from 984 NEXT is parked: it adds a render test for a guard, with no bug behind it.
+- 2026-12-03 05:00 The source: 'onboarding' question is checked by reading the backend only. No change until the server contract is clear.
