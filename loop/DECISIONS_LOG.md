@@ -15766,3 +15766,6 @@
 - 2026-12-03 05:16 Loop rejected the last prompt (8 steps, two screens). Use at most 5 numbered steps and one screen per prompt for this loop. This overrides the 8 step and 3 screen limit in the brief.
 - 2026-12-03 05:16 Round 999 is retried as a one screen prompt on feedback.tsx. support.tsx moves to the next round.
 - 2026-12-03 05:16 The send-once guard stays a local ref (4th to 5th copy). Shared useSendOnce still needs Isa's OK, so no shared hook is added.
+- 2026-12-03 05:17 Round 1000 takes the support.tsx hunt from NEXT; it is one screen with up to 5 steps, which fits the loop limit.
+- 2026-12-03 05:17 FeatureRatingForm.tsx is queued as the next hunt, because feedback Round 999 flagged it and it is a separate component.
+- 2026-12-03 05:17 Round 999 was a bug, so the exit streak stays at 0 of 10.
