@@ -40,6 +40,13 @@ const wholeInRange = (text: string, min: number, max: number): boolean => {
 const kgToText = (kg: number | null | undefined, unit: WeightUnit): string =>
   kg == null ? '' : String(unit === 'lb' ? round1(kg / 0.453592) : kg);
 
+// A typed weight as a positive number, or null. A comma-decimal keyboard types
+// 2,5; parseFloat alone stops at the comma and reads 2.
+const parseWeight = (text: string): number | null => {
+  const n = parseFloat(text.replace(',', '.'));
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+
 export default function MeasurementsScreen() {
   const { t } = useTranslation();
   const setMeasurements = useOnboardingStore((s) => s.setMeasurements);
@@ -89,8 +96,8 @@ export default function MeasurementsScreen() {
   };
 
   const toKg = (text: string): number | null => {
-    const n = parseFloat(text.replace(',', '.'));
-    if (!Number.isFinite(n) || n <= 0) return null;
+    const n = parseWeight(text);
+    if (n == null) return null;
     return weightUnit === 'kg' ? round1(n) : round1(n * 0.453592);
   };
 
@@ -110,8 +117,8 @@ export default function MeasurementsScreen() {
   const changeWeightUnit = (next: WeightUnit) => {
     if (next === weightUnit) return;
     const convert = (text: string): string => {
-      const n = parseFloat(text);
-      if (!Number.isFinite(n) || n <= 0) return text;
+      const n = parseWeight(text);
+      if (n == null) return text;
       return String(round1(next === 'lb' ? n / 0.453592 : n * 0.453592));
     };
     setWeightText(convert(weightText));

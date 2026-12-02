@@ -15386,3 +15386,9 @@
 - 2026-12-03 02:53 Chose the act() fix over the planned Go race checkpoint: round 910 was a closing check, so 911 must not be one too. The Go race checkpoint moves to round 912 or later.
 - 2026-12-03 02:53 Chose the report's recommended fix (test file only, same pattern as round 905). It is a new finding from the 910 report, so it is not a follow-up to a flagged task.
 - 2026-12-03 02:53 Jev suggested run (70%). Matches the choice; no override needed.
+- 2026-12-03 02:54 Chose the onboarding kg/lb comma fix over the planned label-scan hunt. The last Claude Code report names it as the next typed-number problem a user can reach, and the label-scan hunt has no specific lead yet. Reason Jev may not see: the report identified it directly, so it is a known user-facing bug, not a guess.
+- 2026-12-03 02:54 Kept the fix local to onboarding. A shared parser needs Isa's approval, so ParameterForm is not touched.
+- 2026-12-03 02:54 Go race checkpoint stays for a later round, since the last closing check was round 910 and the round after this one is not a closing check.
+- 2026-12-03 02:54 Rewrote the round 912 prompt to 5 numbered steps because the loop rejected the 8 step version; the loop limit wins over the 8 step override until the loop is changed.
+- 2026-12-03 02:54 Kept the onboarding kg/lb fix as the pick (Jev agreed); it is the next user-reachable typed-number bug from the last report.
+- 2026-12-03 02:54 Used a local helper, not a shared parser, because shared parsers need Isa's OK.
