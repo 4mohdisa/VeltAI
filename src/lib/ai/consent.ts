@@ -99,7 +99,10 @@ export async function hasAiConsent(): Promise<boolean> {
     // disclosure while offline stored the device flag but never the server
     // record, 403-locking every AI feature indefinitely. Re-assert once per
     // launch — the server write is idempotent (COALESCE keeps the first date).
-    void api.ai.setConsent().catch(() => {});
+    // A failed re-assert (offline launch) is tried again on the next check.
+    void api.ai.setConsent().catch(() => {
+      if (reconciledFor === owner) reconciledFor = undefined;
+    });
   }
   return true;
 }

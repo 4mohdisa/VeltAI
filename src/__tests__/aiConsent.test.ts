@@ -181,6 +181,16 @@ describe('the stored record', () => {
     expect(setConsent).toHaveBeenCalledTimes(1);
   });
 
+  test('after an offline launch, the server is set on the next check, then not again', async () => {
+    await store({ owner: 'user-a', ...GIVEN });
+    setConsent.mockRejectedValueOnce(new Error('offline'));
+    expect(await hasAiConsent()).toBe(true);
+    await new Promise((r) => setImmediate(r));
+    expect(await hasAiConsent()).toBe(true);
+    expect(await hasAiConsent()).toBe(true);
+    expect(setConsent).toHaveBeenCalledTimes(2);
+  });
+
   test('counts when the account is set while it is being read, as at launch', async () => {
     await store({ owner: 'user-a', ...GIVEN });
     await setQueueAccount(null);
