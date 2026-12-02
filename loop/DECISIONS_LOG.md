@@ -15219,3 +15219,10 @@
 - 2026-12-03 02:02 Kept the prompt to 5 steps and one task, under the speed override.
 - 2026-12-03 02:02 Jev signalled run at 89%. Agreed, no concrete reason to override.
 - 2026-12-03 02:02 Round 873 is closed by this report (SavedMealsList toast clear, tsc, four test files and eslint pass). Not re-checked.
+- 2026-12-03 02:04 Chose the checkpoint now, not at 880: the goals fix touched shared render tests, and a full run confirms it before more hunt rounds.
+- 2026-12-03 02:04 Kept the shared number parser question open: it needs Isa's approval, so no screen gets a local copy of the parser this round.
+- 2026-12-03 02:04 Did not count this checkpoint toward the 10 clean hunt rounds: it is a closing check, not a hunt.
+- 2026-12-03 02:04 Rewrote the rejected prompt as a 5 step checkpoint, because the loop limit is 5 numbered steps and the rejected prompt had 7.
+- 2026-12-03 02:04 Ran the checkpoint now (878) rather than at 880, because the last full Jest run was at 870 and a clean full gate run is needed before the next hunt rounds.
+- 2026-12-03 02:04 Chose the checkpoint over a hunt round because the goals fix at 876 changed shared form code and only targeted tests have run since 870.
+- 2026-12-03 02:04 Did not ask Isa anything. The item on macros and fibre saved as 0 stays on Blocked on Isa as a product call.
