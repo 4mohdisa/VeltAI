@@ -61,14 +61,21 @@ expo-doctor after step 2 (expo-doctor@1.21.9): 18 of 22 checks passed, 4 failed 
 ## Group 2
 
 9. expo-doctor, node_modules: `Found duplicates for expo-constants:` / `expo-constants@56.0.27 (at: node_modules/expo-constants)` / `expo-constants@57.0.7 (at: node_modules/expo-auth-session/node_modules/expo-constants)`
+   - PARKED (926): the 57.0.7 copy is nested under expo-auth-session (Clerk peer, items 3 and 4); removing it needs a peer dependency decision from Isa. The top-level copy is 56.0.27.
 10. expo-doctor, package.json line 12: `✖ Check for Expo SDK versions affected by Hermes V1 regressions` / `This project uses Hermes V1 with expo@56.0.17, which is affected by a known memory regression.` / `Detected Hermes V1 250829098.0.10 from React Native. Hermes V1 250829098.0.15 and earlier are affected by this regression; 250829098.0.16 is the first version that contains the fix.`
+   - PARKED (926): needs Expo SDK 57 (expo@57.0.9 or React Native 0.86.2); still affected on expo@56.0.24. Isa's call.
 11. expo-doctor, package.json line 49: `✖ Check that packages match versions required by installed Expo SDK` / `❗ Major version mismatches` / `@types/jest  expected 29.5.14  found 30.0.0`
+   - FIXED (925): package.json devDependencies `"@types/jest": "29.5.14"`; 29.5.14 installed.
 12. expo-doctor, package.json line 41: `⚠️ Minor version mismatches` / `react-native-screens  expected ~4.26.0  found 4.25.2`
    - FIXED (925): package.json now `~4.26.0` (4.26.2 installed); the nested 4.30.1 copy under expo-router stays OPEN, see the Step 2 follow-up.
 13. expo-doctor, package.json line 10: `🔧 Patch version mismatches` / `@expo/ui  expected ~56.0.26  found 56.0.18`
+   - FIXED (925): `~56.0.26`; 56.0.26 installed.
 14. expo-doctor, package.json line 12: `expo  expected ~56.0.24  found 56.0.17`
+   - FIXED (925): `~56.0.24`; 56.0.24 installed.
 15. expo-doctor, package.json line 13: `expo-blur  expected ~56.0.4  found 56.0.3`
+   - FIXED (925): `~56.0.4`; 56.0.4 installed.
 16. expo-doctor, package.json line 19: `expo-image  expected ~56.0.13  found 56.0.11`
+   - FIXED (925): `~56.0.13`; 56.0.13 installed.
 
 ## Group 3
 

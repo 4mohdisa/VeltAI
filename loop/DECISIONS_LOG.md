@@ -15446,3 +15446,6 @@
 - 2026-12-03 03:21 Chose react-native-screens via npx expo install (SDK 56 match) because expo-router 56.2.22 needs ^4.26.0 and the nested copy is a duplicate. Minor bump, no code change expected.
 - 2026-12-03 03:21 Left the Clerk version unchanged: installed 2.19.42 vs pin 2.20.4 is Isa's call, recorded as OPEN.
 - 2026-12-03 03:21 npm audit findings recorded, not fixed here; they belong to a later step with a safe fix check.
+- 2026-12-03 03:22 Round 926 was the one allowed follow-up for row 32 step 2 and was flagged again, so the leftovers (nested react-native-screens 4.30.1, npm audit, Clerk version) are parked, not retried.
+- 2026-12-03 03:22 Row 32 step 3 (Group 2) goes next, as the brief orders row 32 before row 31 limit checks.
+- 2026-12-03 03:22 Jev signals gave run 66%, and the brief rules out ask, so run is chosen; no reason to override.
