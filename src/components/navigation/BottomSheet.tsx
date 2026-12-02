@@ -96,13 +96,12 @@ export function BottomSheet({ visible, onClose, title, children, testID }: Botto
       translateY.value = Math.max(OPEN_OFFSET, startY.value + e.translationY);
     })
     .onEnd((e) => {
-      if (translateY.value > DISMISS_THRESHOLD || e.velocityY > 800) {
-        // Hand off to the close effect, which animates down + unmounts.
-        runOnJS(onClose)();
-      } else {
-        // eslint-disable-next-line react-hooks/immutability -- Reanimated SharedValue: `.value =` is the intended (only) mutation API; the react-compiler rule doesn't model shared-value mutability.
-        translateY.value = withTiming(OPEN_OFFSET, RISE);
-      }
+      // Past the close point the parent is asked to close; the close effect then slides the
+      // sheet down from here. A parent that keeps it open (a send in flight) gets it back at
+      // rest, never left half dragged.
+      if (translateY.value > DISMISS_THRESHOLD || e.velocityY > 800) runOnJS(onClose)();
+      // eslint-disable-next-line react-hooks/immutability -- Reanimated SharedValue: `.value =` is the intended (only) mutation API; the react-compiler rule doesn't model shared-value mutability.
+      translateY.value = withTiming(OPEN_OFFSET, RISE);
     });
 
   const panelStyle = useAnimatedStyle(() => ({ transform: [{ translateY: translateY.value }] }));

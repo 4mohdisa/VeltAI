@@ -15360,3 +15360,10 @@
 - 2026-12-03 02:42 Round 904 hunt result (template exercise PATCH clearing optional fields) is latent: no client sends it. Left as a note for Isa; no change made.
 - 2026-12-03 02:42 Hunt 905 (servings sheet drag) moves to the round after this checkpoint.
 - 2026-12-03 02:42 Changes limited to test files for the act() warnings; source changes are parked.
+- 2026-12-03 02:44 Chose the servings sheet hunt over a full checkpoint, because 905 was already a closing-check round for the act() task and the rules forbid two closing-check rounds in a row for the same task. The 905 changed test files all passed on their own.
+- 2026-12-03 02:44 The full checkpoint (tsc, full Jest --ci, Go race -count=1) moves to round 907. It clears the open 905 flag.
+- 2026-12-03 02:44 Jev ranks run highest (80%). Its advice matches the plan, so the pick follows it.
+- 2026-12-03 02:45 906: hunt the servings sheet drag during a send, because it is the open flagged bug with a real user path and needs no Isa ruling.
+- 2026-12-03 02:45 Prompt rewritten to 5 numbered steps to meet the loop's limit; the 8 step version was rejected.
+- 2026-12-03 02:45 Checkpoint stays at 907 so 905 and 906 are not both closing checks.
+- 2026-12-03 02:45 No shared helpers or parser, because those need Isa's OK.
