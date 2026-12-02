@@ -1,47 +1,38 @@
-HANDOVER, loop/phase4, after round 852
+LUME HANDOVER: loop/phase4, after round 890
 
-ROWS
-36 of 39 built (per notes, not rechecked). PARTIAL: 9, 23, 31. Owner check pending: 20, 26, 27. No status changed this session.
+Rules: work only on loop/phase4. Confirm the branch by reading .git/HEAD; run no git commands (the loop commits). Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Run Jest with --ci, never -u. English only (en). Go tests use LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
 
-IN PROGRESS
-Nothing half-edited.
+Rows: all work this session was row 31 (bug hunts and fixes, rounds 873 to 890). No other PHASE4_ROWS.md row was built or marked built. Row 31 is still open. Nothing is in progress.
 
-DONE (row 31)
-- 836: gym step key Go tests pass.
-- Withdrawal notice: WithdrawalNotSavedError.
-- Insights: skeletons until first brain read ends.
-- ai-consent: saved-behind state; item 19 re-read on focus.
-- Account switch, content keyed by queue session: ai-query (14), feedback and leaving (12), food/history, integrations, scan-calibration (16).
-- 843 insights hunt: no bug.
+Fixed this session:
+- 873: SavedMealsList toast clears when the list is left (same pattern as RecipesList).
+- 877, 879: decimal comma read as a point in goals.tsx, NumberEntryBar (decimal mode), custom-food.tsx, label-scan.tsx and measurements.tsx (toKg). Empty or non-numeric goals input saves nothing.
+- 880: property test numberEntryBarProperties.render.test.tsx.
+- 882: Ask Lume double send: a sending ref in src/app/ai-query.tsx.
+- 883: one consent yes sent setConsent twice. Fix in src/lib/ai/consent.ts record().
+- 884: a failed self-heal re-send now retries on the next check (consent.ts hasAiConsent).
+- 886, 887: double log fixed in RecipesList (sending ref) and SavedMealsList (per-meal set, because two meals may log at once).
+- 889: src/lib/api.ts requestInner no longer sends a request whose account changed during the token wait. It throws Error('the account changed'), which is transient, so the queue keeps the write for its own account. Requests started with no account (launch) still go.
 
-CHECKED
-Last full Jest, round 840: 430 suites, 3,779 tests, 18 act warnings, tsc 0. Targeted since; last tsc 0 (852). Not run: full Jest since 840, simulator, Maestro, device. Next full run: 855.
+Last checkpoint (890): tsc 0 errors, Jest 441 suites and 4,083 tests, 18 act() warnings, Go race 49 ok.
 
-FILES
-src/app/{ai-consent,ai-query,insights}.tsx; src/app/profile/{privacy,feedback,leaving,integrations,scan-calibration}.tsx; src/app/food/history.tsx; src/lib/ai/consent.ts; src/lib/data/session.ts; src/__tests__/render/*AccountSwitch*; loop/NOTES_phase4.md.
+Decisions:
+- No shared number parser and no new shared helpers without Isa's approval. As a result, the comma fix is copied in 4 places.
+- Fixes stay in the shared root (consent.ts, api.ts, NumberEntryBar), not in each caller.
+- 888: "My Meals closes recipes early" was not confirmed. The log still saves and its toast still shows.
 
-DECISIONS
-- Pattern: key={session} via useSyncExternalStore(subscribe, queueSession), plus storeInSession. No shared helper.
-- Unsent feedback text and leaving reason go at session end; old assertions changed.
-- ai-consent counts only a change to given, same session: server 403 opens it while the device says yes.
-- Withdrawal notice reuses preferences.food.saveFailed (English fallback in es, fr).
-
-GOTCHAS
-Node 22; jest --ci, never -u; no git. Tests never under src/app (become routes). phase14Regression pins consent lines. Hold setItem to test the switch window.
-
-NOT FIXED
-- On-screen content stays until the queue stores a switch (needs queue.ts).
-- api.ts: no account check after the token wait; A's write could use B's token (not reproduced).
-- Fast A to B to A may keep B's data in stores (not reproduced).
-- OAuth page stays open after a switch.
-- Ask Lume: 402 shows "no answer"; 403 clears the question; possible double send.
-- Consent: "Check your connection" on device-only failure; silent when behind.
-- createExercise validates before the repeat check; repeat answers 201.
-- Failed insight dismissal is silent.
-- PHASE4_ROWS.md: 850 line lists integrations and scan-calibration as open; no line for 838-840, 843-848 or 851.
-
-ISA
-queue.ts edit (step key, gap 2), item 10 and withdrawal rulings, withdrawal copy, backend deploy, feedback dedup; others in notes.
-
-NEXT
-src/components/food/RecipesList.tsx, same fix (it logs recipes: care with the write). Then bug 13, goals.tsx typed-text check, full Jest at 855. Clean hunts were 1 of 10; Isa decides on a reset after 844.
+Open, not fixed:
+- Ask Lume 402: after the paywall it shows "no answer, try another way" and the question is lost. 403 clears the question. Both need a new screen state.
+- Goals plan save after an account switch shows the wrong account (next hunt target).
+- Strava/WHOOP page stays open on an account switch.
+- 18 act() warnings, 12 from AppStateProvider in featureFeedbackHost and clerkBridgePushToken tests.
+- Typed numbers:
+  - ParameterForm drops comma values.
+  - Label scan saves an empty fibre field as 0 g.
+  - The onboarding kg/lb switch drops a comma decimal.
+  - Clearing a template's duration while editing keeps the old value.
+  - 1,234 is read as 1.234.
+  - Macros can be saved as 0.
+- NumberEntryBar silently drops a minus sign, cuts input over 6 characters, and reads a lone point as 0.
+- The servings sheet can be closed by tapping the scrim during a log.
+- src/app/food/meals.tsx:26 has a literal "\n  //" inside a comment.
