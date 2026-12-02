@@ -15706,3 +15706,6 @@
 - 2026-12-03 05:00 Method 4 (diff and regression review) chosen next. Method 2 needs row 23 and is not allowed yet.
 - 2026-12-03 05:00 The extra savePlan test from 984 NEXT is parked: it adds a render test for a guard, with no bug behind it.
 - 2026-12-03 05:00 The source: 'onboarding' question is checked by reading the backend only. No change until the server contract is clear.
+- 2026-12-03 05:01 985: picked Jev's candidate (Method 3, unit round trip and rounding). No conflicting reason: the notes already list it as the next hunt method, and the last round left nothing half built.
+- 2026-12-03 05:01 985: goals.source meaning moved to Blocked on Isa. The Profile plan save sends 'onboarding' and the backend stores any text. Needs Isa's call before any backend change.
+- 2026-12-03 05:01 985: Jev's risk was 1.2 of 2 and not dangerous. No hosted service or destructive step is involved, so the loop continues rather than stopping.
