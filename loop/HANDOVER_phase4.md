@@ -1,56 +1,65 @@
-LUME HANDOVER: loop/phase4, after round 924 (checkpoint)
+LUME HANDOVER: loop/phase4, after round 939
 
-Rules: work only on loop/phase4. Confirm it by reading .git/HEAD; run no git commands (the loop commits). Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest with --ci, never -u. English (en) only; never touch es or fr. Tests never go under src/app. In zsh, pipe file lists to xargs. With git not allowed, check for changed files with find -newer against a marker file in /tmp.
+Rules: work only on loop/phase4. Confirm by reading .git/HEAD; run no git commands (the loop commits). Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest with --ci, never -u. English (en) only; never touch es or fr. Tests never go under src/app. In zsh, use xargs or arrays for file lists. No simulator or Maestro until row 23. Do not use port 8081.
 
-Rows: no row was marked built. Row 31 (bug hunt) is still open; rounds 908 to 921 were row 31. Row 32 (launch errors, marked first priority by Isa) is in progress: step 1, the capture, is done in LAUNCH_ERRORS.md (24 open items in 3 groups). Nothing is half-built.
+Rows:
+- Row 32 (launch errors) is BUILT since round 929, with an owner check pending. Isa's launch blockers are listed in OWNER_CHECKS_phase4.md under "Launch blockers (row 32)".
+- Row 31 (bug hunt) is still PARTIAL. Its exit needs 10 clean hunt rounds; the count is 0 of 10.
+- Nothing is half-built.
 
-Last checkpoint (924): tsc 0 errors. Jest 451 suites, 4,131 tests, 0 failed, 0 act() warnings. Go race (914): 49 packages ok, TestPG ran and none skipped. Lint clean with the import rules on. iOS export and Metro bundle clean.
+Last state:
+- tsc: 0 errors.
+- Full Jest (938): 452 suites, 1 failure. That failure (sheetVariant.test.ts) was fixed in 939; both affected files now pass. The full suite has not been re-run since.
+- expo-doctor (929): 19 of 22 checks pass; the 3 failures are all Isa's.
 
 Built this session:
-- Comma decimals:
-  - src/components/gym/ParameterForm.tsx.
-  - Onboarding weight unit switch and height in cm (src/app/onboarding/measurements.tsx, private parseDecimal).
-  - Custom food calories (src/app/food/custom-food.tsx).
-- Label scan (src/app/food/label-scan.tsx): a private amount() refuses a minus or a lone point; fields capped at 6 characters.
-- Per-entry limits, using src/lib/food/entryLimits.ts, which mirrors backend/internal/food/handlers.go:
-  - label scan
-  - scan confirm (scanOverEntryLimit in src/lib/data/scan.ts, called from Save all in src/app/(tabs)/food.tsx)
-  - recipe log (recipeLogOverEntryLimit in src/lib/data/mutations.ts, called from src/components/food/RecipesList.tsx)
-  - quick add
-  - custom food
-  All of them reuse labelScan.amountTooLarge (en only; listed in src/__tests__/localeParity.test.ts as English only).
-- featureUse.test.ts act() flag.
+- Row 32 config and dependency work:
+  - app.config.js now builds on the config Expo passes in.
+  - newArchEnabled removed from app.json.
+  - expo-constants added as a direct dependency.
+  - 11 patch versions updated.
+  - @types/jest set to 29.5.14 and react-native-screens to ~4.26.0.
+  - Results recorded in LAUNCH_ERRORS.md.
+- Per-entry limit checks:
+  - Food detail sheet (src/app/food/detail.tsx, the save function).
+  - Saved meals log (src/components/food/SavedMealsList.tsx), checked per item.
+- SavedMealsList and RecipesList re-read the logged day afterwards (hydrateFoodLog).
+- Photo capture (src/app/food/photo-capture.tsx): a sending ref guards the shutter and "Use photo" against double taps.
+- src/lib/data/scan.ts answer checks:
+  - Barcode answer: isBarcodeAnswer.
+  - Pipeline start answer: isPipelineStart, fails at once without polling.
+  - "Ready" poll answer: isReadyLog.
+  - All three reuse withFields and isText from src/lib/data/gymShapes.ts.
+- Tests: src/__tests__/scanSeam.test.ts and src/__tests__/render/*.
 
 Decisions:
-- No shared number parser and no shared hooks without Isa's approval.
-- Scan confirm refuses the whole batch if any item is over the limit.
-- Recipe log checks the recipe's whole total, because the list has no ingredients.
+- Saved meals are checked per item, because the server writes one food_log row per item.
+- A malformed answer becomes the existing failed state (the failed card or the barcode Retry), never the one-step fallback scan, which is a second paid AI call.
+- No shared number parser or shared hooks without Isa's approval.
+
+Next:
+- Round 940: add a shape check for the fallbackSyncScan answer in src/lib/data/scan.ts. A malformed answer is currently saved to the server as is.
+- Re-run the full suite soon.
 
 Gotchas:
-- An `expo start --port 8081` process (PID 71538) is left running from before; it is not ours. Use another port.
-- `index.bundle` returns 404 because the entry is `expo-router/entry`.
-- The food store seeds saved foods, so assert the list is unchanged, not empty.
-- NumberEntryBar needs a SafeAreaProvider in tests.
+- Source-text tests such as sheetVariant.test.ts pin exact lines. Grep src/__tests__ for any file you change.
+- The food store seeds demo meals in tests.
+- Held requests must be answered, or Jest waits 15 seconds.
 
-Next: row 32 step 2, Group 1:
-- Remove `newArchEnabled` from app.json, or align app.config.js.
-- Add expo-constants as a direct dependency.
-- Align the 11 patch versions with `npx expo install --check`.
-- Set @types/jest to 29.5.14.
+Spotted, not fixed:
+- trackScanStart (src/lib/data/mutations.ts) throws on a null start answer.
+- Barcode scan: a lookup answered after the screen is torn down still opens the detail sheet (parked).
+- The focus load and the after-log load in SavedMealsList and RecipesList can finish out of order.
+- Creating a saved meal does not check its items against the per-entry limit.
+- recipeLog.limits.render.test.tsx does not mock savedMeals.list.
+- 70abc reads as 70 in onboarding.
+- A pasted -5 macro silently becomes 0.
+- The NumberEntryBar "Done" label is hard-coded English.
+- Custom food fields have no length limit.
 
 Needs Isa:
-- Expo SDK 57, for the Hermes memory regression.
-- The Clerk peer dependencies (expo-auth-session, react-dom).
-- Server-side limits for saved foods and recipe log.
-- Blank label scan macros saved as 0.
-- 1,234 read as 1.234.
-- Empty fibre stored as 0 g.
-
-Open, not fixed:
-- The food detail item editor and the saved meals log have no limit check.
-- The custom food fields have no length limit.
-- "70abc" is read as 70 in onboarding.
-- A pasted "-5" label scan macro becomes 0 without telling the user.
-- NumberEntryBar's "Done" label is hard-coded English.
-- The BottomSheet drag needs a device check (row 23).
-- Ask Lume 402 and 403 lose the question (parked).
+- Expo SDK 57 for the Hermes memory regression.
+- Clerk peers (expo-auth-session, react-dom), and Clerk 2.19.42 installed against the 2.20.4 pin.
+- The nested react-native-screens 4.30.1 copy.
+- The 35 npm audit findings.
+- Server-side per-entry limits for saved foods, the saved meal log and the recipe log.
