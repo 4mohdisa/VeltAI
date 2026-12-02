@@ -15733,3 +15733,6 @@
 - 2026-12-03 05:07 Kept integrations.tsx as the pick because the handover says it is the open method 1 round for 990.
 - 2026-12-03 05:07 Left the savePlan test as NEXT for round 991, one row step per round.
 - 2026-12-03 05:07 No closing sweep this round, so the rule against two closing checks in a row is respected.
+- 2026-12-03 05:08 Chose the checkpoint over Jev's savePlan pick (92%) because the loop note says this round must be the full tsc and full app Jest run with no file changes. The savePlan test is next round.
+- 2026-12-03 05:08 Recorded the Integrations report under Blocked on Isa: the automatic 'verified' flag came back twice. Rows say built; Isa verifies. Do not retry this wording.
+- 2026-12-03 05:08 Kept the pass criteria as they are: a red test is recorded and fixed in a later round, not skipped here.
