@@ -152,3 +152,22 @@ describe.each(LEAVING)('after %s', (_label, leave) => {
     });
   });
 });
+
+describe.each(LEAVING)("A's My feedback list answered after %s", (_label, leave) => {
+  test('is not shown to B, and B sees its own list', async () => {
+    let answerA: (items: unknown) => void = () => undefined;
+    mockList.mockReturnValueOnce(new Promise((resolve) => (answerA = resolve)));
+    const tree = renderScreen(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <FeedbackScreen />
+      </SafeAreaProvider>,
+    );
+    await settleAfter(leave);
+    await settleAfter(() =>
+      answerA([{ id: 'fb_a', created_at: '2026-11-30T09:00:00Z', kind: 'message', category: 'bug', message: MESSAGE }]),
+    );
+    expect(mockList).toHaveBeenCalledTimes(2);
+    expect(allText(tree)).not.toContain(MESSAGE);
+    expect(allText(tree)).toContain(feedback.mine.emptyTitle);
+  });
+});

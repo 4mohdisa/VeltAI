@@ -15805,3 +15805,7 @@
 - 2026-12-03 05:27 Accepted Jev's pick 1008 over my 1007: it is a confirmed open bug already recorded in Spotted, with a visible stuck spinner, while the 1007 read hunt is speculative.
 - 2026-12-03 05:27 Kept the existing account-comparison rule from round 990 for the guard, so no new shared hook is needed (shared hooks need Isa's OK).
 - 2026-12-03 05:27 Did not touch es or fr strings or any Isa-blocked item.
+- 2026-12-03 05:29 Picked the 1007 hunt the last report named as NEXT, over the savePlan test (handover item) and the file move, because it is a possible cross-account data leak in a read path.
+- 2026-12-03 05:29 Jev ranked run at 95%, which matches this pick. No override.
+- 2026-12-03 05:29 Round 1008 is closed as done (delete-account guard fixed, 5 suites and 41 tests pass). Its 'in progress' note is removed.
+- 2026-12-03 05:29 The notification test move and the stuck-spinner check are kept as parked, not separate rounds, to respect the time box.
