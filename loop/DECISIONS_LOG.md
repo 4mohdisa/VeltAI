@@ -15736,3 +15736,6 @@
 - 2026-12-03 05:08 Chose the checkpoint over Jev's savePlan pick (92%) because the loop note says this round must be the full tsc and full app Jest run with no file changes. The savePlan test is next round.
 - 2026-12-03 05:08 Recorded the Integrations report under Blocked on Isa: the automatic 'verified' flag came back twice. Rows say built; Isa verifies. Do not retry this wording.
 - 2026-12-03 05:08 Kept the pass criteria as they are: a red test is recorded and fixed in a later round, not skipped here.
+- 2026-12-03 05:09 Chose the savePlan test over the checkpoint: the round 992 checkpoint just passed (tsc 0, 467 suites, 4,344 tests), so a full run is not due yet. This matches the NEXT line and Jev's 91% run.
+- 2026-12-03 05:09 Bug hunt rounds count toward the exit streak only when clean; this round counts only if no bug is found.
+- 2026-12-03 05:09 Kept the prompt to 4 steps plus a clean code step, within the 5 numbered step cap.
