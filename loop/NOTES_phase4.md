@@ -1,23 +1,23 @@
-# Lume Loop Notes: Phase 4 (round 884)
+# Lume Loop Notes: Phase 4 (round 885)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch branches. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-Round 884: hunt by code reading of src/lib/ai/consent.ts and callers (shared, changed in 883). Round 885: full Jest checkpoint. Round 886 on: one hunt method per round; clean rounds count toward 10.
+Round 885: full tsc and Jest checkpoint, no hunt. Round 886 on: one hunt method per round; clean rounds count toward 10. Next hunt: RecipesList.tsx (same self-heal style check, care with the write).
 
 ## State
 BUILT 36 of 39. Owner check pending: 20, 26, 27. PARTIAL: 9, 23, 31.
 Last full gates: checkpoint 878 green (tsc 0; Jest 439 suites, 4,064 tests; Go race 49 ok).
-Round 883: Food tab second setConsent on first yes fixed (one line in record(); one render test; tsc 0; 8 suites, 107 tests green).
-Clean hunt rounds: 0 of 10. Streak reset at 881 (881 found bugs).
+884: consent self-heal fix (failed yes re-send clears the flag for the same account); 1 test; tsc 0; 3 suites, 45 tests green.
+Clean hunt rounds: 0 of 10. Streak reset at 881 and 884 (both found bugs).
 
 ## Limits
-Max 5 numbered steps per prompt. Up to 3 screens of one kind. One follow-up per flagged task, then park. Never two closing-check rounds in a row. No git in prompts. No simulator (row 23 and soak only). Go checkpoints use -count=1. Every prompt starts with the loop/phase4 branch rule.
+Up to 8 numbered steps per prompt; up to 3 screens of one kind. One follow-up per flagged task, then park. Never two closing-check rounds in a row. No git in prompts. No simulator (row 23 and soak only). Go checkpoints use -count=1. Every prompt starts with the loop/phase4 branch rule.
 
 ## Blocked on Isa (do not retry)
 - Release: apply 20261201000002 to hosted Supabase before row 31 item 3. Backend deploys before app.
 - Urgent: scan model shuts down 1 Dec 2026. Isa runs one live scan, rotates LUME_TEST_GEMINI_API_KEY, clears transcript.
 - Rulings: scan removed then sign out; 403 vs 404 for others' food; queue keys, idempotency, pool size, migrations, privacy wording; item 10 resend (keep); feedback dedup migration; queue.ts gap 2; gym exercise unique index; withdrawal (OWNER_CHECKS 194, 195); recipe and list step keys; shared number parser.
-- Custom targets, goal mode, macro split, units persistence: server or device. Recommendation: device storage for units.
+- Custom targets, goal mode, macro split, units persistence: server or device (recommend device for units).
 - Copy: consent, win back, leaving, target weight, paywall terms, retention, web legal and FAQ, Terms free tier, Summary gym error, withdrawal notice; one withdrawal key missing in es and fr.
 - Apple, RevenueCat, tooling: Retention access, sandbox, product IDs, prices, push and HealthKit device steps, age rating, demo account, URLs, CI, E2E account, Maestro.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; other account's write dropped after sign in; onboarding answers cleared on sign in; AUTH_DISPATCH_DESIGN.md and DECISIONS.md lines; launch links may drop named screen; Clerk offline cache; pins expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4; unsent food names stay in Keychain after sign out.
@@ -25,7 +25,7 @@ Max 5 numbered steps per prompt. Up to 3 screens of one kind. One follow-up per 
 - Owner checks: iPhone Keychain launch; real Clerk sign in, revoked session, 30 min airplane return.
 
 ## Row 31
-Done: 19, 14, bugs 12, 13, 16, rounds 850 to 873, 876, 878 checkpoint green, 879 decimal comma, 881 hunt, 882 Ask Lume double send, 883 Food tab double consent.
+Done: 19, 14, bugs 12, 13, 16, rounds 850 to 873, 876, 878 checkpoint green, 879 decimal comma, 881 hunt, 882 Ask Lume double send, 883 Food tab double consent, 884 consent self-heal.
 Exit: 10 clean hunt rounds, all gates green.
 
 Open bugs: 1 offline launch (waits Clerk cache). 2 server 401 on accepted token never ends session. 3 link before gate may open unknown screen; Strava return. 4 analytics buffer overwritten after failed read. 5 failed Keychain delete ignored. 6 memory-only saves lost if Keychain unreadable. 7 onboarding restarts after failed read. 8 held edits lost after conflict. 9 late session restore tried once. 10 malformed 2xx duplicates: feedback (ruling), gym exercise steps, scan confirm with no session. 18 failed withdrawal undone after restart (ruling). 19 custom targets, goal mode, units memory only (Isa choice).
@@ -34,13 +34,13 @@ Ask Lume: 402 shows 'no answer' after paywall and loses the question; 403 clears
 
 Typed-number leftovers (parked until shared parser approved): gym parameter 1,5 dropped; label scan emptied fibre saves 0; pasted negative saved; onboarding kg to lb drops comma and accepts 70abc; custom food comma shows positive-number error; template duration keeps old value; thousands 1,234 read as 1.234; zero macros typed on purpose. Property leftovers: minus dropped, cap cuts 1234567 to 123456, 1e5 becomes 15, lone point saves 0.
 
-Spotted, not fixed: api.ts no account check after token wait. 403 on covered ai-consent shows Allow. 500 says Couldn't reach the server. createExercise validates before repeat key. RecipesList late answer toast on next screen (kept on purpose). Switching to My Meals closes recipes list early. SavedMeals: leaving mid-log resets spinners; second log possible. Strava or WHOOP page stays open on switch. Rows read before midnight keep Today or Yesterday labels. Goals: plan save after switch shows wrong account. Insights asks on focus only. Unused languageOverride and setLanguage in settings store.
+Spotted, not fixed: api.ts no account check after token wait. 403 on covered ai-consent shows Allow. 500 says Couldn't reach the server. createExercise validates before repeat key. RecipesList late answer toast on next screen (kept on purpose). Switching to My Meals closes recipes list early. SavedMeals: leaving mid-log resets spinners; second log possible. Strava or WHOOP page stays open on switch. Rows read before midnight keep Today or Yesterday labels. Goals: plan save after switch shows wrong account. Insights asks on focus only. Unused languageOverride and setLanguage in settings store. Every consent check re-sends a stored yes while the server refuses (intended, at most one request per AI screen).
 
 ## Parked
 Today energy card no error; 18 act warnings; GET /api/food/logs timeout in full runs; 342 console.error, 115 console.warn; ARCHITECTURE.md out of date; saved food and streak freezes bypass queue; Scan Save all opens rating before confirm; corrected_count includes discards; midnight Nutrition past-day meals; GET /api/gym/today no date; Retry-After unread; search with both sources down looks empty; Retention Apple webhook unsigned; getAnomalies hides failures; dismissAnomaly route missing; 49 id::text queries; 39 npm findings; signed-out schedules default reminders; gymShapes.ts rename; always-failing edit retries silently; unknown feedback category blank title; form throttle ends on unmount; unset LUME_TEST_DATABASE_URL skips TestPG silently; settings reset clears units and language in memory; account switch block repeated in six files (shared hook needs Isa OK); brain card isError; insights says learning on first load; useAIQuery late answer; feedback text lost on session end (designed); failed insight dismissal silent; consent silent when behind; fast A to B to A may keep B data; sign out shows other account's workout counts; plan and preferences show saved or failed on sign out; OAuth page stays open after switch; queue.ts on-screen content stays until stored.
 
 ## Decisions (compressed)
-Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Rows 16-17 rollback is forward fix only. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Step key separate from Idempotency-Key. Jev advisory only, never mentioned to Claude Code. No shared account-switch helper or number parser without Isa's approval. Keyed sessions: key={session} via useSyncExternalStore plus storeInSession. Number inputs: no per-screen parser. Self-heal consent marked done once the server accepts a yes (883).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only; es and fr untouched. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only src/lib/billing/purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Rows 16-17 rollback is forward fix only. Unknown food figures show en dash, never 0. Writes kept on 5xx, 429, 408, timeout, lost connection or 401. Step key separate from Idempotency-Key. Jev advisory only, never mentioned to Claude Code. No shared account-switch helper or number parser without Isa's approval. Keyed sessions: key={session} via useSyncExternalStore plus storeInSession. Self-heal consent marked done once the server accepts a yes (883). Self-heal failure clears the flag for the same account only (884).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone mock: Adelaide. Render tests are *.render.test.tsx and mock LoadingSkeleton. Offline, Clerk getToken returns null. zsh does not split variables: use arrays. Held requests must be answered or Jest waits 15s. Wrap account changes in act. Tests never go under src/app.

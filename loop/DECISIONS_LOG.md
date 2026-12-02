@@ -15255,3 +15255,6 @@
 - 2026-12-03 02:14 Full Jest checkpoint moved to round 885, as the notes planned, not 884.
 - 2026-12-03 02:14 Ask Lume 402 and 403 stay parked: they need a new screen state, which is outside a one step hunt round.
 - 2026-12-03 02:14 Notes compressed to keep the reply short; open bugs and parked items are kept by name.
+- 2026-12-03 02:15 Round 885 is a full checkpoint, not a hunt: consent.ts is shared and changed in 884, and the last full run was at 878.
+- 2026-12-03 02:15 Ask Lume 402 and 403 stay parked: the fix needs a new state, which is outside the current row budget.
+- 2026-12-03 02:15 RecipesList is next after the checkpoint, because it logs recipes and needs care with the write.
