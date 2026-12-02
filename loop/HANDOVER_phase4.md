@@ -1,37 +1,56 @@
-LUME HANDOVER: loop/phase4, after round 907
+LUME HANDOVER: loop/phase4, after round 924 (checkpoint)
 
-Rules: work only on loop/phase4. Confirm it by reading .git/HEAD; run no git commands (the loop commits). Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest with --ci, never -u. English (en) only; never touch es or fr. Go tests use LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable with -count=1. Tests never go under src/app. In zsh, prefer a file list piped to xargs; a zsh array tripped the rm safety check.
+Rules: work only on loop/phase4. Confirm it by reading .git/HEAD; run no git commands (the loop commits). Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest with --ci, never -u. English (en) only; never touch es or fr. Tests never go under src/app. In zsh, pipe file lists to xargs. With git not allowed, check for changed files with find -newer against a marker file in /tmp.
 
-Rows: all work was row 31 (bug hunts, rounds 892 to 907). No other PHASE4_ROWS.md row was built or marked built. Row 31 is still open. Nothing is in progress.
+Rows: no row was marked built. Row 31 (bug hunt) is still open; rounds 908 to 921 were row 31. Row 32 (launch errors, marked first priority by Isa) is in progress: step 1, the capture, is done in LAUNCH_ERRORS.md (24 open items in 3 groups). Nothing is half-built.
 
-Last checkpoint (907): tsc 0 errors. Jest 444 suites, 4,110 tests, 0 act() warnings. Go race 49 ok.
+Last checkpoint (924): tsc 0 errors. Jest 451 suites, 4,131 tests, 0 failed, 0 act() warnings. Go race (914): 49 packages ok, TestPG ran and none skipped. Lint clean with the import rules on. iOS export and Metro bundle clean.
 
-Fixed this session:
-- An account switch during a save returns true only for the account that started it. savePlan and saveFoodPreferences in src/lib/data/mutations.ts; their screens (src/app/profile/goals.tsx, preferences.tsx) toast only on true.
-- Preferences is keyed on the account session, like the other screens.
-- Stray comment text removed in src/app/food/meals.tsx.
-- src/components/common/NumberEntryBar.tsx: refuses a minus and keys past the length limit; Done is disabled for a lone point. An empty field can still be done, because the design shows it as 0.
-- src/components/food/RecipesList.tsx: the sheet ignores close while a log is sending.
-- src/components/navigation/BottomSheet.tsx: a drag past the close point asks the parent to close, then always springs back, so a refused close never sticks.
-- Template duration: the app sends null; the backend PATCH (backend/internal/gym/schedule.go) reads a raw value, so null clears and a missing key keeps.
-- src/app/food/label-scan.tsx: an empty fibre field is left out of the save.
-- All act() warnings fixed in test files only.
-- Round 908: src/components/gym/ParameterForm.tsx reads a single comma as a decimal point (2,5 kg is 2.5); anything else unparseable is still dropped. Test in src/__tests__/render/parameterForm.params.render.test.tsx.
+Built this session:
+- Comma decimals:
+  - src/components/gym/ParameterForm.tsx.
+  - Onboarding weight unit switch and height in cm (src/app/onboarding/measurements.tsx, private parseDecimal).
+  - Custom food calories (src/app/food/custom-food.tsx).
+- Label scan (src/app/food/label-scan.tsx): a private amount() refuses a minus or a lone point; fields capped at 6 characters.
+- Per-entry limits, using src/lib/food/entryLimits.ts, which mirrors backend/internal/food/handlers.go:
+  - label scan
+  - scan confirm (scanOverEntryLimit in src/lib/data/scan.ts, called from Save all in src/app/(tabs)/food.tsx)
+  - recipe log (recipeLogOverEntryLimit in src/lib/data/mutations.ts, called from src/components/food/RecipesList.tsx)
+  - quick add
+  - custom food
+  All of them reuse labelScan.amountTooLarge (en only; listed in src/__tests__/localeParity.test.ts as English only).
+- featureUse.test.ts act() flag.
 
 Decisions:
 - No shared number parser and no shared hooks without Isa's approval.
-- Strava/WHOOP page: not a bug. It is keyed on the account session and shows only B's data; screens closing on an account switch would be an app-wide decision for Isa.
-- Template-exercise PATCH can't clear its optional fields, but no client calls it. Left alone.
+- Scan confirm refuses the whole batch if any item is over the limit.
+- Recipe log checks the recipe's whole total, because the list has no ingredients.
 
 Gotchas:
-- Jest's reanimated mock re-creates shared values on every render, so animated position can't be read. Record withTiming through a jest.mock built on 'react-native-reanimated/mock'; jest.spyOn misses the module copy that Babel's interop makes.
-- Fire gestures with react-native-gesture-handler/jest-utils, and use a fling (velocity over 800).
+- An `expo start --port 8081` process (PID 71538) is left running from before; it is not ours. Use another port.
+- `index.bundle` returns 404 because the entry is `expo-router/entry`.
+- The food store seeds saved foods, so assert the list is unchanged, not empty.
+- NumberEntryBar needs a SafeAreaProvider in tests.
+
+Next: row 32 step 2, Group 1:
+- Remove `newArchEnabled` from app.json, or align app.config.js.
+- Add expo-constants as a direct dependency.
+- Align the 11 patch versions with `npx expo install --check`.
+- Set @types/jest to 29.5.14.
+
+Needs Isa:
+- Expo SDK 57, for the Hermes memory regression.
+- The Clerk peer dependencies (expo-auth-session, react-dom).
+- Server-side limits for saved foods and recipe log.
+- Blank label scan macros saved as 0.
+- 1,234 read as 1.234.
+- Empty fibre stored as 0 g.
 
 Open, not fixed:
-- Empty fibre is still stored as 0 g: the fibre column is not null default 0. Needs Isa (schema change).
-- The BottomSheet drag needs a device check in row 23.
-- 1,234 is read as 1.234.
-- Macros can be saved as 0.
-- The onboarding kg/lb switch drops a comma decimal.
+- The food detail item editor and the saved meals log have no limit check.
+- The custom food fields have no length limit.
+- "70abc" is read as 70 in onboarding.
+- A pasted "-5" label scan macro becomes 0 without telling the user.
 - NumberEntryBar's "Done" label is hard-coded English.
-- Ask Lume 402 and 403 lose the question; parked until a screen state is approved.
+- The BottomSheet drag needs a device check (row 23).
+- Ask Lume 402 and 403 lose the question (parked).
