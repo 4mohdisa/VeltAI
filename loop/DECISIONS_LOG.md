@@ -15909,3 +15909,5 @@
 - 2026-12-03 07:47 No new prompt: the remaining items are owner steps, Blocked on Isa items or parked polish, and the loop must not decide those.
 - 2026-12-03 07:47 Notes condensed to fit the 600 word limit. No item was dropped: owner checks, Blocked items and the urgent Gemini scan model deadline are kept.
 - 2026-12-03 07:47 Flagged for Isa: the Gemini scan model shuts 1 Dec 2026. The two changes made after the 1021 gate (a Maestro guard test and a leaving double tap test) need one full npm run verify.
+- 2026-12-03 08:24 Stopped at round 1027 because the goal is met. Jev advised stop at 90%, which matches the notes.
+- 2026-12-03 08:24 Did not run npm run verify again. The last two tests were added after the 1021 gate, and this loop has no run action left to take. The next session or Isa should run it once.
