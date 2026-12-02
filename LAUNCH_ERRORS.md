@@ -47,10 +47,16 @@ Kept: app.json is the one source for static config; app.config.js only adds `ext
 Also done in this round, as asked (these items sit in Groups 2 and 3 below):
 - FIXED item 11: `@types/jest` set to exactly `29.5.14` in devDependencies; package-lock.json updated by npm install.
 - FIXED items 13 to 23 (the 11 patch mismatches), applied with `npx expo install`: @expo/ui ~56.0.26, expo ~56.0.24, expo-blur ~56.0.4, expo-image ~56.0.13, expo-linking ~56.0.19, expo-router ~56.2.22, expo-sharing ~56.0.27, expo-splash-screen ~56.0.16, expo-symbols ~56.0.7, expo-web-browser ~56.0.6, jest-expo ~56.0.6.
-- OPEN item 12: react-native-screens 4.25.2 to ~4.26.0 is a minor change, left for Isa. New since step 1: expo-router 56.2.22 asks for `^4.26.0`, so npm nests a second copy (`react-native-screens@4.30.1` at node_modules/expo-router/node_modules). Item 12 removes it.
-- `npx expo install --check` now reports only react-native-screens.
+- Item 12: see the Step 2 follow-up.
 
 expo-doctor after step 2 (expo-doctor@1.21.9): 18 of 22 checks passed, 4 failed (was 16 of 22). Still failing: Clerk peer dependencies (items 3, 4), duplicates (items 6 to 9 and the react-native-screens copy), Hermes V1 regression (item 10, now on expo@56.0.24), and the react-native-screens minor mismatch (item 12).
+
+## Step 2 follow-up (round 925)
+
+- FIXED item 12: `npx expo install react-native-screens` set package.json to `~4.26.0`; 4.26.2 is installed at the top level.
+- OPEN, nested react-native-screens copy: `npm ls react-native-screens` still shows `react-native-screens@4.30.1` under expo-router@56.2.22. Why: expo-router lists it as a direct dependency (`^4.26.0`). npm nested 4.30.1 there while the top-level copy was 4.25.2 (outside that range), and npm keeps the existing lockfile entry (`node_modules/expo-router/node_modules/react-native-screens` in package-lock.json) after the top-level copy moved into range. 4.26.2 now satisfies `^4.26.0`, so a dedupe should remove it; not run in this round.
+- OPEN, npm vulnerabilities: `npm install` reports 35 vulnerabilities (22 moderate, 12 high, 1 critical). Rerun with `npm audit` to list them. `npm audit fix` was not run.
+- OPEN, Clerk version (needs Isa): the brief pins `@clerk/clerk-expo` 2.20.4, the installed version is 2.19.42, and package.json has `^2.19.31`. Left unchanged.
 
 ## Group 2
 
@@ -58,6 +64,7 @@ expo-doctor after step 2 (expo-doctor@1.21.9): 18 of 22 checks passed, 4 failed 
 10. expo-doctor, package.json line 12: `✖ Check for Expo SDK versions affected by Hermes V1 regressions` / `This project uses Hermes V1 with expo@56.0.17, which is affected by a known memory regression.` / `Detected Hermes V1 250829098.0.10 from React Native. Hermes V1 250829098.0.15 and earlier are affected by this regression; 250829098.0.16 is the first version that contains the fix.`
 11. expo-doctor, package.json line 49: `✖ Check that packages match versions required by installed Expo SDK` / `❗ Major version mismatches` / `@types/jest  expected 29.5.14  found 30.0.0`
 12. expo-doctor, package.json line 41: `⚠️ Minor version mismatches` / `react-native-screens  expected ~4.26.0  found 4.25.2`
+   - FIXED (925): package.json now `~4.26.0` (4.26.2 installed); the nested 4.30.1 copy under expo-router stays OPEN, see the Step 2 follow-up.
 13. expo-doctor, package.json line 10: `🔧 Patch version mismatches` / `@expo/ui  expected ~56.0.26  found 56.0.18`
 14. expo-doctor, package.json line 12: `expo  expected ~56.0.24  found 56.0.17`
 15. expo-doctor, package.json line 13: `expo-blur  expected ~56.0.4  found 56.0.3`

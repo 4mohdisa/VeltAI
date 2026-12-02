@@ -15442,3 +15442,7 @@
 - 2026-12-03 03:16 Expo SDK move is not in this prompt: it stays blocked on Isa (Hermes memory regression).
 - 2026-12-03 03:16 Jev's 'ask' signal is advisory only and not an allowed action; the round runs the next launch fix with a small scope.
 - 2026-12-03 03:16 Pins (expo 56.0.24, expo-router 56.2.22, @clerk/clerk-expo 2.20.4) kept, as Isa's confirm list says, so the fix does not change them.
+- 2026-12-03 03:21 Used the one allowed follow-up for row 32 step 2 (flagged partly done) to finish the report's leftovers before Group 2.
+- 2026-12-03 03:21 Chose react-native-screens via npx expo install (SDK 56 match) because expo-router 56.2.22 needs ^4.26.0 and the nested copy is a duplicate. Minor bump, no code change expected.
+- 2026-12-03 03:21 Left the Clerk version unchanged: installed 2.19.42 vs pin 2.20.4 is Isa's call, recorded as OPEN.
+- 2026-12-03 03:21 npm audit findings recorded, not fixed here; they belong to a later step with a safe fix check.
