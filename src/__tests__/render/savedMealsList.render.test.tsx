@@ -123,6 +123,41 @@ test('a failed refresh on return keeps the meals under a notice, and Try again r
   expect(hasText(tree, en.errorState.message)).toBe(false);
 });
 
+// Each item is logged as its own entry, so each is held to the per-entry bound.
+const withItemCalories = (calories: number): SavedMeal => ({
+  ...BOWL,
+  items: [
+    { food_name: 'Oats', quantity_g: 80, calories: 300, protein: 10, carbs: 54, fat: 6, fibre: 8 },
+    { food_name: 'Feast', quantity_g: 500, calories, protein: 0, carbs: 0, fat: 0, fibre: 0 },
+  ],
+});
+
+test('an item over the per-entry bound: nothing is sent and the reason is shown', async () => {
+  list.mockResolvedValue([withItemCalories(20001)]);
+  const tree = await renderList();
+  await pressLog(tree);
+  expect(log).not.toHaveBeenCalled();
+  expect(useToastStore.getState().current).toMatchObject({ message: en.labelScan.amountTooLarge, tone: 'error' });
+  expect(list).toHaveBeenCalledTimes(1);
+  expect(hasText(tree, 'Bowl')).toBe(true);
+});
+
+test('an item exactly at the bound: the meal is logged as before', async () => {
+  let answer: (result: { entries_created: number }) => void = () => {};
+  log.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+  list.mockResolvedValue([withItemCalories(20000)]);
+  const tree = await renderList();
+  await pressLog(tree);
+  expect(log).toHaveBeenCalledWith(BOWL.id, expect.any(String), expect.any(String));
+  expect(useToastStore.getState().current).toBeNull();
+
+  await settle(() => answer({ entries_created: 2 }));
+  expect(useToastStore.getState().current).toMatchObject({
+    message: en.savedMeals.logged.replace('{{name}}', BOWL.name),
+    tone: 'success',
+  });
+});
+
 describe.each([
   ['another screen opens over the list', () => setFocused(false)],
   ['the list is closed', () => settle(unmountAll)],

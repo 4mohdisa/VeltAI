@@ -15462,3 +15462,8 @@
 - 2026-12-03 03:25 Round 929 was the allowed closing check, so round 930 is a hunt round, not another closing check.
 - 2026-12-03 03:25 Lint with import rules and expo export are not re-run now. They were clean in 924 and 925 and are added to the row 23 simulator checklist.
 - 2026-12-03 03:25 Chose the food detail item editor limit check first because it is the next open limit check and a small, single component change.
+- 2026-12-03 03:28 Kept the saved meals log limit check as round 931, as set in the notes, since it is the last open limit check in row 31.
+- 2026-12-03 03:28 Used the one-component rule and no new strings, so localeParity stays unchanged and English only.
+- 2026-12-03 03:28 Did not ask Isa about the saved food server limit: it stays parked under Blocked on Isa, and the secondary dish saves stay unchecked until he decides.
+- 2026-12-03 03:28 Jev suggested asking (28%). Not used: the brief forbids questions, and the open item is a parked owner step, so the loop carries on.
+- 2026-12-03 03:28 Round 930 is closed as done per the latest report, so the NEXT line moves forward to 931 and 932.

@@ -23,6 +23,7 @@ import { useToastStore, type ActiveToast, type ToastInput } from '@/components/d
 import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { formatCalories } from '@/lib/formatting';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 import { slotForNow } from '@/lib/data';
 import { selectedFoodDate } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
@@ -96,6 +97,12 @@ function SessionMeals({ session }: { session: number }) {
 
   const logNow = async (meal: SavedMeal) => {
     if (sending.current.has(meal.id) || queueSession() !== session) return;
+    // Each item is logged as its own entry at its stored size, so each is held to the
+    // per-entry bound, and one over it keeps the whole meal from logging.
+    if (meal.items.some((item) => overEntryLimit({ ...item, quantity: item.quantity_g }))) {
+      showMealToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
     sending.current.add(meal.id);
     setLoggingIds((ids) => new Set(ids).add(meal.id));
     try {
