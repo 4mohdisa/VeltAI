@@ -58,6 +58,18 @@ function hold() {
 }
 
 const switchToB = () => act(() => setQueueAccount('user-b'));
+/** Switches to B and returns the answer to B's held read. */
+const directToB = async () => {
+  const answerB = hold();
+  await switchToB();
+  return answerB;
+};
+// Signed out, the hook reads once more, and that read fails.
+const signOutThenB = async () => {
+  mockRead.mockRejectedValueOnce(new Error('signed out'));
+  await act(() => setQueueAccount(null));
+  return directToB();
+};
 
 beforeEach(async () => {
   mockRead.mockReset();
@@ -83,12 +95,14 @@ describe.each([
     hook.unmount();
   });
 
-  test("A's read answered after the switch is not shown", async () => {
+  test.each([
+    { route: 'a direct switch', toB: directToB },
+    { route: 'a sign out, then B signing in', toB: signOutThenB },
+  ])("A's read answered after $route is not shown", async ({ toB }) => {
     const answerA = hold();
     const hook = await mountHook<undefined, ReturnType<typeof useRead>>(useRead, undefined);
 
-    const answerB = hold();
-    await switchToB();
+    const answerB = await toB();
     await answerA(ofA);
     expect(hook.latest()).toEqual({ answer: null, loading: true });
 

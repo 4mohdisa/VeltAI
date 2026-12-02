@@ -15809,3 +15809,7 @@
 - 2026-12-03 05:29 Jev ranked run at 95%, which matches this pick. No override.
 - 2026-12-03 05:29 Round 1008 is closed as done (delete-account guard fixed, 5 suites and 41 tests pass). Its 'in progress' note is removed.
 - 2026-12-03 05:29 The notification test move and the stuck-spinner check are kept as parked, not separate rounds, to respect the time box.
+- 2026-12-03 05:31 Chose energy.ts hunt over savePlan test: Claude Code named it as NEXT and it is the same account switch risk class as the 1009 hunt.
+- 2026-12-03 05:31 Counted 1009 as clean; exit streak is 1 of 10 (1005 to 1008 were bugs).
+- 2026-12-03 05:31 Closed notes items for fixes 1003, 1005 and 1008, which now have render tests.
+- 2026-12-03 05:31 Kept the energy hunt to one file so the shared useApi is not touched without Isa's OK.
