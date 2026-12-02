@@ -2,7 +2,7 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type Recipe, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
@@ -19,6 +19,7 @@ import type { ActivityLevel, CuisineType, DietaryRequirement } from '@/lib/types
 import type { EntryMethod, MealSlot, SavedFood } from '@/lib/mock/data';
 import { devWarn } from '@/lib/env';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 
 const food = () => useFoodStore.getState();
 const gym = () => useGymStore.getState();
@@ -399,6 +400,21 @@ export const logMeal = (
  *  leaves no row, null means queued. The row carries the queue key either way, so
  *  a refresh keeps it until it syncs (hydrateFoodLog). With `onExpired`, a save
  *  that met an expired session is queued too, instead of refused, and it is called. */
+/** True when logging `servings` of a recipe would put more in one log than the
+ *  server's per-entry bound allows. The server writes one row per ingredient, each
+ *  no larger than the whole, so a whole within the bound keeps every row within it.
+ *  A recipe carries no total weight, so quantity is not checked. */
+export function recipeLogOverEntryLimit(recipe: Recipe, servings: number): boolean {
+  const scale = servings / (recipe.serving_count > 0 ? recipe.serving_count : 1);
+  return overEntryLimit({
+    calories: recipe.total_calories * scale,
+    protein: recipe.total_protein * scale,
+    carbs: recipe.total_carbs * scale,
+    fat: recipe.total_fat * scale,
+    fibre: recipe.total_fibre * scale,
+  });
+}
+
 export async function saveFoodLog(
   slot: MealSlot,
   item: NewFoodItem,

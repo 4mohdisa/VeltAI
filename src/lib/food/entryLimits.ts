@@ -8,10 +8,10 @@ export const ENTRY_LIMITS = {
   quantity: 20000,
 } as const;
 
-type EntryTotals = { calories: number; protein: number; carbs: number; fat: number; fibre?: number; quantity: number };
+type EntryTotals = { calories: number; protein: number; carbs: number; fat: number; fibre?: number; quantity?: number };
 
 /** True when any total of one entry is over the server's bound. */
 export const overEntryLimit = (e: EntryTotals): boolean =>
   e.calories > ENTRY_LIMITS.calories ||
   [e.protein, e.carbs, e.fat, e.fibre ?? 0].some((g) => g > ENTRY_LIMITS.macroG) ||
-  e.quantity > ENTRY_LIMITS.quantity;
+  (e.quantity ?? 0) > ENTRY_LIMITS.quantity;

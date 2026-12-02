@@ -15410,3 +15410,7 @@
 - 2026-12-03 03:01 917: one screen per prompt after the loop rejected a prompt that covered two. Scan confirm first, since it is the photo path and the largest risk of over-limit saves.
 - 2026-12-03 03:01 917: recipe log and quick add move to the next rounds, one each, in the same way.
 - 2026-12-03 03:01 917: no git in the prompt at all, including read-only git commands, after the 916 slip.
+- 2026-12-03 03:04 Chose recipe log limit check: the report named it as the recommended next step and it matches the just-finished scan confirm check, so it is a small fix in a known area.
+- 2026-12-03 03:04 Quick add is held for round 919 so only one screen changes per round.
+- 2026-12-03 03:04 Prompt uses 5 numbered steps and one screen (recipe log), per the loop limits.
+- 2026-12-03 03:04 Notes trimmed under 600 words; closed items removed; open items kept with their owner.
