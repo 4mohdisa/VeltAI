@@ -74,6 +74,7 @@ async function record(request: Promise<unknown>, isGiven: boolean): Promise<bool
     if (owner === undefined) return;
     const before = cached;
     const answer = { owner, isGiven, at: new Date().toISOString(), version: CONSENT_VERSION };
+    if (isGiven) reconciledFor = owner; // the server has this yes, so hasAiConsent need not send it again
     answerWith(answer);
     saving = setItem(AI_CONSENT_KEY, JSON.stringify(answer)).then((isSaved) => {
       if (!isSaved && isGiven && cached === answer) answerWith(before);

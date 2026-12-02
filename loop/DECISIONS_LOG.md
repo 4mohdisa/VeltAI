@@ -15244,3 +15244,10 @@
 - 2026-12-03 02:11 402 and 403 are parked for a later round: each needs a new screen state, more than a one line change.
 - 2026-12-03 02:11 Round 881 found bugs, so the clean hunt count stays at 0 of 10. Round 882 is a fix round and does not count as a hunt round.
 - 2026-12-03 02:11 No live AI calls: the test uses mocks, within the 30 per day limit.
+- 2026-12-03 02:12 Chose the Food tab setConsent bug: a concrete, spotted issue with a small fix that needs no Isa approval.
+- 2026-12-03 02:12 A clean outcome (no bug found) still counts toward the 10 clean hunt rounds, so the hunt continues either way.
+- 2026-12-03 02:12 Kept Jest to the changed test files and tsc once, since the full checkpoint is due at 885.
+- 2026-12-03 02:12 Round 883 stays on the Food tab consent hunt, as planned in the notes.
+- 2026-12-03 02:12 Prompt cut to 5 numbered steps because the loop rejected the 8-step prompt. The brief's 8-step limit is overridden by the loop.
+- 2026-12-03 02:12 Ask Lume 402 and 403 stay parked: they need a new screen state, too large for a hunt round.
+- 2026-12-03 02:12 No full Jest run this round; the checkpoint stays at round 885.
