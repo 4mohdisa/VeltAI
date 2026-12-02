@@ -15739,3 +15739,11 @@
 - 2026-12-03 05:09 Chose the savePlan test over the checkpoint: the round 992 checkpoint just passed (tsc 0, 467 suites, 4,344 tests), so a full run is not due yet. This matches the NEXT line and Jev's 91% run.
 - 2026-12-03 05:09 Bug hunt rounds count toward the exit streak only when clean; this round counts only if no bug is found.
 - 2026-12-03 05:09 Kept the prompt to 4 steps plus a clean code step, within the 5 numbered step cap.
+- 2026-12-03 05:11 Round 994 picks the saveFoodPreferences hunt: the latest report named it as the next step and it uses the same session guard as savePlan, which has no switch test yet.
+- 2026-12-03 05:11 Export double tap stays on Spotted, not fixed until row 23, since the Maestro and simulator check is there.
+- 2026-12-03 05:11 Prompt limit is now up to 8 numbered steps and 3 screens per prompt, per Isa's override 5 in the brief. The old 5 step limit is replaced.
+- 2026-12-03 05:11 Clean round counting unchanged: 993 counts as clean, exit streak still needs 10 contiguous clean hunts.
+- 2026-12-03 05:11 Retry of round 994 with 5 numbered steps, because the loop rejects more than 5 steps even though the brief allows 8.
+- 2026-12-03 05:11 Chose the saveFoodPreferences guard test because the latest report named it as the next task and it has no switch test yet.
+- 2026-12-03 05:11 Allowed a guard fix in mutations.ts only if the new test fails, to keep the change minimal.
+- 2026-12-03 05:11 Helpers are copied into the new test file, not shared, because shared helpers need Isa's OK.
