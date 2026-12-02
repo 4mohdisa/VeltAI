@@ -1,19 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 1016)
+# Lume Loop Notes: Phase 4 (round 1017)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge or switch. Owner steps go to OWNER_CHECKS_phase4.md.
 
 ## NEXT
-1016: checkpoint (tsc and full app suite, no file changes). Re-issued after the 8-step prompt was rejected.
 1017: mutations.ts applyFreeze and unsaveFood sync starters without left(). Late answer after direct A to B switch touches B's store?
 1018: mutations.ts sendHeldEdits 409 branch after direct switch (low risk).
 1019: energy.ts own useApi (line 17): late answer after account switch, stuck spinner.
 
 ## State
 BUILT 37 of 39. Owner check pending: 20, 26, 27, 32. PARTIAL: 9, 23, 31.
-Gates at 1012: tsc 0 errors. Checkpoint 1006: 476 suites, 4,356 tests pass. Go race 49 ok.
-Exit streak: clean 1010 to 1015 (6 of 10). Checkpoints do not count. Need 10 contiguous clean hunt rounds.
+Gates at 1016: tsc 0 errors. Full Jest 477 suites, 4,373 tests pass (checkpoint). Go race 49 ok (1012).
+Exit streak: clean 1010 to 1015 (6 of 10). Checkpoints (1006, 1016) do not count. Need 10 contiguous clean hunt rounds.
 
 ## Limits
-Prompts: max 5 numbered steps (loop rejects more), up to 3 screens of one kind. One follow-up per flagged task, then park. No git in prompts. Simulator and Maestro only in rows 23 and 31 (Maestro not installed). Never port 8081.
+Prompts: max 5 numbered steps, up to 3 screens of one kind. One follow-up per flagged task, then park. No git in prompts. Simulator and Maestro only in rows 23 and 31 (Maestro not installed). Never port 8081.
 
 ## Blocked on Isa (do not retry)
 - Macro split: deriveTargets.ts and derive.go change together.
@@ -36,10 +35,10 @@ Typed numbers: NumberEntryBar Done label hard-coded; custom food fields no lengt
 Exit: 10 contiguous clean hunt rounds, all gates green.
 
 ## Fixed in hunt (with render tests)
-Same-frame double taps: account.tsx, preferences.tsx, feedback.tsx, FeatureRatingForm, FeatureFeedbackChip, integrations.tsx (per-provider Set ref). Delete-account spinner stuck after account switch (1008, null means idle). gymSchedule revalidate late answer after A to B to A (1015, test only).
+Same-frame double taps: account.tsx, preferences.tsx, feedback.tsx, FeatureRatingForm, FeatureFeedbackChip, integrations.tsx (per-provider Set ref). Delete-account spinner stuck after account switch (1008, null means idle). gymSchedule revalidate late answer after A to B to A (1015, test only). editFoodItemSessionSwitch (1013).
 
 ## Spotted, not fixed
-Strava and WHOOP error gives no reason. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Export and support mailto double tap may open two drafts (row 23). Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro stale bundle; lint import rules; expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks (gymSchedule, energy). Notifications plan UTC when zone unreadable. Hermes vs Node date parsing. Half-down rounding (1.15 kg shows 1.1). Leaving: Send stays off after reason sent. Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. leaving.tsx:74 retention send unchecked. Support email hard-coded support.tsx:16.
+Strava and WHOOP error gives no reason. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Export and support mailto double tap may open two drafts (row 23). Row 23 checks: servings sheet drag, NumberEntryBar refusal, scrim guard, BottomSheet drag; Metro stale bundle; lint import rules; expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks (gymSchedule, energy). Notifications plan UTC when zone unreadable. Hermes vs Node date parsing. Half-down rounding (1.15 kg shows 1.1). Leaving: Send stays off after reason sent. Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. leaving.tsx:74 retention send unchecked. Support email hard-coded support.tsx:16. mutations.ts sendHeldEdits 409 branch has no direct-switch test (line 539).
 
 ## Parked
 Nested RN-screens dedupe. Energy card no error flag. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Shared date helpers. account.tsx keys guard by session number. useSendOnce (about a dozen local guards) needs Isa's OK. savePlan and saveFoodPreferences startedIn/left. session.ts: read for new account answered before writes stored gets emptied.

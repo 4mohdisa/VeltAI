@@ -15855,3 +15855,6 @@
 - 2026-12-03 05:41 Round 1016 is a checkpoint with no file changes, as the loop note asks. It does not count toward the 10-round clean hunt streak.
 - 2026-12-03 05:41 Streak stays at 6 (1010 to 1015). Hunt rounds restart the count after this checkpoint.
 - 2026-12-03 05:41 Notes trimmed under 600 words. Rounds 1003 to 1015 are folded into the Fixed and State lines.
+- 2026-12-03 05:42 Chose the mutations.ts unguarded sync starters because the previous report named them as the next step and they can write into the wrong account's store.
+- 2026-12-03 05:42 Kept the one-round limit per flagged task. Checkpoint 1016 is clean and does not count toward the 10-round exit streak.
+- 2026-12-03 05:42 Kept the prompt to 5 numbered steps and up to 3 screens or components of one kind, as the limits require.
