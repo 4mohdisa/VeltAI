@@ -15759,3 +15759,10 @@
 - 2026-12-03 05:14 Chose candidate 1 because the latest report's NEXT names it and it is the next hunt method. Jev's ask and stop advice is not followed: the loop never asks, and the task is small.
 - 2026-12-03 05:14 The Preferences hunt stays inside one file with a local guard. The shared useSendOnce hook still needs Isa's OK, so it is not used.
 - 2026-12-03 05:14 Row 31 stays PARTIAL. Its exit rule is still 10 contiguous clean hunt rounds.
+- 2026-12-03 05:16 Chose the feedback and support double-tap hunt: the latest report named it as NEXT, and a double send creates duplicate server reports. Hunt round, not a checkpoint.
+- 2026-12-03 05:16 Kept the preferences.tsx true/false ref (not a session number) as the pattern, since that screen is rebuilt with key={session}. Feedback and support follow the same ref pattern, no shared hook (still needs Isa's OK).
+- 2026-12-03 05:16 Exit streak stays at 0 of 10. Round 998 was a bug, so it does not count as clean.
+- 2026-12-03 05:16 Round 1000 is the hooks.ts grep, as in the notes NEXT list.
+- 2026-12-03 05:16 Loop rejected the last prompt (8 steps, two screens). Use at most 5 numbered steps and one screen per prompt for this loop. This overrides the 8 step and 3 screen limit in the brief.
+- 2026-12-03 05:16 Round 999 is retried as a one screen prompt on feedback.tsx. support.tsx moves to the next round.
+- 2026-12-03 05:16 The send-once guard stays a local ref (4th to 5th copy). Shared useSendOnce still needs Isa's OK, so no shared hook is added.

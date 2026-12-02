@@ -2,7 +2,7 @@
 // a message, and an opt-in switch for the app version and device model; then a
 // feature rating, which the same switch covers, and My feedback. Sends only what
 // is shown here: no logs, headers, tokens or email.
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import * as Device from 'expo-device';
@@ -62,8 +62,12 @@ function FeedbackForms({ session }: { session: number }) {
   const trimmed = message.trim();
   const canSend = category !== '' && trimmed.length > 0 && !sending;
 
+  // `sending` shows on the next render only, so a second tap in the same frame would post
+  // the report again and go back twice. The screen is keyed by session, so it starts clear.
+  const sendingRef = useRef(false);
   const send = async () => {
-    if (!canSend) return;
+    if (!canSend || sendingRef.current) return;
+    sendingRef.current = true;
     setSending(true);
     try {
       const request = api.feedback.post({ category, message: trimmed, ...deviceFields });
@@ -74,6 +78,7 @@ function FeedbackForms({ session }: { session: number }) {
     } catch {
       showToast({ message: t('feedback.error'), tone: 'error' });
     } finally {
+      sendingRef.current = false;
       if (queueSession() === session) setSending(false);
     }
   };
