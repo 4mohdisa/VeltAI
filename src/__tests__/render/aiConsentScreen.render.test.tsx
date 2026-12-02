@@ -118,6 +118,18 @@ test('Allow records the server consent, then the device flag, and goes back', as
   expect(router.back).toHaveBeenCalledTimes(1);
 });
 
+test('two presses of Allow in the same moment save once and go back once', async () => {
+  const tree = render();
+  const onPress = buttonWithTitle(tree, copy.accept)?.props.onPress as () => void;
+  await act(async () => {
+    onPress();
+    onPress();
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(setConsent).toHaveBeenCalledTimes(1);
+  expect(router.back).toHaveBeenCalledTimes(1);
+});
+
 test('a failed save shows ErrorState, keeps the device flag unset, and Try again saves and goes back', async () => {
   setConsent.mockRejectedValueOnce(new Error('offline'));
   const tree = render();

@@ -15599,3 +15599,6 @@
 - 2026-12-03 04:12 Bug 2 run now on the default already in notes (failed card with existing over-limit copy), instead of waiting for Isa's choice in the last report. Isa is away and the default was set earlier, so the loop is not blocked.
 - 2026-12-03 04:12 Chose bug 2 over Jev's ai-consent pick (Jev 68 percent ask): a confirmed bug in scan.ts has priority; ai-consent moves to 961. No question asked, per the no-ask rule.
 - 2026-12-03 04:12 Account Save double tap and duplicated account-switch reset stay parked; the shared hook still needs Isa's OK.
+- 2026-12-03 04:14 961: took the NEXT line in the notes (ai-consent accept side) over the handover's privacy.tsx, because the notes are newer (after round 960).
+- 2026-12-03 04:14 960 result recorded: bug 2 fixed (over-limit scan answer on the fallback path shows the failed card and a toast, saves nothing). It changed code, so it does not count toward the clean streak.
+- 2026-12-03 04:14 Kept the rule that a same-frame double tap that only repeats one request is not counted as a bug unless it writes twice.

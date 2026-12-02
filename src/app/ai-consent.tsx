@@ -67,7 +67,13 @@ export default function AiConsentScreen() {
     }, [status, origin]),
   );
 
+  // `saving` reaches the buttons only on the next render, so a second press in the same
+  // moment must not save again, nor go back a second time when both are answered.
+  const sending = useRef(false);
+
   const accept = async () => {
+    if (sending.current) return;
+    sending.current = true;
     const session = queueSession();
     setStatus('saving');
     try {
@@ -80,6 +86,8 @@ export default function AiConsentScreen() {
     } catch {
       setStatus(isInFront.current ? 'error' : 'idle');
       if (!isInFront.current) showToast({ message: t('aiConsent.screen.error'), tone: 'error' });
+    } finally {
+      sending.current = false;
     }
   };
 
