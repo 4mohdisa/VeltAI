@@ -103,17 +103,20 @@ function Goals({ session }: { session: number }) {
   const reconciled = Math.abs(macroKcal - goals.calories) <= 10;
 
   // --- field commit helpers (parse display → canonical, write to store) ------
-  const num = (v: string) => Math.max(0, Math.round(Number(v) || 0));
+  const num = (v: string) => Math.max(0, Math.round(Number(v)));
 
   // Draft-per-field: while a field is focused the raw string lives locally and
   // is parsed/committed only when editing ends — clearing a field no longer
   // snaps to '0', and the kJ round-trip can't rewrite digits under the caret.
+  // A decimal comma (es/fr keyboards) reads as a point; empty or non-numeric
+  // text commits nothing, so the field falls back to the stored value.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const draft = (key: string, storeValue: string, commit: (v: string) => void) => ({
     value: drafts[key] ?? storeValue,
     onChangeText: (v: string) => setDrafts((d) => ({ ...d, [key]: v })),
     onEndEditing: (e: { nativeEvent: { text: string } }) => {
-      if (queueSession() === session) commit(e.nativeEvent.text);
+      const text = e.nativeEvent.text.trim().replace(',', '.');
+      if (text !== '' && Number.isFinite(Number(text)) && queueSession() === session) commit(text);
       setDrafts(({ [key]: _committed, ...rest }) => rest); // re-sync to the (clamped) store value
     },
   });
@@ -123,7 +126,7 @@ function Goals({ session }: { session: number }) {
   const onMacroGrams = (key: MacroKey, v: string) => setCustomGoals({ [key]: num(v) });
 
   const onMacroPercent = (key: MacroKey, v: string) => {
-    const pct = Math.max(0, Math.min(100, Number(v) || 0));
+    const pct = Math.max(0, Math.min(100, Number(v)));
     const grams = Math.round((pct / 100) * goals.calories / KCAL_PER_G[key]);
     setCustomGoals({ [key]: grams });
   };
