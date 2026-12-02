@@ -12,6 +12,9 @@ import { saveScannedItem } from '@/lib/data/scan';
 import { isRecentUse, useFeatureUse } from '@/lib/feedback/featureUse';
 import type { EntryMethod } from '@/lib/mock/data';
 
+// Plain-node Jest project: declare the act environment so React does not warn.
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 jest.mock('@/lib/offline/queue', () => ({
   ...jest.requireActual('@/lib/offline/queue'),
   runOrQueue: jest.fn(async () => null),
