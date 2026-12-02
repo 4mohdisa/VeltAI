@@ -8,6 +8,7 @@ import { useToastStore } from '@/components/display/toastStore';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import en from '@/lib/i18n/locales/en.json';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, findAll, renderScreen } from './helpers';
@@ -156,6 +157,30 @@ test('error: a failed save keeps the old plan and shows the error toast', async 
   expect(useToastStore.getState().current?.message).toBe(en.goals.plan.saveFailed);
   expect(option(tree, en.goals.plan.goalOptions.lose).props.accessibilityState).toEqual({ selected: true });
   expect(option(tree, en.goals.plan.goalOptions.muscle).props.disabled).toBe(false);
+});
+
+test.each([200, 500])('a plan save answered %s after a switch to B shows B no toast and changes nothing', async (putStatus) => {
+  await setQueueAccount('user-a');
+  let answerPut: () => void = () => undefined;
+  const answered = mockFetch(putStatus);
+  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string, init?: Init) =>
+    init?.method === 'PUT' ? new Promise((resolve) => (answerPut = () => resolve(answered(url, init)))) : answered(url, init),
+  );
+  const tree = render();
+  await settle();
+  await settle();
+  await press(tree, en.goals.plan.goalOptions.muscle);
+  const before = { profile: useUserStore.getState().profile, serverGoals: useSettingsStore.getState().serverGoals };
+
+  await act(() => setQueueAccount('user-b'));
+  answerPut();
+  await settle();
+  await settle();
+
+  expect(putBodies).toHaveLength(1);
+  expect(useToastStore.getState().current).toBeNull();
+  expect({ profile: useUserStore.getState().profile, serverGoals: useSettingsStore.getState().serverGoals }).toEqual(before);
+  await setQueueAccount(null);
 });
 
 describe('a stored eat healthier goal', () => {

@@ -80,8 +80,7 @@ function Goals({ session }: { session: number }) {
   const changePlan = async (patch: Parameters<typeof savePlan>[0]) => {
     setSavingPlan(true);
     try {
-      await savePlan(patch);
-      showToast({ message: t('goals.plan.saved'), tone: 'success' });
+      if (await savePlan(patch)) showToast({ message: t('goals.plan.saved'), tone: 'success' });
     } catch {
       showToast({ message: t('goals.plan.saveFailed'), tone: 'error' });
     } finally {

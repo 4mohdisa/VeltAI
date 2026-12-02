@@ -149,12 +149,12 @@ describe('what was to follow a save on the wire', () => {
 test('a plan is not saved to the account that signed in while it was worked out', async () => {
   const answer = holdNext();
   const saving = savePlan({ goal: 'lose' });
-  const failed = expect(saving).rejects.toThrow('the account changed');
+  const skipped = expect(saving).resolves.toBe(false);
   await settle();
   await signOut();
   await setQueueAccount('user-b');
   await answer(async () => ({ ok: true, status: 200, json: async () => ({ data: { completed: true, age: 30 }, error: null }) }));
-  await failed;
+  await skipped;
   expect(fetchMock().mock.calls.filter(([, init]) => init.method === 'PUT')).toEqual([]);
 });
 

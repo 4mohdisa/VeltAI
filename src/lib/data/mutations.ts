@@ -741,32 +741,41 @@ export const applyFreeze = (offsetDays = 0) => {
  * Change the goal or activity level from Profile. Not optimistic: the targets
  * are recomputed with deriveGoals from the server's body metrics, saved with
  * PUT /api/goals, and the stores change only once that succeeds, so a failure
- * leaves the old plan in place and the caller shows the error.
+ * leaves the old plan in place and the caller shows the error. Resolves false,
+ * with no store change and no error, when the account changed while it ran:
+ * the result belongs to an account no longer here, so nothing is shown.
  */
-export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: ActivityLevel }): Promise<void> {
-  // Only the body metrics come from onboarding; the goal and activity level in
-  // the store are the stored plan, which a change to the other row must keep.
+export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: ActivityLevel }): Promise<boolean> {
   const startedIn = queueSession();
-  const { goal: _goal, activityLevel: _activityLevel, ...metrics } = bodyFromOnboarding(await api.onboarding.get());
-  if (queueSession() !== startedIn) throw new Error('the account changed');
-  const profile = { ...useUserStore.getState().profile, ...metrics };
-  if (patch.goal) profile.goal = goalTypeOf(patch.goal) ?? profile.goal;
-  if (patch.activityLevel) profile.activityLevel = patch.activityLevel;
-  const targets = deriveGoals(profile);
-  const saved = await api.goals.put({
-    calorie_target: targets.calories,
-    protein_target: targets.protein,
-    carb_target: targets.carbs,
-    fat_target: targets.fat,
-    fibre_target: targets.fibre,
-    weight_goal: goalForDerivation(profile.goal),
-    activity_level: profile.activityLevel,
-    source: 'onboarding',
-  });
-  if (queueSession() !== startedIn) return;
-  useUserStore.getState().setProfile({ goal: profile.goal, activityLevel: profile.activityLevel });
-  useSettingsStore.getState().setServerGoals(goalsFromApi(saved));
-  recordFeatureUse('goals');
+  const left = () => queueSession() !== startedIn;
+  try {
+    // Only the body metrics come from onboarding; the goal and activity level in
+    // the store are the stored plan, which a change to the other row must keep.
+    const { goal: _goal, activityLevel: _activityLevel, ...metrics } = bodyFromOnboarding(await api.onboarding.get());
+    if (left()) return false;
+    const profile = { ...useUserStore.getState().profile, ...metrics };
+    if (patch.goal) profile.goal = goalTypeOf(patch.goal) ?? profile.goal;
+    if (patch.activityLevel) profile.activityLevel = patch.activityLevel;
+    const targets = deriveGoals(profile);
+    const saved = await api.goals.put({
+      calorie_target: targets.calories,
+      protein_target: targets.protein,
+      carb_target: targets.carbs,
+      fat_target: targets.fat,
+      fibre_target: targets.fibre,
+      weight_goal: goalForDerivation(profile.goal),
+      activity_level: profile.activityLevel,
+      source: 'onboarding',
+    });
+    if (left()) return false;
+    useUserStore.getState().setProfile({ goal: profile.goal, activityLevel: profile.activityLevel });
+    useSettingsStore.getState().setServerGoals(goalsFromApi(saved));
+    recordFeatureUse('goals');
+    return true;
+  } catch (e) {
+    if (left()) return false;
+    throw e;
+  }
 }
 
 /**

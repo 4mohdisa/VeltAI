@@ -15289,3 +15289,12 @@
 - 2026-12-03 02:23 Chose the checkpoint because the api.ts change touches every request, and the report says only apiClient.test.ts ran.
 - 2026-12-03 02:23 Ask Lume and goals work parked this round so the checkpoint result is clean.
 - 2026-12-03 02:23 Kept the hunt cycle at round 891 onward, as the notes say. Clean hunt rounds stay at 0 of 10.
+- 2026-12-03 02:25 891: chose the goals save after switch as the hunt target. It is the open item named as the next target in round 890, and it can be fixed inside one code path.
+- 2026-12-03 02:25 891: skipped Ask Lume 402 and 403 because they need a new screen state, which is a wider change.
+- 2026-12-03 02:25 891: skipped the Strava or WHOOP page on switch because it needs a wider change across screens.
+- 2026-12-03 02:25 891: typed number and parser fixes stay parked until Isa approves the shared number parser.
+- 2026-12-03 02:25 891: this is a code read round. Clean rounds still count toward the 10 needed for the exit rule.
+- 2026-12-03 02:25 Rewrote the round 891 prompt to 5 numbered steps because the loop rejected 8 steps (the loop limit is 5; the brief's 8 is overridden here for safety).
+- 2026-12-03 02:25 Kept the hunt on the open goals bug, as the notes' NEXT list says, rather than the Ask Lume or typed-number items, since it is the named next target.
+- 2026-12-03 02:25 Ignored Jev's 'ask 10%' signal: the next step is clear from the notes, so no question for Isa is needed.
+- 2026-12-03 02:25 Fix must stay in the shared root (api.ts or goals data) with no new shared helper, per the standing decision on shared hooks.
