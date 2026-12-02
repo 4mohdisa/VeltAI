@@ -559,6 +559,17 @@ describe('lookupBarcodeResult', () => {
     await expect(lookupBarcodeResult('9300605000000')).resolves.toEqual({ status: 'failed' });
   });
 
+  // A 2xx of another shape is not a product: no nameless sheet, no stuck lookup.
+  test.each([
+    ['a plain {}', {}],
+    ['a list', []],
+    ['text', 'ok'],
+    ['a missing list that is not a list', { food_name: 'Greek Yoghurt', calories: 59, missing: 3 }],
+  ])('%s is a failed lookup, not a product', async (_label, body) => {
+    barcodeMock.mockResolvedValueOnce(body);
+    await expect(lookupBarcodeResult('9300605000000')).resolves.toEqual({ status: 'failed' });
+  });
+
   test('a match maps the product, and lookupBarcodeAsync still resolves null on failure', async () => {
     barcodeMock.mockResolvedValueOnce({ food_name: 'Greek Yoghurt', brand: 'Chobani', calories: 59, protein: 10, carbs: 4, fat: 0, fibre: 0, serving_size: 170 });
     const found = await lookupBarcodeResult('9300605000000');

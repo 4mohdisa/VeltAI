@@ -15476,3 +15476,8 @@
 - 2026-12-03 03:31 Kept the fix to test files only, since the production change already passed its own tests and tsc.
 - 2026-12-03 03:31 Left the out of order load fix parked: it needs a request counter in two lists, which is a larger change than one follow-up round.
 - 2026-12-03 03:31 Kept Row 31 open; the clean hunt rounds count stays at 0 of 10.
+- 2026-12-03 03:33 Round 932 sibling follow-up closed in 933: all five files pass with the foodLogs mock, and the warning is gone.
+- 2026-12-03 03:33 The new recipeLog.limits savedMeals.list warning is a second flag for the same task, so it is parked under the one-follow-up rule.
+- 2026-12-03 03:33 Round 934 is a hunt round on the next food screen, as planned in NOTES. It is not a closing-check round, so the no-two-closing-checks rule holds.
+- 2026-12-03 03:33 No simulator or Maestro flow this round: it is not row 23 or a soak row.
+- 2026-12-03 03:33 Jev signals are advisory: low risk and a clean last task, so keep the planned hunt round.

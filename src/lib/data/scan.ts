@@ -18,6 +18,7 @@ import { devWarn, isDevBuild } from '@/lib/env';
 import { newQueueKey } from '@/lib/offline/queue';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { isText, listOf, withFields } from './gymShapes';
 
 // In-flight scan chains. Starting a scan is deliberately fire-and-forget — the
 // capture screen navigates away immediately and the store row is filled in
@@ -378,6 +379,10 @@ export type BarcodeLookup =
 /** Barcode lookup — backend (Open Food Facts / USDA) first, mock DB fallback.
  *  `code` is required: callers must pass the actually-scanned barcode through
  *  (a silent default here once sent every lookup to one hardcoded product). */
+// A 2xx of another shape would open a nameless sheet, or throw in the mapping and leave
+// the lookup unanswered; it is a failed lookup instead, which offers Retry.
+const isBarcodeAnswer = withFields({ food_name: isText, missing: (v) => v == null || listOf(isText)(v) });
+
 export function lookupBarcodeResult(code: string): Promise<BarcodeLookup> {
   // A barcode lookup is a scan from the user's point of view, so it reports the
   // same lifecycle — otherwise "scan success rate" silently means "camera scan
@@ -389,9 +394,14 @@ export function lookupBarcodeResult(code: string): Promise<BarcodeLookup> {
     track('scan_failed', { entry: 'barcode', reason: 'not_found' });
     return { status: 'notFound' };
   };
+  const failed = (): BarcodeLookup => {
+    track('scan_failed', { entry: 'barcode', reason: 'lookup_error' });
+    return { status: 'failed' };
+  };
   return api.foodSearch.barcode(code).then(
     (r): BarcodeLookup => {
       if (!r) return notFound();
+      if (!isBarcodeAnswer(r)) return failed();
       track('scan_completed', { entry: 'barcode' });
       return { status: 'found', product: barcodeProductFromApi(r) };
     },
@@ -404,9 +414,7 @@ export function lookupBarcodeResult(code: string): Promise<BarcodeLookup> {
       // anything else as a failure, so the caller can say "we could not reach
       // the server" instead of "not found".
       if (!isDevBuild()) {
-        if (miss) return notFound();
-        track('scan_failed', { entry: 'barcode', reason: 'lookup_error' });
-        return { status: 'failed' };
+        return miss ? notFound() : failed();
       }
       await new Promise((r) => setTimeout(r, LOOKUP_MS));
       const product = await lookupBarcode(code);
