@@ -15769,3 +15769,7 @@
 - 2026-12-03 05:17 Round 1000 takes the support.tsx hunt from NEXT; it is one screen with up to 5 steps, which fits the loop limit.
 - 2026-12-03 05:17 FeatureRatingForm.tsx is queued as the next hunt, because feedback Round 999 flagged it and it is a separate component.
 - 2026-12-03 05:17 Round 999 was a bug, so the exit streak stays at 0 of 10.
+- 2026-12-03 05:18 Chose round 1001 from NEXT in the notes; it follows the bug hunt cycle (code read method) and has the highest chance of a real double-send bug.
+- 2026-12-03 05:18 Told Claude Code to use a local ref guard, not useSendOnce, because the shared hook still needs Isa's OK.
+- 2026-12-03 05:18 Recorded the round as an upcoming check; the outcome gets written at round 1002.
+- 2026-12-03 05:18 Kept the two-round rule: this task gets its normal round, with no extra closing checks.

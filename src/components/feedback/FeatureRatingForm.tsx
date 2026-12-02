@@ -1,7 +1,7 @@
 // Row 14a · Rate one feature from Help and feedback: pick it, thumbs up or down,
 // an optional note. A feature the throttle holds back shows why instead of
 // sending, and a sent rating counts as that feature's prompt.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -52,8 +52,13 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
 
   const canSend = prompts !== null && feature !== null && rating !== '' && !blocked && !sending;
 
+  // `sending` shows on the next render only, so a second tap in the same frame would post
+  // the rating again and show a second toast. Help and feedback is keyed by session, so
+  // the form starts clear in each one.
+  const sendingRef = useRef(false);
   const send = async () => {
-    if (!canSend) return;
+    if (!canSend || sendingRef.current) return;
+    sendingRef.current = true;
     const trimmed = note.trim();
     setSending(true);
     setFailed(false);
@@ -78,6 +83,7 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
     } catch {
       setFailed(true);
     } finally {
+      sendingRef.current = false;
       setSending(false);
     }
   };
