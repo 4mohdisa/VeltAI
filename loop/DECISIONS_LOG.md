@@ -15561,3 +15561,8 @@
 - 2026-12-03 03:58 Jev ranked run highest (71%). Agreed, because the flag is still open.
 - 2026-12-03 03:58 Method 2 (property tests) moves to round 953, as planned in the notes.
 - 2026-12-03 03:58 Round 952 counts as provisionally clean. It counts toward the 10-round exit only once round 952b confirms tsc and Jest are green.
+- 2026-12-03 03:59 952b: tsc 0 errors and full Jest 453 suites and 4,166 tests pass, so the 952 flag is cleared. 952 counts as clean: exit streak 1 of 10.
+- 2026-12-03 03:59 953 uses method 2 (property tests) as planned in the notes. The Notifications hunt from the last report is kept for a later method 1 round.
+- 2026-12-03 03:59 Property tests are test only. Known parser wrong behaviour is recorded, not pinned, because a parser change needs Isa's OK.
+- 2026-12-03 03:59 No new dependency: fast-check is used only if already installed, otherwise a seeded generator.
+- 2026-12-03 03:59 Simulator and Maestro stay off until row 23, per Isa's override 7.
