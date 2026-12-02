@@ -103,6 +103,9 @@ function Integrations({ session }: { session: number }) {
   const [failed, setFailed] = useState(false);
   // Each provider is busy on its own, so one's answer never ends another's spinner.
   const [busy, setBusy] = useState<Record<string, boolean>>({});
+  // `busy` shows on the next render only, so a second tap in the same frame would send
+  // again: a second sign-in page, sync or disconnect, and a second toast. Per provider.
+  const sending = useRef(new Set<string>());
   // The provider's page links the account that opened it, so it closes when that one leaves.
   const pageOpen = useRef(false);
 
@@ -144,12 +147,15 @@ function Integrations({ session }: { session: number }) {
 
   /** One action on a provider, then the list again. */
   const run = async <T,>(p: OAuthProvider, request: () => Promise<T>, onDone: (answer: T) => void, onFailed: (e: unknown) => void) => {
+    if (sending.current.has(p.key)) return;
+    sending.current.add(p.key);
     setBusy((was) => ({ ...was, [p.key]: true }));
     try {
       if (await storeInSession(request(), onDone)) await load();
     } catch (e) {
       onFailed(e);
     } finally {
+      sending.current.delete(p.key);
       if (queueSession() === session) setBusy((was) => ({ ...was, [p.key]: false }));
     }
   };

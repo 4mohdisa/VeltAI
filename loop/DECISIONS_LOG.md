@@ -15783,3 +15783,7 @@
 - 2026-12-03 05:22 1003: FeatureFeedbackChip got the sendingRef guard because a same-frame double thumb tap posted and toasted twice. The guard sits in the chip's rate function, so both thumbs are covered with one change. Clean hunt streak stays 0 of 10.
 - 2026-12-03 05:22 1004: chose the hooks.ts session-gap read. It is a cheap code reading hunt, it could show cross account data, and it needs no Isa decision.
 - 2026-12-03 05:22 Jev ranks next action run at 93%, so kept the run. Its risk score is 1.3 of 2, so kept this round to one small fix with a test.
+- 2026-12-03 05:23 Chose the send-once copies audit because it is the NOTES NEXT item for 1005 and the open Connect double tap bug depends on the same pattern.
+- 2026-12-03 05:23 Logged rounds 1003 and 1004 in the notes: 1003 was a bug fix (chip), 1004 was a clean hunt, so the exit streak is 1 of 10.
+- 2026-12-03 05:23 Kept the step list to five per the notes limit, though the brief allows eight.
+- 2026-12-03 05:23 Parked the misplaced test file move as a hygiene job for a later round, since it is not a bug.
