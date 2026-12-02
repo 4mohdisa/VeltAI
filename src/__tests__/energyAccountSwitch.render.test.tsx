@@ -77,9 +77,15 @@ beforeEach(async () => {
 });
 
 describe.each([
-  { name: 'useEnergyBalance', useRead: useBalanceRead, ofA: day(1500), ofB: day(900) },
-  { name: 'useEnergyWeek', useRead: useWeekRead, ofA: week(1500), ofB: week(900) },
-])('$name', ({ useRead, ofA, ofB }) => {
+  { name: 'useEnergyBalance', useRead: useBalanceRead, ofA: day(1500), ofA2: day(1200), ofB: day(900) },
+  { name: 'useEnergyWeek', useRead: useWeekRead, ofA: week(1500), ofA2: week(1200), ofB: week(900) },
+])('$name', ({ useRead, ofA, ofA2, ofB }) => {
+  // A late answer is the read's body, or a promise of its failure, which the held read adopts.
+  const lateAnswers = [
+    { outcome: 'success', late: () => ofA },
+    { outcome: 'failure', late: () => Promise.reject(new TypeError('Network request failed')) },
+  ];
+
   test("A's values go at the switch, and B's read is shown", async () => {
     mockRead.mockResolvedValueOnce(ofA);
     const hook = await mountHook<undefined, ReturnType<typeof useRead>>(useRead, undefined);
@@ -96,18 +102,37 @@ describe.each([
   });
 
   test.each([
-    { route: 'a direct switch', toB: directToB },
-    { route: 'a sign out, then B signing in', toB: signOutThenB },
-  ])("A's read answered after $route is not shown", async ({ toB }) => {
+    { route: 'a direct switch', toB: directToB, ...lateAnswers[0] },
+    { route: 'a direct switch', toB: directToB, ...lateAnswers[1] },
+    { route: 'a sign out, then B signing in', toB: signOutThenB, ...lateAnswers[0] },
+  ])("A's read ending in $outcome after $route is not shown", async ({ toB, late }) => {
     const answerA = hold();
     const hook = await mountHook<undefined, ReturnType<typeof useRead>>(useRead, undefined);
 
     const answerB = await toB();
-    await answerA(ofA);
+    await answerA(late());
     expect(hook.latest()).toEqual({ answer: null, loading: true });
 
     await answerB(ofB);
     expect(hook.latest()).toEqual({ answer: ofB, loading: false });
+    hook.unmount();
+  });
+
+  test.each(lateAnswers)("A's first read ending in $outcome after a switch to B and back changes nothing", async ({ late }) => {
+    const answerA = hold();
+    const hook = await mountHook<undefined, ReturnType<typeof useRead>>(useRead, undefined);
+
+    const answerB = hold();
+    await switchToB();
+    const answerAgain = hold();
+    await act(() => setQueueAccount('user-a'));
+
+    await answerA(late());
+    await answerB(ofB);
+    expect(hook.latest()).toEqual({ answer: null, loading: true });
+
+    await answerAgain(ofA2);
+    expect(hook.latest()).toEqual({ answer: ofA2, loading: false });
     hook.unmount();
   });
 });

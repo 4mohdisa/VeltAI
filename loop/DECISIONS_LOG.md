@@ -15838,3 +15838,7 @@
 - 2026-12-03 05:36 Chose the left() grep over energy.ts. Reason: Claude Code's last NEXT recommended it, Jev ranks it at 81%, and it covers the same late-success-after-switch bug class that just produced a real test. energy.ts stays next (round 1014).
 - 2026-12-03 05:36 Exit streak recorded as 1009 to 1012 clean (4 of 10 needed). The report's count of 1010 to 1012 is consistent with this.
 - 2026-12-03 05:36 Round 1013 counts as a new attempt, since the rejected prompt never ran.
+- 2026-12-03 05:38 Chose candidate 1 (energy.ts): NOTES NEXT and the handover both name it, and Jev ranks run at 89%, so no second look.
+- 2026-12-03 05:38 Round 1013 counts as clean: no bug found, one pinning test added (editFoodItemSessionSwitch), no source change.
+- 2026-12-03 05:38 Notes compressed to stay under 600 words. Blocked, parked and spotted items are kept, merged and shortened. Nothing was dropped that needs Isa.
+- 2026-12-03 05:38 The mutations.ts sync() starters move to NEXT after energy.ts and gymSchedule.ts, since both are on the handover list.
