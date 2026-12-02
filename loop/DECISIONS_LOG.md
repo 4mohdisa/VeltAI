@@ -15613,3 +15613,7 @@
 - 2026-12-03 04:17 Jev ranked the Goals hunt first at 91%. Kept the checkpoint as the pick for this round only. Reason: the checkpoint is mandated and changes no files. The Goals hunt is next (964), so it is deferred, not dropped.
 - 2026-12-03 04:17 962 Preferences late save fix is counted as a bug found and fixed, so it does not count toward the exit streak.
 - 2026-12-03 04:17 Checkpoint runs the full type check and full app Jest, which the loop note requires.
+- 2026-12-03 04:18 Chose the Goals method 1 hunt (Jev 91%) for round 964, as the notes planned. Jev's pick is not dropped.
+- 2026-12-03 04:18 Kept the shared double tap helper and shared hook out of scope: both need Isa's OK, so a local ref guard is used.
+- 2026-12-03 04:18 Left the failed save toast after a closed sheet unchanged: accurate, decided earlier.
+- 2026-12-03 04:18 Method 3 (streak properties) stays at 965. One method per round, no two closing checks in a row.

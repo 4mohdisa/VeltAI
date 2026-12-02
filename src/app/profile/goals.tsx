@@ -5,7 +5,7 @@
 // optional. A soft reconciliation hint shows when macros don't sum to calories —
 // never a hard block. All values are stored canonical (kcal + grams); the energy
 // unit only affects how calories are shown/entered.
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -77,13 +77,19 @@ function Goals({ session }: { session: number }) {
   // Goal and activity feed the recommended targets; savePlan recomputes and saves them.
   const profile = useUserProfile();
   const [savingPlan, setSavingPlan] = useState(false);
+  // `savingPlan` disables both rows only on the next render. A second change in the same
+  // moment would read the stored plan before the first lands and send its old value back.
+  const sendingPlan = useRef(false);
   const changePlan = async (patch: Parameters<typeof savePlan>[0]) => {
+    if (sendingPlan.current) return;
+    sendingPlan.current = true;
     setSavingPlan(true);
     try {
       if (await savePlan(patch)) showToast({ message: t('goals.plan.saved'), tone: 'success' });
     } catch {
       showToast({ message: t('goals.plan.saveFailed'), tone: 'error' });
     } finally {
+      sendingPlan.current = false;
       setSavingPlan(false);
     }
   };
