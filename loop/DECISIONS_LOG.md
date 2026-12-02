@@ -15650,3 +15650,7 @@
 - 2026-12-03 04:41 Shared date helpers stay out of scope: shared helpers need Isa's OK, so the round records a proposal only.
 - 2026-12-03 04:41 Round 973 does not count toward the exit streak: it is a review round, not a clean hunt round.
 - 2026-12-03 04:41 Jev's 18% ask signal is advisory and ignored: the brief forbids questions, so the loop parks the shared helper decision instead.
+- 2026-12-03 04:43 Round 974 runs method 1 on the Integrations screen, as the 973 NEXT line says. Jev's top ranking agrees.
+- 2026-12-03 04:43 Method 2 (random Maestro) waits for row 23, so the rotation goes method 1, then method 3 (property tests).
+- 2026-12-03 04:43 Fixes stay inside one file. Anything needing a shared hook or helper goes to Isa, as the rulings say.
+- 2026-12-03 04:43 973 shared date helper proposal stays on Blocked on Isa. No change made in 973 beyond the schedule.ts reuse of the instant.

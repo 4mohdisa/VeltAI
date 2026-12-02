@@ -6,7 +6,7 @@
 // connected, so the eyebrow says "Nothing connected" and each provider row
 // shows its own not-connected status (blurb and Connect button), under a
 // LoadFailedNotice with Retry so the failure is not mistaken for the truth.
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { PixelRatio, View } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { useTranslation } from 'react-i18next';
@@ -100,6 +100,15 @@ function Integrations({ session }: { session: number }) {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  // The provider's page links the account that opened it, so it closes when that one leaves.
+  const pageOpen = useRef(false);
+
+  useEffect(
+    () => () => {
+      if (pageOpen.current) WebBrowser.dismissAuthSession();
+    },
+    [],
+  );
 
   const load = useCallback(
     () =>
@@ -152,7 +161,12 @@ function Integrations({ session }: { session: number }) {
         // once hardcoded on both sides to a scheme app.json did NOT register, so
         // a callback that escaped the auth session had nowhere to return to.
         // APP_SCHEME reads app.json, so a rename cannot re-open that gap.
-        return WebBrowser.openAuthSessionAsync(url, `${APP_SCHEME}://integrations/${p.key}/success`);
+        pageOpen.current = true;
+        try {
+          return await WebBrowser.openAuthSessionAsync(url, `${APP_SCHEME}://integrations/${p.key}/success`);
+        } finally {
+          pageOpen.current = false;
+        }
       },
       (result) => {
         if (result.type === 'success') track('integration_connected', { provider: p.key });

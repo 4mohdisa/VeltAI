@@ -31,7 +31,7 @@ jest.mock('@/lib/api', () => ({
   },
 }));
 
-jest.mock('expo-web-browser', () => ({ openAuthSessionAsync: jest.fn() }));
+jest.mock('expo-web-browser', () => ({ openAuthSessionAsync: jest.fn(), dismissAuthSession: jest.fn() }));
 jest.mock('@/lib/analytics', () => ({ ...jest.requireActual('@/lib/analytics'), track: jest.fn() }));
 jest.mock('@/lib/storage/secureStore', () => ({
   ...jest.requireActual('@/lib/storage/secureStore'),
@@ -52,6 +52,7 @@ const CONNECT = copy.connect.replace('{{name}}', 'Strava');
 const CONNECTED = [{ provider: 'strava', connected: true, last_sync_at: null }];
 const NONE: typeof CONNECTED = [];
 const browser = jest.mocked(WebBrowser.openAuthSessionAsync);
+const closePage = jest.mocked(WebBrowser.dismissAuthSession);
 
 type Tree = ReturnType<typeof renderScreen>;
 
@@ -136,6 +137,7 @@ beforeEach(async () => {
   mockSync.mockReset();
   mockDisconnect.mockReset();
   browser.mockReset();
+  closePage.mockReset();
   jest.mocked(track).mockClear();
   useToastStore.setState({ current: null });
   await setQueueAccount('user-a');
@@ -208,15 +210,17 @@ describe.each(LEAVING)('%s', (_label, leave) => {
     });
   });
 
-  test('before the browser is done: no event, and no extra read', async () => {
+  test('before the browser is done: the page closes, with no event and no extra read', async () => {
     mockList.mockResolvedValue(NONE);
     mockConnect.mockResolvedValue({ url: 'https://strava.test/a' });
     const tree = await render();
     const page = hold(browser as unknown as jest.Mock);
     await press(tree, CONNECT);
     expect(browser).toHaveBeenCalledTimes(1);
+    expect(closePage).not.toHaveBeenCalled();
     const listOfB = hold(mockList);
     await settleAfter(leave);
+    expect(closePage).toHaveBeenCalledTimes(1);
     await settleAfter(() => page.answer({ type: 'success' }));
     expect(track).not.toHaveBeenCalled();
     expect(mockList).toHaveBeenCalledTimes(2);
@@ -324,5 +328,7 @@ describe('in the same account', () => {
     expect(track).toHaveBeenCalledTimes(events);
     expect(mockList).toHaveBeenCalledTimes(2);
     expectB(tree);
+    await settleAfter(() => setQueueAccount('user-b'));
+    expect(closePage).not.toHaveBeenCalled();
   });
 });
