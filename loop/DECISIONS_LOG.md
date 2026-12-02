@@ -15375,3 +15375,11 @@
 - 2026-12-03 02:50 Chose ParameterForm comma fix as round 908: a user-reachable typed-number bug, fix stays local, no shared parser needed.
 - 2026-12-03 02:50 Shared parser stays parked until Isa approves it, so 1,234 is not touched this round.
 - 2026-12-03 02:50 Jev recommended the same run action; kept the choice, which matches the notes plan.
+- 2026-12-03 02:51 Round 909 is the hunt round set in the notes; the previous round was a fix, not a closing check, so no streak rule is broken.
+- 2026-12-03 02:51 Picked label-scan because its fibre handling was edited last session and its other numeric fields may share the same comma and minus problems.
+- 2026-12-03 02:51 Full checkpoint deferred: the 908 change was verified by its two test files, and the next full gate fits round 910 or the checkpoint after it.
+- 2026-12-03 02:51 Onboarding kg/lb comma fix kept for a later round to keep this round to one screen.
+- 2026-12-03 02:51 Jev suggested running a hunt round, which matches the notes, so no override was needed.
+- 2026-12-03 02:52 The round 909 hunt prompt was rejected for having 7 numbered steps, so this round runs the rewritten checkpoint with 4 steps and changes no files.
+- 2026-12-03 02:52 The Go race checkpoint moves to round 911 so this round covers only the type check and the app Jest suite, as the loop note asked.
+- 2026-12-03 02:52 The hunt streak is not changed: round 909 never ran, so it counts as neither a clean round nor a bug.
