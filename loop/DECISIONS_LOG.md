@@ -15274,3 +15274,10 @@
 - 2026-12-03 02:19 Ask Lume 402 and 403, act warnings and typed-number bugs stay parked: they need new state or Isa's parser ruling.
 - 2026-12-03 02:19 Shared number parser and account switch hook stay on Blocked on Isa; not touched.
 - 2026-12-03 02:19 Jev signals treated as advisory only. Kept run over ask because the loop never asks Isa.
+- 2026-12-03 02:20 Round 888 flag (tsc or tests not run) closed by running tsc once in this round, as its one allowed follow-up.
+- 2026-12-03 02:20 Picked the api.ts account check over the sheet and comment items: it is a possible data-under-wrong-account bug, and the round 888 report named it as NEXT.
+- 2026-12-03 02:20 Round 888 counted as a clean hunt (bug not confirmed, no file change), so clean hunt rounds are 1 of 10.
+- 2026-12-03 02:20 Literal comment in meals.tsx and the sheet closing mid-log are parked as polish, not hunt rounds.
+- 2026-12-03 02:21 Kept the prompt to 5 numbered steps because the loop rejected the last prompt for having 6, even though the brief allows 8.
+- 2026-12-03 02:21 Chose the api.ts hunt because it is the open item at round 889 in the notes and it is a possible data leak across accounts.
+- 2026-12-03 02:21 Left the My Meals sheet and toast findings unfixed: the report found no confirmed bug and the toast is minor.

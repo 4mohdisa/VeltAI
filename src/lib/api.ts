@@ -247,6 +247,10 @@ async function request<T>(method: string, path: string, body?: unknown, extraHea
 async function requestInner<T>(method: string, path: string, body?: unknown, extraHeaders?: Record<string, string>): Promise<{ data: T; status: number }> {
   const sender = tokenAccount;
   const token = tokenProvider ? await withTokenDeadline(tokenProvider()) : null;
+  // A token that came after its account left is not that account's: the request is not
+  // sent, and the error is transient, so the queue keeps a write for its own account as
+  // it does for any switch (queue.ts). One that started with no account yet goes, as at launch.
+  if (sender !== null && tokenAccount !== sender) throw new Error('the account changed');
   // Retry ONLY idempotent GETs (network failure/timeout or 5xx), with backoff.
   // A write is never retried here: without server-side dedup a replayed POST is
   // a duplicate row. Writes that must survive a flaky network go through the

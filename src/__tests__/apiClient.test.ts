@@ -1,6 +1,6 @@
 // API client — envelope unwrapping, error propagation, the 401 hook, and auth
 // header attachment. fetch is mocked; no network.
-import { api, ApiError, setAuthTokenProvider, setUnauthorizedHandler } from '@/lib/api';
+import { api, ApiError, setAuthTokenProvider, setTokenAccount, setUnauthorizedHandler } from '@/lib/api';
 
 function mockFetch(impl: (url: string, init?: RequestInit) => { ok: boolean; status: number; json: () => Promise<unknown> }) {
   const fn = jest.fn((url: string, init?: RequestInit) => Promise.resolve(impl(url, init)));
@@ -14,6 +14,7 @@ afterEach(() => {
   // Reset the module-global auth seam so tests don't leak into each other.
   setAuthTokenProvider(() => Promise.resolve(null));
   setUnauthorizedHandler(() => {});
+  setTokenAccount(null);
   jest.restoreAllMocks();
 });
 
@@ -69,6 +70,22 @@ describe('api client 401 handling', () => {
     mockFetch(() => ({ ok: false, status: 401, json: async () => ({ data: null, error: 'unauthorized' }) }));
     await expect(api.goals.get()).rejects.toBeInstanceOf(ApiError);
     expect(onUnauth).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('api client account switch during the token wait', () => {
+  test("a write started for A is not sent once B has signed in while A's token was awaited", async () => {
+    const fetchFn = mockFetch(() => ok({ consented: true }));
+    let giveToken: (token: string) => void = () => undefined;
+    setAuthTokenProvider(() => new Promise((resolve) => (giveToken = resolve)));
+    setTokenAccount('user-a');
+
+    const sending = api.ai.setConsent();
+    setTokenAccount('user-b');
+    giveToken('token-b');
+
+    await expect(sending).rejects.toThrow('the account changed');
+    expect(fetchFn).not.toHaveBeenCalled();
   });
 });
 
