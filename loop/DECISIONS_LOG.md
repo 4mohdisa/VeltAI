@@ -15579,3 +15579,11 @@
 - 2026-12-03 04:03 Round 955 changed code (entryLimits NaN guard), so it does not count toward the exit streak; streak stays at 3 of 10.
 - 2026-12-03 04:03 Parked the silent notification device write failure: it needs a Keychain case and is rare, so it stays on the spotted list.
 - 2026-12-03 04:03 Jev ranked run at 97%; kept run and the same candidate order.
+- 2026-12-03 04:05 957 is method 3 as planned in the notes order (956 method 1 done, 958 method 2 next). Jev ranks run highest; the ai-consent accept side is queued for 959 instead.
+- 2026-12-03 04:05 The 956 export account-change fix changed code, so it does not count as a clean hunt round. Clean count stays at 3 of 10.
+- 2026-12-03 04:05 The ai-consent double tap in the same frame follows the rule that sending the same request twice is not a bug; it is parked, not fixed.
+- 2026-12-03 04:05 Open bug 2 is closed by 956: the export account change is fixed and tested with 5 render tests.
+- 2026-12-03 04:05 957 prompt rewritten to 5 numbered steps because the loop rejected 7 steps (loop limit is 5; the brief's 8 is not used for now).
+- 2026-12-03 04:05 Method 3 kept for 957 (Jev ranks run highest; no reason to change).
+- 2026-12-03 04:05 ai-consent accept side stays queued for 959; the consent review and privacy export fix from 956 are already recorded.
+- 2026-12-03 04:05 A test only change counts as a clean hunt round; any source change does not.
