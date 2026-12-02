@@ -15883,3 +15883,8 @@
 - 2026-12-03 05:50 Jev suggested ask or stop. Not followed: the stop rule needs every row BUILT or EXACT, and rows 9 and 23 are still PARTIAL. Ask is never used. Run chosen.
 - 2026-12-03 05:50 Row 23 is the next PARTIAL row. Maestro is treated as missing until the 'which maestro' check says otherwise; flows are written now and run later.
 - 2026-12-03 05:50 Hunt stops for now because row 31 is BUILT. Scan pipeline hunt is parked as a later candidate.
+- 2026-12-03 05:53 Chose the one allowed follow-up for the flagged Row 23 step 1 report: the leftovers are small, in-repo and a guard gap, so closing them now is cheap.
+- 2026-12-03 05:53 Maestro install is an owner step (Blocked on Isa). Row 23 steps 2 to 4 (simulator and Maestro runs) are parked until it is installed; the flows stay written and guarded.
+- 2026-12-03 05:53 Jev suggested ask (78%). Isa asked for no questions, so ask is not used. Stop is not warranted: no gate is red and no production service is touched.
+- 2026-12-03 05:53 Jev said the last task was probably not clean (19%). Accepted: the follow-up is the way to close it; if it is flagged again, the leftovers go to Parked.
+- 2026-12-03 05:53 Row 27 soak flow selector fixed in this round rather than waiting for Row 27, because the guard should cover every flow file.

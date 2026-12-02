@@ -18,7 +18,7 @@ appId: fit.lume.app
     commands:
       - tapOn: "Sign in"
       - tapOn: "Continue with email.*"
-      - tapOn: "you@example.com"
+      - tapOn: "Email"
       - inputText: ${E2E_EMAIL}
       - tapOn: "Send code"
       - extendedWaitUntil:
