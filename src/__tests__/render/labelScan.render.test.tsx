@@ -247,7 +247,7 @@ describe('a save still being sent', () => {
     jest.mocked(router.replace).mockClear();
     await act(async () => (findAll(tree, (p) => p.title === 'Save to food log')[0].props.onPress as () => void)());
     expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
-    return end;
+    return { tree, end };
   }
 
   beforeEach(async () => {
@@ -257,7 +257,7 @@ describe('a save still being sent', () => {
   afterEach(() => act(() => setQueueAccount(null)));
 
   test('saved after a sign out shows no toast and does not leave', async () => {
-    const end = await heldSave();
+    const { end } = await heldSave();
     await act(() => setQueueAccount(null));
     end.saved();
     await settle();
@@ -266,15 +266,32 @@ describe('a save still being sent', () => {
   });
 
   test('failed after a switch of account shows no failed toast', async () => {
-    const end = await heldSave();
+    const { end } = await heldSave();
     await act(() => setQueueAccount('user-b'));
     end.failed();
     await settle();
     expect(useToastStore.getState().current).toBeNull();
   });
 
+  test('saved after a switch of account frees Save, and two presses in one tap save once', async () => {
+    const { tree, end } = await heldSave();
+    await act(() => setQueueAccount('user-b'));
+    end.saved();
+    await settle();
+    const save = () => findAll(tree, (p) => p.title === 'Save to food log')[0].props;
+    expect(save().loading).toBe(false);
+
+    mockSaveFoodLog.mockResolvedValueOnce({ id: 'row-2' });
+    await act(async () => {
+      (save().onPress as () => void)();
+      (save().onPress as () => void)();
+    });
+    await settle();
+    expect(mockSaveFoodLog).toHaveBeenCalledTimes(2);
+  });
+
   test('saved in the same account shows the saved toast and goes to Food once', async () => {
-    const end = await heldSave();
+    const { end } = await heldSave();
     end.saved();
     await settle();
     expect(useToastStore.getState().current).toMatchObject({ tone: 'success' });

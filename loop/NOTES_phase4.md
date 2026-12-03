@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1219, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1220, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Repo: /Users/mohammedisa/Development/projects-app/LumeAI. Read .git/HEAD before each round.
 Rules: English only (es and fr untouched), never action ask, never prettier --write, never jest -u. One follow-up per flagged task, then park. Every prompt ends with DONE, CHECKED, BLOCKED, NEXT. Say built, not verified. Every prompt names branch loop/phase4 and forbids git.
 
 ## Checkpoint
-1219 checkpoint requested (full tsc and full Jest, no file changes). Round 1215 green (tsc 0, Jest 533 suites, 4696 tests). Next checkpoint 1225.
-Go last run at round 1206.
+1219 green: tsc 0, Jest 533 suites, 4696 tests, 10 snapshots. No file changes.
+Next checkpoint 1225. Go last run at round 1206.
 
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10 (last bug 1217). Gate, pin, render, closing-check, sweep, no-change and checkpoint rounds do not count.
@@ -14,8 +14,8 @@ Clean rounds since last bug: 0 of 10 (last bug 1217). Gate, pin, render, closing
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- Now (1219): checkpoint (tsc and full Jest, no changes). Jev ranked label scan first; kept checkpoint because files changed in 1207 to 1218 and no full run since 1206.
-- Then: label scan busy state after a late reply (1220), gym log toast and freeze toast session check, then bug hunt by reading code, then a property test on one pure logic helper.
+- Now (1220): label scan busy state after a late reply.
+- Then: gym log toast and freeze toast session check (index.tsx, gym/freeze.tsx), then bug hunt by reading code, then a property test on one pure logic helper.
 - Closed: gym log toast and freeze toast (1211, synchronous, safe). 403 ai-consent report (1215, not a code bug). Quick add busy state (1218).
 - Bugs fixed: 1187, 1189, 1193, 1197, 1207, 1208, 1209, 1217.
 - Skip (Blocked): custom goals save, Food tab gram check, Nutrition day, typed numbers.
@@ -57,6 +57,6 @@ Row 23 simulator runs (Maestro). Stepper-wrap render property test. Nested RN-sc
 ## Decisions
 Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 9). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). Notification save: only last pending save decides undo. Quiet hours steppers wrap.
 Stale data and busy state: check queueSession() === session before any toast or navigation after a write (1207, 1208, 1209). Release busy state and the double tap ref on the same early return (1217 New Recipe, 1218 quick-add). Double tap guard: ref checked at handler start, set with setSaving, cleared on failed save. Same-tap double press test: call the handler twice inside one act.
-Rounds 1211, 1213, 1215 changed nothing for the bug count. Round 1212 rejected by the loop, no change. Round 1216 rejected twice; 1217 rewritten. Round 1219: checkpoint chosen over Jev's label scan pick (files changed since 1206 need a full gate run first; label scan is round 1220).
+Rounds 1211, 1213, 1215 changed nothing for the bug count. Round 1212 rejected by the loop. Round 1216 rejected twice; 1217 rewritten. Round 1219: checkpoint chosen over Jev's label scan pick. Round 1220: label scan chosen, as Jev ranked it and the loop queue set it.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Prove each fix by restoring old lines from a /tmp copy, then cmp. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.

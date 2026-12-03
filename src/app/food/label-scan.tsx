@@ -189,8 +189,13 @@ export default function LabelScanScreen() {
     }
     sending.current = true;
     setSubmitting(true);
-    // A reply that comes after a sign out or a switch of account belongs to no one on screen.
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen,
+    // so it only frees Save for whoever is signed in now.
     const session = queueSession();
+    const release = () => {
+      sending.current = false;
+      setSubmitting(false);
+    };
     let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
     let row: { id: string } | null;
     try {
@@ -219,13 +224,11 @@ export default function LabelScanScreen() {
       // Stay on the review screen. This used to navigate away regardless, so a
       // failed save discarded every per-serving macro the user had just typed
       // in by hand, with no retry — the error toast was the only trace.
-      if (queueSession() !== session) return;
+      if (queueSession() !== session) return release();
       showToast({ message: t('labelScan.saveFailed'), tone: 'error' });
-      sending.current = false;
-      setSubmitting(false);
-      return;
+      return release();
     }
-    if (queueSession() !== session) return;
+    if (queueSession() !== session) return release();
     showToast(row ? { message: t('labelScan.saved'), tone: 'success' } : queuedToast);
     router.replace('/(tabs)/food');
   };
