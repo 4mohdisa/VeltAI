@@ -1310,3 +1310,7 @@ No code changed for this decision.
 ## Scan review gram figures show one decimal in the app language (Row 31, round 1151, 2026-12-04)
 
 - The weight slider, top and side view figures and their labels, the usual-portion line and the typical hint on `ScanReviewCard.tsx` now use `formatDecimal(grams, 1)`, so a figure of 1,000 g or more gets a thousands separator and fr shows a decimal comma. One decimal was the brief for this round. Weights snap to 5 g, so whole figures now read "200.0 g"; Isa should confirm that over whole grams. The gram values in `scanCards.strings.render.test.tsx` changed to match (en 200.0, es and fr 200,0). Pinned by `ScanReviewCardGrams.render.test.tsx`.
+
+## Scan review multipliers already stay in the slider range: no change (Row 31, round 1152, 2026-12-04)
+
+- The ½×, 1× and 2× buttons in `ScanReviewCard.tsx` already pass through `snap(value, min, max)` with the slider's own `rangeFor` bounds, so no result can leave the range (12.5 g estimate: range 4–31 g, results 5, 15 and 25 g; none out of range for any estimate from 0.5 g to 3,000 g). The round 1151 NEXT item was wrong, so no code or test was added.

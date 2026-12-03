@@ -16464,3 +16464,8 @@
 - 2026-12-04 02:10 1151: rewrote the rejected 1150 prompt to 5 numbered steps. The loop validator limits prompts to 5 steps even though the brief allows 8.
 - 2026-12-04 02:10 1151: kept the ScanReviewCard gram formatting task from the queue. Jev advisory only, not used as an order.
 - 2026-12-04 02:10 1151: the new test is a render test with two weights, to prove formatting for both large and small values.
+- 2026-12-04 02:13 1152: chose the scan card range fix from the last report's NEXT. It is a real out of range bug under 20 g, with a test that proves it. The notification read and slot encoding check stay queued behind it.
+- 2026-12-04 02:13 1152: kept the whole gram formatting decision with Isa on Blocked. No change to one decimal in this round.
+- 2026-12-04 02:13 1152 prompt rewritten after the loop rejected it for missing the loop/phase4 branch rule. The same task is kept. The rejected prompt is not counted as a failed attempt.
+- 2026-12-04 02:13 Kept the scan clamp as pick 1: it is a real out of range bug, and Jev ranks it at 90%.
+- 2026-12-04 02:13 Did not revert the 1151 one decimal grams change. The question stays on Blocked for Isa.
