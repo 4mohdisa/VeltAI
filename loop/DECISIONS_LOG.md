@@ -16147,3 +16147,6 @@
 - 2026-12-04 00:27 Round 1077 picks food/detail draft() rounding over the new-template create-path test. Reason: a 12.5 g serving saving as 13 g is a real data bug, and the Jev pick was already queued in the notes.
 - 2026-12-04 00:27 Rounding rule chosen for the fix: grams keep the typed precision, kcal stays whole. Recorded in the prompt so Claude Code logs it in decisions.
 - 2026-12-04 00:27 Prompt kept to 5 numbered steps and one screen, per the loop limit.
+- 2026-12-04 00:28 Chose the checkpoint over the create-path test: the grams change touched a widely used screen and the last report asked for a full run. The clean streak resets to 0 because round 1077 was a fix round.
+- 2026-12-04 00:28 Jev suggested run, which matches. Its ask and stop options were not used: ask is forbidden and nothing here is dangerous.
+- 2026-12-04 00:28 The full suite and verify run stay in one round, so the next task can be picked from a known green state.
