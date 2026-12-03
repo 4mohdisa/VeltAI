@@ -16503,3 +16503,8 @@
 - 2026-12-04 02:23 Counted round 1160 as one clean read (no bug found) toward the Row 31 exit rule. This round is a gate round and does not count.
 - 2026-12-04 02:23 Jev ask signal ignored: the brief forbids asking Isa, so the run action stands.
 - 2026-12-04 02:23 Prompt kept at 5 numbered steps to match the loop limit (Blocked on Isa item 11).
+- 2026-12-04 02:24 1161: Quick add closing check green (14 of 14 suites, 62 of 62 tests, no files changed). This used the one follow-up for that task.
+- 2026-12-04 02:24 1162: Quick add slot-from-link test parked as a new test, not a closing check. Quick add follow-up is closed.
+- 2026-12-04 02:24 1162: follow queue to barcode-scan.tsx bug read (chosen over the report's NEXT suggestion, because the Quick add follow-up is used up).
+- 2026-12-04 02:24 Jev ask signal ignored: the brief forbids action ask.
+- 2026-12-04 02:24 Prompt kept to 5 numbered steps (loop limit).
