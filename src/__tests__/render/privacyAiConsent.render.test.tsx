@@ -157,7 +157,7 @@ test('a withdraw the server has but the device did not save says the change was 
   expect(aiSwitch(tree).props.value).toBe(true);
 
   await toggle(tree, false);
-  expect(useToastStore.getState().current).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+  expect(useToastStore.getState().current).toMatchObject({ message: en.settings.privacyDetails.aiTurnOffNotSaved, tone: 'error' });
   expect(aiSwitch(tree).props.value).toBe(false);
   expect(allText(tree)).not.toContain(givenText);
 });

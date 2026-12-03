@@ -86,7 +86,7 @@ export default function PrivacyScreen() {
       showToast({ message: t('settings.privacyDetails.aiTurnedOff'), tone: 'success' });
     } catch (e) {
       const isNotSaved = e instanceof WithdrawalNotSavedError;
-      showToast({ message: t(isNotSaved ? 'preferences.food.saveFailed' : 'settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
+      showToast({ message: t(isNotSaved ? 'settings.privacyDetails.aiTurnOffNotSaved' : 'settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
       // Off for this run when the server withdrew and only the device record was not saved.
       const isStillGiven = await readAiConsent();
       if (queueAccount() === account) setAiConsent(isStillGiven);

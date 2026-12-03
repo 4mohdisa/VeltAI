@@ -95,6 +95,7 @@
       "aiTurningOff": "Turning off…",
       "aiTurnedOff": "AI processing turned off. Scans and insights are disabled until you turn it back on.",
       "aiTurnOffFailed": "Couldn't reach the server to withdraw consent — try again.",
+    "aiTurnOffNotSaved": "Couldn't save that change. Try again.",
       "exportSubject": "Lume data export",
       "aiAllow": "Allow AI processing",
       "aiConsentedOn": "Given {{date}}",

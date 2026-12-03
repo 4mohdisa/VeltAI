@@ -16579,3 +16579,6 @@
 - 2026-12-04 02:49 Quiet hours shape check (store.ts:207) stays parked. The handover and the queue disagree, and the handover records it as parked, so it is not picked now.
 - 2026-12-04 02:49 Full checkpoint stays at round 1191 as planned (tsc plus whole Jest suite).
 - 2026-12-04 02:49 Ask signal from Jev ignored: the brief forbids ask actions.
+- 2026-12-04 02:51 1183: accepted Claude Code's key name notifications.saveFailed instead of settings.notifications.saveFailed, because settings.notifications is already the section title string and cannot also be a parent key. Added to ENGLISH_ONLY. No need to wait for Isa.
+- 2026-12-04 02:51 1184: chose the saveFailed reuse audit as the next task, since it is a small, safe fix that follows the 1183 finding, and the full checkpoint stays at 1191 as planned.
+- 2026-12-04 02:51 Jev's ask signal ignored: the brief forbids action ask.

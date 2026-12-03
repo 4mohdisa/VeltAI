@@ -206,6 +206,8 @@ const ENGLISH_ONLY = new Set([
   'gym.freeze.confirm_one',
   // The notification settings save error (src/components/domain/NotificationSettingsList.tsx).
   'notifications.saveFailed',
+  // The AI consent withdrawal the device did not save (src/app/profile/privacy.tsx).
+  'settings.privacyDetails.aiTurnOffNotSaved',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();
