@@ -1,36 +1,33 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1086 to 1103
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1104 to 1121
 
 STATUS
-Row 31 is still PARTIAL. No PHASE4_ROWS.md row was built this session, and nothing is in progress. Last full run (round 1098): tsc 0 errors, Jest 504 of 505 suites. The one failure, phase14Regression.test.ts, was fixed in round 1099. The full suite has not been run since rounds 1100 and 1103, but the targeted files pass.
+Row 31 is still in soak. No PHASE4_ROWS.md row was newly built this session, and nothing is in progress. Last full gate (round 1121), all green: tsc 0 errors; Jest 508 of 508 suites, 4604 of 4604 tests, 10 snapshots; Go -race 49 packages ok; TestPG 101 run, 0 skipped. The only Go skips are the two paid live AI tests.
 
-FIXES THIS SESSION (each has a render test that fails without it)
-- onboarding/measurements.tsx: age, feet and inches now use a screen-local wholeNumber helper (ASCII digits, safe integer). Unreadable feet or inches give no height draft. Blank feet or inches still count as 0. Tests: ageBounds, heightBounds, heightUnreadableInches, measurements.
-- profile/goals.tsx: calories, macro grams, macro percent and fibre use wholeNumber; bad input saves nothing. Out-of-band calories show the onboarding.targets.caloriesRange message through FieldShell and keep the typed text. num was deleted. Tests: goalsCaloriesBounds, goalsCalorieFloor, macroGramsBounds, macroPercentBounds, goalsFibreBounds.
-- onboarding/targets.tsx: the calorie draft uses wholeNumber, and bad input resets the box. Test: onboardingTargetsCalories. phase14Regression.test.ts was updated to match.
-- src/lib/config/support.ts: SUPPORT_EMAIL, used by profile/support.tsx and supportStrings. Test: supportEmail.
+FIXES THIS SESSION (each has a test that fails without it)
+- src/components/gym/PlannedValuesForm.tsx: cardio minutes take whole ASCII digits only. Test: plannedValuesForm.render.test.tsx.
+- src/components/gym/ParameterForm.tsx: toParams sends only a plain decimal inside the field's min and max, because a 400 lost the queued workout. Test: parameterForm.params.render.test.tsx.
+- src/components/gym/ExercisePicker.tsx and src/lib/data/gymSchedule.ts: a failed library load now offers Retry (useExercises returns refetch). Test: exercisePicker.failed.render.test.tsx.
+- src/app/gym/session.tsx: Finish is blocked when a required cardio field is missing. New en key gymSession.durationRequired, added to the English-only list in localeParity.test.ts. Test: gymSessionDurationRequired.render.test.tsx.
+- src/app/profile/support.tsx: feedback text is no longer cleared when Mail opens; stale "FAQ link" comment removed; house formatting restored. Test: supportMailDoubleTap.render.test.tsx.
+- __mocks__/react-native-reanimated.js: adds useReducedMotion returning false.
+- New streak property tests: src/__tests__/streakProperties.test.ts (Adelaide) and streakProperties.newYork.test.ts, sharing src/__tests__/helpers/streakDstProperties.ts.
 
-DECISIONS (in DECISIONS.md, at the end of the file)
-- Goals and onboarding number fields take whole numbers only. No new maximum was added.
-- Goals calories above 10,000 are now refused, not lowered.
-- Switching back to cm after an unreadable ft/in height keeps the last good cm height.
-- An existing assertion was changed: fibre "12,6" no longer saves 13.
-- wholeNumber stays screen-local, copied in three screens. A shared helper needs Isa's OK.
+DECISIONS
+- Refused input saves nothing rather than being clamped or rounded, matching the Goals rule.
+- New strings go in en only. Changed assertions are recorded in DECISIONS.md, including the exercise picker Retry entry.
+- A mailto link never reports whether the email was sent, so support feedback is never cleared.
 
 WAITING ON ISA
-- phase14Regression.test.ts:154 is now redundant with line 155; deleting it needs her OK.
-- No maximum exists for macro grams or fibre.
-- The Goals range message always says kcal, even for kJ users; a fix needs a new string.
-- Goals refuses decimal or junk input with no message.
-- web/lib/site.ts keeps its own copy of the support address.
+- Project Prettier config (logged in OWNER_CHECKS_phase4.md). Without one, prettier --check fails on 66 src/app files and is not a gate.
+- es and fr text for gymSession.durationRequired and the 29 feedback strings.
+- Row 14a parked items: the "Ask me" switch and "don't ask again".
+- Earlier items carried over: phase14Regression line 154, a shared wholeNumber helper, and the kcal-only Goals range message.
 
 GOTCHAS
-- Render tests live in src/__tests__/render/, not next to the screens.
-- Source-text tests such as phase14Regression break silently when code is reworded. Grep src/__tests__ for the file name before changing a screen.
-- router.push is not cleared in measurements.render.test.tsx; clear it before checking navigation.
-- productName.test.ts fails on any partial "lumo" text, comments included.
-- Read the branch from .git/HEAD; never run git.
-- Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin.
-- Jest: always --ci, never -u. Wrap runs in perl alarm.
+- Jest runs one time zone per file (set in the docblock); changing TZ mid-test has no effect.
+- Many render tests still use a now-unneeded Skeleton stand-in.
+- Do not run prettier --write: it applies defaults that clash with the house style.
+- Read the branch from .git/HEAD; never run git. Node 22 is at ~/.nvm/versions/node/v22.23.5/bin. Jest: --ci only, wrapped in perl alarm. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
 
 NEXT
-Run the full Jest suite to confirm everything is green after rounds 1100 and 1103.
+Make the cardio fields with step 1 (duration, cadence, steps per minute, split) accept whole numbers only in ParameterForm.tsx. Also not fixed: a Help screen rating counts as that day's prompt and holds the chip back for 24 hours.
