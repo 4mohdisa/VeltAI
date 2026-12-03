@@ -16525,3 +16525,5 @@
 - 2026-12-04 02:31 Full Jest run left for checkpoint 1177 (per the loop schedule). Last full green run was 1149; the three changes since are covered by targeted tests.
 - 2026-12-04 02:31 Quiet hours wrap stays parked: no reproduced bug yet, and it may need product wording from Isa.
 - 2026-12-04 02:31 Notes trimmed to under 600 words. Closed items older than round 1160 removed, and repeated Blocked items merged.
+- 2026-12-04 02:32 1168: chose the one allowed follow-up for the flagged report (Jest not run). Targeted Jest now, full Jest stays at checkpoint 1177, because the brief limits closing checks to one follow-up.
+- 2026-12-04 02:32 1168: this round is gate only, so it does not count toward the Row 31 exit rule (still 0 of 10).
