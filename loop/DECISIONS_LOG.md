@@ -16319,3 +16319,7 @@
 - 2026-12-04 01:23 Round 1118 prompt was rejected by the loop for having 8 steps (limit 5); rewritten to 5 steps and the same task.
 - 2026-12-04 01:23 Kept support.tsx bug read as round 1118, as already queued in the notes, because the ParameterForm whole-number rule is still blocked on Isa.
 - 2026-12-04 01:23 Did not run the full suite this round; the last full checkpoint (1117) was green, so this round only runs tsc and targeted Jest.
+- 2026-12-04 01:25 Jev says ask 83%. Kept run: the brief forbids ask, and Isa said park it and carry on. Jev cannot see that rule. The change is small (formatting revert, comment removal, one test), so the risk score of 1.4 is not a reason to stop.
+- 2026-12-04 01:25 Reverted the Prettier formatting on support.tsx rather than keeping it, because no project config exists and the change breaks house style. The fix that stays in the file is the typed-text fix.
+- 2026-12-04 01:25 Parked the project Prettier config as an owner decision in OWNER_CHECKS_phase4.md. It is not a gate.
+- 2026-12-04 01:25 Round 1118 counts as a clean round for Row 31 (no bug found, targeted gates green), so the unbroken count is 2 of 10. A full checkpoint is still due.

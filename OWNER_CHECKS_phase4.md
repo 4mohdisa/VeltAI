@@ -216,6 +216,7 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 - [ ] A per-muscle drill-down on the Muscles screen once per-muscle data exists.
 - [ ] Post launch UI item (Fix 24): drop the onboarding training-days step, which nothing reads; needs your ruling.
 - [ ] Post launch UI item (Fix 25): remove the Profile rows repeated in Privacy and Subscription and keep one feedback path; needs your ruling.
+- [ ] Decide on a project Prettier config that matches the house style (single quotes, wider lines), then format the repo once. Until then prettier --check fails on 66 src/app files and is not a gate.
 
 ## Maestro install
 

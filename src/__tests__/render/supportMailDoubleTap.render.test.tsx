@@ -68,3 +68,14 @@ test('"Send feedback" opens mail once for two taps in the same frame', async () 
 
   await mail.answer();
 });
+
+test('"Send feedback" keeps the typed text once Mail opens, so a cancelled email loses nothing', async () => {
+  const tree = renderSupport();
+  const field = () => findAll(tree, (p) => p.label === en.support.sendFeedback && typeof p.onChangeText === 'function')[0];
+  act(() => (field().props.onChangeText as (text: string) => void)('Love the app'));
+  const mail = holdMail();
+  act(() => (buttonWithTitle(tree, en.support.sendFeedback)!.props.onPress as () => void)());
+
+  await mail.answer();
+  expect(field().props.value).toBe('Love the app');
+});
