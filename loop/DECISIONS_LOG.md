@@ -15929,3 +15929,6 @@
 - 2026-12-03 11:26 Kept Row 31 at PARTIAL in the notes, not BUILT, because the handover and the 1028 notes disagree on the exit round. Isa must confirm.
 - 2026-12-03 11:26 Kept every owner step in OWNER_CHECKS_phase4.md and did not mark any of them done.
 - 2026-12-03 11:26 Did not run another round, because Jev's risk score is high and no safe task remains that Isa has not already been asked about.
+- 2026-12-03 12:03 Chose run over stop: the Row 31 exit count is unresolved (handover says 10th clean round needs Isa to accept round 1020; notes say the rule was met at 1021), and one verify round is cheap and settles it. Concrete reason Jev cannot see: the open conflict and two tests added after the 1021 gate.
+- 2026-12-03 12:03 No live AI calls and no Maestro install in this round; both need Isa or the row 23 step.
+- 2026-12-03 12:03 Row 23 and row 32 stay as they are; no status changes from this round.

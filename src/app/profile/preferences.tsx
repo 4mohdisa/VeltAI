@@ -48,11 +48,10 @@ function Preferences() {
   const system = systemOf(units);
 
   const food = useFoodPreferences();
-  const [editing, setEditing] = useState<FoodField | null>(null);
+  // A fresh object per opened sheet, so a save closes only the sheet it was made in.
+  const [editing, setEditing] = useState<{ field: FoodField } | null>(null);
   const [draft, setDraft] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
-  // Counts the sheets opened, so a save closes only the sheet it was made in.
-  const opened = useRef(0);
   const canEdit = !food.isLoading && !food.error;
 
   const labelOf = (field: FoodField, value: string) =>
@@ -63,9 +62,8 @@ function Preferences() {
     return values.length ? values.map((v) => labelOf(field, v)).join(', ') : t('preferences.food.notSet');
   };
   const open = (field: FoodField) => {
-    opened.current += 1;
     setDraft(field === 'dietary' ? food.data.dietary : food.data.cuisines);
-    setEditing(field);
+    setEditing({ field });
   };
   // `saving` shows on the next render only, so a second tap in the same frame would send
   // the save again and show a second toast. The screen is keyed by session, so a save
@@ -74,15 +72,15 @@ function Preferences() {
   const save = async () => {
     if (sending.current) return;
     sending.current = true;
-    const sheet = opened.current;
+    const sheet = editing;
     setSaving(true);
     try {
       const isSaved = await saveFoodPreferences(
-        editing === 'dietary' ? { dietary: draft as DietaryRequirement[] } : { cuisines: draft as CuisineType[] },
+        sheet?.field === 'dietary' ? { dietary: draft as DietaryRequirement[] } : { cuisines: draft as CuisineType[] },
       );
       if (!isSaved) return;
       showToast({ message: t('preferences.food.saved'), tone: 'success' });
-      if (opened.current === sheet) setEditing(null);
+      setEditing((current) => (current === sheet ? null : current));
     } catch {
       showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
     } finally {
@@ -91,7 +89,7 @@ function Preferences() {
     }
   };
   const options =
-    editing === 'dietary'
+    editing?.field === 'dietary'
       ? DIETARY.map((value) => ({ label: labelOf('dietary', value), value }))
       : CUISINE_OPTIONS.map((o) => ({ label: labelOf('cuisines', o.value), value: o.value }));
 
@@ -138,19 +136,19 @@ function Preferences() {
       <BottomSheet
         visible={editing !== null}
         onClose={() => setEditing(null)}
-        title={editing ? t(`preferences.food.${editing}`) : undefined}
+        title={editing ? t(`preferences.food.${editing.field}`) : undefined}
       >
         <View style={{ gap: space.lg }}>
           <MultiSelectField
             options={options}
             selected={draft}
-            onChange={(next) => setDraft(editing === 'dietary' ? nextDietary(draft, next) : next)}
+            onChange={(next) => setDraft(editing?.field === 'dietary' ? nextDietary(draft, next) : next)}
           />
           <Button
             title={t('common.save')}
             onPress={() => void save()}
             loading={saving}
-            disabled={editing === 'cuisines' && draft.length === 0}
+            disabled={editing?.field === 'cuisines' && draft.length === 0}
           />
         </View>
       </BottomSheet>

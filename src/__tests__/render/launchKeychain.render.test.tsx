@@ -5,13 +5,13 @@
 import type { PropsWithChildren, ReactElement } from 'react';
 import type { ReactTestRenderer } from 'react-test-renderer';
 
-const TOKEN = '__clerk_client_jwt';
+const CLERK_JWT = '__clerk_client_jwt';
 const ANSWERS = 'lume.onboarding';
 const FLAG = 'lume.hasCompletedOnboarding';
 const QUEUE = 'lume.offline.queue';
 const FEEDBACK = 'lume.feedbackPrompt';
 const STORED: Record<string, string> = {
-  [TOKEN]: 'client-token',
+  [CLERK_JWT]: 'client-token',
   [ANSWERS]: JSON.stringify({ state: { goal: 'lose', age: 30, last_step: '/onboarding/measurements', completed: false }, version: 0 }),
   [QUEUE]: JSON.stringify([{ id: 'w1', idempotencyKey: 'k1', account: 'user_1', path: '/api/food/logs', body: { name: 'Oats' }, createdAt: 1 }]),
   [FEEDBACK]: JSON.stringify({ sessionCount: 3, enabled: true, lastPromptAt: null, lastPromptByFeature: {}, dontAskAgain: [] }),
@@ -172,7 +172,7 @@ afterEach(() => {
 
 describe('the session token', () => {
   test('read in time opens the tabs, with no second routing', async () => {
-    mockSlow.set(TOKEN, 999);
+    mockSlow.set(CLERK_JWT, 999);
     await launch();
     await wait(998);
     expect(destination()).toBeUndefined();
@@ -183,7 +183,7 @@ describe('the session token', () => {
   });
 
   test('read too slowly starts signed out at one second, and the late answer restores the session', async () => {
-    mockSlow.set(TOKEN, 5_000);
+    mockSlow.set(CLERK_JWT, 5_000);
     await launch();
     await wait(999);
     expect(destination()).toBeUndefined();
@@ -191,23 +191,23 @@ describe('the session token', () => {
     expect(destination()).toMatch(/^\/onboarding/);
     await wait(3_999);
     expect(mockServer.sent).toEqual([]);
-    expect(writesTo([TOKEN])).toEqual([]);
+    expect(writesTo([CLERK_JWT])).toEqual([]);
     await wait(1);
     expect(mockServer.sent).toEqual(['client-token']);
     expect(mockReplace.mock.calls).toEqual([['/']]);
     expect(destination()).toBe('/(tabs)');
-    expect(mockKeychain.get(TOKEN)).toBe('client-token');
+    expect(mockKeychain.get(CLERK_JWT)).toBe('client-token');
   });
 
   test('that cannot be read starts signed out and is restored once the Keychain answers', async () => {
-    mockLocked.add(TOKEN);
+    mockLocked.add(CLERK_JWT);
     await launch();
     await wait(1_000);
     expect(destination()).toMatch(/^\/onboarding/);
     await wait(9_000);
     expect(mockServer.sent).toEqual([]);
-    expect(writesTo([TOKEN])).toEqual([]);
-    expect(mockKeychain.get(TOKEN)).toBe('client-token');
+    expect(writesTo([CLERK_JWT])).toEqual([]);
+    expect(mockKeychain.get(CLERK_JWT)).toBe('client-token');
     mockLocked.clear();
     await wait(10_000);
     expect(mockServer.sent).toEqual(['client-token']);
@@ -216,8 +216,8 @@ describe('the session token', () => {
   });
 
   test('found late to be missing leaves the launch signed out, and Clerk is not asked', async () => {
-    mockKeychain.delete(TOKEN);
-    mockSlow.set(TOKEN, 5_000);
+    mockKeychain.delete(CLERK_JWT);
+    mockSlow.set(CLERK_JWT, 5_000);
     await launch();
     mockSlow.clear(); // any read after the first answers at once
     await wait(6_000);
@@ -228,7 +228,7 @@ describe('the session token', () => {
 
   test('found late whose session is over leaves the launch signed out', async () => {
     mockServer.hasSession = false;
-    mockSlow.set(TOKEN, 5_000);
+    mockSlow.set(CLERK_JWT, 5_000);
     await launch();
     await wait(6_000);
     expect(mockServer.sent).toEqual(['client-token']);
@@ -239,7 +239,7 @@ describe('the session token', () => {
 
   test('found late does not replace a sign in made while the server was asked', async () => {
     mockServer.signInDuringAnswer = true;
-    mockSlow.set(TOKEN, 5_000);
+    mockSlow.set(CLERK_JWT, 5_000);
     await launch();
     await wait(6_000);
     expect(mockServer.sent).toEqual(['client-token']);
