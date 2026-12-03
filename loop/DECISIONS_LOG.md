@@ -16378,3 +16378,7 @@
 - 2026-12-04 01:39 Chose candidate 1 because the notes queue lists it as round 1129 and the latest report recommends it. Candidate 2 is blocked twice on Isa and is not retried.
 - 2026-12-04 01:39 Step 2 lets the existing DECISIONS.md be the deciding source: if the 24 hour hold is documented as intended, the round documents it and closes without a code change.
 - 2026-12-04 01:39 Jev signal (risk 1.2, advisory) noted. No stop reason. Task is small and reversible.
+- 2026-12-04 01:42 Chose the full checkpoint because round 1130 changed a shared feedback component and DECISIONS.md, and only related tests ran.
+- 2026-12-04 01:42 Accepted the 1130 fix (Help rating no longer sets the day-wide chip hold): intended by the throttle rules, recorded in DECISIONS.md, pinned by a render test.
+- 2026-12-04 01:42 Moved the 'chip blocks other-feature Help ratings for a day' case to Blocked on Isa as a product decision, since it is deliberately pinned by a test.
+- 2026-12-04 01:42 Jev ranked ask 45%, run 39%, stop 16%. Run chosen: a checkpoint is low risk and the exit rule needs it. Not asking Isa.
