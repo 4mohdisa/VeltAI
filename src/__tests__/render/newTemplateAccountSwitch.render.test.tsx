@@ -2,10 +2,11 @@
 // (src/app/gym/new-template.tsx) belongs to the account it was typed under. When another
 // account signs in directly, the form starts afresh and its Save sends nothing of the last
 // account's. Same api and router mocks as newTemplate.render.test.tsx; the real queue
-// tells of the account.
+// tells of the account. Round 1046: a save that fails after the switch shows B no error.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NewTemplateScreen from '@/app/gym/new-template';
+import { useToastStore } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
 import { queueAccount, setQueueAccount } from '@/lib/offline/queue';
 import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
@@ -42,7 +43,17 @@ const settle = () =>
     await new Promise((r) => setImmediate(r));
   });
 
-test("A's typed workout goes when B signs in, and B's Save sends nothing of it", async () => {
+type Tree = ReturnType<typeof renderScreen>;
+const nameField = (tree: Tree) =>
+  findAll(tree, (p) => p.label === en.food.nameField && typeof p.onChangeText === 'function')[0];
+// Not awaited: a held save would never let the press settle.
+const pressSave = (tree: Tree) =>
+  act(async () => {
+    (buttonWithTitle(tree, en.gymNewTemplate.save)!.props.onPress as () => void)();
+  });
+
+// A opens their workout and types a new name over it.
+async function typedByA(): Promise<Tree> {
   await setQueueAccount('user-a');
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -50,15 +61,33 @@ test("A's typed workout goes when B signs in, and B's Save sends nothing of it",
     </SafeAreaProvider>,
   );
   await settle();
-  const nameField = () => findAll(tree, (p) => p.label === en.food.nameField && typeof p.onChangeText === 'function')[0];
-  act(() => (nameField().props.onChangeText as (text: string) => void)("A's plan"));
+  act(() => (nameField(tree).props.onChangeText as (text: string) => void)("A's plan"));
+  return tree;
+}
+
+test("A's typed workout goes when B signs in, and B's Save sends nothing of it", async () => {
+  const tree = await typedByA();
 
   await act(() => setQueueAccount('user-b'));
   await settle();
   expect(queueAccount()).toBe('user-b');
-  expect(nameField().props.value).not.toBe("A's plan");
+  expect(nameField(tree).props.value).not.toBe("A's plan");
 
-  await act(async () => (buttonWithTitle(tree, en.gymNewTemplate.save)!.props.onPress as () => void)());
+  await pressSave(tree);
   await settle();
   expect(mockUpdateTemplate).not.toHaveBeenCalled();
+});
+
+test("A's save failing after B signs in shows B no error", async () => {
+  let fail: (e: Error) => void = () => undefined;
+  mockUpdateTemplate.mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
+  useToastStore.getState().dismiss();
+  const tree = await typedByA();
+  await pressSave(tree);
+  expect(mockUpdateTemplate).toHaveBeenCalledTimes(1);
+
+  await act(() => setQueueAccount('user-b'));
+  await act(async () => fail(new Error('Network request failed')));
+  await settle();
+  expect(useToastStore.getState().current?.message).not.toBe(en.gymNewTemplate.saveFailed);
 });

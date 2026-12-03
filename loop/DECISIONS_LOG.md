@@ -16002,3 +16002,7 @@
 - 2026-12-03 12:42 Chose the schedule toast leak over the keyed-test audit: it is a concrete product bug already queued for this round. The audit moves to the round 1046 checkpoint.
 - 2026-12-03 12:42 Round 1044 counted as clean for row 31 (harness only, no screen bug). Exit rule still needs 10 clean rounds in a row.
 - 2026-12-03 12:42 Kept all Blocked on Isa items unchanged; none needed a decision this round.
+- 2026-12-03 12:43 Chose the new-template.tsx leak fix: the report confirmed it is the same bug as schedule.tsx, the fix pattern already exists, and it is small and testable.
+- 2026-12-03 12:43 Checkpoint and keyed-screen mock audit move to round 1047, since the report's own checkpoint plan covers them after this fix.
+- 2026-12-03 12:43 Kept Blocked on Isa items unchanged. Did not retry them.
+- 2026-12-03 12:43 Handover summary did not list PHASE4_ROWS.md statuses; left them as recorded in the notes. Row 31 stays PARTIAL until the exit rule is met.

@@ -44,13 +44,13 @@ function summarize(ex: ExerciseLibraryItem, p: PlannedValues, t: TFunction): str
 }
 
 // What is typed belongs to the session it was typed in: a new one starts afresh, and the
-// last one's prefill read is dropped with its form.
+// last one's prefill read is dropped with its form, and a save that fails after it says nothing.
 export default function NewTemplateScreen() {
   const session = useSyncExternalStore(subscribe, queueSession);
-  return <NewTemplate key={session} />;
+  return <NewTemplate key={session} session={session} />;
 }
 
-function NewTemplate() {
+function NewTemplate({ session }: { session: number }) {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const editing = typeof id === 'string' && id.length > 0;
@@ -139,6 +139,7 @@ function NewTemplate() {
       showToast({ message: editing ? t('gymNewTemplate.updated') : t('gymSession.saved'), tone: 'success' });
       router.back();
     } catch {
+      if (queueSession() !== session) return;
       showToast({ message: t('gymNewTemplate.saveFailed'), tone: 'error' });
       setSaving(false);
     }
