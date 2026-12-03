@@ -31,7 +31,7 @@ import { STORAGE_KEYS } from '@/lib/storage/secureStore';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { saveFoodLog, slotFromParam } from '@/lib/data';
 import { api, ApiError, type ScanLabelResult } from '@/lib/api';
-import { selectedFoodDate } from '@/lib/data/foodStore';
+import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { formatDecimal, servingToCanonical } from '@/lib/units';
@@ -163,6 +163,8 @@ export default function LabelScanScreen() {
     // A typed "1 cup" or "2 tbsp" is stored in ml at Australian sizes, not as
     // 1 g; grams stay grams.
     const serving = servingToCanonical(qty * size, servingUnit);
+    // Opened by a link, no tab is under this screen to move the day on at midnight.
+    useFoodStore.getState().followToday();
     const body = {
       date: selectedFoodDate(),
       meal_type: mealType,
