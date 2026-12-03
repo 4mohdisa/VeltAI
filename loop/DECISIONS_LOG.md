@@ -15925,3 +15925,7 @@
 - 2026-12-03 10:50 Kept Row 31 as BUILT per the 1028 notes, but flagged the PARTIAL versus BUILT conflict in the notes so Isa can confirm the exit rule (10 clean rounds: 1010 to 1020 counted as clean).
 - 2026-12-03 10:50 Did not run any git command and did not change code. The loop script already commits and pushes at stop.
 - 2026-12-03 10:50 Left the Gemini scan model shutdown (1 Dec 2026) and key rotation as Isa's first step, since it needs a live key and a dashboard action.
+- 2026-12-03 11:26 Stopped the loop at round 1029, because the goal is reported met and the only open items need Isa's decision or dashboard access.
+- 2026-12-03 11:26 Kept Row 31 at PARTIAL in the notes, not BUILT, because the handover and the 1028 notes disagree on the exit round. Isa must confirm.
+- 2026-12-03 11:26 Kept every owner step in OWNER_CHECKS_phase4.md and did not mark any of them done.
+- 2026-12-03 11:26 Did not run another round, because Jev's risk score is high and no safe task remains that Isa has not already been asked about.
