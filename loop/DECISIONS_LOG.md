@@ -16335,3 +16335,11 @@
 - 2026-12-04 01:28 Round 1121 counts as one clean read (no bug, targeted tests green). The unbroken count restarts from it only if the checkpoint is green.
 - 2026-12-04 01:28 Cardio whole-number ParameterForm fix stays off the queue: it needs Isa's OK on a shared helper, so it is not retried.
 - 2026-12-04 01:28 Chose the checkpoint over a screen read because the last full run (1117) is older than the rounds since, and the handover shows one suite was red at round 1098.
+- 2026-12-04 01:30 Round 1122 full checkpoint is green (tsc 0, Jest 508/508 suites, 4604/4604 tests, Go race 49 ok, TestPG 101 run 0 skipped). Unbroken clean count moves to 2 of 10.
+- 2026-12-04 01:30 Jev ranked the SavedMealsList and RecipesList duplicate review first (82%). I switched to it. Reason: it is next in the loop queue after the checkpoint, and the clean code rules require no duplicated logic.
+- 2026-12-04 01:30 Did not take the report's NEXT (cardio whole-number fix in ParameterForm.tsx). Notes say it needs Isa's OK on the shared helper, and it was not retried.
+- 2026-12-04 01:30 The duplicate fix may not create a new shared component or helper. Anything that needs one is parked, because shared helpers need Isa's OK.
+- 2026-12-04 01:30 Jev risk score 1.3 is not a stop reason: work stays inside the soak rules and no hosted service is touched.
+- 2026-12-04 01:30 Kept the checkpoint as the pick: the loop note marks round 1123 as a checkpoint and the rejected prompt must be reissued as one task. Jev ranked the duplicate review first at 87%, but it does not fit this round; it moves to 1124. Jev cannot see the checkpoint rule, so this is the concrete reason to keep the pick.
+- 2026-12-04 01:30 Reissued the prompt as one task (checks only, no file changes) because the last prompt named more than one screen or component.
+- 2026-12-04 01:30 Row 31 count: if this checkpoint is clean the count moves to 3 of 10. A failure resets the count.
