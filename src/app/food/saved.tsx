@@ -76,7 +76,7 @@ export default function SavedFoodsScreen() {
 
   // Editing / un-saving happens in the one shared detail sheet.
   const openDish = (f: SavedFood) => {
-    openFoodDetail({ mode: 'saved', item: toEditable(f) });
+    openFoodDetail({ mode: 'saved', item: toEditable(f), ...(targetSlot ? { slot: targetSlot } : {}) });
     router.push('/food/detail');
   };
 

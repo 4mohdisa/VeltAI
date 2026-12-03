@@ -310,7 +310,7 @@ export default function FoodDetailScreen() {
         servings={basis ? presetsFor(item.quantityG) : undefined}
         per100={basis ?? undefined}
         macros
-        meal={slotForNow()}
+        meal={subject.slot ?? slotForNow()}
         onClose={close}
         onDone={(draft, slot) => {
           logMeal(slot ?? slotForNow(), draft, 'manual');

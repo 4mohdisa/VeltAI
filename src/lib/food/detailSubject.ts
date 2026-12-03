@@ -48,7 +48,7 @@ export type DetailSubject =
       slot?: MealSlot;
     }
   | { mode: 'barcode'; code: string; slot?: MealSlot; product?: BarcodeProduct }
-  | { mode: 'saved'; item: DetailItem }
+  | { mode: 'saved'; item: DetailItem; slot?: MealSlot }
   | { mode: 'logged'; item: DetailItem; slot?: MealSlot }
   | { mode: 'review'; item: DetailItem };
 

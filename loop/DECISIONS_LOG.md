@@ -16401,3 +16401,17 @@
 - 2026-12-04 01:52 Row 31 exit count reset: round 1135 found a real bug (custom targets seeded from a generic profile, and Reset used the local calculation). Clean rounds count is 0 of 10 until the checkpoint is green.
 - 2026-12-04 01:52 Did not use the 'reset to AI' copy question: it needs Isa's product decision, so it stays parked.
 - 2026-12-04 01:52 Expected counts were inconsistent in the notes (511/4611 and 508/4604 plus a new file). The prompt asks for the actual counts and the difference, not a fixed number.
+- 2026-12-04 01:53 Round 1136 checkpoint was green and found no bug, so it counts as clean round 1 of 10 for the Row 31 exit rule.
+- 2026-12-04 01:53 Cardio whole-number fields in ParameterForm.tsx came back as the blocker a second time (handover NEXT and 1136 report). Recorded under Blocked on Isa, not retried. Picked the food detail sheet instead, which does not depend on it.
+- 2026-12-04 01:53 Chose the food detail sheet because it has save, serving and meal switch paths like the bugs fixed in 1126 to 1135, and it has not been read yet.
+- 2026-12-04 01:53 Kept the loop's no-ask rule. Jev's 22% ask signal not taken: the brief forbids questions.
+- 2026-12-04 01:53 Jev risk 1.1 read as advisory. Kept the prompt to one screen and one fix, which is a smaller task.
+- 2026-12-04 01:53 Re-issued round 1137 as one branch-safe prompt: the rejected prompt lacked the loop/phase4 only rule, and this one states it first and says never run git.
+- 2026-12-04 01:53 Chose food detail first (queue item 1137, and the latest report recommends it) over the notification list and scan card, which are queued later.
+- 2026-12-04 01:53 Kept the prompt to one screen and one new test file, as the time box and the one screen rule require.
+- 2026-12-04 01:53 Shared helper changes are routed to BLOCKED, not made, because Isa has not approved them.
+- 2026-12-04 01:53 Did not retry the cardio and other Blocked on Isa items, per the notes.
+- 2026-12-04 01:53 Re-issued the rejected 1138 prompt as 1139 with 5 numbered steps, because the loop rejects more than 5 steps even though the brief allows 8.
+- 2026-12-04 01:53 Branch rule stated first in the prompt, as the 1137 rejection required.
+- 2026-12-04 01:53 Kept the Food detail read as the next task, as queued in 1138.
+- 2026-12-04 01:53 Jev risk 1.1 is advisory. Kept a small single-bug task instead of a larger one.
