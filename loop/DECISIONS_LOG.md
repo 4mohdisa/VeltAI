@@ -16343,3 +16343,6 @@
 - 2026-12-04 01:30 Kept the checkpoint as the pick: the loop note marks round 1123 as a checkpoint and the rejected prompt must be reissued as one task. Jev ranked the duplicate review first at 87%, but it does not fit this round; it moves to 1124. Jev cannot see the checkpoint rule, so this is the concrete reason to keep the pick.
 - 2026-12-04 01:30 Reissued the prompt as one task (checks only, no file changes) because the last prompt named more than one screen or component.
 - 2026-12-04 01:30 Row 31 count: if this checkpoint is clean the count moves to 3 of 10. A failure resets the count.
+- 2026-12-04 01:31 Round 1124 runs the queued duplicate review as read-only, because the shared list hook and units helper need Isa's OK.
+- 2026-12-04 01:31 Round 1123 full checkpoint was clean, so the Row 31 count moves to 3 of 10.
+- 2026-12-04 01:31 No Jev signal was given for this round, so the queue order stands.

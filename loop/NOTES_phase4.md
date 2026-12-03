@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 1123, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1124, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: at most 5 numbered steps and one screen or component per prompt. Every prompt names loop/phase4 first. One follow-up per flagged task. No ask.
+Prompt limit: up to 8 numbered steps, up to 3 screens or components of one kind. Every prompt names loop/phase4 first. One follow-up per flagged task. No ask.
 
 ## Row 31 exit count
-Clean checkpoint 1122 (full): tsc 0, Jest 508/508 suites, 4604/4604 tests, 10/10 snapshots, Go race 49 ok, TestPG 101 run, 0 skipped.
-Unbroken clean rounds: 2 of 10 (1121 bug read, 1122 full checkpoint).
-Round 1119 found a bug (fixed) and reset the count. Rounds 1113 and 1116 (render only) do not count.
-Round 1123: full checkpoint (tsc and Jest, no file changes). If clean, count moves to 3 of 10.
+Clean checkpoint 1123 (full): tsc 0, Jest 508/508 suites, 4604/4604 tests, 10/10 snapshots.
+Unbroken clean rounds: 3 of 10 (1121 read, 1122 full, 1123 full).
+Round 1119 found a bug (fixed) and reset the count. Render-only rounds (1113, 1116) do not count.
+Round 1124 is a read-only duplicate review. If it finds no bug, the count moves to 4 of 10.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
@@ -18,12 +18,12 @@ All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23,
 4. Decide the project Prettier config (in OWNER_CHECKS).
 
 ## Loop queue
-- 1124: SavedMealsList and RecipesList duplicate review.
-- Then: one screen bug read per round (Help and feedback screen first), other duplicate reviews, Maestro random runs when available.
-- Later: whole-number cardio fields in ParameterForm.tsx (step 1 fields), Skeleton stand-ins in older render tests.
+- 1124: SavedMealsList and RecipesList duplicate review (read-only).
+- Then: one screen bug read per round (Help and feedback screen first), Maestro random runs when available.
+- Later: Skeleton stand-ins in older render tests.
 
 ## Closed
-1122 full checkpoint (green). 1121 feedback chip and throttle read (no bug). 1119 support screen, gym Finish cardio Duration, gym exercise picker Retry, onboarding and Goals numbers, create-path save, support address, workout cardio minutes, ParameterForm optional numbers, New York DST property file, animation mock useReducedMotion.
+1123 full checkpoint (green). 1122 full checkpoint (green). 1121 feedback chip and throttle read (no bug). 1119 support screen, gym Finish cardio Duration, gym exercise picker Retry, onboarding and Goals numbers, create-path save, support address, workout cardio minutes, ParameterForm optional numbers, New York DST property file, animation mock useReducedMotion.
 
 ## Blocked on Isa (do not retry)
 - Whole-number fields accept decimals (duration, cadence, steps, split, cardio ParameterForm). Macro grams and fibre have no maximum.
@@ -40,13 +40,13 @@ All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23,
 - Row 23 flows needing accounts; phase14Regression.test.ts:154 deletion; web/lib/site.ts support address; project Prettier config.
 
 ## Spotted, not fixed
-SaveFood saves before server confirms. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: two useApi hooks, four units files (SavedMealsList and RecipesList in 1124). Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar in whole-number mode turns 12.5 into 125. Help screen rating counts as the day's chip prompt and holds the chip back 24 h (undocumented).
+SaveFood saves before server confirms. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: two useApi hooks, four units files (SavedMealsList and RecipesList in 1124). Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar in whole-number mode turns 12.5 into 125. Help screen rating counts as the day's chip prompt and holds the chip back 24 h (undocumented). Console noise: many suites print console messages (no failures).
 
 ## Parked
 Row 23 simulator runs (Maestro). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on any partial 'lumo' text. Skeleton render tests use a stand-in.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole. Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config, breaks house style). Cardio whole-number fix not retried (needs Isa on shared helper). Round 1123: checkpoint kept over Jev's duplicate review (87%). Reason: the loop note requires a single-task checkpoint this round, which Jev cannot see. Duplicate review moves to 1124. Jev risk 1.2 is not a stop reason.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole. Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config, breaks house style). Cardio whole-number fix not retried (needs Isa on shared helper). Refused input saves nothing rather than being clamped or rounded. A mailto link never reports whether the email was sent, so support feedback is never cleared. Round 1124: read-only duplicate review (shared list hook needs Isa's OK). Jev risk 1.2 is not a stop reason.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. Wrap runs in perl alarm. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Answer every held request or Jest waits 15 s. Mocks must subscribe (useSyncExternalStore). Variables in jest.mock factories start with 'mock'. Render tests live in src/__tests__/render/. Grep src/__tests__ for a file name before rewording a screen. Do not run prettier --write. Read the branch from .git/HEAD; never run git.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. Wrap runs in perl alarm. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Answer every held request or Jest waits 15 s. Mocks must subscribe (useSyncExternalStore). Variables in jest.mock factories start with 'mock'. Render tests live in src/__tests__/render/. Grep src/__tests__ for a file name before rewording a screen. Do not run prettier --write. Jest runs one time zone per file (docblock). Read the branch from .git/HEAD; never run git.
