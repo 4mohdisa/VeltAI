@@ -96,14 +96,13 @@ export default function MeasurementsScreen() {
       const n = parseDecimal(heightCmText);
       return n == null ? null : Math.round(n);
     }
-    const ft = parseFloat(feetText);
-    // Blank inches are 0 (5 ft flat); inches that are no whole number are no height,
-    // rather than 0 inches the user never typed.
+    // A blank box is 0 (5 ft flat); feet or inches that are no whole number, or too
+    // large to hold exactly, are no height rather than a number the user never typed.
+    const ft = feetText.trim() === '' ? 0 : wholeNumber(feetText);
     const inch = inchesText.trim() === '' ? 0 : wholeNumber(inchesText);
-    if (inch == null) return null;
-    const total = (Number.isFinite(ft) ? ft : 0) * 12 + inch;
-    // Feet too large to convert are no height, as parseDecimal refuses them for cm.
-    return Number.isFinite(total) && total > 0 ? Math.round(total * 2.54) : null;
+    if (ft == null || inch == null) return null;
+    const total = ft * 12 + inch;
+    return total > 0 ? Math.round(total * 2.54) : null;
   };
 
   const toKg = (text: string): number | null => {

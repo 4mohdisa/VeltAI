@@ -53,3 +53,17 @@ test('feet too large to convert store no height and never show Infinity in cm', 
   expect(allText(tree)).not.toMatch(/NaN|Infinity|∞/);
   expect(router.push).not.toHaveBeenCalled();
 });
+
+test.each([
+  ['a digit and letters', '5x'],
+  ['a decimal', '5.5'],
+])('feet with %s store no height draft', (_, feet) => {
+  enter(feet, '0');
+  expect(storedHeight()).toBeNull();
+  expect(router.push).not.toHaveBeenCalled();
+});
+
+test('5 feet and 0 inches store 152 cm', () => {
+  enter('5', '0');
+  expect(storedHeight()).toBe(152);
+});

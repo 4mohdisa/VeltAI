@@ -16241,3 +16241,6 @@
 - 2026-12-04 00:58 Kept the prompt at 5 numbered steps because the loop rejects prompts with more than 5 steps. This stays within Isa's 8 step override.
 - 2026-12-04 00:58 Used the one allowed follow-up for the round 1098 flagged task. The round 1099 prompt is rewritten and runs now.
 - 2026-12-04 00:58 Ran only the one red test file and the type check, not the full suite, to save time. The full suite waits for the next checkpoint.
+- 2026-12-04 00:59 Chose the feet whole-number fix: it is the next queued item, small, and needs no Isa decision.
+- 2026-12-04 00:59 Left the redundant check at phase14Regression.test.ts:154 in place: deleting it needs Isa's go-ahead.
+- 2026-12-04 00:59 Kept the clean streak at 0: round 1099 was a fix round, and no checkpoint has run since 1098.
