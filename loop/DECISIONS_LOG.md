@@ -16188,3 +16188,7 @@
 - 2026-12-04 00:43 Round 1088: chose the Goals percent field first because it is the next item in the queue and the grams fix just finished. The onboarding calorie draft (targets.tsx:67) is next after it.
 - 2026-12-04 00:43 Macro grams have no real maximum. The 2^53 cap from round 1087 stays as a temporary limit until Isa decides a product value. Added to Blocked on Isa.
 - 2026-12-04 00:43 A 400 or 403 on a PUT/PATCH is still parked (mutations.ts:567). No change this round.
+- 2026-12-04 00:44 Goals macro percent (round 1088) is closed: the report shows 77 of 77 tests passing and tsc clean. The loop flag was a generic partly done check, and the override allows at most one follow-up, so no follow-up round was spent.
+- 2026-12-04 00:44 Goals calories chosen next because it is the queued item in the Goals family and the fibre field shares the same num helper, so the same fix pattern applies.
+- 2026-12-04 00:44 Calorie floor rule kept for valid whole numbers; bad input is refused, not clamped, to match grams and percent.
+- 2026-12-04 00:44 Still parked: macro grams maximum (needs Isa's product value).
