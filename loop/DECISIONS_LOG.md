@@ -16623,3 +16623,6 @@
 - 2026-12-04 03:03 Blocked on Isa items (es and fr text, grams, quiet hours null, 0 kcal rule, server limits) are not retried, per the automatic flag and the blocked list.
 - 2026-12-04 03:03 Jev's 'ask' signal is ignored because the brief forbids ask; Jev's run signal agrees with the choice.
 - 2026-12-04 03:03 Stop is not chosen: Row 31 is PARTIAL with 0 of 10 clean rounds, and the Maestro and owner checks are parked, not stopping conditions.
+- 2026-12-04 03:04 1194 custom food double tap was already pinned by the round 1032 test, so no code change; closed the flagged task without a second follow-up round (rule 6).
+- 2026-12-04 03:04 Picked gym session save as the next closing item from the queue, since it is the largest async save button not yet checked.
+- 2026-12-04 03:04 Jev's run signal agrees with this choice; kept it.

@@ -98,6 +98,15 @@ const finish = async (tree: Tree) => {
 const hasText = (tree: Tree, text: string) => findAll(tree, (p) => p.children === text).length > 0;
 const sheetShown = (tree: Tree) => hasText(tree, en.gymSession.alreadyLoggedBody);
 const canFinish = (tree: Tree) => buttonWithTitle(tree, en.gymSession.finish) !== undefined;
+/** Presses Finish twice in one act, before the screen renders again. */
+const finishTwiceInOneTap = async (tree: Tree) => {
+  const [host] = findAll(tree, (p) => p.accessibilityLabel === en.gymSession.finish && typeof p.onClick === 'function');
+  act(() => {
+    (host.props.onClick as (e: object) => void)({});
+    (host.props.onClick as (e: object) => void)({});
+  });
+  await settle();
+};
 
 const EXTRA: ExerciseLibraryItem = {
   id: 'ex2',
@@ -277,6 +286,14 @@ describe('direct open: the gym status is read again before a save', () => {
     await settle();
     expect(statusReads()).toBe(1);
     expect(sheetShown(tree)).toBe(false);
+    expect(creates()).toBe(1);
+  });
+
+  test('not logged: Finish pressed twice before the screen renders again reads and saves once', async () => {
+    const tree = await renderSession();
+    tapHost(tree, NOT_DONE);
+    await finishTwiceInOneTap(tree);
+    expect(statusReads()).toBe(1);
     expect(creates()).toBe(1);
   });
 
