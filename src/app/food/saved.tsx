@@ -26,6 +26,7 @@ import { color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { formatCalories } from '@/lib/formatting';
 import { useSavedFoods, unsaveFood, logMeal, slotForNow } from '@/lib/data';
 import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
+import { overEntryLimit } from '@/lib/food/entryLimits';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
 
 const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
@@ -58,6 +59,11 @@ export default function SavedFoodsScreen() {
 
   // One-tap add: logs straight to today's slot through the data seam.
   const add = (f: SavedFood) => {
+    // Saved foods are kept without the per-entry bound, so the server could refuse this log.
+    if (overEntryLimit({ ...f, quantity: f.servingG })) {
+      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+      return;
+    }
     logMeal(
       targetSlot ?? slotForNow(),
       {

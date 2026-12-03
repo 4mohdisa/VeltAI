@@ -1302,3 +1302,7 @@ No code changed for this decision.
 ## Quick add does not log 0 kcal (Row 31, round 1143, 2026-12-04)
 
 - The −50 disc and a cleared typed figure both reach 0, and "Add 0 kcal" then saved an empty "Quick add" row (the server takes 0). The pill is now disabled at 0 and `add()` returns early, because a 0 kcal row logs nothing and only clutters the day. Pinned by `quickAdd.limits.render.test.tsx`.
+
+## My dishes + Add holds a dish to the per-entry bound (Row 31, round 1144, 2026-12-04)
+
+- `POST /api/food/saved` keeps a saved food without the per-entry bound, so the one-tap + Add on My dishes could log a dish the server then refused: it showed "Added" and the row was dropped. It now refuses with the same message as Quick add, saved meals and recipes, because every other log path already checks `overEntryLimit` first. Pinned by `savedDishAddOverLimit.render.test.tsx`.
