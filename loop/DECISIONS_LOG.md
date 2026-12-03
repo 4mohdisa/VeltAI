@@ -16814,3 +16814,6 @@
 - 2026-12-04 04:06 Rewrote the prompt to 5 numbered steps because the loop rejected the 8 step version (limit 5 in this loop).
 - 2026-12-04 04:06 Kept the rule that a guard is set when the action starts and cleared on failure, matching the Decisions section.
 - 2026-12-04 04:06 No product decision needed: the guard is a pure double tap fix, not a visual or copy change.
+- 2026-12-04 04:07 Chose the queued recipe flows double tap check, since the queue says it comes next after the menu fix in 1235.
+- 2026-12-04 04:07 Kept the 5 numbered steps limit from the loop rule, not the 8 in the brief.
+- 2026-12-04 04:07 Round 1235 used a reset on the next plus press instead of a reset on failure, because opening a sheet has no busy state to clear. Recorded here for consistency.

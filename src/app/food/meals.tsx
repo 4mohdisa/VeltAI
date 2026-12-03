@@ -5,8 +5,9 @@
 // is just the two saved-item lists. Top-right [+] and the Recipes empty-state
 // action both push /food/new-recipe. Registered implicitly by expo-router (a
 // default card screen — no _layout entry needed).
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { track } from '@/lib/analytics';
 import { navigate } from '@/lib/nav';
@@ -28,7 +29,19 @@ export default function MealsScreen() {
   useEffect(() => track('feature_used', { name: 'saved_meals' }), []);
 
   const [segment, setSegment] = useState<Segment>('meals');
-  const goNew = () => navigate('/food/new-recipe');
+  // One push per visit: a quick second tap would open the new recipe screen twice. Coming
+  // back to My Meals arms it again.
+  const opening = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      opening.current = false;
+    }, []),
+  );
+  const goNew = () => {
+    if (opening.current) return;
+    opening.current = true;
+    navigate('/food/new-recipe');
+  };
 
   return (
     <Screen

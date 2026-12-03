@@ -4,6 +4,7 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import MealsScreen from '@/app/food/meals';
+import { router } from 'expo-router';
 import i18n from '@/lib/i18n';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -70,4 +71,16 @@ test('Spanish: the same strings switch language', async () => {
   expect(hasText(tree, 'Recetas')).toBe(true);
   expect(hasLabel(tree, 'Nueva receta')).toBe(true);
   expect(hasText(tree, 'My Meals')).toBe(false);
+});
+
+test('a double tap on + opens the new recipe screen once', async () => {
+  const tree = await renderMeals();
+  jest.mocked(router.push).mockClear();
+  const [plus] = findAll(tree, (p) => p.accessibilityLabel === 'New recipe' && typeof p.onPress === 'function');
+  act(() => {
+    (plus.props.onPress as () => void)();
+    (plus.props.onPress as () => void)();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/food/new-recipe');
 });
