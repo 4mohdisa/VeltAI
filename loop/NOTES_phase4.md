@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1046, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1047, RUNNING)
 Goal: every row BUILT or EXACT and the soak row exit rule met. Branch loop/phase4 only. Never push, merge or switch. Owner steps: OWNER_CHECKS_phase4.md.
 
 ## Row 31 exit count
@@ -6,8 +6,10 @@ Round 1040: real bug fixed in gym/schedule.tsx. Count reset to 0.
 Round 1041: log-session.tsx carry-over found.
 Round 1042: checkpoint green (tsc 0, Jest 487 suites, 4,448 tests).
 Round 1043: log-session.tsx keyed by queueSession; switch test added.
-Round 1044: no screen bug. gymLogSheetGuard harness changed (mock uses useSyncExternalStore). Clean count: 1.
-Round 1045: schedule.tsx failed save after direct switch fixed (session prop guard, test added). Not a clean round.
+Round 1044: no screen bug. Clean count: 1.
+Round 1045: schedule.tsx failed save after direct switch fixed. Not clean.
+Round 1046: new-template.tsx failed-save guard added (with test). Found success-path bug. Not clean.
+Round 1047: success-path guard in new-template.tsx (in progress).
 Need 10 clean rounds in a row with every gate green.
 
 ## Status
@@ -20,9 +22,9 @@ Last full gates (1042): tsc 0, Jest 487 suites and 4,448 tests. Older (1031): li
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Round 1046: new-template.tsx session guard on create and update save toast, with test (in progress).
-- Round 1047: full checkpoint (tsc, full Jest, Go race) plus audit of keyed-screen tests (session.tsx, log-session.tsx, profile screens) for the mutable mock plus tree.update pattern.
-- nutritionMealsToday.render.test.tsx has a deliberate test.failing; it flips once Isa picks the Nutrition day.
+- Round 1048: full checkpoint (tsc, full Jest, Go race, npm run verify).
+- Round 1049: audit keyed-screen tests (session.tsx, log-session.tsx, profile screens) for the mutable mock plus tree.update pattern.
+- nutritionMealsToday.render.test.tsx has a deliberate test.failing; flips once Isa picks the Nutrition day.
 
 ## Blocked on Isa (do not retry)
 - Nutrition meal list day: today or picked day.

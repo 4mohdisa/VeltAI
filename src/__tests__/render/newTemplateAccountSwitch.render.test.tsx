@@ -2,8 +2,10 @@
 // (src/app/gym/new-template.tsx) belongs to the account it was typed under. When another
 // account signs in directly, the form starts afresh and its Save sends nothing of the last
 // account's. Same api and router mocks as newTemplate.render.test.tsx; the real queue
-// tells of the account. Round 1046: a save that fails after the switch shows B no error.
+// tells of the account. Rounds 1046 and 1047: a save that fails or succeeds after the
+// switch shows B nothing and leaves B's screen where it is.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
 import NewTemplateScreen from '@/app/gym/new-template';
 import { useToastStore } from '@/components/display/toastStore';
@@ -90,4 +92,20 @@ test("A's save failing after B signs in shows B no error", async () => {
   await act(async () => fail(new Error('Network request failed')));
   await settle();
   expect(useToastStore.getState().current?.message).not.toBe(en.gymNewTemplate.saveFailed);
+});
+
+test("A's save succeeding after B signs in shows B nothing and stays put", async () => {
+  let succeed: () => void = () => undefined;
+  mockUpdateTemplate.mockClear().mockReturnValueOnce(new Promise<void>((resolve) => (succeed = resolve)));
+  useToastStore.getState().dismiss();
+  jest.mocked(router.back).mockClear();
+  const tree = await typedByA();
+  await pressSave(tree);
+  expect(mockUpdateTemplate).toHaveBeenCalledTimes(1);
+
+  await act(() => setQueueAccount('user-b'));
+  await act(async () => succeed());
+  await settle();
+  expect(useToastStore.getState().current?.message).not.toBe(en.gymNewTemplate.updated);
+  expect(router.back).not.toHaveBeenCalled();
 });

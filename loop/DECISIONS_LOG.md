@@ -16006,3 +16006,6 @@
 - 2026-12-03 12:43 Checkpoint and keyed-screen mock audit move to round 1047, since the report's own checkpoint plan covers them after this fix.
 - 2026-12-03 12:43 Kept Blocked on Isa items unchanged. Did not retry them.
 - 2026-12-03 12:43 Handover summary did not list PHASE4_ROWS.md statuses; left them as recorded in the notes. Row 31 stays PARTIAL until the exit rule is met.
+- 2026-12-03 12:45 Chose the success-path guard over the planned checkpoint: the report shows a live bug in the file just edited, and the fix is small and tested. Checkpoint moves to round 1048.
+- 2026-12-03 12:45 Round 1046 counted as not clean (it found a real bug), so the Row 31 clean count stays at 0.
+- 2026-12-03 12:45 Jev ranked run highest (81%); agreed.

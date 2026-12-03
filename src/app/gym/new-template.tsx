@@ -44,7 +44,7 @@ function summarize(ex: ExerciseLibraryItem, p: PlannedValues, t: TFunction): str
 }
 
 // What is typed belongs to the session it was typed in: a new one starts afresh, and the
-// last one's prefill read is dropped with its form, and a save that fails after it says nothing.
+// last one's prefill read is dropped with its form, and a save that ends after it says nothing.
 export default function NewTemplateScreen() {
   const session = useSyncExternalStore(subscribe, queueSession);
   return <NewTemplate key={session} session={session} />;
@@ -135,6 +135,7 @@ function NewTemplate({ session }: { session: number }) {
         await api.gym.createTemplate(input);
         track('template_created');
       }
+      if (queueSession() !== session) return;
       recordFeatureUse('workout_templates');
       showToast({ message: editing ? t('gymNewTemplate.updated') : t('gymSession.saved'), tone: 'success' });
       router.back();
