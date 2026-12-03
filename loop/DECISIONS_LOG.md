@@ -16753,3 +16753,6 @@
 - 2026-12-04 03:45 Chose the saved switches property test, as Claude Code recommended; it is the next gap found in the same reader as 1222.
 - 2026-12-04 03:45 Jev ranked run at 91%; kept the run pick, no reason to override.
 - 2026-12-04 03:45 Notes trimmed to fit the 600 word limit. Lists merged; no finished item was dropped from the Decisions section.
+- 2026-12-04 03:47 Round 1224 is a full checkpoint because rounds 1222 and 1223 changed the settings store and only related suites ran since round 1221.
+- 2026-12-04 03:47 Round 1223 bug (saved switches read unchecked) counts as the last bug, so the clean round count restarts at 0 of 10.
+- 2026-12-04 03:47 Jev ranked the Food screen read first at low confidence; the checkpoint stays first because the store changed twice without a full run.
