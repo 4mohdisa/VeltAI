@@ -15968,3 +15968,7 @@
 - 2026-12-03 12:23 Counted round 1035 as clean (no new bug). Exit count is now 2 of 10; rounds 1036 to 1043 must also be clean with all gates green.
 - 2026-12-03 12:23 Stop not chosen: row 31 exit rule is not met and soak has not run on the simulator (Maestro missing, owner check pending).
 - 2026-12-03 12:23 Mutations.ts:567 fix stays parked until Isa approves the shared helper change.
+- 2026-12-03 12:26 Jev said ask 89%. Kept run. Brief forbids action ask; the open Nutrition day question is already on Blocked on Isa with both options written, so nothing waits on him for the next step.
+- 2026-12-03 12:26 Row 31 exit count reset to 0. Round 1036 found a new screen inconsistency (Meals today follows the Food tab day, the ring follows today). Under the count rule it is a new bug, even though the fix needs Isa. Rounds 1037 to 1046 must find none.
+- 2026-12-03 12:26 Round 1037 is a read-only account switch trace because the 1036 report said it was not traced. It is the open gap in the bug hunt and the ring and totals path already had one pass.
+- 2026-12-03 12:26 Chose candidate 1 over the diff review and gate rerun: the gates were green at 1031 and the unchecked path is a real data-leak risk across accounts.
