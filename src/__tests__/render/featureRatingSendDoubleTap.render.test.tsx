@@ -88,3 +88,27 @@ test('two taps on Send in the same frame post the rating once, with one toast', 
   stop();
   expect(toasts).toEqual([en.feedback.rating.sent]);
 });
+
+test('two taps on Try again after a failed send in the same frame post the rating once more', async () => {
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <FeedbackScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  const byLabel = (label: string, role: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && p.accessibilityRole === role)[0];
+  act(() => byLabel(en.feedback.features.photo_scan, 'checkbox').props.onPress());
+  act(() => byLabel(en.feedback.rating.up, 'button').props.onPress());
+
+  mockPost.mockRejectedValueOnce(new Error('offline'));
+  act(() => byLabel(en.feedback.rating.send, 'button').props.onPress());
+  await settle();
+
+  const retry = findAll(tree, (p) => p.message === en.feedback.rating.error)[0].props.onRetry as () => void;
+  act(() => {
+    retry();
+    retry();
+  });
+  expect(mockPost).toHaveBeenCalledTimes(2);
+});

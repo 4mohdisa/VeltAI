@@ -16655,3 +16655,7 @@
 - 2026-12-04 03:14 Round 1201 is a full checkpoint, because nine rounds since round 1191 changed or added test files and the notes recommend it. It is a gate round and does not count toward the 10 clean rounds.
 - 2026-12-04 03:14 Loop prompt limited to 5 numbered steps (the loop rejected 7 earlier). Jev ranked ask, stop and run almost equally with low confidence, so the smallest safe task was chosen. Ask is not used and stop is not right while Row 31 has 0 of 10 clean rounds.
 - 2026-12-04 03:14 Feedback double tap gap and new-template canSave are the next bug hunt, after the checkpoint.
+- 2026-12-04 03:16 Chose the queued feedback double tap over the report's stale data pass, because it is a concrete queued target and uses the same method as the recent clean rounds.
+- 2026-12-04 03:16 Jev ask 52% and stop 26% ignored: the brief forbids ask, the Row 31 exit is not met, and there is no concrete blocker. Chose run.
+- 2026-12-04 03:16 The flag on round 1201 is handled as its one follow-up. No second closing check on that task. Its leftovers (stepper wrap render test, store.ts:207) stay Parked.
+- 2026-12-04 03:16 Round 1201 counts as a gate round, so the clean-round count stays at 0 of 10.
