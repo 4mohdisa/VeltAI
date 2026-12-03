@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 1214, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1215, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Repo: /Users/mohammedisa/Development/projects-app/LumeAI. Check .git/HEAD before each round.
-Rules: English only (es and fr untouched), never action ask, never prettier --write, never jest -u. Flag rule: one follow-up per flagged task, then park. Every prompt ends with DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es and fr untouched), never action ask, never prettier --write, never jest -u. Flag rule: one follow-up per flagged task, then park. Every prompt ends with DONE, CHECKED, BLOCKED, NEXT. Say built, not verified (Isa verifies).
 
 ## Checkpoint
-1206 green (tsc 0, Jest 533 suites, 4685 tests). Next checkpoint 1215.
+1206 green (tsc 0, Jest 533 suites, 4685 tests). Round 1215 is a checkpoint: rerun the gates. Next checkpoint 1225.
 
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10 (last bug 1209). Gate, pin, render, closing-check, sweep, no-change and checkpoint rounds do not count.
@@ -13,10 +13,11 @@ Clean rounds since last bug: 0 of 10 (last bug 1209). Gate, pin, render, closing
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- Now (1214): ai-consent 403 shows Allow; pin Try again to same accept handler.
+- Now (1215): checkpoint gates, Row 31 wording fix.
 - Then: New Recipe, Quick add, Label scan busy state after a post-switch reply (only if mounted).
 - Then: bug hunt, property test on one pure logic helper.
-- Closed as safe (1211): gym log toast on Today, gym/freeze.tsx freeze toast (both synchronous).
+- Closed: 403 ai-consent item (1215, not a bug in code; Isa confirms source). Try again pin added (1214).
+- Closed as safe (1211): gym log toast on Today, gym/freeze.tsx freeze toast.
 - Done: new-template (1197), storeInSession (1205), double tap sweep (1204), feedback double tap (1202), gym/schedule (1210), label-scan (1209), quick-add (1208), New Recipe (1207).
 - Skip (Blocked): custom goals save, Food tab gram check, Nutrition day, typed numbers.
 
@@ -33,6 +34,7 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 10. Confirm 5 steps per prompt (loop) or 8 (brief).
 11. Quiet hours null: off, or editable from default?
 12. es and fr text for notifications.saveFailed, settings.accountDetails.nameNotSaved, settings.privacyDetails.aiTurnOffNotSaved, or confirm English only.
+13. Source of the '403 on covered ai-consent request shows Allow' report: device or test?
 
 ## Blocked on Isa (do not retry)
 - Units and format: grams, ParameterForm cardio decimals, macro and fibre maximums, goals kJ range, junk refused with no message.
@@ -48,12 +50,12 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; pins expo 56.0.24 and expo-router 56.2.22; unsent food names in Keychain after sign out; same-day notifications after late permission; sign out with unsaved gym ticks.
 
 ## Not fixed (spotted)
-SaveFood saves before server confirms. Scan card cannot explain over-limit. Lint import rules. expo export. Two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Label scan per-serving kcal rounding. SavedMealsList and RecipesList call overEntryLimit on own totals. Custom goals never saved. Quiet hours device only. Many files fail prettier --check. Old schedule instance calls refetch after a failed save post switch (harmless).
+SaveFood saves before server confirms. Scan card cannot explain over-limit. Lint import rules. expo export. Two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Label scan per-serving kcal rounding. SavedMealsList and RecipesList call overEntryLimit on own totals. Custom goals never saved. Quiet hours device only. Many files fail prettier --check.
 
 ## Parked
 Row 23 simulator runs (Maestro). Stepper-wrap render property test. store.ts:207 accepts malformed saved quiet hours (ties to item 11). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on partial 'lumo' text. Skeleton render tests use a stand-in.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 9). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). Notification save: only last pending save decides undo. Quiet hours steppers wrap. Double tap guard: ref checked at handler start, set with setSaving, cleared on failed save. Stale data: check queueSession() === session before any toast or navigation after a write (quick-add 1208, new-recipe 1207, label-scan 1209). Gym log toast and freeze toast are synchronous, so safe (1211). Round 1211 and 1213 changed nothing (no-change rounds, not counted). Round 1212 was rejected by the loop and changed nothing. Bugs: 1187, 1189, 1193, 1197, 1207, 1208, 1209.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 9). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). Notification save: only last pending save decides undo. Quiet hours steppers wrap. Double tap guard: ref checked at handler start, set with setSaving, cleared on failed save. Stale data: check queueSession() === session before any toast or navigation after a write (quick-add 1208, new-recipe 1207, label-scan 1209). Gym log toast and freeze toast are synchronous, so safe (1211). 403 ai-consent item closed as not a bug in code (1215). Rounds 1211, 1213 and 1215 changed nothing for the bug count (no-change or checkpoint rounds). Round 1212 was rejected by the loop and changed nothing. Bugs: 1187, 1189, 1193, 1197, 1207, 1208, 1209.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Prove each fix by restoring old lines from a /tmp copy, then cmp. Same-tap double press: call the handler twice inside one act. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.

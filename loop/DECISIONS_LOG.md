@@ -16708,3 +16708,8 @@
 - 2026-12-04 03:30 Chose the ai-consent 403 fix over the busy-state leftover: it is a known spotted bug that changes what the user can do, while busy state only matters if the screen stays mounted after a session switch.
 - 2026-12-04 03:30 Rounds with no file change still do not count toward the Row 31 exit rule.
 - 2026-12-04 03:30 Next checkpoint stays at round 1215 (full tsc and Jest run then).
+- 2026-12-04 03:32 Round 1215 is the scheduled checkpoint, so the full gates run now, as the loop queue says.
+- 2026-12-04 03:32 Closed the 403 item as not a bug in code: the 403 check runs only on AI routes, and Allow resends consent. The Try again pin from 1214 stays. Isa still confirms the report source (Blocked).
+- 2026-12-04 03:32 Fixed the flagged wording: Row 31 notes say built, not verified, because Isa verifies.
+- 2026-12-04 03:32 Next leftover after the checkpoint is the New Recipe, Quick add and Label scan busy state, because it is the queued fix for 1207 to 1209.
+- 2026-12-04 03:32 Jev suggested running (73%), which matches this choice. Kept it for the checkpoint, not for a new Jev-only reason.
