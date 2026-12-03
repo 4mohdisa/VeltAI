@@ -16651,3 +16651,7 @@
 - 2026-12-04 03:12 Read-only branch check through .git/HEAD only; no git commands, no pushes.
 - 2026-12-04 03:12 Jev signal (ask 25%) ignored: the brief forbids ask, so the run action was kept.
 - 2026-12-04 03:12 Fix in store.ts only if small and proven by a restore test; otherwise park it.
+- 2026-12-04 03:14 Round 1200 was flagged as partly done. Its leftover (stepper-wrap render property) is parked, not chased, because the brief parks extra render tests for minor states. This is the one follow-up for that task.
+- 2026-12-04 03:14 Round 1201 is a full checkpoint, because nine rounds since round 1191 changed or added test files and the notes recommend it. It is a gate round and does not count toward the 10 clean rounds.
+- 2026-12-04 03:14 Loop prompt limited to 5 numbered steps (the loop rejected 7 earlier). Jev ranked ask, stop and run almost equally with low confidence, so the smallest safe task was chosen. Ask is not used and stop is not right while Row 31 has 0 of 10 clean rounds.
+- 2026-12-04 03:14 Feedback double tap gap and new-template canSave are the next bug hunt, after the checkpoint.
