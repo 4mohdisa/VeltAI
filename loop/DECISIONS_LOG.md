@@ -16688,3 +16688,6 @@
 - 2026-12-04 03:26 Chose label-scan.tsx first, as the loop queue says, because it is the same stale session pattern fixed in quick-add (1208).
 - 2026-12-04 03:26 Kept the prompt at 5 numbered steps (loop limit) for one screen.
 - 2026-12-04 03:26 Set the test proof on the before copy in /tmp, so the fix is shown to fail on the old lines, as the gotchas require.
+- 2026-12-04 03:27 1210: picked the gym schedule sweep over the queued ai-consent pin, because the 1207 sweep left it unread and it is a bug hunt round (reason: stale data risk after sign out).
+- 2026-12-04 03:27 1210: one screen per prompt, five steps, to stay under the loop limit.
+- 2026-12-04 03:27 1209 and 1208 were bug fixes, so they reset the clean round count to 0 of 10.
