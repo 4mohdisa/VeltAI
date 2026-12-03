@@ -16386,3 +16386,10 @@
 - 2026-12-04 01:43 Skipped the recipe kcal formatting candidate because it waits on the shared units helper, which Isa has not approved.
 - 2026-12-04 01:43 Updated the expected checkpoint counts to 510 suites, 4610 tests and 10 snapshots, as the last report recommended, so future checkpoints flag real drops only.
 - 2026-12-04 01:43 Jev asks 51% and stops 32%, but it is advisory. Row 31 is not complete (0 of 10 clean rounds), no stop rule is met, and a bounded bug read is low risk. Running.
+- 2026-12-04 01:47 Chose the full checkpoint over the toast fix: the notification change touched a shared screen, so a full green gate comes first. The toast is a copy and UX item, parked.
+- 2026-12-04 01:47 Jev 'ask' (35%) not taken: questions are not allowed in this loop. Jev risk 1.2 is advisory, not a stop reason.
+- 2026-12-04 01:47 Expected checkpoint counts moved to 511 suites and 4611 tests for the round 1132 test file.
+- 2026-12-04 01:47 The loop rejected round 1133's prompt for having 6 steps. Rewrote it with 5 steps, which fits both the 5 step limit in the loop note and the 8 step limit in the brief.
+- 2026-12-04 01:47 Chose the full checkpoint: the 1132 report ran only four suites, and it changed a shared settings screen.
+- 2026-12-04 01:47 Jev 'ask' (30%) not taken: questions are not allowed, and the run is the safe and useful action.
+- 2026-12-04 01:47 Toast fix parked: it touches the same shared screen, so the checkpoint comes first.
