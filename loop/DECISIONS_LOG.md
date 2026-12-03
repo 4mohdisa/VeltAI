@@ -16427,3 +16427,11 @@
 - 2026-12-04 01:57 Moved the full checkpoint to 1142 so this round stays small.
 - 2026-12-04 01:57 Kept the English-only rule: no new strings, es and fr untouched.
 - 2026-12-04 01:57 Did not use prettier --write, git, or -u, per the gotchas.
+- 2026-12-04 01:58 Chose the full checkpoint because the queue schedules it for 1142 and the last report recommends it after the 1140 and 1141 changes.
+- 2026-12-04 01:58 The 1141 oversized secondary save fix counts as a bug round for the exit rule, so the clean count stays at 0 of 10.
+- 2026-12-04 01:58 The Help-rating chip question is still Blocked on Isa; no change made this round.
+- 2026-12-04 01:58 Kept the prompt to 7 steps, within the limit, and made no code changes unless a gate fails.
+- 2026-12-04 01:59 Rewrote the rejected prompt with 5 numbered steps, because the loop limit is 5 even though the brief allows 8.
+- 2026-12-04 01:59 Chose the full checkpoint (round 1142) as the notes queue says, since the last full gate ran at round 1136.
+- 2026-12-04 01:59 Checkpoint rounds are gate rounds and do not count toward the Row 31 clean round count unless they find no bug and nothing else is wrong.
+- 2026-12-04 01:59 Kept the Blocked on Isa list unchanged. Nothing new was approved or closed this round.

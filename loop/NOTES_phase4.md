@@ -1,22 +1,22 @@
-# Lume Loop Notes: Phase 4 (round 1141, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1142, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Limits: prompts up to 5 numbered steps (loop limit). One follow-up per flagged task. No ask. English only: es and fr untouched.
+Limits: prompts up to 5 numbered steps (loop enforces 5). One follow-up per flagged task. No ask. English only: es and fr untouched.
 
-## Checkpoint (round 1136, green)
-tsc 0 errors. Jest 512 suites, 4613 tests. Go -race 49 packages ok. TestPG 101 run, 0 skipped.
+## Checkpoint
+Round 1136 green: tsc 0 errors, Jest 512 suites and 4613 tests, Go -race 49 packages ok, TestPG 101 run and 0 skipped.
+Round 1142 full checkpoint: running now. Expect about 514 suites and 4618 tests.
 
 ## Row 31 exit count
 Clean rounds since last bug: 0 of 10.
-Bug rounds: 1126, 1130, 1132, 1135, 1139, 1140 (saved dish logged into wrong meal, fixed).
-No-bug rounds: 1124, 1125, 1127, 1131, 1134, 1136. Render-only rounds (1113, 1116, 1128) do not count.
-1137 and 1138 rejected before running. Neither counts. 1139 prompt rejected at 8 steps; rewritten to 5 for 1141.
+Bug rounds: 1126, 1130, 1132, 1135, 1139, 1140, 1141.
+No-bug rounds: 1124, 1125, 1127, 1131, 1134, 1136. Render-only rounds (1113, 1116, 1128) and gate-only checkpoints do not count.
+1137 and 1138 rejected before running. Neither counts.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- 1141 (now): oversized amount check on saveFood and editSavedFood in detail.tsx (follow-up to 1140). One round only. If flagged again, park the leftover.
-- 1142: full checkpoint (tsc, Jest, Go -race, TestPG). Expect about 513 suites.
+- 1142: full checkpoint (in progress).
 - Then one screen read per round: NotificationSettingsList, scan card. Nutrition day is Blocked, skip it.
 - Maestro runs when available.
 
@@ -31,7 +31,7 @@ All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23,
 8. Decide: 'Reset to AI recommendation' keeps mode on Set my own. Should it switch to AI mode?
 
 ## Closed
-1140 saved dish opens for the chosen meal (slot passed through saved subject). 1139 saved dish opens for the chosen meal. 1135 Goals custom targets start from server recommendation. 1134 checkpoint green. 1132 refused notification writes undo. 1130 Help rating holds only its own feature. 1128 units group renamed. 1126 servings French decimal. 1125 Log now screen reader label. 1119 support screen, gym Finish cardio duration, exercise picker Retry, onboarding and Goals numbers, create-path save, support address, ParameterForm optional numbers, New York DST property file, reduced motion mock.
+1141 oversized check on saved dish secondary buttons (shared valuesWithinLimit in DetailForm). 1140 saved dish opens for the chosen meal. 1139 saved dish opens for the chosen meal. 1135 Goals custom targets start from server recommendation. 1134 checkpoint green. 1132 refused notification writes undo. 1130 Help rating holds only its own feature. 1128 units group renamed. 1126 servings French decimal. 1125 Log now screen reader label. 1119 support screen, gym Finish cardio duration, exercise picker Retry, onboarding and Goals numbers, create-path save, support address, ParameterForm optional numbers, New York DST property file, reduced motion mock.
 
 ## Blocked on Isa (do not retry)
 - Whole-number cardio fields in ParameterForm.tsx accept decimals. Macro grams and fibre have no maximum.
@@ -50,12 +50,12 @@ All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23,
 - Goals custom mode and targets not persisted (Phase 1 row 13).
 
 ## Spotted, not fixed
-SaveFood saves before server confirms. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: two useApi hooks, four units files. Recipe kcal Math.round, no separator over 999 (RecipesList.tsx line 160). Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Help rating of 1130 chip hold: Isa to decide.
+SaveFood saves before server confirms. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: two useApi hooks, four units files. Recipe kcal Math.round, no separator over 999. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Help rating sets the day's chip prompt (see Isa item 6).
 
 ## Parked
 Row 23 simulator runs (Maestro). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Quiet hours steppers stop at 23:45 and 00:00. Double error toast on two refused notification saves. router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on partial 'lumo' text. Skeleton render tests use a stand-in.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole. Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing rather than being clamped or rounded. A mailto link never reports whether email was sent, so support feedback is never cleared. Help rating sets only the rated feature's 30 day hold. Goals custom targets start from server recommendation. Jev risk 1.0 to 1.5 advisory. 1137 and 1138 rejected by the loop. 1139 rejected at 8 steps, rewritten to 5 for 1141.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole. Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing rather than being clamped or rounded. A mailto link never reports whether email was sent, so support feedback is never cleared. Help rating sets only the rated feature's 30 day hold. Goals custom targets start from server recommendation. Jev risk 1.0 to 1.5 advisory. 1137 and 1138 rejected by the loop. 1139 rejected at 8 steps, rewritten to 5 for 1141. 1142 prompt rejected at 7 steps, rewritten to 5 steps (loop limit).
 
-Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci only, inside perl alarm. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write.
+Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci only, inside perl alarm. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
