@@ -16288,3 +16288,7 @@
 - 2026-12-04 01:13 Chose the gym Duration refusal as the next task because it is the queued fix after the checkpoint and it prevents dropped workouts.
 - 2026-12-04 01:13 Whole-number cardio decimals stay on Blocked on Isa because the decision needs Isa's OK.
 - 2026-12-04 01:13 Animation mock cleanup is parked: it is test setup polish, not a user facing bug.
+- 2026-12-04 01:15 Chose the full Jest checkpoint because the last report asked for it and the gym Finish change touches a shared screen. A clean result is needed before counting toward the Row 31 exit streak.
+- 2026-12-04 01:15 Reset the Row 31 clean streak to 0 until this checkpoint reports green. Round 1110 was the last clean checkpoint.
+- 2026-12-04 01:15 Accepted the English-only list entry for gym session duration message in localeParity.test.ts. The override allows English fallback for es and fr, so this does not break the parity rule.
+- 2026-12-04 01:15 Parked the whole-number cardio decimal question (already on Blocked on Isa) and the missing useReducedMotion mock (already parked).
