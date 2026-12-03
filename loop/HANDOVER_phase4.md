@@ -1,35 +1,42 @@
 HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt)
 
-Status: Row 31 is still open. This session worked only on Row 31 bug-hunt rounds 1031 to 1045, and no other row was finished. I didn't read PHASE4_ROWS.md, so check the row statuses there. Last full checkpoint (round 1042): tsc 0 errors, Jest 487 suites and 4,448 tests passing. Nothing is in progress; every fix below has a passing regression test.
+Status: Row 31 is still open. This session ran only Row 31 rounds 1046 to 1067 and finished no other row. I didn't read PHASE4_ROWS.md, so check the row statuses there. Last full checkpoint (round 1063) was all green: tsc 0 errors; Jest 493 suites, 4,460 tests; Go 49 packages ok, no data races; TestPG 101 tests (2,036 with subtests), 0 skipped; npm run verify passed every gate. Nothing is in progress.
 
-Fixes made (screen files plus tests in src/__tests__/render/):
-- src/lib/units.ts: rounding no longer overflows to Infinity for huge values (unitsEdges.properties.test.ts).
-- food/custom-food.tsx and food/detail.tsx: a second tap on save is ignored (one-time ref guard).
-- These screens now start fresh when another account signs in. Each one's body is keyed by queueSession: gym/session.tsx, gym/new-template.tsx, gym/schedule.tsx, gym/log-session.tsx.
-- gym/session.tsx and gym/schedule.tsx also pass `session` into the keyed body and return early after an await if queueSession() has changed.
-- Property tests: units.properties.test.ts.
+Fixes this session, each with a test that fails without it:
+- gym/new-template.tsx: the keyed body receives session. The save's success and failure paths both return early when queueSession() !== session. Tests: newTemplateAccountSwitch and newTemplateCreateAccountSwitch.render.test.tsx, which cover both the toast showing for the same account and staying hidden after a switch. This item is done; the loop has queued it three times (1046, 1051, 1061).
+- food/detail.tsx: one-time refs savedToDishes ("Save to my dishes") and dishChangesSaved (saved-dish "Save changes"). Tests: foodDetailSaveToDishes, savedDishSaveDoubleTap.
+- profile/support.tsx: an opening ref inside openMail covers both mail actions and clears when the mail app answers. Test: supportMailDoubleTap.
+- profile/index.tsx and profile/privacy.tsx: an exportOpen ref replaces the old state-only guard. Tests: exportDoubleTap, privacyExportDoubleTap.
+- profileEmptyStates.render.test.tsx: the useUserProfile mock now reads through useSyncExternalStore instead of tree.update.
 
 Decisions and why:
-- Same-frame double taps use local refs, not useSendOnce, because shared helpers need Isa's OK.
-- Account-switch fixes copy the existing keyed-body pattern (see profile/preferences.tsx). No new helper.
-- nutritionMealsToday.render.test.tsx is a test.failing on purpose. It records the open Nutrition day question and flips once Isa decides.
+- Local refs, not useSendOnce, because shared helpers need Isa's OK.
+- A ref stays set when the save is local and the sheet closes; it clears on settle when the screen stays open (mail, export).
+- I didn't add tests that would only repeat an existing one. Missing cases went into the existing file.
+
+Keyed-body audit: gym, profile, food and dashboard render tests are clean. The only near match, scanConfirmExpired, is a root-level tree.update, which really re-renders.
 
 Waiting on Isa:
-1. Nutrition's "Meals today" list follows the Food tab's picked day, but its ring always shows today (dashboard/nutrition.tsx:73). nutritionMidnight.render.test.tsx expects the current behaviour.
-2. src/lib/data/mutations.ts:567: an edit refused without a retry (400/403) shows no message and leaves the edited values in the day.
+1. Nutrition "Meals today" versus ring day (dashboard/nutrition.tsx:73).
+2. mutations.ts:567: a 400 or 403 edit shows no message.
+3. No Prettier config in the repo, so its default style fails on every file.
+4. Round instructions expect 20 TestPG tests; 101 run.
 
 Problems spotted, not fixed:
-- gym/new-template.tsx: a save failing after a direct account switch shows its toast to the new account. The schedule.tsx session-prop guard would fix it.
-- food/detail.tsx: "Save to dishes" adds a duplicate on every tap. draft() rounds grams and calories to whole numbers.
-- Unicode-digit input shows "NaN"; MAX_VALUE in lb or kJ shows "∞".
-- custom-food.tsx: a comma is read only as a decimal point, so "1,234" becomes 1.234. Calories are always in kcal.
+- Privacy: B's Export tap is ignored while A's export is still open after a direct switch.
+- new-template create path: no test for a successful save after a switch.
+- food/detail draft() rounds grams and calories to whole numbers.
+- Unicode-digit input shows NaN; the maximum value in lb or kJ shows ∞.
+- custom-food reads "1,234" as 1.234 (on Isa's list).
 - Dev builds show seed meals after a store reset.
 
 Gotchas:
-- The React Compiler is on (app.json:167). A keyed body is cached, so a test that changes a plain mock and calls tree.update won't re-render it. Make the mock subscribe through useSyncExternalStore, as gymLogSheetGuard.render.test.tsx now does.
-- Variables used inside a jest.mock factory must start with "mock".
-- Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin and perl alarm for timeouts. Run Jest with --ci, never -u.
-- npm run verify needs LUME_TEST_DATABASE_URL pointing at lume_test_local on localhost. TestPG: 2,036 ran, 0 skipped.
-- Never port 8081; never es or fr files; no git commands.
+- React Compiler: a mock changed and then tree.update won't re-render a keyed body. Subscribe the mock through useSyncExternalStore, or use the real queue (setQueueAccount).
+- React Native's preset already makes Linking.openURL a jest.fn: call mockClear before counting.
+- Don't await a press while its request is held.
+- zsh doesn't split $VAR into separate paths.
+- Node 22 at ~/.nvm/versions/node/v22.23.5/bin; perl alarm for timeouts; Jest --ci, never -u.
+- LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable
+- Never port 8081, es or fr files, or git commands. The loop's notes in loop/ show as modified; leave them alone.
 
-Next: add the session guard to new-template.tsx's failed-save toast, then run a checkpoint.
+Next: a test for the successful create-path save after a direct switch, reusing heldSaveByA.
