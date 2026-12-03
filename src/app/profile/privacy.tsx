@@ -1,7 +1,7 @@
 // E9 · Privacy
 // Privacy policy + terms (the in-app documents — no account or network
 // needed); product analytics opt-out; data export via the share sheet.
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import { Share } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,8 @@ export default function PrivacyScreen() {
   const analyticsEnabled = useSettingsStore((s) => s.analyticsEnabled);
   const setAnalyticsEnabled = useSettingsStore((s) => s.setAnalyticsEnabled);
   const [exporting, setExporting] = useState(false);
+  // `exporting` only updates on the next render, so a second tap in the same frame would export again.
+  const exportOpen = useRef(false);
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
@@ -98,7 +100,8 @@ export default function PrivacyScreen() {
   // ponytail: shares the JSON as text — fine for personal data volumes; write
   // to a temp file via expo-file-system if exports ever get huge.
   const exportData = async () => {
-    if (exporting) return;
+    if (exportOpen.current) return;
+    exportOpen.current = true;
     setExporting(true);
     try {
       const data = await api.profile.export();
@@ -109,6 +112,7 @@ export default function PrivacyScreen() {
     } catch {
       if (queueAccount() === account) showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {
+      exportOpen.current = false;
       if (queueAccount() === account) setExporting(false);
     }
   };

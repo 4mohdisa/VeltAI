@@ -16072,3 +16072,10 @@
 - 2026-12-04 00:07 The support.tsx Prettier finding predates this round and is parked, not a reason to reopen the screen.
 - 2026-12-04 00:07 The export screen path is not named in the notes, so the prompt tells Claude Code to find it with grep rather than guess a path.
 - 2026-12-04 00:07 Kept to one screen and five steps. The brief's 8-step limit is allowed, but a smaller round is safer after two rejected rounds.
+- 2026-12-04 00:08 Chose the privacy export guard: it is the same bug the last report flagged, a small one screen fix with a test, and it closes the export family.
+- 2026-12-04 00:08 Round 1059 counted as a fix round, so it does not add to the Row 31 clean count (3 of 10 stays).
+- 2026-12-04 00:08 Checkpoint kept at round 1062, as already scheduled.
+- 2026-12-04 00:08 Chose the queued privacy export guard over the new-template toast because it is the smallest step already queued in the notes and needs no shared helper.
+- 2026-12-04 00:08 Rewrote the prompt to 5 numbered steps because the loop rejected the previous 6 step prompt.
+- 2026-12-04 00:08 Kept the account check on privacy export unchanged, as the last report recommended.
+- 2026-12-04 00:08 The new-template toast guard and the checkpoint stay in the queue for rounds 1061 and 1062.
