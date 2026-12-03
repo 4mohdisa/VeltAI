@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 1079, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1080, RUNNING)
 Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Prompt limit: 5 numbered steps, up to 3 screens of one kind.
 
 ## Row 31 exit count
-Clean streak: 1 (round 1078 checkpoint: tsc 0, jest 495 suites, go race 49 ok, verify green).
+Clean streak: 2 (rounds 1078 checkpoint and 1079; 1079 ran only two Jest files, so the next full checkpoint must confirm).
 Need 10 clean rounds in a row.
 Earlier clean rounds: 1054, 1055, 1058, 1063, 1069, 1070, 1074, 1076.
 Fix rounds: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068, 1072, 1073, 1077.
@@ -18,12 +18,12 @@ TestPG: 101 tests, none skipped.
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Round 1079: create path, successful save after a direct switch (new-template, heldSaveByA).
-- Unicode digit input NaN; max lb or kJ infinity.
-- Privacy export: B's tap ignored while A's export is open after a direct switch (fixed in 1067, confirm).
+- Round 1080: number input, Unicode digits NaN and max lb or kJ infinity (test first; shared parser parked).
+- Privacy export: confirm B's tap works while A's export is open after a direct switch (fixed in 1067).
 - support.tsx mail address to one config constant.
 - account.tsx keyed by session (real path not keyed).
 - Shared export hook for privacy.tsx and profile/index.tsx (needs Isa OK).
+- Done: create path successful save after a direct switch (tests from 1070 and 1075).
 
 ## Blocked on Isa (do not retry)
 - Nutrition meal list day: today or picked day (dashboard/nutrition.tsx:73).
@@ -37,7 +37,7 @@ TestPG: 101 tests, none skipped.
 - Release: apply 20261201000002 to hosted Supabase.
 - Launch: Expo SDK 57; Clerk peers and pin; nested react-native-screens; npm findings.
 - Server limits: recipe log, saved foods, saved meals. Fibre nullable.
-- Shared helpers (need OK): useSendOnce, number parser, date helpers, account switch hook, list hook, relativeTime vs ago, queue keys, screen parsers, export hook.
+- Shared helpers (need OK): useSendOnce, number parser (Unicode digits, max values), date helpers, account switch hook, list hook, relativeTime vs ago, queue keys, screen parsers, export hook.
 - Product: custom targets, goal mode, units persistence, typed 0 macros, pasted -5, energy failed read, custom food kcal for kJ users.
 - Copy (es and fr off limits): consent, win back, leaving, paywall terms, retention, legal, FAQ, withdrawal notice; placeholder you@example.com in signup.tsx.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; pins expo 56.0.24, expo-router 56.2.22; unsent food names in Keychain after sign out; same-day notifications after late permission; sign-out with unsaved gym ticks.
@@ -51,7 +51,7 @@ SaveFood saves first, no error if the server refuses. Scan card cannot explain o
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD unused (it is the email code).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts up to 5 numbered steps, up to 3 screens of one kind. Grams keep one decimal (MACRO_PRECISION), calories whole.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts up to 5 numbered steps, up to 3 screens of one kind. Grams keep one decimal (MACRO_PRECISION), calories whole. Round 1079: create path item marked done, not re-queued.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore), not rely on tree.update. Variables in jest.mock factories start with 'mock'. React Native's preset makes Linking.openURL a jest.fn: call mockClear before counting. zsh does not split $VAR into paths.

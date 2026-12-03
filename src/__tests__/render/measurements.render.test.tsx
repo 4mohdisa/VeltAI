@@ -88,6 +88,30 @@ test('ITEM 4: flipping kg<->lb CONVERTS the typed value instead of reinterpretin
   expect(parseFloat(kgField.props.value as string)).toBeCloseTo(70, 1);
 });
 
+// Row 31, round 1080: digits the parser cannot read and a weight too large to convert.
+test('Arabic-Indic and Devanagari digits in the weight are refused as invalid, never shown as NaN', () => {
+  for (const typed of ['١٢٣', '१२३']) {
+    useOnboardingStore.getState().reset();
+    const tree = renderScreen(<MeasurementsScreen />);
+    const weight = findAll(tree, (p) => p.accessibilityLabel === 'Current weight in kilograms')[0];
+    act(() => (weight.props.onChangeText as (t: string) => void)(typed));
+    TestPress(findAll(tree, (p) => p.accessibilityLabel === 'lb')[0]);
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+    expect(useOnboardingStore.getState().weight_kg ?? null).toBeNull();
+    expect(allText(tree)).not.toContain('NaN');
+  }
+});
+
+test('a weight too large to convert never shows Infinity after flipping to lb', () => {
+  const tree = renderScreen(<MeasurementsScreen />);
+  const weight = findAll(tree, (p) => p.accessibilityLabel === 'Current weight in kilograms')[0];
+  act(() => (weight.props.onChangeText as (t: string) => void)('1' + '0'.repeat(308)));
+  TestPress(findAll(tree, (p) => p.accessibilityLabel === 'lb')[0]);
+  const lbField = findAll(tree, (p) => p.accessibilityLabel === 'Current weight in pounds')[0];
+  expect(lbField.props.value).not.toMatch(/Infinity|∞/);
+  expect(allText(tree)).not.toMatch(/Infinity|∞/);
+});
+
 test('ITEM 4: flipping cm<->ft/in carries the height across', () => {
   const tree = renderScreen(<MeasurementsScreen />);
   const cm = findAll(tree, (p) => p.accessibilityLabel === 'Height in centimetres')[0];

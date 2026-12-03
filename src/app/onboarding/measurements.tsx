@@ -119,7 +119,9 @@ export default function MeasurementsScreen() {
     const convert = (text: string): string => {
       const n = parseDecimal(text);
       if (n == null) return text;
-      return String(round1(next === 'lb' ? n / 0.453592 : n * 0.453592));
+      // A value too large to convert keeps its digits; the weight range check refuses it.
+      const converted = round1(next === 'lb' ? n / 0.453592 : n * 0.453592);
+      return Number.isFinite(converted) ? String(converted) : text;
     };
     setWeightText(convert(weightText));
     setTargetText(convert(targetText));

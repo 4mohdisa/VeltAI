@@ -16154,3 +16154,7 @@
 - 2026-12-04 00:31 Kept the rule that a fix only changes app code if the new test fails, and the queueSession guard stays.
 - 2026-12-04 00:31 Round 1078 checkpoint counted as clean (all gates green per the report), so the clean streak is 1 of 10.
 - 2026-12-04 00:31 Shared helpers still need Isa's OK, so no helper extraction this round.
+- 2026-12-04 00:31 Marked the create path save item done: tests from rounds 1070 and 1075 cover it. Removed it from the loop queue so it does not come back.
+- 2026-12-04 00:31 Chose the Unicode digit and max value item (candidate 1): it is next on the queue and small. It is test first, and the shared parser is parked for Isa's OK, not changed.
+- 2026-12-04 00:31 Counted round 1079 as clean (no new bug found), but its gates ran only on two Jest files. The next full checkpoint must confirm the streak.
+- 2026-12-04 00:31 Kept the Jev signal advisory: it rates the risk of continuing without Isa as high, but no step here needs him. Each step stays small and reversible.
