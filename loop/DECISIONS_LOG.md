@@ -16254,3 +16254,6 @@
 - 2026-12-04 01:03 Ruled myself on the open cm box question: keep the last good cm height. Reason: it is a valid height, clearing it would lose data, and the brief forbids asking Isa. Recorded in DECISIONS.md by the task.
 - 2026-12-04 01:03 Kept the measurement render test pick over Jev's ask. Reason: the brief says never use action ask; the only open question was a product ruling I could make and record myself, and it is cheap to reverse.
 - 2026-12-04 01:03 Counted round 1102 as clean: six measurement suites passed (39 of 39 tests), tsc 0 errors, no edits.
+- 2026-12-04 01:04 Round 1104: chose the full checkpoint run over Jev's ask/stop signal, because the handover NEXT names it, the brief forbids ask, and the run is local and read only apart from small fixes.
+- 2026-12-04 01:04 Round 1104: candidate 3 (keyed session) left for a later round; the checkpoint closes the open clean streak count first.
+- 2026-12-04 01:04 Round 1103 (kept): cm box after unreadable ft/in keeps the last good cm height (ruled by manager, pinned by measurements.render.test.tsx).
