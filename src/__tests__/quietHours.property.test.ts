@@ -3,9 +3,19 @@
 // quietHoursDst.test.ts. A meal reminder is dropped in quiet hours, so whether it fires
 // shows whether its minute is quiet. The oracle walks the window minute by minute from its
 // start to its end, past midnight when it wraps, so it shares no comparison with the app.
+// Round 1222: saved quiet hours that are malformed are read as the default window
+// (src/lib/settings/store.ts); the Keychain is a map.
 import { scheduleNotifications, wallClock } from '@/lib/notifications/schedule';
-import type { LocalMinutes, NotificationSettings, QuietHours } from '@/lib/notifications/types';
+import { DEFAULT_NOTIFICATION_SETTINGS, type LocalMinutes, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
+import { hydrateNotificationSettings, useSettingsStore } from '@/lib/settings/store';
 import { pickFrom, type Pick } from './helpers/seededPick';
+
+const mockKeychain = new Map<string, string>();
+jest.mock('expo-secure-store', () => ({
+  getItemAsync: async (key: string) => mockKeychain.get(key) ?? null,
+  setItemAsync: async (key: string, value: string) => void mockKeychain.set(key, value),
+  deleteItemAsync: async (key: string) => void mockKeychain.delete(key),
+}));
 
 const DAY_MIN = 24 * 60;
 const RUNS = 300;
@@ -85,5 +95,43 @@ describe.each(ZONES)('%s', (zone) => {
         });
       }
     });
+  });
+});
+
+describe('saved quiet hours that are malformed', () => {
+  const KEY = 'lume.notificationSettings';
+  /** Not the default, so a reader that kept what was shown would be caught. */
+  const SHOWN: QuietHours = { start: 60, end: 120 };
+  const BAD_MINUTES = [-1, -60, DAY_MIN, DAY_MIN + 1, 100_000, 22.5, 0.1, '1320', null, true, {}, []];
+  const NOT_A_WINDOW = ['22:00', 1320, true, [], [1320, 420]];
+
+  /** A full window with one field made malformed or left out, or not a window at all. */
+  function malformed(pick: Pick): unknown {
+    if (pick([false, false, false, true])) return pick(NOT_A_WINDOW);
+    const window: Record<string, unknown> = { start: pick(ANY_MINUTE), end: pick(ANY_MINUTE) };
+    const field = pick(['start', 'end']);
+    if (pick([false, true])) delete window[field];
+    else window[field] = pick(BAD_MINUTES);
+    return window;
+  }
+
+  async function readSaved(quietHours: unknown): Promise<QuietHours | null> {
+    useSettingsStore.setState({ notifications: { ...DEFAULT_NOTIFICATION_SETTINGS, quietHours: SHOWN } });
+    mockKeychain.set(KEY, JSON.stringify({ ...DEFAULT_NOTIFICATION_SETTINGS, quietHours }));
+    await hydrateNotificationSettings();
+    return useSettingsStore.getState().notifications.quietHours;
+  }
+
+  test.each(SEEDS)('seed %i: the default window is read instead', async (seed) => {
+    const pick = pickFrom(seed);
+    for (let i = 0; i < RUNS; i++) {
+      const saved = malformed(pick);
+      expect({ saved, read: await readSaved(saved) }).toEqual({ saved, read: DEFAULT_NOTIFICATION_SETTINGS.quietHours });
+    }
+  });
+
+  test('a saved null stays off, and a whole window is read as saved', async () => {
+    expect(await readSaved(null)).toBeNull();
+    expect(await readSaved({ start: 0, end: DAY_MIN - 1 })).toEqual({ start: 0, end: DAY_MIN - 1 });
   });
 });

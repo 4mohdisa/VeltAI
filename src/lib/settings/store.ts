@@ -9,6 +9,7 @@ import {
   type UnitPreferences,
 } from '@/lib/units';
 import { mockUser } from '@/lib/mock/data';
+import { withFields } from '@/lib/data/gymShapes';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { calorieFloor } from '@/lib/onboarding/deriveTargets';
@@ -197,14 +198,21 @@ function withChanges(saved: NotificationSettings, changes: NotificationChanges):
   };
 }
 
-/** Null when nothing usable is saved. */
+/** A whole minute of the day, 0 to 1439. */
+const isMinute = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) < 24 * 60;
+const isWindow = withFields({ start: isMinute, end: isMinute });
+const isQuietHours = (v: unknown): v is QuietHours => isWindow(v);
+
+/** Null when nothing usable is saved. Quiet hours saved null stay off; any other
+ *  value that is not a whole window is read as the default one. */
 function parseNotificationSettings(raw: string | null): NotificationSettings | null {
   try {
     const saved = JSON.parse(raw ?? 'null') as Partial<NotificationSettings> | null;
     return (
       saved && {
         enabled: { ...DEFAULT_NOTIFICATION_SETTINGS.enabled, ...saved.enabled },
-        quietHours: saved.quietHours === undefined ? DEFAULT_NOTIFICATION_SETTINGS.quietHours : saved.quietHours,
+        quietHours:
+          saved.quietHours === null || isQuietHours(saved.quietHours) ? saved.quietHours : DEFAULT_NOTIFICATION_SETTINGS.quietHours,
         promotionalOptIn: saved.promotionalOptIn === true,
       }
     );

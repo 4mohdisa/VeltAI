@@ -16741,3 +16741,7 @@
 - 2026-12-04 03:41 Round 1221 is the full checkpoint, as set in the notes. Jev ranked the bug hunt first, but rounds 1218 and 1220 changed files without a full run, so the checkpoint comes first.
 - 2026-12-04 03:41 Prompt cut to 5 numbered steps to meet the loop limit, after the last prompt was rejected for 6 steps. The brief's 8 step limit is still an open question for Isa (queue item 10).
 - 2026-12-04 03:41 Checkpoint line is written as built, not verified, and does not count toward the Row 31 exit.
+- 2026-12-04 03:42 Round 1222 runs the quiet hours property test: Claude Code report 1221 recommended it, and it is the parked store.ts line 207 item that a property test can settle.
+- 2026-12-04 03:42 Chose run over ask and stop: the fix is a local guard in one store, so no question to Isa is needed.
+- 2026-12-04 03:42 Malformed saved quiet hours fall back to the default, not a clamp, so no new product rule is created. Null handling is left alone, since it is still Blocked on Isa (item 11).
+- 2026-12-04 03:42 Row 31 clean-round count stays at 0 of 10 until this round is reported: a bug found here resets it, a clean round starts it at 1.
