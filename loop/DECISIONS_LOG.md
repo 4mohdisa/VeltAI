@@ -16760,3 +16760,6 @@
 - 2026-12-04 03:48 If reader and scheduler disagree, start equal to end reads as the default 22:00 to 07:00, matching the 1222 rule for malformed windows. Stored value is untouched.
 - 2026-12-04 03:48 Notes rewritten shorter to stay under 600 words. No item removed from Blocked on Isa, Not fixed or Parked; only merged repeats.
 - 2026-12-04 03:48 Row 31 clean-round count stays 0 of 10; the 1224 checkpoint was green and counts as a gate round.
+- 2026-12-04 03:50 Round 1226 picks the promotional opt-in property test: it is the last field in the same saved-settings reader fixed in 1222, 1223 and 1225, so the same bug class is most likely to show there.
+- 2026-12-04 03:50 Round 1225 fix accepted: a saved quiet hours window with start equal to end reads as the default 22:00 to 07:00 (same rule as 1222). Stored value unchanged; saved null still means off. Isa's item 11 stays open.
+- 2026-12-04 03:50 Round 1226 writes a new test file only if no existing promo test covers the reader; no duplicate pins.
