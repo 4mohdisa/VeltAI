@@ -25,11 +25,11 @@ import { showToast } from '@/components/display/toastStore';
 import { color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { formatCalories } from '@/lib/formatting';
 import { useSavedFoods, unsaveFood, logMeal, slotForNow } from '@/lib/data';
+import { SLOTS } from '@/lib/data/mappers';
 import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { formatDecimal } from '@/lib/units';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
-
-const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 const toEditable = (f: SavedFood): DetailItem => ({
   id: f.id,
@@ -152,9 +152,9 @@ export default function SavedFoodsScreen() {
                   <Text variant="footnote" color={color.secondaryLabel}>
                     {f.brand ? `${f.brand} · ` : ''}
                     {t('food.savedRowDetail', {
-                      grams: f.servingG,
+                      grams: formatDecimal(f.servingG, 1),
                       energy: formatCalories(f.calories),
-                      protein: f.protein,
+                      protein: formatDecimal(f.protein, 1),
                     })}
                   </Text>
                 </Pressable>

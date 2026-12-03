@@ -16472,3 +16472,9 @@
 - 2026-12-04 02:15 Chose candidate 1 because Jev ranks it first at 91% and it is a real consistency bug already listed under Spotted, not fixed. No concrete reason found to override.
 - 2026-12-04 02:15 Kept the change to en only and one test assertion, because es and fr are off limits and a one line fix does not need more rounds.
 - 2026-12-04 02:15 Round 1152 closed with no code change (the clamp was already correct); it is recorded in DECISIONS.md by the previous report.
+- 2026-12-04 02:16 Chose saved.tsx consistency fix (shared slot list, formatted grams) over the notification read: it is a known duplicate from Spotted and the previous report's NEXT, and it is a real consistency bug.
+- 2026-12-04 02:16 Dish grams use formatDecimal (grams one decimal), matching the decision in Decisions.
+- 2026-12-04 02:16 Row 31 counts this as a bug round only if the new test fails without the fix. Clean-round count stays at 0 until this is proven.
+- 2026-12-04 02:16 Jev advisory only; its ranking was not overridden.
+- 2026-12-04 02:16 1155: loop rejected the 1154 prompt for having 8 steps (script max 5). Brief allows 8, but the script wins, so the task is resubmitted in 5 steps with the same scope.
+- 2026-12-04 02:16 1154 task kept as chosen: known duplicate and real consistency bug, Jev rank 1 at 93%.
