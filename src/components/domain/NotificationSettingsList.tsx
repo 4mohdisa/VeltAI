@@ -61,7 +61,9 @@ export function NotificationSettingsList() {
     void setNotifications(patch).then((isStored) => {
       const before = beforeSaving.current;
       saving.current -= 1;
-      if (saving.current === 0) beforeSaving.current = null;
+      // A later change still saving writes this one too, so its result decides.
+      if (saving.current > 0) return;
+      beforeSaving.current = null;
       if (isStored || queueSession() !== session || !before) return;
       void setNotifications(before);
       void rescheduleToday();

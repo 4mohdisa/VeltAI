@@ -16512,3 +16512,6 @@
 - 2026-12-04 02:25 1162: the Quick add slot-link test (?slot=Dinner and ?slot=Brunch) is parked as a new test, per the earlier decision. Not a bug.
 - 2026-12-04 02:25 1162: barcode scan 'Try again' after a failed lookup only clears the error. Left as a behaviour choice for Isa, not a bug.
 - 2026-12-04 02:25 Clean round count: 1160 and 1162 both found no bug, so the Row 31 exit count is 2 of 10. Checkpoint rounds do not count.
+- 2026-12-04 02:26 1163 checkpoint green (tsc 0, Jest 520 suites and 4632 tests, all pass), so the next full checkpoint stays at round 1177.
+- 2026-12-04 02:26 Kept the queued NotificationSettingsList bug read as the next task. It is a read round with no file changes unless a real bug is found.
+- 2026-12-04 02:26 Did not run a simulator flow: row 23 and soak simulator work stay parked until the Maestro install.
