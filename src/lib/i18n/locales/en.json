@@ -492,7 +492,8 @@
     "emptyMessage": "After logging the same meal 3 times, it appears here automatically. Or create one from a recipe.",
     "itemCount_one": "{{count}} item",
     "itemCount_other": "{{count}} items",
-    "logNow": "Log now"
+    "logNow": "Log now",
+    "logName": "Log {{name}}"
   },
   "recipesList": {
     "emptyTitle": "No recipes yet",

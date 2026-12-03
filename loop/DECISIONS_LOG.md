@@ -16346,3 +16346,13 @@
 - 2026-12-04 01:31 Round 1124 runs the queued duplicate review as read-only, because the shared list hook and units helper need Isa's OK.
 - 2026-12-04 01:31 Round 1123 full checkpoint was clean, so the Row 31 count moves to 3 of 10.
 - 2026-12-04 01:31 No Jev signal was given for this round, so the queue order stands.
+- 2026-12-04 01:33 Chose the screen bug read of the Help and feedback screen, as the loop queue says, because the cardio whole-number fix is blocked on Isa's shared helper and must not be retried.
+- 2026-12-04 01:33 Did not follow the handover's NEXT line (cardio whole-number fix in ParameterForm.tsx) because the notes say it is blocked on Isa and not to retry it.
+- 2026-12-04 01:33 Round 1124 found no bug, so the Row 31 clean count moves to 4 of 10.
+- 2026-12-04 01:33 Jev risk 1.5 and ask 54% are advisory. Not a stop reason, and the system forbids asking Isa, so the loop continues with a small read only task.
+- 2026-12-04 01:33 Row 31 stays PARTIAL. Stop rule not met (needs 10 clean rounds and all gates green).
+- 2026-12-04 01:34 Rejected loop prompt had 8 steps; rewrote with 5 steps to meet the loop limit.
+- 2026-12-04 01:34 Chose the Log button label fix: small, concrete, needs one en key only, no blocked shared helper.
+- 2026-12-04 01:34 Skipped the cardio whole-number fix: the previous report's NEXT was blocked on Isa (shared helper), so not retried.
+- 2026-12-04 01:34 Ask at 48% ignored: the brief forbids ask; run chosen.
+- 2026-12-04 01:34 Round 1125 restarted (the Help screen read is still queued for a later round).

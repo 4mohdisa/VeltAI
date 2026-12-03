@@ -109,6 +109,13 @@ const BOWL: SavedMeal = {
   created_at: '2026-11-01T12:00:00Z',
 };
 
+test('each Log now button is named for its own meal', async () => {
+  list.mockResolvedValue([BOWL, { ...BOWL, id: 'meal-2', name: 'Wrap' }]);
+  const tree = await renderList();
+  const labels = findAll(tree, (p) => p.title === en.savedMeals.logNow).map((n) => n.props.accessibilityLabel);
+  expect(labels).toEqual(['Log Bowl', 'Log Wrap']);
+});
+
 const pressLog = (tree: Tree) =>
   settle(findAll(tree, (p) => p.title === en.savedMeals.logNow)[0].props.onPress as () => void);
 

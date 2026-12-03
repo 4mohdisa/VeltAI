@@ -173,6 +173,7 @@ function SessionMeals({ session }: { session: number }) {
                   title={t('savedMeals.logNow')}
                   variant="secondary"
                   fullWidth={false}
+                  accessibilityLabel={t('savedMeals.logName', { name: m.name })}
                   loading={loggingIds.has(m.id)}
                   onPress={() => void logNow(m)}
                 />
