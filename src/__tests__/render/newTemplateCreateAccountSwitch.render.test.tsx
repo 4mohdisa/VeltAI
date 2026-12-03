@@ -2,6 +2,7 @@
 // (src/app/gym/new-template.tsx). A's new workout save is held, B signs in directly, then
 // A's save fails: B sees no error. Round 1061: a failure with A still signed in tells A.
 // Round 1070: A's save succeeding after B signs in shows B no saved toast and leaves B on the screen.
+// Round 1075: A's save succeeding with A still signed in tells A and leaves the screen.
 // The update path is covered in newTemplateAccountSwitch.render.test.tsx; this file has no
 // route `id`, so Save creates.
 // The real queue tells of the account, and the screen reads it through useSyncExternalStore.
@@ -99,6 +100,15 @@ test("A's new workout save failing after B signs in shows B no error", async () 
   await act(async () => fail(new Error('Network request failed')));
   await settle();
   expect(useToastStore.getState().current?.message).not.toBe(en.gymNewTemplate.saveFailed);
+});
+
+test("A's new workout save succeeding while A is still signed in tells A", async () => {
+  const { succeed } = await heldSaveByA();
+  jest.mocked(router.back).mockClear();
+  await act(async () => succeed());
+  await settle();
+  expect(useToastStore.getState().current?.message).toBe(en.gymSession.saved);
+  expect(router.back).toHaveBeenCalledTimes(1);
 });
 
 test("A's new workout save succeeding after B signs in shows B no saved toast", async () => {

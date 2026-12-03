@@ -16136,3 +16136,7 @@
 - 2026-12-04 00:23 The clean-round streak restarts at 0 after fix round 1073, so the 10 clean rounds count from 1074.
 - 2026-12-04 00:23 Jev ranked the next action as run at 58%. I chose the checkpoint over Jev's cheapest-looking option because the change is shared and a full run is the cheapest way to confirm it.
 - 2026-12-04 00:23 Left the Blocked on Isa items alone. They are not retried.
+- 2026-12-04 00:25 Round 1074 checkpoint was clean (tsc 0, Jest 495 suites and 4,467 tests, Go race ok, verify green). Clean streak is now 1 of 10.
+- 2026-12-04 00:25 Chose the queued new-template success-path test: a small, test-only change that closes a known gap and needs no Isa OK.
+- 2026-12-04 00:25 Kept the change to one test and one optional minimal fix. Rounds 1075 to 1077 focus on the queue, then the next bug-hunt method.
+- 2026-12-04 00:25 Agree with Jev (run 66%). No reason to override.
