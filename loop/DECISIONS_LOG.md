@@ -16734,3 +16734,10 @@
 - 2026-12-04 03:39 Round 1220 picks the label scan busy state, as the loop queue set and as Jev ranked it first. Same pattern as the 1217 and 1218 fixes, so the change stays small.
 - 2026-12-04 03:39 Checkpoint 1219 was green (tsc 0, Jest 533 suites, 4696 tests), so the next full checkpoint stays at round 1225.
 - 2026-12-04 03:39 The gym log and freeze toasts stay queued after the label scan fix, as the next bug candidate.
+- 2026-12-04 03:40 Chose the full checkpoint now, not at 1225, because rounds 1218 and 1220 changed files and ran only their own Jest file (Claude Code's own NEXT says so).
+- 2026-12-04 03:40 Checkpoint rounds do not count toward the 10 clean rounds of Row 31.
+- 2026-12-04 03:40 Gym log and freeze toasts are already closed (1211), so they are not re-run.
+- 2026-12-04 03:40 Notes condensed to fit under 600 words. Blocked and decision items kept, finished bug detail summarised.
+- 2026-12-04 03:41 Round 1221 is the full checkpoint, as set in the notes. Jev ranked the bug hunt first, but rounds 1218 and 1220 changed files without a full run, so the checkpoint comes first.
+- 2026-12-04 03:41 Prompt cut to 5 numbered steps to meet the loop limit, after the last prompt was rejected for 6 steps. The brief's 8 step limit is still an open question for Isa (queue item 10).
+- 2026-12-04 03:41 Checkpoint line is written as built, not verified, and does not count toward the Row 31 exit.
