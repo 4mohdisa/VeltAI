@@ -1,0 +1,127 @@
+// PHASE4_ROWS.md row 31, round 1073: the "Export my data" row on the Profile home
+// (src/app/profile/index.tsx) belongs to the account that asked. An export of A answered
+// after B signs in opens no share sheet and tells B nothing, and B's own tap exports for B.
+// Same shape as privacyExportAccount.render.test.tsx, with exportDoubleTap.render.test.tsx's
+// mocks for this screen. The API client is mocked, the queue is real.
+import { Share } from 'react-native';
+import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
+
+import ProfileScreen from '@/app/profile/index';
+import { useToastStore } from '@/components/display/toastStore';
+import en from '@/lib/i18n/locales/en.json';
+import { setQueueAccount } from '@/lib/offline/queue';
+import { act, allText, findAll, renderScreen, unmountAll } from './helpers';
+
+const mockExport = jest.fn();
+jest.mock('@/lib/api', () => ({
+  api: { profile: { export: (...args: unknown[]) => mockExport(...args) } },
+}));
+jest.mock('@/lib/data', () => ({
+  useUserProfile: () => ({ name: 'Sam' }),
+  useGym: () => ({
+    data: { streak: { current: 0, longest: 0, totalGymDays: 0, freezesAvailable: 0 } },
+    error: null,
+    refetch: jest.fn(),
+  }),
+}));
+jest.mock('@/components/domain/StreakCounter', () => ({ StreakCounter: () => null }));
+jest.mock('@/lib/auth/appState', () => ({ useAppState: () => ({ dispatch: jest.fn() }) }));
+jest.mock('@/lib/billing/purchases', () => ({
+  hasProEntitlement: () => false,
+  isBillingEnabled: () => false,
+  restorePurchases: jest.fn(),
+}));
+
+const METRICS: Metrics = {
+  frame: { x: 0, y: 0, width: 393, height: 852 },
+  insets: { top: 59, left: 0, right: 0, bottom: 34 },
+};
+
+const settle = () =>
+  act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+
+const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismissedAction });
+
+beforeEach(async () => {
+  await setQueueAccount('user-a');
+  mockExport.mockReset();
+  share.mockClear();
+  useToastStore.getState().dismiss();
+});
+
+afterEach(async () => {
+  unmountAll();
+  await settle();
+  await setQueueAccount(null);
+});
+
+async function render() {
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <ProfileScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  return tree;
+}
+
+type Tree = Awaited<ReturnType<typeof render>>;
+const tapExport = async (tree: Tree) => {
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityHint === en.settings.exportHint)[0];
+  // Not awaited inside: A's request may be held.
+  await act(async () => {
+    (row.props.onPress as () => void)();
+  });
+  await settle();
+};
+
+test.each(['lands', 'fails'])("A's export that %s after B signs in opens no share sheet and tells B nothing", async (outcome) => {
+  let answer: () => void = () => undefined;
+  mockExport.mockReturnValueOnce(
+    new Promise((resolve, reject) => {
+      answer = () => (outcome === 'lands' ? resolve({ profile: 'of A' }) : reject(new Error('offline')));
+    }),
+  );
+  const tree = await render();
+  await tapExport(tree);
+  expect(mockExport).toHaveBeenCalledTimes(1);
+
+  await act(() => setQueueAccount('user-b'));
+  await settle();
+  expect(allText(tree)).not.toContain(en.settings.exportPreparing);
+  answer();
+  await settle();
+
+  expect(share).not.toHaveBeenCalled();
+  expect(useToastStore.getState().current).toBeNull();
+  expect(allText(tree)).toContain(en.settings.exportTitle);
+});
+
+test("B's Export exports for B while A's export is still open", async () => {
+  let answerA: () => void = () => undefined;
+  mockExport
+    .mockResolvedValue({ profile: 'of B' })
+    .mockReturnValueOnce(new Promise((resolve) => (answerA = () => resolve({ profile: 'of A' }))));
+  const tree = await render();
+  await tapExport(tree);
+
+  await act(() => setQueueAccount('user-b'));
+  await settle();
+  await tapExport(tree);
+  expect(mockExport).toHaveBeenCalledTimes(2);
+  expect(share).toHaveBeenCalledTimes(1);
+  expect(share.mock.calls[0][0].message).toContain('of B');
+
+  answerA();
+  await settle();
+  expect(share).toHaveBeenCalledTimes(1);
+});
+
+test("the same account's export still opens the share sheet", async () => {
+  mockExport.mockResolvedValueOnce({ profile: 'of A' });
+  const tree = await render();
+  await tapExport(tree);
+  expect(share).toHaveBeenCalledTimes(1);
+});

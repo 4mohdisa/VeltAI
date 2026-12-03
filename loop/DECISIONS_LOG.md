@@ -16128,3 +16128,7 @@
 - 2026-12-04 00:20 The loop rejected the round 1071 prompt for having 6 steps (limit 5), so it never ran. Reissued as round 1072 with 5 numbered steps. Keep to 5 steps until the loop accepts more.
 - 2026-12-04 00:20 Chose the privacy export test: it is the open Row 31 queue item and matches the last round's fix pattern.
 - 2026-12-04 00:20 Removed the new-template create-path queue item: the latest report added that test (1070).
+- 2026-12-04 00:21 Round 1072 was a fix round (it found and fixed a bug), so it does not count toward the 10 clean rounds. Clean count stays at 6.
+- 2026-12-04 00:21 Chose the profile/index.tsx export leak over the create-path test because it is a privacy leak that can show one account's data to another.
+- 2026-12-04 00:21 Kept the fix local (no new shared helper) so no Isa approval is needed.
+- 2026-12-04 00:21 Sibling privacy tests are included in the run so the checkpoint is not missed.

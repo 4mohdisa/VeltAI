@@ -1,12 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1072, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1073, RUNNING)
 Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: the loop rejects prompts over 5 numbered steps (round 1071 was rejected at 6). Keep to 5 steps and up to 3 screens of one kind.
+Prompt limit: the loop rejects prompts over 5 numbered steps. Keep to 5 steps and up to 3 screens of one kind.
 
 ## Row 31 exit count
-6 clean rounds so far: 1054, 1055 (checkpoint), 1058, 1063 (checkpoint), 1069 (checkpoint), 1070.
-Round 1072 (privacy export B after direct switch) is the next candidate. A pass makes 7.
-Exit rule: 10 clean rounds, every gate green.
-Fix rounds, not counted: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068.
+Clean rounds: 1054, 1055 (checkpoint), 1058, 1063 (checkpoint), 1069 (checkpoint), 1070. That is 6.
+Fix rounds, not counted: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068, 1072 (privacy export B after direct switch, fixed).
+Exit rule: 10 clean rounds in a row, every gate green.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
@@ -18,7 +17,8 @@ TestPG: 101 tests, none skipped. The old count of 20 is stale.
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Privacy export B's tap after a direct switch (round 1072).
+- profile/index.tsx export never checks account (privacy leak). Round 1073.
+- New-template create path: no test for a successful save after a direct switch (use heldSaveByA).
 - food/detail.tsx draft() rounds grams and calories to whole numbers.
 - support.tsx mail address to one config constant.
 - account.tsx keyed by session (real path not keyed).

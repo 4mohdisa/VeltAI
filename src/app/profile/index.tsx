@@ -11,7 +11,7 @@
 // it onto the root stack unchanged. Same three parts as the scaffold: grey page,
 // blurred header strip, floating glass back button. Streak-only (no XP, no
 // ranks, no points).
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, Share, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +36,7 @@ import { hasProEntitlement, isBillingEnabled, restorePurchases } from '@/lib/bil
 import { useAppState } from '@/lib/auth/appState';
 import { isDevBuild } from '@/lib/env';
 import { navigate } from '@/lib/nav';
+import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
@@ -85,23 +86,32 @@ export default function ProfileScreen() {
   } = useGym();
   const [exporting, setExporting] = useState(false);
   // `exporting` only updates on the next render, so a second tap in the same frame would export again.
-  const exportOpen = useRef(false);
+  // Holds the account whose export is open, so another account signed in meanwhile can export.
+  const exportOpenFor = useRef<string | null | undefined>(null);
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [askedAs, setAskedAs] = useState(account);
+  if (askedAs !== account) {
+    setAskedAs(account);
+    setExporting(false);
+  }
 
   // GET /api/export → the iOS share sheet (save to Files, AirDrop, mail). Free
   // for every user: access to your own data is never plan-gated.
   const exportData = async () => {
-    if (exportOpen.current) return;
-    exportOpen.current = true;
+    if (exportOpenFor.current === account) return;
+    exportOpenFor.current = account;
     setExporting(true);
     try {
       const data = await api.profile.export();
+      // A's data never opens in a share sheet once another account (or no one) is signed in.
+      if (queueAccount() !== account) return;
       const { action } = await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.exportTitle') });
       if (action === Share.sharedAction) recordFeatureUse('export');
     } catch {
-      showToast({ message: t('settings.exportError'), tone: 'error' });
+      if (queueAccount() === account) showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {
-      exportOpen.current = false;
-      setExporting(false);
+      if (exportOpenFor.current === account) exportOpenFor.current = null;
+      if (queueAccount() === account) setExporting(false);
     }
   };
 
