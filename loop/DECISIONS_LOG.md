@@ -16530,3 +16530,6 @@
 - 2026-12-04 02:33 1169: chose add.tsx slot encoding as the next bug hunt (screen code read), small and testable; Jev ranking ignored because its 'ask' signal is forbidden by the brief.
 - 2026-12-04 02:33 1169: Jev 'stop' and 'ask' signals ignored; the brief says never ask and stop only on the listed conditions.
 - 2026-12-04 02:33 1169: full Jest stays at checkpoint 1177 per the loop queue.
+- 2026-12-04 02:34 1170: barcode Try again chosen as the next bug hunt, as queued in 1169. It is a real dead end after a failed lookup.
+- 2026-12-04 02:34 1170: Jev stop and ask signals ignored, since the brief forbids ask and the next action matches the queue.
+- 2026-12-04 02:34 1170: Jev 'run 84%' agrees with the queue, so no reason to change.
