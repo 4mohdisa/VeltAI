@@ -16455,3 +16455,6 @@
 - 2026-12-04 02:07 1148 follow-up for the 1147 partly done flag: servings and macro totals in label-scan.tsx. This is the one allowed follow-up for that task. If flagged again, park the leftover.
 - 2026-12-04 02:07 Kept the 5 step limit for the prompt.
 - 2026-12-04 02:07 Did not use Jev's risk advisory to change the order; the queue already has the scan card next.
+- 2026-12-04 02:09 Chose the checkpoint over Jev's ScanReviewCard pick because the loop script flags this round as a checkpoint and the last full gate was round 1142. Jev cannot see that flag. ScanReviewCard is next round.
+- 2026-12-04 02:09 1148 label-scan report was flagged partly done again. Per the one follow-up rule, the leftover (space before g in English copy) goes to Blocked on Isa and is not retried.
+- 2026-12-04 02:09 1148 counts as a bug round (servings and macro totals formatting fix with a failing-then-passing test).
