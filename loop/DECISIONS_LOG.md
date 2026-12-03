@@ -16307,3 +16307,7 @@
 - 2026-12-04 01:20 Jev ranked the animation mock first at 82%. Kept it as the pick. Took Jev's suggestion over my ParameterForm pick because the whole-number cardio decimal rule is on the Blocked on Isa list (do not retry) and Isa has not answered it.
 - 2026-12-04 01:20 Round 1115 counted as clean (New York DST file, 2 suites and 12 tests pass). Clean streak is now 2 (1114, 1115).
 - 2026-12-04 01:20 Full checkpoint (tsc, full Jest, Go race) moves to round 1117, after the mock fix, so the checkpoint covers it.
+- 2026-12-04 01:22 Picked the full checkpoint (queue item 1117) because the full Jest suite has not run since 1112 and round 1116 only ran the render group.
+- 2026-12-04 01:22 Step limit: the brief override (26 Nov) allows up to 8 numbered steps per prompt, which answers the open question in NEXT item 4. Use up to 8 steps from now on.
+- 2026-12-04 01:22 ParameterForm whole-number rule stays on Blocked on Isa. Not chosen, per the 1116 decision.
+- 2026-12-04 01:22 Round 1116 render group (353/353) counts as not clean for the exit count until the 1117 full run confirms it.
