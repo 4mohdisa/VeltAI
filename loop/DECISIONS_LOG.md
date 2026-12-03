@@ -16527,3 +16527,6 @@
 - 2026-12-04 02:31 Notes trimmed to under 600 words. Closed items older than round 1160 removed, and repeated Blocked items merged.
 - 2026-12-04 02:32 1168: chose the one allowed follow-up for the flagged report (Jest not run). Targeted Jest now, full Jest stays at checkpoint 1177, because the brief limits closing checks to one follow-up.
 - 2026-12-04 02:32 1168: this round is gate only, so it does not count toward the Row 31 exit rule (still 0 of 10).
+- 2026-12-04 02:33 1169: chose add.tsx slot encoding as the next bug hunt (screen code read), small and testable; Jev ranking ignored because its 'ask' signal is forbidden by the brief.
+- 2026-12-04 02:33 1169: Jev 'stop' and 'ask' signals ignored; the brief says never ask and stop only on the listed conditions.
+- 2026-12-04 02:33 1169: full Jest stays at checkpoint 1177 per the loop queue.

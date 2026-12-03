@@ -53,7 +53,7 @@ export default function AddMealScreen() {
   // Routes may already carry a query of their own (Search foods asks the food
   // tab to open focused), so pick the separator rather than always '?'.
   const withSlot = (route: string) =>
-    slot ? `${route}${route.includes('?') ? '&' : '?'}slot=${slot}` : route;
+    slot ? `${route}${route.includes('?') ? '&' : '?'}slot=${encodeURIComponent(slot)}` : route;
   // The design titles the sheet after the meal that was tapped; opened from the
   // global "+" there is no meal to name, so the generic title stands.
   const knownSlot = SLOTS.includes(slot as MealSlot) ? (slot as MealSlot) : undefined;
