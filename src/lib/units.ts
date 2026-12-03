@@ -73,7 +73,7 @@ const KJ_PER_KCAL = 4.184;
 // Number helpers
 // ---------------------------------------------------------------------------
 
-function group(value: number, fractionDigits = 0): string {
+export function group(value: number, fractionDigits = 0): string {
   return value.toLocaleString(dateLocale(i18n.language), {
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,

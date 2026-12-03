@@ -16356,3 +16356,6 @@
 - 2026-12-04 01:34 Skipped the cardio whole-number fix: the previous report's NEXT was blocked on Isa (shared helper), so not retried.
 - 2026-12-04 01:34 Ask at 48% ignored: the brief forbids ask; run chosen.
 - 2026-12-04 01:34 Round 1125 restarted (the Help screen read is still queued for a later round).
+- 2026-12-04 01:35 Chose candidate 1 over the support screen read: it is a small, contained locale bug that the last report flagged and it needs no shared-helper change.
+- 2026-12-04 01:35 Round 1125 counted as clean (no bug in the Log now label fix). Row 31 exit count is 5 of 10 going into round 1126.
+- 2026-12-04 01:35 Kept the new en key name savedMeals.logName from the last report (it follows the repo namespace). No rename needed.

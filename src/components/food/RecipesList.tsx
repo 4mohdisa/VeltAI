@@ -27,6 +27,7 @@ import { selectedFoodDate } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type Recipe } from '@/lib/api';
 import { devWarn } from '@/lib/env';
+import { group } from '@/lib/units';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 
 // What is read and opened belongs to the session it was done in: a new one starts afresh,
@@ -101,7 +102,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
     try {
       await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), day), () => {
         showRecipeToast({
-          message: t('recipesList.logged', { servings: servings.toFixed(1), name: sheetFor.name }),
+          message: t('recipesList.logged', { servings: group(servings, 1), name: sheetFor.name }),
           tone: 'success',
         });
         setSheetFor(null);
@@ -191,7 +192,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
           max={20}
           step={0.5}
           onChange={setServings}
-          formatValue={(v) => v.toFixed(1)}
+          formatValue={(v) => group(v, 1)}
         />
         <Button title={t('recipesList.log')} loading={logging} onPress={() => void confirmLog()} />
       </BottomSheet>
