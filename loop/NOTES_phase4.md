@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1115, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1116, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: 5 numbered steps (loop rejected 8 in round 1113). Up to 3 screens per prompt. Every prompt names loop/phase4 first. One follow-up round per flagged task.
+Prompt limit: 5 numbered steps. Up to 3 screens per prompt. Every prompt names loop/phase4 first. One follow-up round per flagged task.
 No ask: decide, record, carry on.
 
 ## Row 31 exit count
 Clean checkpoint 1112: tsc 0, Jest 506/506 suites, 4591/4591 tests, 10/10 snapshots.
-Clean rounds since: 1114 (property tests, 8/8, no bug). Round 1113 rejected, not counted. Need 10 unbroken clean rounds.
+Clean rounds since 1112: 1114 (property tests), 1115 (New York DST file). Round 1113 rejected, not counted. Need 10 unbroken clean rounds.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
@@ -18,10 +18,10 @@ Row 31 PARTIAL. TestPG: 101 tests, none skipped.
 4. Confirm whether prompts may hold 8 steps (brief) or 5 (loop limit).
 
 ## Loop queue
-- 1115: New York DST property file (shared body with streakProperties.test.ts).
-- 1116: full checkpoint (tsc, full Jest, Go race). Full suite not run since 1103.
+- 1116: Animation test mock lacks useReducedMotion (test setup only).
+- 1117: full checkpoint (tsc, full Jest, Go race). Full suite not run since 1103.
 - Then: diff review for duplicated code, then Maestro random runs when available.
-- CLOSED: gym Finish cardio Duration, gym exercise picker Retry, onboarding and Goals numbers, create-path save, support address, workout cardio minutes, ParameterForm optional numbers.
+- CLOSED: gym Finish cardio Duration, gym exercise picker Retry, onboarding and Goals numbers, create-path save, support address, workout cardio minutes, ParameterForm optional numbers, New York DST property file.
 
 ## Blocked on Isa (do not retry)
 - Whole-number fields accept decimals (duration, cadence, steps, split, ParameterForm cardio). Macro grams and fibre have no maximum; refuse decimals silently?
@@ -38,13 +38,13 @@ Row 31 PARTIAL. TestPG: 101 tests, none skipped.
 - Row 23 flows: delete_account.yaml needs a throwaway account; new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
 
 ## Spotted, not fixed
-SaveFood saves before the server confirms. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList, two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. support.tsx fails Prettier. Number bar in whole-number mode turns 12.5 into 125. Animation test mock lacks useReducedMotion.
+SaveFood saves before the server confirms. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList, two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. support.tsx fails Prettier. Number bar in whole-number mode turns 12.5 into 125.
 
 ## Parked
-Row 23 simulator runs (Maestro). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. phase14Regression.test.ts brittle; line 154 redundant with 155 (deletion needs Isa OK). router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on any partial 'lumo' text. Skeleton render tests use a stand-in.
+Row 23 simulator runs (Maestro). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. phase14Regression.test.ts brittle; line 154 redundant with 155 (deletion needs Isa OK). router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on any partial 'lumo' text. Skeleton render tests use a stand-in. Ring and streak copy: animation mock fix in 1116 covers the reduced-motion gap.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole. Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Blank height inches or feet count as 0. ParameterForm sends only plain decimals inside min and max. Gym Finish blocks bad required cardio Duration (en message, nothing sent). Shared hooks need Isa's OK.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole. Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Blank height inches or feet count as 0. ParameterForm sends only plain decimals inside min and max. Gym Finish blocks bad required cardio Duration (en message, nothing sent). Shared hooks need Isa's OK. Round 1116: took Jev's pick (animation mock) over ParameterForm, because the whole-number decimal rule is on Blocked on Isa (do not retry).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Answer every held request or Jest waits 15 s. Mocks must subscribe (useSyncExternalStore). Variables in jest.mock factories start with 'mock'. Render tests live in src/__tests__/render/. Grep src/__tests__ for a file name before rewording a screen. Read the branch from .git/HEAD; never run git.

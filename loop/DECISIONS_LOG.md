@@ -16304,3 +16304,6 @@
 - 2026-12-04 01:19 Full checkpoint comes next round, because the full suite has not run since round 1103.
 - 2026-12-04 01:19 Kept the prompt to 5 numbered steps (loop limit). The brief allows 8; Isa to confirm.
 - 2026-12-04 01:19 Round 1114 counts as clean (no bug, targeted gates green). Full checkpoint still due before the count is trusted.
+- 2026-12-04 01:20 Jev ranked the animation mock first at 82%. Kept it as the pick. Took Jev's suggestion over my ParameterForm pick because the whole-number cardio decimal rule is on the Blocked on Isa list (do not retry) and Isa has not answered it.
+- 2026-12-04 01:20 Round 1115 counted as clean (New York DST file, 2 suites and 12 tests pass). Clean streak is now 2 (1114, 1115).
+- 2026-12-04 01:20 Full checkpoint (tsc, full Jest, Go race) moves to round 1117, after the mock fix, so the checkpoint covers it.
