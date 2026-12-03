@@ -16670,3 +16670,6 @@
 - 2026-12-04 03:19 Chose the stale data pass because the last three rounds (1202 to 1204) were pin or no-change rounds and Row 31 needs bugs found, as the 1204 report recommended.
 - 2026-12-04 03:19 Kept 5 numbered steps per prompt (loop limit) until Isa confirms item 11.
 - 2026-12-04 03:19 Flag on the previous report is cleared: its tsc and Jest results were recorded as green, and this prompt reruns tsc.
+- 2026-12-04 03:20 1206: chose the flag follow-up checkpoint (full tsc and Jest, no changes) because the loop note requires it and the flag allows exactly one follow-up.
+- 2026-12-04 03:20 1206: stale data sweep on direct API writes is next after this checkpoint, as the 1205 report recommended.
+- 2026-12-04 03:20 1206: notes condensed to under 600 words; no open items removed, only merged.
