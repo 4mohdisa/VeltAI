@@ -16571,3 +16571,6 @@
 - 2026-12-04 02:47 Ignored the Jev ask signal: the brief forbids action ask.
 - 2026-12-04 02:47 Kept the 5 numbered step limit in the prompt (open question 11 for Isa, loop rule stands).
 - 2026-12-04 02:47 Row 31 clean round count stays at 0 of 10: a bug fix round does not count.
+- 2026-12-04 02:48 1182: chose the two toasts fix over the quiet hours shape check, because the shape check was parked in the handover and the toast is a visible user flaw.
+- 2026-12-04 02:48 1182: no full checkpoint this round; next full checkpoint stays at round 1191, since the loop rule is every 15 rounds and 1181 added three coldAnchor tests that will run then.
+- 2026-12-04 02:48 1182: the loop limits a prompt to 5 numbered steps and one component, so the prompt is a single component fix with the proof step built in.
