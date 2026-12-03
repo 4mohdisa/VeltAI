@@ -75,7 +75,8 @@ const PADS: Record<PadKey, { labelKey: string; mode: NumberEntryMode }> = {
   fibre: { labelKey: 'food.padFibre', mode: 'decimal' },
 };
 
-/** The design keeps protein, carbs and fat to 1 decimal place: ×10, round, ÷10. */
+/** The design keeps protein, carbs and fat to 1 decimal place: ×10, round, ÷10. Grams
+ *  keep the same place, so a half gram logged elsewhere is not rounded up on save. */
 const MACRO_PRECISION = 10;
 
 /** The design's grams chip: a 34pt pill with a 15/20 rounded figure and a 13pt
@@ -495,7 +496,7 @@ function DetailForm({
 
   const draft = (): FoodValues => ({
     name: name.trim() || seed.name,
-    quantityG: num(grams),
+    quantityG: num(grams, MACRO_PRECISION),
     calories: num(calories),
     protein: num(protein, MACRO_PRECISION),
     carbs: num(carbs, MACRO_PRECISION),
@@ -508,7 +509,7 @@ function DetailForm({
   const applyGrams = (next: string) => {
     setGrams(next);
     if (!per100) return;
-    const factor = num(next) / 100;
+    const factor = num(next, MACRO_PRECISION) / 100;
     const scaled = (key: keyof FoodPer100) => (per100[key] ?? 0) * factor;
     setCalories(field('calories', Math.round(scaled('calories'))));
     setProtein(field('protein', scaled('protein')));
@@ -621,7 +622,7 @@ function DetailForm({
                     color={figureColor('grams')}
                     style={{ fontSize: 15, lineHeight: 20, fontFamily: ROUNDED_FACE_BY_WEIGHT['600'] }}
                   >
-                    {`${num(grams)} ${t('food.gramsUnit')}`}
+                    {`${num(grams, MACRO_PRECISION)} ${t('food.gramsUnit')}`}
                   </Text>
                   {editing === 'grams' ? null : <Icon name="pencil" size={CHIP_GLYPH} color={color.tertiaryLabel} />}
                 </Pressable>
@@ -660,7 +661,7 @@ function DetailForm({
             kcalRow(color.label)
           )}
           <Text variant="footnote" color={color.secondaryLabel}>
-            {t('food.caloriesForGrams', { grams: num(grams) })}
+            {t('food.caloriesForGrams', { grams: num(grams, MACRO_PRECISION) })}
           </Text>
         </View>
 

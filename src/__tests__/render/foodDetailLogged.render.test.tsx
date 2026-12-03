@@ -137,6 +137,15 @@ test('switching the meal and pressing the pill moves the row', () => {
   expect(meals[0].items[0]).toMatchObject({ id: 'it_rice', quantityG: 200, calories: 400 });
 });
 
+// Row 31, round 1077: a serving logged at 12.5 g elsewhere (a scan or a custom food) keeps its
+// half gram when the sheet saves it unchanged.
+test('saving a 12.5 g row unchanged keeps 12.5 g', () => {
+  openFoodDetail({ mode: 'logged', item: { ...item, quantityG: 12.5, calories: 25 }, slot: 'Lunch' });
+  const tree = renderSheet();
+  act(() => buttonWithTitle(tree, 'Save changes')!.props.onPress());
+  expect(useFoodStore.getState().meals[0].items[0]).toMatchObject({ quantityG: 12.5, calories: 25 });
+});
+
 test('pressing "Save to my dishes" on a logged item calls saveFood with its current values', () => {
   const tree = renderSheet();
 

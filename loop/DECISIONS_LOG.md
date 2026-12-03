@@ -16143,3 +16143,7 @@
 - 2026-12-04 00:26 Chose candidate 1 over Jev's food/detail pick (94%) because the automatic check flagged round 1075 and Isa's override allows one follow-up round for that task before moving on. Jev cannot see this rule in its inputs, so this is the concrete reason. Food/detail draft() is next round.
 - 2026-12-04 00:26 Round 1075 does not count toward the clean streak until the full Jest suite and tsc are recorded green.
 - 2026-12-04 00:26 Kept the round to checks only. No app code changes, so the risk of continuing without Isa stays low.
+- 2026-12-04 00:27 Round 1076 follow-up accepted as clean: the round 1075 report shows tsc 0 errors and full Jest 495 suites, 4,468 tests green. Clean streak is now 2 (1074, 1076).
+- 2026-12-04 00:27 Round 1077 picks food/detail draft() rounding over the new-template create-path test. Reason: a 12.5 g serving saving as 13 g is a real data bug, and the Jev pick was already queued in the notes.
+- 2026-12-04 00:27 Rounding rule chosen for the fix: grams keep the typed precision, kcal stays whole. Recorded in the prompt so Claude Code logs it in decisions.
+- 2026-12-04 00:27 Prompt kept to 5 numbered steps and one screen, per the loop limit.

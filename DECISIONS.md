@@ -1267,3 +1267,9 @@ No code changed for this decision.
 - With no step key every request inserts, as before. The app does not send one yet, so nothing changes for users until it does.
 - No column, migration or new index: the exercise's id is made from the session id and the step key, and the primary key refuses a second row (`ON CONFLICT DO NOTHING`, then read the row, as for sessions and food logs). The SELECT then INSERT alternative had no column to look the key up in. A stored key with its own unique index would need a migration and Isa's OK.
 - An exercise deleted before its step is sent again is stored again, as a deleted session is.
+
+## Food sheet grams keep one decimal place (Row 31, round 1077)
+
+- `food/detail.tsx` rounded the serving to whole grams on save, so a row logged at 12.5 g by a scan or a custom food was rewritten as 13 g when the sheet saved it unchanged, for example on a meal switch. Grams now keep one decimal place, as protein, carbs and fat do (`MACRO_PRECISION`), in the save, the grams chip, the "for N g" line and the rescale. The database stores grams as `double precision`, so nothing is lost there.
+- Calories stay whole numbers: the design shows energy as a rounded figure.
+- The grams pad stays whole numbers only (`numeric` mode). Changing its keyboard is a design change and was not asked for.
