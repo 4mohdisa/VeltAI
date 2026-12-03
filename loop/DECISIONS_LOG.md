@@ -16518,3 +16518,6 @@
 - 2026-12-04 02:29 1164: NotificationSettingsList two-write fix accepted as a real bug; the last save decides the undo, and a new render test pins it.
 - 2026-12-04 02:29 1165: add.tsx ?slot= encoding parked. It is harmless (no real bug), so the loop moves to the Quick add slot test.
 - 2026-12-04 02:29 1165: Quick add slot test chosen as the next soak step, as the last report recommends. Jev ranked the same work first; this is consistent with its ranking.
+- 2026-12-04 02:30 1165 Quick add slot test added with no app change (test only; not counted toward Row 31 exit, since it is render-only).
+- 2026-12-04 02:30 1166 chose RecipesList kcal separator: a real formatting inconsistency with a small, testable fix. Jev ranked the same action as run, so the choice stands.
+- 2026-12-04 02:30 Jev ask signal ignored: brief forbids ask.

@@ -27,6 +27,7 @@ import { selectedFoodDate } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type Recipe } from '@/lib/api';
 import { devWarn } from '@/lib/env';
+import { formatNumber } from '@/lib/formatting';
 import { formatDecimal } from '@/lib/units';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 
@@ -158,7 +159,7 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
                 <CardHeaderRow title={r.name} icon="restaurant" tint={accent.yellow} />
                 <Text variant="footnote" color={color.secondaryLabel}>
                   {t('recipesList.perServing', {
-                    kcal: Math.round(r.total_calories / Math.max(1, r.serving_count)),
+                    kcal: formatNumber(r.total_calories / Math.max(1, r.serving_count)),
                     count: r.serving_count,
                   })}
                 </Text>
