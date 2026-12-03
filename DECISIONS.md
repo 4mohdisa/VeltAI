@@ -1279,3 +1279,4 @@ No code changed for this decision.
 - Calories, macro grams, macro percent and fibre on `profile/goals.tsx` save only plain 0 to 9 digits that fit exactly (`wholeNumber`, screen-local). Exponents ("3e1"), negatives, decimals and a decimal comma ("12,6") save nothing and the box goes back to the stored value; before, they were read, rounded or clamped and saved.
 - No new maximum: fibre and macro grams had none and still have none. Calories keep the store's floor and maximum (`clampCalories`); percent keeps its cap of 100.
 - Changed assertion: `goals.accountSwitch.render.test.tsx` expected fibre "12,6" to save 13; it now saves nothing.
+- Onboarding calorie draft (`onboarding/targets.tsx`) takes whole numbers only (screen-local `wholeNumber`): bad input saves nothing, the box goes back to the shown target and the range is stated; no new maximum.

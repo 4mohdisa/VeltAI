@@ -1,18 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 1090, RUNNING)
-Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: 5 numbered steps, up to 3 screens of one kind. One task per prompt.
+# Lume Loop Notes: Phase 4 (round 1091, RUNNING)
+Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
+Prompt limit: 5 numbered steps, up to 3 screens of one kind, one task per prompt.
 
 ## Row 31 exit count
-Round 1084 checkpoint (tsc + full Jest): CLEAN. tsc 0 errors; Jest 496 suites, 4,480 tests, 10 snapshots.
-Round 1086: age fix. Round 1087: Goals grams fix. Round 1088: Goals percent fix. Round 1089: Goals calories fix (wholeNumber; bad input saves nothing).
-Current clean streak: 0. Need 10 unbroken clean rounds.
-Earlier clean rounds: 1054, 1055, 1058, 1063, 1069, 1070, 1074, 1076, 1078, 1081, 1084, 1085 (test only).
-Fix rounds: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068, 1072, 1073, 1077, 1080, 1082, 1083, 1086, 1087, 1088, 1089.
+Checkpoint 1084 (tsc, full Jest): clean. Jest 496 suites, 4,480 tests.
+Fixes since: 1086 age, 1087 Goals grams, 1088 Goals percent, 1089 Goals calories, 1090 Goals fibre (wholeNumber; bad input saves nothing).
+Clean streak: 0. Need 10 unbroken clean rounds.
+Earlier clean: 1054, 1055, 1058, 1063, 1069, 1070, 1074, 1076, 1078, 1081, 1084, 1085.
+Fix rounds: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068, 1072, 1073, 1077, 1080, 1082, 1083, 1086 to 1090.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
-TestPG: 101 tests, none skipped.
-Last full gates (round 1084): tsc 0 errors; Jest 496 suites, 4,480 tests; Go 49 packages ok; verify passed.
+TestPG: 101 tests, none skipped. At round 1084: Go 49 packages ok, verify passed.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -20,24 +19,24 @@ Last full gates (round 1084): tsc 0 errors; Jest 496 suites, 4,480 tests; Go 49 
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Round 1090: Goals fibre field (num helper at goals.tsx:308). Test first, then delete num if unused.
-- Onboarding targets.tsx:67 calorie draft: parseInt accepts '2000abc' and '2000.9' (test first).
+- Round 1091: onboarding targets.tsx:67 calorie draft (parseInt accepts '2000abc', '2000.9'). Test first.
 - support.tsx mail address to one config constant.
 - account.tsx keyed by session (real path not keyed).
-- CLOSED: onboarding age (1086), Goals grams (1087), Goals percent (1088), Goals calories (1089), create-path successful save after a direct switch (1070, 1075; do not re-queue).
+- Spotted: Goals silently raises a valid calorie below the floor (800) to the floor.
+- CLOSED (do not re-queue): onboarding age 1086, Goals grams 1087, percent 1088, calories 1089, fibre 1090, create-path save after direct switch (1070, 1075).
 
 ## Blocked on Isa (do not retry)
-- Macro grams maximum: none exists. Screen uses 2^53 as a temporary cap. Needs a product value.
+- Macro grams and fibre maximum: none exists; 2^53 is a temporary cap. Goals refuses decimals silently: accept?
 - Nutrition meal list day: today or picked day (dashboard/nutrition.tsx:73).
 - mutations.ts:567: a 400 or 403 edit shows nothing.
-- Save to dishes on a logged row: duplicates on each tap.
-- Typed numbers: reject, clamp or placeholder. Comma parsing: 1,234 reads as 1.234.
-- Grams pad whole numbers only. Decimal keyboard is a design change.
+- Save to dishes on a logged row duplicates on each tap.
+- Typed numbers: reject, clamp or placeholder. Comma parsing (1,234 reads as 1.234).
+- Grams pad whole numbers only (decimal keyboard is a design change).
 - Dropped writes after a direct switch (queue.ts).
 - Macro split (deriveTargets.ts, derive.go); goals.source.
-- Prettier: no .prettierrc. Add one or drop the check. Not a gate.
+- Prettier: no .prettierrc. Not a gate.
 - Release: apply 20261201000002 to hosted Supabase.
-- Launch: Expo SDK 57; Clerk peers and pin; nested react-native-screens; npm findings.
+- Launch: Expo SDK 57; Clerk peers; nested react-native-screens; npm findings.
 - Server limits: recipe log, saved foods, saved meals. Fibre nullable.
 - Shared helpers (need OK): useSendOnce, number parser, date helpers, account switch hook, list hook, relativeTime vs ago, queue keys, screen parsers, export hook.
 - Product: custom targets, goal mode, units persistence, typed 0 macros, pasted -5, energy failed read, custom food kcal for kJ users.
@@ -47,13 +46,13 @@ Last full gates (round 1084): tsc 0 errors; Jest 496 suites, 4,480 tests; Go 49 
 - Row 23 flows: delete_account.yaml needs a throwaway account; new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
 
 ## Spotted, not fixed
-SaveFood saves first, no error if the server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals show until first read; dev builds show seed meals after a store reset. Gym exercise picker loading and error states not read. Queue flush for gym session coming back online not traced. Food/detail draft() rounds grams and calories to whole numbers. support.tsx fails Prettier. privacy.tsx and profile/index.tsx share account scoped export logic (shared hook needs OK). 5 ft with unreadable inches saves a 152 cm draft; blocked by inches error, not used.
+SaveFood saves first, no error if the server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals. Gym exercise picker loading and error not read. Gym queue flush not traced. food/detail draft() rounds. support.tsx fails Prettier. privacy.tsx and profile share export logic (needs OK). 5 ft with unreadable inches saves a 152 cm draft (blocked by inches error).
 
 ## Parked
-Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD unused (it is the email code). Round instructions expect 20 TestPG tests; 101 run.
+Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD (it is the email code). Round instructions expect 20 TestPG tests; 101 run.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts up to 5 numbered steps, up to 3 screens of one kind, one task each. Grams keep one decimal (MACRO_PRECISION), calories whole. Round 1086: age fixed with a screen-local wholeNumber helper. Round 1087: Goals grams fixed with the same helper; no upper bound yet, 2^53 as temporary cap. Round 1088: Goals percent fixed with the same helper. Round 1089: Goals calories fixed with wholeNumber; bad input saves nothing and is not clamped to the floor. Round 1090: Goals fibre next (same bug class), then onboarding targets.tsx:67.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts up to 5 steps, up to 3 screens of one kind, one task. Grams keep one decimal, calories whole. Goals fields take whole numbers only (1090, no new maximum). Round 1091: onboarding calorie draft, screen-local helper, bad input saves nothing.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore), not rely on tree.update. Variables in jest.mock factories start with 'mock'. React Native's preset makes Linking.openURL a jest.fn: call mockClear before counting. zsh does not split $VAR into paths. Repo's Jest only renders *.render.test.tsx files.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore). Variables in jest.mock factories start with 'mock'. Linking.openURL is a jest.fn: call mockClear before counting. Repo's Jest only renders *.render.test.tsx files.

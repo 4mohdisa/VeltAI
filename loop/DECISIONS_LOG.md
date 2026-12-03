@@ -16197,3 +16197,7 @@
 - 2026-12-04 00:45 Jev ranked the same family of task highest (run 94%), so no second look was needed.
 - 2026-12-04 00:45 The create path successful-save item stays closed (1070, 1075); not re-queued.
 - 2026-12-04 00:45 Rows and the status of Row 31 are unchanged: still PARTIAL, clean streak 0.
+- 2026-12-04 00:47 Chose the onboarding calorie draft: it is the next item in the loop queue and the same bug class as the closed Goals fixes (1086 to 1090).
+- 2026-12-04 00:47 Bad calorie input saves nothing and is not clamped to the floor, matching the Goals calorie decision (1089).
+- 2026-12-04 00:47 Shared helper not created, since shared helpers need Isa's OK; screen-local helper as in round 1086.
+- 2026-12-04 00:47 Round 1090 result accepted: Goals fibre fixed, 97 tests pass. Clean streak stays at 0.

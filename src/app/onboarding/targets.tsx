@@ -18,6 +18,13 @@ import { navigate } from '@/lib/nav';
 import { color, space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 
+// ASCII digits only, as a safe integer, or null. parseInt read "2000abc" and
+// "2000.9" as 2000.
+const wholeNumber = (text: string): number | null => {
+  const n = /^\d+$/.test(text.trim()) ? Number(text) : NaN;
+  return Number.isSafeInteger(n) ? n : null;
+};
+
 export default function TargetsScreen() {
   const { t } = useTranslation();
   const age = useOnboardingStore((s) => s.age);
@@ -63,10 +70,11 @@ export default function TargetsScreen() {
     // default here, and the server floors this submission on the sex the
     // onboarding POST carries, so anything else 400s the whole flow.
     // A value outside the band is refused with the range, never silently
-    // replaced by the floor or ceiling.
-    const typed = parseInt(draft, 10);
-    const calories = clampCalories(typed, sex ?? 'other');
-    if (calories !== typed) {
+    // replaced by the floor or ceiling. Text that is no whole number saves
+    // nothing and the box goes back to the shown target.
+    const typed = wholeNumber(draft);
+    if (typed == null) setDraft(String(macros.calories));
+    if (typed == null || clampCalories(typed, sex ?? 'other') !== typed) {
       setDraftError(
         t('onboarding.targets.caloriesRange', {
           min: formatNumber(calorieFloor(sex ?? 'other')),
@@ -75,7 +83,7 @@ export default function TargetsScreen() {
       );
       return;
     }
-    setCalorieTarget(calories);
+    setCalorieTarget(typed);
     setSheetOpen(false);
   };
 
