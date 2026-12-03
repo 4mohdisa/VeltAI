@@ -6,11 +6,14 @@
 // ingredient picker has a deterministic food to pick, instead of the real
 // debounced search), fill the real fields through their onChangeText, and
 // press the real save control.
+import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NewRecipeScreen from '@/app/food/new-recipe';
+import { useToastStore } from '@/components/display/toastStore';
 import { useFoodSearch } from '@/lib/data';
 import type { FoodResult } from '@/lib/mock/data';
+import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
 import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 const mockCreateRecipe = jest.fn();
@@ -104,4 +107,35 @@ test('two quick presses of Save Recipe create one recipe, and after a failed sav
     await new Promise((r) => setImmediate(r));
   });
   expect(mockCreateRecipe).toHaveBeenCalledTimes(2);
+});
+
+describe.each([
+  ['a sign out', () => setQueueAccount(null)],
+  ['a switch of account', () => setQueueAccount('user-b')],
+])("A's recipe answered after %s", (_label, leave) => {
+  afterEach(() => act(() => setQueueAccount(null)));
+
+  test.each(['saved', 'failed'] as const)('when %s shows no toast and does not go back', async (outcome) => {
+    await __resetForTests();
+    await setQueueAccount('user-a');
+    let end = { saved: () => undefined as void, failed: () => undefined as void };
+    mockCreateRecipe.mockReturnValueOnce(
+      new Promise((resolve, reject) => {
+        end = { saved: () => resolve({ id: 'recipe-1' }), failed: () => reject(new Error('503')) };
+      }),
+    );
+    const tree = renderFilled();
+    await act(async () => pressSave(tree));
+    expect(mockCreateRecipe).toHaveBeenCalledTimes(1);
+    useToastStore.setState({ current: null });
+    jest.mocked(router.back).mockClear();
+
+    await act(leave);
+    await act(async () => {
+      end[outcome]();
+      await new Promise((r) => setImmediate(r));
+    });
+    expect(useToastStore.getState().current).toBeNull();
+    expect(router.back).not.toHaveBeenCalled();
+  });
 });

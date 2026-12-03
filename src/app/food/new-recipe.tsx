@@ -26,6 +26,7 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { replace } from '@/lib/nav';
+import { queueSession } from '@/lib/offline/queue';
 import { color, layout, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
@@ -118,13 +119,17 @@ export default function NewRecipeScreen() {
     if (!canSave || sending.current) return;
     sending.current = true;
     setSaving(true);
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen.
+    const session = queueSession();
     try {
       await api.recipes.create({ name: name.trim(), serving_count: servingCount, ingredients });
+      if (queueSession() !== session) return;
       showToast({ message: t('newRecipe.saved'), tone: 'success' });
       if (router.canGoBack()) router.back();
       else replace('/food/meals');
     } catch (e) {
       devWarn('[recipe] create failed:', e);
+      if (queueSession() !== session) return;
       showToast({ message: t('newRecipe.saveFailed'), tone: 'error' });
       sending.current = false;
       setSaving(false);

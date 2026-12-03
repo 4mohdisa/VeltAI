@@ -16673,3 +16673,7 @@
 - 2026-12-04 03:20 1206: chose the flag follow-up checkpoint (full tsc and Jest, no changes) because the loop note requires it and the flag allows exactly one follow-up.
 - 2026-12-04 03:20 1206: stale data sweep on direct API writes is next after this checkpoint, as the 1205 report recommended.
 - 2026-12-04 03:20 1206: notes condensed to under 600 words; no open items removed, only merged.
+- 2026-12-04 03:21 Round 1206 flag closed: checkpoint ran tsc and full Jest, both green, so this round is a real change, not a closing check.
+- 2026-12-04 03:21 Chose the stale data sweep because it was the recommended next step in the 1206 report and it is still open.
+- 2026-12-04 03:21 Notes trimmed to about 600 words (brief limit). Finished work and repeated lines removed. Every open Blocked item, owner check and parked item is kept in short form.
+- 2026-12-04 03:21 Steps kept at five per prompt (Isa's loop limit noted in item 11 of NEXT) until Isa confirms.
