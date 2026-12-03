@@ -1,53 +1,58 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1163 to 1180
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1181 to 1195
 
 STATUS
-Row 31 is still PARTIAL (soak). No PHASE4_ROWS.md row was newly built, and nothing is in progress.
+Row 31 is still PARTIAL. No PHASE4_ROWS.md row was newly built, and nothing is in progress. Each round has one line in the row 31 notes.
 
-Last full checkpoint, round 1175, all green:
+Last full checkpoint, round 1191, all green:
 - tsc: 0 errors.
-- Jest: 526 of 526 suites, 4649 of 4649 tests, 10 snapshots.
+- Jest: 532 of 532 suites, 4662 tests, 10 snapshots.
 
-Two test files were added after that checkpoint (savedMealsList.coldAnchor and recipesList.coldAnchor), so the full suite has not been re-run since.
+Changed since then, with only the changed or related suites run:
+- new-recipe.tsx and recipeCreate.render.test.tsx (round 1193).
+- gymSessionSameDay.render.test.tsx (round 1195).
 
-FIXES (each has a test that failed on the old line)
-- src/components/domain/NotificationSettingsList.tsx:
-  - Overlapping saves are no longer undone. Only the last running save decides. Test: notifications.twoStoredWrites.
-  - Quiet hours wrap past midnight. Test: notificationSettings.quietWrap.
-  - A null quiet hours row is editable, starting from the default window. Test: in notificationSettings.render.
-- src/components/forms/Stepper.tsx: new wrap option, with one stepBy function for the buttons and VoiceOver. Only the quiet hours steppers use it.
-- src/lib/notifications/types.ts: DEFAULT_NOTIFICATION_SETTINGS is declared with "satisfies", so its quietHours is never null.
-- src/components/food/RecipesList.tsx: kcal goes through formatNumber (recipesList.kcalFormat), and the log follows today (recipesList.coldAnchor).
-- src/app/food/add.tsx: ?slot= is encoded with encodeURIComponent (addMenuSlotEncoding).
-- src/app/food/quick-add.tsx: followToday() runs before selectedFoodDate() (quickAdd.coldAnchor).
-- src/components/food/SavedMealsList.tsx: the same (savedMealsList.coldAnchor).
-- Test only, no app change needed: quickAdd.slotFromLink.
-- The row 31 notes in PHASE4_ROWS.md have entries for rounds 1171, 1172 and 1173.
+FIXES (each test was proved to fail on the old line)
+- label-scan.tsx: followToday() runs before selectedFoodDate() (labelScan.coldAnchor). It also has a sending ref, the double tap guard (labelScan.doublePress).
+- quick-add.tsx: sending ref (quickAdd.doublePress).
+- new-recipe.tsx: sending ref (recipeCreate.render, which now has renderFilled and pressSave helpers).
+- New en-only error keys, each in ENGLISH_ONLY in localeParity.test.ts:
+  - notifications.saveFailed, used by NotificationSettingsList.tsx. settings.notifications is already the "Notifications" title string, so the key cannot go under it.
+  - settings.privacyDetails.aiTurnOffNotSaved, used by privacy.tsx.
+  - settings.accountDetails.nameNotSaved, used by account.tsx.
+- Tests that pin code which was already right:
+  - notificationSettings.refusedToast: one toast per refused save.
+  - gymSessionSameDay: Finish pressed twice in one act, which pins checkingRef.
 
 DECISIONS
-- followToday() moves the day only when today was showing, so a past day the user chose stays chosen.
-- Barcode "Try again" already re-arms the scanner, so it was not a bug and nothing changed.
-- Shape checks on a saved quiet hours value are parked.
+- Double tap guard pattern: a ref is checked at the start of the handler and set in the same tap as setSaving. It is cleared on a failed save, and also when the screen stays open after a save.
+- These needed no change:
+  - My dishes "+": its write is synchronous.
+  - custom-food.tsx: guarded by its saved ref, pinned since round 1032.
+  - All selectedFoodDate() call sites: swept in round 1186, no gap.
+- preferences.food.saveFailed is left only on the Food screens (preferences.tsx, mutations.ts).
 
 WAITING ON ISA
-- Should null quiet hours mean "off"? There is no off switch.
+- es and fr text for the three new keys and the older English-only keys.
+- Null quiet hours as "off".
 - The 0 kcal rule and the 1143 and 1144 decisions.
-- One decimal vs whole grams (formatGrams).
-- The space before "g" in the English macro text.
-- The server limits for saved foods, saved meals and recipe logs.
-- es and fr text for the English-only keys.
+- formatGrams: one decimal or whole grams.
+- The space before "g".
+- The server limits.
 
-NOT FIXED
-- src/app/food/label-scan.tsx line 167 reads selectedFoodDate() without followToday(). This is the last cold anchor gap, and the recommended next task.
+NOT FIXED / NEXT
+- Recommended next: check the double tap gap in feedback send (src/app/profile/feedback.tsx, FeatureRatingForm.tsx) and src/app/gym/new-template.tsx. new-template's canSave reads the saving state, not a ref.
+- One ScanReviewCard act warning, likely from scanReviewKcalFormat.render.test.tsx.
 - Custom goals are never saved.
-- src/lib/settings/store.ts line 207 accepts a malformed saved quiet hours value (parked).
-- Quiet hours are device only (Keychain key lume.notificationSettings). The backend has none.
+- src/lib/settings/store.ts line 207 accepts malformed quiet hours (parked).
+- Quiet hours are device only; the backend has none.
+- Many files already fail prettier --check.
 
 GOTCHAS
 - Read the branch from .git/HEAD; never run git.
 - Node 22: ~/.nvm/versions/node/v22.23.5/bin.
 - Jest: --ci only, inside a perl alarm, never -u. In zsh, use ${=files}.
-- Prove each fix by restoring the old lines from a /tmp copy, then cmp.
-- The render helper findAll takes a tree, not a node; call node.findAll on a node.
+- The test files end in .render.test.tsx.
+- The tapHost helper wraps each tap in its own act, so the screen re-renders between taps. To test a same-tap double press, call onClick or onPress twice inside one act.
+- Prove each fix by restoring the old file from /tmp, then cmp.
 - Fixed clock: jest.useFakeTimers({ now, doNotFake: ['setImmediate'] }), then reset useFoodStore.
-- In the recipe Log flow there are two "Log" buttons; the last one is in the sheet.
 - No simulator runs; that is row 23.
