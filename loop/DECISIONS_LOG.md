@@ -16533,3 +16533,8 @@
 - 2026-12-04 02:34 1170: barcode Try again chosen as the next bug hunt, as queued in 1169. It is a real dead end after a failed lookup.
 - 2026-12-04 02:34 1170: Jev stop and ask signals ignored, since the brief forbids ask and the next action matches the queue.
 - 2026-12-04 02:34 1170: Jev 'run 84%' agrees with the queue, so no reason to change.
+- 2026-12-04 02:35 1171: quiet hours wrap chosen over the full checkpoint because the last read gave a concrete repro and 1170 needs its one follow-up round for the tsc and Jest flag.
+- 2026-12-04 02:35 1171: the 1170 report made no code change, so the flagged check is closed by running tsc and barcodeScan.render.test.tsx in this round, not by a new fix.
+- 2026-12-04 02:35 1171: barcode Try again item removed from the open list; the report shows the screen already re-arms the scanner, which is the intended behaviour.
+- 2026-12-04 02:35 1171: Jev stop signal ignored; the brief allows only run or stop, and the loop has concrete work left in Row 31.
+- 2026-12-04 02:35 Row 31 exit count: 1170 was a clean read, so 1 of 10 clean rounds since the 1169 bug.

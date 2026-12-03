@@ -88,6 +88,7 @@ export function NotificationSettingsList() {
       value={hours[edge]}
       max={LAST_QUIET_TIME}
       step={QUIET_STEP}
+      wrap
       formatValue={clock}
       onChange={(min) => setQuiet(edge, min)}
       error={edge === 'end' && hours.start === hours.end ? t('notifications.quietHours.sameTime') : undefined}

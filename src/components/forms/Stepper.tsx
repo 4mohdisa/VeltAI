@@ -1,5 +1,6 @@
 // Stepper — minus / value / plus for small integer quantities (meals per day,
-// daily notification cap, etc.). Buttons disable at the min/max bounds.
+// daily notification cap, etc.). Buttons disable at the min/max bounds, unless
+// `wrap` carries a step past one bound round to the other (a clock time).
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -16,6 +17,7 @@ export type StepperProps = FieldShellProps & {
   step?: number;
   onChange: (value: number) => void;
   formatValue?: (value: number) => string;
+  wrap?: boolean;
   testID?: string;
 };
 
@@ -26,6 +28,7 @@ export function Stepper({
   step = 1,
   onChange,
   formatValue,
+  wrap = false,
   label,
   helper,
   error,
@@ -34,8 +37,14 @@ export function Stepper({
   testID,
 }: StepperProps) {
   const { t } = useTranslation();
-  const canDecrement = !disabled && value > min;
-  const canIncrement = !disabled && value < max;
+  const canDecrement = !disabled && (wrap || value > min);
+  const canIncrement = !disabled && (wrap || value < max);
+  const stepBy = (delta: number) => {
+    const next = value + delta;
+    if (next > max) return wrap ? min : max;
+    if (next < min) return wrap ? max : min;
+    return next;
+  };
 
   const button = (name: 'remove' | 'add', enabled: boolean, onPress: () => void, a11y: string) => (
     <Pressable
@@ -71,16 +80,16 @@ export function Stepper({
         accessibilityState={{ disabled: !!disabled }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) => {
-          if (e.nativeEvent.actionName === 'increment' && canIncrement) onChange(Math.min(max, value + step));
-          else if (e.nativeEvent.actionName === 'decrement' && canDecrement) onChange(Math.max(min, value - step));
+          if (e.nativeEvent.actionName === 'increment' && canIncrement) onChange(stepBy(step));
+          else if (e.nativeEvent.actionName === 'decrement' && canDecrement) onChange(stepBy(-step));
         }}
         style={{ flexDirection: 'row', alignItems: 'center', gap: space.lg }}
       >
-        {button('remove', canDecrement, () => onChange(Math.max(min, value - step)), t('common.decrease'))}
+        {button('remove', canDecrement, () => onChange(stepBy(-step)), t('common.decrease'))}
         <Text variant="statSmall" color={color.black} style={{ minWidth: 48, textAlign: 'center' }}>
           {valueText}
         </Text>
-        {button('add', canIncrement, () => onChange(Math.min(max, value + step)), t('common.increase'))}
+        {button('add', canIncrement, () => onChange(stepBy(step)), t('common.increase'))}
       </View>
     </FieldShell>
   );
