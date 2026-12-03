@@ -4,7 +4,7 @@
 // creates a session, logs the exercises, and marks the day complete — every step
 // wrapped so a backend failure still leaves the screen with a toast.
 import type { JSX } from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, KeyboardAvoidingView, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutUp } from 'react-native-reanimated';
 import { router, useLocalSearchParams, useNavigation, type Href } from 'expo-router';
@@ -30,6 +30,7 @@ import { color, motion, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
 import { logGymSession } from '@/lib/data';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 // One row in the checklist — a planned template exercise or a user-added extra.
 type Row = {
@@ -188,7 +189,14 @@ function inputFor(row: Row, st: RowState | undefined): GymExerciseInput | null {
   };
 }
 
+// A workout ticked here belongs to the session it was ticked in: a new one starts afresh,
+// and a Finish whose status read ends after it saves nothing.
 export default function GymSessionScreen(): JSX.Element {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <GymSession key={session} session={session} />;
+}
+
+function GymSession({ session }: { session: number }): JSX.Element {
   const { t } = useTranslation();
   const { today, loading, isError, refetch, revalidate } = useToday();
   const { sessions: history } = useGymRange(HISTORY_DAYS, useLocalDay());
@@ -473,11 +481,12 @@ export default function GymSessionScreen(): JSX.Element {
           checkingRef.current = false;
           setSaving(false);
         }
+        if (queueSession() !== session) return;
       }
       if (alreadyLogged()) setConfirmMessage(successMessage);
       else void saveWorkout(successMessage);
     },
-    [dirty, mode, today, saveWorkout, t],
+    [dirty, mode, today, saveWorkout, t, session],
   );
 
   const closeConfirm = () => setConfirmMessage(null);

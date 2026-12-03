@@ -15972,3 +15972,6 @@
 - 2026-12-03 12:26 Row 31 exit count reset to 0. Round 1036 found a new screen inconsistency (Meals today follows the Food tab day, the ring follows today). Under the count rule it is a new bug, even though the fix needs Isa. Rounds 1037 to 1046 must find none.
 - 2026-12-03 12:26 Round 1037 is a read-only account switch trace because the 1036 report said it was not traced. It is the open gap in the bug hunt and the ring and totals path already had one pass.
 - 2026-12-03 12:26 Chose candidate 1 over the diff review and gate rerun: the gates were green at 1031 and the unchecked path is a real data-leak risk across accounts.
+- 2026-12-03 12:29 Round 1038 chose run over Jev's ask (76%): the brief forbids ask, and the open Nutrition day question is already on Blocked on Isa.
+- 2026-12-03 12:29 Round 1037 was clean (no bug, no change), so the Row 31 exit count is 1 of 10. Round 1036 reset the count; 1037 starts the new run.
+- 2026-12-03 12:29 Bug hunt rotation: next method after the 1037 read-only trace is a code read of a screen (gym session).
