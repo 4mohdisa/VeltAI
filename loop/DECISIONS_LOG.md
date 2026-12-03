@@ -15979,3 +15979,8 @@
 - 2026-12-03 12:32 Round 1038 found a bug, so the Row 31 exit count resets to 0. Rounds 1039 to 1048 must find no new bug.
 - 2026-12-03 12:32 Kept the task to one screen pair and one check so it fits one round. Full suites are not needed for a read and a narrow fix.
 - 2026-12-03 12:32 Did not ask Isa about the sign-out alert question: it is a read-only check and the brief says never ask.
+- 2026-12-03 12:34 Round 1039 found a real bug (new-template.tsx), so the row 31 exit count stays at 0; rounds 1040 to 1049 must be clean.
+- 2026-12-03 12:34 Chose candidate 1 because it is the same bug class just fixed in two other screens and it is a bug hunt method, not a polish task.
+- 2026-12-03 12:34 Jev signal (run 49%, ask 39%, stop 12%) agrees with run; ask is not used because the brief forbids it.
+- 2026-12-03 12:34 Candidate 2 parked until candidate 1 is done: it is cosmetic and a local-only effect.
+- 2026-12-03 12:34 Candidate 3 parked: performance nit, no bug.

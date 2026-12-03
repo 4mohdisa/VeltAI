@@ -2,7 +2,7 @@
 // "Rest day"); tapping opens a sheet to pick one of the user's templates or a
 // rest day. Schedule writes are best-effort: the row updates optimistically so
 // the choice sticks even if the API call fails.
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { PixelRatio, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +18,7 @@ import { api } from '@/lib/api';
 import { useSchedule, useTemplates } from '@/lib/data/gymSchedule';
 import { categoryAccent, color, layout, opacity, radius, space, surface } from '@/lib/design/tokens';
 import { navigate } from '@/lib/nav';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { ScheduleDay, WorkoutTemplate } from '@/lib/types';
 
 /** Weekday gutter — every workout name starts on one edge (design §3.6). */
@@ -40,7 +41,14 @@ const SHEET_LIST_MAX_HEIGHT = 0.7;
 const dayLabelStyle = (): TextStyle => ({ fontSize: 15, fontWeight: '600', lineHeight: 20 * PixelRatio.getFontScale() });
 const sheetRowNameStyle = (): TextStyle => ({ fontSize: 15, fontWeight: '500', lineHeight: 20 * PixelRatio.getFontScale() });
 
+// A day's choice shows over the read schedule until the next read, and belongs to the
+// session it was made in: a new one starts afresh.
 export default function ScheduleScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <Schedule key={session} />;
+}
+
+function Schedule() {
   const { t, i18n } = useTranslation();
   const { schedule, loading: sLoading, isError: sError, refetch } = useSchedule();
   const { templates, loading: tLoading } = useTemplates();
