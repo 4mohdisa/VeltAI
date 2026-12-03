@@ -16659,3 +16659,6 @@
 - 2026-12-04 03:16 Jev ask 52% and stop 26% ignored: the brief forbids ask, the Row 31 exit is not met, and there is no concrete blocker. Chose run.
 - 2026-12-04 03:16 The flag on round 1201 is handled as its one follow-up. No second closing check on that task. Its leftovers (stepper wrap render test, store.ts:207) stay Parked.
 - 2026-12-04 03:16 Round 1201 counts as a gate round, so the clean-round count stays at 0 of 10.
+- 2026-12-04 03:17 Picked the queued new-template double tap fix: it is the next item in the loop queue and a concrete duplicate-save risk.
+- 2026-12-04 03:17 Round 1202 feedback send path was clean; no app change, pin only, so no follow-up needed there.
+- 2026-12-04 03:17 Kept the 5 numbered step limit from the loop notes; brief allows 8 but Isa's item 11 is still open.
