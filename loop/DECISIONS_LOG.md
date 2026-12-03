@@ -15958,3 +15958,8 @@
 - 2026-12-03 12:21 Chose the Row 31 bug hunt round over the others because the exit rule (10 clean rounds in a row) needs it and the count is at 0 of 10.
 - 2026-12-03 12:21 Jev suggested ask 25%. Not used: the brief forbids ask, so open questions stay on Blocked on Isa.
 - 2026-12-03 12:21 Did not treat the Gemini model deadline (1 Dec 2026) as blocking. It is Isa's live key step and is already on NEXT.
+- 2026-12-03 12:22 Round 1034 found no new bug, so the exit count moves to 1 of 10 (rounds 1035 to 1043 must also be clean).
+- 2026-12-03 12:22 Chose property tests on units as the next bug hunt method (brief: property based tests on logic). It is read and test only, so it stays inside the shared helper rule.
+- 2026-12-03 12:22 No code change to src/lib/units.ts: it is a shared helper and needs Isa's OK, so any failure is parked under Blocked on Isa.
+- 2026-12-03 12:22 The mutations.ts:567 refusal case stays on Blocked on Isa. It is not reachable from the detail sheet and needs a shared helper change.
+- 2026-12-03 12:22 Five numbered steps, because the loop rejects prompts above five steps.
