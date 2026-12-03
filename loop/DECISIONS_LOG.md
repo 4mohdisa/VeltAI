@@ -16493,3 +16493,8 @@
 - 2026-12-04 02:21 1159: chose the saved.tsx size-limit check (queued at 1158, flagged in the last report) over the Quick add read. It is a concrete drift risk with a small test, so it is a quick closing fix.
 - 2026-12-04 02:21 1159: Jev was split (ask 49, run 43, advisory only). Running, because the handover names Quick add as NEXT but the flagged duplicate is one small change that a test can prove.
 - 2026-12-04 02:21 1159: the flagged task gets its one follow-up round. If it is flagged again, park the leftover and move on.
+- 2026-12-04 02:22 Round 1159 follow-up closed: add() now uses one foodItemFromSaved item for the size check and the log. The test passes with the old lines restored, so it guards drift only.
+- 2026-12-04 02:22 Chose Quick add read (queue item 2) because it is the next queued read and the handover names it as NEXT.
+- 2026-12-04 02:22 Did not pick the gram format from the latest report NEXT, because it is Blocked on Isa item 10.
+- 2026-12-04 02:22 Jev said ask 69 percent. Ignored, because the brief forbids asking and the queued read is a real open item.
+- 2026-12-04 02:22 Row 31 clean-round count stays at 0 of 10. Checkpoint at round 1164 as the loop script sets.
