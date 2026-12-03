@@ -15963,3 +15963,8 @@
 - 2026-12-03 12:22 No code change to src/lib/units.ts: it is a shared helper and needs Isa's OK, so any failure is parked under Blocked on Isa.
 - 2026-12-03 12:22 The mutations.ts:567 refusal case stays on Blocked on Isa. It is not reachable from the detail sheet and needs a shared helper change.
 - 2026-12-03 12:22 Five numbered steps, because the loop rejects prompts above five steps.
+- 2026-12-03 12:23 Chose the bug hunt read of the calorie ring over the tidy-up, because row 31 exit count needs clean bug hunt rounds and the tidy-up is parked as polish.
+- 2026-12-03 12:23 Did not follow the Jev suggestion to ask Isa about mutations.ts:567: the brief forbids ask, and the item is already on Blocked on Isa, so it stays there.
+- 2026-12-03 12:23 Counted round 1035 as clean (no new bug). Exit count is now 2 of 10; rounds 1036 to 1043 must also be clean with all gates green.
+- 2026-12-03 12:23 Stop not chosen: row 31 exit rule is not met and soak has not run on the simulator (Maestro missing, owner check pending).
+- 2026-12-03 12:23 Mutations.ts:567 fix stays parked until Isa approves the shared helper change.
