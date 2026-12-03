@@ -16009,3 +16009,7 @@
 - 2026-12-03 12:45 Chose the success-path guard over the planned checkpoint: the report shows a live bug in the file just edited, and the fix is small and tested. Checkpoint moves to round 1048.
 - 2026-12-03 12:45 Round 1046 counted as not clean (it found a real bug), so the Row 31 clean count stays at 0.
 - 2026-12-03 12:45 Jev ranked run highest (81%); agreed.
+- 2026-12-03 12:47 Chose the full checkpoint because the last report and the queue both put it first, and the last two changes (1046 and 1047) have not had a full gate run yet.
+- 2026-12-03 12:47 Did not add the create path test this round: it is a small follow-up, and the checkpoint should show the current state first.
+- 2026-12-03 12:47 Left the test.failing Nutrition test and all Blocked on Isa items untouched, as the brief and Isa's instructions require.
+- 2026-12-03 12:47 Row 31 clean count stays at 0. Round 1047 found a success path bug, so it is not clean. The count restarts after the checkpoint if it passes and a clean bug hunt round follows.

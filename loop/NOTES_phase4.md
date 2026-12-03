@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1047, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1048, RUNNING)
 Goal: every row BUILT or EXACT and the soak row exit rule met. Branch loop/phase4 only. Never push, merge or switch. Owner steps: OWNER_CHECKS_phase4.md.
 
 ## Row 31 exit count
@@ -8,8 +8,9 @@ Round 1042: checkpoint green (tsc 0, Jest 487 suites, 4,448 tests).
 Round 1043: log-session.tsx keyed by queueSession; switch test added.
 Round 1044: no screen bug. Clean count: 1.
 Round 1045: schedule.tsx failed save after direct switch fixed. Not clean.
-Round 1046: new-template.tsx failed-save guard added (with test). Found success-path bug. Not clean.
-Round 1047: success-path guard in new-template.tsx (in progress).
+Round 1046: new-template.tsx failed-save guard added (with test). Not clean.
+Round 1047: new-template.tsx success-path guard added (with test). Not clean.
+Round 1048: full checkpoint (in progress).
 Need 10 clean rounds in a row with every gate green.
 
 ## Status
@@ -22,8 +23,9 @@ Last full gates (1042): tsc 0, Jest 487 suites and 4,448 tests. Older (1031): li
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Round 1048: full checkpoint (tsc, full Jest, Go race, npm run verify).
-- Round 1049: audit keyed-screen tests (session.tsx, log-session.tsx, profile screens) for the mutable mock plus tree.update pattern.
+- Round 1049: add create path test for new-template.tsx account switch guard (same pattern as the update test).
+- Round 1050: audit keyed-screen tests (session.tsx, log-session.tsx, profile screens) for the mutable mock plus tree.update pattern.
+- Then: food/detail.tsx Save to dishes duplicate (spotted, not blocked).
 - nutritionMealsToday.render.test.tsx has a deliberate test.failing; flips once Isa picks the Nutrition day.
 
 ## Blocked on Isa (do not retry)
@@ -45,7 +47,7 @@ Last full gates (1042): tsc 0, Jest 487 suites and 4,448 tests. Older (1031): li
 - Placeholder you@example.com in signup.tsx is untranslated (copy change for Isa).
 
 ## Spotted, not fixed
-SaveFood saves first, no error if server refuses (shared helper). Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Export and support mailto double tap. Support email hard-coded in support.tsx. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks (gymSchedule, energy); four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: dev seed meals show until first read. Gym exercise picker loading and error states not read. Queue flush for a gym session coming back online not traced. Feature feedback mount event fires again on log-session after account switch (harmless). food/detail.tsx Save to dishes adds a duplicate on every tap. Unicode-digit input shows NaN; MAX_VALUE in lb or kJ shows infinity.
+SaveFood saves first, no error if server refuses (shared helper). Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Export and support mailto double tap. Support email hard-coded in support.tsx. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks (gymSchedule, energy); four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: dev seed meals show until first read. Gym exercise picker loading and error states not read. Queue flush for a gym session coming back online not traced. Feature feedback mount event fires again on log-session after account switch (harmless). food/detail.tsx Save to dishes adds a duplicate on every tap. Unicode-digit input shows NaN; MAX_VALUE in lb or kJ shows infinity. custom-food.tsx reads 1,234 as 1.234. new-template.tsx create path has no own test (same guard as update).
 
 ## Parked
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt (trackScanStart). GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. account.tsx keys guard by session number. row27_soak header says E2E_PASSWORD unused (it is the email code).
