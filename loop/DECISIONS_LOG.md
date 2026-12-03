@@ -16031,3 +16031,8 @@
 - 2026-12-03 12:52 Used a local ref guard, not useSendOnce, because shared helpers need Isa's OK.
 - 2026-12-03 12:52 No simulator flow this round, per override 7.
 - 2026-12-03 12:52 The clean count resets to 0 when this real bug is fixed, per the Row 31 exit rule.
+- 2026-12-03 12:54 Chose the new-template.tsx toast guard: a concrete, unblocked bug already spotted in the last two handovers, with a proven pattern to copy (schedule.tsx).
+- 2026-12-03 12:54 Did not pick custom-food.tsx comma parsing: it is on Blocked on Isa under Product (1,234 reads as 1.234), so it waits for Isa's decision.
+- 2026-12-03 12:54 Did not pick detail.tsx draft() rounding: also on Blocked on Isa under Product.
+- 2026-12-03 12:54 Clean count resets to 0 because round 1050 fixed a real bug (Save to dishes duplicate). Need 10 clean rounds in a row again.
+- 2026-12-03 12:54 Keyed-screen test audit and Save changes double-tap guard stay in the queue for later rounds.
