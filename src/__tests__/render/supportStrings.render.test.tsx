@@ -6,6 +6,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import SupportScreen from '@/app/profile/support';
 import { showToast } from '@/components/display/toastStore';
+import { SUPPORT_EMAIL } from '@/lib/config/support';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
@@ -64,7 +65,7 @@ test.each([
   });
 
   expect(showToast).toHaveBeenLastCalledWith({
-    message: locale.support.mailError.replace('{{email}}', 'lumofit@gmail.com'),
+    message: locale.support.mailError.replace('{{email}}', SUPPORT_EMAIL),
     tone: 'error',
   });
 });

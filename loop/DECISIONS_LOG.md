@@ -16214,3 +16214,6 @@
 - 2026-12-04 00:52 Jev put ask at 82% and I kept run. The brief forbids action ask and says park and carry on. The task is small, already queued and needs no Isa decision, so there is nothing for Isa to answer. Jev cannot see the no-ask rule.
 - 2026-12-04 00:52 Kept the Jev pick (support.tsx) over the others because it is queued, small and blocks nothing.
 - 2026-12-04 00:52 Asked Claude Code not to reformat support.tsx, since Prettier is not a gate and the file already fails it.
+- 2026-12-04 00:53 Round 1094: chose the queued support test step (tiny, no Isa decision, blocks nothing), as the latest report recommended.
+- 2026-12-04 00:53 Round 1093 was a refactor (shared SUPPORT_EMAIL constant), not a bug find, so the clean streak stays at 0 and does not count toward the 10 needed.
+- 2026-12-04 00:53 Kept the web copy in web/lib/site.ts and the productName check as they are. Sharing config across packages needs Isa's OK.
