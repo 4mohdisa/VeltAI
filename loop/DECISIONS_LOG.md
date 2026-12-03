@@ -16140,3 +16140,6 @@
 - 2026-12-04 00:25 Chose the queued new-template success-path test: a small, test-only change that closes a known gap and needs no Isa OK.
 - 2026-12-04 00:25 Kept the change to one test and one optional minimal fix. Rounds 1075 to 1077 focus on the queue, then the next bug-hunt method.
 - 2026-12-04 00:25 Agree with Jev (run 66%). No reason to override.
+- 2026-12-04 00:26 Chose candidate 1 over Jev's food/detail pick (94%) because the automatic check flagged round 1075 and Isa's override allows one follow-up round for that task before moving on. Jev cannot see this rule in its inputs, so this is the concrete reason. Food/detail draft() is next round.
+- 2026-12-04 00:26 Round 1075 does not count toward the clean streak until the full Jest suite and tsc are recorded green.
+- 2026-12-04 00:26 Kept the round to checks only. No app code changes, so the risk of continuing without Isa stays low.
