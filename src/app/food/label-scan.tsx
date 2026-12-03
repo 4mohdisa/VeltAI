@@ -36,6 +36,7 @@ import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradeP
 import { mealSlotName } from '@/lib/mealSlotName';
 import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { queueSession } from '@/lib/offline/queue';
 import type { MealSlot } from '@/lib/mock/data';
 
 type Phase = 'capture' | 'reading' | 'review';
@@ -188,6 +189,8 @@ export default function LabelScanScreen() {
     }
     sending.current = true;
     setSubmitting(true);
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen.
+    const session = queueSession();
     let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
     let row: { id: string } | null;
     try {
@@ -216,11 +219,13 @@ export default function LabelScanScreen() {
       // Stay on the review screen. This used to navigate away regardless, so a
       // failed save discarded every per-serving macro the user had just typed
       // in by hand, with no retry — the error toast was the only trace.
+      if (queueSession() !== session) return;
       showToast({ message: t('labelScan.saveFailed'), tone: 'error' });
       sending.current = false;
       setSubmitting(false);
       return;
     }
+    if (queueSession() !== session) return;
     showToast(row ? { message: t('labelScan.saved'), tone: 'success' } : queuedToast);
     router.replace('/(tabs)/food');
   };

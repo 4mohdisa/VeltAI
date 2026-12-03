@@ -16685,3 +16685,6 @@
 - 2026-12-04 03:24 Kept the fix in the screen, not in shared saveFoodLog: changing its return value would touch every caller at once, and the screen fix is smaller and provable.
 - 2026-12-04 03:24 Prompt kept to 5 numbered steps, one screen, because the loop rejected the last prompt with 7 steps. Treating the loop's 5 step limit as the working rule until Isa confirms item 11.
 - 2026-12-04 03:24 No es or fr changes: English only override.
+- 2026-12-04 03:26 Chose label-scan.tsx first, as the loop queue says, because it is the same stale session pattern fixed in quick-add (1208).
+- 2026-12-04 03:26 Kept the prompt at 5 numbered steps (loop limit) for one screen.
+- 2026-12-04 03:26 Set the test proof on the before copy in /tmp, so the fix is shown to fail on the old lines, as the gotchas require.

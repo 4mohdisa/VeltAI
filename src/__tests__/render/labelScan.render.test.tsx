@@ -14,6 +14,7 @@ import LabelScanScreen from '@/app/food/label-scan';
 import { hasAiConsent } from '@/lib/ai/consent';
 import { ApiError } from '@/lib/api';
 import { useToastStore } from '@/components/display/toastStore';
+import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 // The capture viewfinder renders CaptureGuidanceOverlay, which reads
@@ -213,4 +214,71 @@ test.each([
   const body = mockSaveFoodLog.mock.calls[0][2] as Record<string, unknown>;
   expect(body.fibre).toBe(saved);
   expect(body.calories).toBe(370);
+});
+
+describe('a save still being sent', () => {
+  /** Reads a label, then presses Save with the write held; `end` lets it succeed or fail later. */
+  async function heldSave() {
+    let end = { saved: () => undefined as void, failed: () => undefined as void };
+    mockSaveFoodLog.mockReturnValueOnce(
+      new Promise((resolve, reject) => {
+        end = { saved: () => resolve({ id: 'row-1' }), failed: () => reject(new Error('Bad Request')) };
+      }),
+    );
+    mockTakePicture.mockResolvedValue({ base64: 'b64-held' });
+    mockScanLabel.mockResolvedValue({
+      food_name: 'Rolled Oats',
+      serving_size_g: 100,
+      calories_per_100g: 370,
+      protein_per_100g: 13,
+      carbs_per_100g: 60,
+      fat_per_100g: 7,
+      confidence: 90,
+    });
+    const tree = renderScreen(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <LabelScanScreen />
+      </SafeAreaProvider>,
+    );
+    pressCapture(tree);
+    await settle();
+    await settle();
+    useToastStore.getState().dismiss();
+    jest.mocked(router.replace).mockClear();
+    await act(async () => (findAll(tree, (p) => p.title === 'Save to food log')[0].props.onPress as () => void)());
+    expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
+    return end;
+  }
+
+  beforeEach(async () => {
+    await __resetForTests();
+    await setQueueAccount('user-a');
+  });
+  afterEach(() => act(() => setQueueAccount(null)));
+
+  test('saved after a sign out shows no toast and does not leave', async () => {
+    const end = await heldSave();
+    await act(() => setQueueAccount(null));
+    end.saved();
+    await settle();
+    expect(useToastStore.getState().current).toBeNull();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  test('failed after a switch of account shows no failed toast', async () => {
+    const end = await heldSave();
+    await act(() => setQueueAccount('user-b'));
+    end.failed();
+    await settle();
+    expect(useToastStore.getState().current).toBeNull();
+  });
+
+  test('saved in the same account shows the saved toast and goes to Food once', async () => {
+    const end = await heldSave();
+    end.saved();
+    await settle();
+    expect(useToastStore.getState().current).toMatchObject({ tone: 'success' });
+    expect(router.replace).toHaveBeenCalledTimes(1);
+    expect(router.replace).toHaveBeenCalledWith('/(tabs)/food');
+  });
 });
