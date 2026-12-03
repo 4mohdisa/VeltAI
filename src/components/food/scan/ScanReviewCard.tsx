@@ -263,7 +263,7 @@ export function ScanReviewCard({
                 max={max}
                 step={STEP}
                 onValueChange={(g) => onWeightChange(it.id, g)}
-                formatValue={(v) => `${formatDecimal(v, 1)} g`}
+                formatValue={(v) => `${formatDecimal(v, 1)} ${t('food.gramsUnit')}`}
               />
 
               <View style={{ flexDirection: 'row', gap: space.sm }}>

@@ -16469,3 +16469,6 @@
 - 2026-12-04 02:13 1152 prompt rewritten after the loop rejected it for missing the loop/phase4 branch rule. The same task is kept. The rejected prompt is not counted as a failed attempt.
 - 2026-12-04 02:13 Kept the scan clamp as pick 1: it is a real out of range bug, and Jev ranks it at 90%.
 - 2026-12-04 02:13 Did not revert the 1151 one decimal grams change. The question stays on Blocked for Isa.
+- 2026-12-04 02:15 Chose candidate 1 because Jev ranks it first at 91% and it is a real consistency bug already listed under Spotted, not fixed. No concrete reason found to override.
+- 2026-12-04 02:15 Kept the change to en only and one test assertion, because es and fr are off limits and a one line fix does not need more rounds.
+- 2026-12-04 02:15 Round 1152 closed with no code change (the clamp was already correct); it is recorded in DECISIONS.md by the previous report.

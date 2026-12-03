@@ -3,6 +3,7 @@
 // decimal with the app language's separators. Network mocked.
 import { ScanReviewCard, type ReviewItem } from '@/components/food/scan/ScanReviewCard';
 import i18n from '@/lib/i18n';
+import en from '@/lib/i18n/locales/en.json';
 import fr from '@/lib/i18n/locales/fr.json';
 import { act, allText, findAll, renderScreen } from './render/helpers';
 
@@ -53,4 +54,14 @@ test('gram figures use the app language decimal mark', async () => {
   const text = allText(await renderCard());
   expect(text).toContain(fr.scanCards.sideView.replace('{{grams}}', '12,5'));
   expect(text).toContain('"12,5 g"');
+});
+
+test('the slider unit is the shared food.gramsUnit string', async () => {
+  // A distinct unit shows the slider reads the key; every locale's value is "g".
+  i18n.addResource('en', 'translation', 'food.gramsUnit', 'gm');
+  try {
+    expect(allText(await renderCard())).toContain('"12.5 gm"');
+  } finally {
+    i18n.addResource('en', 'translation', 'food.gramsUnit', en.food.gramsUnit);
+  }
 });
