@@ -15975,3 +15975,7 @@
 - 2026-12-03 12:29 Round 1038 chose run over Jev's ask (76%): the brief forbids ask, and the open Nutrition day question is already on Blocked on Isa.
 - 2026-12-03 12:29 Round 1037 was clean (no bug, no change), so the Row 31 exit count is 1 of 10. Round 1036 reset the count; 1037 starts the new run.
 - 2026-12-03 12:29 Bug hunt rotation: next method after the 1037 read-only trace is a code read of a screen (gym session).
+- 2026-12-03 12:32 Chose candidate 1: the previous report named it as the same gap class as the round 1038 bug, and it is the cheapest check that could find a real data leak.
+- 2026-12-03 12:32 Round 1038 found a bug, so the Row 31 exit count resets to 0. Rounds 1039 to 1048 must find no new bug.
+- 2026-12-03 12:32 Kept the task to one screen pair and one check so it fits one round. Full suites are not needed for a read and a narrow fix.
+- 2026-12-03 12:32 Did not ask Isa about the sign-out alert question: it is a read-only check and the brief says never ask.

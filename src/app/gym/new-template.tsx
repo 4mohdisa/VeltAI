@@ -5,7 +5,7 @@
 // no bulk exercise replace on PATCH, so exercise edits on an existing template
 // are out of scope here (kept read-only). A failed prefill shows a load-failed
 // notice with retry instead of an empty workout.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, View, type TextInput } from 'react-native';
 import type { TFunction } from 'i18next';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -25,6 +25,7 @@ import { track } from '@/lib/analytics';
 import { color, layout, radius, shadow, space, surface } from '@/lib/design/tokens';
 import type { ExerciseLibraryItem, TemplateInput } from '@/lib/types';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 type Item = { exercise: ExerciseLibraryItem; planned: PlannedValues };
 
@@ -42,7 +43,14 @@ function summarize(ex: ExerciseLibraryItem, p: PlannedValues, t: TFunction): str
     : t('gymSession.plannedSets', { sets, reps });
 }
 
+// What is typed belongs to the session it was typed in: a new one starts afresh, and the
+// last one's prefill read is dropped with its form.
 export default function NewTemplateScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <NewTemplate key={session} />;
+}
+
+function NewTemplate() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const editing = typeof id === 'string' && id.length > 0;
