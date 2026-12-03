@@ -1,9 +1,11 @@
 // PHASE4_ROWS.md row 31, hunt round 1049: the create path of the workout builder
 // (src/app/gym/new-template.tsx). A's new workout save is held, B signs in directly, then
 // A's save fails: B sees no error. Round 1061: a failure with A still signed in tells A.
+// Round 1070: A's save succeeding after B signs in shows B no saved toast and leaves B on the screen.
 // The update path is covered in newTemplateAccountSwitch.render.test.tsx; this file has no
 // route `id`, so Save creates.
 // The real queue tells of the account, and the screen reads it through useSyncExternalStore.
+import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NewTemplateScreen from '@/app/gym/new-template';
@@ -55,9 +57,15 @@ const EXERCISE: ExerciseLibraryItem = {
 const PLANNED: PlannedValues = { sets: 3, reps: 12, weight: 10, weight_unit: 'kg' };
 
 /** A names a new workout, picks one exercise and taps Save; the create request is held. */
-async function heldSaveByA(): Promise<(e: Error) => void> {
+async function heldSaveByA(): Promise<{ succeed: () => void; fail: (e: Error) => void }> {
+  let succeed: () => void = () => undefined;
   let fail: (e: Error) => void = () => undefined;
-  mockCreateTemplate.mockClear().mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
+  mockCreateTemplate.mockClear().mockReturnValueOnce(
+    new Promise<void>((resolve, reject) => {
+      succeed = resolve;
+      fail = reject;
+    }),
+  );
   useToastStore.getState().dismiss();
   await setQueueAccount('user-a');
   const tree = renderScreen(
@@ -75,20 +83,31 @@ async function heldSaveByA(): Promise<(e: Error) => void> {
     (buttonWithTitle(tree, en.gymNewTemplate.save)!.props.onPress as () => void)();
   });
   expect(mockCreateTemplate).toHaveBeenCalledTimes(1);
-  return fail;
+  return { succeed, fail };
 }
 
 test("A's new workout save failing while A is still signed in tells A", async () => {
-  const fail = await heldSaveByA();
+  const { fail } = await heldSaveByA();
   await act(async () => fail(new Error('Network request failed')));
   await settle();
   expect(useToastStore.getState().current?.message).toBe(en.gymNewTemplate.saveFailed);
 });
 
 test("A's new workout save failing after B signs in shows B no error", async () => {
-  const fail = await heldSaveByA();
+  const { fail } = await heldSaveByA();
   await act(() => setQueueAccount('user-b'));
   await act(async () => fail(new Error('Network request failed')));
   await settle();
   expect(useToastStore.getState().current?.message).not.toBe(en.gymNewTemplate.saveFailed);
+});
+
+test("A's new workout save succeeding after B signs in shows B no saved toast", async () => {
+  const { succeed } = await heldSaveByA();
+  jest.mocked(router.back).mockClear();
+  await act(() => setQueueAccount('user-b'));
+  await act(async () => succeed());
+  await settle();
+  expect(mockCreateTemplate).toHaveBeenCalledTimes(1);
+  expect(useToastStore.getState().current?.message).not.toBe(en.gymSession.saved);
+  expect(router.back).not.toHaveBeenCalled();
 });

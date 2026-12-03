@@ -16118,3 +16118,7 @@
 - 2026-12-04 00:17 Chose a read only checkpoint: the last report changed nothing and the last checkpoint was round 1063, so a fresh tsc and full Jest run is the safest next step.
 - 2026-12-04 00:17 Jev asks 55%, but Isa's rule says never ask. Ran the read only checkpoint instead, since it carries almost no risk.
 - 2026-12-04 00:17 Kept the new-template create-path test queued as the next real task, since the handover names it.
+- 2026-12-04 00:19 Counted checkpoint round 1069 as clean (tsc 0 errors, full Jest green at 494 suites and 4,461 tests): exit count is now 5 of 10.
+- 2026-12-04 00:19 Chose the queued new-template create-path test because it is one test with an existing helper, cheap, and both Jev's ask/run split and the handover point to it. Jev's stop score (24%) is not enough to stop: Row 31 exit rule is unmet and every other row is BUILT.
+- 2026-12-04 00:19 Jev signals treated as advisory. Kept running the soak rather than stopping, because stop needs every row BUILT or EXACT and the soak exit rule met.
+- 2026-12-04 00:19 Not retrying any Blocked on Isa item. Simulator and Maestro flows deferred to row 23 per the speed override.

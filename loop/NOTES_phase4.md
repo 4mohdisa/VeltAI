@@ -1,12 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1069, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1070, RUNNING)
 Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: the loop enforces 5 numbered steps per prompt (a prompt with 8 was rejected at 1068). Max 3 screens of one kind.
+Prompt limit: up to 8 numbered steps and up to 3 screens of one kind per prompt (Isa override 26 Nov).
 
 ## Row 31 exit count
-4 of 10 clean rounds: 1054, 1055 (checkpoint), 1058, 1063 (checkpoint).
-Fix or audit rounds, not counted: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067 (keyed-body audit, no change), 1068 (rejected prompt, rewritten).
-Checkpoint 1063: tsc 0, Jest 493 suites and 4,460 tests, Go 49 packages ok, verify exit 0.
-Round 1069: checkpoint, read only (tsc and full app Jest). Result pending.
+5 of 10 clean rounds: 1054, 1055 (checkpoint), 1058, 1063 (checkpoint), 1069 (checkpoint: tsc 0, Jest 494 suites and 4,461 tests green).
+Fix or audit rounds, not counted: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068.
+Round 1070: new-template create path after a direct switch (test, heldSaveByA). Result pending.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
@@ -18,7 +17,6 @@ TestPG: 101 tests, none skipped. The old count of 20 is stale.
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- new-template.tsx successful create after a direct switch (test, heldSaveByA).
 - Privacy export: B's tap ignored while A's export is open after a direct switch.
 - food/detail.tsx draft() rounds grams and calories to whole numbers.
 - support.tsx mail address to one config constant.
@@ -49,7 +47,7 @@ SaveFood saves first, no error if the server refuses. Scan card cannot explain o
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD unused (it is the email code).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts max 5 numbered steps (loop enforced).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts up to 8 numbered steps, up to 3 screens of one kind.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code, not a password. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore), not rely on tree.update. Variables in jest.mock factories start with 'mock'. Support mail guard test clears mock call counts first. React Native's preset makes Linking.openURL a jest.fn: call mockClear before counting. zsh does not split $VAR into paths.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code, not a password. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore), not rely on tree.update. Variables in jest.mock factories start with 'mock'. React Native's preset makes Linking.openURL a jest.fn: call mockClear before counting. zsh does not split $VAR into paths.
