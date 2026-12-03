@@ -16292,3 +16292,11 @@
 - 2026-12-04 01:15 Reset the Row 31 clean streak to 0 until this checkpoint reports green. Round 1110 was the last clean checkpoint.
 - 2026-12-04 01:15 Accepted the English-only list entry for gym session duration message in localeParity.test.ts. The override allows English fallback for es and fr, so this does not break the parity rule.
 - 2026-12-04 01:15 Parked the whole-number cardio decimal question (already on Blocked on Isa) and the missing useReducedMotion mock (already parked).
+- 2026-12-04 01:16 Chose the account screen bug hunt: it is in the loop queue, is a real state bug class, and matches the Row 31 method rotation.
+- 2026-12-04 01:16 Did not take the report's NEXT (whole-number cardio fields): it is listed under Blocked on Isa with 'do not retry'.
+- 2026-12-04 01:16 Checkpoint 1112 was green (tsc 0, Jest 506/506 suites, 4591/4591 tests), so the clean streak starts at 1 this round.
+- 2026-12-04 01:16 Only Jest files for changed code run this round; no simulator flow (rows 23 and soak only).
+- 2026-12-04 01:16 Kept the prompt at 5 numbered steps. The loop rejected the last prompt for having 8 steps, and the loop's limit wins over the brief's 8-step line until Isa confirms the change.
+- 2026-12-04 01:16 Did not pick the ParameterForm whole-number cardio fix named as NEXT in the last report: it is on Blocked on Isa (do not retry).
+- 2026-12-04 01:16 Picked the property based logic test from the rotation queue; it adds a test file only, so it cannot break shipped behaviour.
+- 2026-12-04 01:16 Clean streak stays at 1 from checkpoint 1112; the full suite is not due this round.
