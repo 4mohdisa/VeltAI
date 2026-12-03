@@ -27,12 +27,19 @@ const SEX_OPTIONS = [
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
+// ASCII digits only, as a safe integer, or null. parseInt read "30abc" as 30 and
+// Number reads "3e1" as 30; a 30 digit age would come back on remount as 1e+30.
+const wholeNumber = (text: string): number | null => {
+  const n = /^\d+$/.test(text.trim()) ? Number(text) : NaN;
+  return Number.isSafeInteger(n) ? n : null;
+};
+
 // Blank passes (required is checked separately); anything typed must be a
 // whole number from min to max.
 const wholeInRange = (text: string, min: number, max: number): boolean => {
   if (text.trim() === '') return true;
-  const n = Number(text);
-  return Number.isInteger(n) && n >= min && n <= max;
+  const n = wholeNumber(text);
+  return n != null && n >= min && n <= max;
 };
 
 // The store keeps kg; the box shows the unit the user picked. Prefilling the
@@ -154,8 +161,7 @@ export default function MeasurementsScreen() {
   // are surfaced separately, so a half-typed number persists rather than
   // being discarded. The canonical values are worked out here, in render, so
   // the effect depends on plain values rather than on the unit-aware helpers.
-  const typedAge = parseInt(ageText, 10);
-  const draftAge = Number.isFinite(typedAge) ? typedAge : null;
+  const draftAge = wholeNumber(ageText);
   const draftHeightCm = heightToCm();
   const draftWeightKg = toKg(weightText);
   const draftTargetKg = showTarget ? toKg(targetText) : null;
@@ -197,7 +203,7 @@ export default function MeasurementsScreen() {
       ? submitted
         ? t('onboarding.measurements.ageRequired')
         : undefined
-      : !Number.isFinite(typedAge) || typedAge < 13 || typedAge > 120
+      : !wholeInRange(ageText, 13, 120)
         ? t('onboarding.measurements.ageRange', { min: 13, max: 120 })
         : undefined;
 

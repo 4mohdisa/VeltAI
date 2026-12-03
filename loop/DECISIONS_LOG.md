@@ -16177,3 +16177,8 @@
 - 2026-12-04 00:38 Round 1084 checkpoint counts as clean (tsc 0 errors, Jest 496 suites, 4,480 tests), so the clean streak is 1, not 0.
 - 2026-12-04 00:38 Overflow checks on onboarding age and Goals macros stay queued for later rounds, one field per round.
 - 2026-12-04 00:38 No simulator flow this round, per Isa's speed rule. Simulator work is in row 23.
+- 2026-12-04 00:39 Chose the onboarding age input because the latest report named it as the next task and it is test first, local and low risk.
+- 2026-12-04 00:39 Removed the 'create-path successful save after a direct switch' item from the queue. It has been done and passing since rounds 1070 and 1075, and the loop has re-queued it at 1046, 1051, 1061, 1079 and 1085. Treat it as closed.
+- 2026-12-04 00:39 Jev suggested run at 68%. Kept run. The stop rule does not apply: no dangerous action, nothing points at hosted production, and the work is local tests only. The risk score concerns continuing without Isa, which this row does not need.
+- 2026-12-04 00:39 Kept the clean streak at 1. Round 1085 was test only and did not run a full checkpoint, so the next full tsc and Jest run is the checkpoint that counts.
+- 2026-12-04 00:39 Shared helpers stay blocked until Isa approves them, so any shared parser or export hook is parked, not built.
