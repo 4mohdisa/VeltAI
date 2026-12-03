@@ -16558,3 +16558,5 @@
 - 2026-12-04 02:41 1175: loop rejected the 1174 prompt for not naming the loop/phase4 branch. The retry states the branch rule first and says never to run git.
 - 2026-12-04 02:41 1175: one component (quick-add.tsx) and three numbered steps, under the 5 step limit.
 - 2026-12-04 02:41 1175: Jev ask signal ignored, because the brief forbids action ask.
+- 2026-12-04 02:43 1177: kept the checkpoint over Jev's ranking of cold meals (90%). Reason: the loop note makes this round a scheduled full checkpoint, and the 1175 Quick add change has not yet been through the full suite. Cold meals is the next round.
+- 2026-12-04 02:43 1177: Row 31 exit count stays at 0 of 10. The checkpoint is a gate round, so it does not count.
