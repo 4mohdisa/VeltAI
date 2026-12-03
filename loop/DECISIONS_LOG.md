@@ -16300,3 +16300,7 @@
 - 2026-12-04 01:16 Did not pick the ParameterForm whole-number cardio fix named as NEXT in the last report: it is on Blocked on Isa (do not retry).
 - 2026-12-04 01:16 Picked the property based logic test from the rotation queue; it adds a test file only, so it cannot break shipped behaviour.
 - 2026-12-04 01:16 Clean streak stays at 1 from checkpoint 1112; the full suite is not due this round.
+- 2026-12-04 01:19 Chose the New York daylight saving file: the last report named it as the gap, and it is small.
+- 2026-12-04 01:19 Full checkpoint comes next round, because the full suite has not run since round 1103.
+- 2026-12-04 01:19 Kept the prompt to 5 numbered steps (loop limit). The brief allows 8; Isa to confirm.
+- 2026-12-04 01:19 Round 1114 counts as clean (no bug, targeted gates green). Full checkpoint still due before the count is trusted.

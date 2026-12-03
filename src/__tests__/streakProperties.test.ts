@@ -6,45 +6,25 @@
 // the gym store (src/lib/data/gymStore.ts), driven through its own actions and the
 // server read (streakFromApi), in Australia/Adelaide. The streak count itself is the
 // server's; the app counts today in once, takes back a refused log and spends a freeze.
-// streakDayBoundary.properties.test.ts covers the day keys and the month view.
+// streakDayBoundary.properties.test.ts covers the day keys and the month view; the
+// daylight saving properties are shared with streakProperties.newYork.test.ts.
 import type { GymStreak } from '@/lib/api';
 import { addDays, fromIso } from '@/lib/data/foodDays';
-import { useGymStore, type Streak } from '@/lib/data/gymStore';
+import { useGymStore } from '@/lib/data/gymStore';
 import { streakFromApi, todayISO } from '@/lib/data/mappers';
 import { shiftISO } from '@/lib/data/energyRange';
 import { pickFrom, type Pick } from './helpers/seededPick';
+import { anyTimeOn, COUNTS, counts, start, streakDstProperties, streakOf } from './helpers/streakDstProperties';
 
 const SEED = 1114;
 const RUNS = 300;
-const HOUR = 60 * 60 * 1000;
 const OFFSETS = Array.from({ length: 4000 }, (_, i) => i - 2000);
-const SHARES = Array.from({ length: 1000 }, (_, i) => i / 1000);
-const COUNTS = [0, 1, 2, 13, 400];
 
 /** Adelaide's 2026 daylight saving days: back to 25 hours in April, 23 in October. */
 const DST_DAYS = ['2026-04-05', '2026-10-04'];
 
 const anyDay = (pick: Pick) => shiftISO('2026-12-03', pick(OFFSETS));
-const startOf = (day: string) => fromIso(day).getTime();
-const lengthOf = (day: string) => startOf(addDays(day, 1)) - startOf(day);
-const anyTimeOn = (pick: Pick, day: string) => startOf(day) + Math.floor(pick(SHARES) * lengthOf(day));
 const at = (day: string, hours: number, minutes: number) => new Date(fromIso(day).setHours(hours, minutes)).getTime();
-
-function start(streak: Streak) {
-  useGymStore.setState({ streak, sessions: [], loggedDays: [], frozenDates: [] });
-}
-
-const streakOf = (pick: Pick, lastGymDate?: string): Streak => {
-  const current = pick(COUNTS);
-  return {
-    current,
-    longest: current + pick(COUNTS),
-    totalGymDays: current + pick(COUNTS),
-    freezesAvailable: pick([0, 1]),
-    gymLoggedToday: false,
-    lastGymDate,
-  };
-};
 
 const serverRow = (pick: Pick): GymStreak => {
   const current_streak = pick(COUNTS);
@@ -56,11 +36,6 @@ const serverRow = (pick: Pick): GymStreak => {
     freeze_used: pick([true, false]),
     last_freeze_date: null,
   };
-};
-
-const counts = () => {
-  const { current, longest, totalGymDays, freezesAvailable } = useGymStore.getState().streak;
-  return { current, longest, totalGymDays, freezesAvailable };
 };
 
 beforeEach(() => {
@@ -149,31 +124,4 @@ test('a missed day covered by a freeze keeps the streak going on the next log', 
   }
 });
 
-describe.each(DST_DAYS)('daylight saving day %s', (dstDay) => {
-  const days = [addDays(dstDay, -1), dstDay, addDays(dstDay, 1)];
-
-  test('a log at any time of the day before, the day and the day after makes exactly three days', () => {
-    const pick = pickFrom(SEED);
-    for (let i = 0; i < RUNS / 2; i++) {
-      start(streakOf(pick));
-      const before = counts();
-      for (const day of days) {
-        jest.setSystemTime(anyTimeOn(pick, day));
-        useGymStore.getState().logGymSession();
-      }
-      expect(useGymStore.getState().loggedDays.map((d) => d.date)).toEqual(days);
-      expect(counts().current).toBe(before.current + 3);
-      expect(counts().totalGymDays).toBe(before.totalGymDays + 3);
-    }
-  });
-
-  test('a log every quarter hour of the day counts it once', () => {
-    start({ current: 0, longest: 0, totalGymDays: 0, freezesAvailable: 0, gymLoggedToday: false });
-    for (let t = startOf(dstDay); t < startOf(addDays(dstDay, 1)); t += HOUR / 4) {
-      jest.setSystemTime(t);
-      useGymStore.getState().logGymSession();
-    }
-    expect(useGymStore.getState().loggedDays.map((d) => d.date)).toEqual([dstDay]);
-    expect(counts().current).toBe(1);
-  });
-});
+streakDstProperties({ seed: SEED, runs: RUNS, dstDays: DST_DAYS });
