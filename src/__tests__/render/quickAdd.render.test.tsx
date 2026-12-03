@@ -163,12 +163,20 @@ describe('a save still being sent', () => {
     const tree = renderScreen(<QuickAddScreen />);
     await act(async () => (buttonWithTitle(tree, 'Add 250 kcal')!.props.onPress as () => void)());
     expect(mockRunOrQueue).toHaveBeenCalledTimes(1);
-    return end;
+    return { tree, end };
   }
   const settle = () =>
     act(async () => {
       await new Promise((r) => setImmediate(r));
     });
+  /** Add is ready again, and the next tap sends a second save. */
+  async function expectReady(tree: ReactTestRenderer) {
+    expect(buttonWithTitle(tree, 'Add 250 kcal')!.props.loading).toBe(false);
+    mockRunOrQueue.mockResolvedValueOnce({ id: 'log-2' });
+    await act(async () => (buttonWithTitle(tree, 'Add 250 kcal')!.props.onPress as () => void)());
+    await settle();
+    expect(mockRunOrQueue).toHaveBeenCalledTimes(2);
+  }
 
   beforeEach(async () => {
     await __resetForTests();
@@ -176,25 +184,27 @@ describe('a save still being sent', () => {
   });
   afterEach(() => act(() => setQueueAccount(null)));
 
-  test('saved after a sign out shows no toast and does not go back', async () => {
-    const end = await heldAdd();
+  test('saved after a sign out shows no toast, does not go back, and Add is ready again', async () => {
+    const { tree, end } = await heldAdd();
     await act(() => setQueueAccount(null));
     end.saved();
     await settle();
     expect(mockShowToast).not.toHaveBeenCalled();
     expect(mockBack).not.toHaveBeenCalled();
+    await expectReady(tree);
   });
 
-  test('failed after a switch of account shows no failed toast', async () => {
-    const end = await heldAdd();
+  test('failed after a switch of account shows no failed toast, and Add is ready again', async () => {
+    const { tree, end } = await heldAdd();
     await act(() => setQueueAccount('user-b'));
     end.failed();
     await settle();
     expect(mockShowToast).not.toHaveBeenCalled();
+    await expectReady(tree);
   });
 
   test('saved in the same account shows the saved toast and goes back', async () => {
-    const end = await heldAdd();
+    const { end } = await heldAdd();
     end.saved();
     await settle();
     expect(mockShowToast).toHaveBeenCalledTimes(1);

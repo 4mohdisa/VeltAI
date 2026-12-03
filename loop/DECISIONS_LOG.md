@@ -16726,3 +16726,6 @@
 - 2026-12-04 03:34 Kept the 1217 scope to one screen, one fix and one test, because the queue and the 5 step loop rule for this round set that size. Quick add and Label scan wait for their own rounds.
 - 2026-12-04 03:34 Did not follow the Claude Code suggestion to fix all three screens together, because the queue sets one screen per round.
 - 2026-12-04 03:34 Kept the run decision (Jev 93%).
+- 2026-12-04 03:36 Chose quick-add busy state: the queue says Quick add next (1218), and it is the same bug class as the 1217 New Recipe fix.
+- 2026-12-04 03:36 Counted the 1217 New Recipe busy state fix as a bug, so the clean round count restarts at 0 of 10.
+- 2026-12-04 03:36 Kept the test inside the existing quickAdd.render file, per the no-duplicate-test rule.

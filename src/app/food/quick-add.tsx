@@ -73,8 +73,13 @@ export default function QuickAddScreen() {
     }
     sending.current = true;
     setSubmitting(true);
-    // A reply that comes after a sign out or a switch of account belongs to no one on screen.
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen,
+    // so it only frees the button for whoever is signed in now.
     const session = queueSession();
+    const release = () => {
+      sending.current = false;
+      setSubmitting(false);
+    };
     const savedMessage = t('foodLog.addedToMeal', {
       energy: formatCalories(kcal),
       slot: mealSlotName(t, mealType).toLowerCase(),
@@ -104,22 +109,17 @@ export default function QuickAddScreen() {
         },
       );
     } catch {
-      if (queueSession() !== session) return;
+      if (queueSession() !== session) return release();
       showToast({ message: t('food.quickAddFailed'), tone: 'error' });
-      sending.current = false;
-      setSubmitting(false);
-      return;
+      return release();
     }
-    if (queueSession() !== session) return;
+    if (queueSession() !== session) return release();
     // No row: the write is queued and replays when the connection or session is back.
     showToast(row ? { message: savedMessage, tone: 'success' } : queuedToast);
     // Clear the busy state when we can't navigate away (deep-linked as the entry
     // route), otherwise the button spins forever (AUDIT_REPORT.md M4).
     if (router.canGoBack()) router.back();
-    else {
-      sending.current = false;
-      setSubmitting(false);
-    }
+    else release();
   };
 
   const disc = (name: 'remove' | 'add', a11y: string, onPress: () => void) => (
