@@ -16122,3 +16122,9 @@
 - 2026-12-04 00:19 Chose the queued new-template create-path test because it is one test with an existing helper, cheap, and both Jev's ask/run split and the handover point to it. Jev's stop score (24%) is not enough to stop: Row 31 exit rule is unmet and every other row is BUILT.
 - 2026-12-04 00:19 Jev signals treated as advisory. Kept running the soak rather than stopping, because stop needs every row BUILT or EXACT and the soak exit rule met.
 - 2026-12-04 00:19 Not retrying any Blocked on Isa item. Simulator and Maestro flows deferred to row 23 per the speed override.
+- 2026-12-04 00:20 Counted round 1070 as clean (the new test passed on the first run and found no bug), so the exit count is 6 of 10.
+- 2026-12-04 00:20 Chose the privacy export gap over the other queue items: it is a confirmed user facing gap with the same shape as the recent fixes.
+- 2026-12-04 00:20 Kept the round to a test first, then the smallest fix only if the test fails, and no simulator run, per the speed override.
+- 2026-12-04 00:20 The loop rejected the round 1071 prompt for having 6 steps (limit 5), so it never ran. Reissued as round 1072 with 5 numbered steps. Keep to 5 steps until the loop accepts more.
+- 2026-12-04 00:20 Chose the privacy export test: it is the open Row 31 queue item and matches the last round's fix pattern.
+- 2026-12-04 00:20 Removed the new-template create-path queue item: the latest report added that test (1070).

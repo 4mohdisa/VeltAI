@@ -2,11 +2,13 @@
 // in the same frame export once; once that export has answered, the next tap exports again.
 // Same shape as exportDoubleTap.render.test.tsx, with privacyExportAccount.render.test.tsx's
 // mocks for this screen's consent read.
+// Round 1072: with A's export still open, B signs in directly and B's Export tap exports for B.
 import { Share } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import PrivacyScreen from '@/app/profile/privacy';
 import en from '@/lib/i18n/locales/en.json';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockExport = jest.fn();
@@ -61,4 +63,35 @@ test('Export exports once for two taps in the same frame, and again after it ans
   await act(async () => answer());
   await act(async () => exportPress()());
   expect(mockExport).toHaveBeenCalledTimes(2);
+});
+
+test("B's Export exports while A's export is still open after B signs in directly", async () => {
+  await setQueueAccount('user-a');
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <PrivacyScreen />
+    </SafeAreaProvider>,
+  );
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+  jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismissedAction });
+  let answerA: () => void = () => undefined;
+  mockExport
+    .mockReset()
+    .mockResolvedValue(EXPORT)
+    .mockReturnValueOnce(new Promise((resolve) => (answerA = () => resolve(EXPORT))));
+  const exportPress = () =>
+    findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.settings.exportTitle)[0].props
+      .onPress as () => void;
+
+  // Not awaited: A's export is held.
+  act(() => exportPress()());
+  expect(mockExport).toHaveBeenCalledTimes(1);
+
+  await act(() => setQueueAccount('user-b'));
+  await act(async () => exportPress()());
+  expect(mockExport).toHaveBeenCalledTimes(2);
+
+  await act(async () => answerA());
 });

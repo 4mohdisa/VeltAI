@@ -35,7 +35,8 @@ export default function PrivacyScreen() {
   const setAnalyticsEnabled = useSettingsStore((s) => s.setAnalyticsEnabled);
   const [exporting, setExporting] = useState(false);
   // `exporting` only updates on the next render, so a second tap in the same frame would export again.
-  const exportOpen = useRef(false);
+  // Holds the account whose export is open, so another account signed in meanwhile can export.
+  const exportOpenFor = useRef<string | null | undefined>(null);
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
@@ -100,8 +101,8 @@ export default function PrivacyScreen() {
   // ponytail: shares the JSON as text — fine for personal data volumes; write
   // to a temp file via expo-file-system if exports ever get huge.
   const exportData = async () => {
-    if (exportOpen.current) return;
-    exportOpen.current = true;
+    if (exportOpenFor.current === account) return;
+    exportOpenFor.current = account;
     setExporting(true);
     try {
       const data = await api.profile.export();
@@ -112,7 +113,7 @@ export default function PrivacyScreen() {
     } catch {
       if (queueAccount() === account) showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {
-      exportOpen.current = false;
+      if (exportOpenFor.current === account) exportOpenFor.current = null;
       if (queueAccount() === account) setExporting(false);
     }
   };
