@@ -16359,3 +16359,10 @@
 - 2026-12-04 01:35 Chose candidate 1 over the support screen read: it is a small, contained locale bug that the last report flagged and it needs no shared-helper change.
 - 2026-12-04 01:35 Round 1125 counted as clean (no bug in the Log now label fix). Row 31 exit count is 5 of 10 going into round 1126.
 - 2026-12-04 01:35 Kept the new en key name savedMeals.logName from the last report (it follows the repo namespace). No rename needed.
+- 2026-12-04 01:36 Chose the full checkpoint: the last two rounds changed shared files (units.ts, en.json, localeParity.test.ts) and only targeted tests have run since. Reason: the loop's checkpoint rule and the report's recommendation.
+- 2026-12-04 01:36 Reset the Row 31 exit count to 0 of 10: round 1126 found a real bug (French servings showed 1.5 instead of 1,5) and fixed it, so it does not count as a clean round.
+- 2026-12-04 01:36 Renaming group to formatDecimal is queued after the checkpoint, not done inside it, to keep this round a pure gate round.
+- 2026-12-04 01:36 Jev's risk score (1.5 on the 0 to 2 scale) is advisory. The checkpoint is low risk and is the recommended next step, so it was kept.
+- 2026-12-04 01:37 Rewrote the rejected 1127 prompt to 5 numbered steps, the loop script maximum, and kept the full checkpoint as the one task.
+- 2026-12-04 01:37 Kept the rename of group to formatDecimal for the next round so this round changes no files.
+- 2026-12-04 01:37 Jev risk 1.0 and run 94% noted; kept run because the task is read-only except for a fix limited to this session's files.
