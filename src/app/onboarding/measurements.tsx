@@ -92,7 +92,8 @@ export default function MeasurementsScreen() {
     const ft = parseFloat(feetText);
     const inch = parseFloat(inchesText);
     const total = (Number.isFinite(ft) ? ft : 0) * 12 + (Number.isFinite(inch) ? inch : 0);
-    return total > 0 ? Math.round(total * 2.54) : null;
+    // Feet too large to convert are no height, as parseDecimal refuses them for cm.
+    return Number.isFinite(total) && total > 0 ? Math.round(total * 2.54) : null;
   };
 
   const toKg = (text: string): number | null => {

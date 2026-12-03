@@ -16162,3 +16162,8 @@
 - 2026-12-04 00:33 Target weight overflow goes in the same round as the checkpoint, because the round 1080 report flagged it as the next bug hunt target and it is a one line guard.
 - 2026-12-04 00:33 Height overflow is parked until the target weight check is green, since heightToCm is already range checked and is low risk.
 - 2026-12-04 00:33 Shared number parser and shared export hook remain parked until Isa approves shared helpers.
+- 2026-12-04 00:35 Round 1081 counts as a full clean checkpoint (tsc 0, Jest 495 suites and 4,471 tests, verify green, Go race ok, TestPG 101 with none skipped).
+- 2026-12-04 00:35 Round 1079 was partial and does not count, and 1080 was a fix round, so the clean streak restarts at 1 with 1081. Consecutive means unbroken full clean rounds.
+- 2026-12-04 00:35 Chose the height bounds check because it is the next item in the loop queue and it is a real overflow risk in measurement input.
+- 2026-12-04 00:35 Target weight kg to lb is closed: round 1081 found the only conversion goes through the round 1080 guard, so no new test was added.
+- 2026-12-04 00:35 Create path successful save after a direct switch is closed (tests from 1070 and 1075), so it is removed from the queue.
