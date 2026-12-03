@@ -16158,3 +16158,7 @@
 - 2026-12-04 00:31 Chose the Unicode digit and max value item (candidate 1): it is next on the queue and small. It is test first, and the shared parser is parked for Isa's OK, not changed.
 - 2026-12-04 00:31 Counted round 1079 as clean (no new bug found), but its gates ran only on two Jest files. The next full checkpoint must confirm the streak.
 - 2026-12-04 00:31 Kept the Jev signal advisory: it rates the risk of continuing without Isa as high, but no step here needs him. Each step stays small and reversible.
+- 2026-12-04 00:33 Round 1081 is a full checkpoint: rounds 1079 and 1080 ran only partial Jest files, so the clean streak counts only after the full gates pass.
+- 2026-12-04 00:33 Target weight overflow goes in the same round as the checkpoint, because the round 1080 report flagged it as the next bug hunt target and it is a one line guard.
+- 2026-12-04 00:33 Height overflow is parked until the target weight check is green, since heightToCm is already range checked and is low risk.
+- 2026-12-04 00:33 Shared number parser and shared export hook remain parked until Isa approves shared helpers.
