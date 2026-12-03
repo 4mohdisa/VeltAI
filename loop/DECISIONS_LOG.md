@@ -16323,3 +16323,11 @@
 - 2026-12-04 01:25 Reverted the Prettier formatting on support.tsx rather than keeping it, because no project config exists and the change breaks house style. The fix that stays in the file is the typed-text fix.
 - 2026-12-04 01:25 Parked the project Prettier config as an owner decision in OWNER_CHECKS_phase4.md. It is not a gate.
 - 2026-12-04 01:25 Round 1118 counts as a clean round for Row 31 (no bug found, targeted gates green), so the unbroken count is 2 of 10. A full checkpoint is still due.
+- 2026-12-04 01:26 Round 1119 found a real bug (typed feedback cleared when Mail opens), so the unbroken clean count for Row 31 resets to 0 of 10.
+- 2026-12-04 01:26 Jev ranked the cardio ParameterForm change first (run, 92%). Not chosen: the whole-number cardio fields sit on the Blocked on Isa list (whole-number decimal question), so I picked the queued bug read instead.
+- 2026-12-04 01:26 Round 1120 is a bug read of the feature feedback chip, which is the next queued item after 1119 and needs no Isa decision.
+- 2026-12-04 01:26 No new Blocked on Isa items this round. Prettier decision stays in OWNER_CHECKS_phase4.md.
+- 2026-12-04 01:27 Round 1120 prompt was rejected for 8 steps; the loop limit is 5, so this prompt has 5 steps, even though the brief allows 8.
+- 2026-12-04 01:27 Chose the queued feedback chip bug read over the cardio ParameterForm fix, which is on the Blocked on Isa list.
+- 2026-12-04 01:27 Kept the English only rule: es and fr strings are read only.
+- 2026-12-04 01:27 Round 1121 is not a checkpoint; the next full checkpoint is due within the next few rounds.
