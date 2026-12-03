@@ -34,6 +34,13 @@ import { displayToKcal, formatEnergy, kcalToDisplay } from '@/lib/units';
 const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
 type MacroKey = keyof typeof KCAL_PER_G;
 
+// Macro grams: ASCII digits only, as a safe integer, or null. Number read "3e1" as 30,
+// "-40" clamped to 0, and a 30 digit value was saved and shown as 1e+30.
+const wholeNumber = (text: string): number | null => {
+  const n = /^\d+$/.test(text.trim()) ? Number(text) : NaN;
+  return Number.isSafeInteger(n) ? n : null;
+};
+
 const PLAN_GOALS = [
   { value: 'lose', labelKey: 'goals.plan.goalOptions.lose' },
   { value: 'track', labelKey: 'goals.plan.goalOptions.track' },
@@ -128,7 +135,10 @@ function Goals({ session }: { session: number }) {
 
   const onCalories = (v: string) => setCustomGoals({ calories: Math.round(displayToKcal(num(v), energyUnit)) });
 
-  const onMacroGrams = (key: MacroKey, v: string) => setCustomGoals({ [key]: num(v) });
+  const onMacroGrams = (key: MacroKey, v: string) => {
+    const grams = wholeNumber(v);
+    if (grams != null) setCustomGoals({ [key]: grams });
+  };
 
   const onMacroPercent = (key: MacroKey, v: string) => {
     const pct = Math.max(0, Math.min(100, Number(v)));

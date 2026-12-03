@@ -16182,3 +16182,6 @@
 - 2026-12-04 00:39 Jev suggested run at 68%. Kept run. The stop rule does not apply: no dangerous action, nothing points at hosted production, and the work is local tests only. The risk score concerns continuing without Isa, which this row does not need.
 - 2026-12-04 00:39 Kept the clean streak at 1. Round 1085 was test only and did not run a full checkpoint, so the next full tsc and Jest run is the checkpoint that counts.
 - 2026-12-04 00:39 Shared helpers stay blocked until Isa approves them, so any shared parser or export hook is parked, not built.
+- 2026-12-04 00:41 Round 1087: chose the Goals grams field from the queue over the calorie parseInt, because the queue order puts grams first and it was already queued for this round.
+- 2026-12-04 00:41 Round 1086 age fix accepted: screen-local wholeNumber helper, not shared, per the rule that shared helpers need Isa's OK.
+- 2026-12-04 00:41 Clean streak reset to 0 because round 1086 changed code. Need 10 unbroken clean rounds from here.
