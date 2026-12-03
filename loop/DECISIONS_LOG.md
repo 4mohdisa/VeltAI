@@ -16635,3 +16635,6 @@
 - 2026-12-04 03:08 Chose new-template save guard next (queue item 1). It is a real same-tap gap and fits one prompt.
 - 2026-12-04 03:08 Kept Row 31 PARTIAL. Exit rule still needs 10 clean rounds, and 1196 and 1197 are guard rounds that do not count as clean.
 - 2026-12-04 03:08 Blocked items stay blocked and are not retried (Isa's decisions and copy).
+- 2026-12-04 03:09 Used the one allowed follow-up for the 1197 flag (brief override 6): the create mode half of the double tap gap is the only open piece of that task.
+- 2026-12-04 03:09 Picked the create mode pin over the ScanReviewCard warning because the flag is on 1197 and the report said create mode has no same-act test.
+- 2026-12-04 03:09 Stop rule not met (Row 31 PARTIAL, 0 of 10 clean rounds, Row 23 simulator flows owner pending), so the loop continues. Jev's 78 percent run signal agrees.

@@ -7,6 +7,8 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NewTemplateScreen from '@/app/gym/new-template';
+import type { PlannedValues } from '@/components/gym/PlannedValuesForm';
+import type { ExerciseLibraryItem } from '@/lib/api';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 const mockGetTemplate = jest.fn();
@@ -164,4 +166,37 @@ test('two taps on Save in the same frame save the workout once', async () => {
   });
 
   expect(mockUpdateTemplate).toHaveBeenCalledTimes(1);
+});
+
+test('two taps on Save in the same frame create a new workout once', async () => {
+  mockCreateTemplate.mockResolvedValue({});
+  const exercise: ExerciseLibraryItem = {
+    id: 'ex1',
+    name: 'Lateral Raise',
+    muscle_group_primary: 'shoulders',
+    muscle_groups_secondary: [],
+    category: 'isolation',
+    exercise_type: 'strength',
+    equipment: 'dumbbell',
+    difficulty: 'beginner',
+    description: '',
+    met_value: 3,
+  };
+
+  const tree = renderWithInsets();
+  await settle();
+
+  const name = findAll(tree, (p) => p.label === 'Name' && typeof p.onChangeText === 'function')[0];
+  act(() => (name.props.onChangeText as (text: string) => void)('Push day'));
+  const picker = findAll(tree, (p) => typeof p.onPick === 'function')[0];
+  act(() => (picker.props.onPick as (ex: ExerciseLibraryItem, planned: PlannedValues) => void)(exercise, { sets: 3, reps: 12 }));
+
+  const press = buttonWithTitle(tree, 'Save workout')!.props.onPress as () => void;
+  await act(async () => {
+    press();
+    press();
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(mockCreateTemplate).toHaveBeenCalledTimes(1);
 });
