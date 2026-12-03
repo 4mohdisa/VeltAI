@@ -16132,3 +16132,7 @@
 - 2026-12-04 00:21 Chose the profile/index.tsx export leak over the create-path test because it is a privacy leak that can show one account's data to another.
 - 2026-12-04 00:21 Kept the fix local (no new shared helper) so no Isa approval is needed.
 - 2026-12-04 00:21 Sibling privacy tests are included in the run so the checkpoint is not missed.
+- 2026-12-04 00:23 Round 1074 is a checkpoint, not a new test. The profile/index.tsx change touched a screen that many tests render, and the last full run (1063) predates it.
+- 2026-12-04 00:23 The clean-round streak restarts at 0 after fix round 1073, so the 10 clean rounds count from 1074.
+- 2026-12-04 00:23 Jev ranked the next action as run at 58%. I chose the checkpoint over Jev's cheapest-looking option because the change is shared and a full run is the cheapest way to confirm it.
+- 2026-12-04 00:23 Left the Blocked on Isa items alone. They are not retried.
