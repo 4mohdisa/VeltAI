@@ -115,7 +115,7 @@ describe.each([
 ])("A's recipe answered after %s", (_label, leave) => {
   afterEach(() => act(() => setQueueAccount(null)));
 
-  test.each(['saved', 'failed'] as const)('when %s shows no toast and does not go back', async (outcome) => {
+  test.each(['saved', 'failed'] as const)('when %s shows no toast, does not go back, and Save Recipe is ready again', async (outcome) => {
     await __resetForTests();
     await setQueueAccount('user-a');
     let end = { saved: () => undefined as void, failed: () => undefined as void };
@@ -137,5 +137,13 @@ describe.each([
     });
     expect(useToastStore.getState().current).toBeNull();
     expect(router.back).not.toHaveBeenCalled();
+    expect(buttonWithTitle(tree, 'Save Recipe')!.props.loading).toBe(false);
+
+    mockCreateRecipe.mockResolvedValueOnce({ id: 'recipe-2' });
+    await act(async () => {
+      pressSave(tree);
+      await new Promise((r) => setImmediate(r));
+    });
+    expect(mockCreateRecipe).toHaveBeenCalledTimes(2);
   });
 });

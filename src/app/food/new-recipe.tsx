@@ -119,20 +119,24 @@ export default function NewRecipeScreen() {
     if (!canSave || sending.current) return;
     sending.current = true;
     setSaving(true);
-    // A reply that comes after a sign out or a switch of account belongs to no one on screen.
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen,
+    // so it only frees Save Recipe for whoever is signed in now.
     const session = queueSession();
+    const release = () => {
+      sending.current = false;
+      setSaving(false);
+    };
     try {
       await api.recipes.create({ name: name.trim(), serving_count: servingCount, ingredients });
-      if (queueSession() !== session) return;
+      if (queueSession() !== session) return release();
       showToast({ message: t('newRecipe.saved'), tone: 'success' });
       if (router.canGoBack()) router.back();
       else replace('/food/meals');
     } catch (e) {
       devWarn('[recipe] create failed:', e);
-      if (queueSession() !== session) return;
+      if (queueSession() !== session) return release();
       showToast({ message: t('newRecipe.saveFailed'), tone: 'error' });
-      sending.current = false;
-      setSaving(false);
+      release();
     }
   }, [canSave, name, servingCount, ingredients, t]);
 

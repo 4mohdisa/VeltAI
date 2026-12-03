@@ -16713,3 +16713,16 @@
 - 2026-12-04 03:32 Fixed the flagged wording: Row 31 notes say built, not verified, because Isa verifies.
 - 2026-12-04 03:32 Next leftover after the checkpoint is the New Recipe, Quick add and Label scan busy state, because it is the queued fix for 1207 to 1209.
 - 2026-12-04 03:32 Jev suggested running (73%), which matches this choice. Kept it for the checkpoint, not for a new Jev-only reason.
+- 2026-12-04 03:33 Chose candidate 1 because the last report named it as the next task and the queue lists it as Now after the checkpoint.
+- 2026-12-04 03:33 Run the three screens in one round because they share one bug and the brief allows up to 3 screens of the same kind.
+- 2026-12-04 03:33 Did not run Go tests: no Go file changed since round 1206, so the flagged gap is covered by the note in the report, not a new check.
+- 2026-12-04 03:33 Kept the stale data guard as it is and only clear the busy state, because the guard itself was tested and works.
+- 2026-12-04 03:34 Round 1216 prompt was rejected by the loop (7 steps, 3 screens). Rewritten as one screen with 5 steps for round 1217.
+- 2026-12-04 03:34 New Recipe first, then Quick add and Label scan in separate rounds, because the loop allows one screen per prompt.
+- 2026-12-04 03:34 Chose the smallest task because the Jev signal shows low confidence (0.53) and a moderate risk score.
+- 2026-12-04 03:34 Busy state is cleared on the same early return the stale data guard already uses, so no new logic is added (reason: 1216 decision).
+- 2026-12-04 03:34 Chose candidate 1 because the loop queue says New Recipe first, then Quick add (1218), then Label scan (1219), one screen per round.
+- 2026-12-04 03:34 Rewrote the rejected round 1216 prompt to state the loop/phase4 branch rule first, as the loop note required.
+- 2026-12-04 03:34 Kept the 1217 scope to one screen, one fix and one test, because the queue and the 5 step loop rule for this round set that size. Quick add and Label scan wait for their own rounds.
+- 2026-12-04 03:34 Did not follow the Claude Code suggestion to fix all three screens together, because the queue sets one screen per round.
+- 2026-12-04 03:34 Kept the run decision (Jev 93%).
