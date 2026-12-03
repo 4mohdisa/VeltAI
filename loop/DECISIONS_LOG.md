@@ -16605,3 +16605,7 @@
 - 2026-12-04 02:58 Chose the custom food save double tap check because the 1189 report named it as an unchecked save button with the same gap. Smallest next surface that is a real bug candidate.
 - 2026-12-04 02:58 1189 double save counts as a bug: clean round count reset to 0 of 10.
 - 2026-12-04 02:58 Label scan line 167 and the quick add slotFromLink test stay queued; the slotFromLink test goes in the 1191 checkpoint.
+- 2026-12-04 02:59 1191: full checkpoint chosen first. It is the gate queued in the notes, and it covers the flagged 1190 report, which ran no tsc or tests.
+- 2026-12-04 02:59 1191: counted as a gate round, not a closing check, so the closing check rule (rule 6) is not broken.
+- 2026-12-04 02:59 1191: the 5 numbered step cap in the loop stands for this prompt. Isa's item 11 on the 8 step rule is still open.
+- 2026-12-04 02:59 Row 31 exit count stays at 0 of 10. Gate rounds do not count.
