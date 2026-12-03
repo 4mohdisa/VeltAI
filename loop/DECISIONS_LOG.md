@@ -16626,3 +16626,8 @@
 - 2026-12-04 03:04 1194 custom food double tap was already pinned by the round 1032 test, so no code change; closed the flagged task without a second follow-up round (rule 6).
 - 2026-12-04 03:04 Picked gym session save as the next closing item from the queue, since it is the largest async save button not yet checked.
 - 2026-12-04 03:04 Jev's run signal agrees with this choice; kept it.
+- 2026-12-04 03:07 Chose feedback send: it is the last async send button on the loop queue (1195 report and queue).
+- 2026-12-04 03:07 Kept the prompt at 5 numbered steps (rule from 1175); Isa's question 11 on the step limit is still open.
+- 2026-12-04 03:07 Told Claude Code to make no app change if the gap is absent, so a pin test is the only output, as in 1195.
+- 2026-12-04 03:07 Row 31 clean-round count stays at 0 of 10: 1195 added a pin test but found no bug, and pin rounds do not count toward the exit rule.
+- 2026-12-04 03:07 Did not start the new-template or ScanReviewCard tasks in the same round: one component per prompt.

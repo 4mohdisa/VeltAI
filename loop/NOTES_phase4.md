@@ -1,20 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 1195, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1196, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: branch check first, max 5 numbered steps, one component per prompt, English only (es and fr untouched), never action ask, never prettier --write, never jest -u.
+Rules: branch check first (.git/HEAD), max 5 numbered steps, one component per prompt, English only (es and fr untouched), never action ask, never prettier --write, never jest -u.
 
 ## Checkpoint
 Round 1191 green: tsc 0 errors, Jest 532 suites, 4662 tests, 10 snapshots. Next checkpoint: round 1205.
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10 (last bug 1193). Gate, render, closing-check and sweep rounds do not count. 1194: custom food double tap already pinned (1032 test), no gap.
+Clean rounds since last bug: 0 of 10 (last bug 1193). Gate, render, pin, closing-check and sweep rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- Now: 1195 gym session save double tap (grep handler, add guard and test only if missing).
-- Then: feedback send double tap; food preferences; account name sweep.
-- Then: ScanReviewCard act warning (scanReviewKcalFormat.render.test.tsx).
+- Now: 1196 feedback send double tap (feedback.tsx, FeatureRatingForm.tsx): guard if missing, pin test either way.
+- Then: new gym template save (new-template.tsx, canSave reads state not ref); ScanReviewCard act warning (scanReviewKcalFormat.render.test.tsx).
 - Skip (Blocked): custom goals save, Food tab gram check, Nutrition day, typed numbers.
 
 ## NEXT (Isa)
@@ -26,14 +25,14 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 6. Chip shown today blocks a Help rating of another feature until tomorrow?
 7. Confirm 1135: custom targets are replaced if you go back to AI and then custom.
 8. Reset to AI recommendation keeps mode on Set my own. Switch to AI mode?
-9. Confirm 1143 to 1194 fixes and guards (+ Add limit, Quick add 0 kcal refusal, quiet hours wrap, cold anchors, double tap guards).
+9. Confirm 1143 to 1196 fixes and guards (+ Add limit, Quick add 0 kcal refusal, quiet hours wrap, cold anchors, double tap guards).
 10. Grams: one decimal (250.0 g) or whole (250 g)?
 11. Loop allows 5 steps per prompt, brief says 8. Which stands?
 12. Quiet hours null: off, or editable from default?
 13. es and fr text for notifications.saveFailed, settings.accountDetails.nameNotSaved, settings.privacyDetails.aiTurnOffNotSaved, or confirm English only.
 
 ## Closed (recent)
-1194 custom food double tap: already pinned, no change. 1193 new-recipe double tap save guard. 1191 checkpoint green. 1189 label scan save guard. 1188 quick add follow-up. 1187 + Add double tap guard. 1186 cold anchor sweep. 1185 nameNotSaved key. 1184 privacy not-saved key. 1183 notifications.saveFailed. 1171 quiet hours wrap. 1170 barcode Try again re-arms scanner. 1164 notification saves overlap fixed. 1130 Help rating holds only its own feature.
+1195 gym Finish double tap pin (checkingRef pinned, no app change). 1194 custom food double tap: already pinned. 1193 new-recipe double tap save guard. 1191 checkpoint green. 1189 label scan save guard. 1188 quick add follow-up. 1187 + Add double tap guard. 1186 cold anchor sweep. 1185 nameNotSaved key. 1184 privacy not-saved key. 1183 notifications.saveFailed. 1171 quiet hours wrap. 1170 barcode Try again re-arms scanner. 1164 notification saves overlap fixed. 1130 Help rating holds only its own feature.
 
 ## Blocked on Isa (do not retry)
 - Grams one decimal vs whole. Label scan English spacing before g.
@@ -57,13 +56,13 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 - Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__.
 - Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100.
 - Label scan per-serving kcal raw rounding. SavedMealsList and RecipesList call overEntryLimit on own totals.
-- Custom goals never saved. Quiet hours device only (no backend). Many files fail prettier --check (already before 1184).
+- Custom goals never saved. Quiet hours device only (no backend). Many files fail prettier --check.
 - ScanReviewCard act warning, likely scanReviewKcalFormat.render.test.tsx.
 
 ## Parked
 Row 23 simulator runs (Maestro). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on partial 'lumo' text. Skeleton render tests use a stand-in. Custom goals targets not saved. Quiet hours shape checks (store.ts 207).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 10). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). My dishes + Add checks entry limit (needs Isa). Jev ignored when it conflicts with the brief. Notification save: only last pending save decides undo (1164). Prompts: 5 numbered steps max, one component, branch check first (1175). Quiet hours steppers wrap (1171). 1187, 1189 and 1193 count as bugs. 1190, 1191, 1192, 1194: no gap, no code change.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 10). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). My dishes + Add checks entry limit (needs Isa). Jev ignored when it conflicts with the brief. Notification save: only last pending save decides undo (1164). Prompts: 5 numbered steps max, one component, branch check first (1175). Quiet hours steppers wrap (1171). 1187, 1189, 1193 count as bugs. 1190 to 1192, 1194, 1195: pin or no-gap rounds, no app change.
 
-Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Prove each fix by restoring the old lines from a /tmp copy, then cmp. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
+Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Prove each fix by restoring the old lines from a /tmp copy, then cmp. Same-tap double press: call the handler twice inside one act. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
