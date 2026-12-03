@@ -16597,3 +16597,7 @@
 - 2026-12-04 02:56 1188: round 1187 counts as a bug found, so the Row 31 clean count resets to 0 of 10 (last bug 1187).
 - 2026-12-04 02:56 1188: kept the 5 numbered step limit per prompt until Isa confirms item 11.
 - 2026-12-04 02:56 1188: label-scan save() double tap check deferred to the next bug round, since the Jev risk signal is 1.3 and a smaller task is preferred.
+- 2026-12-04 02:57 1188 follow-up done with no code change; the automatic 'partly done' flag was the second for the 1187 task, so the leftover is parked and the loop moves on (brief rule 6).
+- 2026-12-04 02:57 Next bug round is the label-scan save() double tap check, the only open cold path gap from the queue.
+- 2026-12-04 02:57 Quick add slotFromLink render test goes to the next checkpoint instead of its own round, to save rounds.
+- 2026-12-04 02:57 Clean round count stays 0 of 10 because 1187 was a bug.

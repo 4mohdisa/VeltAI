@@ -82,6 +82,8 @@ export default function LabelScanScreen() {
   const { slot } = useLocalSearchParams<{ slot?: string }>();
   const [mealType, setMealType] = useState<MealSlot>(() => slotFromParam(slot));
   const [submitting, setSubmitting] = useState(false);
+  // Set in the same tap, so a second tap before the next render does not log again.
+  const sending = useRef(false);
 
   // Convert the API's per-100g values back to PER SERVING (serving_size_g<=0 → 100).
   const prefillFrom = (r: ScanLabelResult) => {
@@ -151,6 +153,7 @@ export default function LabelScanScreen() {
   };
 
   const save = async () => {
+    if (sending.current) return;
     const qty = servings;
     const size = num(servingSize) || 100;
     const cal = num(calories);
@@ -183,6 +186,7 @@ export default function LabelScanScreen() {
       showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
       return;
     }
+    sending.current = true;
     setSubmitting(true);
     let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
     let row: { id: string } | null;
@@ -213,6 +217,7 @@ export default function LabelScanScreen() {
       // failed save discarded every per-serving macro the user had just typed
       // in by hand, with no retry — the error toast was the only trace.
       showToast({ message: t('labelScan.saveFailed'), tone: 'error' });
+      sending.current = false;
       setSubmitting(false);
       return;
     }
