@@ -16205,3 +16205,12 @@
 - 2026-12-04 00:49 Chose the Goals calorie floor fix over the two queued items: it is a concrete silent data bug that the last report flagged, and it sits next to the round 1091 onboarding fix.
 - 2026-12-04 00:49 The wholeNumber helper copies (measurements, goals, targets) stay as they are: a shared helper needs Isa's OK, which is already on Blocked.
 - 2026-12-04 00:49 Clean streak stays 0; this is a fix round, so it does not count toward the 10 clean rounds in row 31.
+- 2026-12-04 00:51 Chose the support.tsx constant over Jev's ranking reason: it is the queued item Jev also ranked first at 84%, and it is small and low risk.
+- 2026-12-04 00:51 Kept action run, not ask or stop: the brief forbids ask, and no stop condition is met.
+- 2026-12-04 00:51 Goals calorie floor fix (round 1092) accepted as done; it leaves the queue and the clean streak stays at 0 because it was a fix round.
+- 2026-12-04 00:51 Goals kJ range message stays on Blocked on Isa; not retried.
+- 2026-12-04 00:51 Jev's ask ranking (78%) ignored again per the brief's no-questions rule.
+- 2026-12-04 00:52 Round 1093: rewrote the rejected prompt to 5 numbered steps (the loop limit), keeping the same task: support.tsx mail address to one constant.
+- 2026-12-04 00:52 Jev put ask at 82% and I kept run. The brief forbids action ask and says park and carry on. The task is small, already queued and needs no Isa decision, so there is nothing for Isa to answer. Jev cannot see the no-ask rule.
+- 2026-12-04 00:52 Kept the Jev pick (support.tsx) over the others because it is queued, small and blocks nothing.
+- 2026-12-04 00:52 Asked Claude Code not to reformat support.tsx, since Prettier is not a gate and the file already fails it.

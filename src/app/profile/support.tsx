@@ -11,9 +11,8 @@ import { Button } from '@/components/forms/Button';
 import { TextField } from '@/components/forms/TextField';
 import { showToast } from '@/components/display/toastStore';
 import { VERSION_LABEL } from '@/lib/appVersion';
+import { SUPPORT_EMAIL } from '@/lib/config/support';
 import { space } from '@/lib/design/tokens';
-
-const SUPPORT_EMAIL = 'lumofit@gmail.com';
 
 export default function SupportScreen() {
   const { t } = useTranslation();
