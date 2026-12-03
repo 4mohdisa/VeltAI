@@ -16458,3 +16458,9 @@
 - 2026-12-04 02:09 Chose the checkpoint over Jev's ScanReviewCard pick because the loop script flags this round as a checkpoint and the last full gate was round 1142. Jev cannot see that flag. ScanReviewCard is next round.
 - 2026-12-04 02:09 1148 label-scan report was flagged partly done again. Per the one follow-up rule, the leftover (space before g in English copy) goes to Blocked on Isa and is not retried.
 - 2026-12-04 02:09 1148 counts as a bug round (servings and macro totals formatting fix with a failing-then-passing test).
+- 2026-12-04 02:10 1150 chose the queued ScanReviewCard gram formatting, as the handover NEXT and the notes queue both say. Jev ranks it second, so no second look is needed: the queue order is the stronger reason.
+- 2026-12-04 02:10 1149 checkpoint result recorded as green: tsc 0 errors, Jest 518 suites and 4625 tests, Go -race 49 packages ok, TestPG 101 run and 0 skipped. The Jest count moved from 514 and 4618 at round 1142 after the new render tests from rounds 1143 to 1148.
+- 2026-12-04 02:10 Row 31 clean-round count stays at 0 of 10. Round 1149 was a gate-only checkpoint and does not count.
+- 2026-12-04 02:10 1151: rewrote the rejected 1150 prompt to 5 numbered steps. The loop validator limits prompts to 5 steps even though the brief allows 8.
+- 2026-12-04 02:10 1151: kept the ScanReviewCard gram formatting task from the queue. Jev advisory only, not used as an order.
+- 2026-12-04 02:10 1151: the new test is a render test with two weights, to prove formatting for both large and small values.

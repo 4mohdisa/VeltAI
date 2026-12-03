@@ -24,6 +24,7 @@ import { categoryAccent, color, motion, radius, shadow, space, surface } from '@
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { openFoodDetail } from '@/lib/food/detailSubject';
 import { formatNumber } from '@/lib/formatting';
+import { formatDecimal } from '@/lib/units';
 
 /** A scanned food awaiting review. Macros are the AI ESTIMATE at
  *  `estimatedWeightG`; the live UI scales them to `weightG`. */
@@ -184,21 +185,21 @@ export function ScanReviewCard({
                 haptic={false}
                 minTapTarget={false}
                 hitSlop={10}
-                accessibilityLabel={t('scanCards.keepGrams', { grams: Math.round(items[0].estimatedWeightG) })}
+                accessibilityLabel={t('scanCards.keepGrams', { grams: formatDecimal(items[0].estimatedWeightG, 1) })}
                 onPress={() => onWeightChange(items[0].id, items[0].estimatedWeightG)}
                 style={{ paddingVertical: space.xs, paddingHorizontal: space.md, borderRadius: radius.pill, backgroundColor: color.primary }}
               >
-                <Text variant="label" color={color.onPrimary}>{t('scanCards.topView', { grams: Math.round(items[0].estimatedWeightG) })}</Text>
+                <Text variant="label" color={color.onPrimary}>{t('scanCards.topView', { grams: formatDecimal(items[0].estimatedWeightG, 1) })}</Text>
               </Pressable>
               <Pressable
                 haptic={false}
                 minTapTarget={false}
                 hitSlop={10}
-                accessibilityLabel={t('scanCards.useGrams', { grams: Math.round(items[0].alternateWeightG) })}
+                accessibilityLabel={t('scanCards.useGrams', { grams: formatDecimal(items[0].alternateWeightG, 1) })}
                 onPress={() => onWeightChange(items[0].id, items[0].alternateWeightG ?? items[0].weightG)}
                 style={{ paddingVertical: space.xs, paddingHorizontal: space.md, borderRadius: radius.pill, backgroundColor: surface.tile }}
               >
-                <Text variant="label" color={color.label}>{t('scanCards.sideView', { grams: Math.round(items[0].alternateWeightG) })}</Text>
+                <Text variant="label" color={color.label}>{t('scanCards.sideView', { grams: formatDecimal(items[0].alternateWeightG, 1) })}</Text>
               </Pressable>
             </View>
           </View>
@@ -218,7 +219,7 @@ export function ScanReviewCard({
             style={{ padding: space.md, borderRadius: radius.md, backgroundColor: surface.tile }}
           >
             <Text variant="footnote" color={color.label}>
-              {t('scanCards.usualPortion', { name: items[0].matchedMealName, grams: Math.round(items[0].matchedMealWeightG) })}
+              {t('scanCards.usualPortion', { name: items[0].matchedMealName, grams: formatDecimal(items[0].matchedMealWeightG, 1) })}
             </Text>
           </Pressable>
         ) : null}
@@ -262,7 +263,7 @@ export function ScanReviewCard({
                 max={max}
                 step={STEP}
                 onValueChange={(g) => onWeightChange(it.id, g)}
-                formatValue={(v) => `${v} g`}
+                formatValue={(v) => `${formatDecimal(v, 1)} g`}
               />
 
               <View style={{ flexDirection: 'row', gap: space.sm }}>
@@ -297,7 +298,7 @@ export function ScanReviewCard({
 
               {typical != null ? (
                 <Text variant="footnote" color={color.secondaryLabel}>
-                  {t('scanCards.typical', { grams: Math.round(typical) })}
+                  {t('scanCards.typical', { grams: formatDecimal(typical, 1) })}
                 </Text>
               ) : null}
 

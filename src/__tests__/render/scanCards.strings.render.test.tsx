@@ -98,21 +98,23 @@ test.each(LOCALES)('%s: ScanReviewCard copy and labels', async (lng, l) => {
   await act(async () => {
     await Promise.resolve();
   });
+  // Gram figures show one decimal in the app language: 200.0 in en, 200,0 in es and fr.
+  const g = (n: number) => `${n}${lng === 'en' ? '.' : ','}0`;
   const text = allText(tree);
   const s = l.scanCards;
   expect(text).toContain(s.reviewTitle);
   expect(text).toContain(s.anglesDisagree);
-  expect(text).toContain(fill(s.topView, { grams: 200 }));
-  expect(text).toContain(fill(s.sideView, { grams: 150 }));
-  expect(text).toContain(JSON.stringify(fill(s.usualPortion, { name: 'Rice bowl', grams: 220 })).slice(1, -1));
+  expect(text).toContain(fill(s.topView, { grams: g(200) }));
+  expect(text).toContain(fill(s.sideView, { grams: g(150) }));
+  expect(text).toContain(JSON.stringify(fill(s.usualPortion, { name: 'Rice bowl', grams: g(220) })).slice(1, -1));
   expect(text).toContain(fill(l.labelScan.totalKcal, { kcal: 260 }));
-  expect(text).toContain(fill(s.typical, { grams: 180 }));
+  expect(text).toContain(fill(s.typical, { grams: g(180) }));
   expect(text).toContain(s.saveAll);
   expect(text).toContain(l.gymSession.discard);
 
   const a11y = labels(tree, 'accessibilityLabel');
-  expect(a11y).toContain(fill(s.keepGrams, { grams: 200 }));
-  expect(a11y).toContain(fill(s.useGrams, { grams: 150 }));
+  expect(a11y).toContain(fill(s.keepGrams, { grams: g(200) }));
+  expect(a11y).toContain(fill(s.useGrams, { grams: g(150) }));
   expect(a11y).toContain(fill(s.usualPortionLabel, { name: 'Rice bowl' }));
   expect(a11y).toContain(fill(s.renameLabel, { name: 'Rice' }));
   expect(a11y).toContain(fill(s.multLabel, { mult: '2×' }));
