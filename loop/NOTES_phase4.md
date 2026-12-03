@@ -1,12 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1033, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1034, RUNNING)
 Goal: every row BUILT or EXACT and the soak row exit rule met. Branch loop/phase4 only. Never push, merge or switch. Owner steps: OWNER_CHECKS_phase4.md.
 
 ## Row 31 exit count
-Round 1032 found a double Save food bug (fixed, regression test in customFoodSave.render.test.tsx), so the count restarts. Rounds 1033 to 1042 must find no new bug with every gate green. Count: 0 of 10. Round 1033: read src/app/food/detail.tsx for double submit and wrong state after a failed save.
+Round 1033 found a double tap bug in food/detail.tsx (fixed, regression test in foodDetailDoubleTap.render.test.tsx), so the count restarted. Rounds 1034 to 1043 must find no new bug with every gate green. Count: 0 of 10.
+Round 1034: read-only review of editFoodItem (src/lib/data/mutations.ts) and the logged-row edit path in detail.tsx. The first prompt was rejected by the loop (6 steps, limit 5); rewritten with 5 steps.
 
 ## Status
 All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
-Last full gates (1031): tsc 0 errors, lint 0, Jest 480 suites and 4,419 tests, Go race 49 ok, TestPG 2,036 run and 0 skipped, secrets scan clean, manifest OK. Since then: 4 custom food suites pass (1032).
+Last full gates (1031): tsc 0 errors, lint 0, Jest 480 suites and 4,419 tests, Go race 49 ok, TestPG 2,036 run and 0 skipped, secrets scan clean, manifest OK. Since then: custom food suites and detail double tap suites pass (1032, 1033).
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan and rotate LUME_TEST_GEMINI_API_KEY.
@@ -14,6 +15,7 @@ Last full gates (1031): tsc 0 errors, lint 0, Jest 480 suites and 4,419 tests, G
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Blocked on Isa (do not retry)
+- Save to dishes on a logged row leaves the sheet open, so each tap adds another identical saved dish. One time action or a Saved state? (product)
 - Typed numbers: reject, clamp or placeholder before src/lib/units.ts. Unicode digits become NaN; huge values show Infinity.
 - Dropped writes after a direct account switch (queue.ts mayQueue, keepWrite): keep for A or keep the drop?
 - Macro split (deriveTargets.ts and derive.go together). goals.source (mutations.ts).
@@ -27,6 +29,7 @@ Last full gates (1031): tsc 0 errors, lint 0, Jest 480 suites and 4,419 tests, G
 - Tooling and Apple: Retention access, sandbox, product IDs, push and HealthKit device steps, age rating, demo account, URLs, CI, E2E account, Maestro install.
 - Row 23 flows: delete_account.yaml needs a throwaway account. new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
 - Placeholder you@example.com in signup.tsx is untranslated (copy change for Isa).
+- editFoodItem failure path in mutations.ts: if a bug is found there, it is parked here (shared helper).
 
 ## Spotted, not fixed
 SaveFood saves first and gives no error if the server refuses (shared helper). Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Export and support mailto double tap. Support email hard-coded in support.tsx. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks (gymSchedule, energy). Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason.
@@ -35,7 +38,7 @@ SaveFood saves first and gives no error if the server refuses (shared helper). S
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt (trackScanStart). GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. account.tsx keys guard by session number. row27_soak header says E2E_PASSWORD unused (it is the email code).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Jev's signals are advisory; the brief forbids ask, so open questions stay on Blocked on Isa.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Loop limit: 5 numbered steps per prompt (brief allows 8; loop rejects above 5). Jev's signals are advisory; the brief forbids ask, so open questions stay on Blocked on Isa.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code, not a password. Late-answer guards are layered: removing one rarely fails a test. Answer every held request or Jest waits 15 s.

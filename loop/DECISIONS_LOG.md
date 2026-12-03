@@ -15949,3 +15949,12 @@
 - 2026-12-03 12:18 Round 1033 reads detail.tsx, the shared sheet for search results and logged rows, because it is the next food logging path the notes name.
 - 2026-12-03 12:18 Jev's signal (run 91%) agrees with the chosen task; no reason to look again.
 - 2026-12-03 12:18 Shared helpers and the saveFood and number parser issues stay parked because they need Isa's OK.
+- 2026-12-03 12:20 Chose candidate 1 because the last report named it as the next read and it checks the same user visible path (failed edit shows old values as saved) that the double tap fix touches.
+- 2026-12-03 12:20 Kept the row 31 count at 0 of 10: round 1033 found a bug, so rounds 1034 to 1043 must be clean.
+- 2026-12-03 12:20 Save to dishes repeat on a logged row is a product decision, so it goes to Blocked on Isa, not to code.
+- 2026-12-03 12:20 Shared helper edits need Isa's OK, so any bug inside editFoodItem is parked, not fixed.
+- 2026-12-03 12:21 Loop rejected the last prompt for having 6 steps (limit 5). Rewrote round 1034 with 5 steps, even though the brief allows 8, because the loop enforces 5. Keep prompts at 5 steps until the loop changes.
+- 2026-12-03 12:21 Kept round 1034 read only on mutations.ts (shared helper). Any bug there is parked under Blocked on Isa instead of edited, per the rule that shared helpers need Isa's OK.
+- 2026-12-03 12:21 Chose the Row 31 bug hunt round over the others because the exit rule (10 clean rounds in a row) needs it and the count is at 0 of 10.
+- 2026-12-03 12:21 Jev suggested ask 25%. Not used: the brief forbids ask, so open questions stay on Blocked on Isa.
+- 2026-12-03 12:21 Did not treat the Gemini model deadline (1 Dec 2026) as blocking. It is Isa's live key step and is already on NEXT.
