@@ -16397,3 +16397,7 @@
 - 2026-12-04 01:48 1134 full checkpoint counted as clean round 1 of 10 for the Row 31 exit count: all gates matched the expected numbers and no bug was found.
 - 2026-12-04 01:48 Quiet-hours wrap and the double toast stay parked: they are usability and polish items, not core, and the soak is about bugs in the save paths first.
 - 2026-12-04 01:48 Jev advice (run 47%, risk 1.2) is advisory. Run is kept because it is a single screen read with one test, which is a small task.
+- 2026-12-04 01:52 Round 1136 is a checkpoint: full tsc and full Jest run, no file changes. The 1135 Goals fix has only run its own new test file, so the full suite must confirm it before the soak count moves on.
+- 2026-12-04 01:52 Row 31 exit count reset: round 1135 found a real bug (custom targets seeded from a generic profile, and Reset used the local calculation). Clean rounds count is 0 of 10 until the checkpoint is green.
+- 2026-12-04 01:52 Did not use the 'reset to AI' copy question: it needs Isa's product decision, so it stays parked.
+- 2026-12-04 01:52 Expected counts were inconsistent in the notes (511/4611 and 508/4604 plus a new file). The prompt asks for the actual counts and the difference, not a fixed number.
