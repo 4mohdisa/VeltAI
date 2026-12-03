@@ -16781,3 +16781,7 @@
 - 2026-12-04 03:55 Rewrote the rejected prompt to name the loop/phase4 branch rule first, with .git/HEAD check and no git commands.
 - 2026-12-04 03:55 Kept round 1229 on barcode-scan.tsx as planned in the queue.
 - 2026-12-04 03:55 Round 1229 is a read round. If it finds nothing, it counts as clean (second clean round after 1228).
+- 2026-12-04 03:57 Round 1230 is the scheduled checkpoint, so it runs the full tsc and full app Jest suite with no file changes (loop note and the checkpoint plan in notes).
+- 2026-12-04 03:57 Round 1229 was a bug (late barcode lookup after sign out or switch), so the clean round count for the Row 31 exit resets to 0 of 10.
+- 2026-12-04 03:57 Jev ranked running the next action at 95 percent. It agrees with the checkpoint, so no second look was needed.
+- 2026-12-04 03:57 Calendar read moves to round 1231 to keep this round a pure gate round, as the loop note asks.
