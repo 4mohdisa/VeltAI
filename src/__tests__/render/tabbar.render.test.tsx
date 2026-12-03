@@ -148,6 +148,30 @@ describe('the add menu', () => {
     expect(pressableWithLabel(tree, 'Log food')).toBeFalsy();
   });
 
+  test('a double tap on Log food opens the sheet once, and the next opening of the menu can open it again', async () => {
+    (router.push as jest.Mock).mockClear();
+    const { props } = makeProps();
+    const tree = renderScreen(<LumeTabBar {...props} />);
+    await act(async () => {});
+    act(() => {
+      pressableWithLabel(tree, 'Add').props.onPress();
+    });
+    const logFood = pressableWithLabel(tree, 'Log food').props.onPress;
+    act(() => {
+      logFood();
+      logFood();
+    });
+    expect(router.push).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      pressableWithLabel(tree, 'Add').props.onPress();
+    });
+    act(() => {
+      pressableWithLabel(tree, 'Log food').props.onPress();
+    });
+    expect(router.push).toHaveBeenCalledTimes(2);
+  });
+
   test('the gym row opens the log-session sheet', async () => {
     (router.push as jest.Mock).mockClear();
     const { props } = makeProps();

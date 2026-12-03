@@ -16806,3 +16806,11 @@
 - 2026-12-04 04:04 Kept the prompt to 5 steps, the limit in the notes, though the brief now allows 8.
 - 2026-12-04 04:04 Recorded round 1233 as a bug (loading gap) and reset the clean round count to 0.
 - 2026-12-04 04:04 Compressed the notes to stay under 600 words. No open item was dropped.
+- 2026-12-04 04:05 Chose the plus button double tap guard: it is the open Row 31 item in the loop queue and is a real bug source, not a closing check.
+- 2026-12-04 04:05 Used a local ref, not useSendOnce, because that shared helper is blocked until Isa approves it.
+- 2026-12-04 04:05 Round 1234 was clean, so the no-change round does not count toward the Row 31 exit; the count stays at 0 of 10.
+- 2026-12-04 04:05 Compressed the notes below 600 words; blocked and not-fixed items are kept in one line each so none are lost.
+- 2026-12-04 04:06 Chose the plus button guard because it is the queued item for round 1235 and is small, which fits the risk signal (1.1 of 2).
+- 2026-12-04 04:06 Rewrote the prompt to 5 numbered steps because the loop rejected the 8 step version (limit 5 in this loop).
+- 2026-12-04 04:06 Kept the rule that a guard is set when the action starts and cleared on failure, matching the Decisions section.
+- 2026-12-04 04:06 No product decision needed: the guard is a pure double tap fix, not a visual or copy change.

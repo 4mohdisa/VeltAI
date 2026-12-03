@@ -10,7 +10,7 @@
 // react-navigation contract: a custom tab bar MUST emit `tabPress` (respecting
 // preventDefault, which is how "scroll to top / pop to top" behaviours hook in)
 // and `tabLongPress`. Navigating without emitting silently breaks them.
-import { useState, type JSX } from 'react';
+import { useRef, useState, type JSX } from 'react';
 import { View } from 'react-native';
 import type { EdgeInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -128,6 +128,15 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
   const reduceMotion = useReduceMotion();
   const reduceTransparency = useReduceTransparency();
   const [menuOpen, setMenuOpen] = useState(false);
+  // One row per opening of the menu: a quick second tap reads the same open menu and would
+  // push the sheet twice. Each press of the add button arms it again, a failed push included.
+  const opening = useRef(false);
+  const openFromMenu = (href: '/food/add' | '/gym/log-session') => {
+    if (opening.current) return;
+    opening.current = true;
+    setMenuOpen(false);
+    router.push(href);
+  };
   const bottom = tabBarBottomOffset(insets);
 
   const rotation = useDerivedValue(() => {
@@ -228,6 +237,7 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
         <Pressable
           onPress={() => {
             haptics.impactLight();
+            opening.current = false;
             setMenuOpen((open) => !open);
           }}
           minTapTarget={false}
@@ -263,14 +273,8 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
         visible={menuOpen}
         onClose={() => setMenuOpen(false)}
         anchorBottom={bottom + PLUS_SIZE}
-        onLogGym={() => {
-          setMenuOpen(false);
-          router.push('/gym/log-session');
-        }}
-        onLogFood={() => {
-          setMenuOpen(false);
-          router.push('/food/add');
-        }}
+        onLogGym={() => openFromMenu('/gym/log-session')}
+        onLogFood={() => openFromMenu('/food/add')}
         gymGlyph={<GymGlyph tint={categoryAccent.positive} size={MENU_GLYPH_SIZE} />}
         foodGlyph={<FoodGlyph tint={categoryAccent.calories} size={MENU_GLYPH_SIZE} />}
       />
