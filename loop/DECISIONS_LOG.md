@@ -16677,3 +16677,11 @@
 - 2026-12-04 03:21 Chose the stale data sweep because it was the recommended next step in the 1206 report and it is still open.
 - 2026-12-04 03:21 Notes trimmed to about 600 words (brief limit). Finished work and repeated lines removed. Every open Blocked item, owner check and parked item is kept in short form.
 - 2026-12-04 03:21 Steps kept at five per prompt (Isa's loop limit noted in item 11 of NEXT) until Isa confirms.
+- 2026-12-04 03:24 1207 bug found in New Recipe (save toast and back after a session change). Fixed with queueSession check. Row 31 clean count reset to 0 of 10.
+- 2026-12-04 03:24 1208 chosen: apply the same check to quick-add and label-scan. It is the same bug class and the report marks it likely. Fixing callers keeps saveFoodLog's contract unchanged.
+- 2026-12-04 03:24 New Recipe form reset is second: it changes behaviour only if the screen stays mounted, so it is less certain to matter.
+- 2026-12-04 03:24 Flag rule: this is a new step in the sweep, not a follow-up on a flagged task. No follow-up count used.
+- 2026-12-04 03:24 Chose quick-add.tsx over label-scan.tsx: one screen per prompt keeps the prompt within the 5 step loop limit; label-scan follows next round.
+- 2026-12-04 03:24 Kept the fix in the screen, not in shared saveFoodLog: changing its return value would touch every caller at once, and the screen fix is smaller and provable.
+- 2026-12-04 03:24 Prompt kept to 5 numbered steps, one screen, because the loop rejected the last prompt with 7 steps. Treating the loop's 5 step limit as the working rule until Isa confirms item 11.
+- 2026-12-04 03:24 No es or fr changes: English only override.

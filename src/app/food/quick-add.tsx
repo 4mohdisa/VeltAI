@@ -36,6 +36,7 @@ import { SLOTS } from '@/lib/data/mappers';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { queueSession } from '@/lib/offline/queue';
 
 /** The design's figure: 250 kcal to start, ±50 on the discs, four add-on presets. */
 const DEFAULT_KCAL = 250;
@@ -72,6 +73,8 @@ export default function QuickAddScreen() {
     }
     sending.current = true;
     setSubmitting(true);
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen.
+    const session = queueSession();
     const savedMessage = t('foodLog.addedToMeal', {
       energy: formatCalories(kcal),
       slot: mealSlotName(t, mealType).toLowerCase(),
@@ -101,11 +104,13 @@ export default function QuickAddScreen() {
         },
       );
     } catch {
+      if (queueSession() !== session) return;
       showToast({ message: t('food.quickAddFailed'), tone: 'error' });
       sending.current = false;
       setSubmitting(false);
       return;
     }
+    if (queueSession() !== session) return;
     // No row: the write is queued and replays when the connection or session is back.
     showToast(row ? { message: savedMessage, tone: 'success' } : queuedToast);
     // Clear the busy state when we can't navigate away (deep-linked as the entry

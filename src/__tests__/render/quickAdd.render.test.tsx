@@ -6,6 +6,7 @@
 // mocks @/lib/api — a jest.fn() the test controls per-case, not the live module.
 import type { ReactTestRenderer } from 'react-test-renderer';
 import QuickAddScreen from '@/app/food/quick-add';
+import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, buttonWithTitle, renderScreen } from './helpers';
 
 const mockRunOrQueue = jest.fn();
@@ -147,5 +148,57 @@ describe('meal slot from ?slot', () => {
     mockRunOrQueue.mockResolvedValueOnce({ id: 'log-1' });
     await pressAdd();
     expect(mockRunOrQueue.mock.calls[0].slice(0, 2)).toEqual(['/api/food/logs', expect.objectContaining({ meal_type: expected })]);
+  });
+});
+
+describe('a save still being sent', () => {
+  /** Presses Add with the write held; `end` lets it succeed or fail later. */
+  async function heldAdd() {
+    let end = { saved: () => undefined as void, failed: () => undefined as void };
+    mockRunOrQueue.mockReturnValueOnce(
+      new Promise((resolve, reject) => {
+        end = { saved: () => resolve({ id: 'log-1' }), failed: () => reject(new Error('Bad Request')) };
+      }),
+    );
+    const tree = renderScreen(<QuickAddScreen />);
+    await act(async () => (buttonWithTitle(tree, 'Add 250 kcal')!.props.onPress as () => void)());
+    expect(mockRunOrQueue).toHaveBeenCalledTimes(1);
+    return end;
+  }
+  const settle = () =>
+    act(async () => {
+      await new Promise((r) => setImmediate(r));
+    });
+
+  beforeEach(async () => {
+    await __resetForTests();
+    await setQueueAccount('user-a');
+  });
+  afterEach(() => act(() => setQueueAccount(null)));
+
+  test('saved after a sign out shows no toast and does not go back', async () => {
+    const end = await heldAdd();
+    await act(() => setQueueAccount(null));
+    end.saved();
+    await settle();
+    expect(mockShowToast).not.toHaveBeenCalled();
+    expect(mockBack).not.toHaveBeenCalled();
+  });
+
+  test('failed after a switch of account shows no failed toast', async () => {
+    const end = await heldAdd();
+    await act(() => setQueueAccount('user-b'));
+    end.failed();
+    await settle();
+    expect(mockShowToast).not.toHaveBeenCalled();
+  });
+
+  test('saved in the same account shows the saved toast and goes back', async () => {
+    const end = await heldAdd();
+    end.saved();
+    await settle();
+    expect(mockShowToast).toHaveBeenCalledTimes(1);
+    expect(mockShowToast).toHaveBeenCalledWith(expect.objectContaining({ tone: 'success' }));
+    expect(mockBack).toHaveBeenCalledTimes(1);
   });
 });
