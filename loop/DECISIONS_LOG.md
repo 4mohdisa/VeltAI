@@ -15991,3 +15991,7 @@
 - 2026-12-03 12:36 Chose the checkpoint because the last prompt was rejected for having 8 steps and this round needs a clean full gate before the next bug fix.
 - 2026-12-03 12:36 Kept the prompt to 5 numbered steps and changed no files, as the loop note asked.
 - 2026-12-03 12:36 Queued the log-session.tsx queueSession fix for round 1043, because it is the next single task named in the last report.
+- 2026-12-03 12:38 Chose the log-session fix over the schedule.tsx toast: it is the open bug from round 1041 and the loop queue lists it first.
+- 2026-12-03 12:38 Kept the prompt at 5 numbered steps to respect the loop limit noted in the handover.
+- 2026-12-03 12:38 Did not run the full suite: the last checkpoint (1042) was green and this round only touches one screen.
+- 2026-12-03 12:38 Jev rates a clean finish at 49%, so the prompt asks for a targeted test and a tsc plus changed-files run, not a broad change.

@@ -1,14 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 1042, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1043, RUNNING)
 Goal: every row BUILT or EXACT and the soak row exit rule met. Branch loop/phase4 only. Never push, merge or switch. Owner steps: OWNER_CHECKS_phase4.md.
 
 ## Row 31 exit count
 Round 1040: real bug fixed in gym/schedule.tsx (A's day picks and open day picker stayed after a direct switch to B). Count reset to 0.
-Round 1041: found log-session.tsx (savedHere, someOpen, skipped, celebrating carry over to B). Not fixed yet. Rejected prompt (8 steps, limit 5) in round 1042.
-Round 1042: checkpoint (tsc and full app Jest, no file changes). Rounds 1041 to 1050 must find no new bug with every gate green.
+Round 1041: found log-session.tsx (savedHere, someOpen, skipped, celebrating carry over to B). Not fixed yet.
+Round 1042: checkpoint green (tsc 0, full app Jest 487 suites and 4,448 tests, no file changes).
+Round 1043: fixing log-session.tsx (keyed body by queueSession + regression test).
+Rounds 1043 to 1052 must find no new bug with every gate green.
 
 ## Status
 All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
-Last full gates (1031): tsc 0, lint 0, Jest 480 suites and 4,419 tests, Go race 49 ok, TestPG 2,036 run 0 skipped, secrets scan clean, manifest OK.
+Last full gates (1042): tsc 0, Jest 487 suites and 4,448 tests, all snapshots pass.
+Older gates (1031): lint 0, Go race 49 ok, TestPG 2,036 run 0 skipped, secrets scan clean, manifest OK.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan and rotate LUME_TEST_GEMINI_API_KEY.
@@ -18,6 +21,7 @@ Last full gates (1031): tsc 0, lint 0, Jest 480 suites and 4,419 tests, Go race 
 ## Loop queue
 - Round 1043: key log-session.tsx body by queueSession with a regression test.
 - Then: schedule.tsx session check after setScheduleDay so a failed A save does not toast to B.
+- Note: nutritionMealsToday.render.test.tsx has a deliberate test.failing; it will flip once Isa picks the Nutrition day.
 
 ## Blocked on Isa (do not retry)
 - Nutrition meal list day: today or picked day.
@@ -44,7 +48,7 @@ Schedule.tsx: A's in-flight setScheduleDay failing after B signs in toasts to B.
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt (trackScanStart). GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. account.tsx keys guard by session number. row27_soak header says E2E_PASSWORD unused (it is the email code).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Jev signals advisory. Run chosen over asking: the brief forbids ask. Prompts capped at 5 numbered steps (loop limit).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Jev signals advisory. Run chosen over asking: the brief forbids ask. Prompts capped at 5 numbered steps (loop limit). Dropped writes after a direct account switch stay as the queue's documented design.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code, not a password. Late-answer guards are layered: removing one rarely fails a test. Answer every held request or Jest waits 15 s.

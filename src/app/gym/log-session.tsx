@@ -8,7 +8,7 @@
 // "Only some of it" opens the design's second sheet here; the other two tiles land
 // on /gym/session, where this app already edits per-set numbers and picks an extra
 // exercise. Nothing planned → straight to the library, as the design does.
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Modal, PixelRatio, View, type TextStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Redirect, router, type Href } from 'expo-router';
@@ -29,6 +29,7 @@ import { logGymSession, useGym } from '@/lib/data';
 import { currentStreak } from '@/lib/data/gymStore';
 import { useToday } from '@/lib/data/gymSchedule';
 import { formatDuration } from '@/lib/formatting';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { displayToKg, formatWeight } from '@/lib/units';
 import type { GymExerciseInput, TemplateExercise } from '@/lib/api';
 
@@ -89,7 +90,13 @@ type Choice = {
   wide?: boolean;
 };
 
+// What is chosen here belongs to the session it was chosen in: a new one starts afresh.
 export default function LogSessionScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <LogSession key={session} />;
+}
+
+function LogSession() {
   // Feature entered — one mount event per major surface, so "which features
   // does anyone actually open?" is answerable without a per-screen scheme.
   useEffect(() => track('feature_used', { name: 'gym_logging' }), []);
