@@ -16618,3 +16618,8 @@
 - 2026-12-04 03:01 1192 was a closing check, so it does not count toward the 10 clean rounds. Count stays 0 of 10.
 - 2026-12-04 03:01 1193: chose the new-recipe double tap check. It is the open gap that matches the 1187 and 1189 bugs. The custom food test follows only if that check finds a gap.
 - 2026-12-04 03:01 Jev ranked the same next action (run). Chose the same task for the concrete reason above.
+- 2026-12-04 03:03 Round 1194 takes the queued Custom food double tap check first, because it is small, concrete and already in the loop queue; the sweep follows next.
+- 2026-12-04 03:03 Round 1193 new-recipe double tap fix counts as a bug, so the clean round count resets to 0 of 10 (last bug 1193).
+- 2026-12-04 03:03 Blocked on Isa items (es and fr text, grams, quiet hours null, 0 kcal rule, server limits) are not retried, per the automatic flag and the blocked list.
+- 2026-12-04 03:03 Jev's 'ask' signal is ignored because the brief forbids ask; Jev's run signal agrees with the choice.
+- 2026-12-04 03:03 Stop is not chosen: Row 31 is PARTIAL with 0 of 10 clean rounds, and the Maestro and owner checks are parked, not stopping conditions.
