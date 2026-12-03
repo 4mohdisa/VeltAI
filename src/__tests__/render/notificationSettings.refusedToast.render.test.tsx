@@ -1,6 +1,7 @@
 // PHASE4_ROWS.md row 31: notification changes on Profile
 // (src/components/domain/NotificationSettingsList.tsx) that the device refuses show
-// one error toast per refused save, never two for one. Same harness as
+// one error toast per refused save, never two for one, in the notifications
+// wording, not the food one. Same harness as
 // notifications.twoRefusedWrites.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -79,7 +80,7 @@ beforeEach(() => {
 afterEach(() => unmountAll());
 
 const errorToasts = () =>
-  showToast.mock.calls.filter(([input]) => input.message === en.preferences.food.saveFailed).length;
+  showToast.mock.calls.filter(([input]) => input.message === en.notifications.saveFailed).length;
 let showToast: jest.SpyInstance<void, [toastStore.ToastInput]>;
 beforeEach(() => {
   showToast = jest.spyOn(toastStore, 'showToast');
@@ -109,4 +110,14 @@ test('each refused save on its own shows its own toast once', async () => {
   await turnOff(tree, WORKOUT);
   await refuseHeldWrites();
   expect(errorToasts()).toBe(2);
+});
+
+test('a refused save shows the notifications error, not the food one', async () => {
+  const tree = await render();
+  mockWrite.isRefused = true;
+
+  await turnOff(tree, MEAL);
+  await refuseHeldWrites();
+
+  expect(toastStore.useToastStore.getState().current?.message).toBe(en.notifications.saveFailed);
 });

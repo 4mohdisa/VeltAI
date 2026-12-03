@@ -956,6 +956,7 @@
     "addHint": "Log a gym session or log food"
   },
   "notifications": {
+    "saveFailed": "Couldn't save that change. Try again.",
     "meal_reminder": {
       "title": "Time to log your meal",
       "label": "Meal reminders"

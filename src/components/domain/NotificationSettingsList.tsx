@@ -74,7 +74,7 @@ export function NotificationSettingsList() {
       if (isStored || queueSession() !== session || !before) return;
       void setNotifications(before);
       void rescheduleToday();
-      showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
+      showToast({ message: t('notifications.saveFailed'), tone: 'error' });
     });
     recordFeatureUse('notifications');
     void rescheduleToday();

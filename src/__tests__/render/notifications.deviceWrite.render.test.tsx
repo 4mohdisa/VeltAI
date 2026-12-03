@@ -83,7 +83,7 @@ test('a switch the device does not store goes back to its saved value and says s
 
   expect(workoutSwitch(tree).props.value).toBe(true);
   expect(useSettingsStore.getState().notifications.enabled.workout_reminder).toBe(true);
-  expect(useToastStore.getState().current).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+  expect(useToastStore.getState().current).toMatchObject({ message: en.notifications.saveFailed, tone: 'error' });
 
   // The next change that lands stores what the screen shows, not the refused one.
   mockWrite.isRefused = false;

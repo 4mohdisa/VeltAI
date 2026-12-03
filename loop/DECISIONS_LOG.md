@@ -16574,3 +16574,8 @@
 - 2026-12-04 02:48 1182: chose the two toasts fix over the quiet hours shape check, because the shape check was parked in the handover and the toast is a visible user flaw.
 - 2026-12-04 02:48 1182: no full checkpoint this round; next full checkpoint stays at round 1191, since the loop rule is every 15 rounds and 1181 added three coldAnchor tests that will run then.
 - 2026-12-04 02:48 1182: the loop limits a prompt to 5 numbered steps and one component, so the prompt is a single component fix with the proof step built in.
+- 2026-12-04 02:49 Round 1183 chosen: the notification error toast key fix. It is a small, en only change in one component, and it is a real spotted bug.
+- 2026-12-04 02:49 Round 1182 found no bug but was a render check, so it does not count toward the soak exit. Clean count stays 0 of 10.
+- 2026-12-04 02:49 Quiet hours shape check (store.ts:207) stays parked. The handover and the queue disagree, and the handover records it as parked, so it is not picked now.
+- 2026-12-04 02:49 Full checkpoint stays at round 1191 as planned (tsc plus whole Jest suite).
+- 2026-12-04 02:49 Ask signal from Jev ignored: the brief forbids ask actions.

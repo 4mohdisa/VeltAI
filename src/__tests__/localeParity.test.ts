@@ -204,6 +204,8 @@ const ENGLISH_ONLY = new Set([
   'nutrition.weekGramsTitle',
   // The freeze sheet's singular confirm ("1 freeze", not "1 freezes").
   'gym.freeze.confirm_one',
+  // The notification settings save error (src/components/domain/NotificationSettingsList.tsx).
+  'notifications.saveFailed',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();
