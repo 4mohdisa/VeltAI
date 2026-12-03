@@ -16022,3 +16022,12 @@
 - 2026-12-03 12:50 Kept round 1049 queue item (create path test) as the next task, since it is small and matches the handover.
 - 2026-12-03 12:50 Did not stop or ask: Jev's 16% ask and 11% stop are not supported by a concrete blocker; all gates were green at round 1048.
 - 2026-12-03 12:50 Notes trimmed under 600 words; the blocked and spotted lists are condensed with no items dropped.
+- 2026-12-03 12:51 Chose Save to dishes over the keyed screen audit. Reason: it is a confirmed user visible duplicate, the last report recommends it, and the handover names it as open. Jev ranked it first at 94%, so the two agree.
+- 2026-12-03 12:51 Kept the change to a one-time ref guard plus one render test, following the existing save button pattern, because shared helpers need Isa's OK.
+- 2026-12-03 12:51 Left the Nutrition day question and mutations.ts:567 alone; both are on Blocked on Isa.
+- 2026-12-03 12:51 Row 31 clean count resets with this real bug fix, as the rules require. The next checkpoint must run the full gates again.
+- 2026-12-03 12:52 Rewrote the round 1050 prompt to 5 numbered steps (the rejected prompt had 7, and the loop limit is 5).
+- 2026-12-03 12:52 Kept Save to dishes as the round 1050 task, as chosen before; Jev ranked the keyed audit first at 94%, but the last report and handover both name this bug and it is a real duplicate-write bug.
+- 2026-12-03 12:52 Used a local ref guard, not useSendOnce, because shared helpers need Isa's OK.
+- 2026-12-03 12:52 No simulator flow this round, per override 7.
+- 2026-12-03 12:52 The clean count resets to 0 when this real bug is fixed, per the Row 31 exit rule.

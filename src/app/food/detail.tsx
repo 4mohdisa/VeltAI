@@ -134,6 +134,9 @@ export default function FoodDetailScreen() {
     setAttempt((n) => n + 1);
   };
 
+  // The sheet stays open after "Save to my dishes", so it saves its food once.
+  const savedToDishes = useRef(false);
+
   const close = () => {
     clearDetail();
     if (router.canGoBack()) router.back();
@@ -371,6 +374,8 @@ export default function FoodDetailScreen() {
               label: t('food.saveToDishes'),
               icon: 'bookmark-outline',
               run: (draft) => {
+                if (savedToDishes.current) return;
+                savedToDishes.current = true;
                 saveFood({
                   name: draft.name,
                   servingG: draft.quantityG,
