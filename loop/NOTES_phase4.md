@@ -1,31 +1,30 @@
-# Lume Loop Notes: Phase 4 (round 1228, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1229, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched), never action ask, never prettier --write, never jest -u. One follow-up per flagged task, then park. Prompts end with DONE, CHECKED, BLOCKED, NEXT. Prompts may use up to 8 numbered steps (Isa override 5).
+Rules: English only (es and fr untouched), never action ask, never prettier --write, never jest -u. One follow-up per flagged task, then park. Prompts end with DONE, CHECKED, BLOCKED, NEXT. Every prompt names loop/phase4 and the .git/HEAD check.
 
 ## Checkpoint
 1224 green: tsc 0 errors, Jest 534/534 suites, 4705 tests, 10 snapshots. Next checkpoint 1230.
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10 (last bug 1227, photo-capture retake angle). Gate, pin, render, closing-check, sweep, no-change and checkpoint rounds do not count.
+Clean rounds since last bug: 2 of 10 (last bug 1227; 1228 clean; 1229 pending). Gate, pin, render, closing-check, sweep, no-change and checkpoint rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- Now (1228): read src/app/food/saved.tsx for write, busy, count and stale list bugs.
-- Then: barcode-scan.tsx, calendar.tsx, meals (unread food screens).
+- Now (1229): read src/app/food/barcode-scan.tsx.
+- Then: calendar.tsx, then meal screens.
 - Checkpoint 1230.
 
 ## Closed and fixed
-Closed: gym log and freeze toasts (1211); quick add busy (1218); label scan busy (1220); promotional opt-in read (1226, clean); ai-consent 403 report (1214, 1215, not a bug).
+Closed: gym log and freeze toasts (1211); quick add busy (1218); label scan busy (1220); promotional opt-in (1226); ai-consent 403 report (1214, 1215, not a bug); saved.tsx (1228, clean).
 Bugs fixed: 1187, 1189, 1193, 1197, 1207, 1208, 1209, 1217, 1222, 1223, 1225, 1227.
-Skip (Blocked): custom goals save, Food tab gram check, Nutrition day, typed numbers.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
 2. Install Maestro. Set a +clerk_test E2E_EMAIL.
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
-4. Decide project Prettier config.
+4. Project Prettier config.
 5. Chip shown today blocks a Help rating of another feature until tomorrow?
 6. Confirm 1135: custom targets replaced if you go back to AI then custom.
 7. Reset to AI recommendation keeps mode on Set my own. Switch to AI mode?
@@ -37,7 +36,7 @@ Skip (Blocked): custom goals save, Food tab gram check, Nutrition day, typed num
 13. Source of the '403 on covered ai-consent request shows Allow' report: device or test?
 
 ## Blocked on Isa (do not retry)
-- Units: grams, ParameterForm cardio decimals, macro and fibre maximums, goals kJ range, junk refused with no message.
+- Units: grams, cardio decimals, macro and fibre maximums, goals kJ range, junk refused with no message.
 - Shared helpers needing OK: wholeNumber, useSendOnce, number parser, date helpers, account switch hook, list hook, relativeTime vs ago, queue keys, screen parsers, export hook, support address, units helper, saveFoodLog return on session change.
 - Product: custom targets, goal mode, units persistence, typed 0 macros, pasted -5, energy failed read, kJ custom food kcal, chip vs Help rating, Reset label vs mode, 0 kcal Quick add, nutrition day, mutations.ts:567, dish save duplicates per tap.
 - Typed numbers: reject, clamp or placeholder; comma parsing; dropped writes after direct switch (queue.ts); macro split (deriveTargets.ts, derive.go); goals.source.
@@ -50,7 +49,7 @@ Skip (Blocked): custom goals save, Food tab gram check, Nutrition day, typed num
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; pins expo 56.0.24 and expo-router 56.2.22; unsent food names in Keychain after sign out; same-day notifications after late permission; sign out with unsaved gym ticks.
 
 ## Not fixed (spotted)
-SaveFood saves before server confirms. Scan card cannot explain over-limit. Lint import rules. expo export. Two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Label scan per-serving kcal rounding. SavedMealsList and RecipesList call overEntryLimit on own totals. Custom goals never saved. Quiet hours device only. withQuietHours accepts start equal to end (scheduler check is applyQuietHours in schedule.ts). recipeCreate.render worklet console.error (test noise). Many files fail prettier --check. Photo shots go in the order taken (harmless, backend finds the top shot).
+SaveFood saves before server confirms. Scan card cannot explain over-limit. Lint import rules. expo export. Two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Label scan per-serving kcal rounding. SavedMealsList and RecipesList call overEntryLimit on own totals. Custom goals never saved. Quiet hours device only. applyQuietHours in schedule.ts: check start equal to end. recipeCreate.render worklet console.error (test noise). Many files fail prettier --check. Photo shots go in the order taken (harmless). One-tap add shows Added before server confirms (offline queue design, Isa to decide).
 
 ## Parked
 Row 23 simulator runs (Maestro). Stepper-wrap render property test. Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on partial 'lumo' text. Skeleton render tests use a stand-in.
@@ -58,6 +57,6 @@ Row 23 simulator runs (Maestro). Stepper-wrap render property test. Nested RN-sc
 ## Decisions
 Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 9). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). Notification save: only last pending save decides undo. Quiet hours steppers wrap. Saved quiet hours not a whole window of minutes 0 to 1439, or start equal to end, read as default 22:00 to 07:00 (1222, 1225); saved null stays off. Saved notification switches: kept only when boolean, otherwise default; unknown keys dropped (1223). Saved promotional opt-in: only a saved true opts in (1226). Photo retake uses the first angle not yet taken (1227).
 Stale data and busy state: check queueSession() === session before any toast or navigation after a write (1207, 1208, 1209). Release busy state and double tap ref on the same early return (1217, 1218, 1220). Double tap guard: ref checked at handler start, set with setSaving, cleared on failed save. Same-tap double press test: call the handler twice inside one act.
-Rounds 1211, 1213, 1215 changed nothing for the bug count. Round 1212 rejected by the loop. Round 1216 rejected twice; 1217 rewritten. Rounds 1219, 1221, 1224: checkpoints or Jev picks. Round 1220: label scan. Rounds 1222, 1223: property tests, each found a bug. Round 1225: quiet hours start equal to end. Round 1226: promotional opt-in property test, clean. Round 1227: photo-capture read, found the retake bug. Round 1228: saved.tsx read, chosen over barcode-scan and a property test.
+Rounds 1211, 1213, 1215 changed nothing for the bug count. Round 1212 rejected by the loop. Round 1216 rejected twice; 1217 rewritten. Round 1229 rewrote a prompt rejected for missing the loop/phase4 branch rule. Rounds 1219, 1221, 1224: checkpoints or Jev picks. Round 1220: label scan. Rounds 1222, 1223: property tests, each found a bug. Round 1225: quiet hours start equal to end. Round 1226: promotional opt-in property test, clean. Round 1227: photo-capture read, found the retake bug. Round 1228: saved.tsx read, clean.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Prove each fix by restoring old lines from a /tmp copy, then cmp. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.

@@ -20,6 +20,7 @@ import { haptics } from '@/lib/haptics';
 import { isDevBuild } from '@/lib/env';
 import { lookupBarcodeResult, slotFromParam, type BarcodeLookup } from '@/lib/data';
 import { openFoodDetail } from '@/lib/food/detailSubject';
+import { queueSession } from '@/lib/offline/queue';
 
 // A barcode in our mock database (resolves) vs one that isn't (not-found path).
 const KNOWN_CODE = '9300605000000';
@@ -43,8 +44,15 @@ export default function BarcodeScanScreen() {
     handled.current = true;
     haptics.success(); // barcode caught — feedback before the lookup round-trip
     setLookingUp(true);
+    // An answer that comes after a sign out or a switch of account belongs to no one on
+    // screen, so it only frees the scanner for whoever is signed in now.
+    const session = queueSession();
     const result = await lookupBarcodeResult(code);
     setLookingUp(false);
+    if (queueSession() !== session) {
+      handled.current = false;
+      return;
+    }
     if (result.status === 'found') {
       // The product found here, the code and the meal travel to the shared
       // food-detail sheet in the subject store, never as a route param.

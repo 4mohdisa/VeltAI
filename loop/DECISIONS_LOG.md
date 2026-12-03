@@ -16774,3 +16774,10 @@
 - 2026-12-04 03:54 Row 31 clean-round count reset to 0 of 10 because round 1227 found a bug (photo-capture retake angle).
 - 2026-12-04 03:54 Kept the round 1227 photo-capture fix as built; the spotted-not-fixed note on shot order stays parked (backend finds the top shot wherever it is).
 - 2026-12-04 03:54 Kept custom goals and all Blocked on Isa items out of the loop; no retry.
+- 2026-12-04 03:55 Round 1228 flagged for type check or tests not run: tsc ran with 0 errors and no test file changed, so the flag is closed without a rerun of Jest.
+- 2026-12-04 03:55 Round 1229 reads barcode-scan.tsx next, as the loop queue says. Calendar and meals stay after it.
+- 2026-12-04 03:55 Round 1228 counts as a clean round for the Row 31 exit (1 of 10 since the bug at 1227).
+- 2026-12-04 03:55 Jev ranks run at 86%, and the candidates match its pick, so no second look is needed.
+- 2026-12-04 03:55 Rewrote the rejected prompt to name the loop/phase4 branch rule first, with .git/HEAD check and no git commands.
+- 2026-12-04 03:55 Kept round 1229 on barcode-scan.tsx as planned in the queue.
+- 2026-12-04 03:55 Round 1229 is a read round. If it finds nothing, it counts as clean (second clean round after 1228).

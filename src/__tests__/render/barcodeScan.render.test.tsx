@@ -18,6 +18,7 @@ import { openFoodDetail, useDetailSubject } from '@/lib/food/detailSubject';
 import { slotForNow } from '@/lib/data';
 import { router } from 'expo-router';
 import en from '@/lib/i18n/locales/en.json';
+import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, buttonWithTitle, renderScreen } from './helpers';
 
 const mockLookup = jest.fn();
@@ -157,4 +158,50 @@ test('the detail sheet shows the network error on a failed lookup, and Retry loo
   expect(mockLookup).toHaveBeenLastCalledWith('9300605000000');
   expect(allText(tree)).toContain('Greek Yoghurt, Plain');
   expect(allText(tree)).not.toContain(en.barcodeScan.lookupFailedTitle);
+});
+
+describe.each([
+  ['a sign out', () => setQueueAccount(null)],
+  ['a switch of account', () => setQueueAccount('user-b')],
+])("A's lookup answered after %s", (_label, leave) => {
+  afterEach(() => act(() => setQueueAccount(null)));
+
+  test.each(['found', 'notFound', 'failed'] as const)(
+    'when %s opens no sheet, shows no result, and the next scan looks up again',
+    async (status) => {
+      await __resetForTests();
+      await setQueueAccount('user-a');
+      let answer = () => undefined as void;
+      mockLookup.mockReturnValueOnce(
+        new Promise((resolve) => {
+          answer = () => resolve(status === 'found' ? { status, product: YOGHURT } : { status });
+        }),
+      );
+      const tree = renderScreen(<BarcodeScanScreen />);
+      act(() => {
+        (buttonWithTitle(tree, 'Simulate scan')!.props.onPress as () => void)();
+      });
+      expect(allText(tree)).toContain(en.barcodeScan.lookingUp);
+
+      await act(leave);
+      await act(async () => {
+        answer();
+        await new Promise((r) => setImmediate(r));
+      });
+      const text = allText(tree);
+      expect(router.replace).not.toHaveBeenCalled();
+      expect(useDetailSubject.getState().subject).toBeNull();
+      expect(text).not.toContain(en.barcodeScan.lookingUp);
+      expect(text).not.toContain(en.food.productNotFound);
+      expect(text).not.toContain(en.barcodeScan.lookupFailedTitle);
+
+      mockLookup.mockResolvedValueOnce({ status: 'found', product: YOGHURT });
+      await act(async () => {
+        (buttonWithTitle(tree, 'Simulate scan')!.props.onPress as () => void)();
+        await new Promise((r) => setImmediate(r));
+      });
+      expect(mockLookup).toHaveBeenCalledTimes(2);
+      expect(router.replace).toHaveBeenCalledWith('/food/detail');
+    },
+  );
 });
