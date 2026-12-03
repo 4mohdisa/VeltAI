@@ -16331,3 +16331,7 @@
 - 2026-12-04 01:27 Chose the queued feedback chip bug read over the cardio ParameterForm fix, which is on the Blocked on Isa list.
 - 2026-12-04 01:27 Kept the English only rule: es and fr strings are read only.
 - 2026-12-04 01:27 Round 1121 is not a checkpoint; the next full checkpoint is due within the next few rounds.
+- 2026-12-04 01:28 Round 1122 is a full checkpoint: round 1121 was a targeted read only, and the Row 31 exit rule needs green full gates.
+- 2026-12-04 01:28 Round 1121 counts as one clean read (no bug, targeted tests green). The unbroken count restarts from it only if the checkpoint is green.
+- 2026-12-04 01:28 Cardio whole-number ParameterForm fix stays off the queue: it needs Isa's OK on a shared helper, so it is not retried.
+- 2026-12-04 01:28 Chose the checkpoint over a screen read because the last full run (1117) is older than the rounds since, and the handover shows one suite was red at round 1098.
