@@ -15945,3 +15945,7 @@
 - 2026-12-03 12:17 Chose a code read on food logging screens over property tests: property tests were used in round 1031, and the bug hunt cycles methods.
 - 2026-12-03 12:17 Exit count restarts: round 1031 found a bug, so rounds 1032 to 1041 must be clean.
 - 2026-12-03 12:17 Unicode digit NaN and MAX_VALUE overflow are parked as Blocked on Isa (typed-number decision), not fixed in the shared units or parser code.
+- 2026-12-03 12:18 Round 1032 found a double Save food bug and fixed it; the clean count restarts at 0 of 10 (rounds 1033 to 1042).
+- 2026-12-03 12:18 Round 1033 reads detail.tsx, the shared sheet for search results and logged rows, because it is the next food logging path the notes name.
+- 2026-12-03 12:18 Jev's signal (run 91%) agrees with the chosen task; no reason to look again.
+- 2026-12-03 12:18 Shared helpers and the saveFood and number parser issues stay parked because they need Isa's OK.

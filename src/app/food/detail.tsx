@@ -10,7 +10,7 @@
 //
 // Everything on screen traces to a real value: a search result carries its own
 // per-100 g macros, so the search subject shows the same macro fields as the rest.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -545,12 +545,17 @@ function DetailForm({
 
   // The pad has no ceiling; the server refuses an entry over its bound, and
   // offline it would show in the day until then. The sheet stays open to fix it.
+  // Every onDone leaves the sheet, which stays mounted until navigation finishes,
+  // so a second tap in that time would log or edit the food again.
+  const done = useRef(false);
   const save = () => {
     const values = draft();
     if (overEntryLimit({ ...values, quantity: values.quantityG })) {
       showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
       return;
     }
+    if (done.current) return;
+    done.current = true;
     onDone(values, slot);
   };
 
