@@ -16729,3 +16729,5 @@
 - 2026-12-04 03:36 Chose quick-add busy state: the queue says Quick add next (1218), and it is the same bug class as the 1217 New Recipe fix.
 - 2026-12-04 03:36 Counted the 1217 New Recipe busy state fix as a bug, so the clean round count restarts at 0 of 10.
 - 2026-12-04 03:36 Kept the test inside the existing quickAdd.render file, per the no-duplicate-test rule.
+- 2026-12-04 03:38 Chose the checkpoint over Jev's label scan pick. The loop marks this round as a checkpoint, and rounds 1207 to 1218 changed app files since the last full run at 1206, so a full tsc and Jest run comes first. Label scan moves to round 1220 because a red gate would change what the next fix should be.
+- 2026-12-04 03:38 Checkpoint round changes no files, so the bug count is unchanged and the Row 31 clean round count does not move.
