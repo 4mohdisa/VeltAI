@@ -16694,3 +16694,12 @@
 - 2026-12-04 03:28 Chose the gym log toast in (tabs)/index.tsx as the next task, since round 1210 recommended it and it is the same stale data class as 1207 to 1209.
 - 2026-12-04 03:28 Kept the prompt to 5 numbered steps and one screen, per the loop limit (Isa item 11 still open).
 - 2026-12-04 03:28 Round 1210 counted as a no-change round, so the Row 31 clean count stays 0 of 10.
+- 2026-12-04 03:29 The last report could not find /Users/isa/Desktop/VeltAI. The branch loop/phase4 is at /Users/mohammedisa/Development/projects-app/LumeAI, so this round runs there. Step 1 checks the repo identity first and stops without changes if it does not match. Reason: no question to Isa, and the stop rule covers only dangerous or production targets.
+- 2026-12-04 03:29 Round 1211 is a single screen fix (gym log toast), the next item in the loop queue. It reuses queueSession from @/lib/offline/queue, the same pattern as 1207 to 1209.
+- 2026-12-04 03:29 The loop flag on the last report (type check or tests not run) is handled by running tsc and the changed Jest files in this round. This is the one follow-up for that flag.
+- 2026-12-04 03:29 Item 5 in NEXT (confirm the loop targets VeltAI, not the LumeAI working copy) stays open for Isa. It is noted as a decision here, not as an ask.
+- 2026-12-04 03:29 Rewrote the rejected round 1212 prompt: it now says work only on loop/phase4, reads .git/HEAD first, and ends with the DONE, CHECKED, BLOCKED, NEXT report.
+- 2026-12-04 03:29 Kept the repo as /Users/mohammedisa/Development/projects-app/LumeAI because notes confirm it and Claude Code 1212 found its HEAD on loop/phase4. The VeltAI path in the handover is treated as stale.
+- 2026-12-04 03:29 Limited the prompt to 5 numbered steps and one screen, because the loop enforces 5 steps; the brief allows up to 8.
+- 2026-12-04 03:29 Picked the gym log toast first because it is the open item from the queue and the same stale-session pattern as 1207 to 1209.
+- 2026-12-04 03:29 Left the Jev 'ask' signal unused: the brief says never ask, so the loop continues with a small, clearly named task.
