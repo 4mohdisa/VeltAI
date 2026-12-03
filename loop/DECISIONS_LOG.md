@@ -16549,3 +16549,12 @@
 - 2026-12-04 02:39 1173: the 1172 report ran no tests because it was read only. This round runs the type check and the changed tests to close that gap.
 - 2026-12-04 02:39 1173: the Jev ask signal is ignored, since the brief forbids ask.
 - 2026-12-04 02:39 1173: the malformed saved value check and the cold link anchor stay parked until the quiet hours row is fixed.
+- 2026-12-04 02:40 1174: picked the cold-link day anchor bug. It is a real logging-to-wrong-day risk and the fix is small. The full checkpoint stays at 1177 as queued.
+- 2026-12-04 02:40 1174: Jev ask signal ignored again (brief forbids ask). Jev risk 1.2 noted; the prompt is one bug with five steps and a single test.
+- 2026-12-04 02:40 1174: clean-round count stays 0 of 10 (last bug 1173, quiet hours null row).
+- 2026-12-04 02:41 1174: prompt rewritten to one component after the loop rejected the multi-screen prompt; the cold meals link moves to the next round
+- 2026-12-04 02:41 1174: cold Quick add reads the day with followToday() on save, so a screen left open past midnight logs to today
+- 2026-12-04 02:41 1174: no other change; full Jest stays at checkpoint 1177
+- 2026-12-04 02:41 1175: loop rejected the 1174 prompt for not naming the loop/phase4 branch. The retry states the branch rule first and says never to run git.
+- 2026-12-04 02:41 1175: one component (quick-add.tsx) and three numbered steps, under the 5 step limit.
+- 2026-12-04 02:41 1175: Jev ask signal ignored, because the brief forbids action ask.

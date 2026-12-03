@@ -31,7 +31,7 @@ import { color, layout, opacity, radius, space, surface } from '@/lib/design/tok
 import { formatCalories, formatNumber } from '@/lib/formatting';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { saveFoodLog, slotFromParam } from '@/lib/data';
-import { selectedFoodDate } from '@/lib/data/foodStore';
+import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
@@ -77,6 +77,8 @@ export default function QuickAddScreen() {
       message: t('food.quickAddOffline', { calories: formatCalories(kcal) }),
       tone: 'success',
     };
+    // Opened by a link, no tab is under this sheet to move the day on at midnight.
+    useFoodStore.getState().followToday();
     let row: { id: string } | null;
     try {
       row = await saveFoodLog(
