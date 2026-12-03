@@ -16662,3 +16662,7 @@
 - 2026-12-04 03:17 Picked the queued new-template double tap fix: it is the next item in the loop queue and a concrete duplicate-save risk.
 - 2026-12-04 03:17 Round 1202 feedback send path was clean; no app change, pin only, so no follow-up needed there.
 - 2026-12-04 03:17 Kept the 5 numbered step limit from the loop notes; brief allows 8 but Isa's item 11 is still open.
+- 2026-12-04 03:18 Chose the retry sweep over the feedback check: 1203 was a repeat with no change, and the sweep is the recommended next task from the report.
+- 2026-12-04 03:18 Jev ranks run at 87% and the next task is the same as the queue, so no second look.
+- 2026-12-04 03:18 Kept the 5 numbered steps limit from the loop notes; the brief's 8 step limit is still waiting on Isa (item 11).
+- 2026-12-04 03:18 Round 1203 counted as a no-change round, so the Row 31 clean count stays at 1 of 10.
