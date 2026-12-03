@@ -16703,3 +16703,8 @@
 - 2026-12-04 03:29 Limited the prompt to 5 numbered steps and one screen, because the loop enforces 5 steps; the brief allows up to 8.
 - 2026-12-04 03:29 Picked the gym log toast first because it is the open item from the queue and the same stale-session pattern as 1207 to 1209.
 - 2026-12-04 03:29 Left the Jev 'ask' signal unused: the brief says never ask, so the loop continues with a small, clearly named task.
+- 2026-12-04 03:30 1213 gym log toast is closed as safe: logGymSession updates local data synchronously and the write goes to the queue, so there is no wait and no account switch window (1211 evidence). Freeze toast is also safe (applyFreeze is synchronous), so it is dropped from the queue.
+- 2026-12-04 03:30 The 1213 no-change flag (tsc and Jest not run) is cleared: no file changed, so no gate was needed. Not counted as a clean round for Row 31.
+- 2026-12-04 03:30 Chose the ai-consent 403 fix over the busy-state leftover: it is a known spotted bug that changes what the user can do, while busy state only matters if the screen stays mounted after a session switch.
+- 2026-12-04 03:30 Rounds with no file change still do not count toward the Row 31 exit rule.
+- 2026-12-04 03:30 Next checkpoint stays at round 1215 (full tsc and Jest run then).

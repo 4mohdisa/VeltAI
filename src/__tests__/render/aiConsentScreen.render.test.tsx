@@ -145,6 +145,20 @@ test('a failed save shows ErrorState, keeps the device flag unset, and Try again
   expect(router.back).toHaveBeenCalledTimes(1);
 });
 
+test('two presses of Try again in the same moment save once and go back once', async () => {
+  setConsent.mockRejectedValueOnce(new Error('offline'));
+  const tree = render();
+  await press(tree, copy.accept);
+  const onPress = buttonWithTitle(tree, en.common.tryAgain)?.props.onPress as () => void;
+  await act(async () => {
+    onPress();
+    onPress();
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(setConsent).toHaveBeenCalledTimes(2);
+  expect(router.back).toHaveBeenCalledTimes(1);
+});
+
 test('Not now stores nothing and goes back', async () => {
   const tree = render();
   await press(tree, copy.decline);
