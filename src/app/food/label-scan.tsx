@@ -34,7 +34,7 @@ import { api, ApiError, type ScanLabelResult } from '@/lib/api';
 import { selectedFoodDate } from '@/lib/data/foodStore';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { mealSlotName } from '@/lib/mealSlotName';
-import { servingToCanonical } from '@/lib/units';
+import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { overEntryLimit } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 
@@ -277,7 +277,7 @@ export default function LabelScanScreen() {
           min={0.5}
           max={20}
           step={0.5}
-          formatValue={(v) => v.toFixed(1)}
+          formatValue={(v) => formatDecimal(v, 1)}
         />
 
         <SegmentedField<MealSlot>
@@ -290,16 +290,16 @@ export default function LabelScanScreen() {
         {/* Live total — recomputed every render from the editable fields. */}
         <View style={{ backgroundColor: surface.card, borderRadius: radius.lg, padding: space.xl, gap: space.xs }}>
           <Text variant="footnote" color={color.gray600}>
-            {t('labelScan.total', { servings: servings.toFixed(1) })}
+            {t('labelScan.total', { servings: formatDecimal(servings, 1) })}
           </Text>
           <Text variant="title3" color={color.black}>
             {t('labelScan.totalKcal', { kcal: formatNumber(totalCal) })}
           </Text>
           <Text variant="footnote" color={color.gray600}>
             {t('labelScan.totalMacros', {
-              protein: Math.round(num(protein) * servings),
-              carbs: Math.round(num(carbs) * servings),
-              fat: Math.round(num(fat) * servings),
+              protein: formatNumber(num(protein) * servings),
+              carbs: formatNumber(num(carbs) * servings),
+              fat: formatNumber(num(fat) * servings),
             })}
           </Text>
         </View>

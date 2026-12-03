@@ -16452,3 +16452,6 @@
 - 2026-12-04 02:06 Rewrote the prompt from 8 steps to 5 steps because the loop rejected the 8 step version (loop limit 5, overriding Isa's 8 step note for this round).
 - 2026-12-04 02:06 Kept the label-scan fix as the next task: same bug class as 1145 and a one-line change, so it is the smallest safe step.
 - 2026-12-04 02:06 Chose not to run the full suite this round; the loop schedules the next checkpoint around round 1152.
+- 2026-12-04 02:07 1148 follow-up for the 1147 partly done flag: servings and macro totals in label-scan.tsx. This is the one allowed follow-up for that task. If flagged again, park the leftover.
+- 2026-12-04 02:07 Kept the 5 step limit for the prompt.
+- 2026-12-04 02:07 Did not use Jev's risk advisory to change the order; the queue already has the scan card next.
