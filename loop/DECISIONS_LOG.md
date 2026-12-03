@@ -16601,3 +16601,7 @@
 - 2026-12-04 02:57 Next bug round is the label-scan save() double tap check, the only open cold path gap from the queue.
 - 2026-12-04 02:57 Quick add slotFromLink render test goes to the next checkpoint instead of its own round, to save rounds.
 - 2026-12-04 02:57 Clean round count stays 0 of 10 because 1187 was a bug.
+- 2026-12-04 02:58 1189 report was flagged twice by the automatic check (rule 6). Its leftover (re-run of label scan tests, other save buttons) is parked, not retried.
+- 2026-12-04 02:58 Chose the custom food save double tap check because the 1189 report named it as an unchecked save button with the same gap. Smallest next surface that is a real bug candidate.
+- 2026-12-04 02:58 1189 double save counts as a bug: clean round count reset to 0 of 10.
+- 2026-12-04 02:58 Label scan line 167 and the quick add slotFromLink test stay queued; the slotFromLink test goes in the 1191 checkpoint.
