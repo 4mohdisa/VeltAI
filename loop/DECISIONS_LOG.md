@@ -15995,3 +15995,7 @@
 - 2026-12-03 12:38 Kept the prompt at 5 numbered steps to respect the loop limit noted in the handover.
 - 2026-12-03 12:38 Did not run the full suite: the last checkpoint (1042) was green and this round only touches one screen.
 - 2026-12-03 12:38 Jev rates a clean finish at 49%, so the prompt asks for a targeted test and a tsc plus changed-files run, not a broad change.
+- 2026-12-03 12:40 Chose the three-suite check first because the keyed body changed a screen that three existing suites render; a regression there would hide behind the new test.
+- 2026-12-03 12:40 Kept the schedule.tsx session fix as the next round, since it is a separate bug and the brief gives one closing check at a time.
+- 2026-12-03 12:40 Row 31 exit count stays at 0 until rounds 1043 to 1052 are clean; this round counts only if the three suites pass with no new bug found.
+- 2026-12-03 12:40 No Isa question: the brief forbids ask, and the blocked items already wait on Isa.

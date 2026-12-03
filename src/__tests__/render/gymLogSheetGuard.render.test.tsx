@@ -13,6 +13,12 @@ import { act, findAll, renderScreen, tapHost } from './helpers';
 
 const mockGym = { isLoading: false, error: null as Error | null, gymLoggedToday: false, lastGymDate: todayISO() };
 const mockRefetchGym = jest.fn();
+// The real useGym renders again when its read lands; this tells the mock's readers the same.
+const mockGymRead = { version: 0, listeners: new Set<() => void>() };
+const mockSubscribeToGymRead = (listener: () => void) => {
+  mockGymRead.listeners.add(listener);
+  return () => mockGymRead.listeners.delete(listener);
+};
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
@@ -21,12 +27,15 @@ jest.mock('expo-router', () => ({
 jest.mock('@/lib/data/gymSchedule', () => ({ useToday: jest.fn() }));
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
-  useGym: () => ({
-    data: { streak: { current: 1, gymLoggedToday: mockGym.gymLoggedToday, lastGymDate: mockGym.lastGymDate }, loggedDays: [], frozenDates: [], sessions: [] },
-    isLoading: mockGym.isLoading,
-    error: mockGym.error,
-    refetch: mockRefetchGym,
-  }),
+  useGym: () => {
+    jest.requireActual('react').useSyncExternalStore(mockSubscribeToGymRead, () => mockGymRead.version);
+    return {
+      data: { streak: { current: 1, gymLoggedToday: mockGym.gymLoggedToday, lastGymDate: mockGym.lastGymDate }, loggedDays: [], frozenDates: [], sessions: [] },
+      isLoading: mockGym.isLoading,
+      error: mockGym.error,
+      refetch: mockRefetchGym,
+    };
+  },
   // As the real one does, the save marks today as logged at once.
   logGymSession: jest.fn(() => {
     mockGym.gymLoggedToday = true;
@@ -133,14 +142,11 @@ test.each([
 test('failed, then read: the save works again', () => {
   mockGym.error = new Error('Network request failed');
   const tree = renderSheet();
-  mockGym.error = null;
-  act(() =>
-    tree.update(
-      <SafeAreaProvider initialMetrics={METRICS}>
-        <LogSessionScreen />
-      </SafeAreaProvider>,
-    ),
-  );
+  act(() => {
+    mockGym.error = null;
+    mockGymRead.version += 1;
+    mockGymRead.listeners.forEach((listener) => listener());
+  });
   tapHost(tree, en.gymLog.asPlanned);
   expect(logGymSession).toHaveBeenCalledTimes(1);
 });
