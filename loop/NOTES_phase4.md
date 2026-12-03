@@ -1,13 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1084, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1085, RUNNING)
 Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: 5 numbered steps, up to 3 screens of one kind. One task per prompt: round 1083 was rejected for asking for two things.
+Prompt limit: 5 numbered steps, up to 3 screens of one kind. One task per prompt.
 
 ## Row 31 exit count
-Round 1081 full checkpoint: CLEAN.
-Round 1082 fix: height Infinity in ft (fixed in 1083).
-Round 1083 fix: heightToCm treats a non-finite total as no height. New heightBounds.render.test.tsx (9 tests).
-Current clean streak: 0. Round 1084 is a checkpoint (tsc + full Jest). Need 10 unbroken clean rounds.
-Earlier clean rounds: 1054, 1055, 1058, 1063, 1069, 1070, 1074, 1076, 1078, 1081.
+Round 1084 checkpoint (tsc + full Jest): CLEAN. tsc 0 errors; Jest 496 suites, 4,480 tests, 10 snapshots.
+Current clean streak: 1. Need 10 unbroken clean rounds.
+Earlier clean rounds: 1054, 1055, 1058, 1063, 1069, 1070, 1074, 1076, 1078, 1081, 1084.
 Fix rounds: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068, 1072, 1073, 1077, 1080, 1082, 1083.
 
 ## Status
@@ -21,10 +19,10 @@ Last full gates (round 1063): tsc 0 errors; Jest 493 suites, 4,460 tests; Go 49 
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
+- Round 1085: create-path successful save after a direct switch (new-template, heldSaveByA). Test only.
 - Age and Goals macro fields: overflow and Unicode test (one field per round).
 - support.tsx mail address to one config constant.
 - account.tsx keyed by session (real path not keyed).
-- Successful create-path save after a direct switch (new-template, use heldSaveByA).
 
 ## Blocked on Isa (do not retry)
 - Nutrition meal list day: today or picked day (dashboard/nutrition.tsx:73).
@@ -46,7 +44,7 @@ Last full gates (round 1063): tsc 0 errors; Jest 493 suites, 4,460 tests; Go 49 
 - Row 23 flows: delete_account.yaml needs a throwaway account; new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
 
 ## Spotted, not fixed
-SaveFood saves first, no error if the server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals show until first read; dev builds show seed meals after a store reset. Gym exercise picker loading and error states not read. Queue flush for gym session coming back online not traced. Food/detail draft() rounds grams and calories to whole numbers. support.tsx fails Prettier. privacy.tsx and profile/index.tsx share account scoped export logic (shared hook needs OK). Privacy: B's Export tap ignored while A's export is open after a direct switch. Unicode-digit input shows NaN; max lb or kJ shows Infinity. Wrong draft from unreadable inches (blocked by inches error, not used).
+SaveFood saves first, no error if the server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals show until first read; dev builds show seed meals after a store reset. Gym exercise picker loading and error states not read. Queue flush for gym session coming back online not traced. Food/detail draft() rounds grams and calories to whole numbers. support.tsx fails Prettier. privacy.tsx and profile/index.tsx share account scoped export logic (shared hook needs OK). Privacy: B's Export tap ignored while A's export is open after a direct switch. Unicode-digit input shows NaN; max lb or kJ shows Infinity. Unreadable inches (5 ft, '١١') saves a 152 cm draft; blocked by inches error, not used.
 
 ## Parked
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD unused (it is the email code). Round instructions expect 20 TestPG tests; 101 run.

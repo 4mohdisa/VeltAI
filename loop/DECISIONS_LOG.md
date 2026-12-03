@@ -16173,3 +16173,7 @@
 - 2026-12-04 00:37 Round 1083 prompt was rejected for asking for more than one screen or component, so round 1084 is a single checkpoint task with no edits.
 - 2026-12-04 00:37 Clean streak reset to 0 after the round 1083 height fix; the checkpoint round 1084 counts as clean only if every gate passes.
 - 2026-12-04 00:37 Chose the checkpoint over the next fix because the last full gate run is from round 1063 and the height change touched onboarding.
+- 2026-12-04 00:38 Chose the queued create-path test because the last handover named it as the next task and it is a small single file test.
+- 2026-12-04 00:38 Round 1084 checkpoint counts as clean (tsc 0 errors, Jest 496 suites, 4,480 tests), so the clean streak is 1, not 0.
+- 2026-12-04 00:38 Overflow checks on onboarding age and Goals macros stay queued for later rounds, one field per round.
+- 2026-12-04 00:38 No simulator flow this round, per Isa's speed rule. Simulator work is in row 23.
