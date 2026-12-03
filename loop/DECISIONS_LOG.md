@@ -16150,3 +16150,7 @@
 - 2026-12-04 00:28 Chose the checkpoint over the create-path test: the grams change touched a widely used screen and the last report asked for a full run. The clean streak resets to 0 because round 1077 was a fix round.
 - 2026-12-04 00:28 Jev suggested run, which matches. Its ask and stop options were not used: ask is forbidden and nothing here is dangerous.
 - 2026-12-04 00:28 The full suite and verify run stay in one round, so the next task can be picked from a known green state.
+- 2026-12-04 00:31 Chose the create-path test because the handover lists it as the next step and it is a quick test-only round that can count toward the clean streak.
+- 2026-12-04 00:31 Kept the rule that a fix only changes app code if the new test fails, and the queueSession guard stays.
+- 2026-12-04 00:31 Round 1078 checkpoint counted as clean (all gates green per the report), so the clean streak is 1 of 10.
+- 2026-12-04 00:31 Shared helpers still need Isa's OK, so no helper extraction this round.
