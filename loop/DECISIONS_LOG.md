@@ -16609,3 +16609,8 @@
 - 2026-12-04 02:59 1191: counted as a gate round, not a closing check, so the closing check rule (rule 6) is not broken.
 - 2026-12-04 02:59 1191: the 5 numbered step cap in the loop stands for this prompt. Isa's item 11 on the 8 step rule is still open.
 - 2026-12-04 02:59 Row 31 exit count stays at 0 of 10. Gate rounds do not count.
+- 2026-12-04 03:00 1191 checkpoint was green with no fix, so it is closed and does not count toward the 10 clean rounds.
+- 2026-12-04 03:00 Chose the label-scan cold anchor check first because it is next in the queue and the cheapest gap to close.
+- 2026-12-04 03:00 Folded the leftover label scan test re-run from 1189 into this round to avoid a separate closing round.
+- 2026-12-04 03:00 Jev ranked run first at 65%, the same as the loop choice, so no second look was needed.
+- 2026-12-04 03:00 The prompt has 5 numbered steps and one component, per the loop rule in the notes.
