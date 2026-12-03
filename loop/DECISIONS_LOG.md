@@ -16790,3 +16790,11 @@
 - 2026-12-04 03:58 Told Claude Code to prove any fix with a failing test, a /tmp restore and cmp, matching earlier bug rounds.
 - 2026-12-04 03:58 Left the 1240 checkpoint for its own round; this round does not count toward the 10 clean rounds.
 - 2026-12-04 03:58 Did not add Jev's advice to the prompt; it was used only as a second opinion for the choice.
+- 2026-12-04 04:01 Chose meals.tsx because the loop queue names it next after calendar.tsx (1231), and the bug-hunt cycle needs a new screen each round.
+- 2026-12-04 04:01 Kept Row 31 at PARTIAL: rounds 1211 to 1231 found 14 bugs in total, and the clean-round count is 0 of 10 after the 1231 fix.
+- 2026-12-04 04:01 Left the calendar loading state and the energy sign-out error as spotted items: each is a small follow-up, to be taken after the queue reaches them.
+- 2026-12-04 04:01 Restated the rule to use the word built, not verified, after the automatic flag on the last report.
+- 2026-12-04 04:01 Rewrote the rejected prompt to 5 numbered steps (the loop limit), folding the closing checks into one step and the report into the end.
+- 2026-12-04 04:01 Chose meals.tsx bug hunt because the notes queue it as the next item.
+- 2026-12-04 04:01 Kept energy reads and the calendar loading state for later rounds, since each needs its own round.
+- 2026-12-04 04:01 Recorded that no bug was found in 1231 before the fix; the logged-days fix stands.
