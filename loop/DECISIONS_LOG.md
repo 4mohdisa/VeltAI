@@ -16244,3 +16244,10 @@
 - 2026-12-04 00:59 Chose the feet whole-number fix: it is the next queued item, small, and needs no Isa decision.
 - 2026-12-04 00:59 Left the redundant check at phase14Regression.test.ts:154 in place: deleting it needs Isa's go-ahead.
 - 2026-12-04 00:59 Kept the clean streak at 0: round 1099 was a fix round, and no checkpoint has run since 1098.
+- 2026-12-04 01:01 Chose Jev's first candidate. The feet change touches heightToCm, which other onboarding tests use, and the last report explicitly left those tests unrun. This is the first closing round for the feet fix (the fix itself was round 1100), so the no-two-closing-rounds rule holds.
+- 2026-12-04 01:01 Left phase14Regression.test.ts:154 alone because it needs Isa's OK.
+- 2026-12-04 01:01 Clean streak stays at 0 until this round's checks pass.
+- 2026-12-04 01:02 Rewrote the rejected prompt to 5 numbered steps (the loop limit) and kept it under the 8 step brief limit.
+- 2026-12-04 01:02 Kept Jev's top pick (measurement render tests for heightToCm callers) after looking again. Concrete reason Jev cannot see: the feet change in round 1100 reached heightToCm, and its callers have not been run since, so a regression there would reach onboarding unnoticed.
+- 2026-12-04 01:02 Did not clear the redundant phase14Regression.test.ts:154 check: it needs Isa's OK.
+- 2026-12-04 01:02 Round 1101 counts as a closing check, not a clean round, so the clean streak stays at 0.
