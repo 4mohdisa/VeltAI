@@ -16770,3 +16770,7 @@
 - 2026-12-04 03:51 Prompt cut to 5 numbered steps, because the loop rejected the last prompt for having 6.
 - 2026-12-04 03:51 Claude Code is told to read .git/HEAD only and never run git, as the Gotchas require.
 - 2026-12-04 03:51 Row 31 clean-round count is kept as 1 of 10 until round 1227 reports.
+- 2026-12-04 03:54 Picked saved.tsx over barcode-scan and the property test: it is the next unread food screen that writes, matching the round 1227 plan (Jev ranked it too).
+- 2026-12-04 03:54 Row 31 clean-round count reset to 0 of 10 because round 1227 found a bug (photo-capture retake angle).
+- 2026-12-04 03:54 Kept the round 1227 photo-capture fix as built; the spotted-not-fixed note on shot order stays parked (backend finds the top shot wherever it is).
+- 2026-12-04 03:54 Kept custom goals and all Blocked on Isa items out of the loop; no retry.
