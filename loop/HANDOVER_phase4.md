@@ -1,44 +1,36 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1068 to 1084
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1086 to 1103
 
 STATUS
-Row 31 is still PARTIAL. No other row was finished this session, and nothing is in progress. Last checkpoint (round 1083): tsc 0 errors; Jest 496 of 496 suites, 4,480 of 4,480 tests. Round 1081 also passed Go (49 packages ok, no races), TestPG (101 tests, 2,036 with subtests, 0 skipped) and every npm run verify gate.
+Row 31 is still PARTIAL. No PHASE4_ROWS.md row was built this session, and nothing is in progress. Last full run (round 1098): tsc 0 errors, Jest 504 of 505 suites. The one failure, phase14Regression.test.ts, was fixed in round 1099. The full suite has not been run since rounds 1100 and 1103, but the targeted files pass.
 
-FIXES THIS SESSION (each has a test that fails without it)
-- profile/privacy.tsx: the export guard is the ref exportOpenFor, which holds the account whose export is open. Test: privacyExportDoubleTap.
-- profile/index.tsx: the export checks the account before sharing or showing an error, uses the same scoped guard and resets "Preparing" when the account changes. Before this, A's data could open in B's share sheet. Test: profileExportAccount.render.test.tsx.
-- food/detail.tsx: grams keep one decimal place through MACRO_PRECISION; calories stay whole. The decision is in DECISIONS.md. Test: foodDetailLogged.
-- onboarding/measurements.tsx: the kg/lb switch keeps the typed digits when the conversion overflows, and heightToCm returns null for a total that isn't finite. Tests: measurements.render.test.tsx, heightBounds.render.test.tsx.
-- new-template create path: tests only, success with and without a switch. Test file: newTemplateCreateAccountSwitch.
+FIXES THIS SESSION (each has a render test that fails without it)
+- onboarding/measurements.tsx: age, feet and inches now use a screen-local wholeNumber helper (ASCII digits, safe integer). Unreadable feet or inches give no height draft. Blank feet or inches still count as 0. Tests: ageBounds, heightBounds, heightUnreadableInches, measurements.
+- profile/goals.tsx: calories, macro grams, macro percent and fibre use wholeNumber; bad input saves nothing. Out-of-band calories show the onboarding.targets.caloriesRange message through FieldShell and keep the typed text. num was deleted. Tests: goalsCaloriesBounds, goalsCalorieFloor, macroGramsBounds, macroPercentBounds, goalsFibreBounds.
+- onboarding/targets.tsx: the calorie draft uses wholeNumber, and bad input resets the box. Test: onboardingTargetsCalories. phase14Regression.test.ts was updated to match.
+- src/lib/config/support.ts: SUPPORT_EMAIL, used by profile/support.tsx and supportStrings. Test: supportEmail.
 
-DECISIONS
-- Local fixes only. Shared helpers, such as one export hook, need Isa's OK.
-- Out-of-range onboarding drafts are still saved as the user types, by design; Continue refuses them.
-- Duplicate tests are not added.
-
-LOOP PROBLEM
-The loop keeps queuing "create path: successful save after a direct switch". It has been done since rounds 1070 and 1075. Isa needs to clear it in loop/; this session can't touch that folder.
+DECISIONS (in DECISIONS.md, at the end of the file)
+- Goals and onboarding number fields take whole numbers only. No new maximum was added.
+- Goals calories above 10,000 are now refused, not lowered.
+- Switching back to cm after an unreadable ft/in height keeps the last good cm height.
+- An existing assertion was changed: fibre "12,6" no longer saves 13.
+- wholeNumber stays screen-local, copied in three screens. A shared helper needs Isa's OK.
 
 WAITING ON ISA
-- Nutrition "Meals today" versus the ring's day (dashboard/nutrition.tsx:73).
-- mutations.ts:567: a 400 or 403 on an edit shows no message.
-- The repo has no Prettier config.
-- The grams pad is whole numbers only; decimals would be a design change.
-- custom-food reads "1,234" as 1.234.
-
-SPOTTED, NOT FIXED
-- 5 ft with unreadable inches saves a 152 cm draft. Continue is blocked, so it is never used.
-- Dev builds show seed meals after a store reset.
-- Jest prints the react-test-renderer deprecation warning hundreds of times.
+- phase14Regression.test.ts:154 is now redundant with line 155; deleting it needs her OK.
+- No maximum exists for macro grams or fibre.
+- The Goals range message always says kcal, even for kJ users; a fix needs a new string.
+- Goals refuses decimal or junk input with no message.
+- web/lib/site.ts keeps its own copy of the support address.
 
 GOTCHAS
-- Only *.render.test.tsx files can render screens. Plain *.test.tsx files run in the node project.
-- Export uses Share.share, not Linking.
-- The React Compiler won't re-render a keyed body after tree.update. Use the real queue (setQueueAccount) or useSyncExternalStore mocks.
-- Never await a press while its request is held, and answer every held request.
-- Node 22 is at ~/.nvm/versions/node/v22.23.5/bin.
-- Jest: always --ci, never -u. Wrap long runs in perl alarm.
-- LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable
-- Never run git, use port 8081, or touch es or fr files.
+- Render tests live in src/__tests__/render/, not next to the screens.
+- Source-text tests such as phase14Regression break silently when code is reworded. Grep src/__tests__ for the file name before changing a screen.
+- router.push is not cleared in measurements.render.test.tsx; clear it before checking navigation.
+- productName.test.ts fails on any partial "lumo" text, comments included.
+- Read the branch from .git/HEAD; never run git.
+- Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin.
+- Jest: always --ci, never -u. Wrap runs in perl alarm.
 
 NEXT
-Test onboarding age (parseInt) and the Goals macro grams and percent fields for NaN, Infinity and very large values.
+Run the full Jest suite to confirm everything is green after rounds 1100 and 1103.
