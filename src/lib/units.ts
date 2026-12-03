@@ -73,7 +73,7 @@ const KJ_PER_KCAL = 4.184;
 // Number helpers
 // ---------------------------------------------------------------------------
 
-export function group(value: number, fractionDigits = 0): string {
+export function formatDecimal(value: number, fractionDigits = 0): string {
   return value.toLocaleString(dateLocale(i18n.language), {
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
@@ -98,7 +98,7 @@ export function displayToKg(value: number, unit: WeightUnit): number {
   return unit === 'lb' ? value / LB_PER_KG : value;
 }
 export function formatWeight(kg: number, unit: WeightUnit): string {
-  return `${group(kgToDisplay(kg, unit), kgToDisplay(kg, unit) % 1 ? 1 : 0)} ${unit}`;
+  return `${formatDecimal(kgToDisplay(kg, unit), kgToDisplay(kg, unit) % 1 ? 1 : 0)} ${unit}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -123,7 +123,7 @@ export function formatHeight(cm: number, unit: HeightUnit): string {
     const { feet, inches } = cmToFeetInches(cm);
     return `${feet} ft ${inches} in`;
   }
-  return `${group(round(cm))} cm`;
+  return `${formatDecimal(round(cm))} cm`;
 }
 
 // ---------------------------------------------------------------------------
@@ -138,7 +138,7 @@ export function displayToG(value: number, unit: MassUnit): number {
 }
 export function formatMass(g: number, unit: MassUnit): string {
   const v = gToDisplay(g, unit);
-  return `${group(v, v % 1 ? 1 : 0)} ${unit}`;
+  return `${formatDecimal(v, v % 1 ? 1 : 0)} ${unit}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -153,7 +153,7 @@ export function displayToMl(value: number, unit: VolumeUnit): number {
 }
 export function formatVolume(ml: number, unit: VolumeUnit): string {
   const v = mlToDisplay(ml, unit);
-  return `${group(v, v % 1 ? 1 : 0)} ${unit === 'floz' ? 'fl oz' : 'ml'}`;
+  return `${formatDecimal(v, v % 1 ? 1 : 0)} ${unit === 'floz' ? 'fl oz' : 'ml'}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -200,7 +200,7 @@ export function displayToKcal(value: number, unit: EnergyUnit): number {
   return unit === 'kJ' ? value / KJ_PER_KCAL : value;
 }
 export function formatEnergy(kcal: number, unit: EnergyUnit): string {
-  return `${group(kcalToDisplay(kcal, unit))} ${unit}`;
+  return `${formatDecimal(kcalToDisplay(kcal, unit))} ${unit}`;
 }
 
 /** An energy value for VoiceOver: kcal is spoken as the word (goals.caloriesSpoken,
