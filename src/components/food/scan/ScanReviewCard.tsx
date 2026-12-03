@@ -23,6 +23,7 @@ import { api } from '@/lib/api';
 import { categoryAccent, color, motion, radius, shadow, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { openFoodDetail } from '@/lib/food/detailSubject';
+import { formatNumber } from '@/lib/formatting';
 
 /** A scanned food awaiting review. Macros are the AI ESTIMATE at
  *  `estimatedWeightG`; the live UI scales them to `weightG`. */
@@ -250,7 +251,7 @@ export function ScanReviewCard({
                   {it.name}
                 </Text>
                 <Text variant="bodyMedium" color={color.label}>
-                  {t('labelScan.totalKcal', { kcal: liveCalories })}
+                  {t('labelScan.totalKcal', { kcal: formatNumber(liveCalories) })}
                 </Text>
               </Pressable>
 

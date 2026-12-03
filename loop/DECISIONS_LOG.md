@@ -16441,3 +16441,7 @@
 - 2026-12-04 02:02 Round 1144 picks My dishes read: it is the NEXT item in the latest report and the second Add menu screen, and it matches the loop queue order.
 - 2026-12-04 02:02 Round 1143 counted as a bug round (0 kcal Quick add), so the clean streak stays at 0 of 10.
 - 2026-12-04 02:02 Did not consult Jev for the pick; the choice follows the report's NEXT line and the queue.
+- 2026-12-04 02:04 1144 chose My dishes; report found + Add skipped the per-entry size limit; fixed with a test that fails without it. Counts as a bug round.
+- 2026-12-04 02:04 1145 chose the scan card read per the loop queue. Rejected the report's NEXT (server limit on createSaved) because server limits for saved foods are on Blocked on Isa.
+- 2026-12-04 02:04 Jev suggested ask (60%); not used because Isa said never ask. Run chosen.
+- 2026-12-04 02:04 Isa to confirm the 1144 decision entry (DECISIONS.md).
