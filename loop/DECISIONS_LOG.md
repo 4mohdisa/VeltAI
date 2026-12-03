@@ -16666,3 +16666,7 @@
 - 2026-12-04 03:18 Jev ranks run at 87% and the next task is the same as the queue, so no second look.
 - 2026-12-04 03:18 Kept the 5 numbered steps limit from the loop notes; the brief's 8 step limit is still waiting on Isa (item 11).
 - 2026-12-04 03:18 Round 1203 counted as a no-change round, so the Row 31 clean count stays at 1 of 10.
+- 2026-12-04 03:19 Dropped the feedback send double tap check from the queue: round 1202 already pinned FeatureRatingForm send Try again, and the 1204 sweep covered all retry writes.
+- 2026-12-04 03:19 Chose the stale data pass because the last three rounds (1202 to 1204) were pin or no-change rounds and Row 31 needs bugs found, as the 1204 report recommended.
+- 2026-12-04 03:19 Kept 5 numbered steps per prompt (loop limit) until Isa confirms item 11.
+- 2026-12-04 03:19 Flag on the previous report is cleared: its tsc and Jest results were recorded as green, and this prompt reruns tsc.
