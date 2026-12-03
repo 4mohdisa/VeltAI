@@ -125,6 +125,27 @@ test('ITEM 4: flipping cm<->ft/in carries the height across', () => {
   expect(inches.props.value).toBe('11');
 });
 
+// Row 31 decision: unreadable ft/in is no height, so flipping back to cm keeps the last good cm height.
+test('switching back to cm after unreadable feet keeps the last good cm height, and Continue saves it', () => {
+  const tree = renderScreen(<MeasurementsScreen />);
+  const type = (label: string, text: string) =>
+    act(() => (findAll(tree, (p) => p.accessibilityLabel === label || p.label === label)[0].props.onChangeText as (t: string) => void)(text));
+  type('Age', '30');
+  TestPress(findAll(tree, (p) => p.accessibilityLabel === 'Male')[0]);
+  type('Current weight in kilograms', '70');
+  type('Height in centimetres', '170');
+
+  TestPress(findAll(tree, (p) => p.accessibilityLabel === 'ft / in')[0]);
+  type('Height, feet', '5x');
+  TestPress(findAll(tree, (p) => p.accessibilityLabel === 'cm')[0]);
+
+  expect(findAll(tree, (p) => p.accessibilityLabel === 'Height in centimetres')[0].props.value).toBe('170');
+  jest.mocked(router.push).mockClear();
+  TestPress(buttonWithTitle(tree, 'Continue')!);
+  expect(useOnboardingStore.getState().height_cm).toBe(170);
+  expect(router.push).toHaveBeenCalledTimes(1);
+});
+
 test('SYMPTOM 1: what you type is persisted before you press Continue', () => {
   const tree = renderScreen(<MeasurementsScreen />);
   const age = findAll(tree, (p) => p.label === 'Age')[0];

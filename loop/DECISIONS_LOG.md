@@ -16251,3 +16251,6 @@
 - 2026-12-04 01:02 Kept Jev's top pick (measurement render tests for heightToCm callers) after looking again. Concrete reason Jev cannot see: the feet change in round 1100 reached heightToCm, and its callers have not been run since, so a regression there would reach onboarding unnoticed.
 - 2026-12-04 01:02 Did not clear the redundant phase14Regression.test.ts:154 check: it needs Isa's OK.
 - 2026-12-04 01:02 Round 1101 counts as a closing check, not a clean round, so the clean streak stays at 0.
+- 2026-12-04 01:03 Ruled myself on the open cm box question: keep the last good cm height. Reason: it is a valid height, clearing it would lose data, and the brief forbids asking Isa. Recorded in DECISIONS.md by the task.
+- 2026-12-04 01:03 Kept the measurement render test pick over Jev's ask. Reason: the brief says never use action ask; the only open question was a product ruling I could make and record myself, and it is cheap to reverse.
+- 2026-12-04 01:03 Counted round 1102 as clean: six measurement suites passed (39 of 39 tests), tsc 0 errors, no edits.

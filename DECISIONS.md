@@ -1280,3 +1280,4 @@ No code changed for this decision.
 - No new maximum: fibre and macro grams had none and still have none. Calories keep the store's floor and maximum (`clampCalories`); percent keeps its cap of 100.
 - Changed assertion: `goals.accountSwitch.render.test.tsx` expected fibre "12,6" to save 13; it now saves nothing.
 - Onboarding calorie draft (`onboarding/targets.tsx`) takes whole numbers only (screen-local `wholeNumber`): bad input saves nothing, the box goes back to the shown target and the range is stated; no new maximum.
+- Switching back to cm after an unreadable ft/in height keeps the last good cm height (pinned by `src/__tests__/render/measurements.render.test.tsx`).
