@@ -130,6 +130,18 @@ describe('saved quiet hours that are malformed', () => {
     }
   });
 
+  test.each(SEEDS)('seed %i: a saved window that starts where it ends reads as the default, which the scheduler keeps quiet', async (seed) => {
+    const pick = pickFrom(seed);
+    for (let i = 0; i < RUNS; i++) {
+      const minute = pick(ANY_MINUTE);
+      const saved = { start: minute, end: minute };
+      const read = await readSaved(saved);
+      expect({ saved, read }).toEqual({ saved, read: DEFAULT_NOTIFICATION_SETTINGS.quietHours });
+      expect({ saved, quietAtStart: !fires(pick(ZONES), read!, read!.start) }).toEqual({ saved, quietAtStart: true });
+      expect(JSON.parse(mockKeychain.get(KEY)!).quietHours).toEqual(saved);
+    }
+  });
+
   test('a saved null stays off, and a whole window is read as saved', async () => {
     expect(await readSaved(null)).toBeNull();
     expect(await readSaved({ start: 0, end: DAY_MIN - 1 })).toEqual({ start: 0, end: DAY_MIN - 1 });

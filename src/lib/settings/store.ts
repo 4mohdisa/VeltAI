@@ -201,7 +201,8 @@ function withChanges(saved: NotificationSettings, changes: NotificationChanges):
 /** A whole minute of the day, 0 to 1439. */
 const isMinute = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) < 24 * 60;
 const isWindow = withFields({ start: isMinute, end: isMinute });
-const isQuietHours = (v: unknown): v is QuietHours => isWindow(v);
+/** A window the scheduler acts on: one that starts where it ends would be no window. */
+const isQuietHours = (v: unknown): v is QuietHours => isWindow(v) && (v as QuietHours).start !== (v as QuietHours).end;
 
 /** Each switch as saved when it is a boolean, and as its default otherwise. */
 function switchesFrom(saved: unknown): NotificationSettings['enabled'] {
@@ -212,7 +213,7 @@ function switchesFrom(saved: unknown): NotificationSettings['enabled'] {
 }
 
 /** Null when nothing usable is saved. Quiet hours saved null stay off; any other
- *  value that is not a whole window is read as the default one. */
+ *  value that is not a whole window, or starts where it ends, is read as the default one. */
 function parseNotificationSettings(raw: string | null): NotificationSettings | null {
   try {
     const saved = JSON.parse(raw ?? 'null') as Partial<NotificationSettings> | null;

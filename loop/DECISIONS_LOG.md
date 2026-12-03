@@ -16756,3 +16756,7 @@
 - 2026-12-04 03:47 Round 1224 is a full checkpoint because rounds 1222 and 1223 changed the settings store and only related suites ran since round 1221.
 - 2026-12-04 03:47 Round 1223 bug (saved switches read unchecked) counts as the last bug, so the clean round count restarts at 0 of 10.
 - 2026-12-04 03:47 Jev ranked the Food screen read first at low confidence; the checkpoint stays first because the store changed twice without a full run.
+- 2026-12-04 03:48 Round 1225 picks the quiet hours start equal to end property test, as the last report recommended; it is a known reader vs scheduler disagreement, so it is the most likely to find a real bug.
+- 2026-12-04 03:48 If reader and scheduler disagree, start equal to end reads as the default 22:00 to 07:00, matching the 1222 rule for malformed windows. Stored value is untouched.
+- 2026-12-04 03:48 Notes rewritten shorter to stay under 600 words. No item removed from Blocked on Isa, Not fixed or Parked; only merged repeats.
+- 2026-12-04 03:48 Row 31 clean-round count stays 0 of 10; the 1224 checkpoint was green and counts as a gate round.
