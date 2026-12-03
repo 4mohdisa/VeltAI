@@ -16055,3 +16055,15 @@
 - 2026-12-04 00:03 Jev's ask suggestion (43%) is overridden. The brief forbids asking, and nothing here needs Isa.
 - 2026-12-04 00:03 Exit count stays at 1 of 10. Round 1054 found no new bug. The checkpoint itself is a check, so it does not add to the count unless it finds nothing red and no new bug; the count is recorded next round.
 - 2026-12-04 00:03 Queued after the checkpoint: new-template.tsx session guard (from the handover), then the food and dashboard tree.update audit.
+- 2026-12-04 00:04 Round 1055 checkpoint was green (tsc 0 errors, Jest 490 suites and 4,455 tests passing), so the soak count moves to 2 of 10.
+- 2026-12-04 00:04 Chose the export and support double tap guard: a real user facing bug, small, testable, and the same pattern already used in food/detail.tsx.
+- 2026-12-04 00:04 Ref guard, not useSendOnce, because shared helpers need Isa's OK.
+- 2026-12-04 00:04 Jev ranked the account.tsx keyed-session task higher; kept the double tap task because it is a user facing bug with a known fix, while account.tsx needs a keyed rewrite that the notes already mark as test-only evidence of a late name case.
+- 2026-12-04 00:04 Rewrote the rejected round 1056 prompt to cover one screen only (support.tsx), because the loop rejected the two-screen version.
+- 2026-12-04 00:04 Export double tap guard moved to the next round so this round stays one screen.
+- 2026-12-04 00:04 Kept the same-frame ref guard pattern, not useSendOnce, because shared helpers need Isa's OK.
+- 2026-12-04 00:04 Chose the mailto guard over the keyed render audit because it is a user facing fix with a clear test.
+- 2026-12-04 00:04 No ask action: Isa said to park and carry on. Jev suggested run, and that matches the queue.
+- 2026-12-04 00:05 Re-issued the round 1057 prompt because the loop rejected it: it had 7 numbered steps (max 5) and did not say to work only on loop/phase4. The new prompt has 5 steps and names the branch.
+- 2026-12-04 00:05 Kept the support.tsx guard as the one screen task: it is the smallest open item and the loop asked for one screen per prompt.
+- 2026-12-04 00:05 Moved the support email config constant to a later round, so this prompt stays at one change.

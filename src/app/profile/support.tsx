@@ -1,7 +1,7 @@
 // E10 · Support
 // Email support, FAQ link, app version, and a feedback textarea that goes to the
 // team. Lume has NO in-app rating/review prompts at all (no SKStoreReview).
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Linking } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -23,18 +23,29 @@ export default function SupportScreen() {
   // no fake "sent" confirmation for text that went nowhere.
   const mailFailed = () => showToast({ message: t('support.mailError', { email: SUPPORT_EMAIL }), tone: 'error' });
 
-  const sendFeedback = () => {
-    const url = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('support.mailSubject'))}&body=${encodeURIComponent(feedback)}`;
+  // A second tap before the mail app answers would open a second compose sheet.
+  const opening = useRef(false);
+  const openMail = (url: string, opened?: () => void) => {
+    if (opening.current) return;
+    opening.current = true;
     Linking.openURL(url)
-      .then(() => setFeedback(''))
-      .catch(mailFailed);
+      .then(opened)
+      .catch(mailFailed)
+      .finally(() => {
+        opening.current = false;
+      });
   };
+
+  const sendFeedback = () =>
+    openMail(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('support.mailSubject'))}&body=${encodeURIComponent(feedback)}`, () =>
+      setFeedback(''),
+    );
 
   return (
     <Screen variant="floating" eyebrow={t('settings.supportEyebrow')} title={t('settings.support')} showBack contentStyle={{ gap: space.xl }}>
       <SettingsList
         rows={[
-          { icon: 'mail-outline', label: t('support.emailSupport'), value: SUPPORT_EMAIL, onPress: () => Linking.openURL(`mailto:${SUPPORT_EMAIL}`).catch(mailFailed) },
+          { icon: 'mail-outline', label: t('support.emailSupport'), value: SUPPORT_EMAIL, onPress: () => openMail(`mailto:${SUPPORT_EMAIL}`) },
           { icon: 'information-circle-outline', label: t('support.appVersion'), value: VERSION_LABEL, kind: 'plain' },
         ]}
       />
