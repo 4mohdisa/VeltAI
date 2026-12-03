@@ -16564,3 +16564,5 @@
 - 2026-12-04 02:44 1178: no full checkpoint this round. The next full checkpoint stays at round 1191.
 - 2026-12-04 02:44 1179: rejected prompt covered three components at once. Split it: this round fixes SavedMealsList.tsx only (one component). label-scan.tsx and RecipesList.tsx go next, one per round.
 - 2026-12-04 02:44 1179: candidate 1 chosen over the quiet hours read because the queue lists the cold anchor first and it can log food to the wrong day. Jev ranking not in input, so no override.
+- 2026-12-04 02:45 1180: RecipesList cold anchor chosen over label-scan because it is the next queued item and the same one-line pattern as 1179, keeping risk low.
+- 2026-12-04 02:45 1180: kept one component per prompt and five numbered steps, matching the loop rule recorded in 1178 and 1179.

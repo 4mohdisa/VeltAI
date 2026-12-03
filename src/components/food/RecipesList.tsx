@@ -23,7 +23,7 @@ import { useToastStore, type ActiveToast, type ToastInput } from '@/components/d
 import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { hydrateFoodLog, recipeLogOverEntryLimit, slotForNow } from '@/lib/data';
-import { selectedFoodDate } from '@/lib/data/foodStore';
+import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type Recipe } from '@/lib/api';
 import { devWarn } from '@/lib/env';
@@ -99,6 +99,8 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
     }
     sending.current = true;
     setLogging(true);
+    // Opened by a link, no tab is under this screen to move the day on at midnight.
+    useFoodStore.getState().followToday();
     const day = selectedFoodDate();
     try {
       await storeInSession(api.recipes.log(sheetFor.id, servings, slotForNow(), day), () => {
