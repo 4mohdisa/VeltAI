@@ -11,9 +11,10 @@
 // A failed call reports `error` and keeps whatever dots it already had, so the
 // caller can say "couldn't load" instead of passing an outage off as an empty
 // log (the same contract as useHydration's callers in ./hooks).
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { Async } from './hooks';
 
 /** `data` and `isLoading` follow Async like useGoals; `days` and `loading` are
@@ -31,6 +32,16 @@ export function useLoggedDays(): LoggedDays {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const [nonce, setNonce] = useState(0);
+
+  // The last account's days go in the render that sees the change, before the new read.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    setDays(EMPTY);
+    setError(null);
+    setLoading(true);
+  }
 
   useEffect(() => {
     let active = true;
@@ -53,7 +64,7 @@ export function useLoggedDays(): LoggedDays {
     return () => {
       active = false;
     };
-  }, [nonce]);
+  }, [nonce, session]);
 
   const refetch = useCallback(() => {
     setLoading(true);

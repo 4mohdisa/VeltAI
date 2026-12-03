@@ -16785,3 +16785,8 @@
 - 2026-12-04 03:57 Round 1229 was a bug (late barcode lookup after sign out or switch), so the clean round count for the Row 31 exit resets to 0 of 10.
 - 2026-12-04 03:57 Jev ranked running the next action at 95 percent. It agrees with the checkpoint, so no second look was needed.
 - 2026-12-04 03:57 Calendar read moves to round 1231 to keep this round a pure gate round, as the loop note asks.
+- 2026-12-04 03:58 Chose calendar.tsx because the latest report and the loop queue name it as the next Row 31 read (1231).
+- 2026-12-04 03:58 Kept the round to one read-and-test step so it stays inside the time box and the one follow-up rule.
+- 2026-12-04 03:58 Told Claude Code to prove any fix with a failing test, a /tmp restore and cmp, matching earlier bug rounds.
+- 2026-12-04 03:58 Left the 1240 checkpoint for its own round; this round does not count toward the 10 clean rounds.
+- 2026-12-04 03:58 Did not add Jev's advice to the prompt; it was used only as a second opinion for the choice.
