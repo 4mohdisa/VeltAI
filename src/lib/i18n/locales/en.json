@@ -560,6 +560,7 @@
     "progressSaved": "Progress saved",
     "refused": "Your workout couldn't be saved, so it was removed.",
     "nothingTicked": "Tick at least one exercise before you finish.",
+    "durationRequired": "Enter a valid duration for each cardio exercise before you finish.",
     "alreadyLoggedTitle": "Already logged today",
     "alreadyLoggedBody": "A workout is already logged today. Saving will add a second one.",
     "saveAnyway": "Save anyway",

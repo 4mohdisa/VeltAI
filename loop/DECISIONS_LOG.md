@@ -16284,3 +16284,7 @@
 - 2026-12-04 01:12 Gym exercise picker (round 1109) closed: Retry added, render test covers loading, error and data. Reason: the report shows 13 of 13 targeted tests passing.
 - 2026-12-04 01:12 Prompt names loop/phase4 first and reminds Claude Code of the branch rule. Reason: round 1108 was rejected for missing that line.
 - 2026-12-04 01:12 Row 31 clean streak is not counted for 1110 until the checkpoint result is in. Reason: the clean count depends on the full run.
+- 2026-12-04 01:13 Round 1110 checkpoint was clean (tsc 0, Jest 505/505 suites, 4585/4585 tests, 10/10 snapshots), so the clean streak is 1 of 10.
+- 2026-12-04 01:13 Chose the gym Duration refusal as the next task because it is the queued fix after the checkpoint and it prevents dropped workouts.
+- 2026-12-04 01:13 Whole-number cardio decimals stay on Blocked on Isa because the decision needs Isa's OK.
+- 2026-12-04 01:13 Animation mock cleanup is parked: it is test setup polish, not a user facing bug.

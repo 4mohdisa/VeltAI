@@ -45,6 +45,7 @@ const ENGLISH_ONLY = new Set([
   'gymSession.removeSet',
   'gymSession.noSets',
   'gymSession.nothingTicked',
+  'gymSession.durationRequired',
   'gymSession.refused',
   'offlineQueue.notPersisted',
   'offlineQueue.discarded_one',

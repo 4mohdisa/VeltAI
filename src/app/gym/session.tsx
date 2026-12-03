@@ -260,6 +260,17 @@ function GymSession({ session }: { session: number }): JSX.Element {
   // rows, to `dirty` and to the completion rate.
   const stateOf = (row: Row) => states[row.key] ?? initialStateFor(row, mode);
   const dirty = rows.some((r) => stateOf(r).checked);
+  // A ticked row whose form has values sends them as its parameters (inputFor).
+  // ParameterForm leaves out a refused value, so a required field missing there
+  // would be refused by the backend and the queued workout dropped.
+  const requiredMissing = rows.some((r) => {
+    const st = stateOf(r);
+    return (
+      st.checked &&
+      Object.keys(st.params).length > 0 &&
+      (r.schema?.fields ?? []).some((f) => f.required && st.params[f.key] === undefined)
+    );
+  });
 
   const toggleCheck = (row: Row) =>
     setStates((prev) => {
@@ -465,6 +476,10 @@ function GymSession({ session }: { session: number }): JSX.Element {
         showToast({ message: t('gymSession.nothingTicked'), tone: 'warn' });
         return;
       }
+      if (requiredMissing) {
+        showToast({ message: t('gymSession.durationRequired'), tone: 'warn' });
+        return;
+      }
       const alreadyLogged = () =>
         today?.already_checked_in || currentStreak(useGymStore.getState().streak).gymLoggedToday;
       if (mode === undefined && !alreadyLogged()) {
@@ -486,7 +501,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
       if (alreadyLogged()) setConfirmMessage(successMessage);
       else void saveWorkout(successMessage);
     },
-    [dirty, mode, today, saveWorkout, t, session],
+    [dirty, requiredMissing, mode, today, saveWorkout, t, session],
   );
 
   const closeConfirm = () => setConfirmMessage(null);

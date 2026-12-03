@@ -1,14 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1110, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1111, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Prompt limit: 5 numbered steps. Every prompt names loop/phase4 first. Follow-up rule: one follow-up round per flagged task.
 No ask: decide, record, carry on.
 
 ## Row 31 exit count
-Clean checkpoint 1104: tsc 0, Jest 505/505 suites, 4565/4565 tests, 10/10 snapshots.
-Round 1105 NOT clean (cardio minutes). Round 1106 NOT clean (ParameterForm, fixed).
-Round 1109: picker Retry added, 13/13 targeted tests pass. Full suite not run since 1105, 1106, 1108.
-Round 1110: checkpoint (full tsc and Jest, no edits). Result pending.
-Clean streak: 0. Need 10 unbroken clean rounds.
+Clean checkpoint 1104: tsc 0, Jest 505/505 suites, 4565/4565 tests.
+Round 1105 NOT clean (cardio minutes). Round 1106 NOT clean (ParameterForm, fixed). Round 1109: picker Retry added, targeted tests pass.
+Round 1110 checkpoint CLEAN: tsc 0, Jest 505/505 suites, 4585/4585 tests, 10/10 snapshots.
+Clean streak: 1. Need 10 unbroken clean rounds.
 
 ## Status
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
@@ -20,17 +19,16 @@ Row 31 PARTIAL. TestPG: 101 tests, none skipped.
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Required Duration refused: block Finish with an en message (next after checkpoint).
+- Round 1111: gym Finish refuses bad required Duration (en message, no request sent).
 - account.tsx keyed by session (real path not keyed).
-- phase14Regression.test.ts:154 redundant with 155 (needs Isa OK to delete).
-- Shared test animation mock lacks useReducedMotion; render tests with Skeleton use a stand-in.
-- CLOSED: gym exercise picker Retry (1109), onboarding numbers, Goals numbers, create-path save, support address, workout cardio minutes, ParameterForm optional numbers.
+- Shared test animation mock lacks useReducedMotion (parked).
+- CLOSED: gym exercise picker Retry, onboarding numbers, Goals numbers, create-path save, support address, workout cardio minutes, ParameterForm optional numbers.
 
 ## Blocked on Isa (do not retry)
 - Whole-number fields accept decimals (duration, cadence, steps, split). Not breaking.
 - Goals kJ range message says kcal (needs new en string).
 - Shared whole-number helper in four places. Merge needs OK.
-- Macro grams and fibre: no maximum; 2^53 temporary cap. Refuse decimals silently: accept?
+- Macro grams and fibre: no maximum. Refuse decimals silently: accept?
 - Nutrition meal list day: today or picked day.
 - mutations.ts:567: 400 or 403 edit shows nothing.
 - Save to dishes on a logged row duplicates per tap.
@@ -46,12 +44,13 @@ Row 31 PARTIAL. TestPG: 101 tests, none skipped.
 - Confirm: scan body 24 MB; app light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; pins expo 56.0.24, expo-router 56.2.22; unsent food names in Keychain after sign out; same-day notifications after late permission; sign-out with unsaved gym ticks.
 - Tooling and Apple: Retention access, sandbox, product IDs, push and HealthKit device steps, age rating, demo account, URLs, CI, E2E account, Maestro install.
 - Row 23 flows: delete_account.yaml needs throwaway account; new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
+- Whole-number cardio decimals (duration, cadence, steps, split): decide if the rule should be enforced.
 
 ## Spotted, not fixed
 SaveFood saves first, no error if server refuses. Scan card cannot explain over-limit. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. Secrets scan flags TOKEN literals. support.tsx fails Prettier. Number bar in whole-number mode turns 12.5 into 125.
 
 ## Parked
-Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Source-text tests in phase14Regression.test.ts are brittle. router.push must be cleared in measurements.render.test.tsx. productName.test.ts fails on any partial 'lumo' text.
+Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Source-text tests in phase14Regression.test.ts are brittle. router.push must be cleared in measurements.render.test.tsx. productName.test.ts fails on any partial 'lumo' text. Animation test mock lacks useReducedMotion; Skeleton render tests use a stand-in.
 
 ## Decisions
 Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below-floor, never raises. Goals calories above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Grams one decimal, calories whole. Goals and onboarding number fields whole numbers only. Support address in src/lib/config/support.ts. Blank height inches/feet count as 0; unreadable typed inches/feet store no draft. ParameterForm sends only plain decimals inside min and max. Gym exercise picker: loading and error with Retry, en only.
