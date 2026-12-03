@@ -16079,3 +16079,8 @@
 - 2026-12-04 00:08 Rewrote the prompt to 5 numbered steps because the loop rejected the previous 6 step prompt.
 - 2026-12-04 00:08 Kept the account check on privacy export unchanged, as the last report recommended.
 - 2026-12-04 00:08 The new-template toast guard and the checkpoint stay in the queue for rounds 1061 and 1062.
+- 2026-12-04 00:10 Chose the new-template toast guard: small, the handover named it as next, and it is a real account-switch leak.
+- 2026-12-04 00:10 Jev says ask at 75%. Not used: Isa rules say never ask. The Prettier question is parked, not asked.
+- 2026-12-04 00:10 Prettier is not a gate: the repo has no Prettier config and the lint gate is ESLint with --max-warnings 0. No reformatting. Parked for Isa to decide.
+- 2026-12-04 00:10 Privacy export ref guard accepted as a fix round (does not count toward the 10 clean rounds).
+- 2026-12-04 00:10 Checkpoint stays at round 1062.

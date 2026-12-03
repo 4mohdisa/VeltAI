@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 1060, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1061, RUNNING)
 Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 
 ## Row 31 exit count
-3 of 10 clean rounds (1054, 1055 checkpoint, 1058). Fix rounds do not count: 1046, 1050, 1052, 1059.
-Round 1059: export double tap guard in profile/index.tsx (ref), test exportDoubleTap.render.test.tsx. Done.
-Round 1060: privacy.tsx export ref guard (issued this round).
+3 of 10 clean rounds (1054, 1055 checkpoint, 1058). Fix rounds do not count: 1046, 1050, 1052, 1059, 1060.
+Round 1060: privacy.tsx export ref guard, test privacyExportDoubleTap.render.test.tsx. Done.
+Round 1061: gym/new-template.tsx failed-save toast session guard (issued this round).
 Checkpoint due round 1062: tsc, full Jest, Go, verify.
 
 ## Status
@@ -16,10 +16,11 @@ All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 2
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
+- Checkpoint round 1062.
 - support.tsx mail address to one config constant.
 - account.tsx keyed by session (real path not keyed).
-- new-template.tsx failed-save toast session guard (schedule.tsx pattern).
-- Checkpoint round 1062.
+- Saved dish Save changes in food/detail.tsx: no double tap guard.
+- Create path of new-template.tsx after account switch: no test.
 - nutritionMealsToday.render.test.tsx has a deliberate test.failing; flips when Isa picks the Nutrition day.
 
 ## Blocked on Isa (do not retry)
@@ -29,6 +30,7 @@ All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 2
 - Typed numbers: reject, clamp or placeholder before units.ts. Comma parsing: 1,234 reads as 1.234.
 - Dropped writes after a direct account switch (queue.ts): keep or drop?
 - Macro split (deriveTargets.ts, derive.go); goals.source (mutations.ts).
+- Prettier: no .prettierrc; repo style is single quotes and wide lines. Add a config matching the repo, or drop the Prettier check. Not a gate (lint is ESLint with max-warnings 0).
 - Release: apply 20261201000002 to hosted Supabase.
 - Launch: Expo SDK 57; Clerk peers and pin; nested react-native-screens; npm findings.
 - Server limits: recipe log, saved foods, saved meals. Fibre nullable.
@@ -40,7 +42,7 @@ All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 2
 - Row 23 flows: delete_account.yaml needs a throwaway account; new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
 
 ## Spotted, not fixed
-SaveFood saves first, no error if server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals show until first read. Gym exercise picker loading and error states not read. Queue flush for a gym session coming back online not traced. Unicode-digit input shows NaN; MAX_VALUE in lb or kJ shows infinity. support.tsx fails Prettier. Create path of new-template.tsx after account switch has no test. Support mail guard clears on answer (by design).
+SaveFood saves first, no error if server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList session wrapper; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies whole savedFoods list. Secrets scan flags 16+ char TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals show until first read. Gym exercise picker loading and error states not read. Queue flush for a gym session coming back online not traced. Unicode-digit input shows NaN; MAX_VALUE in lb or kJ shows infinity. support.tsx fails Prettier. Privacy Export: B's tap ignored while A's export is open after a direct switch. Support mail guard clears on answer (by design).
 
 ## Parked
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD unused (it is the email code).

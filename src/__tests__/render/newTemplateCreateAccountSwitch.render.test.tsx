@@ -1,7 +1,8 @@
 // PHASE4_ROWS.md row 31, hunt round 1049: the create path of the workout builder
 // (src/app/gym/new-template.tsx). A's new workout save is held, B signs in directly, then
-// A's save fails: B sees no error. The update path is covered in
-// newTemplateAccountSwitch.render.test.tsx; this file has no route `id`, so Save creates.
+// A's save fails: B sees no error. Round 1061: a failure with A still signed in tells A.
+// The update path is covered in newTemplateAccountSwitch.render.test.tsx; this file has no
+// route `id`, so Save creates.
 // The real queue tells of the account, and the screen reads it through useSyncExternalStore.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -53,9 +54,10 @@ const EXERCISE: ExerciseLibraryItem = {
 };
 const PLANNED: PlannedValues = { sets: 3, reps: 12, weight: 10, weight_unit: 'kg' };
 
-test("A's new workout save failing after B signs in shows B no error", async () => {
+/** A names a new workout, picks one exercise and taps Save; the create request is held. */
+async function heldSaveByA(): Promise<(e: Error) => void> {
   let fail: (e: Error) => void = () => undefined;
-  mockCreateTemplate.mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
+  mockCreateTemplate.mockClear().mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
   useToastStore.getState().dismiss();
   await setQueueAccount('user-a');
   const tree = renderScreen(
@@ -73,7 +75,18 @@ test("A's new workout save failing after B signs in shows B no error", async () 
     (buttonWithTitle(tree, en.gymNewTemplate.save)!.props.onPress as () => void)();
   });
   expect(mockCreateTemplate).toHaveBeenCalledTimes(1);
+  return fail;
+}
 
+test("A's new workout save failing while A is still signed in tells A", async () => {
+  const fail = await heldSaveByA();
+  await act(async () => fail(new Error('Network request failed')));
+  await settle();
+  expect(useToastStore.getState().current?.message).toBe(en.gymNewTemplate.saveFailed);
+});
+
+test("A's new workout save failing after B signs in shows B no error", async () => {
+  const fail = await heldSaveByA();
   await act(() => setQueueAccount('user-b'));
   await act(async () => fail(new Error('Network request failed')));
   await settle();
