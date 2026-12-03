@@ -83,7 +83,10 @@ export function PlannedValuesForm({
   const submit = () => {
     const rest_seconds = toNum(rest);
     if (isCardio) {
-      onSubmit({ sets, duration_minutes: toNum(duration), rest_seconds });
+      // Minutes come from a plain field, not the number bar, and the API stores
+      // them whole: anything but ASCII digits saves no duration.
+      const minutes = /^\d+$/.test(duration.trim()) ? Number(duration) : NaN;
+      onSubmit({ sets, duration_minutes: Number.isSafeInteger(minutes) ? minutes : undefined, rest_seconds });
       return;
     }
     const w = toNum(weight);

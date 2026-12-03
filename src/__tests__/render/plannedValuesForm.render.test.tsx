@@ -101,3 +101,31 @@ test.each([
 ])('%s: cardio shows the duration field from the locale file', async (lng, locale) => {
   expect(await renderStrings(lng, 'cardio')).toContain(locale.exercisePicker.durationMin);
 });
+
+// The cardio minutes box is a plain text field, not the number bar, and the API
+// stores planned minutes as a whole number: only ASCII digits (spaces trimmed)
+// save a duration; a decimal, comma, minus, unicode digit or blank saves none.
+test.each<[string, number | undefined]>([
+  ['20', 20],
+  [' 20 ', 20],
+  ['20.5', undefined],
+  ['20,5', undefined],
+  ['-20', undefined],
+  ['٢٠', undefined],
+  ['', undefined],
+])('cardio minutes %p submit duration_minutes %p', async (typed, expected) => {
+  await act(async () => {
+    await i18n.changeLanguage('en');
+  });
+  const onSubmit = jest.fn();
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <PlannedValuesForm exercise={exercise('cardio')} initial={{ duration_minutes: 30 }} onSubmit={onSubmit} />
+    </SafeAreaProvider>,
+  );
+  const field = findAll(tree, (p) => p.label === en.exercisePicker.durationMin && typeof p.onChangeText === 'function')[0];
+  act(() => (field.props.onChangeText as (t: string) => void)(typed));
+  const add = findAll(tree, (p) => p.title === en.exercisePicker.addExercise && typeof p.onPress === 'function')[0];
+  act(() => (add.props.onPress as () => void)());
+  expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ duration_minutes: expected }));
+});
