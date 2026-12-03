@@ -16445,3 +16445,10 @@
 - 2026-12-04 02:04 1145 chose the scan card read per the loop queue. Rejected the report's NEXT (server limit on createSaved) because server limits for saved foods are on Blocked on Isa.
 - 2026-12-04 02:04 Jev suggested ask (60%); not used because Isa said never ask. Run chosen.
 - 2026-12-04 02:04 Isa to confirm the 1144 decision entry (DECISIONS.md).
+- 2026-12-04 02:05 Chose label scan total kcal: same bug class as the 1145 fix, one line, testable, and the last report recommended it.
+- 2026-12-04 02:05 Parked the ScanReviewCard weight slider and view button gram formatting for a later round to keep this round to one bug.
+- 2026-12-04 02:05 Kept Row 31 exit count moving: 1145 counted as a bug round, so clean rounds stay at 0 of 10.
+- 2026-12-04 02:05 Jev run 90% agrees with the chosen task; no reason to override.
+- 2026-12-04 02:06 Rewrote the prompt from 8 steps to 5 steps because the loop rejected the 8 step version (loop limit 5, overriding Isa's 8 step note for this round).
+- 2026-12-04 02:06 Kept the label-scan fix as the next task: same bug class as 1145 and a one-line change, so it is the smallest safe step.
+- 2026-12-04 02:06 Chose not to run the full suite this round; the loop schedules the next checkpoint around round 1152.

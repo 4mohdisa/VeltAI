@@ -26,6 +26,7 @@ import { Screen } from '@/components/navigation/Screen';
 import { CaptureGuidanceOverlay } from '@/components/food/CaptureGuidanceOverlay';
 import { showToast, type ToastInput } from '@/components/display/toastStore';
 import { color, radius, space, surface } from '@/lib/design/tokens';
+import { formatNumber } from '@/lib/formatting';
 import { STORAGE_KEYS } from '@/lib/storage/secureStore';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { saveFoodLog, slotFromParam } from '@/lib/data';
@@ -292,7 +293,7 @@ export default function LabelScanScreen() {
             {t('labelScan.total', { servings: servings.toFixed(1) })}
           </Text>
           <Text variant="title3" color={color.black}>
-            {t('labelScan.totalKcal', { kcal: totalCal })}
+            {t('labelScan.totalKcal', { kcal: formatNumber(totalCal) })}
           </Text>
           <Text variant="footnote" color={color.gray600}>
             {t('labelScan.totalMacros', {
