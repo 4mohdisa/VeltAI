@@ -16486,3 +16486,10 @@
 - 2026-12-04 02:18 Did not pick the gram format rule from the 1156 NEXT, because Isa item 10 is still open and it is Blocked on Isa.
 - 2026-12-04 02:18 Did not follow Jev's ask verdict. Never ask Isa; park and carry on.
 - 2026-12-04 02:18 Row 31 clean-round count stays at 0 of 10: this is a cleanup round and no bug was found or fixed.
+- 2026-12-04 02:20 Round 1158 picks the size-limit check in saved.tsx: the 1157 report flagged it as possibly out of step with the logged item, and a mismatch would be a real bug, which the soak needs.
+- 2026-12-04 02:20 Jev ranks ask first, but ask is never used. Run is the only allowed action, and stop does not apply because the gates are green.
+- 2026-12-04 02:20 Gram format stays on Blocked on Isa item 10. Not picked.
+- 2026-12-04 02:21 1159: loop rejected the 1158 prompt for 8 numbered steps (max 5). Rewrote to 5 steps; the brief's 8 step override conflicts with the loop limit, so 5 is the safe choice until the loop is changed.
+- 2026-12-04 02:21 1159: chose the saved.tsx size-limit check (queued at 1158, flagged in the last report) over the Quick add read. It is a concrete drift risk with a small test, so it is a quick closing fix.
+- 2026-12-04 02:21 1159: Jev was split (ask 49, run 43, advisory only). Running, because the handover names Quick add as NEXT but the flagged duplicate is one small change that a test can prove.
+- 2026-12-04 02:21 1159: the flagged task gets its one follow-up round. If it is flagged again, park the leftover and move on.

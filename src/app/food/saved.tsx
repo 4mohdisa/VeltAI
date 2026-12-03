@@ -50,12 +50,13 @@ export default function SavedFoodsScreen() {
 
   // One-tap add: logs straight to today's slot through the data seam.
   const add = (f: SavedFood) => {
+    const item = foodItemFromSaved(f);
     // Saved foods are kept without the per-entry bound, so the server could refuse this log.
-    if (overEntryLimit({ ...f, quantity: f.servingG })) {
+    if (overEntryLimit({ ...item, quantity: item.quantityG })) {
       showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
       return;
     }
-    logMeal(targetSlot ?? slotForNow(), foodItemFromSaved(f), 'manual');
+    logMeal(targetSlot ?? slotForNow(), item, 'manual');
     showToast({ message: t('food.savedAdded', { name: f.name }), tone: 'success' });
   };
 

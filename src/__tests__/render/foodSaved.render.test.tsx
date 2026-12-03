@@ -8,6 +8,8 @@ import SavedFoodsScreen from '@/app/food/saved';
 import { useSavedFoods } from '@/lib/data';
 import { foodItemFromSaved } from '@/lib/data/mappers';
 import { useDetailSubject } from '@/lib/food/detailSubject';
+import { ENTRY_LIMITS } from '@/lib/food/entryLimits';
+import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 const mockUnsaveFood = jest.fn();
@@ -152,5 +154,23 @@ test('+ Add and the detail sheet get the same food item from one saved dish', ()
   expect(logged).toEqual({ name: 'Oats with whey', quantityG: 250, calories: 320, protein: 28, carbs: 40, fat: 8, fibre: 6 });
   expect(logged).toEqual(foodItemFromSaved(dish));
   expect(subject?.mode === 'saved' && subject.item).toEqual({ id: 's1', ...logged });
+  logMeal.mockRestore();
+});
+
+test('a dish just over the entry limit is refused and logs nothing; one within it logs', () => {
+  const logMeal = jest.spyOn(jest.requireMock<typeof import('@/lib/data')>('@/lib/data'), 'logMeal').mockReturnValue('it-1');
+  const addDish = (calories: number) => {
+    (useSavedFoods as jest.Mock).mockReturnValue({ data: [{ ...FIXTURE_FOOD, calories }], isLoading: false, error: null, refetch: jest.fn() });
+    const tree = renderScreen(<SavedFoodsScreen />);
+    act(() => (findAll(tree, (p) => p.accessibilityLabel === 'Add Oats with whey' && typeof p.onPress === 'function')[0].props.onPress as () => void)());
+  };
+
+  addDish(ENTRY_LIMITS.calories + 1);
+  expect(logMeal).not.toHaveBeenCalled();
+  expect(mockShowToast).toHaveBeenCalledWith({ message: en.labelScan.amountTooLarge, tone: 'error' });
+
+  addDish(ENTRY_LIMITS.calories);
+  expect(logMeal).toHaveBeenCalledTimes(1);
+  expect(logMeal.mock.calls[0][1]).toEqual(expect.objectContaining({ calories: ENTRY_LIMITS.calories }));
   logMeal.mockRestore();
 });

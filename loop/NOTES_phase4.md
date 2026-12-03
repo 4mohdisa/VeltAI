@@ -1,6 +1,6 @@
-# Lume Loop Notes: Phase 4 (round 1157, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1159, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Limits: prompts max 8 numbered steps, up to 3 screens per prompt. One follow-up per flagged task. No ask. English only: es and fr untouched. Every prompt states the branch rule.
+Limits: prompts max 5 numbered steps (loop rule; brief said 8, loop rejected 8). Up to 3 screens per prompt. One follow-up per flagged task. No ask. English only: es and fr untouched. Every prompt states the branch rule.
 
 ## Checkpoint
 Round 1149 green: tsc 0, Jest 518 suites and 4625 tests, Go -race 49 ok, TestPG 101 run, 0 skipped.
@@ -13,7 +13,8 @@ Clean rounds since last bug: 0 of 10. Last bug: 1153. Render-only, gate-only and
 All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- 1157: saved.tsx one shared mapper for toEditable and add() (flagged by 1156).
+- 1159: saved.tsx add() size-limit check uses foodItemFromSaved (flagged 1158). One follow-up allowed.
+- Then: Quick add read (?slot=).
 - Then: NotificationSettingsList read.
 - Then: add.tsx slot encoding (park if no real bug).
 - Gram format rule: Blocked on Isa item 10. Do not pick a rule. Skip the Food tab gram check.
@@ -28,11 +29,12 @@ All rows BUILT. None EXACT (Maestro not installed). Owner check pending: 20, 23,
 6. Decide: should a chip shown today block a Help rating of another feature until tomorrow?
 7. Confirm 1135: custom targets are replaced if you go back to AI and then custom.
 8. Decide: 'Reset to AI recommendation' keeps mode on Set my own. Should it switch to AI mode?
-9. Confirm 1143 to 1156: + Add size limit; Quick add refuses 0 kcal; scan card, label scan, macro totals and My dishes use formatNumber, formatDecimal, SLOTS.
+9. Confirm 1143 to 1158: + Add size limit; Quick add refuses 0 kcal; scan card, label scan, macro totals, My dishes and saved dish mapper use formatNumber, formatDecimal, SLOTS, foodItemFromSaved.
 10. Decide: grams one decimal always (250.0 g) or whole grams (250 g), across scan review, My dishes and formatGrams.
+11. Loop rule: the brief says 8 steps per prompt, the loop allows 5. Confirm which one stands.
 
 ## Closed (recent)
-1156 saved dish slot list from shared SLOTS; grams and protein one decimal. 1155 My dishes uses shared SLOTS. 1153 scan review slider unit from food.gramsUnit. 1151 scan review grams use formatDecimal. 1149 checkpoint green. 1139 and 1140 saved dish logs into the chosen meal. 1135 custom targets start from the recommendation. 1130 Help rating holds only its own feature.
+1158 saved.tsx + Add and detail sheet share foodItemFromSaved (mappers.ts), test in foodSaved.render.test.tsx; size-limit check in add() still a copy (queued 1159). 1157 shared mapper. 1156 saved dish slot list from shared SLOTS; grams and protein one decimal. 1155 My dishes uses shared SLOTS. 1153 scan review slider unit from food.gramsUnit. 1151 scan review grams use formatDecimal. 1149 checkpoint green. 1139 and 1140 saved dish logs into the chosen meal. 1135 custom targets start from the recommendation. 1130 Help rating holds only its own feature.
 
 ## Blocked on Isa (do not retry)
 - Grams: one decimal vs whole grams (scan review, My dishes, formatGrams).
@@ -59,6 +61,6 @@ SaveFood saves before server confirms. Scan card cannot explain over-limit. 403 
 Row 23 simulator runs (Maestro). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on partial 'lumo' text. Skeleton render tests use a stand-in. Custom Goals targets not saved.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending Isa item 10). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). My dishes + Add checks entry limit (needs Isa). 1156: saved.tsx slot list from shared SLOTS. 1157: saved.tsx shared mapper chosen over NotificationSettingsList read (flagged by 1156 report). Jev advisory only; never ask.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending Isa item 10). Goals and onboarding numbers whole only. Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). My dishes + Add checks entry limit (needs Isa). 1156: saved.tsx slot list from shared SLOTS. 1157 and 1158: saved.tsx shared mapper foodItemFromSaved. 1159: size-limit check in add() uses foodItemFromSaved. 1159: loop rejects prompts over 5 numbered steps; rewrote to 5. Jev advisory only; never ask.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci only, inside perl alarm. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
