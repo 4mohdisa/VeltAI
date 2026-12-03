@@ -9,7 +9,7 @@ import {
   type UnitPreferences,
 } from '@/lib/units';
 import { mockUser } from '@/lib/mock/data';
-import { withFields } from '@/lib/data/gymShapes';
+import { isObject, withFields } from '@/lib/data/gymShapes';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { calorieFloor } from '@/lib/onboarding/deriveTargets';
@@ -203,6 +203,14 @@ const isMinute = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v
 const isWindow = withFields({ start: isMinute, end: isMinute });
 const isQuietHours = (v: unknown): v is QuietHours => isWindow(v);
 
+/** Each switch as saved when it is a boolean, and as its default otherwise. */
+function switchesFrom(saved: unknown): NotificationSettings['enabled'] {
+  const fields = isObject(saved) ? saved : {};
+  return Object.fromEntries(
+    Object.entries(DEFAULT_NOTIFICATION_SETTINGS.enabled).map(([key, on]) => [key, typeof fields[key] === 'boolean' ? fields[key] : on]),
+  ) as NotificationSettings['enabled'];
+}
+
 /** Null when nothing usable is saved. Quiet hours saved null stay off; any other
  *  value that is not a whole window is read as the default one. */
 function parseNotificationSettings(raw: string | null): NotificationSettings | null {
@@ -210,7 +218,7 @@ function parseNotificationSettings(raw: string | null): NotificationSettings | n
     const saved = JSON.parse(raw ?? 'null') as Partial<NotificationSettings> | null;
     return (
       saved && {
-        enabled: { ...DEFAULT_NOTIFICATION_SETTINGS.enabled, ...saved.enabled },
+        enabled: switchesFrom(saved.enabled),
         quietHours:
           saved.quietHours === null || isQuietHours(saved.quietHours) ? saved.quietHours : DEFAULT_NOTIFICATION_SETTINGS.quietHours,
         promotionalOptIn: saved.promotionalOptIn === true,

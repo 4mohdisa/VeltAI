@@ -16745,3 +16745,11 @@
 - 2026-12-04 03:42 Chose run over ask and stop: the fix is a local guard in one store, so no question to Isa is needed.
 - 2026-12-04 03:42 Malformed saved quiet hours fall back to the default, not a clamp, so no new product rule is created. Null handling is left alone, since it is still Blocked on Isa (item 11).
 - 2026-12-04 03:42 Row 31 clean-round count stays at 0 of 10 until this round is reported: a bug found here resets it, a clean round starts it at 1.
+- 2026-12-04 03:45 Round 1222 found a real bug (malformed saved quiet hours), so the clean round count resets to 0 from 1222.
+- 2026-12-04 03:45 Chose the saved enabled switch property test: it is the next gap the 1222 report named, and it is a small, testable reader bug.
+- 2026-12-04 03:45 Kept a saved null quiet hours as off, unchanged, since Isa's answer on this is still open (item 11).
+- 2026-12-04 03:45 Checkpoint stays at 1230 as planned; no gate round needed now.
+- 2026-12-04 03:45 Round 1223 first prompt was rejected for 6 numbered steps (loop max 5); rewritten to 5 steps, same task.
+- 2026-12-04 03:45 Chose the saved switches property test, as Claude Code recommended; it is the next gap found in the same reader as 1222.
+- 2026-12-04 03:45 Jev ranked run at 91%; kept the run pick, no reason to override.
+- 2026-12-04 03:45 Notes trimmed to fit the 600 word limit. Lists merged; no finished item was dropped from the Decisions section.
