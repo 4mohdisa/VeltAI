@@ -16185,3 +16185,6 @@
 - 2026-12-04 00:41 Round 1087: chose the Goals grams field from the queue over the calorie parseInt, because the queue order puts grams first and it was already queued for this round.
 - 2026-12-04 00:41 Round 1086 age fix accepted: screen-local wholeNumber helper, not shared, per the rule that shared helpers need Isa's OK.
 - 2026-12-04 00:41 Clean streak reset to 0 because round 1086 changed code. Need 10 unbroken clean rounds from here.
+- 2026-12-04 00:43 Round 1088: chose the Goals percent field first because it is the next item in the queue and the grams fix just finished. The onboarding calorie draft (targets.tsx:67) is next after it.
+- 2026-12-04 00:43 Macro grams have no real maximum. The 2^53 cap from round 1087 stays as a temporary limit until Isa decides a product value. Added to Blocked on Isa.
+- 2026-12-04 00:43 A 400 or 403 on a PUT/PATCH is still parked (mutations.ts:567). No change this round.
