@@ -13,6 +13,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { ErrorState } from '@/components/display/ErrorState';
+import { SkeletonList } from '@/components/display/LoadingSkeleton';
 import { SheetContent } from '@/components/navigation/SheetContent';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
@@ -31,7 +32,7 @@ export default function FoodCalendarScreen() {
   const today = useLocalDay();
   const followToday = useFoodStore((s) => s.followToday);
   useEffect(followToday, [followToday, today]);
-  const { data: loggedDays, error, refetch } = useLoggedDays();
+  const { data: loggedDays, isLoading, error, refetch } = useLoggedDays();
   // The dots run up to today, so a new day is a new read.
   const readOn = useRef(today);
   useEffect(() => {
@@ -60,6 +61,15 @@ export default function FoodCalendarScreen() {
     return (
       <SheetContent variant="leading" title={t('calendar.title')} onClose={() => router.back()}>
         <ErrorState title={t('calendar.loadFailedTitle')} message={t('calendar.loadFailedMessage')} onRetry={refetch} />
+      </SheetContent>
+    );
+  }
+
+  // No dots yet would read as nothing logged; a read again over dots already held keeps the month.
+  if (isLoading && loggedDays.size === 0) {
+    return (
+      <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => router.back()}>
+        <SkeletonList rows={4} />
       </SheetContent>
     );
   }

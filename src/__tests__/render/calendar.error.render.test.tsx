@@ -5,9 +5,9 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodCalendarScreen from '@/app/food/calendar';
-import type { LoggedDays } from '@/lib/data/foodDays';
+import { isoDate, type LoggedDays } from '@/lib/data/foodDays';
 import en from '@/lib/i18n/locales/en.json';
-import { allText, buttonWithTitle, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
@@ -15,6 +15,12 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
+
+// The skeleton animates through reanimated's useReducedMotion, which this render environment
+// lacks; a host stand-in keeps it findable.
+jest.mock('@/components/display/LoadingSkeleton', () => ({
+  SkeletonList: () => jest.requireActual('react').createElement('View', { testID: 'skeleton-list' }),
+}));
 
 const mockLoggedDays = jest.fn<LoggedDays, []>();
 jest.mock('@/lib/data/foodDays', () => ({
@@ -73,4 +79,53 @@ test('a successful read shows the month and no error message', () => {
   expect(text).not.toContain(en.calendar.loadFailedTitle);
   expect(text).not.toContain(en.calendar.loadFailedMessage);
   expect(text).toContain(en.calendar.jumpToToday);
+});
+
+const TODAY = isoDate(new Date());
+const reading = (days: ReadonlySet<string>, isLoading: boolean): LoggedDays => ({
+  data: days,
+  days,
+  isLoading,
+  loading: isLoading,
+  error: null,
+  refetch,
+});
+const hasSkeleton = (tree: ReturnType<typeof renderCalendar>) =>
+  findAll(tree, (p) => p.testID === 'skeleton-list').length > 0;
+const dotLabels = (tree: ReturnType<typeof renderCalendar>) =>
+  findAll(tree, (p) => typeof p.accessibilityLabel === 'string' && p.accessibilityLabel.endsWith(en.calendar.dayLogged.replace('{{date}}', '')));
+
+test('a read in flight shows the loading state, not a dotless month', () => {
+  mockLoggedDays.mockReturnValue(reading(new Set(), true));
+  const tree = renderCalendar();
+
+  expect(hasSkeleton(tree)).toBe(true);
+  expect(allText(tree)).not.toContain(en.calendar.jumpToToday);
+  expect(dotLabels(tree)).toHaveLength(0);
+});
+
+test('when the read lands, the loading state gives way to the month with its dots', () => {
+  mockLoggedDays.mockReturnValue(reading(new Set(), true));
+  const tree = renderCalendar();
+
+  expect(hasSkeleton(tree)).toBe(true);
+  mockLoggedDays.mockReturnValue(reading(new Set([TODAY]), false));
+  act(() => {
+    tree.update(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <FoodCalendarScreen />
+      </SafeAreaProvider>,
+    );
+  });
+  expect(hasSkeleton(tree)).toBe(false);
+  expect(allText(tree)).toContain(en.calendar.jumpToToday);
+  expect(dotLabels(tree).length).toBeGreaterThan(0);
+});
+
+test('a read again over days already held keeps the month and its dots', () => {
+  mockLoggedDays.mockReturnValue(reading(new Set([TODAY]), true));
+  const tree = renderCalendar();
+
+  expect(hasSkeleton(tree)).toBe(false);
+  expect(dotLabels(tree).length).toBeGreaterThan(0);
 });
