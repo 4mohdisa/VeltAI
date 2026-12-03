@@ -39,13 +39,13 @@ beforeEach(() => {
   (useFoodSearch as jest.Mock).mockReturnValue({ results: [], recents: [FIXTURE_FOOD], isLoading: false, error: null, refetch: jest.fn() });
 });
 
-test('adding an ingredient, naming the recipe and pressing Save Recipe calls api.recipes.create with the built payload', async () => {
+/** Opens the screen, adds 150 g of the fixture food and names the recipe. */
+function renderFilled() {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <NewRecipeScreen />
     </SafeAreaProvider>,
   );
-
   act(() => {
     (buttonWithTitle(tree, 'Add ingredient')!.props.onPress as () => void)();
   });
@@ -64,9 +64,17 @@ test('adding an ingredient, naming the recipe and pressing Save Recipe calls api
     const name = findAll(tree, (p) => p.label === 'Name')[0];
     (name.props.onChangeText as (v: string) => void)('My Curry');
   });
+  return tree;
+}
+
+const pressSave = (tree: ReturnType<typeof renderFilled>) =>
+  (buttonWithTitle(tree, 'Save Recipe')!.props.onPress as () => void)();
+
+test('adding an ingredient, naming the recipe and pressing Save Recipe calls api.recipes.create with the built payload', async () => {
+  const tree = renderFilled();
 
   await act(async () => {
-    (buttonWithTitle(tree, 'Save Recipe')!.props.onPress as () => void)();
+    pressSave(tree);
     await new Promise((r) => setImmediate(r));
   });
 
@@ -77,4 +85,23 @@ test('adding an ingredient, naming the recipe and pressing Save Recipe calls api
       { food_name: 'Chicken breast', quantity_g: 150, calories: 248, protein: 46.5, carbs: 0, fat: 5.4, fibre: 0 },
     ],
   });
+});
+
+test('two quick presses of Save Recipe create one recipe, and after a failed save the next press saves again', async () => {
+  let refuse: (e: Error) => void = () => undefined;
+  mockCreateRecipe.mockReturnValueOnce(new Promise((_, reject) => (refuse = reject))).mockResolvedValue({ id: 'recipe-1' });
+  const tree = renderFilled();
+
+  await act(async () => {
+    pressSave(tree);
+    pressSave(tree);
+  });
+  expect(mockCreateRecipe).toHaveBeenCalledTimes(1);
+
+  await act(async () => refuse(new Error('503')));
+  await act(async () => {
+    pressSave(tree);
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(mockCreateRecipe).toHaveBeenCalledTimes(2);
 });

@@ -7,7 +7,7 @@
 // Ingredient fibre/protein/carbs/fat are the food's per-100g values scaled by grams. A
 // source without a macro (the dev catalog carries kcal only) adds nothing to that
 // macro. Totals reflect what the source data has.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { View } from 'react-native';
 import { router } from 'expo-router';
@@ -61,6 +61,8 @@ export default function NewRecipeScreen() {
   const [servingCount, setServingCount] = useState(1);
   const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
   const [saving, setSaving] = useState(false);
+  // Set in the same tap, so a second tap before the next render does not save again.
+  const sending = useRef(false);
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState<Stage | null>(null);
 
@@ -113,7 +115,8 @@ export default function NewRecipeScreen() {
   const canSave = name.trim().length > 0 && ingredients.length > 0;
 
   const save = useCallback(async () => {
-    if (!canSave) return;
+    if (!canSave || sending.current) return;
+    sending.current = true;
     setSaving(true);
     try {
       await api.recipes.create({ name: name.trim(), serving_count: servingCount, ingredients });
@@ -123,6 +126,7 @@ export default function NewRecipeScreen() {
     } catch (e) {
       devWarn('[recipe] create failed:', e);
       showToast({ message: t('newRecipe.saveFailed'), tone: 'error' });
+      sending.current = false;
       setSaving(false);
     }
   }, [canSave, name, servingCount, ingredients, t]);

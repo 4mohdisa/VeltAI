@@ -16614,3 +16614,7 @@
 - 2026-12-04 03:00 Folded the leftover label scan test re-run from 1189 into this round to avoid a separate closing round.
 - 2026-12-04 03:00 Jev ranked run first at 65%, the same as the loop choice, so no second look was needed.
 - 2026-12-04 03:00 The prompt has 5 numbered steps and one component, per the loop rule in the notes.
+- 2026-12-04 03:01 1192: label-scan followToday already in place since 1181. No code change. Queue item closed.
+- 2026-12-04 03:01 1192 was a closing check, so it does not count toward the 10 clean rounds. Count stays 0 of 10.
+- 2026-12-04 03:01 1193: chose the new-recipe double tap check. It is the open gap that matches the 1187 and 1189 bugs. The custom food test follows only if that check finds a gap.
+- 2026-12-04 03:01 Jev ranked the same next action (run). Chose the same task for the concrete reason above.
