@@ -1292,3 +1292,9 @@ No code changed for this decision.
 - The once-a-day limit holds back only the prompt the app shows unasked (the thumbs chip). A rating the user chooses to send from Help and feedback (`FeatureRatingForm`) still records that feature's 30-day wait through `recordPrompt`, but keeps the stored `lastPromptAt`, so the chip may still ask about another feature that day. Before, every Help screen rating held the chip back for 24 hours.
 - Unchanged: the chip still shows at most once a day, and a chip shown today still holds back a Help screen rating of another feature until the next day (`canRateFeature`).
 - Changed assertion: `feedbackRating.render.test.tsx` "a sent rating is recorded, so the next one is held back" expected `lastPromptAt: NOW` and another feature held back; it is now "a sent rating holds back that feature, not the day", expects `lastPromptAt` unchanged (`null`), another feature open and the rated feature held. Pinned by `feedbackRatingChipHold.render.test.tsx`.
+
+## "Set my own" starts from the recommendation on screen (Row 31, round 1135, 2026-12-04)
+
+- `customGoals` was seeded once, when the settings store was created, from the user store's default profile. Choosing "Set my own" therefore replaced the recommendation on screen (the server's goals row) with unrelated numbers, which became the targets used everywhere. "Reset to AI recommendation" used the local derivation, not the server row that AI mode shows.
+- `resetGoalsToAi` now uses `serverGoals`, falling back to the local derivation when there is no row, and the Goals screen calls it when the mode changes from AI to custom. Custom targets edited earlier in the same run are replaced when the user goes back to AI and then to custom again; custom mode is still local only (Phase 1 parked item, PHASE2_ROWS.md row 13), so nothing saved is lost.
+- No assertion changed. Pinned by `goalsSetOwnStartsFromRecommendation.render.test.tsx`.

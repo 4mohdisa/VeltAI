@@ -16393,3 +16393,7 @@
 - 2026-12-04 01:47 Chose the full checkpoint: the 1132 report ran only four suites, and it changed a shared settings screen.
 - 2026-12-04 01:47 Jev 'ask' (30%) not taken: questions are not allowed, and the run is the safe and useful action.
 - 2026-12-04 01:47 Toast fix parked: it touches the same shared screen, so the checkpoint comes first.
+- 2026-12-04 01:48 1135 picks the Goals screen bug read, as recommended by the last report, because its save and failure paths match the bug just fixed in notification settings.
+- 2026-12-04 01:48 1134 full checkpoint counted as clean round 1 of 10 for the Row 31 exit count: all gates matched the expected numbers and no bug was found.
+- 2026-12-04 01:48 Quiet-hours wrap and the double toast stay parked: they are usability and polish items, not core, and the soak is about bugs in the save paths first.
+- 2026-12-04 01:48 Jev advice (run 47%, risk 1.2) is advisory. Run is kept because it is a single screen read with one test, which is a small task.

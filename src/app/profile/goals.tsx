@@ -217,7 +217,11 @@ function Goals({ session }: { session: number }) {
         variant="inset"
         label={t('goals.mode')}
         value={goalMode}
-        onChange={(v) => setGoalMode(v as 'ai' | 'custom')}
+        onChange={(v) => {
+          // Your own targets start from the recommendation on screen, not a default profile's.
+          if (v === 'custom' && !isCustom) resetGoalsToAi();
+          setGoalMode(v as 'ai' | 'custom');
+        }}
         options={[
           { label: t('goals.useAi'), value: 'ai' },
           { label: t('goals.setOwn'), value: 'custom' },

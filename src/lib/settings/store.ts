@@ -71,6 +71,7 @@ type SettingsState = {
    *  known; re-read by hydrateNotificationSettings. Resolves whether the device then holds
    *  every change made. */
   setNotifications: (patch: Partial<NotificationSettings>) => Promise<boolean>;
+  /** Custom targets back to the recommendation AI mode shows: the server's goals row, else the local derivation. */
   resetGoalsToAi: () => void;
   setAnalyticsEnabled: (enabled: boolean) => void;
   /** Sign-out: back to defaults. */
@@ -115,7 +116,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     unsaved = withPatch(unsaved, patch, notifications);
     return saveNotificationSettings().then(() => Object.keys(unsaved).length === 0);
   },
-  resetGoalsToAi: () => set({ customGoals: aiGoals() }),
+  resetGoalsToAi: () => set((s) => ({ customGoals: s.serverGoals ?? aiGoals() })),
   setAnalyticsEnabled: (analyticsEnabled) => {
     set({ analyticsEnabled });
     // The privacy choice must survive restarts — persisted immediately,
