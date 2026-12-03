@@ -16498,3 +16498,8 @@
 - 2026-12-04 02:22 Did not pick the gram format from the latest report NEXT, because it is Blocked on Isa item 10.
 - 2026-12-04 02:22 Jev said ask 69 percent. Ignored, because the brief forbids asking and the queued read is a real open item.
 - 2026-12-04 02:22 Row 31 clean-round count stays at 0 of 10. Checkpoint at round 1164 as the loop script sets.
+- 2026-12-04 02:23 Chose the one allowed follow-up for the flagged Quick add report: run the type check and the Quick add Jest files, since the last report did not run them.
+- 2026-12-04 02:23 Barcode scan read moved to the next round, because the loop allows at most one follow-up on a flagged task and the closing check must not run two rounds in a row.
+- 2026-12-04 02:23 Counted round 1160 as one clean read (no bug found) toward the Row 31 exit rule. This round is a gate round and does not count.
+- 2026-12-04 02:23 Jev ask signal ignored: the brief forbids asking Isa, so the run action stands.
+- 2026-12-04 02:23 Prompt kept at 5 numbered steps to match the loop limit (Blocked on Isa item 11).
