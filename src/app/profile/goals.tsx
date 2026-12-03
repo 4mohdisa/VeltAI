@@ -14,6 +14,7 @@ import { Card } from '@/components/display/Card';
 import { Skeleton } from '@/components/display';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { Button } from '@/components/forms/Button';
+import { FieldShell } from '@/components/forms/FieldShell';
 import { SegmentedField } from '@/components/forms/SegmentedField';
 import { TextField } from '@/components/forms/TextField';
 import { Text } from '@/components/primitives/Text';
@@ -21,9 +22,11 @@ import { showToast } from '@/components/display/toastStore';
 import { HealthDisclaimer } from '@/components/display/HealthDisclaimer';
 import { color, layout, radius, space, surface, textStyle } from '@/lib/design/tokens';
 import { useLargeText } from '@/lib/design/dynamicType';
-import { useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
+import { CALORIE_TARGET_MAX, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
+import { calorieFloor } from '@/lib/onboarding/deriveTargets';
+import { formatNumber } from '@/lib/formatting';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { TRAINING_DAYS } from '@/components/onboarding/trainingDays';
@@ -119,20 +122,40 @@ function Goals({ session }: { session: number }) {
   // is parsed/committed only when editing ends — clearing a field no longer
   // snaps to '0', and the kJ round-trip can't rewrite digits under the caret.
   // Every field parses with wholeNumber, so empty, decimal or non-numeric text
-  // commits nothing and the field falls back to the stored value.
+  // commits nothing and the field falls back to the stored value. A commit that
+  // refuses a number returns the reason: the typed text stays, with the reason
+  // under it, until the next keystroke.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const draft = (key: string, storeValue: string, commit: (v: string) => void) => ({
+  const [refusals, setRefusals] = useState<Record<string, string>>({});
+  const draft = (key: string, storeValue: string, commit: (v: string) => string | void) => ({
     value: drafts[key] ?? storeValue,
-    onChangeText: (v: string) => setDrafts((d) => ({ ...d, [key]: v })),
+    onChangeText: (v: string) => {
+      setDrafts((d) => ({ ...d, [key]: v }));
+      setRefusals(({ [key]: _cleared, ...rest }) => rest);
+    },
     onEndEditing: (e: { nativeEvent: { text: string } }) => {
-      if (queueSession() === session) commit(e.nativeEvent.text);
-      setDrafts(({ [key]: _committed, ...rest }) => rest); // re-sync to the (clamped) store value
+      const refusal = queueSession() === session ? commit(e.nativeEvent.text) : undefined;
+      if (refusal) {
+        setRefusals((r) => ({ ...r, [key]: refusal }));
+        return;
+      }
+      setDrafts(({ [key]: _committed, ...rest }) => rest); // re-sync to the store value
     },
   });
 
+  // Calorie safety (1.4.1): a target outside the store's band is refused with the
+  // range, as on the onboarding Adjust sheet, never silently moved to the floor.
   const onCalories = (v: string) => {
     const typed = wholeNumber(v);
-    if (typed != null) setCustomGoals({ calories: Math.round(displayToKcal(typed, energyUnit)) });
+    if (typed == null) return;
+    const calories = Math.round(displayToKcal(typed, energyUnit));
+    if (clampCalories(calories, profile.sex) !== calories) {
+      return t('onboarding.targets.caloriesRange', {
+        min: formatNumber(calorieFloor(profile.sex)),
+        max: formatNumber(CALORIE_TARGET_MAX),
+      });
+    }
+    setCustomGoals({ calories });
   };
 
   const onFibre = (v: string) => {
@@ -217,7 +240,7 @@ function Goals({ session }: { session: number }) {
           {/* The design's calorie control: a borderless stat-large figure typed into
               in place, with the energy unit as a suffix. Lume-set mode renders it
               read-only in the secondary colour rather than as a disabled box. */}
-          <View style={{ gap: space.xs }}>
+          <FieldShell error={refusals.calories}>
             {/* The design pairs the section label with a right-aligned edit hint that
                 names why the figure is or isn't typeable. */}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
@@ -248,7 +271,7 @@ function Goals({ session }: { session: number }) {
                 {energyUnit}
               </Text>
             </View>
-          </View>
+          </FieldShell>
 
           <View style={{ height: layout.hairline, backgroundColor: surface.divider }} />
 

@@ -16201,3 +16201,7 @@
 - 2026-12-04 00:47 Bad calorie input saves nothing and is not clamped to the floor, matching the Goals calorie decision (1089).
 - 2026-12-04 00:47 Shared helper not created, since shared helpers need Isa's OK; screen-local helper as in round 1086.
 - 2026-12-04 00:47 Round 1090 result accepted: Goals fibre fixed, 97 tests pass. Clean streak stays at 0.
+- 2026-12-04 00:49 Jev put 81% on ask. The brief says never use action ask (Isa chose park and carry on), so I kept run.
+- 2026-12-04 00:49 Chose the Goals calorie floor fix over the two queued items: it is a concrete silent data bug that the last report flagged, and it sits next to the round 1091 onboarding fix.
+- 2026-12-04 00:49 The wholeNumber helper copies (measurements, goals, targets) stay as they are: a shared helper needs Isa's OK, which is already on Blocked.
+- 2026-12-04 00:49 Clean streak stays 0; this is a fix round, so it does not count toward the 10 clean rounds in row 31.
