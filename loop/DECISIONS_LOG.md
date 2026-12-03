@@ -16508,3 +16508,7 @@
 - 2026-12-04 02:24 1162: follow queue to barcode-scan.tsx bug read (chosen over the report's NEXT suggestion, because the Quick add follow-up is used up).
 - 2026-12-04 02:24 Jev ask signal ignored: the brief forbids action ask.
 - 2026-12-04 02:24 Prompt kept to 5 numbered steps (loop limit).
+- 2026-12-04 02:25 1163: loop note requires a checkpoint round, so full tsc and full Jest run with no file changes. Reason: tests were added after round 1149 and have not been re-run in full.
+- 2026-12-04 02:25 1162: the Quick add slot-link test (?slot=Dinner and ?slot=Brunch) is parked as a new test, per the earlier decision. Not a bug.
+- 2026-12-04 02:25 1162: barcode scan 'Try again' after a failed lookup only clears the error. Left as a behaviour choice for Isa, not a bug.
+- 2026-12-04 02:25 Clean round count: 1160 and 1162 both found no bug, so the Row 31 exit count is 2 of 10. Checkpoint rounds do not count.
