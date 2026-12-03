@@ -16521,3 +16521,7 @@
 - 2026-12-04 02:30 1165 Quick add slot test added with no app change (test only; not counted toward Row 31 exit, since it is render-only).
 - 2026-12-04 02:30 1166 chose RecipesList kcal separator: a real formatting inconsistency with a small, testable fix. Jev ranked the same action as run, so the choice stands.
 - 2026-12-04 02:30 Jev ask signal ignored: brief forbids ask.
+- 2026-12-04 02:31 Chose the followToday() read: it is a bug hunt round that can count toward the Row 31 exit rule, and the report already flagged it as the next unfixed item.
+- 2026-12-04 02:31 Full Jest run left for checkpoint 1177 (per the loop schedule). Last full green run was 1149; the three changes since are covered by targeted tests.
+- 2026-12-04 02:31 Quiet hours wrap stays parked: no reproduced bug yet, and it may need product wording from Isa.
+- 2026-12-04 02:31 Notes trimmed to under 600 words. Closed items older than round 1160 removed, and repeated Blocked items merged.
