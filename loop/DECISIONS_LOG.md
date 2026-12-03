@@ -16221,3 +16221,13 @@
 - 2026-12-04 00:54 Goals decimal and junk message left queued: it needs Isa's OK on the stance (already in Blocked on Isa), so it is not started.
 - 2026-12-04 00:54 Gym picker left for later: it is a missing error state, lower risk than a wrong stored value.
 - 2026-12-04 00:54 Jev signals not followed: the queued bug is concrete and small, and the 15% stop reading does not apply because no owner step blocks it.
+- 2026-12-04 00:55 Round 1096: one follow-up round for the flagged onboarding ft/in task, per Isa's rule. Feet get the same wholeNumber check the last report named as the leftover.
+- 2026-12-04 00:55 Chose the feet fix over the gym picker because it is a real wrong value stored, and it is a small change.
+- 2026-12-04 00:55 Jev not followed: it is a low-risk, small task and the concrete leftover is already named in the report.
+- 2026-12-04 00:55 Blank feet behaviour kept as is, since it is a valid entry, matching the blank inches decision.
+- 2026-12-04 00:55 Rewrote the rejected prompt so it states the loop/phase4-only rule, bans branch switches, pushes and history-changing git, and keeps the locale rules.
+- 2026-12-04 00:55 Chose the feet whole-number fix: it is the one allowed follow-up for the onboarding height task (1095), per Isa's speed rule. If flagged again, the leftover is parked.
+- 2026-12-04 00:55 Blank feet keep current behaviour, because the 5 ft entry is valid and the report is asked to confirm it in code.
+- 2026-12-04 00:56 Kept the checkpoint over Jev's feet pick: the loop note says this round is a checkpoint and asks for the full type check and full app suite, and Jev's signal did not account for that. Feet stays first in the queue for round 1099.
+- 2026-12-04 00:56 Treated the loop note's 'max 5 steps' rejection as superseded by Isa's override (26 Nov: up to 8 numbered steps). This prompt has 5 steps.
+- 2026-12-04 00:56 Checkpoint prompt changes no files, so the clean code rules are noted but nothing is written.
