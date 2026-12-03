@@ -25,22 +25,13 @@ import { showToast } from '@/components/display/toastStore';
 import { color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { formatCalories } from '@/lib/formatting';
 import { useSavedFoods, unsaveFood, logMeal, slotForNow } from '@/lib/data';
-import { SLOTS } from '@/lib/data/mappers';
+import { SLOTS, foodItemFromSaved } from '@/lib/data/mappers';
 import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
 import { overEntryLimit } from '@/lib/food/entryLimits';
 import { formatDecimal } from '@/lib/units';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
 
-const toEditable = (f: SavedFood): DetailItem => ({
-  id: f.id,
-  name: f.name,
-  quantityG: f.servingG,
-  calories: f.calories,
-  protein: f.protein,
-  carbs: f.carbs,
-  fat: f.fat,
-  ...(f.fibre != null && f.fibre > 0 ? { fibre: f.fibre } : {}),
-});
+const toEditable = (f: SavedFood): DetailItem => ({ id: f.id, ...foodItemFromSaved(f) });
 
 export default function SavedFoodsScreen() {
   const { t } = useTranslation();
@@ -64,19 +55,7 @@ export default function SavedFoodsScreen() {
       showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
       return;
     }
-    logMeal(
-      targetSlot ?? slotForNow(),
-      {
-        name: f.name,
-        quantityG: f.servingG,
-        calories: f.calories,
-        protein: f.protein,
-        carbs: f.carbs,
-        fat: f.fat,
-        ...(f.fibre != null && f.fibre > 0 ? { fibre: f.fibre } : {}),
-      },
-      'manual',
-    );
+    logMeal(targetSlot ?? slotForNow(), foodItemFromSaved(f), 'manual');
     showToast({ message: t('food.savedAdded', { name: f.name }), tone: 'success' });
   };
 

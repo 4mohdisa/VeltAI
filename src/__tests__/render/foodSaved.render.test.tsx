@@ -6,6 +6,8 @@ import { Alert } from 'react-native';
 
 import SavedFoodsScreen from '@/app/food/saved';
 import { useSavedFoods } from '@/lib/data';
+import { foodItemFromSaved } from '@/lib/data/mappers';
+import { useDetailSubject } from '@/lib/food/detailSubject';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 const mockUnsaveFood = jest.fn();
@@ -132,4 +134,23 @@ test('deleting a saved food removes it from the saved list', () => {
   expect(mockUnsaveFood).toHaveBeenCalledWith('s1');
 
   alertSpy.mockRestore();
+});
+
+test('+ Add and the detail sheet get the same food item from one saved dish', () => {
+  const dish = { ...FIXTURE_FOOD, fibre: 6 };
+  (useSavedFoods as jest.Mock).mockReturnValue({ data: [dish], isLoading: false, error: null, refetch: jest.fn() });
+  const logMeal = jest.spyOn(jest.requireMock<typeof import('@/lib/data')>('@/lib/data'), 'logMeal').mockReturnValue('it-1');
+  const tree = renderScreen(<SavedFoodsScreen />);
+  const press = (label: string) =>
+    act(() => (findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0].props.onPress as () => void)());
+
+  press('Add Oats with whey');
+  press('Edit Oats with whey');
+
+  const logged = logMeal.mock.calls[0][1];
+  const subject = useDetailSubject.getState().subject;
+  expect(logged).toEqual({ name: 'Oats with whey', quantityG: 250, calories: 320, protein: 28, carbs: 40, fat: 8, fibre: 6 });
+  expect(logged).toEqual(foodItemFromSaved(dish));
+  expect(subject?.mode === 'saved' && subject.item).toEqual({ id: 's1', ...logged });
+  logMeal.mockRestore();
 });

@@ -13,7 +13,7 @@ import type {
   ScanConfirmInput,
   SubscriptionStatus,
 } from '@/lib/api';
-import type { StoredFoodItem, StoredMeal } from './foodStore';
+import type { NewFoodItem, StoredFoodItem, StoredMeal } from './foodStore';
 import type { StoredGymSession, Streak } from './gymStore';
 import type { EntryMethod, FoodResult, MealSlot, SavedFood } from '@/lib/mock/data';
 import type { BarcodeProduct, FoodPer100 } from '@/lib/food/barcode';
@@ -244,6 +244,17 @@ export const savedInputFromApp = (f: Omit<SavedFood, 'id'>): SavedFoodInput => (
   ...(f.fibre != null ? { fibre: f.fibre } : {}),
   serving_size: f.servingG,
   serving_unit: 'g',
+});
+
+/** One serving of a saved dish as a food item: what + Add logs and the detail sheet edits. */
+export const foodItemFromSaved = (f: SavedFood): NewFoodItem => ({
+  name: f.name,
+  quantityG: f.servingG,
+  calories: f.calories,
+  protein: f.protein,
+  carbs: f.carbs,
+  fat: f.fat,
+  ...(f.fibre != null && f.fibre > 0 ? { fibre: f.fibre } : {}),
 });
 
 // --- Gym ------------------------------------------------------------------------

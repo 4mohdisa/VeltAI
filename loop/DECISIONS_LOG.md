@@ -16478,3 +16478,11 @@
 - 2026-12-04 02:16 Jev advisory only; its ranking was not overridden.
 - 2026-12-04 02:16 1155: loop rejected the 1154 prompt for having 8 steps (script max 5). Brief allows 8, but the script wins, so the task is resubmitted in 5 steps with the same scope.
 - 2026-12-04 02:16 1154 task kept as chosen: known duplicate and real consistency bug, Jev rank 1 at 93%.
+- 2026-12-04 02:18 Round 1156: chose the saved.tsx duplicate mapper because the 1155 report flagged it and it is a concrete duplication under the Row 31 review rule. The NotificationSettingsList read stays next in the queue.
+- 2026-12-04 02:18 Jev ranked the next action as ask. Not followed: the brief forbids ask, and a small run is the safe choice at confidence 0.58.
+- 2026-12-04 02:18 Not stopping: Row 31 exit count is 0 of 10 and open owner steps are parked, so the loop continues.
+- 2026-12-04 02:18 Chose the saved.tsx mapper dedupe because the 1156 report flagged it and the queue lists it next.
+- 2026-12-04 02:18 Rewrote the prompt with the branch-only rule, no git commands and the named-files limit, which fixes the rejected 1156 loop note.
+- 2026-12-04 02:18 Did not pick the gram format rule from the 1156 NEXT, because Isa item 10 is still open and it is Blocked on Isa.
+- 2026-12-04 02:18 Did not follow Jev's ask verdict. Never ask Isa; park and carry on.
+- 2026-12-04 02:18 Row 31 clean-round count stays at 0 of 10: this is a cleanup round and no bug was found or fixed.
