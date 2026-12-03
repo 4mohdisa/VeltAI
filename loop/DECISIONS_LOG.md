@@ -16109,3 +16109,12 @@
 - 2026-12-04 00:16 Chose the render test audit (candidate 1) as the next Row 31 bug hunt round, as the last report recommended.
 - 2026-12-04 00:16 Kept action run, not stop: Row 31 still needs 6 more clean rounds and every remaining item needs Isa is parked, not blocking.
 - 2026-12-04 00:16 Jev suggested asking. Asking is not allowed, so the round runs with a small, reversible scope (max 3 test files).
+- 2026-12-04 00:17 Action run, not stop: the stop rule is not met (Row 31 at 4 of 10 clean rounds, and Maestro-dependent rows are still owner pending). Not ask: Isa said never ask.
+- 2026-12-04 00:17 Jev split stop, ask and run with low confidence. It does not strongly prefer one action, so I kept the test-only task that Isa's handover already named as next.
+- 2026-12-04 00:17 The flagged report (1067) made no file changes, so the 'type check or tests not run' flag is not a failure. Used the one allowed follow-up for it by running the type check and the two changed-area tests here.
+- 2026-12-04 00:17 Kept the keyed-body rule: the success path returns early on a session mismatch, the same as the failure path, so the fix stays small and local (no shared helper, which needs Isa's OK).
+- 2026-12-04 00:17 Prompt limit is now 8 numbered steps per Isa's 26 Nov override. This prompt uses 8.
+- 2026-12-04 00:17 Rejected prompt had 8 steps; the loop limit is 5 steps per prompt. Rewrote as a 3 step checkpoint.
+- 2026-12-04 00:17 Chose a read only checkpoint: the last report changed nothing and the last checkpoint was round 1063, so a fresh tsc and full Jest run is the safest next step.
+- 2026-12-04 00:17 Jev asks 55%, but Isa's rule says never ask. Ran the read only checkpoint instead, since it carries almost no risk.
+- 2026-12-04 00:17 Kept the new-template create-path test queued as the next real task, since the handover names it.
