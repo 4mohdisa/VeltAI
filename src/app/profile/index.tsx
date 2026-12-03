@@ -11,7 +11,7 @@
 // it onto the root stack unchanged. Same three parts as the scaffold: grey page,
 // blurred header strip, floating glass back button. Streak-only (no XP, no
 // ranks, no points).
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, Share, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -84,11 +84,14 @@ export default function ProfileScreen() {
     refetch: refetchGym,
   } = useGym();
   const [exporting, setExporting] = useState(false);
+  // `exporting` only updates on the next render, so a second tap in the same frame would export again.
+  const exportOpen = useRef(false);
 
   // GET /api/export → the iOS share sheet (save to Files, AirDrop, mail). Free
   // for every user: access to your own data is never plan-gated.
   const exportData = async () => {
-    if (exporting) return;
+    if (exportOpen.current) return;
+    exportOpen.current = true;
     setExporting(true);
     try {
       const data = await api.profile.export();
@@ -97,6 +100,7 @@ export default function ProfileScreen() {
     } catch {
       showToast({ message: t('settings.exportError'), tone: 'error' });
     } finally {
+      exportOpen.current = false;
       setExporting(false);
     }
   };

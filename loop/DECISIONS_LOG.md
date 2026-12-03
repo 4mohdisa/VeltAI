@@ -16067,3 +16067,8 @@
 - 2026-12-04 00:05 Re-issued the round 1057 prompt because the loop rejected it: it had 7 numbered steps (max 5) and did not say to work only on loop/phase4. The new prompt has 5 steps and names the branch.
 - 2026-12-04 00:05 Kept the support.tsx guard as the one screen task: it is the smallest open item and the loop asked for one screen per prompt.
 - 2026-12-04 00:05 Moved the support email config constant to a later round, so this prompt stays at one change.
+- 2026-12-04 00:07 Chose the export double tap guard because the queue lists it next after the clean support.tsx round 1058.
+- 2026-12-04 00:07 Support round 1058 reported clean (tsc 0, 2 new tests and 9 existing tests pass, ESLint clean), so the Row 31 exit count moves to 3 of 10.
+- 2026-12-04 00:07 The support.tsx Prettier finding predates this round and is parked, not a reason to reopen the screen.
+- 2026-12-04 00:07 The export screen path is not named in the notes, so the prompt tells Claude Code to find it with grep rather than guess a path.
+- 2026-12-04 00:07 Kept to one screen and five steps. The brief's 8-step limit is allowed, but a smaller round is safer after two rejected rounds.
