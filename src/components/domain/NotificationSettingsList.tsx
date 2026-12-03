@@ -3,7 +3,7 @@
 // promotional is its own opt in and starts off. A saved change reschedules the
 // device's reminders when notification permission is already granted. Quiet
 // hours open a sheet with a start and an end, each saved as it changes.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -46,13 +46,24 @@ export function NotificationSettingsList() {
     void hydrateNotificationSettings();
   }, []);
 
+  // The settings before the first change still being saved, and how many are. A refused
+  // change puts these back, not the screen at its own tap, which may hold another change
+  // still being saved.
+  const beforeSaving = useRef<NotificationSettings | null>(null);
+  const saving = useRef(0);
+
   // The daily schedule reschedules only when permission is already granted and never prompts.
   // A change the device does not store is undone and told, in the session it was made in.
-  const save = (patch: Partial<NotificationSettings>, undo: Partial<NotificationSettings>) => {
+  const save = (patch: Partial<NotificationSettings>) => {
     const session = queueSession();
+    beforeSaving.current ??= settings;
+    saving.current += 1;
     void setNotifications(patch).then((isStored) => {
-      if (isStored || queueSession() !== session) return;
-      void setNotifications(undo);
+      const before = beforeSaving.current;
+      saving.current -= 1;
+      if (saving.current === 0) beforeSaving.current = null;
+      if (isStored || queueSession() !== session || !before) return;
+      void setNotifications(before);
       void rescheduleToday();
       showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
     });
@@ -61,13 +72,13 @@ export function NotificationSettingsList() {
   };
   const patchFor = (category: NotificationCategory, on: boolean): Partial<NotificationSettings> =>
     category === 'promotional' ? { promotionalOptIn: on } : { enabled: { ...settings.enabled, [category]: on } };
-  const toggle = (category: NotificationCategory, on: boolean) => save(patchFor(category, on), patchFor(category, !on));
+  const toggle = (category: NotificationCategory, on: boolean) => save(patchFor(category, on));
   const setQuiet = (edge: keyof QuietHours, min: LocalMinutes) => {
     if (!editing) return;
     const next = { ...editing, [edge]: min };
     const isValid = next.start !== next.end;
     setDraft(isValid ? {} : { ...draft, [edge]: min });
-    if (isValid) save({ quietHours: next }, { quietHours: quiet });
+    if (isValid) save({ quietHours: next });
   };
   const quietStepper = (edge: keyof QuietHours, hours: QuietHours) => (
     <Stepper

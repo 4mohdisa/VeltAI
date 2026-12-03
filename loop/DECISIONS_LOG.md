@@ -16382,3 +16382,7 @@
 - 2026-12-04 01:42 Accepted the 1130 fix (Help rating no longer sets the day-wide chip hold): intended by the throttle rules, recorded in DECISIONS.md, pinned by a render test.
 - 2026-12-04 01:42 Moved the 'chip blocks other-feature Help ratings for a day' case to Blocked on Isa as a product decision, since it is deliberately pinned by a test.
 - 2026-12-04 01:42 Jev ranked ask 45%, run 39%, stop 16%. Run chosen: a checkpoint is low risk and the exit rule needs it. Not asking Isa.
+- 2026-12-04 01:43 Chose a screen bug read over a full checkpoint: the last checkpoint (1131) was green, and the soak needs bug rounds to count toward the 10 clean rounds.
+- 2026-12-04 01:43 Skipped the recipe kcal formatting candidate because it waits on the shared units helper, which Isa has not approved.
+- 2026-12-04 01:43 Updated the expected checkpoint counts to 510 suites, 4610 tests and 10 snapshots, as the last report recommended, so future checkpoints flag real drops only.
+- 2026-12-04 01:43 Jev asks 51% and stops 32%, but it is advisory. Row 31 is not complete (0 of 10 clean rounds), no stop rule is met, and a bounded bug read is low risk. Running.
