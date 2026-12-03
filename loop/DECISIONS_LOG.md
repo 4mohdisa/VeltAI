@@ -16802,3 +16802,7 @@
 - 2026-12-04 04:02 Chose the calendar loading state because it is the next queued item and is a real read gap, not a closing check.
 - 2026-12-04 04:02 Double tap on the plus button and energy reads stay queued after the calendar item.
 - 2026-12-04 04:02 Round 1233 counts as a bug-hunt round. The 0 of 10 clean count stays unchanged until a round finds no bug.
+- 2026-12-04 04:04 Chose energy reads after sign out: it is the next item in the loop queue and round 1233 left it open.
+- 2026-12-04 04:04 Kept the prompt to 5 steps, the limit in the notes, though the brief now allows 8.
+- 2026-12-04 04:04 Recorded round 1233 as a bug (loading gap) and reset the clean round count to 0.
+- 2026-12-04 04:04 Compressed the notes to stay under 600 words. No open item was dropped.
