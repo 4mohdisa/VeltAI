@@ -16560,3 +16560,7 @@
 - 2026-12-04 02:41 1175: Jev ask signal ignored, because the brief forbids action ask.
 - 2026-12-04 02:43 1177: kept the checkpoint over Jev's ranking of cold meals (90%). Reason: the loop note makes this round a scheduled full checkpoint, and the 1175 Quick add change has not yet been through the full suite. Cold meals is the next round.
 - 2026-12-04 02:43 1177: Row 31 exit count stays at 0 of 10. The checkpoint is a gate round, so it does not count.
+- 2026-12-04 02:44 1178: chose cold meals anchor as the next fix, as the notes queue says. Jev's ranking was not in this round's input, so the notes queue decided.
+- 2026-12-04 02:44 1178: no full checkpoint this round. The next full checkpoint stays at round 1191.
+- 2026-12-04 02:44 1179: rejected prompt covered three components at once. Split it: this round fixes SavedMealsList.tsx only (one component). label-scan.tsx and RecipesList.tsx go next, one per round.
+- 2026-12-04 02:44 1179: candidate 1 chosen over the quiet hours read because the queue lists the cold anchor first and it can log food to the wrong day. Jev ranking not in input, so no override.

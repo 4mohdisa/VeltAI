@@ -25,7 +25,7 @@ import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { formatCalories } from '@/lib/formatting';
 import { overEntryLimit } from '@/lib/food/entryLimits';
 import { hydrateFoodLog, slotForNow } from '@/lib/data';
-import { selectedFoodDate } from '@/lib/data/foodStore';
+import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type SavedMeal } from '@/lib/api';
 import { devWarn } from '@/lib/env';
@@ -111,6 +111,8 @@ function SessionMeals({ session }: { session: number }) {
     }
     sending.current.add(meal.id);
     setLoggingIds((ids) => new Set(ids).add(meal.id));
+    // Opened by a link, no tab is under this screen to move the day on at midnight.
+    useFoodStore.getState().followToday();
     const day = selectedFoodDate();
     try {
       await storeInSession(api.savedMeals.log(meal.id, slotForNow(), day), () => {
