@@ -136,6 +136,8 @@ export default function FoodDetailScreen() {
 
   // The sheet stays open after "Save to my dishes", so it saves its food once.
   const savedToDishes = useRef(false);
+  // "Save changes" leaves the sheet, which stays mounted until navigation finishes.
+  const dishChangesSaved = useRef(false);
 
   const close = () => {
     clearDetail();
@@ -316,6 +318,8 @@ export default function FoodDetailScreen() {
         secondary={{
           label: t('food.saveChanges'),
           run: (draft) => {
+            if (dishChangesSaved.current) return;
+            dishChangesSaved.current = true;
             editSavedFood(item.id, {
               name: draft.name,
               servingG: draft.quantityG,

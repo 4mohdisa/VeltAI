@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1063, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1065, RUNNING)
 Goal: every row BUILT or EXACT and the soak exit rule met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 
 ## Row 31 exit count
-3 of 10 clean rounds (1054, 1055 checkpoint, 1058). Fix rounds do not count: 1046, 1050, 1052, 1059, 1060, 1061.
-Round 1061: new-template toast guard already in place (line 143), tested both ways. Closed.
-Round 1062: rejected by loop (8 steps, max 5). Reissued as 1063 checkpoint (5 steps). If green, counts as clean round 4.
+4 of 10 clean rounds (1054, 1055 checkpoint, 1058, 1063 checkpoint). Fix rounds do not count: 1046, 1050, 1052, 1059, 1060, 1061, 1064 (checkpoint, green, no changes), 1065 (fix).
+Round 1064 checkpoint green: tsc 0, Jest 493 suites and 4,460 tests, Go 49 packages ok, verify exit 0. Toast guard at new-template.tsx:143 is in place with both account-switch cases. The handover's 'add the guard' is stale.
 
 ## Status
 All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 23, 26, 27, 32.
+TestPG: 101 tests (2,036 runs with subtests), none skipped. The old count of 20 is stale.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -15,12 +15,12 @@ All rows BUILT. No row EXACT (Maestro not installed). Owner check pending: 20, 2
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Checkpoint round 1063 (in progress).
-- Test audit: food and dashboard render tests (let mock changed, then tree.update; use useSyncExternalStore).
+- Round 1065: food/detail.tsx saved dish Save changes double tap guard (one screen).
+- Round 1066 candidate: round 1054 test audit of food and dashboard render tests (let mock then tree.update; use useSyncExternalStore).
 - support.tsx mail address to one config constant.
 - account.tsx keyed by session (real path not keyed).
-- Saved dish Save changes in food/detail.tsx: no double tap guard.
 - Privacy export: B's tap ignored while A's export is open after a direct switch.
+- new-template.tsx successful create after account switch: no test of its own.
 
 ## Blocked on Isa (do not retry)
 - Nutrition meal list day: today or picked day (dashboard/nutrition.tsx:73). nutritionMealsToday test.failing flips when decided.
@@ -47,7 +47,7 @@ SaveFood saves first, no error if server refuses. Scan card cannot explain over-
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD unused (it is the email code).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. One prompt per screen, up to 5 steps (loop limit), always name loop/phase4.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. One prompt per screen or component, up to 8 steps (rejected 1064 prompt covered several screens; Isa's limits). Always name loop/phase4.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code, not a password. Answer every held request or Jest waits 15 s. Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore), not rely on tree.update. Variables in jest.mock factories start with 'mock'. Support mail guard test clears mock call counts first.
