@@ -16515,3 +16515,6 @@
 - 2026-12-04 02:26 1163 checkpoint green (tsc 0, Jest 520 suites and 4632 tests, all pass), so the next full checkpoint stays at round 1177.
 - 2026-12-04 02:26 Kept the queued NotificationSettingsList bug read as the next task. It is a read round with no file changes unless a real bug is found.
 - 2026-12-04 02:26 Did not run a simulator flow: row 23 and soak simulator work stay parked until the Maestro install.
+- 2026-12-04 02:29 1164: NotificationSettingsList two-write fix accepted as a real bug; the last save decides the undo, and a new render test pins it.
+- 2026-12-04 02:29 1165: add.tsx ?slot= encoding parked. It is harmless (no real bug), so the loop moves to the Quick add slot test.
+- 2026-12-04 02:29 1165: Quick add slot test chosen as the next soak step, as the last report recommends. Jev ranked the same work first; this is consistent with its ranking.
