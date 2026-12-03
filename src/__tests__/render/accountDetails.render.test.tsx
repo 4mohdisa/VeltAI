@@ -77,7 +77,7 @@ async function switchToB() {
 test('a failed save says so, keeps the old name, and leaves the typed one to save again', async () => {
   update.mockRejectedValueOnce(new Error('Network request failed'));
   const tree = await renameTo('Alex');
-  expect(useToastStore.getState().current).toMatchObject({ message: en.preferences.food.saveFailed, tone: 'error' });
+  expect(useToastStore.getState().current).toMatchObject({ message: en.settings.accountDetails.nameNotSaved, tone: 'error' });
   expect(useUserStore.getState().profile.name).toBe('Sam');
   expect(buttonWithTitle(tree, en.common.save)!.props.disabled).toBe(false);
 

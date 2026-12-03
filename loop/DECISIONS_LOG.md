@@ -16582,3 +16582,7 @@
 - 2026-12-04 02:51 1183: accepted Claude Code's key name notifications.saveFailed instead of settings.notifications.saveFailed, because settings.notifications is already the section title string and cannot also be a parent key. Added to ENGLISH_ONLY. No need to wait for Isa.
 - 2026-12-04 02:51 1184: chose the saveFailed reuse audit as the next task, since it is a small, safe fix that follows the 1183 finding, and the full checkpoint stays at 1191 as planned.
 - 2026-12-04 02:51 Jev's ask signal ignored: the brief forbids action ask.
+- 2026-12-04 02:52 Chose the account display name key because it is the last use of the food save message outside the Food screens (1184 report).
+- 2026-12-04 02:52 Kept the full checkpoint for round 1191 as set in the notes, not earlier.
+- 2026-12-04 02:52 Jev ask signal ignored again: the brief forbids ask, and Jev's stop and run split is low confidence (0.30).
+- 2026-12-04 02:52 Treated the flagged 1184 report as complete for this round: its step 2 audit is done and the privacy fix passed its tests.

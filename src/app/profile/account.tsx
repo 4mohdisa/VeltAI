@@ -63,7 +63,7 @@ export default function AccountScreen() {
         showToast({ message: t('settings.accountDetails.nameUpdated'), tone: 'success' });
       });
     } catch {
-      showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
+      showToast({ message: t('settings.accountDetails.nameNotSaved'), tone: 'error' });
     } finally {
       // The next session's own save may be running by now.
       if (queueSession() === sentIn) setSaving(false);

@@ -208,6 +208,8 @@ const ENGLISH_ONLY = new Set([
   'notifications.saveFailed',
   // The AI consent withdrawal the device did not save (src/app/profile/privacy.tsx).
   'settings.privacyDetails.aiTurnOffNotSaved',
+  // The display name save error (src/app/profile/account.tsx).
+  'settings.accountDetails.nameNotSaved',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();

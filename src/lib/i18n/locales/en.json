@@ -63,6 +63,7 @@
       "email": "Email",
       "deleteAccount": "Delete Account",
       "nameUpdated": "Name updated.",
+      "nameNotSaved": "Couldn't save your name. Try again.",
       "savedOffline": "Saved on this device — could not reach the server."
     },
     "deleteAccountDetails": {
