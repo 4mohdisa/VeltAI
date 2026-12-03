@@ -15984,3 +15984,10 @@
 - 2026-12-03 12:34 Jev signal (run 49%, ask 39%, stop 12%) agrees with run; ask is not used because the brief forbids it.
 - 2026-12-03 12:34 Candidate 2 parked until candidate 1 is done: it is cosmetic and a local-only effect.
 - 2026-12-03 12:34 Candidate 3 parked: performance nit, no bug.
+- 2026-12-03 12:36 Chose the log-session keying fix: it is the report's own NEXT, a one-wrapper change with a regression test, and it follows the pattern already used in new-template.tsx and schedule.tsx.
+- 2026-12-03 12:36 Row 31 exit count reset to 0 after the schedule.tsx day-choice leak (round 1040), since a real bug was found.
+- 2026-12-03 12:36 Parked the schedule.tsx in-flight toast leak as a Spotted item for a later round, to keep this round to one small change.
+- 2026-12-03 12:36 Run chosen over asking: the brief forbids ask. Jev run 83% agreed.
+- 2026-12-03 12:36 Chose the checkpoint because the last prompt was rejected for having 8 steps and this round needs a clean full gate before the next bug fix.
+- 2026-12-03 12:36 Kept the prompt to 5 numbered steps and changed no files, as the loop note asked.
+- 2026-12-03 12:36 Queued the log-session.tsx queueSession fix for round 1043, because it is the next single task named in the last report.
