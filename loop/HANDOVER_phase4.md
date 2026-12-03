@@ -1,33 +1,43 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1104 to 1121
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1122 to 1142
 
 STATUS
-Row 31 is still in soak. No PHASE4_ROWS.md row was newly built this session, and nothing is in progress. Last full gate (round 1121), all green: tsc 0 errors; Jest 508 of 508 suites, 4604 of 4604 tests, 10 snapshots; Go -race 49 packages ok; TestPG 101 run, 0 skipped. The only Go skips are the two paid live AI tests.
+Row 31 is still in soak. No PHASE4_ROWS.md row was newly built, and nothing is in progress. Last full gate (round 1142), all green: tsc 0 errors; Jest 514 of 514 suites, 4618 of 4618 tests, 10 snapshots; Go -race 49 packages ok; TestPG 101 run, 0 skipped. The only Go skips are TestLiveGeminiPhotoScan and TestLiveAnthropicInsights.
 
 FIXES THIS SESSION (each has a test that fails without it)
-- src/components/gym/PlannedValuesForm.tsx: cardio minutes take whole ASCII digits only. Test: plannedValuesForm.render.test.tsx.
-- src/components/gym/ParameterForm.tsx: toParams sends only a plain decimal inside the field's min and max, because a 400 lost the queued workout. Test: parameterForm.params.render.test.tsx.
-- src/components/gym/ExercisePicker.tsx and src/lib/data/gymSchedule.ts: a failed library load now offers Retry (useExercises returns refetch). Test: exercisePicker.failed.render.test.tsx.
-- src/app/gym/session.tsx: Finish is blocked when a required cardio field is missing. New en key gymSession.durationRequired, added to the English-only list in localeParity.test.ts. Test: gymSessionDurationRequired.render.test.tsx.
-- src/app/profile/support.tsx: feedback text is no longer cleared when Mail opens; stale "FAQ link" comment removed; house formatting restored. Test: supportMailDoubleTap.render.test.tsx.
-- __mocks__/react-native-reanimated.js: adds useReducedMotion returning false.
-- New streak property tests: src/__tests__/streakProperties.test.ts (Adelaide) and streakProperties.newYork.test.ts, sharing src/__tests__/helpers/streakDstProperties.ts.
+- src/components/food/SavedMealsList.tsx: each Log now button has its own label. New key savedMeals.logName, en only. Test: savedMealsList.render.test.tsx.
+- src/components/food/RecipesList.tsx: servings are formatted for the app language (1,5 in fr). units.ts group was exported, then renamed formatDecimal. Test: recipesListServings.render.test.tsx.
+- src/components/feedback/FeatureRatingForm.tsx: a Help screen rating keeps lastPromptAt, so it no longer holds the chip back for 24 hours. Test: feedbackRatingChipHold.render.test.tsx.
+- src/components/domain/NotificationSettingsList.tsx: when saves are refused, the screen goes back to the settings from before the first pending save. Test: notifications.twoRefusedWrites.render.test.tsx.
+- src/lib/settings/store.ts and src/app/profile/goals.tsx: "Set my own" and "Reset to AI recommendation" start from serverGoals. Test: goalsSetOwnStartsFromRecommendation.render.test.tsx.
+- src/lib/food/detailSubject.ts, src/app/food/saved.tsx and detail.tsx: a saved dish opened for a chosen meal logs into that meal. Test: savedDishLogsIntoChosenMeal.render.test.tsx.
+- src/app/food/detail.tsx: valuesWithinLimit() runs the size check for the main and both secondary saves. Test: oversizedSecondarySaves.render.test.tsx.
 
-DECISIONS
-- Refused input saves nothing rather than being clamped or rounded, matching the Goals rule.
-- New strings go in en only. Changed assertions are recorded in DECISIONS.md, including the exercise picker Retry entry.
-- A mailto link never reports whether the email was sent, so support feedback is never cleared.
+DECISIONS (recorded in DECISIONS.md; Isa should confirm)
+- The daily limit applies only to prompts the app shows unasked. A rating the user chooses to give is not the day's prompt. One assertion in feedbackRating.render.test.tsx changed.
+- Custom goals start from the recommendation shown. In-session custom edits are replaced on AI then custom; custom mode is local only anyway.
 
 WAITING ON ISA
-- Project Prettier config (logged in OWNER_CHECKS_phase4.md). Without one, prettier --check fails on 66 src/app files and is not a gate.
-- es and fr text for gymSession.durationRequired and the 29 feedback strings.
-- Row 14a parked items: the "Ask me" switch and "don't ask again".
-- Earlier items carried over: phase14Regression line 154, a shared wholeNumber helper, and the kcal-only Goals range message.
+- es and fr text for the English-only keys.
+- The Prettier config.
+- The Row 14a "Ask me" switch and "don't ask again".
+- Whether a chip shown today should block a Help screen rating (canRateFeature).
+- The shared units helper and the shared list hook.
+- The ParameterForm.tsx cardio whole-number fields.
+- The kcal-only Goals range message.
+
+NOT FIXED
+- Custom goals are never saved; "Saved as you type" is untrue (Phase 1 parked item).
+- RecipesList.tsx line 160: kcal has no thousands separator.
+- The quiet-hours steppers do not wrap past midnight.
+- Two refused notification saves show two toasts.
 
 GOTCHAS
-- Jest runs one time zone per file (set in the docblock); changing TZ mid-test has no effect.
-- Many render tests still use a now-unneeded Skeleton stand-in.
-- Do not run prettier --write: it applies defaults that clash with the house style.
-- Read the branch from .git/HEAD; never run git. Node 22 is at ~/.nvm/versions/node/v22.23.5/bin. Jest: --ci only, wrapped in perl alarm. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
+- Read the branch from .git/HEAD; never run git.
+- Node 22 is at ~/.nvm/versions/node/v22.23.5/bin.
+- Jest: --ci only, inside a perl alarm, never -u.
+- In zsh, a $files list needs ${=files} or Jest silently runs nothing.
+- Prove each fix by restoring the old lines briefly and running its test.
+- Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable.
 
 NEXT
-Make the cardio fields with step 1 (duration, cadence, steps per minute, split) accept whole numbers only in ParameterForm.tsx. Also not fixed: a Help screen rating counts as that day's prompt and holds the chip back for 24 hours.
+A one-screen bug read of Quick add, the screen the Add menu opens with ?slot=.
