@@ -83,3 +83,16 @@ test('opened from "no matches" with a meal, saving also logs the food to that me
   );
   expect(router.back).toHaveBeenCalled();
 });
+
+// Row 31, hunt round 1032: the sheet is still mounted until navigation finishes.
+test('two taps on Save food before the sheet closes save and log the food once', () => {
+  jest
+    .spyOn(jest.requireMock<typeof import('expo-router')>('expo-router'), 'useLocalSearchParams')
+    .mockReturnValue({ slot: 'Dinner' });
+  const tree = renderScreen(<CustomFoodScreen />);
+  saveRiceBowl(tree);
+  act(() => (buttonWithTitle(tree, 'Save food')!.props.onPress as () => void)());
+
+  expect(mockSaveFood).toHaveBeenCalledTimes(1);
+  expect(mockLogMeal).toHaveBeenCalledTimes(1);
+});

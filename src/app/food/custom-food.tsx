@@ -3,7 +3,7 @@
 // user's custom food list for reuse. Opened from the Food tab's "no matches" with
 // a meal (?slot), Save also logs 100 g of it to that meal.
 import { Button } from '@/components/forms/Button';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -36,6 +36,10 @@ export default function CustomFoodScreen() {
   const calorieError = macros.calories.trim() !== '' && !(calorieNum > 0) ? t('customFood.calorieError') : undefined;
   const canSave = name.trim().length > 0 && calorieNum > 0;
 
+  // The sheet stays mounted until navigation finishes, so a second tap in that time would
+  // save the food, and log it, again.
+  const saved = useRef(false);
+
   const close = () => {
     if (router.canGoBack()) router.back();
   };
@@ -57,6 +61,8 @@ export default function CustomFoodScreen() {
       showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
       return;
     }
+    if (saved.current) return;
+    saved.current = true;
     saveFood({ ...food, servingG: 100 });
     if (slot) {
       const meal = slotFromParam(slot);

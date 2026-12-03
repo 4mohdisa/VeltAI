@@ -15940,3 +15940,8 @@
 - 2026-12-03 12:14 Rewrote the prompt to state the loop/phase4 branch rule first, with the .git/HEAD check and no git commands, after the last prompt was rejected for leaving it out.
 - 2026-12-03 12:14 Secrets scan rule fix is a candidate for a later round; the TOKEN rename stays as it is for now.
 - 2026-12-03 12:14 Round 1031 counts toward the exit rule only if it finds no new bug and every gate stays green.
+- 2026-12-03 12:17 Did not use ask: the brief says never ask, so Jev's 88% ask signal is overruled.
+- 2026-12-03 12:17 Jev's ask signal is set aside because the typed-number question is a product decision Isa already has on Blocked on Isa. Parked and carried on, as the brief says.
+- 2026-12-03 12:17 Chose a code read on food logging screens over property tests: property tests were used in round 1031, and the bug hunt cycles methods.
+- 2026-12-03 12:17 Exit count restarts: round 1031 found a bug, so rounds 1032 to 1041 must be clean.
+- 2026-12-03 12:17 Unicode digit NaN and MAX_VALUE overflow are parked as Blocked on Isa (typed-number decision), not fixed in the shared units or parser code.
