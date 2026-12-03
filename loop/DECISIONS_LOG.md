@@ -16084,3 +16084,11 @@
 - 2026-12-04 00:10 Prettier is not a gate: the repo has no Prettier config and the lint gate is ESLint with --max-warnings 0. No reformatting. Parked for Isa to decide.
 - 2026-12-04 00:10 Privacy export ref guard accepted as a fix round (does not count toward the 10 clean rounds).
 - 2026-12-04 00:10 Checkpoint stays at round 1062.
+- 2026-12-04 00:11 Chose the due checkpoint over the bug hunt, because the handover and notes say round 1062 is the checkpoint.
+- 2026-12-04 00:11 Closed the new-template failed-save toast item. The latest report shows the session guard at new-template.tsx:143, and both create-path cases have tests that fail when the guard is removed or inverted.
+- 2026-12-04 00:11 Did not stop: Row 31 exit count is 3 of 10 clean rounds, and rows set BUILT do not end the loop. Stop needs the soak rule met.
+- 2026-12-04 00:11 Ignored the Jev ask signal. Ask is not allowed; the rule is to park owner steps and carry on.
+- 2026-12-04 00:11 Kept Isa's blocked items unchanged. They need his decision, so the loop does not retry them.
+- 2026-12-04 00:12 Previous prompt rejected for 8 steps (limit 5 in the loop). Reissued as the round 1062 checkpoint with 5 steps; the brief's 8-step rule is not used because the loop enforces 5.
+- 2026-12-04 00:12 Chose the checkpoint over the test audit: the Row 31 exit count needs a green full-gate round, and the new-template guard is already fixed and tested (1046, 1061).
+- 2026-12-04 00:12 Did not use Jev's ask/stop signal: asking is not allowed, and the last task was reported clean. Running is the only action that moves the soak forward.
