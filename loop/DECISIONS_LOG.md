@@ -16280,3 +16280,7 @@
 - 2026-12-04 01:10 Required Duration guard (block Finish with a message) is queued next as a manager decision, since the brief says to decide and not wait for Isa; the new string goes in en only.
 - 2026-12-04 01:10 Jev advised ask at 56%; not used, because the brief forbids ask and the next step is a safe small task.
 - 2026-12-04 01:10 Only the changed and new test files run this round; the full suite waits for a checkpoint.
+- 2026-12-04 01:12 Round 1110 is a checkpoint, as the loop note asks: full tsc and full Jest, no file changes. Reason: round 1109 only touched one picker, and the full suite has not run since rounds 1105, 1106 and 1108.
+- 2026-12-04 01:12 Gym exercise picker (round 1109) closed: Retry added, render test covers loading, error and data. Reason: the report shows 13 of 13 targeted tests passing.
+- 2026-12-04 01:12 Prompt names loop/phase4 first and reminds Claude Code of the branch rule. Reason: round 1108 was rejected for missing that line.
+- 2026-12-04 01:12 Row 31 clean streak is not counted for 1110 until the checkpoint result is in. Reason: the clean count depends on the full run.
