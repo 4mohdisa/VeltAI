@@ -80,9 +80,11 @@ function group(value: number, fractionDigits = 0): string {
   });
 }
 
+// A value whose scaling overflows is far past 2^53, where a double has no fraction left to round.
 const round = (v: number, dp = 0) => {
   const f = 10 ** dp;
-  return Math.round(v * f) / f;
+  const scaled = v * f;
+  return Number.isFinite(scaled) ? Math.round(scaled) / f : v;
 };
 
 // ---------------------------------------------------------------------------

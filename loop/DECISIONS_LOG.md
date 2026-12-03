@@ -15932,3 +15932,11 @@
 - 2026-12-03 12:03 Chose run over stop: the Row 31 exit count is unresolved (handover says 10th clean round needs Isa to accept round 1020; notes say the rule was met at 1021), and one verify round is cheap and settles it. Concrete reason Jev cannot see: the open conflict and two tests added after the 1021 gate.
 - 2026-12-03 12:03 No live AI calls and no Maestro install in this round; both need Isa or the row 23 step.
 - 2026-12-03 12:03 Row 23 and row 32 stay as they are; no status changes from this round.
+- 2026-12-03 12:14 Row 31 exit count restarted at round 1031: round 1030 began with a red lint gate and a secrets scan false positive, so it does not count as clean. Rounds 1031 to 1040 must each find no new bug with every gate green. Reversible if Isa rules otherwise.
+- 2026-12-03 12:14 Did not stop: the exit rule is not met yet, and Jev's 39% stop signal rests on the unresolved count, which this decision settles.
+- 2026-12-03 12:14 Chose the bug hunt over the scanner rule: the scanner fix touches a shared check, and the hunt method is due this round.
+- 2026-12-03 12:14 Chose the property based tests method for round 1031: the gates just went green and the row 31 exit count needs a clean round, and the brief cycles the bug hunt methods.
+- 2026-12-03 12:14 Did not use action ask (Jev suggested ask 52%): the brief forbids questions and nothing blocks this round.
+- 2026-12-03 12:14 Rewrote the prompt to state the loop/phase4 branch rule first, with the .git/HEAD check and no git commands, after the last prompt was rejected for leaving it out.
+- 2026-12-03 12:14 Secrets scan rule fix is a candidate for a later round; the TOKEN rename stays as it is for now.
+- 2026-12-03 12:14 Round 1031 counts toward the exit rule only if it finds no new bug and every gate stays green.
