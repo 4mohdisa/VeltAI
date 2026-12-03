@@ -59,7 +59,8 @@ export default function QuickAddScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const add = async () => {
-    if (submitting) return;
+    // The −50 disc and a cleared figure both reach 0, which would log an empty row.
+    if (submitting || kcal <= 0) return;
     const name = 'Quick add';
     const item = { name, quantityG: 0, calories: kcal, protein: 0, carbs: 0, fat: 0 };
     // The presets and + have no ceiling; the server would refuse it, or offline it would show until then.
@@ -200,6 +201,7 @@ export default function QuickAddScreen() {
           <Button
             title={t('food.quickAddAction', { calories: formatCalories(kcal) })}
             onPress={() => void add()}
+            disabled={kcal <= 0}
             loading={submitting}
             style={{ paddingVertical: space.md }}
           />

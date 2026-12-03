@@ -50,6 +50,7 @@ async function addTyped(kcal: number) {
     (findAll(tree, (p) => typeof p.title === 'string' && p.title.startsWith('Add ') && typeof p.onPress === 'function')[0].props.onPress as () => void)();
     await new Promise((r) => setImmediate(r));
   });
+  return tree;
 }
 
 beforeEach(() => {
@@ -69,4 +70,11 @@ test('a figure exactly at the bound is sent as before', async () => {
     '/api/food/logs',
     expect.objectContaining({ food_name: 'Quick add', calories: 20000, source: 'quick_add' }),
   ]);
+});
+
+test('a figure of 0, from a cleared entry, sends nothing and disables the pill', async () => {
+  const tree = await addTyped(0);
+  expect(findAll(tree, (p) => p.title === 'Add 0 kcal' && typeof p.onPress === 'function')[0].props.disabled).toBe(true);
+  expect(mockRunOrQueue).not.toHaveBeenCalled();
+  expect(mockShowToast).not.toHaveBeenCalled();
 });

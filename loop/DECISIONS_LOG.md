@@ -16435,3 +16435,6 @@
 - 2026-12-04 01:59 Chose the full checkpoint (round 1142) as the notes queue says, since the last full gate ran at round 1136.
 - 2026-12-04 01:59 Checkpoint rounds are gate rounds and do not count toward the Row 31 clean round count unless they find no bug and nothing else is wrong.
 - 2026-12-04 01:59 Kept the Blocked on Isa list unchanged. Nothing new was approved or closed this round.
+- 2026-12-04 02:00 Chose Quick add read (Jev 62% run). It is the next screen on the handover list and takes ?slot= like the My dishes bug fixed in 1140.
+- 2026-12-04 02:00 Row 31 exit count stays 0 of 10. Round 1143 counts only if it finds no bug and the gates stay green.
+- 2026-12-04 02:00 No full suite this round. The 1142 checkpoint was green, so only tsc and changed tests run.

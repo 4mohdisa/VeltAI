@@ -1298,3 +1298,7 @@ No code changed for this decision.
 - `customGoals` was seeded once, when the settings store was created, from the user store's default profile. Choosing "Set my own" therefore replaced the recommendation on screen (the server's goals row) with unrelated numbers, which became the targets used everywhere. "Reset to AI recommendation" used the local derivation, not the server row that AI mode shows.
 - `resetGoalsToAi` now uses `serverGoals`, falling back to the local derivation when there is no row, and the Goals screen calls it when the mode changes from AI to custom. Custom targets edited earlier in the same run are replaced when the user goes back to AI and then to custom again; custom mode is still local only (Phase 1 parked item, PHASE2_ROWS.md row 13), so nothing saved is lost.
 - No assertion changed. Pinned by `goalsSetOwnStartsFromRecommendation.render.test.tsx`.
+
+## Quick add does not log 0 kcal (Row 31, round 1143, 2026-12-04)
+
+- The −50 disc and a cleared typed figure both reach 0, and "Add 0 kcal" then saved an empty "Quick add" row (the server takes 0). The pill is now disabled at 0 and `add()` returns early, because a 0 kcal row logs nothing and only clutters the day. Pinned by `quickAdd.limits.render.test.tsx`.
