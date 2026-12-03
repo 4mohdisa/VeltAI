@@ -30,7 +30,7 @@ import { logMeal } from '@/lib/data';
 import { scanChainsSettled } from '@/lib/data/scan';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { useToastStore } from '@/components/display/toastStore';
-import { act, findAll, renderScreen } from './helpers';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 // Mocks only the four call sites under test. `...jest.requireActual(...).api`
 // is one safe level of chaining off a fresh requireActual call (the module
@@ -183,6 +183,33 @@ test('capturing two angles and using both calls api.scan.pipelineMulti with both
     { image_base64: 'b64-side', mime_type: 'image/jpeg', angle: 'side' },
   ]);
   expect(useToastStore.getState().current).toMatchObject({ message: 'Scanning 2 angles…', tone: 'info' });
+});
+
+test('removing the top shot and retaking it sends the retake as the top angle, not a second side', async () => {
+  mockTakePicture
+    .mockResolvedValueOnce({ base64: 'b64-top' })
+    .mockResolvedValueOnce({ base64: 'b64-side' })
+    .mockResolvedValueOnce({ base64: 'b64-retake' });
+  mockPipelineMulti.mockResolvedValue({ log_id: 'log-multi', scan_session_id: 'sess-multi', status: 'analyzing' });
+
+  const tree = renderCapture();
+  press(tree, 'Capture photo');
+  await settle();
+  pressTitle(tree, 'Add a side angle');
+  await settle();
+  press(tree, 'Remove top shot');
+  expect(allText(tree)).toContain('Hold the camera directly above the plate');
+  pressTitle(tree, 'Add another angle');
+  await settle();
+  pressTitle(tree, 'Use 2 shots');
+  await act(async () => {
+    await scanChainsSettled();
+  });
+
+  expect(mockPipelineMulti).toHaveBeenCalledWith([
+    { image_base64: 'b64-side', mime_type: 'image/jpeg', angle: 'side' },
+    { image_base64: 'b64-retake', mime_type: 'image/jpeg', angle: 'top' },
+  ]);
 });
 
 test('a pipeline rejection from an exhausted scan quota shows the real paywall toast, without crashing', async () => {

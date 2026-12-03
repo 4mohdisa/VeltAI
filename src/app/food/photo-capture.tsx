@@ -51,7 +51,8 @@ export default function PhotoCaptureScreen() {
   // A second tap lands before `capturing` re-renders; Use clears it never, as the screen leaves.
   const sending = useRef(false);
 
-  const nextAngle: Angle = ANGLE_ORDER[Math.min(shots.length, 2)];
+  // The first angle not taken yet, so a removed shot is retaken as the angle it was.
+  const nextAngle: Angle = ANGLE_ORDER.find((angle) => !shots.some((s) => s.angle === angle)) ?? 'oblique';
   const done = shots.length >= 3;
 
   const finish = (finalShots: Shot[]) => {
@@ -219,7 +220,7 @@ export default function PhotoCaptureScreen() {
               {!done ? (
                 <View style={{ flex: 1 }}>
                   <Button
-                    title={shots.length === 1 ? t('photoCapture.addSide') : t('photoCapture.addAnother')}
+                    title={nextAngle === 'side' ? t('photoCapture.addSide') : t('photoCapture.addAnother')}
                     variant="secondary"
                     loading={capturing}
                     onPress={() => void capture()}

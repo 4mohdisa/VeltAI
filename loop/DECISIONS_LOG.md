@@ -16763,3 +16763,10 @@
 - 2026-12-04 03:50 Round 1226 picks the promotional opt-in property test: it is the last field in the same saved-settings reader fixed in 1222, 1223 and 1225, so the same bug class is most likely to show there.
 - 2026-12-04 03:50 Round 1225 fix accepted: a saved quiet hours window with start equal to end reads as the default 22:00 to 07:00 (same rule as 1222). Stored value unchanged; saved null still means off. Isa's item 11 stays open.
 - 2026-12-04 03:50 Round 1226 writes a new test file only if no existing promo test covers the reader; no duplicate pins.
+- 2026-12-04 03:51 Round 1227 picks candidate 1 (Food screen read), as queued in the loop queue. Custom goals are skipped because they are on Blocked on Isa (do not retry).
+- 2026-12-04 03:51 Round 1226 is counted as a clean round (property test, no bug). Clean rounds since last bug: 1 of 10.
+- 2026-12-04 03:51 Checkpoint stays at 1230 (full suites then).
+- 2026-12-04 03:51 Round 1227 runs the Food screen read (candidate 1), as the notes queued. The latest report pointed to custom goals never saved, but that item is on Blocked on Isa (do not retry), so it was not chosen.
+- 2026-12-04 03:51 Prompt cut to 5 numbered steps, because the loop rejected the last prompt for having 6.
+- 2026-12-04 03:51 Claude Code is told to read .git/HEAD only and never run git, as the Gotchas require.
+- 2026-12-04 03:51 Row 31 clean-round count is kept as 1 of 10 until round 1227 reports.
