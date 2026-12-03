@@ -42,13 +42,13 @@ const dayLabelStyle = (): TextStyle => ({ fontSize: 15, fontWeight: '600', lineH
 const sheetRowNameStyle = (): TextStyle => ({ fontSize: 15, fontWeight: '500', lineHeight: 20 * PixelRatio.getFontScale() });
 
 // A day's choice shows over the read schedule until the next read, and belongs to the
-// session it was made in: a new one starts afresh.
+// session it was made in: a new one starts afresh, and a save that fails after it says nothing.
 export default function ScheduleScreen() {
   const session = useSyncExternalStore(subscribe, queueSession);
-  return <Schedule key={session} />;
+  return <Schedule key={session} session={session} />;
 }
 
-function Schedule() {
+function Schedule({ session }: { session: number }) {
   const { t, i18n } = useTranslation();
   const { schedule, loading: sLoading, isError: sError, refetch } = useSchedule();
   const { templates, loading: tLoading } = useTemplates();
@@ -76,6 +76,7 @@ function Schedule() {
     try {
       await api.gym.setScheduleDay(day.day_of_week, templateId);
     } catch {
+      if (queueSession() !== session) return;
       // Roll back the optimistic row — nothing was persisted anywhere.
       setOverrides((o) => {
         const next = { ...o };

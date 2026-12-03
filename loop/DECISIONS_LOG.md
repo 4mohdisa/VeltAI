@@ -15999,3 +15999,6 @@
 - 2026-12-03 12:40 Kept the schedule.tsx session fix as the next round, since it is a separate bug and the brief gives one closing check at a time.
 - 2026-12-03 12:40 Row 31 exit count stays at 0 until rounds 1043 to 1052 are clean; this round counts only if the three suites pass with no new bug found.
 - 2026-12-03 12:40 No Isa question: the brief forbids ask, and the blocked items already wait on Isa.
+- 2026-12-03 12:42 Chose the schedule toast leak over the keyed-test audit: it is a concrete product bug already queued for this round. The audit moves to the round 1046 checkpoint.
+- 2026-12-03 12:42 Round 1044 counted as clean for row 31 (harness only, no screen bug). Exit rule still needs 10 clean rounds in a row.
+- 2026-12-03 12:42 Kept all Blocked on Isa items unchanged; none needed a decision this round.

@@ -6,6 +6,8 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ScheduleScreen from '@/app/gym/schedule';
+import { useToastStore } from '@/components/display/toastStore';
+import en from '@/lib/i18n/locales/en.json';
 import { setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, findAll, renderScreen } from './helpers';
 
@@ -19,6 +21,7 @@ const mockWorkoutOfA = {
   updated_at: '2026-11-01T00:00:00Z',
   exercises: [],
 };
+const mockSetScheduleDay = jest.fn(() => Promise.resolve({}));
 const mockRestingWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map(
   (day_name, day_of_week) => ({ day_of_week, day_name, is_rest_day: true, template_id: null, template: null }),
 );
@@ -27,7 +30,7 @@ jest.mock('@/lib/api', () => ({
     gym: {
       getSchedule: () => Promise.resolve(mockRestingWeek),
       getTemplates: () => Promise.resolve(mockIsA() ? [mockWorkoutOfA] : []),
-      setScheduleDay: () => Promise.resolve({}),
+      setScheduleDay: () => mockSetScheduleDay(),
     },
   },
 }));
@@ -47,7 +50,8 @@ const press = (tree: ReturnType<typeof renderScreen>, label: string) =>
     await new Promise((r) => setImmediate(r));
   });
 
-test("A's choice for a day goes when B signs in", async () => {
+/** A's week, with "Legs A" just chosen for Tuesday. */
+async function chosenByA() {
   await setQueueAccount('user-a');
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -57,9 +61,26 @@ test("A's choice for a day goes when B signs in", async () => {
   await settle();
   await press(tree, 'Tuesday, rest day');
   await press(tree, 'Legs A');
+  return tree;
+}
+
+test("A's choice for a day goes when B signs in", async () => {
+  const tree = await chosenByA();
   expect(allText(tree)).toContain('Legs A');
 
   await act(() => setQueueAccount('user-b'));
   await settle();
   expect(allText(tree)).not.toContain('Legs A');
+});
+
+test("A's save failing after B signs in shows B no error", async () => {
+  let fail: (e: Error) => void = () => undefined;
+  mockSetScheduleDay.mockReturnValueOnce(new Promise((_, reject) => (fail = reject)));
+  useToastStore.getState().dismiss();
+  await chosenByA();
+
+  await act(() => setQueueAccount('user-b'));
+  await act(async () => fail(new Error('Network request failed')));
+  await settle();
+  expect(useToastStore.getState().current?.message).not.toBe(en.gymSchedule.saveFailed);
 });
