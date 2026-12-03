@@ -26,10 +26,18 @@ jest.mock('@/components/display', () => ({
 }));
 jest.mock('@/components/display/toastStore', () => ({ showToast: jest.fn() }));
 
-let mockProfileName = '';
+// The real useUserProfile renders again when the profile lands; this tells the mock's readers the same.
+const mockProfile = { name: '', listeners: new Set<() => void>() };
+const mockSubscribeToProfile = (listener: () => void) => {
+  mockProfile.listeners.add(listener);
+  return () => mockProfile.listeners.delete(listener);
+};
 let mockGymLoading = false;
 jest.mock('@/lib/data', () => ({
-  useUserProfile: () => ({ name: mockProfileName, email: 'sam@example.test' }),
+  useUserProfile: () => ({
+    name: jest.requireActual('react').useSyncExternalStore(mockSubscribeToProfile, () => mockProfile.name),
+    email: 'sam@example.test',
+  }),
   useGym: () => ({
     data: { streak: { current: 4, longest: 9, totalGymDays: 21, freezesAvailable: 1 } },
     isLoading: mockGymLoading,
@@ -71,7 +79,7 @@ async function render(el: React.ReactElement) {
 }
 
 beforeEach(() => {
-  mockProfileName = '';
+  mockProfile.name = '';
   mockGymLoading = false;
   jest.clearAllMocks();
 });
@@ -88,13 +96,9 @@ test('Profile: the streak stats wait for the gym read, then show the real number
 
 test('Account: a name that loads after mount fills the field', async () => {
   const tree = await render(<AccountScreen />);
-  mockProfileName = 'Sam';
-  await act(async () => {
-    tree.update(
-      <SafeAreaProvider initialMetrics={METRICS}>
-        <AccountScreen />
-      </SafeAreaProvider>,
-    );
+  act(() => {
+    mockProfile.name = 'Sam';
+    mockProfile.listeners.forEach((listener) => listener());
   });
   const field = findAll(tree, (p) => p.label === en.settings.accountDetails.displayName)[0];
   expect(field.props.value).toBe('Sam');

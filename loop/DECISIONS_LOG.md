@@ -16036,3 +16036,18 @@
 - 2026-12-03 12:54 Did not pick detail.tsx draft() rounding: also on Blocked on Isa under Product.
 - 2026-12-03 12:54 Clean count resets to 0 because round 1050 fixed a real bug (Save to dishes duplicate). Need 10 clean rounds in a row again.
 - 2026-12-03 12:54 Keyed-screen test audit and Save changes double-tap guard stay in the queue for later rounds.
+- 2026-12-04 00:00 Round 1051 made no code change: the new-template failed-save session guard was already in place from round 1046, and its test already existed. Counted as a clean round for the bug count, not a fix.
+- 2026-12-04 00:00 Chose the food/detail.tsx Save changes double tap guard (queue item) over the keyed test audit, because it is a real user visible bug with a known fix pattern.
+- 2026-12-04 00:00 Did not follow the Claude Code recommendation to fix custom-food.tsx comma parsing: it is listed under Blocked on Isa (Product), so it stays parked.
+- 2026-12-04 00:00 Clean round count reset to 0 because this round fixes a real bug. Exit rule still needs 10 clean rounds in a row with every gate green.
+- 2026-12-04 00:00 Jev's 'ask' signal was not used: action ask is not allowed, and the loop must carry on. Stop is not allowed while Row 31 has not met its exit rule.
+- 2026-12-04 00:01 Rewrote the rejected prompt to 5 numbered steps (loop limit), keeping the test audit as the single task.
+- 2026-12-04 00:01 Chose the keyed test audit over the custom-food comma fix, because comma parsing is Blocked on Isa and must not be retried.
+- 2026-12-04 00:01 Did not treat the latest report's NEXT (comma parsing) as a task, for the same reason.
+- 2026-12-04 00:01 Save changes double tap guard already recorded in notes for round 1052; not repeated this round.
+- 2026-12-04 00:01 Jev asked for a question (46%); not used, per the no-questions rule. Stop is not allowed while Row 31 exit count is 0.
+- 2026-12-04 00:01 Rejected the previous prompt for the branch rule; this prompt states the loop/phase4 only rule first and forbids git commands.
+- 2026-12-04 00:01 Chose the keyed render test audit over the latest report's suggested comma fix, because comma parsing is on Blocked on Isa and must not be retried.
+- 2026-12-04 00:01 Did not follow the latest report's NEXT recommendation for the same reason.
+- 2026-12-04 00:01 Jev suggested ask, but the brief forbids asking; the exit rule is unmet and nothing blocks a run, so run.
+- 2026-12-04 00:01 Round 1053 report: the new-template guard was already in place (round 1046) and no new bug was found; the audit is re-run as 1054, so the exit count stays at 0 until this round reports.
