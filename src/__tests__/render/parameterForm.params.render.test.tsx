@@ -68,3 +68,45 @@ test('reads a comma decimal as a point and still drops malformed input', async (
   await type('10,25', '1,2,3');
   expect(onParamsChange).toHaveBeenLastCalledWith({ minutes: 30 });
 });
+
+// The backend refuses a number outside the field's min and max with a 400, and a
+// refused exercise loses the whole queued session, so the form drops such a value
+// the same way it drops malformed text. Only plain decimals count as numbers: a
+// minus, a blank, an exponent or a hex form is dropped too.
+test.each(['-5', '30', ' ', '1e1', '0x10', 'Infinity'])('drops %p for a field bounded 1 to 25', async (typed) => {
+  mockLastLogged.mockResolvedValue({});
+  const bounded: ParameterSchema = {
+    fields: [{ key: 'speed', label: 'Speed', type: 'number', required: false, default: 8, min: 1, max: 25 }],
+    calorie_formula: 'met',
+  };
+  const onParamsChange = jest.fn();
+  const tree = renderScreen(<ParameterForm exerciseId="ex1" schema={bounded} onParamsChange={onParamsChange} />);
+  await flush();
+  const field = findAll(tree, (p) => p.value === '8' && typeof p.onChangeText === 'function')[0];
+  await act(async () => {
+    (field.props.onChangeText as (v: string) => void)(typed);
+  });
+  expect(onParamsChange).toHaveBeenLastCalledWith({});
+});
+
+test.each<[string, number]>([
+  ['1', 1],
+  ['25', 25],
+  [' 12.5 ', 12.5],
+  ['12.', 12],
+  ['.5', 0.5],
+])('keeps %p in range as %p', async (typed, expected) => {
+  mockLastLogged.mockResolvedValue({});
+  const bounded: ParameterSchema = {
+    fields: [{ key: 'speed', label: 'Speed', type: 'number', required: false, default: 8, min: 0.5, max: 25 }],
+    calorie_formula: 'met',
+  };
+  const onParamsChange = jest.fn();
+  const tree = renderScreen(<ParameterForm exerciseId="ex1" schema={bounded} onParamsChange={onParamsChange} />);
+  await flush();
+  const field = findAll(tree, (p) => p.value === '8' && typeof p.onChangeText === 'function')[0];
+  await act(async () => {
+    (field.props.onChangeText as (v: string) => void)(typed);
+  });
+  expect(onParamsChange).toHaveBeenLastCalledWith({ speed: expected });
+});

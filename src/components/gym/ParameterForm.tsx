@@ -43,8 +43,11 @@ function toParams(schema: ParameterSchema, raw: RawValues): LoggedParameters {
     if (v == null || v === '') continue;
     if (isNumeric(f.type)) {
       // A comma-decimal keyboard types 2,5; a second comma stays and fails below.
-      const n = Number(String(v).replace(',', '.'));
-      if (Number.isFinite(n)) out[f.key] = n;
+      // Only a plain decimal inside the field's bounds is sent: the backend refuses
+      // anything else with a 400, which loses the whole queued session.
+      const s = String(v).trim().replace(',', '.');
+      const n = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+      if (n >= (f.min ?? 0) && n <= (f.max ?? Infinity)) out[f.key] = n;
     } else if (f.type === 'toggle') {
       out[f.key] = Boolean(v);
     } else {
