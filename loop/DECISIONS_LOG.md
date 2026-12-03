@@ -15921,3 +15921,7 @@
 - 2026-12-03 10:13 Stopped at round 1028 with no new task: the goal condition is met, and the only open items need Isa or a dashboard step.
 - 2026-12-03 10:13 Kept the Blocked on Isa and Parked lists as they are, so Isa sees every open question in one place.
 - 2026-12-03 10:13 Flagged the 1 Dec 2026 Gemini deadline as the first item for Isa because it breaks photo scan on that date.
+- 2026-12-03 10:50 Stopped at round 1029 instead of running another round. Reason: the stop condition is met as far as the notes show, and Jev's high risk score and 81% stop signal point the same way.
+- 2026-12-03 10:50 Kept Row 31 as BUILT per the 1028 notes, but flagged the PARTIAL versus BUILT conflict in the notes so Isa can confirm the exit rule (10 clean rounds: 1010 to 1020 counted as clean).
+- 2026-12-03 10:50 Did not run any git command and did not change code. The loop script already commits and pushes at stop.
+- 2026-12-03 10:50 Left the Gemini scan model shutdown (1 Dec 2026) and key rotation as Isa's first step, since it needs a live key and a dashboard action.
