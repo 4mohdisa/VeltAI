@@ -2,7 +2,7 @@
 // figure is formatted for the app language, like every other kcal figure, so a
 // scanned dish of 1,250 kcal does not read "1250 kcal". Network mocked.
 import { ScanReviewCard, type ReviewItem } from '@/components/food/scan/ScanReviewCard';
-import { allText, renderScreen } from './helpers';
+import { act, allText, renderScreen } from './helpers';
 
 jest.mock('@/lib/api', () => ({
   api: {
@@ -24,10 +24,17 @@ const item: ReviewItem = {
   fat: 45,
 };
 
-test('a live energy figure over 999 carries the thousands separator', () => {
+// The card reads portion memory and calibration on mount; let them land inside act.
+const settle = () =>
+  act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+
+test('a live energy figure over 999 carries the thousands separator', async () => {
   const tree = renderScreen(
     <ScanReviewCard items={[item]} onWeightChange={() => {}} onDiscard={() => {}} onSaveAll={() => {}} />,
   );
+  await settle();
   const text = allText(tree);
   expect(text).toContain('1,250 kcal');
   expect(text).not.toContain('1250 kcal');

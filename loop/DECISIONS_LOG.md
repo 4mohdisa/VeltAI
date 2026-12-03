@@ -16638,3 +16638,7 @@
 - 2026-12-04 03:09 Used the one allowed follow-up for the 1197 flag (brief override 6): the create mode half of the double tap gap is the only open piece of that task.
 - 2026-12-04 03:09 Picked the create mode pin over the ScanReviewCard warning because the flag is on 1197 and the report said create mode has no same-act test.
 - 2026-12-04 03:09 Stop rule not met (Row 31 PARTIAL, 0 of 10 clean rounds, Row 23 simulator flows owner pending), so the loop continues. Jev's 78 percent run signal agrees.
+- 2026-12-04 03:10 1198 counted as a pin round (no app change, test proved to fail without the guard); Row 31 clean rounds stay 0 of 10 since the last bug was 1197.
+- 2026-12-04 03:10 Chose the ScanReviewCard act warning as next, per the loop queue. Jev ranks the same task at 77% run, consistent with the choice.
+- 2026-12-04 03:10 Kept the task to the test file unless the warning is a real component bug, to stay inside the one-step rule.
+- 2026-12-04 03:10 Notes trimmed to under 600 words; closed items older than round 1185 removed.
