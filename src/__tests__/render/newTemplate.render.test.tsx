@@ -139,3 +139,29 @@ test('clearing the duration of a template being edited saves it as no duration, 
 
   expect(mockUpdateTemplate).toHaveBeenCalledWith('t1', { name: 'Push day', estimated_duration_minutes: null });
 });
+
+test('two taps on Save in the same frame save the workout once', async () => {
+  mockParams.mockReturnValue({ id: 't1' });
+  mockGetTemplate.mockResolvedValue({
+    id: 't1',
+    user_id: 'u1',
+    name: 'Push day',
+    estimated_duration_minutes: 45,
+    created_at: '2026-11-01T00:00:00Z',
+    updated_at: '2026-11-01T00:00:00Z',
+    exercises: [],
+  });
+  mockUpdateTemplate.mockResolvedValue({});
+
+  const tree = renderWithInsets();
+  await settle();
+
+  const press = buttonWithTitle(tree, 'Save workout')!.props.onPress as () => void;
+  await act(async () => {
+    press();
+    press();
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(mockUpdateTemplate).toHaveBeenCalledTimes(1);
+});

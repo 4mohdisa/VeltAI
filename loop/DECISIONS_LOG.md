@@ -16631,3 +16631,7 @@
 - 2026-12-04 03:07 Told Claude Code to make no app change if the gap is absent, so a pin test is the only output, as in 1195.
 - 2026-12-04 03:07 Row 31 clean-round count stays at 0 of 10: 1195 added a pin test but found no bug, and pin rounds do not count toward the exit rule.
 - 2026-12-04 03:07 Did not start the new-template or ScanReviewCard tasks in the same round: one component per prompt.
+- 2026-12-04 03:08 1196 was flagged partly done. The report found no gap in the feedback send guards and proved the existing tests catch a removed guard, so the task is closed with no follow-up round.
+- 2026-12-04 03:08 Chose new-template save guard next (queue item 1). It is a real same-tap gap and fits one prompt.
+- 2026-12-04 03:08 Kept Row 31 PARTIAL. Exit rule still needs 10 clean rounds, and 1196 and 1197 are guard rounds that do not count as clean.
+- 2026-12-04 03:08 Blocked items stay blocked and are not retried (Isa's decisions and copy).

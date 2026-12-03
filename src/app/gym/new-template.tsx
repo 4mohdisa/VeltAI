@@ -60,6 +60,8 @@ function NewTemplate({ session }: { session: number }) {
   const [items, setItems] = useState<Item[]>([]);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Set in the same tap, so a second tap before the next render does not save again.
+  const sending = useRef(false);
   // Edit mode only: the prefill read, so "no exercises" is never shown for a
   // workout that has not loaded or failed to load.
   const [prefill, setPrefill] = useState<'loading' | 'failed' | 'ready'>(editing ? 'loading' : 'ready');
@@ -109,7 +111,8 @@ function NewTemplate({ session }: { session: number }) {
   const canSave = name.trim().length > 0 && (editing || items.length > 0) && prefill === 'ready' && !saving;
 
   const save = async () => {
-    if (!canSave) return;
+    if (!canSave || sending.current) return;
+    sending.current = true;
     setSaving(true);
     const durNum = parseInt(duration, 10);
     const est = Number.isFinite(durNum) && durNum > 0 ? durNum : undefined;
@@ -142,6 +145,7 @@ function NewTemplate({ session }: { session: number }) {
     } catch {
       if (queueSession() !== session) return;
       showToast({ message: t('gymNewTemplate.saveFailed'), tone: 'error' });
+      sending.current = false;
       setSaving(false);
     }
   };
