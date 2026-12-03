@@ -558,13 +558,16 @@ function DetailForm({
   // Every onDone leaves the sheet, which stays mounted until navigation finishes,
   // so a second tap in that time would log or edit the food again.
   const done = useRef(false);
-  const save = () => {
+  /** The current values, or null after saying why they are too large to write. */
+  const valuesWithinLimit = (): FoodValues | null => {
     const values = draft();
-    if (overEntryLimit({ ...values, quantity: values.quantityG })) {
-      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
-      return;
-    }
-    if (done.current) return;
+    if (!overEntryLimit({ ...values, quantity: values.quantityG })) return values;
+    showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+    return null;
+  };
+  const save = () => {
+    const values = valuesWithinLimit();
+    if (!values || done.current) return;
     done.current = true;
     onDone(values, slot);
   };
@@ -771,7 +774,15 @@ function DetailForm({
         <Button title={ctaLabel} onPress={save} />
 
         {secondary ? (
-          <Button title={secondary.label} variant="secondary" icon={secondary.icon} onPress={() => secondary.run(draft())} />
+          <Button
+            title={secondary.label}
+            variant="secondary"
+            icon={secondary.icon}
+            onPress={() => {
+              const values = valuesWithinLimit();
+              if (values) secondary.run(values);
+            }}
+          />
         ) : null}
 
         {remove ? (

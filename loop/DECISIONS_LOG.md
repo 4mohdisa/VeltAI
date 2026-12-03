@@ -16415,3 +16415,15 @@
 - 2026-12-04 01:53 Branch rule stated first in the prompt, as the 1137 rejection required.
 - 2026-12-04 01:53 Kept the Food detail read as the next task, as queued in 1138.
 - 2026-12-04 01:53 Jev risk 1.1 is advisory. Kept a small single-bug task instead of a larger one.
+- 2026-12-04 01:56 Chose the follow-up for 1139 because the loop rule allows exactly one follow-up round for a flagged task; if this report is flagged again, park the leftover.
+- 2026-12-04 01:56 Kept the full checkpoint for the next round, since the last full gate ran at 1136 and this round's changes are small.
+- 2026-12-04 01:56 Used the overEntryLimit check and labelScan.amountTooLarge toast that already exist, so no new strings and no new logic.
+- 2026-12-04 01:56 Round 1139 counts as a bug round for the Row 31 exit count; the clean count restarts from zero.
+- 2026-12-04 01:56 Rewrote the 1140 prompt to add the loop/phase4 branch rule, which the loop rejected; no other change to the plan.
+- 2026-12-04 01:56 Used the one allowed follow-up for the oversized amount check on detail.tsx; if flagged again, park the leftover.
+- 2026-12-04 01:56 Kept the checkpoint for round 1141 because the loop requires a full suite on checkpoint rounds.
+- 2026-12-04 01:57 Rewrote the rejected prompt to 5 numbered steps, the loop limit, and kept the same goal.
+- 2026-12-04 01:57 Chose the oversized secondary-save check as the 1141 task, because round 1140 fixed the slot bug and left this one open (one follow-up allowed).
+- 2026-12-04 01:57 Moved the full checkpoint to 1142 so this round stays small.
+- 2026-12-04 01:57 Kept the English-only rule: no new strings, es and fr untouched.
+- 2026-12-04 01:57 Did not use prettier --write, git, or -u, per the gotchas.
