@@ -16311,3 +16311,11 @@
 - 2026-12-04 01:22 Step limit: the brief override (26 Nov) allows up to 8 numbered steps per prompt, which answers the open question in NEXT item 4. Use up to 8 steps from now on.
 - 2026-12-04 01:22 ParameterForm whole-number rule stays on Blocked on Isa. Not chosen, per the 1116 decision.
 - 2026-12-04 01:22 Round 1116 render group (353/353) counts as not clean for the exit count until the 1117 full run confirms it.
+- 2026-12-04 01:23 Round 1118 picks the Support screen bug read: it is a small, clear bug hunt target with a known Prettier failure and needs no Isa decision.
+- 2026-12-04 01:23 Round 1118 did not pick the ParameterForm whole-number cardio fix from the last report: the whole-number decimal rule is on Blocked on Isa (do not retry).
+- 2026-12-04 01:23 Round 1117 counted as clean: full checkpoint green (tsc 0, Jest 508/508 suites, 4603/4603 tests, Go race ok, TestPG 101 run, 0 skipped). Unbroken clean count starts at 1 of 10.
+- 2026-12-04 01:23 Round 1116 render-only run is not counted as clean for the exit rule.
+- 2026-12-04 01:23 Notes trimmed to stay under 600 words. No item was dropped from the Blocked on Isa or Parked lists; repeats were merged.
+- 2026-12-04 01:23 Round 1118 prompt was rejected by the loop for having 8 steps (limit 5); rewritten to 5 steps and the same task.
+- 2026-12-04 01:23 Kept support.tsx bug read as round 1118, as already queued in the notes, because the ParameterForm whole-number rule is still blocked on Isa.
+- 2026-12-04 01:23 Did not run the full suite this round; the last full checkpoint (1117) was green, so this round only runs tsc and targeted Jest.
