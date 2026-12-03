@@ -16589,3 +16589,7 @@
 - 2026-12-04 02:53 Round 1186 picks the grep sweep for selectedFoodDate() cold anchor gaps: label-scan.tsx is already fixed (1181), so this checks the remaining call sites in one pass. Reason: small, testable, no Isa decision needed.
 - 2026-12-04 02:53 Custom goals and the quiet hours shape check stay parked: both need Isa or a server change.
 - 2026-12-04 02:53 Round 1185 counts as a bug (English text reuse), so the clean round count resets to 0.
+- 2026-12-04 02:54 1187: picked the + Add double tap guard because it needs no product decision and touches one component.
+- 2026-12-04 02:54 1187: custom goals save and typed number rules stay on Blocked on Isa, so they are not picked.
+- 2026-12-04 02:54 1186 closing sweep: tsc was not run in that round, and the flag came back twice. Recorded under Blocked on Isa, not retried. The 1191 checkpoint covers it.
+- 2026-12-04 02:54 Closing check rounds do not count toward the row 31 exit rule.

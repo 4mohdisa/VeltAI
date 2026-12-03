@@ -15,7 +15,7 @@
 // pretending. The first POST and every replay
 // carry one idempotency key, so a POST that timed out after the server saved it
 // is not saved again. /api/food/quick-add ignores that key, so it is not used.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -57,10 +57,12 @@ export default function QuickAddScreen() {
   const [editing, setEditing] = useState(false);
   const [mealType, setMealType] = useState<MealSlot>(() => slotFromParam(slot));
   const [submitting, setSubmitting] = useState(false);
+  // Set in the same tap, so a second tap before the next render does not log again.
+  const sending = useRef(false);
 
   const add = async () => {
     // The −50 disc and a cleared figure both reach 0, which would log an empty row.
-    if (submitting || kcal <= 0) return;
+    if (sending.current || kcal <= 0) return;
     const name = 'Quick add';
     const item = { name, quantityG: 0, calories: kcal, protein: 0, carbs: 0, fat: 0 };
     // The presets and + have no ceiling; the server would refuse it, or offline it would show until then.
@@ -68,6 +70,7 @@ export default function QuickAddScreen() {
       showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
       return;
     }
+    sending.current = true;
     setSubmitting(true);
     const savedMessage = t('foodLog.addedToMeal', {
       energy: formatCalories(kcal),
@@ -99,6 +102,7 @@ export default function QuickAddScreen() {
       );
     } catch {
       showToast({ message: t('food.quickAddFailed'), tone: 'error' });
+      sending.current = false;
       setSubmitting(false);
       return;
     }
@@ -107,7 +111,10 @@ export default function QuickAddScreen() {
     // Clear the busy state when we can't navigate away (deep-linked as the entry
     // route), otherwise the button spins forever (AUDIT_REPORT.md M4).
     if (router.canGoBack()) router.back();
-    else setSubmitting(false);
+    else {
+      sending.current = false;
+      setSubmitting(false);
+    }
   };
 
   const disc = (name: 'remove' | 'add', a11y: string, onPress: () => void) => (
