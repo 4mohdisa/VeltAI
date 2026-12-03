@@ -1,6 +1,6 @@
 // PHASE4_ROWS.md row 31: what is typed on Goals (src/app/profile/goals.tsx) and not yet saved is
 // the typist's only. Real screen, settings store and queue; the goals read is mocked.
-// Also typed text: empty or non-numeric text saves nothing, and a decimal comma reads as a point.
+// Also typed text: empty, non-numeric or decimal text (a decimal comma too) saves nothing.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
@@ -152,7 +152,7 @@ test('in the same account typed text stays until editing ends, and is saved then
 test.each([
   ['an emptied field', ' ', TARGETS.fibre],
   ['text that is no number', 'abc', TARGETS.fibre],
-  ['a decimal comma', '12,6', 13],
+  ['a decimal comma', '12,6', TARGETS.fibre],
 ])('%s commits only a number, and the field shows what is stored', async (_label, typed, stored) => {
   const tree = await render();
   await settleAfter(() => field(tree, fibre).onChangeText(typed));

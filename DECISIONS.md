@@ -1273,3 +1273,9 @@ No code changed for this decision.
 - `food/detail.tsx` rounded the serving to whole grams on save, so a row logged at 12.5 g by a scan or a custom food was rewritten as 13 g when the sheet saved it unchanged, for example on a meal switch. Grams now keep one decimal place, as protein, carbs and fat do (`MACRO_PRECISION`), in the save, the grams chip, the "for N g" line and the rescale. The database stores grams as `double precision`, so nothing is lost there.
 - Calories stay whole numbers: the design shows energy as a rounded figure.
 - The grams pad stays whole numbers only (`numeric` mode). Changing its keyboard is a design change and was not asked for.
+
+## Goals fields take whole numbers only (Row 31)
+
+- Calories, macro grams, macro percent and fibre on `profile/goals.tsx` save only plain 0 to 9 digits that fit exactly (`wholeNumber`, screen-local). Exponents ("3e1"), negatives, decimals and a decimal comma ("12,6") save nothing and the box goes back to the stored value; before, they were read, rounded or clamped and saved.
+- No new maximum: fibre and macro grams had none and still have none. Calories keep the store's floor and maximum (`clampCalories`); percent keeps its cap of 100.
+- Changed assertion: `goals.accountSwitch.render.test.tsx` expected fibre "12,6" to save 13; it now saves nothing.

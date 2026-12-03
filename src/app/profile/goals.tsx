@@ -34,7 +34,7 @@ import { displayToKcal, formatEnergy, kcalToDisplay } from '@/lib/units';
 const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
 type MacroKey = keyof typeof KCAL_PER_G;
 
-// Calories, macro grams and percent: ASCII digits only, as a safe integer, or null. Number read "3e1" as 30,
+// Calories, macro grams, percent and fibre: ASCII digits only, as a safe integer, or null. Number read "3e1" as 30,
 // "-40" clamped to 0, and a 30 digit value was saved and shown as 1e+30.
 const wholeNumber = (text: string): number | null => {
   const n = /^\d+$/.test(text.trim()) ? Number(text) : NaN;
@@ -115,20 +115,17 @@ function Goals({ session }: { session: number }) {
   const reconciled = Math.abs(macroKcal - goals.calories) <= 10;
 
   // --- field commit helpers (parse display → canonical, write to store) ------
-  const num = (v: string) => Math.max(0, Math.round(Number(v)));
-
   // Draft-per-field: while a field is focused the raw string lives locally and
   // is parsed/committed only when editing ends — clearing a field no longer
   // snaps to '0', and the kJ round-trip can't rewrite digits under the caret.
-  // A decimal comma (es/fr keyboards) reads as a point; empty or non-numeric
-  // text commits nothing, so the field falls back to the stored value.
+  // Every field parses with wholeNumber, so empty, decimal or non-numeric text
+  // commits nothing and the field falls back to the stored value.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const draft = (key: string, storeValue: string, commit: (v: string) => void) => ({
     value: drafts[key] ?? storeValue,
     onChangeText: (v: string) => setDrafts((d) => ({ ...d, [key]: v })),
     onEndEditing: (e: { nativeEvent: { text: string } }) => {
-      const text = e.nativeEvent.text.trim().replace(',', '.');
-      if (text !== '' && Number.isFinite(Number(text)) && queueSession() === session) commit(text);
+      if (queueSession() === session) commit(e.nativeEvent.text);
       setDrafts(({ [key]: _committed, ...rest }) => rest); // re-sync to the (clamped) store value
     },
   });
@@ -136,6 +133,11 @@ function Goals({ session }: { session: number }) {
   const onCalories = (v: string) => {
     const typed = wholeNumber(v);
     if (typed != null) setCustomGoals({ calories: Math.round(displayToKcal(typed, energyUnit)) });
+  };
+
+  const onFibre = (v: string) => {
+    const fibre = wholeNumber(v);
+    if (fibre != null) setCustomGoals({ fibre });
   };
 
   const onMacroGrams = (key: MacroKey, v: string) => {
@@ -305,7 +307,7 @@ function Goals({ session }: { session: number }) {
 
       <TextField
         label={t('goals.fibre')}
-        {...draft('fibre', String(goals.fibre), (v) => setCustomGoals({ fibre: num(v) }))}
+        {...draft('fibre', String(goals.fibre), onFibre)}
         editable={isCustom}
         disabled={!isCustom}
         keyboardType="numeric"

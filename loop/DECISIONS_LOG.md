@@ -16192,3 +16192,8 @@
 - 2026-12-04 00:44 Goals calories chosen next because it is the queued item in the Goals family and the fibre field shares the same num helper, so the same fix pattern applies.
 - 2026-12-04 00:44 Calorie floor rule kept for valid whole numbers; bad input is refused, not clamped, to match grams and percent.
 - 2026-12-04 00:44 Still parked: macro grams maximum (needs Isa's product value).
+- 2026-12-04 00:45 Round 1089 Goals calories: fixed with wholeNumber; bad input saves nothing, not clamped to the floor (report confirmed 88 of 88 tests).
+- 2026-12-04 00:45 Round 1090 picks the Goals fibre field: it is the queued next item and the same bug class as calories.
+- 2026-12-04 00:45 Jev ranked the same family of task highest (run 94%), so no second look was needed.
+- 2026-12-04 00:45 The create path successful-save item stays closed (1070, 1075); not re-queued.
+- 2026-12-04 00:45 Rows and the status of Row 31 are unchanged: still PARTIAL, clean streak 0.
