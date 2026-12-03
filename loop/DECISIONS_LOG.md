@@ -16586,3 +16586,6 @@
 - 2026-12-04 02:52 Kept the full checkpoint for round 1191 as set in the notes, not earlier.
 - 2026-12-04 02:52 Jev ask signal ignored again: the brief forbids ask, and Jev's stop and run split is low confidence (0.30).
 - 2026-12-04 02:52 Treated the flagged 1184 report as complete for this round: its step 2 audit is done and the privacy fix passed its tests.
+- 2026-12-04 02:53 Round 1186 picks the grep sweep for selectedFoodDate() cold anchor gaps: label-scan.tsx is already fixed (1181), so this checks the remaining call sites in one pass. Reason: small, testable, no Isa decision needed.
+- 2026-12-04 02:53 Custom goals and the quiet hours shape check stay parked: both need Isa or a server change.
+- 2026-12-04 02:53 Round 1185 counts as a bug (English text reuse), so the clean round count resets to 0.
