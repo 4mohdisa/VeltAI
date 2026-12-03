@@ -16545,3 +16545,7 @@
 - 2026-12-04 02:37 1172: previous prompt was rejected because it did not limit work to loop/phase4. Rewritten with an explicit branch rule, a HEAD check, and 5 numbered steps (loop limit).
 - 2026-12-04 02:37 1172: chose the read-only quiet hours trace as the smallest safe step; it matches the queue and the Jev advice to prefer a smaller task. Jev signal not mentioned to Claude Code.
 - 2026-12-04 02:37 1172: no code change this round; any fix waits for the trace and is decided in round 1173.
+- 2026-12-04 02:39 1173: chose the quiet hours row fix from the 1172 report. A null saved value now opens the editor from the default window. Null still has no meaning of off. Isa to confirm.
+- 2026-12-04 02:39 1173: the 1172 report ran no tests because it was read only. This round runs the type check and the changed tests to close that gap.
+- 2026-12-04 02:39 1173: the Jev ask signal is ignored, since the brief forbids ask.
+- 2026-12-04 02:39 1173: the malformed saved value check and the cold link anchor stay parked until the quiet hours row is fixed.

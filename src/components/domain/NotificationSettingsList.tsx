@@ -14,7 +14,13 @@ import { BottomSheet } from '@/components/navigation/BottomSheet';
 import { space } from '@/lib/design/tokens';
 import { formatTime } from '@/lib/formatting';
 import { rescheduleToday } from '@/lib/notifications/daily';
-import type { LocalMinutes, NotificationCategory, NotificationSettings, QuietHours } from '@/lib/notifications/types';
+import {
+  DEFAULT_NOTIFICATION_SETTINGS,
+  type LocalMinutes,
+  type NotificationCategory,
+  type NotificationSettings,
+  type QuietHours,
+} from '@/lib/notifications/types';
 import { hydrateNotificationSettings, useSettingsStore } from '@/lib/settings/store';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import { queueSession } from '@/lib/offline/queue';
@@ -38,9 +44,10 @@ export function NotificationSettingsList() {
   const setNotifications = useSettingsStore((s) => s.setNotifications);
   const quiet = settings.quietHours;
   // Times picked in the sheet but not saved, so an equal start and end can show its
-  // error; null while the sheet is closed. The rest come from the store.
+  // error; null while the sheet is closed. The rest come from the store, or from the
+  // default window when none is saved, so the first change saves a full one.
   const [draft, setDraft] = useState<Partial<QuietHours> | null>(null);
-  const editing = quiet && draft && { ...quiet, ...draft };
+  const editing = draft && { ...(quiet ?? DEFAULT_NOTIFICATION_SETTINGS.quietHours), ...draft };
 
   useEffect(() => {
     void hydrateNotificationSettings();
@@ -107,7 +114,7 @@ export function NotificationSettingsList() {
     icon: 'moon-outline',
     label: t('notifications.quietHours.label'),
     value: quiet ? t('notifications.quietHours.value', { start: clock(quiet.start), end: clock(quiet.end) }) : undefined,
-    onPress: quiet ? () => setDraft({}) : undefined,
+    onPress: () => setDraft({}),
   });
 
   return (

@@ -22,11 +22,11 @@ export type NotificationSettings = {
   promotionalOptIn: boolean;
 };
 
-export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
+export const DEFAULT_NOTIFICATION_SETTINGS = {
   enabled: { meal_reminder: true, workout_reminder: true, streak_at_risk: true, weekly_summary: true },
   quietHours: { start: 22 * 60, end: 7 * 60 },
   promotionalOptIn: false,
-};
+} satisfies NotificationSettings;
 
 /** Recent logging times per meal slot, in local minutes from midnight. */
 export type MealLogTimes = Partial<Record<MealSlot, LocalMinutes[]>>;

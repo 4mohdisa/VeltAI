@@ -175,3 +175,25 @@ describe('when the saved settings cannot be read', () => {
     expect(saved()).toEqual({ ...SAVED, quietHours: { start: 21 * 60 + 30, end: 6 * 60 } });
   });
 });
+
+test('with no saved quiet hours the row opens the default window and a change saves a full one', async () => {
+  mockStored.set(KEY, JSON.stringify({ ...DEFAULT_NOTIFICATION_SETTINGS, quietHours: null }));
+  const tree = await render();
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && String(p.accessibilityLabel).startsWith(N.quietHours.label))[0];
+  expect(row).toBeDefined();
+  expect(JSON.stringify(tree.toJSON())).not.toContain(N.quietHours.value.replace('{{start}}', '22:00').replace('{{end}}', '07:00'));
+
+  await act(async () => {
+    row.props.onPress();
+  });
+  const stepper = (edge: 'start' | 'end') =>
+    findAll(tree, (p) => p.testID === `quiet-hours-${edge}` && p.accessibilityRole === 'adjustable')[0];
+  expect(stepper('start').props.accessibilityValue).toEqual({ text: '22:00' });
+  expect(stepper('end').props.accessibilityValue).toEqual({ text: '07:00' });
+
+  await act(async () => {
+    stepper('start').props.onAccessibilityAction({ nativeEvent: { actionName: 'increment' } });
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(saved()?.quietHours).toEqual({ start: 22 * 60 + 15, end: 7 * 60 });
+});
