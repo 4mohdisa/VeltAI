@@ -156,14 +156,16 @@ describe('throttle', () => {
     expect(mockPost).not.toHaveBeenCalled();
   });
 
-  test('a sent rating is recorded, so the next one is held back', async () => {
+  test('a sent rating holds back that feature, not the day', async () => {
     const tree = await render();
     await pick(tree, features.goals);
     await press(tree, rating.send, 'button');
     expect(save).toHaveBeenCalledWith(
-      expect.objectContaining({ lastPromptAt: NOW, lastPromptByFeature: { goals: NOW } }),
+      expect.objectContaining({ lastPromptAt: null, lastPromptByFeature: { goals: NOW } }),
     );
     await pick(tree, features.streaks);
+    expect(allText(tree)).not.toContain(rating.recent);
+    await pick(tree, features.goals);
     expect(allText(tree)).toContain(rating.recent);
   });
 });

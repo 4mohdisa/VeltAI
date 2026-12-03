@@ -16369,3 +16369,12 @@
 - 2026-12-04 01:38 Round 1127 full checkpoint green (tsc 0, Jest 509 suites, 4607 tests, 10 snapshots); no bug, Row 31 exit count moves to 1 of 10.
 - 2026-12-04 01:38 Chose the queued rename (candidate 1) because it is small, touches two files and has existing tests; Jev run signal 88% agrees.
 - 2026-12-04 01:38 Working copy is named LumeAI but the brief names 4mohdisa/VeltAI. Not checked with git (never run git). No action taken; Isa to confirm the loop targets the right repo.
+- 2026-12-04 01:39 Closed round 1128: the units export group is renamed to formatDecimal. Behaviour unchanged, 19 suites pass.
+- 2026-12-04 01:39 Chose the Help screen chip hold as the next task: it is the one open bug not waiting on Isa, and the previous report recommended it.
+- 2026-12-04 01:39 Did not retry the cardio whole-number fields in ParameterForm.tsx. It is on Blocked on Isa and was blocked twice in a row.
+- 2026-12-04 01:39 Row 31 exit count stays at 1 of 10. Rename rounds (1128) are not bug hunt rounds and do not count, like render-only rounds 1113 and 1116.
+- 2026-12-04 01:39 Jev risk 1.1 is advisory. The task is small, one screen and one throttle path, so the risk is acceptable.
+- 2026-12-04 01:39 Rewrote the rejected prompt to 5 numbered steps, which meets the 5 step limit from the loop rejection (the brief's 8 step override was not applied to this prompt).
+- 2026-12-04 01:39 Chose candidate 1 because the notes queue lists it as round 1129 and the latest report recommends it. Candidate 2 is blocked twice on Isa and is not retried.
+- 2026-12-04 01:39 Step 2 lets the existing DECISIONS.md be the deciding source: if the 24 hour hold is documented as intended, the round documents it and closes without a code change.
+- 2026-12-04 01:39 Jev signal (risk 1.2, advisory) noted. No stop reason. Task is small and reversible.

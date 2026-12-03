@@ -1,6 +1,7 @@
 // Row 14a · Rate one feature from Help and feedback: pick it, thumbs up or down,
 // an optional note. A feature the throttle holds back shows why instead of
-// sending, and a sent rating counts as that feature's prompt.
+// sending, and a sent rating counts as that feature's prompt. It is not the day's
+// prompt: the user chose to rate, so the chip may still ask about another feature.
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -71,7 +72,7 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
         ...deviceFields,
       });
       if (!(await storeInSession(readInSession(request, isSaved), () => track('feature_rated', { feature, rating })))) return;
-      const next = recordPrompt(prompts, feature, Date.now());
+      const next = { ...recordPrompt(prompts, feature, Date.now()), lastPromptAt: prompts.lastPromptAt };
       setPrompts(next);
       await storeInSession(saveFeedbackPromptState(next), () => {
         setFeature(null);

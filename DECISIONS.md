@@ -1286,3 +1286,9 @@ No code changed for this decision.
 
 - `useExercises` now returns `refetch`, and the picker's `LoadFailedNotice` gets `onRetry={refetch}`, as the templates, muscles and freeze screens already do. Retry uses the shared `common.tryAgain` copy, so no new string.
 - Changed assertion: `exercisePicker.failed.render.test.tsx` expected no Retry on a failed read ("useExercises has no refetch"); it now expects Retry and that it reads the library again.
+
+## A Help screen rating is not the day's feedback prompt (Row 31, round 1129, 2026-12-04)
+
+- The once-a-day limit holds back only the prompt the app shows unasked (the thumbs chip). A rating the user chooses to send from Help and feedback (`FeatureRatingForm`) still records that feature's 30-day wait through `recordPrompt`, but keeps the stored `lastPromptAt`, so the chip may still ask about another feature that day. Before, every Help screen rating held the chip back for 24 hours.
+- Unchanged: the chip still shows at most once a day, and a chip shown today still holds back a Help screen rating of another feature until the next day (`canRateFeature`).
+- Changed assertion: `feedbackRating.render.test.tsx` "a sent rating is recorded, so the next one is held back" expected `lastPromptAt: NOW` and another feature held back; it is now "a sent rating holds back that feature, not the day", expects `lastPromptAt` unchanged (`null`), another feature open and the rated feature held. Pinned by `feedbackRatingChipHold.render.test.tsx`.
