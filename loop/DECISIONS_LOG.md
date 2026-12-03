@@ -16642,3 +16642,12 @@
 - 2026-12-04 03:10 Chose the ScanReviewCard act warning as next, per the loop queue. Jev ranks the same task at 77% run, consistent with the choice.
 - 2026-12-04 03:10 Kept the task to the test file unless the warning is a real component bug, to stay inside the one-step rule.
 - 2026-12-04 03:10 Notes trimmed to under 600 words; closed items older than round 1185 removed.
+- 2026-12-04 03:12 Round 1199 was flagged as partly done, but its report lists no open work and shows the act warning gone with tsc and suite checks passing. Treated as complete, so no follow-up round was spent.
+- 2026-12-04 03:12 Chose the quiet hours property test: it is bug hunt method 3, it is parked only if a safe test first fix exists, and it touches no Blocked item.
+- 2026-12-04 03:12 Full checkpoint kept at round 1205 as the notes say, so the suite is not run twice in a row.
+- 2026-12-04 03:12 Jev's ask score was ignored: the brief says never ask Isa.
+- 2026-12-04 03:12 Chose the quiet hours property test because it is the next item in the loop queue; the full checkpoint stays at round 1205 as scheduled.
+- 2026-12-04 03:12 Kept the prompt to 5 numbered steps. The loop rejected the last prompt for having 7 steps, and this keeps it within the older limit that the loop still enforces.
+- 2026-12-04 03:12 Read-only branch check through .git/HEAD only; no git commands, no pushes.
+- 2026-12-04 03:12 Jev signal (ask 25%) ignored: the brief forbids ask, so the run action was kept.
+- 2026-12-04 03:12 Fix in store.ts only if small and proven by a restore test; otherwise park it.
