@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1094, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1095, RUNNING)
 Goal: every row BUILT or EXACT and soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Prompt limit: the loop accepts at most 5 numbered steps per prompt. Up to 3 screens of one kind, one task per prompt.
+Prompt limit: up to 5 numbered steps, up to 3 screens of one kind, one task per prompt.
 
 ## Row 31 exit count
 Checkpoint 1084 (tsc, full Jest): clean. Jest 496 suites, 4,480 tests.
 Fixes since: 1086 age, 1087 Goals grams, 1088 Goals percent, 1089 Goals calories, 1090 Goals fibre, 1091 onboarding calorie draft, 1092 Goals calorie floor refusal.
-Round 1093: refactor only (SUPPORT_EMAIL constant), not a bug find. Streak not counted.
+Round 1093: refactor (SUPPORT_EMAIL constant). Round 1094: refactor (supportStrings test uses SUPPORT_EMAIL). Neither counts as a bug find.
 Clean streak: 0. Need 10 unbroken clean rounds.
 Earlier clean: 1054, 1055, 1058, 1063, 1069, 1070, 1074, 1076, 1078, 1081, 1084, 1085.
 Fix rounds: 1046, 1050, 1052, 1059, 1060, 1061, 1064, 1065, 1067, 1068, 1072, 1073, 1077, 1080, 1082, 1083, 1086 to 1092.
@@ -20,15 +20,16 @@ TestPG: 101 tests, none skipped. At round 1084: Go 49 packages ok, verify passed
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 
 ## Loop queue
-- Round 1094 (in progress): supportStrings.render.test.tsx uses SUPPORT_EMAIL.
+- Round 1095 (in progress): onboarding ft/in, 5 ft with unreadable inches saves 152 cm draft (heightToCm). Fix: store null, keep error, Continue blocked.
+- Goals: decimal and junk input gives no message (needs Isa's stance first).
+- Gym exercise picker loading and error not read.
 - account.tsx keyed by session (real path not keyed).
-- Goals: decimal and junk input gives no message (spotted, not fixed).
 - Web copy of support address (web/lib/site.ts) vs app constant: needs Isa's OK for shared config.
-- CLOSED (do not re-queue): onboarding age 1086, onboarding calorie 1091, Goals grams 1087, percent 1088, calories 1089, fibre 1090, Goals calorie floor 1092, create-path save after direct switch (1070, 1075), support address constant (1093).
+- CLOSED (do not re-queue): onboarding age 1086, onboarding calorie 1091, Goals grams 1087, percent 1088, calories 1089, fibre 1090, Goals calorie floor 1092, create-path save after direct switch (1070, 1075), support address constant (1093, 1094).
 
 ## Blocked on Isa (do not retry)
 - Goals kJ range message (new strings in en, es, fr).
-- Shared whole-number helper: the same copy is in measurements.tsx, goals.tsx, targets.tsx. Merge needs OK.
+- Shared whole-number helper: same copy in measurements.tsx, goals.tsx, targets.tsx. Merge needs OK.
 - Macro grams and fibre maximum: none exists; 2^53 is a temporary cap. Goals refuses decimals silently: accept?
 - Nutrition meal list day: today or picked day (dashboard/nutrition.tsx:73).
 - mutations.ts:567: a 400 or 403 edit shows nothing.
@@ -49,15 +50,15 @@ TestPG: 101 tests, none skipped. At round 1084: Go 49 packages ok, verify passed
 - Row 23 flows: delete_account.yaml needs a throwaway account; new_user_first_meal and paywall_storekit need accounts that never finished onboarding.
 
 ## Spotted, not fixed
-SaveFood saves first, no error if the server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals. Gym exercise picker loading and error not read. Gym queue flush not traced. food/detail draft() rounds. support.tsx fails Prettier. privacy.tsx and profile share export logic (needs OK). 5 ft with unreadable inches saves a 152 cm draft (blocked by inches error).
+SaveFood saves first, no error if server refuses. Scan card cannot explain over-limit. Toast after leaving My Meals. 403 on covered ai-consent shows Allow. Lint import rules. expo export. Duplicates: SavedMealsList and RecipesList; two useApi hooks; four units property files. Notifications plan UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Six notification tests under src/lib/notifications should move to src/__tests__. swapSavedId copies the whole savedFoods list. Secrets scan flags TOKEN literals. Strava and WHOOP errors give no reason. Dev only: seed meals. support.tsx fails Prettier. privacy.tsx and profile share export logic (needs OK).
 
 ## Parked
 Row 23 simulator runs (Maestro needed). Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. Saved food and streak freezes bypass the queue. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. row27_soak header says E2E_PASSWORD (it is the email code). Round instructions expect 20 TestPG tests; 101 run.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below-floor values, never raises them. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Prompts up to 5 numbered steps (loop limit), up to 3 screens of one kind, one task. Grams keep one decimal, calories whole. Goals fields take whole numbers only (no new maximum). Support address lives in src/lib/config/support.ts (SUPPORT_EMAIL); web copy left alone.
-Round 1094: chose the queued support test step (tiny, blocks nothing, no Isa decision).
-Jev signals not followed: the queued step is small and needs no Isa decision.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female); Goals refuses below-floor values, never raises them. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Keyed sessions use key={session}. Same-frame double taps use refs. Shared hooks need Isa's OK. Always name loop/phase4. Grams keep one decimal, calories whole. Goals fields take whole numbers only. Support address lives in src/lib/config/support.ts (SUPPORT_EMAIL); web copy left alone.
+Out-of-range onboarding drafts are saved while typing (by design); Continue refuses them.
+Round 1095: chose the onboarding ft/in bug (real wrong value stored, small fix). Jev not followed: concrete, small task.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore). Variables in jest.mock factories start with 'mock'. Linking.openURL is a jest.fn: call mockClear before counting. Repo's Jest only renders *.render.test.tsx files. Only *.render.test.tsx files render screens. Export uses Share.share, not Linking. Never await a press while its request is held, and answer every held request.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. jest --ci, never -u. LUME_TEST_DATABASE_URL on lume_test_local. Timezone Adelaide. Never port 8081. Sign-in is an email code. Answer every held request or Jest waits 15 s. The React Compiler caches keyed bodies, so mocks must subscribe (useSyncExternalStore). Variables in jest.mock factories start with 'mock'. Linking.openURL is a jest.fn: call mockClear before counting. Only *.render.test.tsx files render screens. Export uses Share.share, not Linking. Never await a press while its request is held, and answer every held request.

@@ -97,8 +97,11 @@ export default function MeasurementsScreen() {
       return n == null ? null : Math.round(n);
     }
     const ft = parseFloat(feetText);
-    const inch = parseFloat(inchesText);
-    const total = (Number.isFinite(ft) ? ft : 0) * 12 + (Number.isFinite(inch) ? inch : 0);
+    // Blank inches are 0 (5 ft flat); inches that are no whole number are no height,
+    // rather than 0 inches the user never typed.
+    const inch = inchesText.trim() === '' ? 0 : wholeNumber(inchesText);
+    if (inch == null) return null;
+    const total = (Number.isFinite(ft) ? ft : 0) * 12 + inch;
     // Feet too large to convert are no height, as parseDecimal refuses them for cm.
     return Number.isFinite(total) && total > 0 ? Math.round(total * 2.54) : null;
   };

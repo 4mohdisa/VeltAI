@@ -16217,3 +16217,7 @@
 - 2026-12-04 00:53 Round 1094: chose the queued support test step (tiny, no Isa decision, blocks nothing), as the latest report recommended.
 - 2026-12-04 00:53 Round 1093 was a refactor (shared SUPPORT_EMAIL constant), not a bug find, so the clean streak stays at 0 and does not count toward the 10 needed.
 - 2026-12-04 00:53 Kept the web copy in web/lib/site.ts and the productName check as they are. Sharing config across packages needs Isa's OK.
+- 2026-12-04 00:54 Round 1095 chose the onboarding ft/in bug: it is a real wrong value stored, the fix is small, and the draft-while-typing decision is kept.
+- 2026-12-04 00:54 Goals decimal and junk message left queued: it needs Isa's OK on the stance (already in Blocked on Isa), so it is not started.
+- 2026-12-04 00:54 Gym picker left for later: it is a missing error state, lower risk than a wrong stored value.
+- 2026-12-04 00:54 Jev signals not followed: the queued bug is concrete and small, and the 15% stop reading does not apply because no owner step blocks it.
