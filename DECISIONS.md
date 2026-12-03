@@ -1281,3 +1281,8 @@ No code changed for this decision.
 - Changed assertion: `goals.accountSwitch.render.test.tsx` expected fibre "12,6" to save 13; it now saves nothing.
 - Onboarding calorie draft (`onboarding/targets.tsx`) takes whole numbers only (screen-local `wholeNumber`): bad input saves nothing, the box goes back to the shown target and the range is stated; no new maximum.
 - Switching back to cm after an unreadable ft/in height keeps the last good cm height (pinned by `src/__tests__/render/measurements.render.test.tsx`).
+
+## Exercise picker read failure offers Retry (Row 31, round 1108)
+
+- `useExercises` now returns `refetch`, and the picker's `LoadFailedNotice` gets `onRetry={refetch}`, as the templates, muscles and freeze screens already do. Retry uses the shared `common.tryAgain` copy, so no new string.
+- Changed assertion: `exercisePicker.failed.render.test.tsx` expected no Retry on a failed read ("useExercises has no refetch"); it now expects Retry and that it reads the library again.

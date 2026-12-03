@@ -162,12 +162,18 @@ export function useExercises(filters?: ExerciseFilters): {
   exercises: ExerciseLibraryItem[];
   loading: boolean;
   isError: boolean;
+  refetch: () => void;
 } {
   // Serialize the filter object into the dependency list so the fetch re-runs
   // when the caller changes category/search.
   const key = JSON.stringify(filters ?? {});
-  const { data, loading, isError } = useApi<ExerciseLibraryItem[]>(() => api.gym.getExercises(filters), [], [key], isExercises);
-  return { exercises: data, loading, isError };
+  const { data, loading, isError, refetch } = useApi<ExerciseLibraryItem[]>(
+    () => api.gym.getExercises(filters),
+    [],
+    [key],
+    isExercises,
+  );
+  return { exercises: data, loading, isError, refetch };
 }
 
 export function useGymPatterns(): {

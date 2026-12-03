@@ -16266,3 +16266,17 @@
 - 2026-12-04 01:08 Clean streak reset to 0: round 1105 found and fixed a real bug, so it does not count toward the 10 clean rounds.
 - 2026-12-04 01:08 Kept the Jev ask and stop signals ignored: the brief forbids ask, and no concrete Isa-only blocker exists.
 - 2026-12-04 01:08 Recorded the cardio minutes whole-number rule as a fourth copy: it joins the existing Blocked item on the shared whole-number helper, which still needs Isa's OK.
+- 2026-12-04 01:09 Round 1106 report was flagged partly done. Used the one allowed follow-up rule, but the open part (refused required Duration) is a product call, so it is parked under Blocked on Isa instead of a second round on it.
+- 2026-12-04 01:09 Chose the gym exercise picker over the Duration fix because the Duration fix needs Isa's product decision on Finish behaviour.
+- 2026-12-04 01:09 Round 1106 is not a clean round (a bug was fixed), so the clean streak stays at 0.
+- 2026-12-04 01:09 Ignored Jev's ask and stop signals; the brief forbids action ask and says to park and carry on.
+- 2026-12-04 01:09 Full checkpoint suite deferred until the clean streak allows it.
+- 2026-12-04 01:10 Chose the gym exercise picker: it is the open queue item and needs one small, testable change.
+- 2026-12-04 01:10 Loop script rejected the last prompt for having 8 numbered steps (limit 5). This prompt uses 5 steps. The brief's 8-step allowance is not used while the loop enforces 5.
+- 2026-12-04 01:10 Required Duration stays with Isa (not touched this round).
+- 2026-12-04 01:10 No full checkpoint this round: the clean streak is 0 and the next full run follows the first clean round.
+- 2026-12-04 01:10 Round 1109 re-issues the rejected round 1108 prompt with the branch rule first and five steps, as the loop note requires.
+- 2026-12-04 01:10 Picked the gym exercise picker because it is already in progress and needs no product call.
+- 2026-12-04 01:10 Required Duration guard (block Finish with a message) is queued next as a manager decision, since the brief says to decide and not wait for Isa; the new string goes in en only.
+- 2026-12-04 01:10 Jev advised ask at 56%; not used, because the brief forbids ask and the next step is a safe small task.
+- 2026-12-04 01:10 Only the changed and new test files run this round; the full suite waits for a checkpoint.
