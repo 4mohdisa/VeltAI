@@ -17593,3 +17593,12 @@
 - 2026-12-05 04:25 Recorded the repeated blocker (server Idempotency-Key on POST recipes and POST gym templates) under Blocked on Isa and will not retry it. The recipe and template audits both stop at it.
 - 2026-12-05 04:25 Row 31 clean-round counter stays at 0 of 10: rounds 1407 and 1408 were fixes, not clean rounds.
 - 2026-12-05 04:25 Notes trimmed to fit the 600 word limit. Finished items were removed; open items and Isa's list were kept.
+- 2026-12-05 04:26 Round 1410 is not a checkpoint: round 1409 was one, and two closing checks in a row are not allowed.
+- 2026-12-05 04:26 Picked the log double-write audit: it is the NEXT item from the last report and a real data risk (duplicate food logs).
+- 2026-12-05 04:26 Refactor of sendSavedDelete and sendDelete deferred: it does not count toward Row 31 and a bug fix comes first.
+- 2026-12-05 04:26 The full gates checkpoint moved to round 1415 so it does not follow a checkpoint directly.
+- 2026-12-05 04:26 Row 31 clean count stays 0 of 10; this round is only clean if it finds nothing and changes nothing.
+- 2026-12-05 04:27 The last prompt was rejected for 8 numbered steps (validator max 5), so this prompt has 5 steps and one component. The brief's override line was not applied by the validator.
+- 2026-12-05 04:27 Chose the recipe and saved-meal log guard over addExerciseToTemplate and the refactor: a user-facing double log comes first.
+- 2026-12-05 04:27 Jev says stop 34%, but no stop condition is met and the risk is not dangerous, so the loop continues.
+- 2026-12-05 04:27 App side only; no backend Idempotency-Key, which is still Blocked on Isa.
