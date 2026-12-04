@@ -8,7 +8,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import { router, useFocusEffect, type Href } from 'expo-router';
+import { useFocusEffect, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Card } from '@/components/display/Card';
@@ -30,6 +30,7 @@ import { currentStreak } from '@/lib/data/gymStore';
 import { monthSummary, monthTitle, monthView, useGymMonth } from '@/lib/data/gymRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { formatWeekdayDate } from '@/lib/formatting';
+import { usePushOnce } from '@/lib/nav';
 
 // The design's lumeFade on the page. Reanimated needs the curve as a function, so
 // this is motion.easing.enter's bezier. Runs on mount only: the tab stays mounted,
@@ -101,17 +102,7 @@ export default function GymLogScreen() {
   );
   // One push per visit, whichever row or button is tapped: a quick second tap would open its
   // screen twice. Coming back to the Gym tab arms it again.
-  const opening = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      opening.current = false;
-    }, []),
-  );
-  const open = (href: Href) => {
-    if (opening.current) return;
-    opening.current = true;
-    router.push(href);
-  };
+  const { pushOnce } = usePushOnce();
   const reload = useCallback(() => {
     refetch();
     refetchMonth();
@@ -171,7 +162,7 @@ export default function GymLogScreen() {
           <Card
             variant="elevated"
             padded={false}
-            onPress={() => open('/gym/streak')}
+            onPress={() => pushOnce('/gym/streak')}
             accessibilityLabel={t('gym.streakDetailLabel', { count: streak.current })}
             style={{ paddingVertical: space.md, paddingHorizontal: space.lg }}
           >
@@ -224,7 +215,7 @@ export default function GymLogScreen() {
             <GymSessionButton
               logged={false}
               disabled={gymLoading || gymError != null}
-              onPress={() => open('/gym/log-session')}
+              onPress={() => pushOnce('/gym/log-session')}
             />
           ) : null}
 
@@ -236,10 +227,10 @@ export default function GymLogScreen() {
           <SettingsList
             title={t('gym.training')}
             rows={[
-              { icon: 'calendar', label: t('gym.mySchedule'), onPress: () => open('/gym/schedule' as Href) },
-              { icon: 'barbell', label: t('gym.myWorkouts'), onPress: () => open('/gym/templates' as Href) },
-              { icon: 'snow', label: t('gym.applyStreakFreeze'), onPress: () => open('/gym/freeze') },
-              { icon: 'time', label: t('gym.sessionHistory'), onPress: () => open('/gym/history') },
+              { icon: 'calendar', label: t('gym.mySchedule'), onPress: () => pushOnce('/gym/schedule' as Href) },
+              { icon: 'barbell', label: t('gym.myWorkouts'), onPress: () => pushOnce('/gym/templates' as Href) },
+              { icon: 'snow', label: t('gym.applyStreakFreeze'), onPress: () => pushOnce('/gym/freeze') },
+              { icon: 'time', label: t('gym.sessionHistory'), onPress: () => pushOnce('/gym/history') },
             ]}
           />
         </Animated.View>

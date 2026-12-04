@@ -16897,3 +16897,10 @@
 - 2026-12-05 00:25 This is a refactor round, so it does not count toward the Row 31 clean-round exit rule.
 - 2026-12-05 00:27 Kept the checkpoint over Jev's top pick (gym.tsx move). Reason: the loop script marks this round as a checkpoint, and the last full Jest run was round 1249 with one failing test still open. The gym.tsx move edits a file with six pushes and a source-grep test, so it should start from a known full-suite baseline.
 - 2026-12-05 00:27 Checkpoint changes no files, so no source-grep test can break this round.
+- 2026-12-05 00:28 Round 1255 takes the queued gym.tsx push guard move, as the queue says, because it is one file and the source-grep test is already known.
+- 2026-12-05 00:28 The push guard move is a refactor round, so it does not count toward Row 31 clean rounds (still 0 of 10).
+- 2026-12-05 00:28 Next checkpoint stays at 1262. Only tsc and the changed tests run this round.
+- 2026-12-05 00:28 1255: previous prompt rejected for covering more than one screen. Rewritten to one component (gym.tsx) plus its own source-grep test, which is part of the same step.
+- 2026-12-05 00:28 1255: kept the gym tab push guard as the next task (queue order). Jev ranks the same pick at 95% run, so no change of mind.
+- 2026-12-05 00:28 1255: prompt uses the rejected-prompt rule: one component, five numbered steps, branch rule and report format in the prompt.
+- 2026-12-05 00:28 Notes condensed to fit the 600 word limit. Finished work and repeated lines merged. No open decision was dropped.

@@ -27,7 +27,7 @@ test('Summary logs a session in one tap', () => {
 });
 
 test('the Gym tab does not: its button opens the sheet', () => {
-  expect(gymTab).toContain("onPress={() => open('/gym/log-session')}");
+  expect(gymTab).toContain("onPress={() => pushOnce('/gym/log-session')}");
   expect(gymTab).toContain('<GymSessionButton');
 });
 
