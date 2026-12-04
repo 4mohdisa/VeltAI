@@ -17493,3 +17493,7 @@
 - 2026-12-05 03:49 Recorded the saved-food edit fix (round 1383) as a bug found, so the clean-round count stays at 0.
 - 2026-12-05 03:49 Kept Isa's open questions (6, 7, 14, 15, 16) on the Blocked list; none were approved or refused.
 - 2026-12-05 03:49 Did not add a new English string unless the fix needs one; es and fr remain untouched.
+- 2026-12-05 03:51 Chose the flush-refusal test as a single follow-up to round 1384, because the report says that path is untested and the fix changed it.
+- 2026-12-05 03:51 Kept the prompt to 5 numbered steps, since the loop rejects longer prompts.
+- 2026-12-05 03:51 Left the sendSavedDelete and sendDelete merge, the saved-food bounds gap and the English 'Exercise' fallback for later rounds, to keep this round to one task.
+- 2026-12-05 03:51 Counted 1384 as a bug found (refused delete silently reappearing) and reset the clean-round count to 0.
