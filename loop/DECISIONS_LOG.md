@@ -17433,3 +17433,7 @@
 - 2026-12-05 03:25 Quick-add, saved, add, detail, custom-food, new-recipe and session are parked as later one-screen rounds, to keep each round small.
 - 2026-12-05 03:25 The helper is added in nav.ts so the later screens can reuse it without duplicating logic.
 - 2026-12-05 03:25 Round 1372 counts toward Row 31 only if it finds a bug. A helper plus a fix on a known bug is treated as the fix round, not a bug hunt round.
+- 2026-12-05 03:27 Chose quick-add.tsx for round 1373: it is a known spotted close bug and a stale-data bug hunt, so the round counts toward Row 31 if it finds a bug.
+- 2026-12-05 03:27 Round 1372 freeze close fix counted as a bug found (close did nothing with nothing behind it). Clean streak stays at 0 of 10.
+- 2026-12-05 03:27 Refactor candidates are not counted toward Row 31, so they wait until after the bug round.
+- 2026-12-05 03:27 Checkpoint stays at 1380 as set by Isa's notes.

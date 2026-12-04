@@ -1,0 +1,35 @@
+// Row 31, round 1373: the Quick add sheet's close (src/app/food/quick-add.tsx) goes
+// back to the screen behind it, or to the Food tab when it was opened with nothing
+// behind it, where it used to do nothing. Mounts the real screen.
+import { router } from 'expo-router';
+
+import QuickAddScreen from '@/app/food/quick-add';
+import { act, findAll, renderScreen } from './helpers';
+
+let mockCanGoBack = true;
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => mockCanGoBack },
+  useLocalSearchParams: () => ({}),
+  usePathname: () => '/food/quick-add',
+}));
+
+function pressClose() {
+  const tree = renderScreen(<QuickAddScreen />);
+  jest.clearAllMocks();
+  const [sheet] = findAll(tree, (p) => typeof p.onClose === 'function');
+  act(() => (sheet.props.onClose as () => void)());
+}
+
+test('close with nothing behind the sheet goes to the Food tab', () => {
+  mockCanGoBack = false;
+  pressClose();
+  expect(router.back).not.toHaveBeenCalled();
+  expect(router.replace).toHaveBeenCalledWith('/(tabs)/food');
+});
+
+test('close with a screen behind the sheet goes back to it', () => {
+  mockCanGoBack = true;
+  pressClose();
+  expect(router.back).toHaveBeenCalledTimes(1);
+  expect(router.replace).not.toHaveBeenCalled();
+});

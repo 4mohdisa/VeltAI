@@ -36,6 +36,7 @@ import { SLOTS } from '@/lib/data/mappers';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { closeOrFallback } from '@/lib/nav';
 import { queueSession } from '@/lib/offline/queue';
 
 /** The design's figure: 250 kcal to start, ±50 on the discs, four add-on presets. */
@@ -142,7 +143,7 @@ export default function QuickAddScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-      <SheetContent variant="leading" title={t('addMenu.quickAdd')} onClose={() => router.canGoBack() && router.back()}>
+      <SheetContent variant="leading" title={t('addMenu.quickAdd')} onClose={() => closeOrFallback(router, '/(tabs)/food')}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xl }}>
           {editing ? null : disc('remove', t('food.quickAddDecrease', { step: STEP }), () => setKcal((n) => Math.max(0, n - STEP)))}
           <Pressable
