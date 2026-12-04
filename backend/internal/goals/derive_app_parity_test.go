@@ -28,3 +28,30 @@ func TestDeriveGoalsMatchesApp(t *testing.T) {
 		}
 	}
 }
+
+// TestDeriveGoalsMatchesAppTable pins six fixed cases (male and female, metric
+// and imperial, the shared sedentary, light and moderate levels, and one at the
+// calorie floor). src/lib/onboarding/deriveTargetsParity.test.ts holds the same
+// cases and outputs for the app's deriveTargets, which takes cm and kg, so its
+// imperial rows convert with the same factors this package uses.
+func TestDeriveGoalsMatchesAppTable(t *testing.T) {
+	cases := []struct {
+		name string
+		in   DeriveInput
+		want DerivedGoals
+	}{
+		{"male metric sedentary lose", DeriveInput{Age: 35, Sex: "male", Height: 180, HeightUnit: "cm", Weight: 85, WeightUnit: "kg", ActivityLevel: "sedentary", Goal: "lose"}, DerivedGoals{Calories: 1770, Protein: 153, Carbs: 179, Fat: 49, Fibre: 25}},
+		{"female metric moderate muscle", DeriveInput{Age: 28, Sex: "female", Height: 165, HeightUnit: "cm", Weight: 60, WeightUnit: "kg", ActivityLevel: "moderate", Goal: "muscle"}, DerivedGoals{Calories: 2310, Protein: 120, Carbs: 314, Fat: 64, Fibre: 32}},
+		{"male imperial light eat_healthier", DeriveInput{Age: 40, Sex: "male", Height: 70, HeightUnit: "in", Weight: 180, WeightUnit: "lb", ActivityLevel: "light", Goal: "eat_healthier"}, DerivedGoals{Calories: 2380, Protein: 147, Carbs: 300, Fat: 66, Fibre: 33}},
+		{"female imperial moderate track", DeriveInput{Age: 30, Sex: "female", Height: 64, HeightUnit: "in", Weight: 140, WeightUnit: "lb", ActivityLevel: "moderate", Goal: "track"}, DerivedGoals{Calories: 2080, Protein: 114, Carbs: 276, Fat: 58, Fibre: 29}},
+		{"male metric light muscle", DeriveInput{Age: 50, Sex: "male", Height: 175, HeightUnit: "cm", Weight: 78, WeightUnit: "kg", ActivityLevel: "light", Goal: "muscle"}, DerivedGoals{Calories: 2490, Protein: 156, Carbs: 311, Fat: 69, Fibre: 35}},
+		{"female at the calorie floor", DeriveInput{Age: 60, Sex: "female", Height: 150, HeightUnit: "cm", Weight: 45, WeightUnit: "kg", ActivityLevel: "sedentary", Goal: "lose"}, DerivedGoals{Calories: 1200, Protein: 81, Carbs: 145, Fat: 33, Fibre: 25}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := DeriveGoals(tc.in); got != tc.want {
+				t.Errorf("DeriveGoals(%+v) = %+v, want %+v", tc.in, got, tc.want)
+			}
+		})
+	}
+}

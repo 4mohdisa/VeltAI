@@ -17047,3 +17047,8 @@
 - 2026-12-05 01:07 Kept the prompt to 5 numbered steps and the required DONE, CHECKED, BLOCKED, NEXT report format.
 - 2026-12-05 01:07 Told the prompt not to retry the blocked gymSession.unitKg label, since Isa has already said not to.
 - 2026-12-05 01:07 Required a fail-without-fix proof for the new test, per the gotcha rule.
+- 2026-12-05 01:08 Chose the parity test: it is on the handover NEXT list and is a property method in the Row 31 rotation.
+- 2026-12-05 01:08 Counted 1284 as a bug (celebration volume ignored the user's weight unit), so the clean-round count resets to 0 of 10.
+- 2026-12-05 01:08 Parked the lb one-decimal display question: it matches TodayCard, so it is consistency, not a confirmed bug.
+- 2026-12-05 01:08 Kept the Blocked list unchanged; the lb value box label stays blocked on Isa and is not retried.
+- 2026-12-05 01:08 Next checkpoint stays at round 1290 (full Jest and Go -race).

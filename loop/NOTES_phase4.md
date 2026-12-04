@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 1284, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1285, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps. Every prompt states the branch rule first and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 8 numbered steps (Isa 26 Nov). Every prompt states the branch rule first and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1275: tsc 0, Jest 537 suites (4,751 tests), Go -race 49 packages ok. Tests added 1278 to 1283 not yet in a full run. Next checkpoint 1290 (full Jest and Go -race).
+1275: tsc 0, Jest 537 suites (4,751 tests), Go -race 49 packages ok. Tests added 1278 to 1284 not yet in a full run. Next checkpoint 1290 (full Jest and Go -race).
 
 ## Row 31 exit
-Clean rounds since last bug (1281): 1 of 10 (1283 counted clean).
-Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273, 1281.
+Clean rounds since last bug (1284): 0 of 10.
+Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273, 1281, 1284.
 Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint rounds; 1277, 1279, 1282.
-1284: pending (bug hunt on celebration volume unit).
+1285: pending (parity bug hunt, Go DeriveGoals vs app deriveTargets).
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Rows say built, never verified (Isa verifies).
@@ -18,15 +18,16 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 Push guard: usePushOnce in src/lib/nav.ts, used in tab bar, Food, Gym, plan, meals, Profile settings rows. Update source-grep tests after each change.
 Export: useExportShare() in src/lib/exportShare.ts, used by profile/index.tsx and profile/privacy.tsx. Signed out sends no request. Share subject settings.exportTitle.
 Gym session: seedOf(row) in src/app/gym/session.tsx merges last session over plan. LastSets carries weight_unit (gymRange.ts).
+Celebration volume: log-session.tsx reads useUnitPreferences().weight (1284).
 
 ## Fixed
-1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274 1281.
+1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274 1281 1284.
 Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280.
 
 ## Loop queue
-1284: bug hunt, log-session celebration volume unit (first prompt rejected for missing branch rule; rewritten).
+1285: Go DeriveGoals vs app deriveTargets parity table test.
 Then rotate: read screen code, property test, diff review of changed files, rerun verify. Checkpoint 1290.
-Later: Go DeriveGoals vs app deriveTargets parity test; Go 'active' activity level vs app ActivityLevel type.
+Later: Go 'active' activity level vs app ActivityLevel type.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -43,12 +44,12 @@ Product, shared helper, platform, copy, feedback switch and tooling items: OWNER
 Gym value box always says kg after a weight (gymSession.unitKg), even for lb rows. Needs an en only key. Do not retry.
 
 ## Not fixed (spotted)
-Lint import rules. expo export. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Number bar whole mode turns 12.5 into 125. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Restore toast has no account check (profile/index.tsx). Export duplicated in profile/index.tsx and profile/privacy.tsx. Same-frame second Finish on root-opened /gym/session can open already-logged sheet (rare). Recents on recipe screen only cover selected day (product choice). Go 'active' (1.725) not in app ActivityLevel. Log-session celebration volume in kg whatever unit (being checked in 1284).
+Lint import rules. expo export. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Number bar whole mode turns 12.5 into 125. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Restore toast has no account check (profile/index.tsx). Export duplicated in profile/index.tsx and profile/privacy.tsx. Same-frame second Finish on root-opened /gym/session can open already-logged sheet (rare). Recents on recipe screen only cover selected day (product choice). Go 'active' (1.725) not in app ActivityLevel. Lb celebration volume shows one decimal (matches TodayCard, consistency only).
 
 ## Parked
-Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. Go DeriveGoals parity test. Shared expo-router mock in render/setup.ts has no useNavigation (gym session tests carry their own). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source.
+Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. Shared expo-router mock in render/setup.ts has no useNavigation (gym session tests carry their own). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Screens refuse a goal below the floor (clampCalories(x) !== x); store clampCalories only raises or lowers as a backstop. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Refused input saves nothing. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Export subject: settings.exportTitle. Save-before-confirm food bug not found (no SaveFood component). Tests that open Profile use the shared expo-router mock in render/setup.ts. Jev ask rejected (no-ask rule). Prompt capped at 5 steps.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Screens refuse a goal below the floor (clampCalories(x) !== x); store clampCalories only raises or lowers as a backstop. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Refused input saves nothing. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Export subject: settings.exportTitle. Save-before-confirm food bug not found (no SaveFood component). Tests that open Profile use the shared expo-router mock in render/setup.ts. Jev ask rejected (no-ask rule). Jev signals are advisory only.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Pass changed test files to Jest separately. Source-grep tests break on refactors. Spy on expo-router with jest.requireMock. React Compiler wraps onPress. Never pgrep -fl on node wrappers. Prove each new test by removing its fix first.
