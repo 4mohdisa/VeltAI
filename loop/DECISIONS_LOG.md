@@ -17137,3 +17137,13 @@
 - 2026-12-05 01:40 Picked summaryOf fallback first: it is a concrete, reproducible code read bug that touches a known lb user path and can be fixed in one small change.
 - 2026-12-05 01:40 Jev suggested ask at 57%. Rejected: the no-ask rule holds, and stop is not warranted while Row 31 is at 0 of 10 clean rounds.
 - 2026-12-05 01:40 Lb label for the gym value box (gymSession.unitKg) stays blocked on Isa. Not retried.
+- 2026-12-05 01:42 Round 1305 flagged as partly done by the loop. Its only leftover (the lb value box label) is Isa's copy decision and already on Blocked on Isa, so no follow-up round was spent on it. Counted the plan unit fix as BUILT.
+- 2026-12-05 01:42 Bug 1305 (plan weight unit fallback) recorded as fixed. Summary now uses unitOf(values, weightUnit), one helper shared with the save path.
+- 2026-12-05 01:42 Chose bodyweight reps over the two refactors: it is a real wrong number a user sees in volume, and it is a bug hunt item.
+- 2026-12-05 01:42 Clean round counter stays at 0 of 10 because 1305 was a bug.
+- 2026-12-05 01:42 Summary template spacing ('60lb' with no space) parked as wording, not a bug fix.
+- 2026-12-05 01:42 Chose the bodyweight volume bug because the notes mark it in progress and it is a real data error.
+- 2026-12-05 01:42 Rewrote the rejected prompt to state the loop/phase4 only rule up front, forbid git and branch switching, and keep the report format, as the loop note asked.
+- 2026-12-05 01:42 Ran action run, not ask, per the no-questions rule; Jev's ask signal was not followed.
+- 2026-12-05 01:42 Recorded the lb summary unit fix (unitOf helper) as Fixed, since the latest report says it is done and tested.
+- 2026-12-05 01:42 Kept the lb value box label and the comma in whole-number mode as Isa blocked items, not retried.
