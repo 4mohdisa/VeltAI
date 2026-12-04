@@ -2,9 +2,7 @@
 // Full vertical timeline from wake to bedtime. Meal slots show the target
 // calories and three cuisine-matched suggestions; the gym slot is marked. Tap a
 // meal → Add Meal pre-filled with that slot. No AI rationale card for v1 (row 17, decision b).
-import { useCallback, useRef } from 'react';
 import { View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 
@@ -17,6 +15,7 @@ import { color, radius, space } from '@/lib/design/tokens';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { usePlan } from '@/lib/data';
+import { usePushOnce } from '@/lib/nav';
 import type { PlanEntry } from '@/lib/mock/data';
 
 const iconFor: Record<PlanEntry['kind'], string> = {
@@ -30,17 +29,8 @@ export default function PlanDetailScreen() {
   const { t } = useTranslation();
   const { plan } = usePlan();
   const energyUnit = useUnitPreferences().energy;
-  const opening = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      opening.current = false;
-    }, []),
-  );
-  const openAdd = (slot: string) => {
-    if (opening.current) return;
-    opening.current = true;
-    router.push({ pathname: '/food/add', params: { slot } });
-  };
+  const { pushOnce } = usePushOnce();
+  const openAdd = (slot: string) => pushOnce({ pathname: '/food/add', params: { slot } });
   return (
     <Screen title={t('plan.title')} showBack>
       {plan.length === 0 ? (

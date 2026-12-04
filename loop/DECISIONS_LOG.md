@@ -16904,3 +16904,6 @@
 - 2026-12-05 00:28 1255: kept the gym tab push guard as the next task (queue order). Jev ranks the same pick at 95% run, so no change of mind.
 - 2026-12-05 00:28 1255: prompt uses the rejected-prompt rule: one component, five numbered steps, branch rule and report format in the prompt.
 - 2026-12-05 00:28 Notes condensed to fit the 600 word limit. Finished work and repeated lines merged. No open decision was dropped.
+- 2026-12-05 00:29 Kept the queue order: plan.tsx is the next push guard, then food.tsx, then the 1262 checkpoint. Reason: the queue is already agreed and the change is small.
+- 2026-12-05 00:29 Scoped the round to one component, as the loop limit requires. Reason: one component per prompt.
+- 2026-12-05 00:29 Refactor rounds do not count toward the Row 31 exit, so the clean round count stays at 0 of 10. Reason: the exit rule excludes refactor rounds.
