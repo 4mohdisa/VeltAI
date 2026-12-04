@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1355 next)
+# Lume Loop Notes: Phase 4 (round 1357 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 8 numbered steps per prompt (Isa 26 Nov). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 8 numbered steps per prompt (the loop rejected a 8 step prompt once: use 5 to be safe). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1350 clean: tsc 0; Jest 550 suites, 4,866 tests; Go -race 50 ok; lint 0. Next checkpoint 1365.
 
 ## Row 31 exit
-Clean bug-free rounds: 0 of 10. Last bug 1351 (gym seedOf unit, fixed in session.tsx).
-Counted: bug rounds. Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
+Clean bug-free rounds: 2 of 10 (1354 log-session, 1355 new-template; no bug). Last bug 1351 (gym seedOf unit, fixed).
+Counted: bug hunt rounds. Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
@@ -19,11 +19,12 @@ Server refuses unknown body and gym units. Migrations 20261205000001 and 2026120
 Gym seedOf: weight from last session carries its unit; none means user's weight unit.
 
 ## Loop queue
-Now: 1355 bug hunt on src/app/gym/new-template.tsx save path.
+Now: 1356 bug hunt on src/app/gym/schedule.tsx (assign template to day).
 Then: 1365 checkpoint.
 Later (refactor, not counted): Jest pin for LB_TO_KG and INCH_TO_CM; Go LbToKg and InchToCm test.
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 8).
 Later: food log save path hunt.
+Later: createTemplate retry can duplicate a workout (no idempotency key). Server change, needs its own round.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -47,7 +48,7 @@ Later: food log save path hunt.
 gymSession.unitKg always says kg (needs en only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure.
 
 ## Not fixed (spotted)
-units.ts: LB_PER_KG 2.2046226218 and LB_TO_KG 0.453592 not exact reciprocals. Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. log-session.tsx line 74 English fallback 'Exercise'. Celebration 'Nice' leaves sheet open when no screen behind it. planned_weight_unit is on template_exercises, not gym_exercises. /tmp .bak files (not ours, leave alone).
+units.ts: LB_PER_KG 2.2046226218 and LB_TO_KG 0.453592 not exact reciprocals. Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. log-session.tsx line 74 English fallback 'Exercise'. Celebration 'Nice' leaves sheet open when no screen behind it. planned_weight_unit is on template_exercises, not gym_exercises. /tmp .bak files (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
@@ -57,6 +58,8 @@ Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie f
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. lume_test_local has no migrations applied. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists.
 
-LATEST CLAUDE CODE REPORT (1354): no bug in log-session.tsx save path; no change, no test. tsc 0. Spotted: log-session.tsx line 74 English fallback; celebration leaves sheet open when opened with no screen behind it. Next suggested: new-template.tsx save path.
+LATEST CLAUDE CODE REPORT (1355): no bug in new-template.tsx save path. No change, no test. tsc 0.
 
-JEV: run 60% (advisory). Automatic flag on 1354 judged false (tsc was run, 0 errors). Chose the bug hunt that counts toward exit.
+JEV: run 75% (advisory). Chose the bug hunt that counts toward exit.
+
+LOOP NOTE: 1356 prompt rejected (8 numbered steps, max 5 per loop). Rewrote with 5 steps and re-issued.

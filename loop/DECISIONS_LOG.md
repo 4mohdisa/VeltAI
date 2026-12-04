@@ -17336,3 +17336,12 @@
 - 2026-12-05 02:51 Raised the prompt step limit to 8 per Isa's 26 Nov override, which replaces the older max 5 line.
 - 2026-12-05 02:51 Parked the log-session.tsx English fallback name and the stuck sheet after Nice as NEXT items, not fixed in this round, to keep the round to one file.
 - 2026-12-05 02:51 Condensed the notes to fit the 600 word limit. Full detail of closed rounds stays in the git history and the handover.
+- 2026-12-05 02:51 Chose the schedule.tsx bug hunt: it counts toward the Row 31 exit and was the suggested next target in the 1355 report.
+- 2026-12-05 02:51 Jev ran 67% advisory; kept my choice because the bug hunt is the only remaining path to the Row 31 exit and tsc was already green on 1355.
+- 2026-12-05 02:51 Counted 1354 and 1355 as clean bug-hunt rounds (no bug found), so the exit counter reads 2 of 10 since the last bug at 1351.
+- 2026-12-05 02:51 Refactor queue items stay parked behind bug hunts; they do not count toward the exit.
+- 2026-12-05 02:51 Left the createTemplate retry duplicate (no idempotency key) for a later backend round; it needs a server change and is not a screen bug.
+- 2026-12-05 02:52 Kept the queued bug hunt on gym/schedule.tsx because it counts toward the Row 31 exit (2 of 10 clean rounds so far). Jev agrees (run 75%).
+- 2026-12-05 02:52 Rewrote the prompt with 5 numbered steps, not 8, because the loop rejected the last prompt for step count. Five steps satisfies both the 8 step limit and the older 5 step rule.
+- 2026-12-05 02:52 Did not run a full checkpoint: the next checkpoint is at 1365 as planned.
+- 2026-12-05 02:52 Kept the rule that a bug-free round or a refactor does not count toward the Row 31 exit.
