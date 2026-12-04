@@ -38,11 +38,11 @@ function typedStrings(seed: number): string[] {
 const donePill = (tree: ReturnType<typeof renderScreen>) =>
   findAll(tree, (p) => typeof p.onPress === 'function' && p.minTapTarget === false)[0];
 
-function renderBar(mode: NumberEntryMode, value = '') {
+function renderBar(mode: NumberEntryMode, value = '', maxLength = MAX_LENGTH) {
   const onChange = jest.fn();
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
-      <NumberEntryBar label="Amount" value={value} mode={mode} onChange={onChange} onDone={jest.fn()} />
+      <NumberEntryBar label="Amount" value={value} mode={mode} maxLength={maxLength} onChange={onChange} onDone={jest.fn()} />
     </SafeAreaProvider>,
   );
   const input = tree.root.findByProps({ accessibilityLabel: 'Amount', autoFocus: true });
@@ -177,6 +177,21 @@ describe('round 1315: a pasted thousands comma in decimal mode', () => {
     ['', '', 0],
   ])('%p is kept as %p', (typed, shown, value) => {
     const { onChange, type } = renderBar('decimal');
+    type(typed);
+    expect(onChange).toHaveBeenCalledWith(shown, value);
+  });
+});
+
+describe('round 1317: a pasted es-style number in decimal mode', () => {
+  test.each([
+    ['1.234,5', '1234.5', 1234.5],
+    ['12.345,678', '12345.678', 12345.678],
+    ['1.234', '1.234', 1.234],
+    ['1,234.5', '1234.5', 1234.5],
+    ['0,500', '0.500', 0.5],
+    ['', '', 0],
+  ])('%p is kept as %p', (typed, shown, value) => {
+    const { onChange, type } = renderBar('decimal', '', 10);
     type(typed);
     expect(onChange).toHaveBeenCalledWith(shown, value);
   });

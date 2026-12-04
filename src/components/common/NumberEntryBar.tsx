@@ -31,14 +31,17 @@ export type NumberEntryBarProps = {
 
 // The native keyboard feeds the whole string: a decimal comma (es/fr keyboards)
 // reads as a point, unless the text is grouped in thousands (a pasted 1,234 or
-// 1,234.5), strip what the mode disallows, keep a single decimal group, drop
-// leading zeros. Whole-number mode rounds a pasted decimal rather than dropping
-// its point, so 12.5 is kept as 13, never as 125.
+// 1,234.5; an es-style 1.234,5 drops its grouping points first), strip what the
+// mode disallows, keep a single decimal group, drop leading zeros. Whole-number
+// mode rounds a pasted decimal rather than dropping its point, so 12.5 is kept
+// as 13, never as 125.
 const THOUSANDS_GROUPED = /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/;
+const POINT_GROUPED = /^[1-9]\d{0,2}(\.\d{3})+,\d*$/;
 
 function sanitise(raw: string, mode: NumberEntryMode): string {
-  const kept = raw
-    .replace(/,/g, mode === 'decimal' && !THOUSANDS_GROUPED.test(raw) ? '.' : '')
+  const text = mode === 'decimal' && POINT_GROUPED.test(raw) ? raw.replace(/\./g, '') : raw;
+  const kept = text
+    .replace(/,/g, mode === 'decimal' && !THOUSANDS_GROUPED.test(text) ? '.' : '')
     .replace(/[^0-9.]/g, '')
     .replace(/^(\d*\.\d*).*$/, '$1');
   const whole = mode === 'decimal' || !kept.includes('.') ? kept : /\d/.test(kept) ? String(Math.round(parseFloat(kept))) : '';

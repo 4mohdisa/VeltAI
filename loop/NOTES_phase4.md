@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 1316, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1317, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt. Every prompt ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt (the brief now allows 8; keep prompts small anyway). Every prompt ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 Last full checkpoint 1313 green: tsc 0, Jest 549 suites, 4,826 tests, 10 snapshots; Go -race 49 ok; migrations passed; secrets clean; manifest OK.
-Lint clean at 1314 (expo lint, max-warnings 0).
+Lint clean at 1314 (expo lint, max-warnings 0). 1316 gym session suites green (72 suites, 407 tests).
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10 (1315 decimal comma bug, tests failed before fix).
-Bugs: 1235 1236 1237 1246 1248 1263 1264 1268 1273 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294 1295 1296 1298 1303 1305 1315.
+Clean rounds since last bug: 0 of 10 (1316 same-frame Finish bug).
+Bugs: 1235 1236 1237 1246 1248 1263 1264 1268 1273 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294 1295 1296 1298 1303 1305 1315 1316.
 Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only rounds; 1277 1279 1282 1290 1297; 1298 fix rounds; 1302; 1304; 1306 to 1309; 1311 to 1314.
 
 ## Status
@@ -17,19 +17,18 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 ## Code notes
 Push guard: usePushOnce in src/lib/nav.ts. Update source-grep tests after each change.
 Export: useExportShare() in src/lib/exportShare.ts.
-Gym session: seedOf(row), inputFor(unit), unitOf(values, weightUnit) in src/app/gym/session.tsx.
+Gym session: seedOf(row), inputFor(unit), unitOf(values, weightUnit) in src/app/gym/session.tsx. Root /gym/session: leavingRef cleared by a useEffect on states (1316).
 Muscle volume: backend sums in kg (weight missing = 1.0). App converts with kgToDisplay in volumeOf.
 Formatting: -0 guarded with || 0 in all formatters. Property test in src/__tests__/unitsSigned.properties.test.ts.
-Decimal entry: NumberEntryBar sanitise (1315). Comma is a thousands separator only if the whole text is grouped in thousands (first group 1 to 3 digits, not starting 0; then ,ddd groups; optional decimal). Otherwise comma is a decimal point.
+Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands separator. Decimal mode: comma is a thousands separator only if the whole text is grouped in thousands (1315). Dot-and-comma es style (1317): '1.234,5' gives 1234.5.
 Parity: Go DeriveGoals and app deriveTargets agree on six cases (1285).
 
 ## Fixed
-1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294 1295 1296 1298 1303 1305 1306 1308 1315.
+1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294 1295 1296 1298 1303 1305 1306 1308 1315 1316.
 Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280 1285 1307.
 
 ## Loop queue
-1316: same-frame second Finish on root /gym/session (repro test first, then guard by reusing the existing ref guard).
-Later: pasted es-style '1.234,5' in decimal mode gives 1.234 (needs rule decision).
+1317: pasted '1.234,5' in decimal mode gives 1234.5 (in progress).
 Later: mutation proof of bodyFromOnboarding unit-path tests (1312).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor).
 Later: dedupe busy and stale guard shared by restore and useExportShare (refactor).
@@ -44,9 +43,9 @@ Later: stored muscle totals stay mixed kg and lb until rebuilt (server side).
 4. Project Prettier config.
 5. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr.
 6. Name the screen and button for the save-before-confirm food bug, if still seen.
-7. Decide whether root-opened /gym/session same-frame Finish needs a guard (round 1316 adds one unless Isa says no).
-8. Decide Go 'active' (1.725) activity level: add to app or remove from Go.
-9. Confirm 1315 decimal readings: '1,234.5' is grouped; '0,500' gives 0.5; empty gives ('', 0).
+7. Decide Go 'active' (1.725) activity level: add to app or remove from Go.
+8. Confirm 1315 decimal readings: '1,234.5' is grouped; '0,500' gives 0.5; empty gives ('', 0).
+9. Confirm 1317 rule: '1.234,5' gives 1234.5 (dot thousands, comma decimal when the last separator is a comma); '1.234' stays 1.234.
 10. Decide the comma in whole-number mode (NumberEntryBar).
 11. Decide the lb label for the gym value box, and whether muscle volume numbers get a unit label.
 12. Decide bodyweight reps in /gym/muscles volume: a keep, or b count as 0 (plus volumeNote copy in en, es, fr and a backend change).
@@ -60,7 +59,7 @@ Bodyweight reps in /gym/muscles volume (weight 1 server rule, option a or b).
 es and fr plannedSetsWeight have no space before unit. Needs Isa's OK.
 
 ## Not fixed (spotted)
-Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Restore and useExportShare each build their own busy and stale guard. Go 'active' not in app ActivityLevel. Five rounded 0.453592 literals in backend. weight_unit has no check constraint. Muscle volume: bodyweight reps count as weight 1 on server only. Stored mixed-unit muscle totals wrong until rebuilt. 'es-style 1.234,5 gives 1.234'. 76 suites print console output. hooks.ts bodyFromOnboarding converts inches with its own 2.54. HeightUnit 'ftin' in app vs server 'in' (harmless while onboarding sends cm only).
+Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Restore and useExportShare each build their own busy and stale guard. Go 'active' not in app ActivityLevel. Five rounded 0.453592 literals in backend. weight_unit has no check constraint. Muscle volume: bodyweight reps count as weight 1 on server only. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. hooks.ts bodyFromOnboarding converts inches with its own 2.54. HeightUnit 'ftin' in app vs server 'in' (harmless while onboarding sends cm only).
 
 ## Parked
 Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. About 60 old /tmp/*.bak files (not ours, leave alone).

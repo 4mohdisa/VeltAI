@@ -17180,3 +17180,7 @@
 - 2026-12-05 01:54 Accepted the 1315 readings for now ('1,234.5' is grouped; '0,500' gives 0.5; empty input gives ('', 0)). Isa confirmation stays in NEXT, not blocking.
 - 2026-12-05 01:54 Chose the same-frame Finish bug (1316) over the es-style '1.234,5' case, because it follows the double tap guard rule already in DECISIONS and needs no product call. The '1.234,5' case needs a rule decision first.
 - 2026-12-05 01:54 Refactor of the shared busy and stale guard stays in the queue; it does not count toward the Row 31 exit.
+- 2026-12-05 01:56 Round 1316 fix (same-frame second Finish on root /gym/session) counted as a bug fix: tests failed before the fix, passed after.
+- 2026-12-05 01:56 es-style '1.234,5' rule: dot is thousands and comma is decimal only when the last separator is a comma and every dot separates 3-digit groups. Chosen by me because the queue asked for it; Isa should confirm (added to his list).
+- 2026-12-05 01:56 Plain '1.234' in decimal mode stays 1.234: it is ambiguous and no rule was approved to change it.
+- 2026-12-05 01:56 Refactors (busy guard dedupe, literal folding) stay parked: they do not count toward the Row 31 exit.

@@ -1318,3 +1318,7 @@ No code changed for this decision.
 ## A pasted thousands comma in decimal mode is a separator (Row 31, round 1315, 2026-12-05)
 
 - In decimal mode, `NumberEntryBar.tsx` reads commas as thousands separators only when the whole text is grouped in thousands: a leading group of 1 to 3 digits not starting with 0, then one or more ",ddd" groups, then an optional decimal part. So "1,234" gives 1234 and "1,234.5" gives 1234.5. Any other comma is a decimal point: "12,5" gives 12.5, and "0,500" gives 0.5 (no one writes five hundred that way). Whole-number mode already dropped every comma and is unchanged. Typing key by key is unaffected, because the field shows the sanitised point after the first comma. Pinned by `numberEntryBarProperties.render.test.tsx` (round 1315 block).
+
+## A pasted es-style number in decimal mode keeps its decimal comma (Row 31, round 1317, 2026-12-05)
+
+- In decimal mode, `NumberEntryBar.tsx` drops the points first when the whole text is point-grouped in thousands and ends in a decimal comma: a leading group of 1 to 3 digits not starting with 0, one or more ".ddd" groups, then ",digits". So "1.234,5" gives 1234.5. Plain "1.234" has no comma and stays 1.234; the round 1315 comma rule is unchanged, and whole-number mode is unchanged. At the bar's default 6-character cap, a longer result such as "12.345,678" (9 characters once kept) is refused whole, as any over-long entry is. Pinned by `numberEntryBarProperties.render.test.tsx` (round 1317 block).
