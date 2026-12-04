@@ -20,6 +20,7 @@ import { useEntitlement } from '@/lib/billing/entitlement';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import { hasProEntitlement, isBillingEnabled, presentPaywall, restorePurchases } from '@/lib/billing/purchases';
 import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
+import { onePaywallAtATime } from '@/lib/billing/upgradePrompt';
 import { useServerEntitlement } from '@/lib/data';
 import { navigate, paywallHref } from '@/lib/nav';
 import { isDevBuild } from '@/lib/env';
@@ -109,26 +110,29 @@ export default function SubscriptionScreen() {
     }
     // Every outcome answered — 'unavailable' (UI module missing, or no
     // offering/paywall configured) previously did nothing at all, so the
-    // button looked broken (audit 2026-08-09).
-    await onceForPaywall(queueSession(), async (isCurrent) => {
-      const outcome = await presentPaywall();
-      if (!isCurrent()) return;
-      switch (outcome) {
-        case 'purchased':
-        case 'restored':
-          showToast({ message: t('subscription.welcomePro'), tone: 'success' });
-          refresh();
-          break;
-        case 'unavailable':
-          showToast({ message: t('subscription.plansUnavailable'), tone: 'error' });
-          break;
-        case 'error':
-          showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
-          break;
-        case 'cancelled':
-          break; // dismissing the sheet is a choice
-      }
-    });
+    // button looked broken (audit 2026-08-09). A 402 paywall already open (the shared
+    // onePaywallAtATime) makes the tap do nothing.
+    await onceForPaywall(queueSession(), () =>
+      onePaywallAtATime(queueSession(), async (isCurrent) => {
+        const outcome = await presentPaywall();
+        if (!isCurrent()) return;
+        switch (outcome) {
+          case 'purchased':
+          case 'restored':
+            showToast({ message: t('subscription.welcomePro'), tone: 'success' });
+            refresh();
+            break;
+          case 'unavailable':
+            showToast({ message: t('subscription.plansUnavailable'), tone: 'error' });
+            break;
+          case 'error':
+            showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+            break;
+          case 'cancelled':
+            break; // dismissing the sheet is a choice
+        }
+      }),
+    );
   };
 
   return (

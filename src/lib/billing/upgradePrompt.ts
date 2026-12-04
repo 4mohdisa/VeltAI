@@ -25,7 +25,7 @@ export function isUpgradeRequired(e: unknown): e is ApiError {
 // for every caller, keyed by session: while one refusal is answered, another for the same
 // session adds nothing, and the next account's refusal is never held up by this one's.
 // Nothing follows the paywall here, so no answer can reach the next account.
-const onePaywallAtATime = ownerGuard(queueSession);
+export const onePaywallAtATime = ownerGuard(queueSession);
 
 /**
  * Handle a caught error that may be an entitlement refusal: says why (the

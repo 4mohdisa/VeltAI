@@ -17231,3 +17231,12 @@
 - 2026-12-05 02:12 Round 1326 was a bug fix, so it does not add to the clean round count. Clean rounds stay at 0 of 10.
 - 2026-12-05 02:12 Kept the prompt to 5 numbered steps, inside the cap in the notes.
 - 2026-12-05 02:12 Left the open ownerGuard clear-on-run-end question (NEXT Isa 13) unchanged; the prompt says not to change ownerGuard behaviour.
+- 2026-12-05 02:14 Chose the shared paywall guard: it is a concrete, open bug from 1327's NEXT and it counts as a bug round for the Row 31 exit. Jev leans to ask or run; ask is not allowed, so run.
+- 2026-12-05 02:14 Kept the 1327 'no isCurrent' choice: nothing runs after presentPaywall returns, so a check there would be dead code.
+- 2026-12-05 02:14 Refactors (literal folding, migration) stay parked; they do not count toward the Row 31 exit.
+- 2026-12-05 02:14 Clean rounds since last bug stays 0 of 10 (bug at 1326 and fix at 1327 and 1328 do not count).
+- 2026-12-05 02:14 Round 1328 prompt was rejected as covering more than one screen, so it was re-issued as round 1329 scoped to one screen (subscription.tsx See plans only).
+- 2026-12-05 02:14 The shared guard is reached by exporting the existing onePaywallAtATime, so no second guard is written.
+- 2026-12-05 02:14 Removal proof is required before the round can count as a fix, as in the earlier rounds.
+- 2026-12-05 02:14 Rounds 1324 to 1328 stay as bug fix rounds; this round does not count toward the Row 31 clean-round exit.
+- 2026-12-05 02:14 Full suites wait for a checkpoint round, so only changed and dependent tests run now.

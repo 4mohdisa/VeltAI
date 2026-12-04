@@ -27,6 +27,8 @@ import {
 import en from '@/lib/i18n/locales/en.json';
 import { paywallHref } from '@/lib/nav';
 import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
+import { handleUpgradeRequired } from '@/lib/billing/upgradePrompt';
+import { ApiError } from '@/lib/api';
 import { queueSession, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import SubscriptionScreen from '@/app/profile/subscription';
@@ -428,6 +430,36 @@ describe('round 1325: See plans', () => {
     expect(showToast).not.toHaveBeenCalled();
     expect(router.push).not.toHaveBeenCalled();
     expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  describe('round 1328: See plans and a 402 paywall never present together', () => {
+    const refusal = () => new ApiError(402, 'This feature is part of Lume Pro.', { upgradeRequired: true, reason: 'expired' });
+
+    test('See plans, then a 402 refusal, presents the paywall once', async () => {
+      const close = paywallOpen();
+      const tree = await renderNotEntitled();
+      await act(async () => seePlans(tree)());
+      await act(async () => {
+        await handleUpgradeRequired(refusal());
+      });
+      expect(presentPaywall).toHaveBeenCalledTimes(1);
+      await act(async () => close('CANCELLED'));
+    });
+
+    test('a 402 refusal, then See plans, presents the paywall once', async () => {
+      const close = paywallOpen();
+      const tree = await renderNotEntitled();
+      let refused: Promise<boolean> = Promise.resolve(true);
+      await act(async () => {
+        refused = handleUpgradeRequired(refusal());
+      });
+      await act(async () => seePlans(tree)());
+      expect(presentPaywall).toHaveBeenCalledTimes(1);
+      await act(async () => {
+        close('CANCELLED');
+        await refused;
+      });
+    });
   });
 
   test('a purchase answered for the same account still welcomes the user', async () => {
