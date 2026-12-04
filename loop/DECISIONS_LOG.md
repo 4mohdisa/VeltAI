@@ -17152,3 +17152,6 @@
 - 2026-12-05 01:43 Last report flagged for tests not run: no code changed in round 1307, so there was nothing to test. Treated as the one allowed follow-up, now closed. Not repeated.
 - 2026-12-05 01:43 Declined Jev's ask (no-ask rule) and stop (no stop condition is met: no danger, no hosted service, the only open item needs Isa but gates are green).
 - 2026-12-05 01:43 Bodyweight muscle volume recorded in Blocked on Isa so it is not retried.
+- 2026-12-05 01:45 Chose the flagged follow-up for 1308 because the rule allows one follow-up round per flagged task, and the unrun parity test could hide a real break.
+- 2026-12-05 01:45 Kept the follow-up to the en change and its tests, with no es or fr edits, since English only and es and fr are off limits.
+- 2026-12-05 01:45 Did not run the full suite; checkpoint rounds are set by the loop script, and this follow-up is scoped to the changed key.
