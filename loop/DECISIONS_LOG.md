@@ -17073,3 +17073,6 @@
 - 2026-12-05 01:15 Clean round count reset to 0 of 10 because 1288 found a bug.
 - 2026-12-05 01:15 Jev ask suggestion (38%) not followed: the no-ask rule stands. Jev advisory only.
 - 2026-12-05 01:15 Queue unchanged: 1289 diff review, 1290 checkpoint. Volume edge case (999.6) parked, low value.
+- 2026-12-05 01:17 1289: celebration shows a dash, not 0 min, when no minutes can be derived (the save records no duration). Reason: consistent with the calories slot, and the test fails without the fix.
+- 2026-12-05 01:17 1290: this round is the checkpoint the loop note asks for, so it runs only tsc and full Jest and changes no files.
+- 2026-12-05 01:17 Go -race moved to the next round so this checkpoint stays one thing only, as the loop note asks.
