@@ -17501,3 +17501,12 @@
 - 2026-12-05 03:52 Chose the queued bug hunt (gym/schedule.tsx) over the saved-food bounds fix, because the queue says bug hunt next and the checkpoint is at 1390.
 - 2026-12-05 03:52 Removed the saved-food edit hunt from Now: it finished in round 1384.
 - 2026-12-05 03:52 Saved-food bounds and the 'Exercise' fallback stay in Not fixed for a later round, since both are real but not the current bug hunt step.
+- 2026-12-05 03:54 Chose saved-food bounds over the 1390 checkpoint: the checkpoint is four rounds away and the bounds gap is a real finding already queued next.
+- 2026-12-05 03:54 Round 1386 counts as a bug found (an older refused schedule choice rolled back a newer choice for the same day); the clean-round count stays at 0.
+- 2026-12-05 03:54 Not using the 1386 report's suggestion to run the checkpoint now, since it is not due until 1390.
+- 2026-12-05 03:54 Kept the rule of five numbered steps per prompt (Isa's override allows eight, but the loop rejects more than five).
+- 2026-12-05 03:54 Removed the schedule refusal item from the queue because it is fixed and tested.
+- 2026-12-05 03:54 Rewrote the rejected prompt to one screen (custom-food.tsx) and 5 numbered steps, per the loop note.
+- 2026-12-05 03:54 Kept the saved-food bounds task as the Now item; checkpoint 1390 stays next.
+- 2026-12-05 03:54 Row 31 bug count unchanged until this round's result is known; this round is not counted yet.
+- 2026-12-05 03:54 Trimmed NOTES to under 600 words; moved refactor items into one line.
