@@ -17176,3 +17176,7 @@
 - 2026-12-05 01:53 1314: lint is clean (expo lint, max-warnings 0, no findings), so nothing went to LAUNCH_ERRORS.md. Lint stage closed.
 - 2026-12-05 01:53 1315: a comma followed by exactly three digits with no dot is a thousands separator in decimal mode, matching whole-number mode. Otherwise a comma is a decimal point. Chosen because it is a small, testable parser fix on a known bug.
 - 2026-12-05 01:53 1315 counts as a bug round only if the new tests fail before the fix.
+- 2026-12-05 01:54 Round 1315 counts as a bug: its 2 new cases failed before the fix, so the clean-round streak resets to 0 of 10.
+- 2026-12-05 01:54 Accepted the 1315 readings for now ('1,234.5' is grouped; '0,500' gives 0.5; empty input gives ('', 0)). Isa confirmation stays in NEXT, not blocking.
+- 2026-12-05 01:54 Chose the same-frame Finish bug (1316) over the es-style '1.234,5' case, because it follows the double tap guard rule already in DECISIONS and needs no product call. The '1.234,5' case needs a rule decision first.
+- 2026-12-05 01:54 Refactor of the shared busy and stale guard stays in the queue; it does not count toward the Row 31 exit.

@@ -459,7 +459,6 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
       if (router.canGoBack()) router.back();
       else {
-        leavingRef.current = false;
         setSaving(false);
         // Saved: the next Finish needs fresh ticks, even in a mode that opens ticked.
         setStates((prev) =>
@@ -470,6 +469,13 @@ function GymSession({ session }: { session: number }): JSX.Element {
     },
     [plannedRows, extras, states, today, mode, revalidate, weightUnit],
   );
+
+  // Opened at the root, a save leaves the screen open with every row unticked. The
+  // guard stays set until those rows have rendered, so a second tap in the same
+  // frame cannot finish the ticks just saved and ask to save them again.
+  useEffect(() => {
+    leavingRef.current = false;
+  }, [states]);
 
   // A second workout on a logged day is allowed, but only once the user confirms it.
   // This device's own log counts too: the server may not have it yet (offline queue).
