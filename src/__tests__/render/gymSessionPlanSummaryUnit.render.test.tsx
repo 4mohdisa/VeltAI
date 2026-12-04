@@ -51,9 +51,9 @@ const units = useSettingsStore.getState().units;
 afterEach(() => useSettingsStore.setState({ units }));
 
 test.each([
-  ['lb', null, '@ 60lb'],
-  ['kg', null, '@ 60kg'],
-  ['lb', 'kg', '@ 60kg'],
+  ['lb', null, '@ 60 lb'],
+  ['kg', null, '@ 60 kg'],
+  ['lb', 'kg', '@ 60 kg'],
 ] as const)('a %s user with plan unit %p sees %p', (weight, planUnit, shown) => {
   useSettingsStore.setState({ units: { ...units, weight } });
   (useToday as jest.Mock).mockReturnValue({ today: todayWith(planUnit), loading: false, isError: false, revalidate: jest.fn() });

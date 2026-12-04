@@ -17147,3 +17147,8 @@
 - 2026-12-05 01:42 Ran action run, not ask, per the no-questions rule; Jev's ask signal was not followed.
 - 2026-12-05 01:42 Recorded the lb summary unit fix (unitOf helper) as Fixed, since the latest report says it is done and tested.
 - 2026-12-05 01:42 Kept the lb value box label and the comma in whole-number mode as Isa blocked items, not retried.
+- 2026-12-05 01:43 Took Jev's pick (summary template space). Reason: a visible defect ('60lb') that is small, en only, and needs no Isa decision, so it fits the time box. Not a wording review round: it fixes a missing space that reads as broken.
+- 2026-12-05 01:43 Round 1307 (bodyweight volume) closed as BLOCKED, no code change. The report found the weight-1 rule is server side and tied to the copy in gymMuscles.volumeNote, which is blocked for Isa. Parked until Isa picks option a or b. It does not count as a clean round.
+- 2026-12-05 01:43 Last report flagged for tests not run: no code changed in round 1307, so there was nothing to test. Treated as the one allowed follow-up, now closed. Not repeated.
+- 2026-12-05 01:43 Declined Jev's ask (no-ask rule) and stop (no stop condition is met: no danger, no hosted service, the only open item needs Isa but gates are green).
+- 2026-12-05 01:43 Bodyweight muscle volume recorded in Blocked on Isa so it is not retried.

@@ -600,7 +600,7 @@
     "distanceLabel": "{{name}} distance in kilometres, optional",
     "rpeLabel": "RPE — effort (optional)",
     "plannedSets": "{{sets}} × {{reps}}",
-    "plannedSetsWeight": "{{sets}} × {{reps}} @ {{weight}}{{unit}}",
+    "plannedSetsWeight": "{{sets}} × {{reps}} @ {{weight}} {{unit}}",
     "effortValue": "{{value}} / 10"
   },
   "gymHistory": {
