@@ -17526,3 +17526,6 @@
 - 2026-12-05 04:00 Round 1392: chose the Go saved-food bounds task (candidate 1) because it is the next queued item and closes a real server gap where the app checks limits but the backend does not.
 - 2026-12-05 04:00 Refactors (candidates 2 and 3) do not count toward Row 31 and wait until the bounds task is done.
 - 2026-12-05 04:00 Kept the checkpoint due at round 1400 and did not run a full suite this round.
+- 2026-12-05 04:01 Round 1393: property test on units.ts (candidate 1), since it is a logic bug hunt that can count toward Row 31 and the notes flag the non exact reciprocals.
+- 2026-12-05 04:01 Refactor of sendSavedDelete and sendDelete waits (not counted toward Row 31).
+- 2026-12-05 04:01 Checkpoint stays due at round 1400.
