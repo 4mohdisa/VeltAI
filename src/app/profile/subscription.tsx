@@ -22,6 +22,8 @@ import { hasProEntitlement, isBillingEnabled, presentPaywall, restorePurchases }
 import { useServerEntitlement } from '@/lib/data';
 import { navigate, paywallHref } from '@/lib/nav';
 import { isDevBuild } from '@/lib/env';
+import { queueSession } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -52,18 +54,21 @@ export default function SubscriptionScreen() {
   const { t } = useTranslation();
   const [restoring, setRestoring] = useState(false);
   const [managing, setManaging] = useState(false);
+  // The busy states only update on the next render, so a second tap in the same frame
+  // would open the page or start a StoreKit restore again. Keyed by session, so a run
+  // answered after a sign-out or account change says nothing to the next account.
+  const [onceForManage] = useState(() => ownerGuard(queueSession));
+  const [onceForRestore] = useState(() => ownerGuard(queueSession));
 
-  const manage = async () => {
-    if (managing) return;
-    setManaging(true);
-    if (!(await openManageSubscription())) {
-      showToast({ message: t('profile.manageSubscriptionFailed'), tone: 'error' });
-    }
-    setManaging(false);
-  };
+  const manage = () =>
+    onceForManage(queueSession(), async (isCurrent) => {
+      setManaging(true);
+      const opened = await openManageSubscription();
+      if (!opened && isCurrent()) showToast({ message: t('profile.manageSubscriptionFailed'), tone: 'error' });
+      setManaging(false);
+    });
 
   const restore = async () => {
-    if (restoring) return;
     if (!billing) {
       showToast({
         message: isDevBuild() ? t('profile.billingNotConfigured') : t('profile.purchasesUnavailable'),
@@ -71,19 +76,22 @@ export default function SubscriptionScreen() {
       });
       return;
     }
-    setRestoring(true);
-    try {
-      const info = await restorePurchases();
-      showToast({
-        message: hasProEntitlement(info) ? t('profile.subscriptionRestored') : t('profile.noPurchasesToRestore'),
-        tone: hasProEntitlement(info) ? 'success' : 'info',
-      });
-      refresh();
-    } catch {
-      showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
-    } finally {
-      setRestoring(false);
-    }
+    await onceForRestore(queueSession(), async (isCurrent) => {
+      setRestoring(true);
+      try {
+        const info = await restorePurchases();
+        if (!isCurrent()) return;
+        showToast({
+          message: hasProEntitlement(info) ? t('profile.subscriptionRestored') : t('profile.noPurchasesToRestore'),
+          tone: hasProEntitlement(info) ? 'success' : 'info',
+        });
+        refresh();
+      } catch {
+        if (isCurrent()) showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+      } finally {
+        setRestoring(false);
+      }
+    });
   };
 
   const seePlans = async () => {

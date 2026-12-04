@@ -17210,3 +17210,10 @@
 - 2026-12-05 02:02 Chose the queued 1322 refactor, which matches the planned order and Isa's rule that refactors split per component.
 - 2026-12-05 02:02 Kept the helper for useExportShare only this round; restore follows in 1323 so each prompt touches one component.
 - 2026-12-05 02:02 Did not add a never-cleared ref for the second Finish tap (1321 report): the existing guard is correct and the rounds 1316 tests cover it.
+- 2026-12-05 02:04 Chose the subscription.tsx bug hunt over Jev's top pick (restore refactor). Reason Jev cannot see: the 1322 report found a real unguarded path (state-only guard, no stale check) in subscription.tsx. A real bug is more useful for the Row 31 exit than a refactor, which does not count toward it.
+- 2026-12-05 02:04 The restore refactor stays queued as the next refactor round, after this bug round.
+- 2026-12-05 02:04 Jev signals treated as advisory. Risk 1.4 with low confidence (0.24): kept the round to one file and a small fix, with no new screens.
+- 2026-12-05 02:04 Ownership of ownerGuard clears when each run ends, as both existing guards do. Isa is asked to confirm this from the 1322 report (it is in BLOCKED there, not a new question).
+- 2026-12-05 02:04 Chose the subscription bug hunt over the restore refactor, as decided in 1322: the finding is a real unguarded path, and bug rounds count toward the Row 31 exit.
+- 2026-12-05 02:04 Kept the prompt to 5 numbered steps, because the loop rejected the last prompt for having 8 steps. The 8 step limit in the brief is not used here.
+- 2026-12-05 02:04 Used the owner function queueSession for the restore guard, to match the profile restore that is queued after this round.

@@ -20,6 +20,7 @@ import { APPLE_SUBSCRIPTIONS_URL } from '@/lib/billing/subscriptionLinks';
 import { __setPurchasesModule, setDevEntitled, type CustomerInfo, type PurchasesModule } from '@/lib/billing/purchases';
 import en from '@/lib/i18n/locales/en.json';
 import { paywallHref } from '@/lib/nav';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import SubscriptionScreen from '@/app/profile/subscription';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -127,6 +128,13 @@ describe('Manage subscription', () => {
     act(async () => {
       (buttonWithTitle(tree, title)!.props.onPress as () => void)();
     });
+  /** Presses twice in one act, before the screen renders again. */
+  const pressTwiceInOneFrame = (tree: Awaited<ReturnType<typeof renderEntitled>>, title: string) =>
+    act(async () => {
+      const onPress = buttonWithTitle(tree, title)!.props.onPress as () => void;
+      onPress();
+      onPress();
+    });
 
   test('the button is busy while the Apple page opens, then idle again', async () => {
     let finish!: () => void;
@@ -192,6 +200,59 @@ describe('Manage subscription', () => {
     } finally {
       __setPurchasesModule(null);
     }
+  });
+
+  test('round 1323: two Manage taps in the same frame open the page once', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    open.mockClear();
+    const tree = await renderEntitled();
+    await pressTwiceInOneFrame(tree, 'Manage subscription');
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  describe('round 1323: Restore Purchases', () => {
+    const restorePurchases = jest.fn(async (): Promise<CustomerInfo> => NOT_ENTITLED);
+    beforeEach(() => {
+      restorePurchases.mockClear();
+      __setPurchasesModule(fakeStore({ restorePurchases }));
+    });
+    afterEach(async () => {
+      __setPurchasesModule(null);
+      await setQueueAccount(null);
+    });
+
+    test('two taps in the same frame start one restore', async () => {
+      const tree = await renderEntitled();
+      await pressTwiceInOneFrame(tree, 'Restore Purchases');
+      await settle();
+      expect(restorePurchases).toHaveBeenCalledTimes(1);
+      expect(showToast).toHaveBeenCalledTimes(1);
+    });
+
+    test('a restore answered after the account changed shows nothing', async () => {
+      let finish!: () => void;
+      restorePurchases.mockImplementationOnce(() => new Promise((r) => (finish = () => r(NOT_ENTITLED))));
+      const tree = await renderEntitled();
+      await press(tree, 'Restore Purchases');
+      await act(async () => {
+        await setQueueAccount('user_other');
+        finish();
+      });
+      await settle();
+      expect(showToast).not.toHaveBeenCalled();
+      expect(buttonWithTitle(tree, 'Restore Purchases')!.props.loading).toBe(false);
+    });
+
+    test('a store failure still shows the store error, and nothing restored still says so', async () => {
+      const tree = await renderEntitled();
+      restorePurchases.mockRejectedValueOnce(new Error('store down'));
+      await press(tree, 'Restore Purchases');
+      await settle();
+      expect(showToast).toHaveBeenLastCalledWith({ message: en.profile.storeUnreachable, tone: 'error' });
+      await press(tree, 'Restore Purchases');
+      await settle();
+      expect(showToast).toHaveBeenLastCalledWith({ message: en.profile.noPurchasesToRestore, tone: 'info' });
+    });
   });
 });
 
