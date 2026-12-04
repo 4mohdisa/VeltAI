@@ -2,8 +2,9 @@
 // Full vertical timeline from wake to bedtime. Meal slots show the target
 // calories and three cuisine-matched suggestions; the gym slot is marked. Tap a
 // meal → Add Meal pre-filled with that slot. No AI rationale card for v1 (row 17, decision b).
+import { useCallback, useRef } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 
@@ -29,6 +30,17 @@ export default function PlanDetailScreen() {
   const { t } = useTranslation();
   const { plan } = usePlan();
   const energyUnit = useUnitPreferences().energy;
+  const opening = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      opening.current = false;
+    }, []),
+  );
+  const openAdd = (slot: string) => {
+    if (opening.current) return;
+    opening.current = true;
+    router.push({ pathname: '/food/add', params: { slot } });
+  };
   return (
     <Screen title={t('plan.title')} showBack>
       {plan.length === 0 ? (
@@ -97,7 +109,7 @@ export default function PlanDetailScreen() {
               minTapTarget={false}
               accessibilityLabel={t('plan.addTitle', { title: entry.title })}
               // Meal titles ARE the slot names ('Breakfast'/'Lunch'/'Dinner').
-              onPress={() => router.push({ pathname: '/food/add', params: { slot: entry.title } })}
+              onPress={() => openAdd(entry.title)}
             >
               {content}
             </Pressable>

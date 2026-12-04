@@ -16835,3 +16835,7 @@
 - 2026-12-05 00:05 Rewrote the rejected prompt to 5 numbered steps, the loop's current limit, and kept the branch rule and report format in it.
 - 2026-12-05 00:05 Told Claude Code to locate test files by name, since the exact paths were not confirmed in the notes.
 - 2026-12-05 00:05 Capped retries at two runs per failure, so a stuck test is parked instead of looping.
+- 2026-12-05 00:06 Kept the plan screen guard as the pick: Jev ranks it first at 93%, it is the next item in the queue, and it is one screen, which keeps the round small.
+- 2026-12-05 00:06 The shared push guard hook waits until the remaining per-screen guards are in, so one extraction can cover all of them at once.
+- 2026-12-05 00:06 Round 1241 is not a checkpoint. The checkpoint moves to round 1242 (full Jest, tsc, Go -race), since the Gym follow-up is finished.
+- 2026-12-05 00:06 Gym render test stale comment (gymStreakStripFootnote) is parked as harmless: the local mock is still valid.
