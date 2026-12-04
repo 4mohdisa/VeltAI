@@ -1,6 +1,6 @@
-# Lume Loop Notes: Phase 4 (round 1334 running)
+# Lume Loop Notes: Phase 4 (round 1335 running)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: one screen or component, max 5 numbered steps (script limit). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: one screen or component, max 8 numbered steps (Isa override 5). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1332 green: Go -race -count=1 50 packages ok; lint 0 findings.
@@ -8,7 +8,7 @@ Last full Jest: 550 suites, 4,865 tests, 10 snapshots. tsc 0.
 Due: full checkpoint (tsc, Jest, Go, lint) after onceForPaywall removal.
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10 (last bug 1326: paywall Subscribe and Restore double tap and stale account).
+Clean rounds since last bug: 0 of 10 (last bug 1334: barcode scanner closed during lookup opened detail sheet; fixed with mounted ref).
 Not counted: gate, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
 
 ## Status
@@ -19,11 +19,12 @@ Owner guard: src/lib/ownerGuard.ts, ownerGuard(current) gives a once per owner m
 402 paywall: onePaywallAtATime in src/lib/billing/upgradePrompt.ts.
 Shared restore guard: oneRestoreAtATime in src/lib/billing/restoreGuard.ts.
 Push guard: usePushOnce in src/lib/nav.ts. Gym session: seedOf, inputFor, unitOf in src/app/gym/session.tsx.
+Barcode scanner: mounted ref in src/app/food/barcode-scan.tsx stops late lookup answers after close.
 Muscle volume: backend sums in kg (weight missing = 1.0). App converts with kgToDisplay.
 Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands separator. Decimal mode: comma is a thousands separator only if the whole text is grouped in thousands (1315). Point-grouped with decimal comma: points dropped (1317).
 
 ## Loop queue
-1334 (running): barcode scanner closed during lookup opens detail sheet (bug hunt, read the screen).
+1335 (running): read food/detail.tsx for a late barcode answer after the sheet closes (bug hunt).
 Next: remove redundant onceForPaywall from subscription.tsx, then full checkpoint.
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor).
 Later: mutation proof of bodyFromOnboarding unit-path tests; add lb, in, null unit, null value cases.
@@ -60,6 +61,6 @@ Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --chec
 Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard. About 60 old /tmp/*.bak files (not ours, leave alone).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward the exit. Prompts: one screen or component, max 5 numbered steps.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward the exit.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting.

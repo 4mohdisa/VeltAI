@@ -17257,3 +17257,6 @@
 - 2026-12-05 02:20 Chose the barcode scanner bug hunt because it was queued as round 1333 and was already in progress. It counts toward the Row 31 exit.
 - 2026-12-05 02:20 Deferred onceForPaywall removal and the checkpoint to the next round, to keep this round to one bug.
 - 2026-12-05 02:20 Refactors (0.453592 and 2.54 literals) do not count toward the Row 31 exit, so they stay queued.
+- 2026-12-05 02:21 Chose the detail.tsx bug hunt over the onceForPaywall removal: the report named it as NEXT, and bug rounds count toward the Row 31 exit while refactors do not. Jev ranks run at 82%, which agrees.
+- 2026-12-05 02:21 Kept the onceForPaywall removal and the full checkpoint queued after this round.
+- 2026-12-05 02:21 Last bug recorded as 1334 (barcode scanner), so the clean round counter restarts at 0 of 10.
