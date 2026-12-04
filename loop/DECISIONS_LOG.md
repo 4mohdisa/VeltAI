@@ -17005,3 +17005,7 @@
 - 2026-12-05 00:54 Left the Gym Finish same-frame double tap parked: it is rare, the report says it is existing design, and a guard there could break the already-logged sheet.
 - 2026-12-05 00:54 Kept the prompt to 5 numbered steps, per the loop rule in the notes. The 8-step prompt was rejected before.
 - 2026-12-05 00:54 Bug hunt rounds with no bug count as clean rounds for the Row 31 exit rule, so no-bug results are still counted.
+- 2026-12-05 00:55 1277 chosen as a gate round because the automatic flag on 1276 said the type check was not run; the flag is answered with one run, not two rounds in a row of closing checks.
+- 2026-12-05 00:55 No Jest run in 1277: no test or source file changed since checkpoint 1275.
+- 2026-12-05 00:55 The root-opened /gym/session same-frame Finish case stays with Isa (NEXT item 8); it is a product choice, not a bug, so no guard is added.
+- 2026-12-05 00:55 Read only bug hunt rounds with no bug count as clean for the Row 31 exit rule; gate rounds do not.
