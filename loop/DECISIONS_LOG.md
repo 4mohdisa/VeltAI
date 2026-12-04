@@ -17260,3 +17260,12 @@
 - 2026-12-05 02:21 Chose the detail.tsx bug hunt over the onceForPaywall removal: the report named it as NEXT, and bug rounds count toward the Row 31 exit while refactors do not. Jev ranks run at 82%, which agrees.
 - 2026-12-05 02:21 Kept the onceForPaywall removal and the full checkpoint queued after this round.
 - 2026-12-05 02:21 Last bug recorded as 1334 (barcode scanner), so the clean round counter restarts at 0 of 10.
+- 2026-12-05 02:22 Chose the queued onceForPaywall removal over the pending-lookup test: it is in the queue, small, and cleans a known redundant guard before the full checkpoint.
+- 2026-12-05 02:22 Round counts as refactor, not toward the Row 31 exit (0 of 10 clean rounds unchanged).
+- 2026-12-05 02:22 If one paywall entry is not covered by the other guards, the prompt says stop and report instead of changing behaviour.
+- 2026-12-05 02:22 Full checkpoint (tsc, Jest, Go, lint) is the next round after this one, as the notes already say.
+- 2026-12-05 02:23 Rejected 1336 prompt had 8 steps; rewritten to 5 steps to match the loop limit.
+- 2026-12-05 02:23 Chose the onceForPaywall removal (already the stated NEXT) over the detail-sheet test; Jev ranked run at 47%.
+- 2026-12-05 02:23 1336 report: no bug found, no code change; accepted the 'no bug' result because detail.tsx has an active flag that stops late lookup answers.
+- 2026-12-05 02:23 Full checkpoint deferred to the round after this removal, so it covers the removal.
+- 2026-12-05 02:23 Refactor rounds do not count toward the Row 31 exit.
