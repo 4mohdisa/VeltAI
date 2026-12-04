@@ -17217,3 +17217,7 @@
 - 2026-12-05 02:04 Chose the subscription bug hunt over the restore refactor, as decided in 1322: the finding is a real unguarded path, and bug rounds count toward the Row 31 exit.
 - 2026-12-05 02:04 Kept the prompt to 5 numbered steps, because the loop rejected the last prompt for having 8 steps. The 8 step limit in the brief is not used here.
 - 2026-12-05 02:04 Used the owner function queueSession for the restore guard, to match the profile restore that is queued after this round.
+- 2026-12-05 02:06 Chose 1324 restore refactor: it closes a real concurrency gap (one restore from each screen can run at once), and the queue already had it next.
+- 2026-12-05 02:06 Row 31 clean count reset to 0 of 10: round 1323 found a real bug (manage and restore stale and same frame taps).
+- 2026-12-05 02:06 Refactor round does not count toward the Row 31 exit, per Isa's overrides.
+- 2026-12-05 02:06 Kept the seePlans guard as a bug candidate for a later bug round rather than bundling it into the refactor (one kind per prompt).

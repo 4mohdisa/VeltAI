@@ -20,7 +20,8 @@ import { APPLE_SUBSCRIPTIONS_URL } from '@/lib/billing/subscriptionLinks';
 import { __setPurchasesModule, setDevEntitled, type CustomerInfo, type PurchasesModule } from '@/lib/billing/purchases';
 import en from '@/lib/i18n/locales/en.json';
 import { paywallHref } from '@/lib/nav';
-import { setQueueAccount } from '@/lib/offline/queue';
+import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
+import { queueSession, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import SubscriptionScreen from '@/app/profile/subscription';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -241,6 +242,16 @@ describe('Manage subscription', () => {
       await settle();
       expect(showToast).not.toHaveBeenCalled();
       expect(buttonWithTitle(tree, 'Restore Purchases')!.props.loading).toBe(false);
+    });
+
+    test('round 1324: a restore still running from Profile refuses this one', async () => {
+      let finish: () => void = () => undefined;
+      const held = oneRestoreAtATime(queueSession(), () => new Promise<void>((r) => (finish = r)));
+      const tree = await renderEntitled();
+      await press(tree, 'Restore Purchases');
+      expect(restorePurchases).not.toHaveBeenCalled();
+      finish();
+      await held;
     });
 
     test('a store failure still shows the store error, and nothing restored still says so', async () => {

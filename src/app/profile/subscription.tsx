@@ -19,6 +19,7 @@ import { color, space } from '@/lib/design/tokens';
 import { useEntitlement } from '@/lib/billing/entitlement';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import { hasProEntitlement, isBillingEnabled, presentPaywall, restorePurchases } from '@/lib/billing/purchases';
+import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
 import { useServerEntitlement } from '@/lib/data';
 import { navigate, paywallHref } from '@/lib/nav';
 import { isDevBuild } from '@/lib/env';
@@ -54,11 +55,11 @@ export default function SubscriptionScreen() {
   const { t } = useTranslation();
   const [restoring, setRestoring] = useState(false);
   const [managing, setManaging] = useState(false);
-  // The busy states only update on the next render, so a second tap in the same frame
-  // would open the page or start a StoreKit restore again. Keyed by session, so a run
-  // answered after a sign-out or account change says nothing to the next account.
+  // The busy state only updates on the next render, so a second tap in the same frame
+  // would open the page again. Keyed by session, so a run answered after a sign-out or
+  // account change says nothing to the next account. Restore shares oneRestoreAtATime
+  // with Profile.
   const [onceForManage] = useState(() => ownerGuard(queueSession));
-  const [onceForRestore] = useState(() => ownerGuard(queueSession));
 
   const manage = () =>
     onceForManage(queueSession(), async (isCurrent) => {
@@ -76,7 +77,7 @@ export default function SubscriptionScreen() {
       });
       return;
     }
-    await onceForRestore(queueSession(), async (isCurrent) => {
+    await oneRestoreAtATime(queueSession(), async (isCurrent) => {
       setRestoring(true);
       try {
         const info = await restorePurchases();

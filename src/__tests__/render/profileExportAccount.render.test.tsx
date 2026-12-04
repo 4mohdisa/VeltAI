@@ -8,8 +8,9 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
 import { useToastStore } from '@/components/display/toastStore';
+import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
 import en from '@/lib/i18n/locales/en.json';
-import { setQueueAccount } from '@/lib/offline/queue';
+import { queueSession, setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, findAll, renderScreen, unmountAll } from './helpers';
 
 const mockExport = jest.fn();
@@ -177,4 +178,33 @@ test("A's restore still waiting on StoreKit does not block B's restore", async (
 
   expect(mockRestore).toHaveBeenCalledTimes(2);
   expect(useToastStore.getState().current?.message).toBe(en.profile.subscriptionRestored);
+});
+
+describe('round 1324: one restore at a time, shared with Subscription', () => {
+  const restoreRow = (tree: Awaited<ReturnType<typeof render>>) =>
+    findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.restorePurchases)[0];
+
+  test('two Restore taps in the same frame start one restore', async () => {
+    mockRestore.mockResolvedValue({});
+    const tree = await render();
+    const press = restoreRow(tree).props.onPress as () => void;
+    await act(async () => {
+      press();
+      press();
+    });
+    await settle();
+    expect(mockRestore).toHaveBeenCalledTimes(1);
+  });
+
+  test('a restore still running from Subscription refuses this one', async () => {
+    let finish: () => void = () => undefined;
+    const held = oneRestoreAtATime(queueSession(), () => new Promise<void>((r) => (finish = r)));
+    const tree = await render();
+    await act(async () => {
+      (restoreRow(tree).props.onPress as () => void)();
+    });
+    expect(mockRestore).not.toHaveBeenCalled();
+    finish();
+    await held;
+  });
 });

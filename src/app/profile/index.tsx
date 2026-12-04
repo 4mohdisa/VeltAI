@@ -31,6 +31,7 @@ import { GlassBackButton } from '@/components/navigation/GlassButtons';
 import { StreakCounter } from '@/components/domain/StreakCounter';
 import { showToast } from '@/components/display/toastStore';
 import { hasProEntitlement, isBillingEnabled, restorePurchases } from '@/lib/billing/purchases';
+import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
 import { useAppState } from '@/lib/auth/appState';
 import { isDevBuild } from '@/lib/env';
 import { usePushOnce } from '@/lib/nav';
@@ -39,16 +40,9 @@ import { queueSession } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
 
-// Restore Purchases (Apple requires this for any app with IAP). Result via toast.
-// Guards against a double tap: the row has no busy state, so without this a
-// second tap fires a second StoreKit restore whose result races the first and
-// can leave the user reading "Subscription restored" followed by "No purchases
-// to restore" for the same account. Keyed by session, so a restore still waiting on
-// StoreKit for one account never blocks the next account's restore.
-let restoringIn: number | null = null;
-
+// Restore Purchases (Apple requires this for any app with IAP). Result via toast. The row
+// has no busy state; oneRestoreAtATime refuses a second restore while one runs.
 async function restore(t: TFunction): Promise<void> {
-  if (restoringIn === queueSession()) return;
   if (!isBillingEnabled()) {
     showToast({
       message: isDevBuild()
@@ -59,20 +53,18 @@ async function restore(t: TFunction): Promise<void> {
     return;
   }
   // A restore answered after a sign-out or account change tells the next account nothing.
-  const startedIn = queueSession();
-  restoringIn = startedIn;
-  try {
-    const info = await restorePurchases();
-    if (queueSession() !== startedIn) return;
-    showToast({
-      message: hasProEntitlement(info) ? t('profile.subscriptionRestored') : t('profile.noPurchasesToRestore'),
-      tone: hasProEntitlement(info) ? 'success' : 'info',
-    });
-  } catch {
-    if (queueSession() === startedIn) showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
-  } finally {
-    if (restoringIn === startedIn) restoringIn = null;
-  }
+  await oneRestoreAtATime(queueSession(), async (isCurrent) => {
+    try {
+      const info = await restorePurchases();
+      if (!isCurrent()) return;
+      showToast({
+        message: hasProEntitlement(info) ? t('profile.subscriptionRestored') : t('profile.noPurchasesToRestore'),
+        tone: hasProEntitlement(info) ? 'success' : 'info',
+      });
+    } catch {
+      if (isCurrent()) showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+    }
+  });
 }
 
 export default function ProfileScreen() {
