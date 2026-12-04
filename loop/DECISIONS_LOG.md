@@ -17411,3 +17411,10 @@
 - 2026-12-05 03:19 Schedule offline queueing stays on the Isa list (NEXT Isa 14).
 - 2026-12-05 03:19 Kept the prompt to 5 numbered steps because the loop rejected an 8 step prompt. Isa's override allows 8, but the loop enforces 5 for now.
 - 2026-12-05 03:19 The latest report was the comment only schedule.tsx fix from round 1368, which is not counted. No follow-up needed.
+- 2026-12-05 03:21 Chose the close-with-nothing-behind bug class because the 'Nice' fix proved the pattern; fixing three screens in one prompt is within the step limit and counts toward Row 31.
+- 2026-12-05 03:21 Refactors (offsetDays, shared helper) stay in the queue and do not count toward Row 31.
+- 2026-12-05 03:21 The checkpoint stays at 1380; this round is 1370.
+- 2026-12-05 03:21 Chose the checkpoint because the loop note forces a checkpoint round and rejected the previous multi-screen prompt.
+- 2026-12-05 03:21 Kept the checkpoint to two checks with no file changes, so it cannot introduce new failures.
+- 2026-12-05 03:21 Set the next checkpoint at 1380 as already recorded, and queued the close-with-nothing-behind fix for round 1371.
+- 2026-12-05 03:21 Kept Isa's blocked items unchanged and did not ask any question.
