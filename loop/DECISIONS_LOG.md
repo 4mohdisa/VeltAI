@@ -17602,3 +17602,12 @@
 - 2026-12-05 04:27 Chose the recipe and saved-meal log guard over addExerciseToTemplate and the refactor: a user-facing double log comes first.
 - 2026-12-05 04:27 Jev says stop 34%, but no stop condition is met and the risk is not dangerous, so the loop continues.
 - 2026-12-05 04:27 App side only; no backend Idempotency-Key, which is still Blocked on Isa.
+- 2026-12-05 04:32 Chose the refactor over the double tap fix: the fix has been reported twice with no code change, and the three options are already written in Blocked on Isa. Parked it so the loop does not wait on Isa.
+- 2026-12-05 04:32 Jev asked for ask at 80%. I did not ask, because the loop rules forbid asking and the open question is already recorded for Isa with options. Asking again would repeat it. The run is safe: the prompt is a no-behaviour-change refactor with a test gate.
+- 2026-12-05 04:32 The last report's type check and 128 of 128 affected tests passed after its revert, so the automatic flag is treated as a stale flag. The refactor prompt re-runs tsc and the affected tests as one closing check, not two rounds.
+- 2026-12-05 04:32 addExerciseToTemplate is parked with the same reason: queueing an unkeyed POST can double add, so it needs the same decision from Isa.
+- 2026-12-05 04:32 Row 31 clean round count stays 0 of 10 (reset at 1410). This round finds no bug and is not counted as a clean round because it is a refactor.
+- 2026-12-05 04:32 1413: The loop rejected the last prompt for having 7 numbered steps. This prompt has 5 steps, the loop's current limit, and keeps each step to one action.
+- 2026-12-05 04:32 1413: Chose the delete helper merge again because it is the queued refactor and is behaviour neutral. It needs no Isa decision.
+- 2026-12-05 04:32 1413: Jev asked for ask or stop. Ask is forbidden and the task is a concrete, testable refactor with a clear gate, so run was kept, as in round 1412.
+- 2026-12-05 04:32 1413: The double tap logging stays parked. Options are already on Blocked on Isa, so no question is re-asked.
