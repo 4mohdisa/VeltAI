@@ -16982,3 +16982,13 @@
 - 2026-12-05 00:48 Chose the checkpoint (1272) because the flagged report said tests were not run. Running the gates clears that flag directly.
 - 2026-12-05 00:48 Kept Row 31 at 0 of 10 clean rounds. Gate and no-change rounds do not count.
 - 2026-12-05 00:48 The unused settings.privacyDetails.exportSubject key stays parked: removing it needs es and fr edits, which Isa has ruled off limits.
+- 2026-12-05 00:49 Chose the gym log session hunt because it is the next item in the queue after the 1272 checkpoint, and the gym save path has no double tap test yet.
+- 2026-12-05 00:49 Jev asked (68%) rejected again: the brief says never ask Isa, and the answer can be found by reading the code.
+- 2026-12-05 00:49 Restore toast account check is closed (fixed in 1263, tested). It is removed from the open list so it is not handed out again.
+- 2026-12-05 00:49 Save-before-confirm food bug has no reproduction after the grep: no food flow writes before its confirm. Parked until Isa names a screen and button.
+- 2026-12-05 00:49 Export helper duplication is closed: useExportShare in src/lib/exportShare.ts is used by both profile screens.
+- 2026-12-05 00:49 Rewrote the rejected prompt to 5 numbered steps, because the loop rejected 8 steps. The brief's 8 step limit is overridden by the loop's current limit.
+- 2026-12-05 00:49 Chose the queue item 1273 (gym log session) as the next Row 31 bug hunt round.
+- 2026-12-05 00:49 Jev suggested ask (68%). Rejected again: Isa's rule is never ask, park and carry on.
+- 2026-12-05 00:49 The restore toast account check (round 1263) is treated as done, per the last report's NEXT, so it is not handed out again.
+- 2026-12-05 00:49 Profile settings row push guards are treated as done (usePushOnce already used there), so the handover's NEXT item is closed.

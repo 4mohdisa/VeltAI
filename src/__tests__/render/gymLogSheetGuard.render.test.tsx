@@ -106,6 +106,17 @@ test('loaded: a tap saves one session, and a second tap saves nothing more', () 
   expect(logGymSession).toHaveBeenCalledTimes(1);
 });
 
+test('loaded: two taps in the same frame save one session', () => {
+  const tree = renderSheet();
+  const press = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.gymLog.asPlanned)[0]
+    .props.onPress as () => void;
+  act(() => {
+    press();
+    press();
+  });
+  expect(logGymSession).toHaveBeenCalledTimes(1);
+});
+
 test('loaded: Only some of it also saves once', () => {
   const tree = renderSheet();
   tapHost(tree, SOME_TILE);

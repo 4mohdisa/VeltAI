@@ -8,7 +8,7 @@
 // "Only some of it" opens the design's second sheet here; the other two tiles land
 // on /gym/session, where this app already edits per-set numbers and picks an extra
 // exercise. Nothing planned → straight to the library, as the design does.
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Modal, PixelRatio, View, type TextStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Redirect, router, type Href } from 'expo-router';
@@ -144,7 +144,12 @@ function LogSession() {
   const openSession = (mode: Choice['mode']) =>
     router.replace({ pathname: '/gym/session', params: { mode } } as Href);
 
+  // `savedHere` only updates on the next render, so a second tap in the same frame would log
+  // the workout twice. The sheet is remounted per session, so this never outlives one.
+  const saving = useRef(false);
   const save = () => {
+    if (saving.current) return;
+    saving.current = true;
     setSavedHere(true);
     logGymSession(
       { durationMin: derivedMinutes > 0 ? derivedMinutes : undefined },
