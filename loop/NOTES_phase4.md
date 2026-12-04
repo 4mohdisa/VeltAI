@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1337 next)
+# Lume Loop Notes: Phase 4 (round 1338 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps (loop limit; Isa's 8 is overruled by the script). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1332 green: Go -race -count=1 50 packages ok; lint 0 findings.
-Last full Jest: 550 suites, 4,865 tests, 10 snapshots. tsc 0.
-Due: full checkpoint (tsc, Jest --ci, Go -race, lint) after the onceForPaywall removal.
+1337: onceForPaywall already gone (removed 1330). No change. See plans uses onePaywallAtATime. Manage keeps onceForManage.
+Due now (1338): full checkpoint (tsc, Jest --ci, Go -race, lint).
+Last full Jest: 550 suites, 4,865 tests, 10 snapshots. Go -race 50 ok. Lint 0.
 
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10 (last bug 1334: barcode scanner closed during lookup opened detail sheet; fixed with mounted ref).
@@ -20,18 +20,17 @@ Owner guard: src/lib/ownerGuard.ts, ownerGuard(current) gives once per owner mar
 Shared restore guard: oneRestoreAtATime in src/lib/billing/restoreGuard.ts.
 Push guard: usePushOnce in src/lib/nav.ts.
 Barcode scanner: mounted ref in src/app/food/barcode-scan.tsx.
-Food detail: lookup effect in src/app/food/detail.tsx ignores late answers via active flag (checked 1335, 1336).
+Food detail: lookup effect in src/app/food/detail.tsx ignores late answers via active flag.
 Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands separator.
 
 ## Loop queue
-1337 (running): remove redundant onceForPaywall from subscription.tsx (refactor, not counted).
-Next: full checkpoint (tsc, Jest --ci, Go -race, lint).
-Later: add test closing food detail sheet while lookup is pending (covers active flag).
+1338 (running): full checkpoint.
+Next: test closing food detail sheet while lookup pending (covers active flag in detail.tsx).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor).
 Later: mutation proof of bodyFromOnboarding unit-path tests; add lb, in, null unit, null value cases.
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 7).
 Later: weight_unit has no check constraint (migration).
-Later: stored muscle totals stay mixed kg and lb until rebuilt (server side).
+Later: stored muscle totals stay mixed kg and lb until rebuilt (server).
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -41,7 +40,7 @@ Later: stored muscle totals stay mixed kg and lb until rebuilt (server side).
 5. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr.
 6. Name the screen and button for the save-before-confirm food bug, if still seen.
 7. Decide Go 'active' (1.725) activity level: add to app or remove from Go.
-8. Confirm 1315 and 1317 paste readings: '1,234.5' gives 1234.5; '0,500' gives 0.5; '1.234,5' gives 1234.5; '1.234' stays 1.234; '12.345,678' is refused at the 6 character cap.
+8. Confirm paste readings: '1,234.5' gives 1234.5; '0,500' gives 0.5; '1.234,5' gives 1234.5; '1.234' stays 1.234; '12.345,678' refused at the 6 character cap.
 9. Decide the comma in whole-number mode.
 10. Decide the lb label for the gym value box, and whether muscle volume numbers get a unit label.
 11. Decide bodyweight reps in /gym/muscles volume: a keep, or b count as 0.

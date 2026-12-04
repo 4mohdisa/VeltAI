@@ -17269,3 +17269,6 @@
 - 2026-12-05 02:23 1336 report: no bug found, no code change; accepted the 'no bug' result because detail.tsx has an active flag that stops late lookup answers.
 - 2026-12-05 02:23 Full checkpoint deferred to the round after this removal, so it covers the removal.
 - 2026-12-05 02:23 Refactor rounds do not count toward the Row 31 exit.
+- 2026-12-05 02:24 1337 counted as no-change: onceForPaywall was already removed in 1330, so no files were touched.
+- 2026-12-05 02:24 Full checkpoint chosen first because it is due and the last full run predates the subscription and guard changes.
+- 2026-12-05 02:24 Jev ranked the closing-sheet test first, but the checkpoint is a due gate, so it goes before feature tests.
