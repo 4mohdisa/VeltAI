@@ -17129,3 +17129,7 @@
 - 2026-12-05 01:37 Chose the weight_unit fallback because it is a real data bug (lb sets saved as kg) and a small, testable fix.
 - 2026-12-05 01:37 Counted round 1303 as a bug round, since it fixes a bug found by bug hunting. The clean-round counter stays at 0 of 10.
 - 2026-12-05 01:37 Kept Jev's signals out of the prompt. Jev's 27% ask score was not used; the loop never asks.
+- 2026-12-05 01:39 Checkpoint round chosen per loop note: full type check and full app Jest, no file changes, because round 1303 was flagged partly done and the counter needs a clean full run.
+- 2026-12-05 01:39 Jev ask (64%) not followed: the no-ask rule holds. Jev signals advisory only.
+- 2026-12-05 01:39 Round 1303 counted as a bug round (new-set weight_unit fallback 'kg' fixed for lb users); clean-round counter stays at 0 of 10.
+- 2026-12-05 01:39 Lb value box label stays blocked on Isa (gymSession.unitKg), not retried.
