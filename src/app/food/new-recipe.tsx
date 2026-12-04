@@ -30,6 +30,7 @@ import { queueSession } from '@/lib/offline/queue';
 import { color, layout, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
+import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { api, type RecipeIngredient } from '@/lib/api';
 import type { FoodResult } from '@/lib/mock/data';
@@ -107,6 +108,12 @@ export default function NewRecipeScreen() {
     const grams = Number(stage.grams);
     if (!grams || grams <= 0) return;
     const ing = ingredientFrom(stage.food, grams);
+    // Held to the per-entry bound a log is, or the recipe saves and then cannot be logged.
+    const refused = entryLimitMessage({ ...ing, quantity: ing.quantity_g });
+    if (refused) {
+      showToast({ message: t(refused), tone: 'error' });
+      return;
+    }
     const editIndex = stage.editIndex;
     setIngredients((prev) => (editIndex === undefined ? [...prev, ing] : prev.map((x, i) => (i === editIndex ? ing : x))));
     setStage(null);

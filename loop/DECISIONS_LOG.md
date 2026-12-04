@@ -17573,3 +17573,7 @@
 - 2026-12-05 04:16 1404: the negative 'too large' wording is the flagged 1402 follow-up, so it is not a new task and does not count as a clean round.
 - 2026-12-05 04:16 1404: the server bound for recipe and saved-meal logs stays parked for Isa; this round does not touch the backend.
 - 2026-12-05 04:16 1404: candidate order follows the queue (negative wording first), since it is the one open follow-up.
+- 2026-12-05 04:18 Chose the recipe grams limit over createTemplate: it is a user facing bug where a saved recipe cannot be logged, and it reuses the shared entryLimitMessage helper.
+- 2026-12-05 04:18 Round 1404 counted as a fix, not clean. Clean rounds stay at 0 of 10.
+- 2026-12-05 04:18 Refactor of sendSavedDelete and sendDelete stays parked until after Row 31 fixes, since it does not count.
+- 2026-12-05 04:18 Prompt names loop/phase4 as the only branch after the 1403 rejection.
