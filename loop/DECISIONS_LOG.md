@@ -17331,3 +17331,8 @@
 - 2026-12-05 02:49 1353: Gym leave-alert Save during a failed status read stays an Isa decision (options a, b, c). Parked, no fix, test already deleted by the last report.
 - 2026-12-05 02:49 1353: Chose the log-session.tsx bug hunt because the last report named it as the next real-save-path check and it counts toward the Row 31 exit. The checkpoint stays at 1365.
 - 2026-12-05 02:49 1353: Pin-constants test deferred; it is a refactor and does not count toward exit.
+- 2026-12-05 02:51 Chose the template save bug hunt over the checkpoint: it counts toward the Row 31 exit and the checkpoint is not due until 1365.
+- 2026-12-05 02:51 Treated the automatic 'type check or tests not run' flag on 1354 as a false flag: tsc was run and returned 0 errors, and no files changed. Not spending a follow-up round on it; the new prompt re-runs tsc anyway.
+- 2026-12-05 02:51 Raised the prompt step limit to 8 per Isa's 26 Nov override, which replaces the older max 5 line.
+- 2026-12-05 02:51 Parked the log-session.tsx English fallback name and the stuck sheet after Nice as NEXT items, not fixed in this round, to keep the round to one file.
+- 2026-12-05 02:51 Condensed the notes to fit the 600 word limit. Full detail of closed rounds stays in the git history and the handover.
