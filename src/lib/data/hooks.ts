@@ -51,7 +51,7 @@ import {
   type GymSession,
   type MacroKey,
 } from '@/lib/mock/data';
-import { INCH_TO_CM, LB_TO_KG } from '@/lib/units/conversions';
+import { INCH_TO_CM, LB_TO_KG } from '@/lib/units';
 
 export { storeInSession };
 

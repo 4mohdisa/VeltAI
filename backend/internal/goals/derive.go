@@ -69,7 +69,7 @@ var activityFactors = map[string]float64{
 func DeriveGoals(in DeriveInput) DerivedGoals {
 	heightCm := in.Height
 	if in.HeightUnit == "in" {
-		heightCm *= 2.54
+		heightCm *= energy.InchToCm
 	}
 	weightKg := in.Weight
 	if in.WeightUnit == "lb" {

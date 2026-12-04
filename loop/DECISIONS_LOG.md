@@ -17306,3 +17306,7 @@
 - 2026-12-05 02:36 onceForPaywall is already removed from code (round 1330); only the stale handover lines remain, so step 1 removes them.
 - 2026-12-05 02:36 Refactor rounds do not count toward the Row 31 exit, per the brief and notes.
 - 2026-12-05 02:36 Did not act on the Jev ask signal (advisory, low confidence); the owner blockers are already parked in OWNER_CHECKS_phase4.md.
+- 2026-12-05 02:39 1347 refactor shared constants: LB_TO_KG and INCH_TO_CM move to src/lib/units.ts, so the new src/lib/units/ folder goes (removes the name clash with units.ts).
+- 2026-12-05 02:39 kgPerLb = 0.45359237 in gym/schedule.go stays as it is: the precision is deliberate, and changing it would shift stored muscle totals. Ruling recorded here so it is not raised again.
+- 2026-12-05 02:39 Refactor rounds (1347) do not count toward Row 31 exit.
+- 2026-12-05 02:39 Next round is a bug hunt round (counts toward exit) on the gym session save and finish paths, not more refactors.

@@ -17,8 +17,11 @@ import (
 const dateLayout = "2006-01-02"
 
 // LbToKg reads a stored body or bodyweight value in lb as kg. The app converts with the
-// same factor (src/lib/units/conversions.ts), so both read a row alike.
+// same factor (src/lib/units.ts), so both read a row alike.
 const LbToKg = 0.453592
+
+// InchToCm reads a stored body height in inches as cm, the same factor the app uses.
+const InchToCm = 2.54
 
 // ---------------------------------------------------------------------------
 // Calorie burn (MET method)

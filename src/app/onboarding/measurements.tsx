@@ -14,6 +14,7 @@ import { navigate } from '@/lib/nav';
 import { space } from '@/lib/design/tokens';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
+import { INCH_TO_CM, LB_TO_KG } from '@/lib/units';
 import type { Sex } from '@/lib/types';
 
 type HeightUnit = 'cm' | 'ftin';
@@ -45,7 +46,7 @@ const wholeInRange = (text: string, min: number, max: number): boolean => {
 // The store keeps kg; the box shows the unit the user picked. Prefilling the
 // kg digits into an lb box restated 154 lb as 69.9 lb on every remount.
 const kgToText = (kg: number | null | undefined, unit: WeightUnit): string =>
-  kg == null ? '' : String(unit === 'lb' ? round1(kg / 0.453592) : kg);
+  kg == null ? '' : String(unit === 'lb' ? round1(kg / LB_TO_KG) : kg);
 
 // A typed weight or height in cm as a positive number, or null. A comma-decimal
 // keyboard types 2,5; parseFloat alone stops at the comma and reads 2.
@@ -102,13 +103,13 @@ export default function MeasurementsScreen() {
     const inch = inchesText.trim() === '' ? 0 : wholeNumber(inchesText);
     if (ft == null || inch == null) return null;
     const total = ft * 12 + inch;
-    return total > 0 ? Math.round(total * 2.54) : null;
+    return total > 0 ? Math.round(total * INCH_TO_CM) : null;
   };
 
   const toKg = (text: string): number | null => {
     const n = parseDecimal(text);
     if (n == null) return null;
-    return weightUnit === 'kg' ? round1(n) : round1(n * 0.453592);
+    return weightUnit === 'kg' ? round1(n) : round1(n * LB_TO_KG);
   };
 
   /**
@@ -130,7 +131,7 @@ export default function MeasurementsScreen() {
       const n = parseDecimal(text);
       if (n == null) return text;
       // A value too large to convert keeps its digits; the weight range check refuses it.
-      const converted = round1(next === 'lb' ? n / 0.453592 : n * 0.453592);
+      const converted = round1(next === 'lb' ? n / LB_TO_KG : n * LB_TO_KG);
       return Number.isFinite(converted) ? String(converted) : text;
     };
     setWeightText(convert(weightText));
@@ -144,7 +145,7 @@ export default function MeasurementsScreen() {
     if (next === 'ftin') {
       const cm = parseDecimal(heightCmText);
       if (cm != null) {
-        const totalIn = cm / 2.54;
+        const totalIn = cm / INCH_TO_CM;
         setFeetText(String(Math.floor(totalIn / 12)));
         setInchesText(String(Math.round(totalIn % 12)));
       }

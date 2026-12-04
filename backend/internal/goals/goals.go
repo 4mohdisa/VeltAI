@@ -280,7 +280,7 @@ func (h *handler) postOnboarding(w http.ResponseWriter, r *http.Request) {
 	}
 	heightCm := *req.Height
 	if strv(req.HeightUnit) == "in" {
-		heightCm *= 2.54
+		heightCm *= energy.InchToCm
 	}
 	if heightCm < 100 || heightCm > 250 {
 		httpx.Error(w, http.StatusBadRequest, "height must be between 100 and 250 cm")

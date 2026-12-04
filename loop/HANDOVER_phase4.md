@@ -35,5 +35,3 @@ GOTCHAS
 - Go needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
 - Prove each new test by removing its fix, then delete the backup.
 - The Linking.openURL spy in subscription.render.test.tsx keeps calls from earlier tests; clear it before asserting.
-
-NEXT

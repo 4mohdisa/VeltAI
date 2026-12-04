@@ -75,7 +75,7 @@ func (s *PGStore) BodyStats(ctx context.Context, userID string) (*BodyStats, err
 	}
 	heightCm := *height
 	if heightU != nil && *heightU == "in" {
-		heightCm *= 2.54
+		heightCm *= InchToCm
 	}
 	weightKg := *weight
 	if weightU != nil && *weightU == "lb" {
