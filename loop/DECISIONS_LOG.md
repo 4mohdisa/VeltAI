@@ -17283,3 +17283,8 @@
 - 2026-12-05 02:27 Chose the queued height unit bug hunt (1340) over the onceForPaywall cleanup, because bug rounds count toward the Row 31 exit and the cleanup is a refactor.
 - 2026-12-05 02:27 Action run, not ask: no question to Isa is needed, the height unit check is local code only.
 - 2026-12-05 02:27 Removed the detail.tsx active flag test from NOTES queue: the latest report showed it cannot prove the flag, so it stays parked.
+- 2026-12-05 02:28 Round 1341 was read only and found no mismatch, so no code changed. Height 'ftin' never leaves the app; the server accepts only 'cm' from the app. Not a bug, so the bug count stays at 0 of 10.
+- 2026-12-05 02:28 Kept the queued onceForPaywall removal as the next task. It is small, has a clear scope, and Jev's signals show a high risk of continuing, so a small task is the safer pick.
+- 2026-12-05 02:28 Chose the cleanup over the refactor because the refactor does not count toward the Row 31 exit and the cleanup was already queued.
+- 2026-12-05 02:28 Checkpoint stays at round 1353 as planned.
+- 2026-12-05 02:28 Recorded the server gap (unknown height unit is read as cm, no check constraint) under spotted items, not fixed. Tightening needs a migration and Isa's call.
