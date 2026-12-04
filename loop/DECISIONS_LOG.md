@@ -17087,3 +17087,7 @@
 - 2026-12-05 01:22 Bug 1292 recorded as fixed in Row 31; clean-round counter reset to 0 because 1292 was a bug.
 - 2026-12-05 01:22 Kept the Jest --ci, alarm, no -u and no prettier --write rules in the prompt.
 - 2026-12-05 01:22 Kept the Row 31 exit rule at 10 clean rounds; the next check is 1293.
+- 2026-12-05 01:24 Chose the -0 kg fix: small, testable, no product question, and it clears a spotted item from the list.
+- 2026-12-05 01:24 Bugs 1292 and 1293 recorded as fixed in the Row 31 counter; clean-round count stays 0 of 10 until a round finds nothing new.
+- 2026-12-05 01:24 Kept the comma, Go active level, UI copy and the same-frame Finish question with Isa (OWNER_CHECKS_phase4.md); not retried.
+- 2026-12-05 01:24 No stop: Row 31 exit rule not met and no gate is red.

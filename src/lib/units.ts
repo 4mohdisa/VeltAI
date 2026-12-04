@@ -98,7 +98,8 @@ export function displayToKg(value: number, unit: WeightUnit): number {
   return unit === 'lb' ? value / LB_PER_KG : value;
 }
 export function formatWeight(kg: number, unit: WeightUnit): string {
-  return `${formatDecimal(kgToDisplay(kg, unit), kgToDisplay(kg, unit) % 1 ? 1 : 0)} ${unit}`;
+  const v = kgToDisplay(kg, unit) || 0; // a value that rounds to -0 shows as 0
+  return `${formatDecimal(v, v % 1 ? 1 : 0)} ${unit}`;
 }
 
 // ---------------------------------------------------------------------------
