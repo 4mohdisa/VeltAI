@@ -35,7 +35,7 @@ import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { SLOTS } from '@/lib/data/mappers';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
-import { overEntryLimit } from '@/lib/food/entryLimits';
+import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { closeOrFallback } from '@/lib/nav';
 import { queueSession } from '@/lib/offline/queue';
 
@@ -68,8 +68,9 @@ export default function QuickAddScreen() {
     const name = 'Quick add';
     const item = { name, quantityG: 0, calories: kcal, protein: 0, carbs: 0, fat: 0 };
     // The presets and + have no ceiling; the server would refuse it, or offline it would show until then.
-    if (overEntryLimit(item)) {
-      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+    const refused = entryLimitMessage(item);
+    if (refused) {
+      showToast({ message: t(refused), tone: 'error' });
       return;
     }
     sending.current = true;

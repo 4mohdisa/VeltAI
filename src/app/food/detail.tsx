@@ -54,7 +54,7 @@ import {
   useDetailSubject,
   type DetailItem,
 } from '@/lib/food/detailSubject';
-import { overEntryLimit } from '@/lib/food/entryLimits';
+import { entryLimitMessage } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { closeOrFallback } from '@/lib/nav';
@@ -570,8 +570,9 @@ function DetailForm({
   /** The current values, or null after saying why they are too large to write. */
   const valuesWithinLimit = (): FoodValues | null => {
     const values = draft();
-    if (!overEntryLimit({ ...values, quantity: values.quantityG })) return values;
-    showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+    const refused = entryLimitMessage({ ...values, quantity: values.quantityG });
+    if (!refused) return values;
+    showToast({ message: t(refused), tone: 'error' });
     return null;
   };
   const save = () => {

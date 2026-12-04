@@ -17565,3 +17565,11 @@
 - 2026-12-05 04:14 Rejected prompt at 1401 had 8 steps; the loop limit is 5, so this prompt uses 5 steps (the brief's 8 is overridden by the loop rule).
 - 2026-12-05 04:14 Chose the bounds check over the wording fix: it is a possible data bug, and the wording fix needs a new en string, which is queued next.
 - 2026-12-05 04:14 Round 1401 is not counted toward the Row 31 exit (rejected prompt).
+- 2026-12-05 04:15 Chose the negative entry wording fix: it is a real bug found by the soak, it is small, and it also closes the flagged report's missing checks in one round (type check and changed tests).
+- 2026-12-05 04:15 Recipe and saved-meal server bounds (LogRecipe, LogSavedMeal write food_logs unchecked): a design choice, so parked under Blocked on Isa with the app side pre-send checks as the current guard. Not a loop stop.
+- 2026-12-05 04:15 Clean round count stays 0 of 10: round 1402 found a mismatch, but it was parked, not fixed, so it does not count as clean.
+- 2026-12-05 04:15 createTemplate idempotency key and recipe ingredient upper limit kept as next candidates, not started.
+- 2026-12-05 04:16 1404: the 1403 prompt was rejected before it ran because it did not limit work to loop/phase4; rewritten with that rule as the first line and sent as this round.
+- 2026-12-05 04:16 1404: the negative 'too large' wording is the flagged 1402 follow-up, so it is not a new task and does not count as a clean round.
+- 2026-12-05 04:16 1404: the server bound for recipe and saved-meal logs stays parked for Isa; this round does not touch the backend.
+- 2026-12-05 04:16 1404: candidate order follows the queue (negative wording first), since it is the one open follow-up.

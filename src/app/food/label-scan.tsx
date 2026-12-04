@@ -35,7 +35,7 @@ import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { formatDecimal, servingToCanonical } from '@/lib/units';
-import { overEntryLimit } from '@/lib/food/entryLimits';
+import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { queueSession } from '@/lib/offline/queue';
 import type { MealSlot } from '@/lib/mock/data';
 
@@ -183,8 +183,9 @@ export default function LabelScanScreen() {
       source: 'label_scan',
     };
     // The server would refuse it, and offline it would show in the day until then.
-    if (overEntryLimit(body)) {
-      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+    const refused = entryLimitMessage(body);
+    if (refused) {
+      showToast({ message: t(refused), tone: 'error' });
       return;
     }
     sending.current = true;

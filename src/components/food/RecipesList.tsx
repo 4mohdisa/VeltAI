@@ -22,7 +22,7 @@ import { Text } from '@/components/primitives/Text';
 import { useToastStore, type ActiveToast, type ToastInput } from '@/components/display/toastStore';
 import { accent, color, motion, space } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
-import { hydrateFoodLog, recipeLogOverEntryLimit, slotForNow } from '@/lib/data';
+import { hydrateFoodLog, recipeLogEntryLimitMessage, slotForNow } from '@/lib/data';
 import { selectedFoodDate, useFoodStore } from '@/lib/data/foodStore';
 import { storeInSession } from '@/lib/data/session';
 import { api, type Recipe } from '@/lib/api';
@@ -93,8 +93,9 @@ function SessionRecipes({ session, onNew }: { session: ReturnType<typeof queueSe
 
   const confirmLog = async () => {
     if (!sheetFor || sending.current || queueSession() !== session) return;
-    if (recipeLogOverEntryLimit(sheetFor, servings)) {
-      showRecipeToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+    const refused = recipeLogEntryLimitMessage(sheetFor, servings);
+    if (refused) {
+      showRecipeToast({ message: t(refused), tone: 'error' });
       return;
     }
     sending.current = true;

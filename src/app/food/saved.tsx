@@ -27,7 +27,7 @@ import { formatCalories } from '@/lib/formatting';
 import { useSavedFoods, unsaveFood, logMeal, slotForNow } from '@/lib/data';
 import { SLOTS, foodItemFromSaved } from '@/lib/data/mappers';
 import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
-import { overEntryLimit } from '@/lib/food/entryLimits';
+import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { formatDecimal } from '@/lib/units';
 import { closeOrFallback } from '@/lib/nav';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
@@ -53,8 +53,9 @@ export default function SavedFoodsScreen() {
   const add = (f: SavedFood) => {
     const item = foodItemFromSaved(f);
     // Saved foods are kept without the per-entry bound, so the server could refuse this log.
-    if (overEntryLimit({ ...item, quantity: item.quantityG })) {
-      showToast({ message: t('labelScan.amountTooLarge'), tone: 'error' });
+    const refused = entryLimitMessage({ ...item, quantity: item.quantityG });
+    if (refused) {
+      showToast({ message: t(refused), tone: 'error' });
       return;
     }
     logMeal(targetSlot ?? slotForNow(), item, 'manual');

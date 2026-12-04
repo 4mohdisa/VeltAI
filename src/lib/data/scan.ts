@@ -17,7 +17,7 @@ import { showToast } from '@/components/display/toastStore';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { newQueueKey } from '@/lib/offline/queue';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
-import { overEntryLimit } from '@/lib/food/entryLimits';
+import { entryLimitMessage, type EntryLimitMessage } from '@/lib/food/entryLimits';
 import i18n from '@/lib/i18n';
 import { isText, listOf, withFields } from './gymShapes';
 
@@ -352,8 +352,9 @@ function fallbackSyncScan(localId: string, slot: MealSlot, imageBase64: string, 
       }
       const quantity = r.quantity ?? 0;
       // No review step comes after this answer, so the per-entry bound is held here.
-      if (overEntryLimit({ ...r, quantity })) {
-        showToast({ message: i18n.t('labelScan.amountTooLarge'), tone: 'error' });
+      const refused = entryLimitMessage({ ...r, quantity });
+      if (refused) {
+        showToast({ message: i18n.t(refused), tone: 'error' });
         updateFoodLogStatus(localId, 'failed', null, 'over_limit');
         return;
       }
@@ -476,10 +477,11 @@ function scaledMacros(item: StoredFoodItem) {
   };
 }
 
-/** True when a reviewed scan row, at its chosen weight, is over the server's per-entry bound. */
-export function scanOverEntryLimit(itemId: string): boolean {
+/** Why the server's per-entry bound would refuse a reviewed scan row at its chosen
+ *  weight, or null when it would take it. */
+export function scanEntryLimitMessage(itemId: string): EntryLimitMessage | null {
   const found = findFoodItem(itemId);
-  return !!found && overEntryLimit({ ...scaledMacros(found.item), quantity: found.item.quantityG });
+  return found ? entryLimitMessage({ ...scaledMacros(found.item), quantity: found.item.quantityG }) : null;
 }
 
 /**

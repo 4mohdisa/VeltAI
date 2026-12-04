@@ -19,7 +19,7 @@ import type { ActivityLevel, CuisineType, DietaryRequirement } from '@/lib/types
 import type { EntryMethod, MealSlot, SavedFood } from '@/lib/mock/data';
 import { devWarn } from '@/lib/env';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
-import { overEntryLimit } from '@/lib/food/entryLimits';
+import { entryLimitMessage, type EntryLimitMessage } from '@/lib/food/entryLimits';
 import { isText, withFields } from './gymShapes';
 
 const food = () => useFoodStore.getState();
@@ -408,13 +408,13 @@ export const logMeal = (
   return id;
 };
 
-/** True when logging `servings` of a recipe would put more in one log than the
- *  server's per-entry bound allows. The server writes one row per ingredient, each
+/** Why logging `servings` of a recipe would be refused by the server's per-entry
+ *  bound, or null when it would not. The server writes one row per ingredient, each
  *  no larger than the whole, so a whole within the bound keeps every row within it.
  *  A recipe carries no total weight, so quantity is not checked. */
-export function recipeLogOverEntryLimit(recipe: Recipe, servings: number): boolean {
+export function recipeLogEntryLimitMessage(recipe: Recipe, servings: number): EntryLimitMessage | null {
   const scale = servings / (recipe.serving_count > 0 ? recipe.serving_count : 1);
-  return overEntryLimit({
+  return entryLimitMessage({
     calories: recipe.total_calories * scale,
     protein: recipe.total_protein * scale,
     carbs: recipe.total_carbs * scale,
