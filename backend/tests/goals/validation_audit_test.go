@@ -9,6 +9,7 @@ package goalstests
 
 import (
 	"net/http"
+	"strings"
 	"testing"
 )
 
@@ -144,5 +145,47 @@ func TestOnboardingBoundsApplyAfterUnitConversion(t *testing.T) {
 	})
 	if rr.Code != http.StatusBadRequest {
 		t.Fatalf("30in (76cm): got %d, want 400; body %s", rr.Code, rr.Body.String())
+	}
+}
+
+// The unit decides the conversion, so an unknown one was read as cm or kg and stored as
+// sent. Units stay optional (omitted means cm and kg), but a sent unit must be known.
+func TestOnboardingRejectsUnknownUnits(t *testing.T) {
+	for _, c := range []struct {
+		field, value, wantErr string
+		want                  int
+	}{
+		{"weight_unit", "stone", "weight_unit must be kg or lb", http.StatusBadRequest},
+		{"weight_unit", "KG", "weight_unit must be kg or lb", http.StatusBadRequest},
+		{"height_unit", "ft", "height_unit must be cm or in", http.StatusBadRequest},
+		{"height_unit", "ftin", "height_unit must be cm or in", http.StatusBadRequest},
+		{"weight_unit", "kg", "", http.StatusOK},
+		{"weight_unit", "lb", "", http.StatusOK},
+		{"weight_unit", "", "", http.StatusOK},
+		{"height_unit", "cm", "", http.StatusOK},
+		{"height_unit", "in", "", http.StatusOK},
+		{"height_unit", "", "", http.StatusOK},
+	} {
+		t.Run(c.field+"="+c.value, func(t *testing.T) {
+			mux, _ := newMux()
+			body := map[string]any{
+				"age": 30, "sex": "male", "height": 180.0, "weight": 80.0,
+				"activity_level": "moderate", "goal": "health",
+			}
+			if c.field == "height_unit" && c.value == "in" {
+				body["height"] = 70.0
+			}
+			if c.field == "weight_unit" && c.value == "lb" {
+				body["weight"] = 176.0
+			}
+			body[c.field] = c.value
+			rr := do(t, mux, "POST", "/api/onboarding", "user_units_known", body)
+			if rr.Code != c.want {
+				t.Fatalf("got %d, want %d; body %s", rr.Code, c.want, rr.Body.String())
+			}
+			if c.wantErr != "" && !strings.Contains(rr.Body.String(), `"error":"`+c.wantErr+`"`) {
+				t.Fatalf("body %s, want error %q", rr.Body.String(), c.wantErr)
+			}
+		})
 	}
 }

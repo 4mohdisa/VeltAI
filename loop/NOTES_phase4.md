@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1342 next)
+# Lume Loop Notes: Phase 4 (round 1343 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps (loop limit), up to 3 screens of one kind. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
@@ -9,27 +9,27 @@ Next full checkpoint: round 1353.
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10 (last bug 1334: barcode scanner closed during lookup opened detail sheet; fixed with mounted ref).
 Not counted: gate, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
+Counted: bug rounds.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Code notes
 Owner guard: src/lib/ownerGuard.ts, ownerGuard(current) gives once per owner mark plus isCurrent().
-402 paywall: onePaywallAtATime in src/lib/billing/upgradePrompt.ts.
+402 paywall: onePaywallAtATime in src/lib/billing/upgradePrompt.ts. See plans is guarded by it. onceForPaywall removed (round 1330).
 Shared restore guard: oneRestoreAtATime in src/lib/billing/restoreGuard.ts.
 Push guard: usePushOnce in src/lib/nav.ts.
 Barcode scanner: mounted ref in src/app/food/barcode-scan.tsx.
 Food detail: lookup effect in src/app/food/detail.tsx has an active flag no test can prove. Leave it.
 Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands separator.
-Height: app sends cm only; 'ftin' is display only; server reads 'in' only. Checked 1341, no change.
+Height: app sends cm only; 'ftin' is display only; server reads 'in' only.
 
 ## Loop queue
-1342 (running): remove redundant onceForPaywall in subscription.tsx.
+1343 (running): server rejects unknown weight_unit and height_unit (test first, then fix, then check constraint migration).
 Next: checkpoint (1353).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor, does not count).
 Later: mutation proof of bodyFromOnboarding unit-path tests; add lb, in, null unit, null value cases.
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 7).
-Later: weight_unit and height_unit have no check constraint, and the server accepts unknown unit strings (migration).
 Later: stored muscle totals stay mixed kg and lb until rebuilt (server).
 
 ## NEXT (Isa)
@@ -55,12 +55,12 @@ Bodyweight reps in /gym/muscles volume (option a or b).
 es and fr plannedSetsWeight have no space before unit.
 
 ## Not fixed (spotted)
-Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Five rounded 0.453592 literals in backend. hooks.ts bodyFromOnboarding converts inches with its own 2.54. weight_unit and height_unit have no check constraint; server reads unknown height unit as cm (no client hits it today). Muscle volume: bodyweight reps count as weight 1 on server only. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output.
+Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Five rounded 0.453592 literals in backend. hooks.ts bodyFromOnboarding converts inches with its own 2.54. Muscle volume: bodyweight reps count as weight 1 on server only. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output.
 
 ## Parked
 Detail sheet active flag test (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard. About 60 old /tmp/*.bak files (not ours, leave alone).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward the exit. Prompts capped at 5 numbered steps (loop limit; rejected 8-step prompt at 1340).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward the exit. Prompts capped at 5 numbered steps. Repeated report on one task: park and move on (round 1342).
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting.

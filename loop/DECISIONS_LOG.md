@@ -17288,3 +17288,6 @@
 - 2026-12-05 02:28 Chose the cleanup over the refactor because the refactor does not count toward the Row 31 exit and the cleanup was already queued.
 - 2026-12-05 02:28 Checkpoint stays at round 1353 as planned.
 - 2026-12-05 02:28 Recorded the server gap (unknown height unit is read as cm, no check constraint) under spotted items, not fixed. Tightening needs a migration and Isa's call.
+- 2026-12-05 02:28 Round 1342 onceForPaywall: the guard was already removed in round 1330 and the report confirms no code or test names it. Marked done and dropped from the queue, because it came back five times.
+- 2026-12-05 02:28 Chose the server unit validation (candidate 1) over the literal refactor: it is a real input gap, and the refactor does not count toward the Row 31 exit.
+- 2026-12-05 02:28 Accepted height units are 'cm' and 'in' because the app sends cm only and the server reads 'in'. 'ftin' stays display only and is not accepted by the server.

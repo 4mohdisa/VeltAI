@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -266,6 +267,16 @@ func (h *handler) postOnboarding(w http.ResponseWriter, r *http.Request) {
 	// in this chain may substitute a population median: that invents body data
 	// and presents the resulting target as the user's own (decided 2026-08-08).
 	// Bounds are canonical cm/kg and mirror the client's inline validation.
+	// Units are optional (omitted means cm and kg), but a unit that is sent picks the
+	// conversion, so an unknown one is refused rather than read as metric.
+	if !unitIs(req.HeightUnit, "", "cm", "in") {
+		httpx.Error(w, http.StatusBadRequest, "height_unit must be cm or in")
+		return
+	}
+	if !unitIs(req.WeightUnit, "", "kg", "lb") {
+		httpx.Error(w, http.StatusBadRequest, "weight_unit must be kg or lb")
+		return
+	}
 	heightCm := *req.Height
 	if strv(req.HeightUnit) == "in" {
 		heightCm *= 2.54
@@ -421,7 +432,7 @@ func (h *handler) putGoals(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusBadRequest, "target_weight is out of range")
 		return
 	}
-	if req.WeightUnit != nil && *req.WeightUnit != "kg" && *req.WeightUnit != "lb" {
+	if !unitIs(req.WeightUnit, "kg", "lb") {
 		httpx.Error(w, http.StatusBadRequest, "weight_unit must be kg or lb")
 		return
 	}
@@ -543,6 +554,11 @@ func (h *handler) deleteBodyWeight(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.JSON(w, http.StatusOK, map[string]bool{"deleted": true})
+}
+
+// unitIs reports whether an optional unit is absent or one of the allowed values.
+func unitIs(u *string, allowed ...string) bool {
+	return u == nil || slices.Contains(allowed, *u)
 }
 
 func strv(p *string) string {
