@@ -17076,3 +17076,7 @@
 - 2026-12-05 01:17 1289: celebration shows a dash, not 0 min, when no minutes can be derived (the save records no duration). Reason: consistent with the calories slot, and the test fails without the fix.
 - 2026-12-05 01:17 1290: this round is the checkpoint the loop note asks for, so it runs only tsc and full Jest and changes no files.
 - 2026-12-05 01:17 Go -race moved to the next round so this checkpoint stays one thing only, as the loop note asks.
+- 2026-12-05 01:18 Chose the gate round 1291 from the notes queue (Go -race, then verify) because the 1290 Jest checkpoint was clean and the notes assign this next.
+- 2026-12-05 01:18 Did not pick the shared busy and stale guard refactor: it is a refactor, which does not count toward the bug exit and is parked behind the gate.
+- 2026-12-05 01:18 Kept the rule that a failing stage is fixed only if it is a single small file, otherwise parked. Keeps the loop moving without a product call.
+- 2026-12-05 01:18 Jev ranked the Go gate lower than a bug-read task. Kept the gate because the notes say 1291 is the scheduled gate and the last Go run was before the 1278 to 1290 test additions.

@@ -2,13 +2,13 @@
 // signed out it sends nothing, signed in it shares the export under settings.exportTitle,
 // and a failed request shows the error with no share sheet. The API client and the share
 // sheet are mocked, the queue is real.
-import { Share } from 'react-native';
+import { Pressable, Share } from 'react-native';
 
 import { useToastStore } from '@/components/display/toastStore';
 import { useExportShare } from '@/lib/exportShare';
 import en from '@/lib/i18n/locales/en.json';
 import { setQueueAccount } from '@/lib/offline/queue';
-import { act, renderScreen } from './helpers';
+import { act, findAll, renderScreen } from './helpers';
 
 const mockExport = jest.fn();
 jest.mock('@/lib/api', () => ({
@@ -17,15 +17,19 @@ jest.mock('@/lib/api', () => ({
 
 const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismissedAction });
 
-let exportData: () => Promise<void> = async () => undefined;
+/** The hook's export behind a pressable, the way Profile and Privacy call it. */
 function Harness() {
-  exportData = useExportShare().exportData;
-  return null;
+  const { exportData } = useExportShare();
+  return <Pressable accessibilityLabel="Export" onPress={() => void exportData()} />;
 }
 
 async function tapExport() {
-  renderScreen(<Harness />);
-  await act(() => exportData());
+  const tree = renderScreen(<Harness />);
+  const press = findAll(tree, (p) => p.accessibilityLabel === 'Export')[0].props.onPress as () => void;
+  await act(async () => {
+    press();
+    await new Promise((r) => setImmediate(r));
+  });
 }
 
 beforeEach(() => {
