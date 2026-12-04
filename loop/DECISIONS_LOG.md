@@ -16817,3 +16817,6 @@
 - 2026-12-04 04:07 Chose the queued recipe flows double tap check, since the queue says it comes next after the menu fix in 1235.
 - 2026-12-04 04:07 Kept the 5 numbered steps limit from the loop rule, not the 8 in the brief.
 - 2026-12-04 04:07 Round 1235 used a reset on the next plus press instead of a reset on failure, because opening a sheet has no busy state to clear. Recorded here for consistency.
+- 2026-12-05 00:00 Chose the Food tab add button guard because the last report named it as the next task and it is the same bug class as 1236.
+- 2026-12-05 00:00 The loop note about a flagged report refers to the older handover; the latest report ran tsc (0 errors) and the changed Jest file, so no follow-up round was spent on it.
+- 2026-12-05 00:00 Kept the Gym tab and plan screen for a later round to stay inside the time box for this bug class.

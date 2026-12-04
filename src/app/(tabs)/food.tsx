@@ -15,7 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Alert, RefreshControl, SectionList, View, type TextInput } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router, useLocalSearchParams, type Href } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -324,11 +324,25 @@ export default function FoodLogScreen() {
     setFeedbackSession(session || null); // only prompt when there's a session to rate
   };
 
+  // One push of the Add sheet per visit, whichever add control is tapped: a quick second tap
+  // would open it twice. Coming back to the Food tab arms it again.
+  const opening = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      opening.current = false;
+    }, []),
+  );
+  const openAdd = (mealSlot?: MealSlot) => {
+    if (opening.current) return;
+    opening.current = true;
+    router.push(mealSlot ? { pathname: '/food/add', params: { slot: mealSlot } } : '/food/add');
+  };
+
   const discardReady = () => readyItems.forEach((i) => discardScannedItem(i.id));
   const discardFailed = () => failedIds.forEach((id) => discardScannedItem(id));
   const failedLogManually = () => {
     failedIds.forEach((id) => discardScannedItem(id));
-    router.push('/food/add');
+    openAdd();
   };
   const rateScan = (rating: ScanFeedbackRating) => {
     if (feedbackSession) submitScanFeedback(feedbackSession, rating);
@@ -571,7 +585,7 @@ export default function FoodLogScreen() {
               slot={section.slot}
               subtotal={section.subtotal}
               energyUnit={energyUnit}
-              onAdd={() => router.push({ pathname: '/food/add', params: { slot: section.slot } })}
+              onAdd={() => openAdd(section.slot)}
               onDeleteMeal={section.data.length > 0 ? () => confirmDeleteMeal(section.slot, section.data, t) : undefined}
             />
           ) : null
@@ -620,7 +634,7 @@ export default function FoodLogScreen() {
             <Pressable
               haptic={false}
               minTapTarget={false}
-              onPress={() => router.push({ pathname: '/food/add', params: { slot: section.slot } })}
+              onPress={() => openAdd(section.slot)}
               accessibilityLabel={t('foodLog.addToMeal', { slot: mealSlotName(t, section.slot) })}
               style={{
                 ...groupSurface(false, true),
@@ -684,7 +698,7 @@ export default function FoodLogScreen() {
                 title={t('foodLog.noMealsTitle')}
                 message={t(isPastDay ? 'foodLog.noMealsPastMessage' : 'foodLog.noMealsMessage')}
                 actionLabel={t('foodLog.addMeal')}
-                onAction={() => router.push('/food/add')}
+                onAction={() => openAdd()}
               />
             </View>
           )

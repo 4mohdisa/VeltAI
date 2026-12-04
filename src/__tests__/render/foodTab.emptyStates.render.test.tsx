@@ -4,13 +4,14 @@
 // (which used to say "add your first meal"), a failed read, and loading. The
 // offline queue depth is mocked to check the PendingSyncBanner shows and hides.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
 import FoodLogScreen from '@/app/(tabs)/food';
 import { useFoodLog } from '@/lib/data';
 import { useFoodStore, type StoredMeal } from '@/lib/data/foodStore';
 import { todayISO } from '@/lib/data/mappers';
 import en from '@/lib/i18n/locales/en.json';
-import { act, findAll, renderScreen } from './helpers';
+import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 
@@ -139,4 +140,16 @@ test('queued offline changes show the PendingSyncBanner', async () => {
 test('no queued changes hide the PendingSyncBanner', async () => {
   const tree = await renderFoodTab({});
   expect(findAll(tree, (p) => p.accessibilityRole === 'alert')).toHaveLength(0);
+});
+
+test('a double tap on Add meal opens the Add sheet once', async () => {
+  const tree = await renderFoodTab({});
+  jest.mocked(router.push).mockClear();
+  const addMeal = buttonWithTitle(tree, en.foodLog.addMeal)!.props.onPress as () => void;
+  act(() => {
+    addMeal();
+    addMeal();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/food/add');
 });

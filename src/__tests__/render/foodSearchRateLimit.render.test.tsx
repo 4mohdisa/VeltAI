@@ -14,6 +14,7 @@ import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), setParams: jest.fn(), canGoBack: () => true },
   useLocalSearchParams: () => ({}),
+  useFocusEffect: (cb: () => void) => jest.requireActual('react').useEffect(cb, [cb]),
 }));
 jest.mock('@/lib/env', () => ({ ...jest.requireActual('@/lib/env'), isDevBuild: () => false }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
