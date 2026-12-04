@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import { isBillingEnabled, presentPaywall } from '@/lib/billing/purchases';
 import { handleUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import en from '@/lib/i18n/locales/en.json';
+import { setQueueAccount } from '@/lib/offline/queue';
 
 jest.mock('@/lib/billing/purchases', () => ({ isBillingEnabled: jest.fn(), presentPaywall: jest.fn() }));
 
@@ -56,4 +57,40 @@ test('any other error is left to the caller', async () => {
   expect(await handleUpgradeRequired(new TypeError('Network request failed'))).toBe(false);
   expect(toast()).toBeUndefined();
   expect(paywall).not.toHaveBeenCalled();
+});
+
+describe('round 1327: one paywall for refusals that arrive together', () => {
+  /** Keeps the paywall open until the returned function closes it. */
+  const paywallOpen = () => {
+    let close: () => void = () => undefined;
+    paywall.mockImplementationOnce(() => new Promise((r) => (close = () => r('cancelled'))));
+    return () => close();
+  };
+  afterEach(() => setQueueAccount(null));
+
+  test('two refusals at the same time present the paywall once', async () => {
+    const [scan, query] = await Promise.all([refusal('expired'), refusal('expired')]);
+    await expect(Promise.all([handleUpgradeRequired(scan), handleUpgradeRequired(query)])).resolves.toEqual([true, true]);
+    expect(paywall).toHaveBeenCalledTimes(1);
+  });
+
+  test('a refusal once the paywall has closed presents it again', async () => {
+    await handleUpgradeRequired(await refusal('expired'));
+    await handleUpgradeRequired(await refusal('expired'));
+    expect(paywall).toHaveBeenCalledTimes(2);
+  });
+
+  test('a paywall answered after the account changed shows nothing more, and the next account still gets its own', async () => {
+    const close = paywallOpen();
+    const first = handleUpgradeRequired(await refusal('expired'));
+    await setQueueAccount('user_other');
+    useToastStore.getState().dismiss();
+    close();
+    await first;
+    expect(toast()).toBeUndefined();
+    expect(paywall).toHaveBeenCalledTimes(1);
+
+    await handleUpgradeRequired(await refusal('expired'));
+    expect(paywall).toHaveBeenCalledTimes(2);
+  });
 });

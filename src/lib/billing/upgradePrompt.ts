@@ -4,6 +4,8 @@
 import { ApiError } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import i18n from '@/lib/i18n';
+import { queueSession } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 import { isBillingEnabled, presentPaywall } from './purchases';
 
 // The 402 gate's refusal reasons (backend/internal/entitlement/state.go).
@@ -19,6 +21,12 @@ export function isUpgradeRequired(e: unknown): e is ApiError {
   return e instanceof ApiError && e.upgradeRequired;
 }
 
+// Two 402s at once (a scan and an AI query) would present the paywall twice. One guard
+// for every caller, keyed by session: while one refusal is answered, another for the same
+// session adds nothing, and the next account's refusal is never held up by this one's.
+// Nothing follows the paywall here, so no answer can reach the next account.
+const onePaywallAtATime = ownerGuard(queueSession);
+
 /**
  * Handle a caught error that may be an entitlement refusal: says why (the
  * server's own message for a reason this build does not know), presents the
@@ -27,8 +35,10 @@ export function isUpgradeRequired(e: unknown): e is ApiError {
  */
 export async function handleUpgradeRequired(e: unknown): Promise<boolean> {
   if (!isUpgradeRequired(e)) return false;
-  const key = refusalKey(e.reason);
-  showToast({ message: key ? i18n.t(key) : e.message, tone: 'info' });
-  if (isBillingEnabled()) await presentPaywall();
+  await onePaywallAtATime(queueSession(), async () => {
+    const key = refusalKey(e.reason);
+    showToast({ message: key ? i18n.t(key) : e.message, tone: 'info' });
+    if (isBillingEnabled()) await presentPaywall();
+  });
   return true;
 }

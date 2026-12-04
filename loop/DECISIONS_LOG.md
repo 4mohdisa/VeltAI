@@ -17227,3 +17227,7 @@
 - 2026-12-05 02:10 Chose the paywall opener check: the last report named it as the next step, and it is a real bug hunt round that counts toward the exit.
 - 2026-12-05 02:10 Kept Row 31 clean-round count at 0 of 10: round 1325 was a bug fix (seePlans double tap and stale answer), so it resets the count.
 - 2026-12-05 02:10 Parked the bodyFromOnboarding unit-path tests and the literal folding for later rounds, per the queue order.
+- 2026-12-05 02:12 Chose candidate 1: the last report named it as NEXT, it is a real bug on a money path, and it counts toward the Row 31 exit.
+- 2026-12-05 02:12 Round 1326 was a bug fix, so it does not add to the clean round count. Clean rounds stay at 0 of 10.
+- 2026-12-05 02:12 Kept the prompt to 5 numbered steps, inside the cap in the notes.
+- 2026-12-05 02:12 Left the open ownerGuard clear-on-run-end question (NEXT Isa 13) unchanged; the prompt says not to change ownerGuard behaviour.
