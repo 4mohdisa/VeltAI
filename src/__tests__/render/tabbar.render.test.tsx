@@ -6,6 +6,7 @@
 // one that navigates on the ALREADY-focused tab pushes a duplicate route.
 //
 // These mount the real component and press it, rather than reading its source.
+import { useEffect } from 'react';
 import { router } from 'expo-router';
 
 import { FeatureFeedbackHost } from '@/components/feedback/FeatureFeedbackHost';
@@ -170,6 +171,30 @@ describe('the add menu', () => {
       pressableWithLabel(tree, 'Log food').props.onPress();
     });
     expect(router.push).toHaveBeenCalledTimes(2);
+  });
+
+  test('after the tabs regain focus, Log food opens the sheet again without the add button', async () => {
+    (router.push as jest.Mock).mockClear();
+    let refocus: () => void = () => undefined;
+    const focusEffect = jest.spyOn(jest.requireMock<typeof import('expo-router')>('expo-router'), 'useFocusEffect').mockImplementation((cb) => {
+      refocus = cb as () => void;
+      useEffect(cb, [cb]);
+    });
+    const { props } = makeProps();
+    const tree = renderScreen(<LumeTabBar {...props} />);
+    await act(async () => {});
+    act(() => {
+      pressableWithLabel(tree, 'Add').props.onPress();
+    });
+    const logFood = pressableWithLabel(tree, 'Log food').props.onPress;
+    act(() => logFood());
+    act(() => logFood());
+    expect(router.push).toHaveBeenCalledTimes(1);
+
+    act(() => refocus());
+    act(() => logFood());
+    expect(router.push).toHaveBeenCalledTimes(2);
+    focusEffect.mockRestore();
   });
 
   test('the gym row opens the log-session sheet', async () => {

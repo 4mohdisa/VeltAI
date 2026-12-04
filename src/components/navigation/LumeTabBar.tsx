@@ -10,10 +10,9 @@
 // react-navigation contract: a custom tab bar MUST emit `tabPress` (respecting
 // preventDefault, which is how "scroll to top / pop to top" behaviours hook in)
 // and `tabLongPress`. Navigating without emitting silently breaks them.
-import { useRef, useState, type JSX } from 'react';
+import { useState, type JSX } from 'react';
 import { View } from 'react-native';
 import type { EdgeInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
 import { isLiquidGlassAvailable } from 'expo-glass-effect';
 import type { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated';
@@ -29,6 +28,7 @@ import { categoryAccent, color, layout, motion, radius, shadow, space, zIndex } 
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { useReduceTransparency } from '@/lib/design/reduceTransparency';
 import { haptics } from '@/lib/haptics';
+import { usePushOnce } from '@/lib/nav';
 
 /** The "+" button's diameter — the design's 62pt. No token covers it (the
  *  nearest, layout.buttonHeight, is the 52pt pill height). */
@@ -130,13 +130,8 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
   const [menuOpen, setMenuOpen] = useState(false);
   // One row per opening of the menu: a quick second tap reads the same open menu and would
   // push the sheet twice. Each press of the add button arms it again, a failed push included.
-  const opening = useRef(false);
-  const openFromMenu = (href: '/food/add' | '/gym/log-session') => {
-    if (opening.current) return;
-    opening.current = true;
-    setMenuOpen(false);
-    router.push(href);
-  };
+  const { pushOnce, rearm } = usePushOnce();
+  const openFromMenu = (href: '/food/add' | '/gym/log-session') => pushOnce(href, () => setMenuOpen(false));
   const bottom = tabBarBottomOffset(insets);
 
   const rotation = useDerivedValue(() => {
@@ -237,7 +232,7 @@ export function LumeTabBar({ state, descriptors, navigation, insets }: BottomTab
         <Pressable
           onPress={() => {
             haptics.impactLight();
-            opening.current = false;
+            rearm();
             setMenuOpen((open) => !open);
           }}
           minTapTarget={false}

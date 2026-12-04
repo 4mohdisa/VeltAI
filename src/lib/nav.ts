@@ -3,10 +3,29 @@
 // the add-menu build their target paths dynamically (string), which typedRoutes
 // can't infer — so this helper centralizes the one unavoidable string→Href cast
 // in a single place instead of nine scattered `as never` casts at call sites.
-import { router, type Href } from 'expo-router';
+import { useCallback, useRef } from 'react';
+import { router, useFocusEffect, type Href } from 'expo-router';
 
 export function navigate(href: Href | string): void {
   router.push(href as Href);
+}
+
+/** One push per visit: a quick second tap would open the screen twice. Coming back into
+ *  focus arms it again, and so does rearm(). prepare runs only for the push that goes ahead,
+ *  so a blocked second tap changes nothing. */
+export function usePushOnce(): { pushOnce: (href: Href, prepare?: () => void) => void; rearm: () => void } {
+  const opening = useRef(false);
+  const rearm = useCallback(() => {
+    opening.current = false;
+  }, []);
+  useFocusEffect(rearm);
+  const pushOnce = useCallback((href: Href, prepare?: () => void) => {
+    if (opening.current) return;
+    opening.current = true;
+    prepare?.();
+    router.push(href);
+  }, []);
+  return { pushOnce, rearm };
 }
 
 // Same single-cast seam for replace — used when a sheet should hand off to a

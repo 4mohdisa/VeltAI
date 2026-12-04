@@ -16881,3 +16881,13 @@
 - 2026-12-05 00:21 Did not start the shared push guard hook yet: it is a refactor and should wait until the checkpoint is green.
 - 2026-12-05 00:21 Rewrote the rejected prompt so it states the loop/phase4-only rule, the no-git rule, and the other safety rules, and stays within 5 numbered steps.
 - 2026-12-05 00:21 Left the Row 31 exit count unchanged at 0 of 10 because checkpoint rounds do not count.
+- 2026-12-05 00:22 Chose the shared push guard hook: it is the top loop queue item and removes five duplicated copies, which the Jev run also rates as the next safe step.
+- 2026-12-05 00:22 Refactor round does not count toward the 10 clean round exit, since it is a refactor, not a bug hunt round.
+- 2026-12-05 00:22 Maestro random runs stay parked until Isa installs Maestro (owner check).
+- 2026-12-05 00:22 Round 1251 prompt narrowed to one component: the previous push guard prompt covered several components and was rejected by the loop.
+- 2026-12-05 00:22 Push guard is one shared hook, migrated one component per round (LumeTabBar first, then food/meals, gym, plan, Food tab).
+- 2026-12-05 00:22 Shared hook does not count toward the Row 31 exit rule (refactor round).
+- 2026-12-05 00:23 1252: Round 1251 was rejected for not stating the loop/phase4 branch rule. Reissued as 1252 with the branch rule first.
+- 2026-12-05 00:23 1252: Kept scope to LumeTabBar only, because one component per prompt and max 5 steps apply. Other push guards wait for later rounds.
+- 2026-12-05 00:23 1252: Refactor round does not count toward the Row 31 exit, as recorded in the notes.
+- 2026-12-05 00:23 1252: Chose the shared push guard over the Food tab pushes because it removes the duplicate the last report flagged, and it is a small test-backed change.
