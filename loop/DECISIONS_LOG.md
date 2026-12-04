@@ -17476,3 +17476,7 @@
 - 2026-12-05 03:38 Kept the prompt to 5 numbered steps because the loop rejected an 8-step prompt.
 - 2026-12-05 03:38 Told Claude Code to change no files, including the checkpoint log, so the round stays read only as instructed; the 1381 result goes into the notes from this report.
 - 2026-12-05 03:38 Left the schedule queue work for the next round to keep this round to one task.
+- 2026-12-05 03:39 Chose the queued schedule save because it is the next item in the loop queue and was decided at 1381; Isa's question 14 is still open and noted in BLOCKED.
+- 2026-12-05 03:39 Checkpoint 1381 counts were not captured because output was cut off. Next checkpoint at 1390 writes Jest output to a file and reads the totals from its tail, so the totals are recorded.
+- 2026-12-05 03:39 Checkpoint 1381 counts as a read-only checkpoint, not a clean bug-free round for Row 31. Row 31 clean round count stays at 0 of 10.
+- 2026-12-05 03:39 Kept the prompt at 5 numbered steps to pass the loop rule.

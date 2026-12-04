@@ -2,7 +2,7 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type Recipe, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type Recipe, type WeeklySchedule, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
@@ -784,6 +784,24 @@ export const logGymSession = (
     ),
   );
 };
+
+// A day of the weekly plan is a PUT, so it goes through its own sender. Keyed by account
+// and day: a newer choice for the day takes the place of one still queued, which would
+// otherwise land after it and undo it.
+const SCHEDULE_DAY_PATH = '/api/gym/schedule#day';
+type ScheduleDayWrite = { day: number; templateId: string | null };
+onReplay(SCHEDULE_DAY_PATH, (m) => {
+  const { day, templateId } = m.body as ScheduleDayWrite;
+  return api.gym.setScheduleDay(day, templateId);
+});
+
+/** Save one day of the weekly plan. Resolves null when it is queued (offline, server
+ *  down, or an expired session, which calls `onExpired`); a refusal throws. */
+export async function saveScheduleDay(day: number, templateId: string | null, onExpired: () => void): Promise<WeeklySchedule | null> {
+  const key = `schedule-${queueAccount()}-${day}`;
+  await discardQueued(key);
+  return runOrQueue<WeeklySchedule>(SCHEDULE_DAY_PATH, { day, templateId } satisfies ScheduleDayWrite, undefined, key, onExpired);
+}
 
 // Spent only once the server has frozen the day: it refuses a covered day or a broken
 // streak, and nothing rebuilds a frozen day from the server. Rejects when refused.

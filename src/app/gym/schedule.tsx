@@ -1,12 +1,13 @@
 // My Schedule — the 7-day weekly plan. Each row shows the assigned workout (or
 // "Rest day"); tapping opens a sheet to pick one of the user's templates or a
 // rest day. The row updates at once; if the save fails, the row goes back to the
-// read schedule and a toast says so. Either way the schedule is read again.
+// read schedule and a toast says so. Offline it is queued and stays, and a toast
+// says it will sync. Either way the schedule is read again.
 import { useState, useSyncExternalStore } from 'react';
 import { PixelRatio, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { showToast } from '@/components/display/toastStore';
+import { showToast, type ToastInput } from '@/components/display/toastStore';
 import { Card } from '@/components/display/Card';
 import { LoadFailedNotice, Skeleton } from '@/components/display';
 import { BottomSheet } from '@/components/navigation/BottomSheet';
@@ -14,8 +15,9 @@ import { Screen } from '@/components/navigation/Screen';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { api } from '@/lib/api';
+import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { useSchedule, useTemplates } from '@/lib/data/gymSchedule';
+import { saveScheduleDay } from '@/lib/data/mutations';
 import { categoryAccent, color, layout, opacity, radius, space, surface } from '@/lib/design/tokens';
 import { navigate } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
@@ -73,11 +75,17 @@ function Schedule({ session }: { session: number }) {
     };
     setOverrides((o) => ({ ...o, [day.day_of_week]: optimistic }));
     setActiveDay(null);
+    let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
     try {
-      await api.gym.setScheduleDay(day.day_of_week, templateId);
+      const saved = await saveScheduleDay(day.day_of_week, templateId, () => {
+        queuedToast = sessionExpiredToast();
+      });
+      if (queueSession() !== session) return;
+      // Queued: the choice stays on screen and syncs when the connection or session is back.
+      if (!saved) showToast(queuedToast);
     } catch {
       if (queueSession() !== session) return;
-      // Roll back the optimistic row — nothing was persisted anywhere.
+      // Roll back the optimistic row — the server refused it.
       setOverrides((o) => {
         const next = { ...o };
         delete next[day.day_of_week];

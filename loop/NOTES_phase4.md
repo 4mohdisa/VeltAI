@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (1381 checkpoint, then schedule queue)
+# Lume Loop Notes: Phase 4 (schedule queue, then checkpoint 1390)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt (loop rule). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1380 clean: tsc 0; Jest 565 suites, 4,904 tests, 10 snapshots. Go -race 50 packages ok. Lint 0.
-1381 requested: tsc and full Jest, read only (round rejected once for 8 steps, rewritten). Result pending in this round's report. Next checkpoint 1390.
+1381: tsc 0, Jest exit 0 (all suites pass), totals NOT captured (output cut). Next checkpoint 1390: write Jest output to a file, read totals from tail.
 
 ## Row 31 exit
 Clean bug-free rounds in a row: 0 of 10 (reset by 1377).
@@ -18,12 +18,12 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze takes no day, always today, waits for server (mutations.ts). Freezes never queued. Freeze refund on same-day training in gymStore.ts. Close fallback: closeOrFallback(nav, fallbackPath) in src/lib/nav.ts.
 402 paywall: onePaywallAtATime (src/lib/billing/upgradePrompt.ts). Restore: oneRestoreAtATime (src/lib/billing/restoreGuard.ts). Push guard: usePushOnce (src/lib/nav.ts).
 Food writes: logMeal (queued), saveFoodLog (waits for server), saveFood and unsaveFood (queued via runOrQueue).
-Schedule saves: queued offline decided 1381, not yet built.
+Schedule saves: queued offline (1381), building now in src/app/gym/schedule.tsx.
 Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
 
 ## Loop queue
-Now: checkpoint 1381 (read only). Then queue offline schedule saves in src/app/gym/schedule.tsx.
+Now: queue offline schedule saves (src/app/gym/schedule.tsx). Then checkpoint 1390 (totals to file).
 Next: bug hunt, read one screen's code for stale data after a write (counts).
 Refactor (not counted): goBackOrHome in GlassButtons.tsx repeats closeOrFallback; log-session.tsx and muscles.tsx inline copies; five freeze duplicates; sendSavedDelete and sendDelete near copies; freezeDate and frozenDates both store the freeze day.
 
@@ -41,7 +41,7 @@ Refactor (not counted): goBackOrHome in GlassButtons.tsx repeats closeOrFallback
 11. Items 10 to 19: see Blocked on Isa.
 12. Is a streak or freeze change from another device shown only after pull-to-refresh or relaunch acceptable?
 13. Freeze sheet: is a reason line for disabled Done wanted? (needs en string)
-14. Schedule saves now queue offline like food logs (decided 1381). Confirm, or revert to rollback.
+14. Schedule saves queue offline like food logs (decided 1381). Confirm, or revert to rollback.
 15. Quick add after a successful log: close to Food tab, or stay open (double log risk)?
 16. New recipe saved with nothing behind it: recipes list (/food/meals, current) or Food tab?
 

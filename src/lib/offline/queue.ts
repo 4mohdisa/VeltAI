@@ -69,7 +69,7 @@ const landedCallbacks = new Map<string, (row: unknown) => void>();
 let editedLanded: (row: { id: string }, edits: Record<string, unknown>, path: string) => void = () => undefined;
 
 // Who sends the queued writes of a path that is not a plain POST.
-type Replay = { send: (m: QueuedMutation) => Promise<void>; independent: boolean };
+type Replay = { send: (m: Pick<QueuedMutation, 'body' | 'idempotencyKey'>) => Promise<unknown>; independent: boolean };
 const replayers = new Map<string, Replay>();
 
 // What to do with a write the server refused for good.
@@ -277,8 +277,9 @@ export async function runOrQueue<T>(
   onExpired?: () => void,
 ): Promise<T | null> {
   const by = beginWrite();
+  const replay = replayers.get(path);
   try {
-    return await replayQueuedPost<T>(path, body, key);
+    return await (replay ? (replay.send({ body, idempotencyKey: key }) as Promise<T>) : replayQueuedPost<T>(path, body, key));
   } catch (e) {
     const queuedExpired = onExpired !== undefined && isSessionExpired(e);
     if ((canReplay(e) || queuedExpired) && mayQueue(by)) {
@@ -428,7 +429,8 @@ export async function rebaseQueued(idempotencyKey: string, base: Pick<QueuedMuta
   await persist();
 }
 
-/** Send the queued writes to `path` with `send` instead of a POST. Its rejection is
+/** Send the writes to `path` with `send` instead of a POST, first try and replays
+ *  alike; runOrQueue resolves with its answer. Its rejection is
  *  treated as the POST's would be. Nothing queued after an `independent` write needs
  *  it, so one the server cannot take yet waits without holding the rest up. */
 export function onReplay(path: string, send: Replay['send'], { independent = false } = {}): void {
