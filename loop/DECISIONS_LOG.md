@@ -16942,3 +16942,7 @@
 - 2026-12-05 00:39 Counted this round as a bug fix, so the Row 31 clean count stays at 0 of 10.
 - 2026-12-05 00:39 Export dedupe and the signed-out 401 are refactor or harmless items, so they wait until after the 1266 checkpoint.
 - 2026-12-05 00:39 Notes trimmed under 600 words by merging repeated lists. No item was dropped.
+- 2026-12-05 00:40 Chose the restore flag fix over the 1266 checkpoint: Jev put 80% on it, the bug is a real account-switch miss in a session-scoped path, and the report already names it as NEXT.
+- 2026-12-05 00:40 Moved the checkpoint to round 1267 so the full suite covers the restore fix and the Thinking of leaving guard.
+- 2026-12-05 00:40 Kept the export dedupe and signed-out export 401 as the next queue items; no change this round.
+- 2026-12-05 00:40 Did not run prettier or jest -u; both are banned by the loop rules.

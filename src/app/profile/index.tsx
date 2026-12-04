@@ -45,11 +45,12 @@ import { recordFeatureUse } from '@/lib/feedback/featureUse';
 // Guards against a double tap: the row has no busy state, so without this a
 // second tap fires a second StoreKit restore whose result races the first and
 // can leave the user reading "Subscription restored" followed by "No purchases
-// to restore" for the same account.
-let restoring = false;
+// to restore" for the same account. Keyed by session, so a restore still waiting on
+// StoreKit for one account never blocks the next account's restore.
+let restoringIn: number | null = null;
 
 async function restore(t: TFunction): Promise<void> {
-  if (restoring) return;
+  if (restoringIn === queueSession()) return;
   if (!isBillingEnabled()) {
     showToast({
       message: isDevBuild()
@@ -59,9 +60,9 @@ async function restore(t: TFunction): Promise<void> {
     });
     return;
   }
-  restoring = true;
   // A restore answered after a sign-out or account change tells the next account nothing.
   const startedIn = queueSession();
+  restoringIn = startedIn;
   try {
     const info = await restorePurchases();
     if (queueSession() !== startedIn) return;
@@ -72,7 +73,7 @@ async function restore(t: TFunction): Promise<void> {
   } catch {
     if (queueSession() === startedIn) showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
   } finally {
-    restoring = false;
+    if (restoringIn === startedIn) restoringIn = null;
   }
 }
 

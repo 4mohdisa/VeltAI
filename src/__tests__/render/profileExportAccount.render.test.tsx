@@ -160,3 +160,21 @@ test("the same account's restore still shows its toast", async () => {
 
   expect(useToastStore.getState().current?.message).toBe(en.profile.subscriptionRestored);
 });
+
+test("A's restore still waiting on StoreKit does not block B's restore", async () => {
+  mockRestore.mockReturnValueOnce(new Promise(() => undefined)).mockResolvedValueOnce({});
+  const tree = await render();
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.restorePurchases)[0];
+  await act(async () => {
+    (row.props.onPress as () => void)();
+  });
+
+  await act(() => setQueueAccount('user-b'));
+  await act(async () => {
+    (row.props.onPress as () => void)();
+  });
+  await settle();
+
+  expect(mockRestore).toHaveBeenCalledTimes(2);
+  expect(useToastStore.getState().current?.message).toBe(en.profile.subscriptionRestored);
+});
