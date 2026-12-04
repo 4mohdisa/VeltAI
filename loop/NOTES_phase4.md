@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (1377 next)
+# Lume Loop Notes: Phase 4 (1378 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. One screen or component per prompt. Max 5 numbered steps per prompt. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
@@ -6,23 +6,23 @@ Rules: English only (es, fr untouched). Never action ask. Never prettier --write
 1370 clean: tsc 0; Jest 557 suites, 4,884 tests, 10 snapshots. Next checkpoint: 1380.
 
 ## Row 31 exit
-Clean bug-free rounds in a row: 0 of 10 (reset by 1376).
-Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369, 1372, 1373, 1374, 1375 (add.tsx close), 1376 (detail.tsx close). All fixed.
+Clean bug-free rounds in a row: 0 of 10 (reset by 1377).
+Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369, 1372, 1373, 1374, 1375 (add.tsx close), 1376 (detail.tsx close), 1377 (custom-food.tsx close and Save). All fixed.
 Not counted: gate, render, closing check without a bug, refactor, wording, checkpoint, follow-up, read-only, comment, rejected prompt, safety cleanup.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
 
 ## Code notes
-Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze takes no day, always today, waits for server (mutations.ts). Freezes never queued. Freeze refund on same-day training in gymStore.ts. Close fallback: closeOrFallback(nav, fallbackPath) in src/lib/nav.ts (used by detail.tsx).
+Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze takes no day, always today, waits for server (mutations.ts). Freezes never queued. Freeze refund on same-day training in gymStore.ts. Close fallback: closeOrFallback(nav, fallbackPath) in src/lib/nav.ts (used by detail.tsx, custom-food.tsx).
 402 paywall: onePaywallAtATime (src/lib/billing/upgradePrompt.ts). Restore: oneRestoreAtATime (src/lib/billing/restoreGuard.ts). Push guard: usePushOnce (src/lib/nav.ts).
 Food writes: logMeal (queued), saveFoodLog (waits for server), saveFood and unsaveFood (queued via runOrQueue).
 Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
 
 ## Loop queue
-Now: 1377 custom-food.tsx close fallback (line 44). Counts only if it finds a bug.
-Next: new-recipe.tsx, gym/session.tsx close fallback, one each. Each counts only if it finds a bug.
+Now: 1378 new-recipe.tsx close fallback (line 133). Counts only if it finds a bug.
+Next: gym/session.tsx close with nothing behind it (no fallback today). Counts only if it finds a bug.
 Later: 1380 checkpoint (tsc, full Jest, Go -race, lint). Then bug hunt: read one screen's code for stale data after a write (counts).
 Refactor (not counted): log-session.tsx and muscles.tsx inline closeOrFallback copies; five freeze duplicates; sendSavedDelete and sendDelete near copies; freezeDate and frozenDates both store the freeze day.
 
@@ -44,10 +44,10 @@ Refactor (not counted): log-session.tsx and muscles.tsx inline closeOrFallback c
 15. Quick add after a successful log: close to Food tab, or stay open (double log risk)?
 
 ## Blocked on Isa (do not retry)
-gymSession.unitKg always says kg (needs en-only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure. Delete workout control. Offline freeze behaviour. es and fr gym.freeze.failed. Lb label for gym value box. Whether launch needs a way to delete a workout. Saved-food Idempotency-Key migration.
+gymSession.unitKg always says kg (needs en-only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure. Delete workout control. Offline freeze behaviour. es and fr gym.freeze.failed. Lb label for gym value box. Whether launch needs a way to delete a workout. Saved-food Idempotency-Key migration. Quick add stay-open after log with nothing behind.
 
 ## Not fixed (spotted)
-Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. editSavedFood is local only, lost on refresh (detail.tsx Save changes). Saved-food delete refused outright: dish returns on refresh with no message. Freeze sheet offers Done on a day already trained. Schedule save that fails offline rolls back, not queued. Close does nothing with nothing behind the sheet in new-recipe, gym/session. log-session.tsx line 74 stores English fallback 'Exercise'. createTemplate has no idempotency key. 65 old .bak files in /tmp (not ours, leave alone).
+Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. editSavedFood is local only, lost on refresh (detail.tsx Save changes). Saved-food delete refused outright: dish returns on refresh with no message. Freeze sheet offers Done on a day already trained. Schedule save that fails offline rolls back, not queued. Close does nothing with nothing behind the sheet in gym/session. log-session.tsx line 74 stores English fallback 'Exercise'. createTemplate has no idempotency key. 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.

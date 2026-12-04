@@ -17456,3 +17456,6 @@
 - 2026-12-05 03:33 1377: chose custom-food.tsx close fallback. It is next in the loop queue and uses the same closeOrFallback pattern proven in 1376, so it is the smallest safe step.
 - 2026-12-05 03:33 1376 counted as a bug round (detail.tsx close did nothing with nothing behind it). Row 31 clean-round counter reset to 0 of 10.
 - 2026-12-05 03:33 Refactors (inline close copies, freeze duplicates) stay out of the Row 31 count and are parked until after the checkpoint.
+- 2026-12-05 03:34 Chose new-recipe close fallback: it is the next queued item and a one-screen, one-line fix in the same pattern as custom-food.tsx.
+- 2026-12-05 03:34 Checkpoint stays at 1380 as the notes say; no full suite this round.
+- 2026-12-05 03:34 custom-food.tsx Save bug (round 1377) counts toward Row 31: it was found and fixed, and its double-tap guard blocked later saves.
