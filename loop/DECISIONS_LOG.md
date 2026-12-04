@@ -17386,3 +17386,11 @@
 - 2026-12-05 03:10 Kept the scheduled checkpoint over Jev's pick (freeze sheet Done, 96%). Reason Jev cannot see: four rounds (1358 to 1364) changed mutations.ts, gymStore.ts, mappers.ts, the freeze sheet and ownerGuard, and the last full run was 1349. The freeze Done fix (next round, 1366) should land on a verified base.
 - 2026-12-05 03:10 Repeated BLOCKED list in the 1364 report is identical to Blocked on Isa. Recorded as not retried; the loop moves to non-blocked surfaces.
 - 2026-12-05 03:10 Freeze Done fix is queued as the next counted bug-hunt candidate because it is a real user-facing dead end (server refuses, user sees Try again). It is not Isa-blocked.
+- 2026-12-05 03:11 1366: chose the freeze Done fix (Jev 96%); smallest user-visible bug in the queue, one condition in freeze.tsx.
+- 2026-12-05 03:11 1365: checkpoint clean (tsc 0, Jest 554 suites / 4,876 tests, Go -race 50 ok, lint 0).
+- 2026-12-05 03:11 Row 31 count: 1364 review treated as clean now that the 1365 checkpoint is clean, so the streak is 2 of 10 (1362, 1364).
+- 2026-12-05 03:11 The 1366 test must fail before the fix is applied; a test that cannot fail is removed, not kept.
+- 2026-12-05 03:12 Rewrote the 1366 prompt to 5 numbered steps because the loop rejected the previous prompt for having 8 (the loop's maximum of 5 overrides the brief's 8).
+- 2026-12-05 03:12 Kept the 1366 freeze Done fix as the next task (Jev 96%, smallest user-visible problem).
+- 2026-12-05 03:12 Test first, proven to fail before the fix, so the fix is shown to matter.
+- 2026-12-05 03:12 No checkpoint this round; next checkpoint stays at 1380.

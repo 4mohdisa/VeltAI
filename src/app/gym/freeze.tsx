@@ -3,7 +3,8 @@
 // tick-right applies. Freezes protect a day from breaking the streak. A failed
 // read with nothing stored shows the LoadFailedNotice with Retry; with no streak
 // to protect yet, an empty state points to logging a session instead. At 0
-// freezes Done is off, and a caption says why.
+// freezes Done is off, and a caption says why. Done is also off unless the last
+// workout was yesterday: the server refuses a day already trained or a broken streak.
 import { useState } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
@@ -18,6 +19,8 @@ import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { color, space } from '@/lib/design/tokens';
 import { useGym, applyFreeze } from '@/lib/data';
+import { addDays } from '@/lib/data/foodDays';
+import { todayISO } from '@/lib/data/mappers';
 import { queueSession } from '@/lib/offline/queue';
 import { ownerGuard } from '@/lib/ownerGuard';
 
@@ -58,7 +61,7 @@ export default function FreezeScreen() {
       title={t('gym.freeze.title')}
       onClose={close}
       onDone={() => void freeze()}
-      doneDisabled={!hasStreak || streak.freezesAvailable === 0}
+      doneDisabled={!hasStreak || streak.freezesAvailable === 0 || streak.lastGymDate !== addDays(todayISO(), -1)}
     >
       {isLoading && !hasStreak ? null : error && !hasStreak ? (
         <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />

@@ -7,7 +7,9 @@
 // screen all run.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
+import { addDays } from '@/lib/data/foodDays';
 import { useGymStore } from '@/lib/data/gymStore';
+import { todayISO } from '@/lib/data/mappers';
 import FreezeScreen from '@/app/gym/freeze';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './helpers';
@@ -101,7 +103,8 @@ describe('Fix 18: Done says why it is off at 0 freezes', () => {
     findAll(tree, (p) => p.accessibilityLabel === en.common.done && typeof p.onPress === 'function')[0];
 
   test('1 freeze: no reason line, and Done is enabled', async () => {
-    mockStreak.mockResolvedValue(streakWith(false));
+    // The server freezes only the day after the last workout (round 1366).
+    mockStreak.mockResolvedValue({ ...streakWith(false), last_gym_date: addDays(todayISO(), -1) });
     const tree = renderWithInsets();
     await settle();
     expect(allText(tree)).not.toContain(en.gymStreak.noFreezes);
