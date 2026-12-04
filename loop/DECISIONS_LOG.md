@@ -17064,3 +17064,8 @@
 - 2026-12-05 01:11 1286 counted as a bug (whole-number point fix), so the clean streak resets to 0 of 10.
 - 2026-12-05 01:11 Comma in whole-number mode stays as is. It is a product decision for Isa and is on the Blocked list.
 - 2026-12-05 01:11 The 1290 checkpoint remains: full Jest and Go -race.
+- 2026-12-05 01:12 1287 counted as a bug: the number bar Done pill was hard-coded English. Fixed via common.done, with a render test that fails without the fix.
+- 2026-12-05 01:12 1288 picked the conversion and rounding property test: it is an open item in Not fixed and checks real visible values, which matches the bug hunt method.
+- 2026-12-05 01:12 Kept the Go 'active' activity level, the comma decision and the lb value box label as Blocked on Isa. They need product calls.
+- 2026-12-05 01:12 Row 31 clean count reset to 0 of 10 after the 1287 bug. Checkpoint stays at 1290.
+- 2026-12-05 01:12 Leaving the settings.privacyDetails.exportSubject removal to Isa's OK (Blocked list).

@@ -47,10 +47,12 @@ export function muscleLabel(muscle: string): string {
 }
 
 /** Volume is sets x reps x weight, so it runs into the thousands. Unit-free on
- *  purpose: an exercise logged without a weight contributes sets x reps. */
+ *  purpose: an exercise logged without a weight contributes sets x reps. Thousands
+ *  round on whole hundreds, so a half rounds up (1,150 is 1.2k): toFixed on
+ *  volume / 1000 rounds the binary value and showed 1.1k. */
 export function formatVolume(volume: number): string {
   if (volume <= 0) return '—';
-  return volume >= 1000 ? `${(volume / 1000).toFixed(1)}k` : String(Math.round(volume));
+  return volume >= 1000 ? `${(Math.round(volume / 100) / 10).toFixed(1)}k` : String(Math.round(volume));
 }
 
 /** One muscle row: name, a track filled to its share of the busiest group, and
