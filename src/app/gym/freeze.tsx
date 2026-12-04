@@ -18,6 +18,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { color, space } from '@/lib/design/tokens';
+import { closeOrFallback } from '@/lib/nav';
 import { useGym, applyFreeze } from '@/lib/data';
 import { addDays } from '@/lib/data/foodDays';
 import { todayISO } from '@/lib/data/mappers';
@@ -38,9 +39,7 @@ export default function FreezeScreen() {
   // This sheet used to default to tomorrow, and to pass through an `offset` from
   // the streak screen's 7-day list — both wrote a local freeze on a day the
   // server never froze, so the calendar drew a freeze that no server row backed.
-  const close = () => {
-    if (router.canGoBack()) router.back();
-  };
+  const close = () => closeOrFallback(router, '/(tabs)/gym');
   // One freeze request at a time: a second tap while the first runs spends nothing.
   const [oncePerFreeze] = useState(() => ownerGuard(queueSession));
   const freeze = () =>

@@ -17422,3 +17422,14 @@
 - 2026-12-05 03:23 Bug hunt 1371 moves to next. It still counts toward the Row 31 exit.
 - 2026-12-05 03:23 offsetDays removal is a safety cleanup, not a Row 31 bug, so it does not count toward the 10 clean rounds.
 - 2026-12-05 03:23 Checkpoint stays at 1380.
+- 2026-12-05 03:24 1372: bug hunt chosen because the queue puts it next and it counts toward the Row 31 exit; the refactor helper and the 'Exercise' fallback wait until after the bug hunt.
+- 2026-12-05 03:24 1371 offsetDays removal accepted as done: applyFreeze takes no day, one new test proves it fails without the fix.
+- 2026-12-05 03:24 Checkpoint stays at 1380; no full suite this round.
+- 2026-12-05 03:25 Rewrote the rejected prompt to 5 numbered steps because the loop script caps prompts at 5 (this overrides the brief's 8 step limit for this round).
+- 2026-12-05 03:25 Kept the 1372 close bug hunt as the current task; the shared helper stays a refactor and does not count toward Row 31.
+- 2026-12-05 03:25 Freezing stays online only (1358), and freeze covers today only (1371), as already decided.
+- 2026-12-05 03:25 Kept the Row 31 exit count at 0 of 10; no new bug is claimed until 1372 reports one.
+- 2026-12-05 03:25 The last prompt was rejected for covering more than one screen. This prompt covers one screen (freeze.tsx) plus one shared helper in nav.ts, which is not a screen.
+- 2026-12-05 03:25 Quick-add, saved, add, detail, custom-food, new-recipe and session are parked as later one-screen rounds, to keep each round small.
+- 2026-12-05 03:25 The helper is added in nav.ts so the later screens can reuse it without duplicating logic.
+- 2026-12-05 03:25 Round 1372 counts toward Row 31 only if it finds a bug. A helper plus a fix on a known bug is treated as the fix round, not a bug hunt round.
