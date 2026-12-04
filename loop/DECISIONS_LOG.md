@@ -17009,3 +17009,11 @@
 - 2026-12-05 00:55 No Jest run in 1277: no test or source file changed since checkpoint 1275.
 - 2026-12-05 00:55 The root-opened /gym/session same-frame Finish case stays with Isa (NEXT item 8); it is a product choice, not a bug, so no guard is added.
 - 2026-12-05 00:55 Read only bug hunt rounds with no bug count as clean for the Row 31 exit rule; gate rounds do not.
+- 2026-12-05 00:55 Jev ask (66%) rejected again: the no-ask rule applies, so the action is run.
+- 2026-12-05 00:55 Row 31 stays PARTIAL. Round 1278 counts toward the 10 clean round exit rule only if it finds no bug.
+- 2026-12-05 00:55 Property tests use fast-check only if it is already installed; otherwise a seeded generator, so no new dependency is added.
+- 2026-12-05 00:55 Checkpoint stays at 1290, when the full Jest and Go suites run.
+- 2026-12-05 00:56 Rewrote the rejected prompt to 5 numbered steps, because the loop caps prompts at 5 steps (overrides the brief's 8 step limit for this round).
+- 2026-12-05 00:56 Chose the queued 1278 property test. The handover's Profile guard item is already listed under Push guard in these notes, so it is not repeated.
+- 2026-12-05 00:56 Did not ask Isa. Jev's 68% ask signal was rejected under the no-ask rule.
+- 2026-12-05 00:56 Left the Jev risk score unacted: the round only adds a test file and runs one gate.

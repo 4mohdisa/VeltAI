@@ -1,0 +1,83 @@
+// PHASE4_ROWS.md row 31, round 1278: property tests for the calorie safety floor
+// (guideline 1.4.1). A derived target never falls below calorieFloor(sex); a typed goal
+// outside the band is refused by the check both goal screens use (clampCalories(x) !== x),
+// never accepted by being raised; every number is finite and rounded the way the code
+// rounds; the same inputs always give the same output. Seeded, so a failure replays.
+import { calorieFloor, deriveTargets, type DeriveInput } from '@/lib/onboarding/deriveTargets';
+import { CALORIE_TARGET_MAX, clampCalories } from '@/lib/settings/store';
+import type { ActivityLevel, Goal, Sex } from '@/lib/types';
+
+const CASES = 1000;
+
+/** mulberry32: a small seeded generator, so every run draws the same cases. */
+function seeded(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const SEXES: Sex[] = ['male', 'female', 'other'];
+const ACTIVITY: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'very_active'];
+const GOALS: Goal[] = ['lose', 'muscle', 'eat_healthier', 'track'];
+
+function drawInput(rand: () => number): DeriveInput {
+  const pick = <T>(xs: T[]): T => xs[Math.floor(rand() * xs.length)];
+  return {
+    age: 13 + Math.floor(rand() * 88),
+    sex: pick(SEXES),
+    height_cm: 120 + rand() * 100,
+    weight_kg: 30 + rand() * 220,
+    activity_level: pick(ACTIVITY),
+    goal: pick(GOALS),
+  };
+}
+
+test('a derived target is never below the floor, is finite, rounded to 10 and repeatable', () => {
+  const rand = seeded(1278);
+  for (let i = 0; i < CASES; i++) {
+    const input = drawInput(rand);
+    const out = deriveTargets(input);
+    const context = JSON.stringify(input);
+    expect([context, out.calories >= calorieFloor(input.sex)]).toEqual([context, true]);
+    expect([context, out.calories % 10]).toEqual([context, 0]);
+    for (const v of Object.values(out)) {
+      expect([context, Number.isInteger(v) && v >= 0]).toEqual([context, true]);
+    }
+    expect(deriveTargets({ ...input })).toEqual(out);
+  }
+});
+
+test('a typed goal below the floor is refused, never accepted by being raised', () => {
+  const rand = seeded(1279);
+  for (let i = 0; i < CASES; i++) {
+    const sex = SEXES[i % SEXES.length];
+    const floor = calorieFloor(sex);
+    const below = Math.floor(rand() * floor);
+    expect([sex, below, clampCalories(below, sex) !== below]).toEqual([sex, below, true]);
+  }
+});
+
+test('a typed goal inside the band is kept as typed', () => {
+  const rand = seeded(1280);
+  for (let i = 0; i < CASES; i++) {
+    const sex = SEXES[i % SEXES.length];
+    const floor = calorieFloor(sex);
+    const inside = floor + Math.floor(rand() * (CALORIE_TARGET_MAX - floor + 1));
+    expect([sex, inside, clampCalories(inside, sex)]).toEqual([sex, inside, inside]);
+  }
+});
+
+test('the store backstop always lands inside the band as a whole number, the same every time', () => {
+  const rand = seeded(1281);
+  for (let i = 0; i < CASES; i++) {
+    const sex = SEXES[i % SEXES.length];
+    const n = (rand() - 0.25) * 4 * CALORIE_TARGET_MAX;
+    const out = clampCalories(n, sex);
+    expect([sex, n, Number.isInteger(out) && out >= calorieFloor(sex) && out <= CALORIE_TARGET_MAX]).toEqual([sex, n, true]);
+    expect(clampCalories(n, sex)).toBe(out);
+  }
+});
