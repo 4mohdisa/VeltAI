@@ -29,7 +29,8 @@ export type Streak = {
   freezeDate?: string | null;
   /** The figures before this device counted `lastGymDate` in; absent when they are
    *  the server's own. */
-  uncounted?: Pick<Streak, 'current' | 'longest' | 'totalGymDays' | 'lastGymDate'>;
+  uncounted?: Pick<Streak, 'current' | 'longest' | 'totalGymDays' | 'lastGymDate'> &
+    Partial<Pick<Streak, 'freezesAvailable' | 'freezeDate'>>;
 };
 
 /** The streak as of now: a flag set on an earlier day no longer counts as today's. */
@@ -43,15 +44,23 @@ export const markToday = (streak: Streak): Streak => {
   return { ...streak, gymLoggedToday: true, lastGymDate: todayISO(), uncounted: { current, longest, totalGymDays, lastGymDate } };
 };
 
-/** The streak with today counted in, once. */
+/** The streak with today counted in, once. Training on the day a freeze covers gives
+ *  the freeze back, as the server's bumpStreak does; uncounting the day takes it back. */
 export const countToday = (streak: Streak): Streak => {
   if (currentStreak(streak).gymLoggedToday) return streak;
   const current = streak.current + 1;
+  const marked = markToday(streak);
+  const { freezesAvailable, freezeDate } = streak;
+  const refund =
+    freezeDate === todayISO()
+      ? { freezesAvailable: 1, freezeDate: null, uncounted: { ...marked.uncounted!, freezesAvailable, freezeDate } }
+      : {};
   return {
-    ...markToday(streak),
+    ...marked,
     current,
     longest: Math.max(streak.longest, current),
     totalGymDays: streak.totalGymDays + 1,
+    ...refund,
   };
 };
 
@@ -166,7 +175,8 @@ export const useGymStore = create<GymState>((set) => ({
       s.streak.freezesAvailable <= 0
         ? s
         : {
-            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1 },
+            // The day it covers, as the server's last_freeze_date: training on it refunds the freeze.
+            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: addDays(todayISO(), offsetDays) },
             // By date, not by grid slot. The calendar only draws a freeze on a day
             // that has arrived, so one for an upcoming day waits for its day.
             frozenDates: [...new Set([...s.frozenDates, addDays(todayISO(), offsetDays)])],

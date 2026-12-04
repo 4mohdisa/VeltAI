@@ -17363,3 +17363,7 @@
 - 2026-12-05 02:57 Chose the streak.tsx bug hunt: Row 31 still needs clean bug hunt rounds and the freeze fix at 1358 makes this the closest risk
 - 2026-12-05 02:57 Kept the checkpoint at 1365 as planned; a full suite now would cost more than it finds
 - 2026-12-05 02:57 Refactor pins stay parked until the bug hunt exit is met (refactors do not count toward Row 31)
+- 2026-12-05 02:59 Chose the quick-log hunt because the 1359 report named it as the next step and it is a bug hunt round that can count toward Row 31.
+- 2026-12-05 02:59 Reset the clean-round streak to 0 of 10 because 1359 found a bug (frozen day read as trained, fixed in mappers.ts).
+- 2026-12-05 02:59 Kept the checkpoint at 1365 as planned; it is not a counted round.
+- 2026-12-05 02:59 Kept each prompt to 5 numbered steps (loop limit in notes).
