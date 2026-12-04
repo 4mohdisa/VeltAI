@@ -17240,3 +17240,7 @@
 - 2026-12-05 02:14 Removal proof is required before the round can count as a fix, as in the earlier rounds.
 - 2026-12-05 02:14 Rounds 1324 to 1328 stay as bug fix rounds; this round does not count toward the Row 31 clean-round exit.
 - 2026-12-05 02:14 Full suites wait for a checkpoint round, so only changed and dependent tests run now.
+- 2026-12-05 02:16 Chose the onceForPaywall removal first because the round 1329 report and handover both name it as the next step and it is a small, testable change.
+- 2026-12-05 02:16 Checkpoint is due next round, since the last full run was 1319 and many rounds have passed since.
+- 2026-12-05 02:16 Refactor rounds do not count toward the Row 31 exit, so the clean round count stays at 0 of 10.
+- 2026-12-05 02:16 No ask action used. No new owner steps needed this round.

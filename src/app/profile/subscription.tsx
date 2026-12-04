@@ -57,11 +57,10 @@ export default function SubscriptionScreen() {
   const [restoring, setRestoring] = useState(false);
   const [managing, setManaging] = useState(false);
   // The busy state only updates on the next render, so a second tap in the same frame
-  // would open the page or the paywall again. Keyed by session, so a run answered after
+  // would open the page again. Keyed by session, so a run answered after
   // a sign-out or account change says nothing to the next account. Restore shares
   // oneRestoreAtATime with Profile.
   const [onceForManage] = useState(() => ownerGuard(queueSession));
-  const [onceForPaywall] = useState(() => ownerGuard(queueSession));
 
   const manage = () =>
     onceForManage(queueSession(), async (isCurrent) => {
@@ -110,29 +109,27 @@ export default function SubscriptionScreen() {
     }
     // Every outcome answered — 'unavailable' (UI module missing, or no
     // offering/paywall configured) previously did nothing at all, so the
-    // button looked broken (audit 2026-08-09). A 402 paywall already open (the shared
-    // onePaywallAtATime) makes the tap do nothing.
-    await onceForPaywall(queueSession(), () =>
-      onePaywallAtATime(queueSession(), async (isCurrent) => {
-        const outcome = await presentPaywall();
-        if (!isCurrent()) return;
-        switch (outcome) {
-          case 'purchased':
-          case 'restored':
-            showToast({ message: t('subscription.welcomePro'), tone: 'success' });
-            refresh();
-            break;
-          case 'unavailable':
-            showToast({ message: t('subscription.plansUnavailable'), tone: 'error' });
-            break;
-          case 'error':
-            showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
-            break;
-          case 'cancelled':
-            break; // dismissing the sheet is a choice
-        }
-      }),
-    );
+    // button looked broken (audit 2026-08-09). The shared onePaywallAtATime refuses a
+    // same-frame second tap, and a tap while a 402 paywall is already open.
+    await onePaywallAtATime(queueSession(), async (isCurrent) => {
+      const outcome = await presentPaywall();
+      if (!isCurrent()) return;
+      switch (outcome) {
+        case 'purchased':
+        case 'restored':
+          showToast({ message: t('subscription.welcomePro'), tone: 'success' });
+          refresh();
+          break;
+        case 'unavailable':
+          showToast({ message: t('subscription.plansUnavailable'), tone: 'error' });
+          break;
+        case 'error':
+          showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+          break;
+        case 'cancelled':
+          break; // dismissing the sheet is a choice
+      }
+    });
   };
 
   return (
