@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (1362 done, 1363 next)
+# Lume Loop Notes: Phase 4 (1363 done, 1364 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
@@ -8,7 +8,7 @@ Rules: English only (es, fr untouched). Never action ask. Never prettier --write
 ## Row 31 exit
 Clean bug-free rounds in a row: 1 of 10 (1362 clean; reset by 1360).
 Bugs found: 1351 (gym seedOf unit, fixed), 1358 (freeze spent before server confirm, fixed), 1359 (frozen day read as trained in streakFromApi, fixed in mappers.ts), 1360 (device freeze not refunded after quick log on frozen day, fixed in gymStore.ts; test frozenDayTrained.test.ts).
-Counted: bug hunt rounds. Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds. 1361 read-only (no bug). 1362 food save path read (no bug).
+Counted: bug hunt rounds. Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds. 1361 read-only (no bug). 1362 food save path read (no bug). 1363 property tests (no bug; 5 properties in gymStreakProperty.test.ts, seed 1363, all pass).
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
@@ -21,9 +21,8 @@ Server refuses unknown body and gym units. Migrations 20261205000001 and 2026120
 Gym seedOf: weight from last session carries its unit; none means user's weight unit.
 
 ## Loop queue
-Now: 1363 property tests on gym streak and freeze logic (streakFromApi, countToday, freezeDate; bugs 1359, 1360).
-Then: 1364 review 1358 to 1360 diff for regressions and duplicated code.
-Then: 1365 checkpoint.
+Now: 1364 review the 1358 to 1360 diff (mutations.ts, gymStore.ts, mappers.ts, freeze sheet, ownerGuard, frozenDayTrained and gymStreakProperty tests) for regressions and duplicated logic.
+Then: 1365 checkpoint (tsc, full Jest, Go -race ./..., lint).
 Later (refactor, not counted): Jest pin for LB_TO_KG and INCH_TO_CM; Go LbToKg and InchToCm test.
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 8).
 Later: schedule.tsx header comment (lines 3-4) contradicts rollback; instant rows go stale after rename.
@@ -53,6 +52,6 @@ units.ts: LB_PER_KG 2.2046226218 and LB_TO_KG 0.453592 not exact reciprocals. Ex
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session; cleared only if a different account signs in. Refactors do not count toward Row 31. Bodyweight reps in muscle volume stay weight 1. Repeated report on one task: park and move on. kgPerLb 0.45359237 in gym/schedule.go kept on purpose. Go constants live in energy. Freeze fix kept as shipped (1358, 1359, 1360) until Isa confirms offline behaviour. 1361: Jev said stop 53%; run kept. 1362: loop flag 'type check or tests not run' reviewed: tsc ran, 0 errors, no files changed, no follow up spent. 1363: Jev said stop 53%; run kept, Row 31 exit unmet, queue has work, no blocker.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session; cleared only if a different account signs in. Refactors do not count toward Row 31. Bodyweight reps in muscle volume stay weight 1. Repeated report on one task: park and move on. kgPerLb 0.45359237 in gym/schedule.go kept on purpose. Go constants live in energy. Freeze fix kept as shipped (1358, 1359, 1360) until Isa confirms offline behaviour. 1361: Jev said stop 53%; run kept. 1362: loop flag 'type check or tests not run' reviewed: tsc ran, 0 errors, no files changed, no follow up spent. 1363: Jev said stop 53%; run kept, Row 31 exit unmet, queue has work, no blocker. 1364: queue step is the review of 1358 to 1360; run kept (Jev run 45%).
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. lume_test_local has no migrations applied. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists.
