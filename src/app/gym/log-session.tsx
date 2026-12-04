@@ -136,6 +136,7 @@ function LogSession() {
   const ticked = someOpen ? planned.filter((te) => !skipped.includes(te.id)) : planned;
   // A plan with nothing to derive from has no duration; 0 would be logged as real.
   const derivedMinutes = Math.round(ticked.reduce((a, te) => a + minutesOf(te), 0));
+  const volumeKg = ticked.reduce((a, te) => a + volumeOf(te), 0);
 
   const close = () => {
     if (router.canGoBack()) router.back();
@@ -304,7 +305,8 @@ function LogSession() {
             // Nothing here knows a session's burn; the design derives it from body
             // weight, which this screen doesn't have. A dash rather than an invention.
             calories="—"
-            volume={formatWeight(Math.round(ticked.reduce((a, te) => a + volumeOf(te), 0)), weightUnit)}
+            // kg shows whole kilograms; lb converts the exact kg and rounds once, in lb.
+            volume={formatWeight(weightUnit === 'kg' ? Math.round(volumeKg) : volumeKg, weightUnit)}
             timeLabel={t('gymLog.celebration.time')}
             caloriesLabel={t('gymLog.celebration.calories')}
             volumeLabel={t('gymLog.celebration.volume')}

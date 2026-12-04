@@ -199,3 +199,19 @@ test('a plan with no sets or minutes logs no duration, and the celebration shows
   expect(jest.mocked(logGymSession).mock.calls[0][0]).toEqual({ durationMin: undefined });
   expect(findAll(tree, (p) => p.time !== undefined)[0].props.time).toBe('—');
 });
+
+test('bug 1293: an lb plan shows its lb volume, rounded once, not rounded in kg first', () => {
+  const units = useSettingsStore.getState().units;
+  useSettingsStore.setState({ units: { ...units, weight: 'lb' } });
+  try {
+    const tree = renderSheet({
+      ...PLANNED,
+      exercises: [{ ...PLANNED.exercises[0], planned_weight: 135, planned_weight_unit: 'lb' }],
+    });
+    tapHost(tree, en.gymLog.asPlanned);
+    // 3 × 10 × 135 lb = 4,050 lb; rounding to 1,837 kg first showed 4,049.9 lb.
+    expect(findAll(tree, (p) => p.volume !== undefined)[0].props.volume).toBe('4,050 lb');
+  } finally {
+    useSettingsStore.setState({ units });
+  }
+});

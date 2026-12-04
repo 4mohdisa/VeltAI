@@ -17083,3 +17083,7 @@
 - 2026-12-05 01:21 Chose bug 1292 (formatVolume 999.6) because it is a concrete, testable bug with a clear right answer and needs no product call.
 - 2026-12-05 01:21 Decimal-mode comma and the lb value label stay blocked on Isa, so they are not picked.
 - 2026-12-05 01:21 Dedupe guard is a refactor and does not count toward the exit rule, so it waits in the queue.
+- 2026-12-05 01:22 Chose candidate 1 because it is a real user-facing unit error and matches the bug hunt method for this round (reading screen code). Jev's run signal agrees.
+- 2026-12-05 01:22 Bug 1292 recorded as fixed in Row 31; clean-round counter reset to 0 because 1292 was a bug.
+- 2026-12-05 01:22 Kept the Jest --ci, alarm, no -u and no prettier --write rules in the prompt.
+- 2026-12-05 01:22 Kept the Row 31 exit rule at 10 clean rounds; the next check is 1293.
