@@ -17275,3 +17275,11 @@
 - 2026-12-05 02:25 Round 1338 checkpoint was clean (tsc 0, Jest 550/4,866/10 snapshots, Go -race 50 ok, lint 0), so no new bug; checkpoint does not count toward the Row 31 exit.
 - 2026-12-05 02:25 Chose the detail sheet test because the last report and the loop queue both name it and it covers a real bug fix from round 1334 area.
 - 2026-12-05 02:25 Kept Jev's suggested run action; the task is one small test, so risk is low.
+- 2026-12-05 02:26 Parked the detail.tsx active-flag test: 1339 gave a test that passed with the fix removed, so it was deleted and the item parked (first flag, no follow-up needed since the report shows no change to keep).
+- 2026-12-05 02:26 Chose the height unit check over the literal fold: it is a bug hunt round that can find a real data bug and counts toward the Row 31 exit, while refactors do not.
+- 2026-12-05 02:26 Kept the literal fold and bodyFromOnboarding proof in the queue for later rounds.
+- 2026-12-05 02:26 Jev ranked asking first (41%). Not used: Isa asked for no questions, so action ask is never used.
+- 2026-12-05 02:27 Rejected prompt (8 numbered steps) was rewritten to 5 steps because the loop enforces a maximum of 5 and rejects longer prompts.
+- 2026-12-05 02:27 Chose the queued height unit bug hunt (1340) over the onceForPaywall cleanup, because bug rounds count toward the Row 31 exit and the cleanup is a refactor.
+- 2026-12-05 02:27 Action run, not ask: no question to Isa is needed, the height unit check is local code only.
+- 2026-12-05 02:27 Removed the detail.tsx active flag test from NOTES queue: the latest report showed it cannot prove the flag, so it stays parked.
