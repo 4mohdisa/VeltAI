@@ -3,7 +3,7 @@
 import i18n from '@/lib/i18n';
 
 export function formatNumber(value: number): string {
-  return Math.round(value).toLocaleString(dateLocale(i18n.language));
+  return (Math.round(value) || 0).toLocaleString(dateLocale(i18n.language)); // a value that rounds to -0 shows as 0
 }
 
 export function formatCalories(kcal: number): string {

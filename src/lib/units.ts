@@ -124,7 +124,7 @@ export function formatHeight(cm: number, unit: HeightUnit): string {
     const { feet, inches } = cmToFeetInches(cm);
     return `${feet} ft ${inches} in`;
   }
-  return `${formatDecimal(round(cm))} cm`;
+  return `${formatDecimal(round(cm) || 0)} cm`; // a value that rounds to -0 shows as 0
 }
 
 // ---------------------------------------------------------------------------
@@ -153,7 +153,7 @@ export function displayToMl(value: number, unit: VolumeUnit): number {
   return unit === 'floz' ? value / FLOZ_PER_ML : value;
 }
 export function formatVolume(ml: number, unit: VolumeUnit): string {
-  const v = mlToDisplay(ml, unit);
+  const v = mlToDisplay(ml, unit) || 0; // a value that rounds to -0 shows as 0
   return `${formatDecimal(v, v % 1 ? 1 : 0)} ${unit === 'floz' ? 'fl oz' : 'ml'}`;
 }
 

@@ -17097,3 +17097,7 @@
 - 2026-12-05 01:26 Picked the formatMass and formatEnergy check, agreeing with Jev rank 1. Reason: it is the next queued bug hunt and matches the formatWeight fix, so it is a small, concrete step.
 - 2026-12-05 01:26 The full verify checkpoint is still due. It runs next round, because the last prompt was rejected before it ran.
 - 2026-12-05 01:26 Rewrote the prompt to 5 numbered steps, because the loop limit is 5 (the brief's 8-step rule was overridden by the loop note).
+- 2026-12-05 01:28 Round 1297: Jev rank 1 (formatMass check) was already done in 1296, so I picked the next -0 sweep on the same formatter path, which is a confirmed bug pattern. Jev not asked (no-ask rule).
+- 2026-12-05 01:28 Bug 1295 recorded for the formatMass and formatEnergy -0 fix, which the 1296 report confirmed with tests.
+- 2026-12-05 01:28 Full verify checkpoint is included as step 5 so it is not delayed again; the -0 sweep is small enough to share the round.
+- 2026-12-05 01:28 Formatters found with -0 but unfixed in 1296 (volume, height, spokenEnergy) are now in this round's scope, as the report's NEXT line asked.
