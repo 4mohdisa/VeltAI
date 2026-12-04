@@ -16930,3 +16930,6 @@
 - 2026-12-05 00:35 Jev ranks run at 94%. Agreed, no reason to override.
 - 2026-12-05 00:35 Restore toast account check and export duplication stay in NEXT, not this round, to keep the change small.
 - 2026-12-05 00:35 Kept the Row 31 exit count unchanged: this is a fix round, so it does not count as a clean round.
+- 2026-12-05 00:37 1263: restore toast account check chosen as a bug fix from the Not fixed list. It is a real bug, so it counts toward the soak exit rule. Jev ranks the same pick at 70%.
+- 2026-12-05 00:37 1263: export dedupe deferred. It is a refactor and does not count toward the exit rule.
+- 2026-12-05 00:37 1263: no closing checks in this round, per the speed override on closing checks.

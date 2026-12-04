@@ -26,10 +26,11 @@ jest.mock('@/lib/data', () => ({
 }));
 jest.mock('@/components/domain/StreakCounter', () => ({ StreakCounter: () => null }));
 jest.mock('@/lib/auth/appState', () => ({ useAppState: () => ({ dispatch: jest.fn() }) }));
+const mockRestore = jest.fn();
 jest.mock('@/lib/billing/purchases', () => ({
-  hasProEntitlement: () => false,
-  isBillingEnabled: () => false,
-  restorePurchases: jest.fn(),
+  hasProEntitlement: () => true,
+  isBillingEnabled: () => true,
+  restorePurchases: (...args: unknown[]) => mockRestore(...args),
 }));
 
 const METRICS: Metrics = {
@@ -47,6 +48,7 @@ const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismi
 beforeEach(async () => {
   await setQueueAccount('user-a');
   mockExport.mockReset();
+  mockRestore.mockReset();
   share.mockClear();
   useToastStore.getState().dismiss();
 });
@@ -124,4 +126,37 @@ test("the same account's export still opens the share sheet", async () => {
   const tree = await render();
   await tapExport(tree);
   expect(share).toHaveBeenCalledTimes(1);
+});
+
+test.each(['lands', 'fails'])("A's restore that %s after B signs in tells B nothing", async (outcome) => {
+  let answer: () => void = () => undefined;
+  mockRestore.mockReturnValueOnce(
+    new Promise((resolve, reject) => {
+      answer = () => (outcome === 'lands' ? resolve({}) : reject(new Error('store down')));
+    }),
+  );
+  const tree = await render();
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.restorePurchases)[0];
+  await act(async () => {
+    (row.props.onPress as () => void)();
+  });
+  expect(mockRestore).toHaveBeenCalledTimes(1);
+
+  await act(() => setQueueAccount('user-b'));
+  answer();
+  await settle();
+
+  expect(useToastStore.getState().current).toBeNull();
+});
+
+test("the same account's restore still shows its toast", async () => {
+  mockRestore.mockResolvedValueOnce({});
+  const tree = await render();
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.restorePurchases)[0];
+  await act(async () => {
+    (row.props.onPress as () => void)();
+  });
+  await settle();
+
+  expect(useToastStore.getState().current?.message).toBe(en.profile.subscriptionRestored);
 });

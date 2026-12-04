@@ -36,7 +36,7 @@ import { hasProEntitlement, isBillingEnabled, restorePurchases } from '@/lib/bil
 import { useAppState } from '@/lib/auth/appState';
 import { isDevBuild } from '@/lib/env';
 import { navigate, usePushOnce } from '@/lib/nav';
-import { queueAccount, subscribe } from '@/lib/offline/queue';
+import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
@@ -60,14 +60,17 @@ async function restore(t: TFunction): Promise<void> {
     return;
   }
   restoring = true;
+  // A restore answered after a sign-out or account change tells the next account nothing.
+  const startedIn = queueSession();
   try {
     const info = await restorePurchases();
+    if (queueSession() !== startedIn) return;
     showToast({
       message: hasProEntitlement(info) ? t('profile.subscriptionRestored') : t('profile.noPurchasesToRestore'),
       tone: hasProEntitlement(info) ? 'success' : 'info',
     });
   } catch {
-    showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+    if (queueSession() === startedIn) showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
   } finally {
     restoring = false;
   }
