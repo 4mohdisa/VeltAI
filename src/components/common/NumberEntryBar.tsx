@@ -9,6 +9,7 @@
 // 1.1 label tracking. No type or spacing token covers them.
 import { TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
@@ -49,6 +50,7 @@ export function NumberEntryBar({
   mode = 'numeric',
   maxLength = 6,
 }: NumberEntryBarProps) {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   // A point with no digit is no number yet, so it cannot be done; empty is the design's 0.
   const isUnfinished = value !== '' && !/\d/.test(value);
@@ -114,7 +116,7 @@ export function NumberEntryBar({
         }}
       >
         <Text color={color.onPrimary} style={{ fontSize: 14, lineHeight: 18, fontWeight: '600' }}>
-          Done
+          {t('common.done')}
         </Text>
       </Pressable>
     </View>

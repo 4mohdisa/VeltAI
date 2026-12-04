@@ -17059,3 +17059,8 @@
 - 2026-12-05 01:09 Kept 1286 (number bar whole mode) as the next task because it is already in the queue and is a concrete, small bug.
 - 2026-12-05 01:09 Did not run the full Jest or Go suite; the 1290 checkpoint still runs them.
 - 2026-12-05 01:09 Added no es or fr strings, per the English only override.
+- 2026-12-05 01:11 Chose the screen code read over the checkpoint, because the checkpoint is due at 1290 and the last report asked for a clean read first.
+- 2026-12-05 01:11 Jev suggested ask at 30%. Not used: the no-ask rule applies and the run option is the only one that moves Row 31 forward.
+- 2026-12-05 01:11 1286 counted as a bug (whole-number point fix), so the clean streak resets to 0 of 10.
+- 2026-12-05 01:11 Comma in whole-number mode stays as is. It is a product decision for Isa and is on the Blocked list.
+- 2026-12-05 01:11 The 1290 checkpoint remains: full Jest and Go -race.

@@ -8,8 +8,9 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import { NumberEntryBar, type NumberEntryMode } from '@/components/common/NumberEntryBar';
+import i18n from '@/lib/i18n';
 import { pickFrom } from '../helpers/seededPick';
-import { act, findAll, renderScreen } from './helpers';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 // The bar reads the safe-area insets, which a test renderer never measures.
 const METRICS: Metrics = {
@@ -143,5 +144,25 @@ describe('round 1286: whole-number mode never scales a decimal', () => {
     type(typed);
     expect(onChange).toHaveBeenCalledWith(shown, Number(shown));
     expect(onChange).not.toHaveBeenCalledWith('125', 125);
+  });
+});
+
+describe('round 1287: the Done pill speaks the app language', () => {
+  afterEach(async () => {
+    await act(async () => {
+      await i18n.changeLanguage('en');
+    });
+  });
+
+  test.each([
+    ['es', 'Listo'],
+    ['fr', 'Terminé'],
+  ])('%s shows %p, not the English Done', async (lng, done) => {
+    await act(async () => {
+      await i18n.changeLanguage(lng);
+    });
+    const { tree } = renderBar('decimal');
+    expect(allText(tree)).toContain(done);
+    expect(allText(tree)).not.toContain('Done');
   });
 });
