@@ -678,7 +678,7 @@ func RebuildGymPatterns(ctx context.Context, q db.Querier, userID string) error 
 	avgSessions, adherenceRate, customizationRate, mostMissed := ComputeAdherenceStats(adh, 90)
 
 	volRows, err := q.Query(ctx, `
-		SELECT el.muscle_group_primary, ge.sets, ge.reps, ge.weight
+		SELECT el.muscle_group_primary, ge.sets, ge.reps, ge.weight, ge.weight_unit
 		FROM gym_exercises ge
 		JOIN gym_sessions gs ON gs.id = ge.session_id
 		JOIN exercise_library el ON el.id = ge.exercise_library_id
@@ -689,7 +689,7 @@ func RebuildGymPatterns(ctx context.Context, q db.Querier, userID string) error 
 	var vol []VolumeRow
 	for volRows.Next() {
 		var v VolumeRow
-		if err := volRows.Scan(&v.MusclePrimary, &v.Sets, &v.Reps, &v.Weight); err != nil {
+		if err := volRows.Scan(&v.MusclePrimary, &v.Sets, &v.Reps, &v.Weight, &v.WeightUnit); err != nil {
 			volRows.Close()
 			return err
 		}

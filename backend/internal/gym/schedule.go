@@ -697,10 +697,15 @@ type VolumeRow struct {
 	Sets          *int
 	Reps          *int
 	Weight        *float64
+	WeightUnit    *string
 }
 
-// ComputeMuscleVolume sums sets*reps*weight per primary muscle group; a nil
-// weight (bodyweight) defaults to 1.0 so reps still accrue volume.
+// kgPerLb is the exact international pound.
+const kgPerLb = 0.45359237
+
+// ComputeMuscleVolume sums sets*reps*weight per primary muscle group in kg: an
+// lb row is converted, any other unit (kg, null, unknown) is summed as stored. A
+// nil weight (bodyweight) defaults to 1.0 so reps still accrue volume.
 func ComputeMuscleVolume(rows []VolumeRow) map[string]float64 {
 	out := map[string]float64{}
 	for _, r := range rows {
@@ -713,6 +718,9 @@ func ComputeMuscleVolume(rows []VolumeRow) map[string]float64 {
 		}
 		if r.Weight != nil {
 			weight = *r.Weight
+			if r.WeightUnit != nil && *r.WeightUnit == "lb" {
+				weight *= kgPerLb
+			}
 		}
 		out[r.MusclePrimary] += float64(sets) * float64(reps) * weight
 	}

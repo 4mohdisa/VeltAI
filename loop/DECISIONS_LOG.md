@@ -17104,3 +17104,13 @@
 - 2026-12-05 01:31 Chose candidate 1: a real unit bug with a clear fix and a test. Candidate 2 needs Isa's product call, and candidate 3 is a refactor parked for later.
 - 2026-12-05 01:31 Round 1297 counted as a gate and checkpoint round, so it does not reset the clean counter. Bugs 1292 to 1296 are recorded now.
 - 2026-12-05 01:31 Verify checkpoint 1297 is the new full baseline: tsc 0, Jest 545 suites and 4,809 tests, Go -race 50 packages ok.
+- 2026-12-05 01:32 Accepted the report's diagnosis: the server mixes units, so the fix starts in ComputeMuscleVolume, not in the app. Recorded as bug 1298.
+- 2026-12-05 01:32 This is the one allowed follow-up for the flagged round 1298 task. Its type check and tests were not run last round, and this prompt runs them.
+- 2026-12-05 01:32 Kept the lb label question open (gymSession.unitKg, Isa decision 10). No new lb key.
+- 2026-12-05 01:32 Parked the session weight_unit fallback and bodyweight volume as separate tasks, one per round.
+- 2026-12-05 01:32 Jev suggested ask at 77%. Rejected under the no-ask rule. Jev risk is advisory and not a stop reason, since rows and the soak exit are not met.
+- 2026-12-05 01:32 Chose the backend-only conversion first, as the latest report advised. Doing the app-side kgToDisplay in the same round would double-convert lb rows.
+- 2026-12-05 01:32 Split the planned fix into two rounds so each prompt covers one component, to match the 5-step limit the loop enforced on the last prompt.
+- 2026-12-05 01:32 Treated the report's claim that 1298 mixes units on the server as correct. The app-side fix in the old plan is withdrawn.
+- 2026-12-05 01:32 Did not ask Isa about the lb unit label on the muscle numbers. It stays on the Blocked list.
+- 2026-12-05 01:32 Bodyweight reps and the session.tsx weight_unit fallback stay in the queue, not this round.
