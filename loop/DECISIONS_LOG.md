@@ -17250,3 +17250,10 @@
 - 2026-12-05 02:18 Chose the Go and lint checkpoint because the queue has it next and it closes the open 1331 checkpoint. Jev ranked ask 44%, but the brief forbids ask, so I kept run.
 - 2026-12-05 02:18 Checkpoint rounds 1331 and 1332 do not count toward the Row 31 exit, per the existing rule.
 - 2026-12-05 02:18 Updated the step limit in the notes to 8 steps, following Isa's override of 26 Nov.
+- 2026-12-05 02:19 1333 picks the open barcode close bug: a concrete known bug, and a bug round is the fastest way to move the Row 31 exit count. The conversion fold is a refactor and does not count toward exit.
+- 2026-12-05 02:19 Jev ranked ask first (47%) with low confidence (0.20). Ask is not allowed, so the choice is run, kept to one screen and one bug, as the advisory signal suggests a smaller task.
+- 2026-12-05 02:19 The 1332 round was a gate round and does not advance the clean round count, so the count stays at 0 of 10.
+- 2026-12-05 02:20 Rewrote the rejected prompt to 5 numbered steps because the loop script limit is 5. This also fits the brief's 8 step limit.
+- 2026-12-05 02:20 Chose the barcode scanner bug hunt because it was queued as round 1333 and was already in progress. It counts toward the Row 31 exit.
+- 2026-12-05 02:20 Deferred onceForPaywall removal and the checkpoint to the next round, to keep this round to one bug.
+- 2026-12-05 02:20 Refactors (0.453592 and 2.54 literals) do not count toward the Row 31 exit, so they stay queued.

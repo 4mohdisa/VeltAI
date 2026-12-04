@@ -19,7 +19,7 @@ import { slotForNow } from '@/lib/data';
 import { router } from 'expo-router';
 import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
-import { act, allText, buttonWithTitle, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, renderScreen, tapHost } from './helpers';
 
 const mockLookup = jest.fn();
 jest.mock('@/lib/data', () => ({
@@ -204,4 +204,34 @@ describe.each([
       expect(router.replace).toHaveBeenCalledWith('/food/detail');
     },
   );
+});
+
+test('round 1334: closing the scanner while the lookup runs opens no sheet when it answers', async () => {
+  let answer = () => undefined as void;
+  mockLookup.mockReturnValueOnce(
+    new Promise((resolve) => {
+      answer = () => resolve({ status: 'found', product: YOGHURT });
+    }),
+  );
+  const tree = renderScreen(<BarcodeScanScreen />);
+  act(() => {
+    (buttonWithTitle(tree, 'Simulate scan')!.props.onPress as () => void)();
+  });
+  expect(allText(tree)).toContain(en.barcodeScan.lookingUp);
+
+  (router.back as jest.Mock).mockClear();
+  tapHost(tree, en.barcodeScan.close);
+  expect(router.back).toHaveBeenCalledTimes(1);
+  // router.back pops the scanner off the stack, which unmounts it.
+  act(() => tree.unmount());
+
+  (router.replace as jest.Mock).mockClear();
+  (router.push as jest.Mock).mockClear();
+  await act(async () => {
+    answer();
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(router.replace).not.toHaveBeenCalled();
+  expect(router.push).not.toHaveBeenCalled();
+  expect(useDetailSubject.getState().subject).toBeNull();
 });
