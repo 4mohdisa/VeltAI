@@ -17418,3 +17418,7 @@
 - 2026-12-05 03:21 Kept the checkpoint to two checks with no file changes, so it cannot introduce new failures.
 - 2026-12-05 03:21 Set the next checkpoint at 1380 as already recorded, and queued the close-with-nothing-behind fix for round 1371.
 - 2026-12-05 03:21 Kept Isa's blocked items unchanged and did not ask any question.
+- 2026-12-05 03:23 Jev ranked offsetDays removal first at 82%. Switched to it from the queued bug hunt (1371 close-with-nothing-behind). Reason Jev cannot see: offsetDays is an unsafe parameter that lets a caller request a day the server refuses; removing it first removes the trap before the next bug hunt touches freeze code.
+- 2026-12-05 03:23 Bug hunt 1371 moves to next. It still counts toward the Row 31 exit.
+- 2026-12-05 03:23 offsetDays removal is a safety cleanup, not a Row 31 bug, so it does not count toward the 10 clean rounds.
+- 2026-12-05 03:23 Checkpoint stays at 1380.

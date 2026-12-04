@@ -18,7 +18,7 @@ beforeEach(() => {
     streak: { ...s.streak, current: 3, freezesAvailable: 1, gymLoggedToday: false, lastGymDate: addDays(todayISO(), -1), freezeDate: null },
     sessions: [],
   }));
-  useGymStore.getState().applyFreeze(0);
+  useGymStore.getState().applyFreeze();
 });
 
 test('a quick log on a day this device froze counts the day and gives the freeze back', () => {

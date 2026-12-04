@@ -141,7 +141,7 @@ describe.each(SEEDS)('seed %i', (seed) => {
       const missed = anyDay(pick);
       jest.setSystemTime(startOf(missed) + Math.floor(pick(SHARES) * lengthOf(missed)));
       useGymStore.setState({ streak: streakOf(5), frozenDates: [] });
-      for (let k = pick([1, 2, 3]); k > 0; k--) useGymStore.getState().applyFreeze(0);
+      for (let k = pick([1, 2, 3]); k > 0; k--) useGymStore.getState().applyFreeze();
       const { frozenDates, streak } = useGymStore.getState();
       expect(frozenDates).toEqual([missed]);
       expect(streak.freezesAvailable).toBe(0);

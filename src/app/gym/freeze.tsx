@@ -46,7 +46,7 @@ export default function FreezeScreen() {
   const freeze = () =>
     oncePerFreeze(queueSession(), async (isCurrent) => {
       try {
-        await applyFreeze(0);
+        await applyFreeze();
       } catch {
         if (isCurrent()) showToast({ message: t('gym.freeze.failed'), tone: 'error' });
         return;

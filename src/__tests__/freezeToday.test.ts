@@ -15,7 +15,7 @@ import { todayISO } from '@/lib/data/mappers';
 const sheet = readFileSync(join(__dirname, '..', 'app/gym/freeze.tsx'), 'utf8');
 
 test('the sheet freezes today, not tomorrow, and ignores any requested offset', () => {
-  expect(sheet).toContain('applyFreeze(0)');
+  expect(sheet).toContain('applyFreeze()');
   expect(sheet).not.toMatch(/'tomorrow'/);
   expect(sheet).not.toMatch(/Number\(params\.offset\)/);
 });
@@ -23,6 +23,6 @@ test('the sheet freezes today, not tomorrow, and ignores any requested offset', 
 test('the store records the freeze on today', () => {
   useGymStore.getState().reset();
   useGymStore.setState((s) => ({ streak: { ...s.streak, freezesAvailable: 1 } }));
-  useGymStore.getState().applyFreeze(0);
+  useGymStore.getState().applyFreeze();
   expect(useGymStore.getState().frozenDates).toEqual([todayISO()]);
 });

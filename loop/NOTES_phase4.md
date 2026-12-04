@@ -1,16 +1,15 @@
-# Lume Loop Notes: Phase 4 (1370 running)
+# Lume Loop Notes: Phase 4 (1371 running)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT. One task per prompt, up to 3 screens or components of one kind.
 
 ## Checkpoint
-1365 clean: tsc 0; Jest 554 suites, 4,876 tests; Go -race 50 ok; lint 0.
-1370: forced checkpoint (loop note). Full tsc and full app Jest, no file changes. Result pending.
+1370 clean: tsc 0; Jest 557 suites, 4,884 tests, 10 snapshots.
 Next checkpoint: 1380.
 
 ## Row 31 exit
 Clean bug-free rounds in a row: 0 of 10 (reset by 1367).
 Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369. All fixed.
-Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, comment, rejected prompt rounds.
+Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, comment, rejected prompt, safety cleanup rounds.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
@@ -20,11 +19,10 @@ Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze waits for server (mutati
 Food writes: logMeal (queued), saveFoodLog (waits for server), saveFood and unsaveFood (queued via runOrQueue).
 Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
-'Nice' close fixed in log-session.tsx (round 1369, with test gymLogNiceClose).
 
 ## Loop queue
-Now: 1371 close-with-nothing-behind on freeze.tsx, quick-add.tsx, saved.tsx (bug hunt, counts).
-Next: remove offsetDays from applyFreeze (trap: server only freezes today).
+Now: 1371 remove offsetDays from applyFreeze (mutations.ts), callers and tests. Safety cleanup, not counted.
+Next: 1372 close-with-nothing-behind bug hunt on freeze.tsx, quick-add.tsx, saved.tsx (counts).
 Later (refactor, not counted): one shared back-or-fallback helper in src/lib/nav.ts for add.tsx, detail.tsx, custom-food.tsx, new-recipe.tsx, session.tsx; five freeze duplicates; sendSavedDelete and sendDelete near copies.
 Later: log-session.tsx line 74 English fallback 'Exercise'.
 Later: quick log during in-flight freeze leaves device out of step until refresh.
@@ -57,6 +55,6 @@ Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --chec
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session. Refactors and comment fixes do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline instead of queueing. Checkpoint at 1380.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session. Refactors, comment fixes and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline instead of queueing. Checkpoint at 1380. 1371: offsetDays removal chosen over Jev's pick of the bug hunt; reason: unsafe parameter, remove before freeze code is hunted again.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists.

@@ -59,7 +59,7 @@ test('no mix of logs, take-backs, freezes, server reads and passing days makes a
         const session = useGymStore.getState().sessions[0];
         if (session?.day) useGymStore.getState().removeSession(session.id, session.day, false);
       }
-      if (action === 'freeze') useGymStore.getState().applyFreeze(pick([0, 1]));
+      if (action === 'freeze') useGymStore.getState().applyFreeze();
       if (action === 'server') useGymStore.setState({ streak: streakFromApi(serverRow(pick)) });
       if (action === 'nextDay') {
         day = addDays(day, 1);
@@ -112,7 +112,7 @@ test('a missed day covered by a freeze keeps the streak going on the next log', 
     start({ ...streakOf(pick, addDays(missed, -1)), freezesAvailable: 1 });
     const before = counts();
     jest.setSystemTime(anyTimeOn(pick, missed));
-    for (let k = pick([1, 2, 3]); k > 0; k--) useGymStore.getState().applyFreeze(0);
+    for (let k = pick([1, 2, 3]); k > 0; k--) useGymStore.getState().applyFreeze();
     expect(useGymStore.getState().frozenDates).toEqual([missed]);
     expect(counts().freezesAvailable).toBe(0);
     expect(counts().current).toBe(before.current);

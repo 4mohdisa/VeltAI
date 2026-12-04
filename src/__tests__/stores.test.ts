@@ -1,6 +1,5 @@
 // Zustand store actions, driven via getState() — no rendering. Each suite
 // resets its store in beforeEach so tests are order-independent.
-import { addDays } from '@/lib/data/foodDays';
 import { todayISO } from '@/lib/data/mappers';
 import { useFoodStore, type StoredFoodItem } from '@/lib/data/foodStore';
 import { useGymStore } from '@/lib/data/gymStore';
@@ -176,7 +175,6 @@ describe('gymStore', () => {
   const gym = () => useGymStore.getState();
   // V7: days are recorded by ISO date, not by a slot in a 30-cell grid.
   const today = () => todayISO();
-  const inDays = (n: number) => addDays(today(), n);
   beforeEach(() => gym().reset());
 
   test('logGymSession records today by date, extends streak, prepends session', () => {
@@ -233,16 +231,6 @@ describe('gymStore', () => {
   test('logGymSession retains the energy level (Phase 14: was silently discarded)', () => {
     gym().logGymSession({ durationMin: 30, energy: 4 });
     expect(gym().sessions[0]).toMatchObject({ durationMin: 30, energy: 4 });
-  });
-
-  test('applyFreeze records the chosen day by date, not always today (Phase 14)', () => {
-    const before = gym().streak.freezesAvailable;
-    gym().applyFreeze(0);
-    expect(gym().frozenDates).toEqual([today()]);
-    expect(gym().streak.freezesAvailable).toBe(before - 1);
-    gym().applyFreeze(3);
-    expect(gym().frozenDates).toEqual([today(), inDays(3)]);
-    expect(gym().streak.freezesAvailable).toBe(before - 2);
   });
 
   test('logGymSession updates longest when the streak passes it', () => {

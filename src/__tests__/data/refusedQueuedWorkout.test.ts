@@ -212,7 +212,7 @@ test('queued yesterday and refused today: yesterday is taken back and today can 
 
 test('logging again after a refusal counts the day once, and a freeze spent meanwhile stays spent', async () => {
   await saveWorkout();
-  applyFreeze(1);
+  applyFreeze();
   server.create = refused;
   await flush();
   expect(gym().streak.freezesAvailable).toBe(0);

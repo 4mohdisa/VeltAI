@@ -73,7 +73,7 @@ const todaysIds = () => gym().sessions.filter((s) => s.day === todayISO()).map((
 
 /** One event on today: the server refuses a freeze on a day already trained, so it is not spent. */
 function apply(event: (typeof EVENTS)[number], pick: Pick): void {
-  if (event === 'freeze' && !currentStreak(gym().streak).gymLoggedToday) gym().applyFreeze(0);
+  if (event === 'freeze' && !currentStreak(gym().streak).gymLoggedToday) gym().applyFreeze();
   if (event === 'log') logGymSession();
   if (event === 'workout') logGymSession(undefined, { exercises: [] });
   const ids = todaysIds();
@@ -106,7 +106,7 @@ test('(b) a freeze keeps the streak as it is, and training that day adds exactly
   forAll((pick) => {
     sometimeOn(pick, anyDay(pick));
     const before = startDay(pick(COUNTS));
-    gym().applyFreeze(0);
+    gym().applyFreeze();
     expect(gym().streak).toMatchObject({
       current: before.current,
       longest: before.longest,
@@ -141,7 +141,7 @@ test("(d) refusing a day's sessions in either order leaves the same streak", () 
   forAll((pick) => {
     sometimeOn(pick, anyDay(pick));
     const before = startDay(pick(COUNTS));
-    if (pick([true, false])) gym().applyFreeze(0);
+    if (pick([true, false])) gym().applyFreeze();
     const frozenBefore = gym().streak;
     logGymSession();
     logGymSession(undefined, { exercises: [] });
@@ -163,7 +163,7 @@ test('(e) across an Adelaide clock change, a freeze covers its own day and is re
     const day = firstSunday(pick(YEARS), pick([4, 10]));
     sometimeOn(pick, day);
     startDay(pick(COUNTS));
-    gym().applyFreeze(0);
+    gym().applyFreeze();
     expect(gym().streak.freezeDate).toBe(day);
 
     sometimeOn(pick, pick([day, addDays(day, 1)]));

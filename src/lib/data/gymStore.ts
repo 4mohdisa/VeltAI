@@ -12,7 +12,6 @@ import { create } from 'zustand';
 
 import { mockGymSessions, mockStreak, type GymSession } from '@/lib/mock/data';
 import { isDevBuild } from '@/lib/env';
-import { addDays } from './foodDays';
 import { todayISO } from './mappers';
 
 export type Streak = {
@@ -111,8 +110,8 @@ type GymState = {
   /** Take back a session the server refused. Its day stays logged while another
    *  session holds it: one in the store, or (`dayQueued`) one still queued. */
   removeSession: (id: string, day: string, dayQueued: boolean) => void;
-  /** Spend a freeze token to protect the day `offsetDays` from today (0 = today). */
-  applyFreeze: (offsetDays?: number) => void;
+  /** Spend a freeze token to protect today, the only day the server freezes. */
+  applyFreeze: () => void;
 
   /** Sign-out: back to the seeded initial state (no user data retained). */
   reset: () => void;
@@ -170,16 +169,15 @@ export const useGymStore = create<GymState>((set) => ({
       };
     }),
 
-  applyFreeze: (offsetDays = 0) =>
+  applyFreeze: () =>
     set((s) =>
       s.streak.freezesAvailable <= 0
         ? s
         : {
             // The day it covers, as the server's last_freeze_date: training on it refunds the freeze.
-            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: addDays(todayISO(), offsetDays) },
-            // By date, not by grid slot. The calendar only draws a freeze on a day
-            // that has arrived, so one for an upcoming day waits for its day.
-            frozenDates: [...new Set([...s.frozenDates, addDays(todayISO(), offsetDays)])],
+            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: todayISO() },
+            // By date, not by grid slot.
+            frozenDates: [...new Set([...s.frozenDates, todayISO()])],
           },
     ),
 }));
