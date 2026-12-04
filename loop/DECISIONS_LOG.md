@@ -16895,3 +16895,5 @@
 - 2026-12-05 00:25 Accepted the usePushOnce placement in src/lib/nav.ts (no hooks folder exists) and the pushOnce plus rearm API, since the tab bar already uses it and it works.
 - 2026-12-05 00:25 Jev ranked the same candidate first with 97% confidence; no reason to deviate.
 - 2026-12-05 00:25 This is a refactor round, so it does not count toward the Row 31 clean-round exit rule.
+- 2026-12-05 00:27 Kept the checkpoint over Jev's top pick (gym.tsx move). Reason: the loop script marks this round as a checkpoint, and the last full Jest run was round 1249 with one failing test still open. The gym.tsx move edits a file with six pushes and a source-grep test, so it should start from a known full-suite baseline.
+- 2026-12-05 00:27 Checkpoint changes no files, so no source-grep test can break this round.
