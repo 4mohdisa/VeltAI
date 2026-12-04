@@ -138,9 +138,8 @@ function LogSession() {
   const derivedMinutes = Math.round(ticked.reduce((a, te) => a + minutesOf(te), 0));
   const volumeKg = ticked.reduce((a, te) => a + volumeOf(te), 0);
 
-  const close = () => {
-    if (router.canGoBack()) router.back();
-  };
+  // Opened with nothing behind it, the sheet leaves for the Gym tab instead of staying put.
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/gym'));
 
   // Every tile is a different way the session went, and /gym/session opens in
   // the matching view: per-set numbers, the per-exercise ticks, or the picker.

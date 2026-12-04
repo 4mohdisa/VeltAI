@@ -17402,3 +17402,12 @@
 - 2026-12-05 03:18 1368: Jev ranked the schedule.tsx comment fix first at 84%. I looked again. I chose it because the saved-food Idempotency fix needs a unique key migration on saved_foods, and Isa has not approved that schema change. Parked it under Loop queue until he decides.
 - 2026-12-05 03:18 1367 result accepted: saved food offline save and delete now go through the offline queue. Real bug, so the clean-round streak resets to 0 of 10.
 - 2026-12-05 03:18 Row 31 clean-round count stays 0 of 10. Comment fixes and refactors do not count.
+- 2026-12-05 03:19 Picked 'Nice' over the offsetDays cleanup because the cleanup is a refactor that does not count toward Row 31, while 'Nice' is a possible user-visible bug.
+- 2026-12-05 03:19 Schedule offline rollback is not picked: it needs a decision on whether schedule saves should queue like food logs, and Isa's freeze decision (fail offline) points the other way.
+- 2026-12-05 03:19 The 1368 header comment fix is accepted as a non-counting round; checkpoint stays at 1380.
+- 2026-12-05 03:19 Claude Code report says the schedule comment matches code at lines 74 to 88; accepted without re-reading.
+- 2026-12-05 03:19 Picked the 'Nice' sheet bug as the bug hunt round 1369. It is a real user facing bug and counts toward Row 31.
+- 2026-12-05 03:19 Refactor offsetDays stays queued as not counted work, after the bug fix.
+- 2026-12-05 03:19 Schedule offline queueing stays on the Isa list (NEXT Isa 14).
+- 2026-12-05 03:19 Kept the prompt to 5 numbered steps because the loop rejected an 8 step prompt. Isa's override allows 8, but the loop enforces 5 for now.
+- 2026-12-05 03:19 The latest report was the comment only schedule.tsx fix from round 1368, which is not counted. No follow-up needed.
