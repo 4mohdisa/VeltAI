@@ -57,6 +57,7 @@ import {
 import { overEntryLimit } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
+import { closeOrFallback } from '@/lib/nav';
 
 // The search catalog carries no per-food serving suggestions, so a manual hit
 // gets the standard four.
@@ -142,7 +143,7 @@ export default function FoodDetailScreen() {
 
   const close = () => {
     clearDetail();
-    if (router.canGoBack()) router.back();
+    closeOrFallback(router, '/(tabs)/food');
   };
 
   // Logged and gone: the sheet is finished with, so drop the subject on the way
@@ -338,9 +339,8 @@ export default function FoodDetailScreen() {
           confirm: t('food.unsaveTitle', { name: item.name }),
           run: () => {
             unsaveFood(item.id);
-            clearDetail();
             showToast({ message: t('food.savedRemoved'), tone: 'info' });
-            if (router.canGoBack()) router.back();
+            close();
           },
         }}
       />
@@ -402,9 +402,8 @@ export default function FoodDetailScreen() {
               confirm: t('food.deleteConfirm', { name: item.name }),
               run: () => {
                 deleteFoodItem(item.id);
-                clearDetail();
                 showToast({ message: t('food.deleteToast', { name: item.name }), tone: 'info' });
-                if (router.canGoBack()) router.back();
+                close();
               },
             }
       }

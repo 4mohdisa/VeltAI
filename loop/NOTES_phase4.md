@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (1375 next)
+# Lume Loop Notes: Phase 4 (1376 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. One screen or component per prompt. Max 5 numbered steps per prompt (loop cap: an 8-step prompt was rejected at 1373). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. One screen or component per prompt. Max 5 numbered steps per prompt. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1370 clean: tsc 0; Jest 557 suites, 4,884 tests, 10 snapshots. Next checkpoint: 1380.
 
 ## Row 31 exit
-Clean bug-free rounds in a row: 0 of 10 (reset by 1374).
-Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369, 1372, 1373 (quick-add close), 1374 (saved.tsx close). All fixed.
+Clean bug-free rounds in a row: 0 of 10 (reset by 1375).
+Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369, 1372, 1373, 1374, 1375 (add.tsx close). All fixed.
 Not counted: gate, render, closing check without a bug, refactor, wording, checkpoint, follow-up, read-only, comment, rejected prompt, safety cleanup.
 
 ## Status
@@ -21,12 +21,10 @@ Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
 
 ## Loop queue
-Now: 1375 add.tsx close fallback to /(tabs)/food (counts if it finds a bug).
-Next: one-screen rounds with closeOrFallback: detail.tsx, custom-food.tsx, new-recipe.tsx, session.tsx (each counts only if it finds a bug).
+Now: 1376 detail.tsx close fallback (three bare canGoBack calls, lines 145, 343, 407). Counts only if it finds a bug.
+Next: custom-food.tsx, new-recipe.tsx, session.tsx, one screen each with closeOrFallback. Each counts only if it finds a bug.
 Later: 1380 checkpoint. Then bug hunt: read one screen's code for stale data after a write (counts).
-Later (refactor, not counted): log-session.tsx and muscles.tsx inline close copies; five freeze duplicates; sendSavedDelete and sendDelete near copies.
-Later: log-session.tsx line 74 English fallback 'Exercise'. Quick log during in-flight freeze leaves device out of step until refresh. createTemplate has no idempotency key.
-Parked for Isa decision: saved-food create Idempotency-Key (needs hosted migration). Quick add stays open after success (possible double log).
+Refactor (not counted): log-session.tsx and muscles.tsx inline close copies; five freeze duplicates; sendSavedDelete and sendDelete near copies.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -49,7 +47,7 @@ Parked for Isa decision: saved-food create Idempotency-Key (needs hosted migrati
 gymSession.unitKg always says kg (needs en-only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure. Delete workout control. Offline freeze behaviour. es and fr gym.freeze.failed. Lb label for gym value box. Whether launch needs a way to delete a workout. Saved-food Idempotency-Key migration.
 
 ## Not fixed (spotted)
-Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. editSavedFood is local only, lost on refresh. Saved-food delete refused outright: dish returns on refresh with no message. Freeze sheet offers Done on a day already trained. freezeDate and frozenDates both store the freeze day. Schedule save that fails offline rolls back, not queued. Close does nothing with nothing behind the sheet in detail, custom-food, new-recipe, session (add.tsx in progress). 65 old .bak files in /tmp (not ours, leave alone).
+Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. editSavedFood is local only, lost on refresh. Saved-food delete refused outright: dish returns on refresh with no message. Freeze sheet offers Done on a day already trained. freezeDate and frozenDates both store the freeze day. Schedule save that fails offline rolls back, not queued. Close does nothing with nothing behind the sheet in custom-food, new-recipe, session. log-session.tsx line 74 stores English fallback 'Exercise'. createTemplate has no idempotency key. 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.

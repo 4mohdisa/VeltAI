@@ -17449,3 +17449,7 @@
 - 2026-12-05 03:30 1374 counted as a bug round: saved.tsx close did nothing with nothing behind it; fixed with closeOrFallback and a render test that failed before the fix. Clean-round counter reset by 1374.
 - 2026-12-05 03:30 1375 chose add.tsx: same handler and same bug class as saved.tsx, one screen, small and testable.
 - 2026-12-05 03:30 Refactor of inline close copies stays parked: it does not count toward Row 31.
+- 2026-12-05 03:31 Chose detail.tsx close fallback: it is the next queued item and has three known bare back calls, so it is a concrete, testable fix.
+- 2026-12-05 03:31 Kept the report to one screen and five steps, per the loop cap rule.
+- 2026-12-05 03:31 Bugs in detail.tsx beyond the close path are reported, not fixed, to keep the round to one change.
+- 2026-12-05 03:31 Round 1376 counts toward Row 31 only if it finds a bug; the one closing check per task limit still applies.
