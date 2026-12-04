@@ -111,3 +111,25 @@ test('a save queued after the user signed out shows no toast', async () => {
 
   expect(toast()).toBeUndefined();
 });
+
+test("a refusal of an earlier choice keeps the day's newer choice on screen", async () => {
+  let refuseFirst: (e: Error) => void = () => undefined;
+  mockSetScheduleDay.mockReturnValueOnce(new Promise((_, reject) => (refuseFirst = reject)));
+  mockSetScheduleDay.mockResolvedValueOnce(mockRestingWeek);
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <ScheduleScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  await press(tree, 'Tuesday, rest day');
+  await press(tree, 'Rest day');
+  await press(tree, 'Tuesday, rest day');
+  await press(tree, 'Legs A');
+
+  await act(async () => refuseFirst(new ApiError(422, 'template not found')));
+  await settle();
+
+  expect(findAll(tree, (p) => p.accessibilityLabel === 'Tuesday, Legs A').length).toBeGreaterThan(0);
+  expect(toast()).not.toBe(en.gymSchedule.saveFailed);
+});

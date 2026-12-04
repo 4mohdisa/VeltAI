@@ -3,7 +3,7 @@
 // rest day. The row updates at once; if the save fails, the row goes back to the
 // read schedule and a toast says so. Offline it is queued and stays, and a toast
 // says it will sync. Either way the schedule is read again.
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { PixelRatio, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -57,6 +57,8 @@ function Schedule({ session }: { session: number }) {
   // Optimistic per-day overrides keyed by day_of_week — render these over the
   // fetched rows so a choice shows immediately, even offline.
   const [overrides, setOverrides] = useState<Record<number, ScheduleDay>>({});
+  // Each day's latest choice: a refusal of an earlier one must not undo it.
+  const latestChoice = useRef<Record<number, ScheduleDay>>({});
   const [activeDay, setActiveDay] = useState<ScheduleDay | null>(null);
   const { height: windowHeight } = useWindowDimensions();
 
@@ -73,6 +75,7 @@ function Schedule({ session }: { session: number }) {
       template_id: templateId,
       template,
     };
+    latestChoice.current[day.day_of_week] = optimistic;
     setOverrides((o) => ({ ...o, [day.day_of_week]: optimistic }));
     setActiveDay(null);
     let queuedToast: ToastInput = { message: t('labelScan.savedOffline'), tone: 'success' };
@@ -84,7 +87,7 @@ function Schedule({ session }: { session: number }) {
       // Queued: the choice stays on screen and syncs when the connection or session is back.
       if (!saved) showToast(queuedToast);
     } catch {
-      if (queueSession() !== session) return;
+      if (queueSession() !== session || latestChoice.current[day.day_of_week] !== optimistic) return;
       // Roll back the optimistic row — the server refused it.
       setOverrides((o) => {
         const next = { ...o };

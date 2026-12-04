@@ -17497,3 +17497,7 @@
 - 2026-12-05 03:51 Kept the prompt to 5 numbered steps, since the loop rejects longer prompts.
 - 2026-12-05 03:51 Left the sendSavedDelete and sendDelete merge, the saved-food bounds gap and the English 'Exercise' fallback for later rounds, to keep this round to one task.
 - 2026-12-05 03:51 Counted 1384 as a bug found (refused delete silently reappearing) and reset the clean-round count to 0.
+- 2026-12-05 03:52 Round 1385 counted as a follow-up test only, no new bug, so it does not reset or add to the clean round count.
+- 2026-12-05 03:52 Chose the queued bug hunt (gym/schedule.tsx) over the saved-food bounds fix, because the queue says bug hunt next and the checkpoint is at 1390.
+- 2026-12-05 03:52 Removed the saved-food edit hunt from Now: it finished in round 1384.
+- 2026-12-05 03:52 Saved-food bounds and the 'Exercise' fallback stay in Not fixed for a later round, since both are real but not the current bug hunt step.
