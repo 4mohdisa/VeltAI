@@ -17383,3 +17383,6 @@
 - 2026-12-05 03:08 1364: queue step is the review of the 1358 to 1360 diff; run kept, the handover Jev run signal (45%) agrees and the queue has work.
 - 2026-12-05 03:08 1364: the checkpoint stays at 1365 as scheduled; the review is a bug hunt method, so it counts toward Row 31 only if it finds nothing or a real bug is fixed.
 - 2026-12-05 03:08 1364: the Jev stop signal from the handover (32%) is noted as advisory; no blocker exists, so no stop or ask.
+- 2026-12-05 03:10 Kept the scheduled checkpoint over Jev's pick (freeze sheet Done, 96%). Reason Jev cannot see: four rounds (1358 to 1364) changed mutations.ts, gymStore.ts, mappers.ts, the freeze sheet and ownerGuard, and the last full run was 1349. The freeze Done fix (next round, 1366) should land on a verified base.
+- 2026-12-05 03:10 Repeated BLOCKED list in the 1364 report is identical to Blocked on Isa. Recorded as not retried; the loop moves to non-blocked surfaces.
+- 2026-12-05 03:10 Freeze Done fix is queued as the next counted bug-hunt candidate because it is a real user-facing dead end (server refuses, user sees Try again). It is not Isa-blocked.
