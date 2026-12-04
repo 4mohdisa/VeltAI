@@ -17272,3 +17272,6 @@
 - 2026-12-05 02:24 1337 counted as no-change: onceForPaywall was already removed in 1330, so no files were touched.
 - 2026-12-05 02:24 Full checkpoint chosen first because it is due and the last full run predates the subscription and guard changes.
 - 2026-12-05 02:24 Jev ranked the closing-sheet test first, but the checkpoint is a due gate, so it goes before feature tests.
+- 2026-12-05 02:25 Round 1338 checkpoint was clean (tsc 0, Jest 550/4,866/10 snapshots, Go -race 50 ok, lint 0), so no new bug; checkpoint does not count toward the Row 31 exit.
+- 2026-12-05 02:25 Chose the detail sheet test because the last report and the loop queue both name it and it covers a real bug fix from round 1334 area.
+- 2026-12-05 02:25 Kept Jev's suggested run action; the task is one small test, so risk is low.

@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 1338 next)
+# Lume Loop Notes: Phase 4 (round 1339 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 8 numbered steps, up to 3 screens of one kind. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1337: onceForPaywall already gone (removed 1330). No change. See plans uses onePaywallAtATime. Manage keeps onceForManage.
-Due now (1338): full checkpoint (tsc, Jest --ci, Go -race, lint).
-Last full Jest: 550 suites, 4,865 tests, 10 snapshots. Go -race 50 ok. Lint 0.
+1338 (done, clean): tsc 0 errors; Jest --ci 550 suites, 4,866 tests, 10 snapshots; Go -race 50 ok; lint 0.
+Last full Jest: 550 suites, 4,866 tests, 10 snapshots. Go -race 50 ok. Lint 0.
+Next full checkpoint: about round 1353.
 
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10 (last bug 1334: barcode scanner closed during lookup opened detail sheet; fixed with mounted ref).
@@ -24,8 +24,7 @@ Food detail: lookup effect in src/app/food/detail.tsx ignores late answers via a
 Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands separator.
 
 ## Loop queue
-1338 (running): full checkpoint.
-Next: test closing food detail sheet while lookup pending (covers active flag in detail.tsx).
+1339 (running): test closing food detail sheet while lookup pending (covers active flag in detail.tsx).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor).
 Later: mutation proof of bodyFromOnboarding unit-path tests; add lb, in, null unit, null value cases.
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 7).
