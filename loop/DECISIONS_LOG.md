@@ -17321,3 +17321,6 @@
 - 2026-12-05 02:43 Did not treat the Jev 'stop' signal (26%) as a reason to stop: no stop condition is met (Row 31 exit is 0 of 10 clean rounds, and owner steps are parked, not blocking).
 - 2026-12-05 02:43 Kept the Jev 'ask' signal out of the choice: action ask is never used (Isa chose park and carry on).
 - 2026-12-05 02:43 Round 1349 checkpoint numbering in the last report was an assumption; this loop round is recorded as 1350 checkpoint, next round 1351.
+- 2026-12-05 02:46 1352 picked log-session leave alert bug hunt (the NEXT from the 1351 report, counts toward exit) over the unit constant pin tests (refactor). Jev run signal agrees, so no override.
+- 2026-12-05 02:46 1351: gym seedOf uses the last session's unit for a weight, else the user's weight unit (round 1303 rule). Kept until Isa decides the no-unit meaning.
+- 2026-12-05 02:46 Clean rounds since last bug stay at 0 of 10; 1351 was a bug round.

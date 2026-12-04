@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1351 next)
+# Lume Loop Notes: Phase 4 (round 1352 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt (loop limit). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1350 (clean): tsc 0; Jest 550 suites, 4,866 tests, 10 snapshots; Go -race 50 ok; lint 0.
 Next scheduled checkpoint at 1365.
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10 (last bug 1344: gym units, fixed with validWeightUnit and migration 20261205000002).
+Clean rounds since last bug: 0 of 10 (last bug 1351: gym seedOf took plan weight unit; fixed in src/app/gym/session.tsx, test gymSessionLastUnit.render.test.tsx).
 Not counted: gate, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
 Counted: bug rounds.
 
@@ -22,12 +22,14 @@ Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands 
 Height: app sends cm only; 'ftin' is display only; server reads 'in' only.
 Body units: onboarding and PUT /api/goals refuse unknown units. Migration 20261205000001.
 Gym units: gym routes refuse units other than kg or lb (empty included). Migration 20261205000002.
+Gym seedOf: weight from last session carries its unit; no unit means user's weight unit.
 
 ## Loop queue
-Next: bug hunt on gym session save and finish paths (round 1351, counts toward exit).
+Next: 1352 bug hunt on log-session leave alert (Save ignored while Finish status check runs; alert closes silently).
 Then: small Jest test pinning LB_TO_KG and INCH_TO_CM, plus Go LbToKg and InchToCm test (refactor, does not count).
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 8).
 Later: stored muscle totals stay mixed kg and lb until rebuilt (server).
+Later: food log save path hunt.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -44,6 +46,7 @@ Later: stored muscle totals stay mixed kg and lb until rebuilt (server).
 12. Decide bodyweight reps in /gym/muscles volume: a keep, or b count as 0.
 13. Approve es and fr edit for plannedSetsWeight (space before unit).
 14. Confirm ownerGuard clears its mark when a run ends.
+15. Decide what a weight with no unit means: kg (log-session, TodayCard, server) or the user's weight unit (gym session.tsx).
 
 ## Blocked on Isa (do not retry)
 Gym value box always says kg (gymSession.unitKg). Needs an en only key.
@@ -51,6 +54,7 @@ Comma in whole-number mode gives 125 for '12,5'. Product call.
 Muscle volume unit label (lb key).
 Bodyweight reps in /gym/muscles volume (option a or b).
 es and fr plannedSetsWeight have no space before unit.
+Weight with no unit: kg or user's unit (see NEXT 15).
 
 ## Not fixed (spotted)
 units.ts: LB_PER_KG 2.2046226218 (display) and LB_TO_KG 0.453592 (stored) are not exact reciprocals.
@@ -60,9 +64,12 @@ Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --chec
 Detail sheet active flag test (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard. About 60 old /tmp/*.bak files (not ours, leave alone).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward exit. Repeated report on one task: park and move on. Server refuses unknown body and gym units. kgPerLb 0.45359237 in gym/schedule.go kept on purpose. Go constants live in energy. Prompts max 5 numbered steps.
-1350: picked gym save and finish bug hunt over unit constant tests (queue order, counts toward exit). Jev stop signal not followed: no stop condition met.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward exit. Repeated report on one task: park and move on. Server refuses unknown body and gym units. kgPerLb 0.45359237 in gym/schedule.go kept on purpose. Go constants live in energy. Prompts max 5 numbered steps. 1350: gym save and finish bug hunt chosen over unit constant tests. 1351: gym seedOf uses last session's unit, else user's weight unit (round 1303 rule). 1352: log-session leave alert chosen over unit tests (NEXT from 1351 report).
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. lume_test_local has no migrations applied. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists.
 
-LATEST CLAUDE CODE REPORT: (1350) full checkpoint clean, loop/CHECKPOINT_phase4.md written. Round number 1349 was an assumption; the loop numbers it 1350.
+LATEST CLAUDE CODE REPORT: (1351) gym seedOf fix in src/app/gym/session.tsx, test gymSessionLastUnit.render.test.tsx (failed before fix, passes after). tsc 0; 5 suites, 14 tests pass; eslint clean. Rest of save and finish path clean. Spotted: leave-alert Save ignored during Finish status check; alert closes silently.
+
+LATEST HANDOVER SUMMARY: rounds 1330 to 1347. Unit constants, onboarding and gym unit checks, barcode mounted ref, onePaywallAtATime. Last checkpoint 1338 green.
+
+JEV: run 54% (advisory). Last task clean 78%. Risk 1.4 of 2.
