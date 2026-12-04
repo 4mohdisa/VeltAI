@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 1259, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1260, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps (loop limit), one component or screen per prompt. Prompts state the branch rule and end DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps, one component or screen per prompt. Prompts state the branch rule and end DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1258 prompt was rejected (7 steps). Resent as checkpoint 1259: tsc, full Jest --ci, Go -race. Covers push guard rounds 1252 to 1257. Next checkpoint: 1266.
+1259 clean: tsc 0, Jest 536/536 suites, 4,740 tests, 10 snapshots; Go -race 49 ok. Covers push guard rounds 1252 to 1257. Next checkpoint: 1266.
 
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10. Last bug 1248. Clean: 1234, 1238, 1240. Bugs: 1235, 1236, 1237, 1246, 1248. Gate, pin, render, closing-check, sweep, no-change, refactor and checkpoint rounds do not count.
@@ -12,8 +12,7 @@ Clean rounds since last bug: 0 of 10. Last bug 1248. Clean: 1234, 1238, 1240. Bu
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Push guard
-usePushOnce in src/lib/nav.ts: pushOnce(href, prepare?) and rearm(). Done: LumeTabBar (1252), food/meals.tsx (1253), (tabs)/gym.tsx (1255), dashboard/plan.tsx (1256), (tabs)/food.tsx (1257).
-Queue: none. Update source-grep tests after each change.
+usePushOnce in src/lib/nav.ts: pushOnce(href, prepare?) and rearm(). Done in: LumeTabBar, food/meals.tsx, (tabs)/gym.tsx, dashboard/plan.tsx, (tabs)/food.tsx. Queue: none. Update source-grep tests after each change.
 
 ## Closed and fixed
 Closed: 1211, 1214, 1215 (not a bug), 1218, 1220, 1226, 1228, 1232, 1234, 1240, 1242, 1243, 1244.
@@ -37,7 +36,7 @@ Other: Row 23 flows needing accounts; phase14Regression.test.ts:154; web/lib/sit
 Confirm: scan body 24 MB; light only; Row 28 BUILT vs DIFFERENT; onboarding answers cleared on sign in; pins expo 56.0.24 and expo-router 56.2.22; unsent food names in Keychain; same-day notifications after late permission; sign out with unsaved gym ticks.
 
 ## Not fixed (spotted)
-SaveFood saves before server confirms. Scan card cannot explain over-limit. Lint import rules. expo export. Two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Label scan kcal rounding. SavedMealsList and RecipesList overEntryLimit on own totals. Quiet hours device only. applyQuietHours: start equal to end. recipeCreate.render worklet console.error. Many files fail prettier --check. One-tap add shows Added before server confirms. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. Push guard duplicated only where not yet migrated (none known).
+SaveFood saves before server confirms. Scan card cannot explain over-limit. Lint import rules. expo export. Two useApi hooks, four units files. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Unused key settings.accountDetails.savedOffline. Notification tests under src/lib/notifications belong in src/__tests__. Secrets scan flags TOKEN literals. Number bar whole mode turns 12.5 into 125. Percent field caps at 100. Label scan kcal rounding. SavedMealsList and RecipesList overEntryLimit on own totals. Quiet hours device only. applyQuietHours: start equal to end. recipeCreate.render worklet console.error. Many files fail prettier --check. One-tap add shows Added before server confirms. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. Unguarded pushes in food.tsx to Nutrition, detail sheet and custom food (check if still open).
 
 ## Parked
 Row 23 simulator runs (Maestro). Stepper-wrap render property test. Nested RN-screens dedupe. Energy card error flag. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Always-failing edit retries silently. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Quiet hours carry-over on account switch. Router.push not cleared in measurements.render.test.tsx. productName.test.ts fails on partial 'lumo' text. Skeleton render tests use a stand-in. After sign out, read hooks send one request with no token (401, harmless).
@@ -48,4 +47,4 @@ Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie f
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Pass changed test files to Jest as separate paths. Check real file names first. Source-grep tests (oneTapGymLog) break on refactors. Do not run pgrep -fl on node wrappers.
 
 ## Loop queue
-1259 checkpoint (tsc, full Jest, Go -race). Next checkpoint 1266. Row 31 soak continues until exit rule met.
+1260 bug hunt: export screen and hook (method: read a screen). Next checkpoint 1266. Row 31 soak continues until exit rule met.

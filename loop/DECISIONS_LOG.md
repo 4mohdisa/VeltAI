@@ -16917,3 +16917,7 @@
 - 2026-12-05 00:32 Rewrote the rejected prompt to 5 numbered steps (the loop limit is 5) and kept every required point: branch rule, no git, no prettier --write, no jest -u, Node path, Go database URL, report ending.
 - 2026-12-05 00:32 Chose the checkpoint over the stale comment fix because the notes say the checkpoint is due now and covers the push guard rounds.
 - 2026-12-05 00:32 Kept the stale comment parked this round so the checkpoint only runs checks.
+- 2026-12-05 00:33 Round 1259 checkpoint was clean (tsc 0, Jest 536/536 suites, 4,740 tests, Go -race 49 ok), so it does not count toward the exit rule.
+- 2026-12-05 00:33 Chose a bug-hunt round on the export screen, because export is a core feature with an untested write path and it counts toward the 10-round exit.
+- 2026-12-05 00:33 Kept the 'add Row 31 line' item out of this prompt. The shared push guard already lives in src/lib/nav.ts, so it is noted in the notes file only.
+- 2026-12-05 00:33 Used the 5-step limit from the notes and one screen per prompt.
