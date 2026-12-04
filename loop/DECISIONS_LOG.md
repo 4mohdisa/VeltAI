@@ -16828,3 +16828,10 @@
 - 2026-12-05 00:03 Food tab pushes (calendar, Nutrition, logged row and search result, custom food) and the plan screen push stay queued, one screen per round.
 - 2026-12-05 00:03 Notes rewritten under 600 words: finished items removed and repeated blocked items merged.
 - 2026-12-05 00:03 Reused the food.tsx openAdd pattern for the guard so the fix stays consistent across tabs.
+- 2026-12-05 00:04 Chose the follow-up for round 1238: the report said the four existing Gym tab render tests were not run, and the automatic check flagged it. One follow-up is allowed for this task.
+- 2026-12-05 00:04 Left the plan screen push guard and the shared hook for later rounds, so this round stays one task.
+- 2026-12-05 00:04 Kept the Row 31 clean round count at 0 of 10. A gate or no-change round does not count.
+- 2026-12-05 00:05 Chose the round 1238 follow-up first, because the loop queue says it is due now and it is the only unrun check on the last change.
+- 2026-12-05 00:05 Rewrote the rejected prompt to 5 numbered steps, the loop's current limit, and kept the branch rule and report format in it.
+- 2026-12-05 00:05 Told Claude Code to locate test files by name, since the exact paths were not confirmed in the notes.
+- 2026-12-05 00:05 Capped retries at two runs per failure, so a stuck test is parked instead of looping.
