@@ -16970,3 +16970,10 @@
 - 2026-12-05 00:46 Parked removal of settings.privacyDetails.exportSubject: it needs Isa's OK to edit es and fr, and es and fr are off limits by his override.
 - 2026-12-05 00:46 Kept Row 31 PARTIAL. Its exit rule (10 clean rounds with gates green) is not met yet.
 - 2026-12-05 00:46 Did not treat the Jev 'ask' signal as a reason to stop. Isa's rule is never to ask, so the action is run.
+- 2026-12-05 00:46 Restore toast account check (1263) marked done with no further change; the loop should not hand it out again.
+- 2026-12-05 00:46 Chose the save-before-confirm bug over the export key removal because the removal needs es and fr edits Isa has not approved.
+- 2026-12-05 00:46 Checkpoint 1272 stays scheduled; this round does not count as a clean round for Row 31 exit.
+- 2026-12-05 00:47 Rewrote the rejected prompt to 5 numbered steps covering one component (SaveFood), per the loop's limit of 5 steps and one screen or component.
+- 2026-12-05 00:47 Marked the restore toast account check as done: it was fixed in round 1263 and tested in profileExportAccount.render.test.tsx. The round 1270 report confirmed this.
+- 2026-12-05 00:47 Kept the export subject removal parked, because it needs Isa's OK to edit es and fr.
+- 2026-12-05 00:47 Did not ask Isa anything (Jev's ask signal ignored; the brief forbids asking).
