@@ -16853,3 +16853,8 @@
 - 2026-12-05 00:11 Deferred the full Jest rerun: the 1243 fixes were confirmed per file. The full suite runs at the checkpoint round 1246, keeping the 15 round rule.
 - 2026-12-05 00:11 Deferred the shared push guard hook: a refactor across five files, parked until the unguarded pushes are closed. This avoids a refactor in a fix round.
 - 2026-12-05 00:11 Reject a one line Row 31 note this round: the prompt is a fix round, which does not count toward the 10 clean rounds.
+- 2026-12-05 00:13 Moved the full checkpoint from round 1246 to 1245: the automatic flag on the 1244 report said tests were not run, and rule 6 allows one follow-up for that task.
+- 2026-12-05 00:13 Round 1244 report accepted as built: openCalendar reuses the existing opening ref, and the new test fails on the unguarded file.
+- 2026-12-05 00:13 Nutrition calories card guard moves to round 1246 after the checkpoint, keeping the one screen per round order.
+- 2026-12-05 00:13 Shared push guard hook stays deferred until the unguarded pushes are closed.
+- 2026-12-05 00:13 No Isa question asked: all open items are already on Blocked on Isa or the owner checks list.
