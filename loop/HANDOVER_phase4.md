@@ -1,57 +1,42 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1211 to 1227
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1228 to 1243
 
 STATUS
-No PHASE4_ROWS.md row was newly built. Row 31 stays PARTIAL. Every round has one line in the Row 31 notes, which say "built", never "verified". Nothing is in progress.
+No PHASE4_ROWS.md row was newly built. Row 31 stays PARTIAL. Its notes have one line per round up to 1238. The plan screen round and rounds 1242 and 1243 have no line, because those prompts said not to add one. Nothing is in progress.
 
-LAST CHECKPOINT
-Round 1224, all green: tsc 0 errors, Jest 534 of 534 suites and 4,705 tests, 10 snapshots. Go -race was last run in round 1221: 49 packages ok, with no backend change since. Rounds 1225 to 1227 ran only their own Jest files. The next full checkpoint is round 1230.
+BUILT (each bug test failed on the old file, cmp checked)
+- 1229: barcode-scan.tsx drops a late lookup answer after a sign out or account switch.
+- 1231: useLoggedDays (src/lib/data/foodDays.ts) is tied to queueSession(), like energy.ts. Old days are cleared and read again.
+- 1233: calendar.tsx shows SkeletonList while loading with no days held.
+- 1235 to the plan round: double-tap push guards in LumeTabBar.tsx (add menu rows), food/meals.tsx (new recipe), (tabs)/food.tsx (four /food/add pushes), (tabs)/gym.tsx (six pushes) and dashboard/plan.tsx.
+- 1243: fixed the two failures from checkpoint 1242. oneTapGymLog.test.ts now expects open('/gym/log-session'). The French weekday test in gymCards.emptyStates is pinned to Wednesday 2 Dec 2026, because "Mon programme" matched "Mon" on Saturdays.
+- Clean rounds: 1228 saved.tsx, 1232 meals.tsx, 1234 energy reads after sign out.
 
-BUGS FIXED AND BUILT (each test failed on the old file; cmp confirmed both restores)
-- Busy state after a late reply following an account switch: food/new-recipe.tsx (1217), quick-add.tsx (1218), label-scan.tsx (1220). One release step clears the busy state and the sending ref.
-- src/lib/settings/store.ts, the saved notification settings reader:
-  - Malformed quiet hours read as the default 22:00 to 07:00 (1222).
-  - A switch that is not a boolean reads as its default (1223).
-  - A quiet hours window whose start equals its end reads as the default (1225).
-  - A saved null still means off.
-- food/photo-capture.tsx (1227): a removed shot is retaken as its own angle. Before, removing the top shot and retaking it sent two side shots.
-
-CLEAN ROUNDS
-- 1211: the Today gym log and freeze toasts are synchronous, so they need no session check.
-- 1214 and 1215: "ai-consent 403 shows Allow" is not a bug. The consent save never returns 403, and Allow resends consent.
-- 1226: the promotional opt-in is read correctly.
-
-TESTS
-- quietHours.property.test.ts (25 tests).
-- notificationSwitches.property.test.ts and promoOptIn.property.test.ts (new).
-- Cases added to recipeCreate, quickAdd, labelScan, aiConsentScreen and photoScan render tests.
+LAST CHECKPOINT (1242)
+- tsc: 0 errors.
+- Jest: 534 of 536 suites, 4,729 of 4,731 tests, 10 snapshots. The 2 failures were fixed in 1243, but the full suite has not been rerun.
+- Go -race: 49 packages ok.
 
 DECISIONS
-- Reuse queueSession and the gymShapes helpers (withFields, isObject). No new shared helpers.
-- A malformed saved value reads as its default, and the stored value is never rewritten.
-- Extend an existing test when it already covers the case, rather than adding a duplicate.
+- Push guard: one ref per screen, checked first, set on push, reset by useFocusEffect. In LumeTabBar the reset is the plus press. It is written out in each file, not a shared hook.
+- Read hooks follow energy.ts: they key on queueSession() and reset in the render that sees the change.
+- Extend the existing test file before adding a new one.
 
 GOTCHAS
 - Read the branch from .git/HEAD. Never run git.
 - Node 22 is at ~/.nvm/versions/node/v22.23.5/bin.
 - Jest: --ci only, inside a perl alarm, never -u. Never run prettier --write.
-- Go uses postgres://localhost:5432/lume_test_local?sslmode=disable.
-- The NOTES file is loop/NOTES_phase4.md (its Blocked list is not to be retried).
-- Prompts can misname things. Example: withQuietHours is the store's merge step; the scheduler's check is applyQuietHours in schedule.ts.
-- JSON.stringify drops undefined and saves NaN as null.
+- Go needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
+- zsh does not split $VAR file lists. Pass each path on its own.
+- The render setup.ts router mock has useFocusEffect. Some tests use their own local router mocks, and those need the same stand-in.
+- Source-grep tests (oneTapGymLog) run in the non-render Jest project and break on refactors.
+- Do not run pgrep -fl on node wrappers (it leaks secrets).
 
 NEXT
-- Round 1228: read food/saved.tsx. Still unread: barcode-scan, calendar, meals.
+Add the Food tab calendar push guard in src/app/(tabs)/food.tsx (the day label and week strip push /food/calendar).
 
 SPOTTED, NOT FIXED
-- A gesture-handler worklet console.error in recipeCreate tests.
-- Many files fail prettier --check.
-- Custom goals are never saved (blocked on Isa).
-- Photo shots go in the order taken. That is harmless, because the backend finds the top shot wherever it is.
-
-WAITING ON ISA
-- es and fr text for the English-only keys.
-- Null quiet hours as "off".
-- The 0 kcal rule and the 1143 and 1144 decisions.
-- formatGrams: one decimal or whole grams; the space before "g".
-- The server limits.
-- The source of the 403 report.
+- Unguarded pushes: the food.tsx pushes to Nutrition, the detail sheet and custom food.
+- The push guard is duplicated in five files; it could become one shared hook.
+- A stale comment in gymStreakStripFootnote.render.test.tsx.
+- After a sign out, the read hooks send one request with no token. It gets a 401, which is harmless.
+- Open from the earlier handover: es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source.
