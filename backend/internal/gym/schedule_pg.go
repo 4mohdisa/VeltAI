@@ -574,7 +574,7 @@ func (p *SchedulePGStore) storeSessionCalories(ctx context.Context, sessionID, u
 	if weight != nil && *weight > 0 {
 		bodyweightKg = *weight
 		if weightUnit != nil && *weightUnit == "lb" {
-			bodyweightKg *= 0.453592
+			bodyweightKg *= energy.LbToKg
 		}
 	}
 

@@ -79,7 +79,7 @@ func (s *PGStore) BodyStats(ctx context.Context, userID string) (*BodyStats, err
 	}
 	weightKg := *weight
 	if weightU != nil && *weightU == "lb" {
-		weightKg *= 0.453592
+		weightKg *= LbToKg
 	}
 	bs := &BodyStats{Age: *age, HeightCm: heightCm, WeightKg: weightKg}
 	if sex != nil {

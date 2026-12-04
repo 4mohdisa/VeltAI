@@ -37,7 +37,7 @@ func (e *ParamEngine) bodyweight(ctx context.Context, userID string) (float64, b
 	}
 	kg := *weight
 	if unit != nil && *unit == "lb" {
-		kg *= 0.453592
+		kg *= energy.LbToKg
 	}
 	return kg, true, nil
 }

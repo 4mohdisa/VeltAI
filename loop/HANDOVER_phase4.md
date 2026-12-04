@@ -26,7 +26,6 @@ BLOCKED ON ISA
 - Confirm the paste readings ("1,234.5", "0,500", "12.345,678" refused at the 6-character cap) and guard clearing.
 
 SPOTTED, NOT FIXED
-- onceForPaywall in subscription.tsx is now redundant (next task).
 - The 0.453592 and 2.54 literals; the app's 'ftin' versus the server's 'in'; weight_unit has no check constraint.
 - Stored muscle totals stay mixed until the server rebuilds them; 76 suites print console output.
 
@@ -38,4 +37,3 @@ GOTCHAS
 - The Linking.openURL spy in subscription.render.test.tsx keeps calls from earlier tests; clear it before asserting.
 
 NEXT
-Remove onceForPaywall from subscription.tsx, then run a full checkpoint (tsc, Jest, Go, lint).

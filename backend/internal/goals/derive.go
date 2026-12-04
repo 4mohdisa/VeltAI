@@ -1,6 +1,10 @@
 package goals
 
-import "math"
+import (
+	"math"
+
+	"lume/backend/internal/energy"
+)
 
 // DeriveInput are the onboarding answers the derivation runs on. Height/weight
 // arrive in the user's units; "in" and "lb" are converted, anything else is
@@ -69,7 +73,7 @@ func DeriveGoals(in DeriveInput) DerivedGoals {
 	}
 	weightKg := in.Weight
 	if in.WeightUnit == "lb" {
-		weightKg *= 0.453592
+		weightKg *= energy.LbToKg
 	}
 
 	bmr := 10*weightKg + 6.25*heightCm - 5*float64(in.Age)

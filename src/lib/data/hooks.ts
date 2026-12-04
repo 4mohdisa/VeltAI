@@ -51,6 +51,7 @@ import {
   type GymSession,
   type MacroKey,
 } from '@/lib/mock/data';
+import { INCH_TO_CM, LB_TO_KG } from '@/lib/units/conversions';
 
 export { storeInSession };
 
@@ -667,8 +668,8 @@ export async function hydrateProfile(): Promise<void> {
 export function bodyFromOnboarding(onb: Onboarding | null): Partial<UserProfile> {
   if (!onb) return {};
   const out: Partial<UserProfile> = {};
-  if (onb.weight != null) out.weightKg = onb.weight_unit === 'lb' ? onb.weight * 0.453592 : onb.weight;
-  if (onb.height != null) out.heightCm = onb.height_unit === 'in' ? onb.height * 2.54 : onb.height;
+  if (onb.weight != null) out.weightKg = onb.weight_unit === 'lb' ? onb.weight * LB_TO_KG : onb.weight;
+  if (onb.height != null) out.heightCm = onb.height_unit === 'in' ? onb.height * INCH_TO_CM : onb.height;
   if (onb.age != null) out.age = onb.age;
   if (onb.sex === 'male' || onb.sex === 'female' || onb.sex === 'other') out.sex = onb.sex;
   if (onb.activity_level && ACTIVITY_LEVELS.has(onb.activity_level)) {

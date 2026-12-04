@@ -17299,3 +17299,10 @@
 - 2026-12-05 02:34 Chose the bodyFromOnboarding unit path: it is the same unit path that just had the 1344 gym bug, so it is a counted bug hunt round. The refactor does not count toward the Row 31 exit, so it waits.
 - 2026-12-05 02:34 Left the loop queue's old onceForPaywall line for the next handover to clean (the task was finished in round 1330).
 - 2026-12-05 02:34 Did not treat the Jev stop or ask signals as an order: the Row 31 exit is not met (0 of 10 clean), there is no blocker that needs Isa, and ask is not allowed.
+- 2026-12-05 02:35 Ran the checkpoint the loop note asks for, not the Jev suggestion to ask. Never ask Isa, so ask is not an option.
+- 2026-12-05 02:35 Checkpoint and no-change rounds do not count toward the Row 31 exit (round 1345 mutation proof counted as no-change).
+- 2026-12-05 02:36 Rewrote the rejected 6-step prompt to 5 numbered steps, the loop limit, merging the handover cleanup into step 1.
+- 2026-12-05 02:36 Kept the literal consolidation as the next task: it is the queued refactor and needs no owner input.
+- 2026-12-05 02:36 onceForPaywall is already removed from code (round 1330); only the stale handover lines remain, so step 1 removes them.
+- 2026-12-05 02:36 Refactor rounds do not count toward the Row 31 exit, per the brief and notes.
+- 2026-12-05 02:36 Did not act on the Jev ask signal (advisory, low confidence); the owner blockers are already parked in OWNER_CHECKS_phase4.md.

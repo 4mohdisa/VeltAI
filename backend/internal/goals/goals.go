@@ -12,6 +12,7 @@ import (
 
 	"lume/backend/internal/auth"
 	"lume/backend/internal/cuisine"
+	"lume/backend/internal/energy"
 	"lume/backend/internal/httpx"
 )
 
@@ -287,7 +288,7 @@ func (h *handler) postOnboarding(w http.ResponseWriter, r *http.Request) {
 	}
 	weightKg := *req.Weight
 	if strv(req.WeightUnit) == "lb" {
-		weightKg *= 0.453592
+		weightKg *= energy.LbToKg
 	}
 	if weightKg < 30 || weightKg > 300 {
 		httpx.Error(w, http.StatusBadRequest, "weight must be between 30 and 300 kg")
