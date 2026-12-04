@@ -17194,3 +17194,15 @@
 - 2026-12-05 01:59 Cut the prompt to 5 numbered steps after the loop rejected the earlier 6-step prompt, so it passes under either limit.
 - 2026-12-05 01:59 Set Claude Code to make no file changes unless a gate is red, so the checkpoint stays a read-only gate round.
 - 2026-12-05 01:59 Kept Jev's refactor pick as second place. A refactor needs the green baseline first.
+- 2026-12-05 02:00 Round 1320 kept as the queued refactor: it is the next item in the loop queue and Jev's run signal (54%) agrees.
+- 2026-12-05 02:00 Refactor rounds do not count toward the Row 31 exit, per the existing rule.
+- 2026-12-05 02:00 Corrected the Jest count from the 1319 checkpoint report: 549 suites, 4,839 tests, 10 snapshots (the old note said 4,826).
+- 2026-12-05 02:00 Go count is 50 packages with ./... (includes migrations); the old 49 came from verify:go which skipped migrations.
+- 2026-12-05 02:00 Round 1321 is a bug hunt (read code) on the same frame double tap Finish path, since the refactor touches the same guard idea.
+- 2026-12-05 02:00 Chose the bug hunt 1321 over the refactor 1320, because the 1320 prompt was rejected for touching two components. Bug hunts count toward the Row 31 exit; the refactor does not.
+- 2026-12-05 02:00 Split the refactor into one component per round (1322 useExportShare, 1323 restore).
+- 2026-12-05 02:00 Scope kept to one component and five steps, to match the loop's rule (max five numbered steps, one component).
+- 2026-12-05 02:00 Jev ranked run at 59%, which matches the choice to run. No change made because of Jev.
+- 2026-12-05 02:01 Re-sent round 1321 with the branch rule written in full, because the loop rejected the previous prompt for not naming loop/phase4 only.
+- 2026-12-05 02:01 Kept the bug hunt ahead of the refactors, as before, because refactors do not count toward the Row 31 exit.
+- 2026-12-05 02:01 Kept Jev's advice to run (not ask or stop): the gates are green and the task is one small component.
