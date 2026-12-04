@@ -1,50 +1,49 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1365 to 1379
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1380 to 1394
 
 STATUS
 No PHASE4_ROWS.md row was newly built. Every row is still BUILT, none EXACT; Row 31 stays PARTIAL. Nothing is in progress.
-- Checkpoint 1365 is logged in loop/CHECKPOINT_phase4.md: tsc 0, Jest 554 suites / 4,876 tests / 10 snapshots, Go -race 50 packages ok, lint 0.
-- An unlogged recheck after round 1369 gave tsc 0 and Jest 557 suites / 4,884 tests.
+Last gates (1394): tsc 0; Jest 571 suites, 4,928 tests, 10 snapshots, all passing. Checkpoint 1390 is logged in loop/CHECKPOINT_phase4.md: Go -race 50 packages ok, ESLint 0.
 
 BUILT
-- 1366: freeze Done is disabled unless lastGymDate is yesterday (src/app/gym/freeze.tsx). Test: render/freezeDoneDisabled.
-- 1367: saved-food create and delete now queue offline (saveFood and unsaveFood in src/lib/data/mutations.ts). Test: savedFoodOffline.
-- 1369: 'Nice' and the X on the gym log sheet fall back to the Gym tab (log-session.tsx). Test: render/gymLogNiceClose.
-- 1371: the offsetDays parameter is removed from applyFreeze, both the mutation and the store (gymStore.ts). Test: freezeAppliesToToday.
-- 1372: new closeOrFallback(nav, path) in src/lib/nav.ts. Used in freeze.tsx (Gym tab), and in quick-add.tsx, saved.tsx, add.tsx, detail.tsx (3 exits) and custom-food.tsx (Food tab). Each has a *Close.render.test.tsx.
-- 1368: schedule.tsx header comment corrected.
-
-NO BUG FOUND
-- new-recipe.tsx: save falls back to /food/meals; the back button uses goBackOrHome.
-- gym/session.tsx: line 465 is the save, which deliberately stays open at the root; back uses goBackOrHome; the picker close replaces to the Gym tab.
+- 1381: offline schedule saves are queued. saveScheduleDay in src/lib/data/mutations.ts is keyed per account and day, and the older queued save is dropped first. runOrQueue in src/lib/offline/queue.ts now sends through a registered onReplay sender on the first try as well.
+- 1384: saved-food edit persists. New PUT /api/food/saved/{id} (backend/internal/food handlers.go, pg.go UpdateSaved). editSavedFood is async and queued; detail.tsx awaits it.
+- 1385 and 1386: a refused saved-food delete restores the dish with an error toast. A queued delete refused at flush re-reads saved foods.
+- 1387: the schedule rollback no longer undoes a newer choice (latestChoice ref in src/app/gym/schedule.tsx).
+- 1388: log-session.tsx stores gymSession.exerciseFallback instead of 'Exercise'.
+- 1390: PUT route added to backend/tests/authz_routes_test.go.
+- 1391: Go saved-food create and update call ValidateItemValues (inside decodeSaved).
+- New tests: scheduleOffline, savedFoodEditPersists, savedFoodDelete, customFoodBounds, gymLogFallbackName, units.property (all under src/__tests__ or src/__tests__/render), plus Go TestSavedBounds and TestSavedUpdate.
 
 DECISIONS
-- The saved-food create is queued even though the backend ignores Idempotency-Key, because a lost dish is worse than a rare duplicate.
-- Three render tests that pinned the old api.savedFoods.create transport were changed to mock the queue.
-- In freeze.render.test, the "1 freeze enabled" fixture now sets last_gym_date to yesterday.
-- Tests that pinned the removed offset were deleted.
+- Non-POST writes queue through onReplay senders, not a second queue.
+- The queued-toast text reuses labelScan.savedOffline; a shared key would need es and fr.
+- Refusal messages reuse preferences.food.saveFailed.
+- onEditedLanded skips the saved-foods path, so a log PATCH is never sent with a dish's id.
+- No new strings were added.
 
 BLOCKED ON ISA
-- Saved-food create idempotency (needs a migration, including hosted Supabase).
-- Quick add staying open after a successful log with nothing behind it.
-- A recipe saved with nothing behind: recipes list or Food tab?
-- The freeze sheet gives no reason when Done is off.
-- Carried over: es and fr gym.freeze.failed; freezing offline; unitKg always says kg; weight with no unit; leave-alert Save; plannedSetsWeight space; bodyweight volume; deleting workouts; the hosted unit migrations.
+- Deploy the backend (PUT route and the saved-food bounds).
+- Hosted migrations 20261205000001 and 20261205000002: run the check query in OWNER_CHECKS_phase4.md section 6 first.
+- Question 14 (schedule queueing).
+- Item 7 (saved-food Idempotency-Key).
+- The older items listed in loop/NOTES_phase4.md.
 
 SPOTTED, NOT FIXED
-- An offline schedule save is rolled back, not queued (recommended next).
-- goBackOrHome (GlassButtons.tsx), log-session.tsx and muscles.tsx repeat closeOrFallback.
-- freezeDate and frozenDates both store the freeze day.
-- sendSavedDelete and sendDelete are near copies.
-- editSavedFood is local only.
-- log-session.tsx line 74 stores the English fallback 'Exercise'.
+- sendSavedDelete and sendDelete are near copies (recommended next).
 - createTemplate has no idempotency key.
-- 65 old .bak files sit in /tmp.
+- Saved-food serving_size has no server bound.
+- loop/NOTES_phase4.md is stale: it still lists the saved-food edit, bounds, the 'Exercise' fallback and LB_TO_KG as open. LB_TO_KG is proven harmless up to 1,500 lb.
 
 GOTCHAS
-- Never run git; read .git/HEAD. Node 22 is at ~/.nvm/versions/node/v22.23.5/bin.
-- Jest: --ci inside a perl alarm, TZ=Australia/Adelaide, never -u, never prettier --write. Use ${=VAR} for file lists in zsh.
-- When proving a date fix, shift with addDays(todayISO()). A UTC "tomorrow" can equal today in Adelaide.
+- Never run git; read .git/HEAD.
+- Node 22: ~/.nvm/versions/node/v22.23.5/bin.
+- Jest: --ci inside a perl alarm, TZ=Australia/Adelaide, never -u, never prettier --write.
+- zsh: ${=VAR} for file lists.
+- Go: LUME_TEST_DATABASE_URL='postgres://localhost:5432/lume_test_local?sslmode=disable', -race -count=1.
+- A new backend route must be added to tests/authz_routes_test.go.
 - jest.mock factories can only reference variables named mock*.
+- Do not spread actual.api inside a jest.mock of @/lib/api (it is undefined there).
+- Prove each test by removing the fix, then restore and checksum.
 
 NEXT
-Queue offline schedule saves in src/app/gym/schedule.tsx. The next checkpoint is due at round 1381.
+Merge sendSavedDelete and sendDelete into one delete helper that treats 404 as already deleted (refactor, not counted toward Row 31).
