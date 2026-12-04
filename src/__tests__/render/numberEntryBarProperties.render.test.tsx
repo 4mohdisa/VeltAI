@@ -132,3 +132,16 @@ describe('round 897: nothing is dropped silently', () => {
     expect(onChange).toHaveBeenCalledWith('12.5', 12.5);
   });
 });
+
+describe('round 1286: whole-number mode never scales a decimal', () => {
+  test.each([
+    ['12.5', '13'],
+    ['12.4', '12'],
+    ['12.', '12'],
+  ])('%p is kept as %p, never with the point dropped', (typed, shown) => {
+    const { onChange, type } = renderBar('numeric');
+    type(typed);
+    expect(onChange).toHaveBeenCalledWith(shown, Number(shown));
+    expect(onChange).not.toHaveBeenCalledWith('125', 125);
+  });
+});

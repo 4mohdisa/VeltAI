@@ -30,13 +30,15 @@ export type NumberEntryBarProps = {
 
 // The native keyboard feeds the whole string: a decimal comma (es/fr keyboards)
 // reads as a point, strip what the mode disallows, keep a single decimal group,
-// drop leading zeros.
+// drop leading zeros. Whole-number mode rounds a pasted decimal rather than
+// dropping its point, so 12.5 is kept as 13, never as 125.
 function sanitise(raw: string, mode: NumberEntryMode): string {
-  return raw
+  const kept = raw
     .replace(/,/g, mode === 'decimal' ? '.' : '')
-    .replace(mode === 'decimal' ? /[^0-9.]/g : /[^0-9]/g, '')
-    .replace(/^(\d*\.\d*).*$/, '$1')
-    .replace(/^0+(?=\d)/, '');
+    .replace(/[^0-9.]/g, '')
+    .replace(/^(\d*\.\d*).*$/, '$1');
+  const whole = mode === 'decimal' || !kept.includes('.') ? kept : /\d/.test(kept) ? String(Math.round(parseFloat(kept))) : '';
+  return whole.replace(/^0+(?=\d)/, '');
 }
 
 export function NumberEntryBar({

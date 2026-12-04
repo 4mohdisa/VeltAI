@@ -17052,3 +17052,10 @@
 - 2026-12-05 01:08 Parked the lb one-decimal display question: it matches TodayCard, so it is consistency, not a confirmed bug.
 - 2026-12-05 01:08 Kept the Blocked list unchanged; the lb value box label stays blocked on Isa and is not retried.
 - 2026-12-05 01:08 Next checkpoint stays at round 1290 (full Jest and Go -race).
+- 2026-12-05 01:09 Round 1285 parity test (Go DeriveGoals vs app deriveTargets, six cases) counts as a clean bug hunt round: clean count 1 of 10.
+- 2026-12-05 01:09 Round 1286 picks the number bar whole mode bug: it is a concrete input bug from the Not fixed list and a fix is small.
+- 2026-12-05 01:09 Checkpoint stays at round 1290 (full Jest and Go -race).
+- 2026-12-05 01:09 Rewrote the rejected 1286 prompt to 5 numbered steps because the loop enforces a maximum of 5. This overrides the brief's 8 step limit for this round; the notes now say 5.
+- 2026-12-05 01:09 Kept 1286 (number bar whole mode) as the next task because it is already in the queue and is a concrete, small bug.
+- 2026-12-05 01:09 Did not run the full Jest or Go suite; the 1290 checkpoint still runs them.
+- 2026-12-05 01:09 Added no es or fr strings, per the English only override.
