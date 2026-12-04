@@ -17558,3 +17558,10 @@
 - 2026-12-05 04:12 The recipes-versus-app limit comparison is the next bug hunt round, after the checkpoint.
 - 2026-12-05 04:12 Rewrote the notes: removed stale items (saved-food edit persist, serving_size bound, Exercise fallback, LB_TO_KG) that the 1394 handover and the 1399 report show as done.
 - 2026-12-05 04:12 Negative value wording (labelScan.amountTooLarge) parked: a new en string is needed, and users cannot type negatives.
+- 2026-12-05 04:13 Chose the recipe and saved meal bound comparison: it is the queued bug hunt item and the report flagged it as not yet compared. Reason: the mismatch could refuse valid user entries.
+- 2026-12-05 04:13 Jev's next-action advice (run 57%) agrees with the choice; no reason to look again.
+- 2026-12-05 04:13 Negative-value wording and the delete helper merge are parked for later rounds: the first is a user-visible wording bug that needs an en string, the second is a refactor that does not count toward Row 31.
+- 2026-12-05 04:13 This round counts toward Row 31 only if it finds nothing new and all gates pass; a fix resets the clean count.
+- 2026-12-05 04:14 Rejected prompt at 1401 had 8 steps; the loop limit is 5, so this prompt uses 5 steps (the brief's 8 is overridden by the loop rule).
+- 2026-12-05 04:14 Chose the bounds check over the wording fix: it is a possible data bug, and the wording fix needs a new en string, which is queued next.
+- 2026-12-05 04:14 Round 1401 is not counted toward the Row 31 exit (rejected prompt).
