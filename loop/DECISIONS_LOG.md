@@ -17247,3 +17247,6 @@
 - 2026-12-05 02:17 1331 chosen as the checkpoint per the loop note: tsc and full Jest only, no file changes. Jev's ask/stop lean does not apply because Isa cannot be asked and the task is read-only.
 - 2026-12-05 02:17 Go -race and lint moved to round 1332 so this round stays one task, as the loop note asks.
 - 2026-12-05 02:17 Round 1330 (onceForPaywall removed from See plans) accepted: its report says eslint and tsc are clean, 6 suites and 59 tests pass, and the removal proof fails 5 tests as expected. Counts as a gate round, not a clean round.
+- 2026-12-05 02:18 Chose the Go and lint checkpoint because the queue has it next and it closes the open 1331 checkpoint. Jev ranked ask 44%, but the brief forbids ask, so I kept run.
+- 2026-12-05 02:18 Checkpoint rounds 1331 and 1332 do not count toward the Row 31 exit, per the existing rule.
+- 2026-12-05 02:18 Updated the step limit in the notes to 8 steps, following Isa's override of 26 Nov.
