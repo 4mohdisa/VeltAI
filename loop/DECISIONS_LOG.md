@@ -17488,3 +17488,8 @@
 - 2026-12-05 03:44 Kept the refactor candidate off the count: refactors do not count toward Row 31.
 - 2026-12-05 03:44 Checkpoint 1382 accepted: tsc 0, Jest 566 suites / 4,907 tests / 10 snapshots, Go -race 50 packages ok, lint 0. Next checkpoint at 1390.
 - 2026-12-05 03:44 Schedule save queuing (built 1381) stays in place pending Isa's question 14.
+- 2026-12-05 03:49 Chose the saved-food delete bug: it is a known user-visible data bug already listed as spotted, and the edit fix just touched the same path.
+- 2026-12-05 03:49 Kept the full checkpoint at 1390 as scheduled rather than running it now, since the edit fix was already checked with the related suites and Go food packages.
+- 2026-12-05 03:49 Recorded the saved-food edit fix (round 1383) as a bug found, so the clean-round count stays at 0.
+- 2026-12-05 03:49 Kept Isa's open questions (6, 7, 14, 15, 16) on the Blocked list; none were approved or refused.
+- 2026-12-05 03:49 Did not add a new English string unless the fix needs one; es and fr remain untouched.

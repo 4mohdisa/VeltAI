@@ -12,7 +12,7 @@ import { goalsFromApi, isServerId, logInputFromItem, logPatchFromItem, mealsFrom
 import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore } from './userStore';
-import { bodyFromOnboarding, hydrateFoodLog } from './hooks';
+import { bodyFromOnboarding, hydrateFoodLog, hydrateSavedFoods } from './hooks';
 import { deriveGoals, goalForDerivation, goalTypeOf, type PlanGoal } from '@/lib/goals/derive';
 import { useSettingsStore } from '@/lib/settings/store';
 import type { ActivityLevel, CuisineType, DietaryRequirement } from '@/lib/types';
@@ -230,6 +230,11 @@ onRefused((m, replayed) => {
     const { id, day } = m.body as FoodDelete;
     markDeleted(id, false);
     sync(hydrateFoodLog(day));
+    return;
+  }
+  // The flush has said it was refused: the dish comes back now, not at the next refresh.
+  if (m.path === SAVED_DELETE_PATH) {
+    sync(hydrateSavedFoods());
     return;
   }
   if (m.path === SCAN_CONFIRM_PATH) {
@@ -718,13 +723,18 @@ const sendSavedDelete = async (id: string): Promise<void> => {
 
 onReplay(SAVED_DELETE_PATH, (m) => sendSavedDelete((m.body as { id: string }).id), { independent: true });
 
-const deleteServerSaved = async (id: string): Promise<void> => {
+/** Delete a saved dish on the server. One worth another try (isRetryable) is kept; one
+ *  the server refuses puts `dish` back, and a toast says so, rather than letting the next
+ *  refresh bring it back unannounced. */
+const deleteServerSaved = (dish: SavedFood | undefined) => async (id: string): Promise<void> => {
   const by = beginWrite();
   try {
     await sendSavedDelete(id);
   } catch (e) {
-    if (!isRetryable(e)) throw e;
-    await keepWrite(by, SAVED_DELETE_PATH, { id });
+    if (isRetryable(e)) return keepWrite(by, SAVED_DELETE_PATH, { id });
+    if (!dish || by.session !== queueSession()) return;
+    useFoodStore.setState((s) => ({ savedFoods: [{ ...dish, id }, ...s.savedFoods.filter((f) => f.id !== id)] }));
+    showToast({ message: i18n.t('preferences.food.saveFailed'), tone: 'error' });
   }
 };
 
@@ -760,11 +770,12 @@ export async function editSavedFood(id: string, patch: Partial<SavedFood>): Prom
 }
 
 export const unsaveFood = (id: string) => {
+  const dish = food().savedFoods.find((f) => f.id === id);
   food().unsaveFood(id);
   // Still queued: take the create back once its first try is decided.
   const key = savedQueueKeys.get(id);
   if (key) sync((pendingSavedCreates.get(id) ?? Promise.resolve()).then(() => discardQueued(key)));
-  withServerId(pendingSavedCreates, id, deleteServerSaved);
+  withServerId(pendingSavedCreates, id, deleteServerSaved(dish));
 };
 
 // --- Gym ---
