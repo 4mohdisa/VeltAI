@@ -324,24 +324,22 @@ export default function FoodLogScreen() {
     setFeedbackSession(session || null); // only prompt when there's a session to rate
   };
 
-  // One push per visit, whichever add or calendar control is tapped: a quick second tap
-  // would open the screen twice. Coming back to the Food tab arms it again.
+  // One push per visit, whichever add, calendar or Nutrition control is tapped: a quick
+  // second tap would open the screen twice. Coming back to the Food tab arms it again.
   const opening = useRef(false);
   useFocusEffect(
     useCallback(() => {
       opening.current = false;
     }, []),
   );
-  const openAdd = (mealSlot?: MealSlot) => {
+  const pushOnce = (href: Href) => {
     if (opening.current) return;
     opening.current = true;
-    router.push(mealSlot ? { pathname: '/food/add', params: { slot: mealSlot } } : '/food/add');
+    router.push(href);
   };
-  const openCalendar = () => {
-    if (opening.current) return;
-    opening.current = true;
-    router.push('/food/calendar');
-  };
+  const openAdd = (mealSlot?: MealSlot) =>
+    pushOnce(mealSlot ? { pathname: '/food/add', params: { slot: mealSlot } } : '/food/add');
+  const openCalendar = () => pushOnce('/food/calendar');
 
   const discardReady = () => readyItems.forEach((i) => discardScannedItem(i.id));
   const discardFailed = () => failedIds.forEach((id) => discardScannedItem(id));
@@ -557,7 +555,7 @@ export default function FoodLogScreen() {
                 macros={macroTotals}
                 energyUnit={energyUnit}
                 // Nutrition shows today only, so the card opens it only for today.
-                onPress={selectedDate === today ? () => router.push('/dashboard/nutrition') : undefined}
+                onPress={selectedDate === today ? () => pushOnce('/dashboard/nutrition') : undefined}
               />
             ) : null}
             <TextField

@@ -12,10 +12,15 @@ import en from '@/lib/i18n/locales/en.json';
 import type { Meal } from '@/lib/mock/data';
 import { act, findAll, renderScreen } from './helpers';
 
+// The last focus callback the tab registered, so a test can play the tab regaining focus.
+let mockRefocus: () => void = () => undefined;
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), setParams: jest.fn(), canGoBack: () => true },
   useLocalSearchParams: jest.fn(),
-  useFocusEffect: (cb: () => void) => jest.requireActual('react').useEffect(cb, [cb]),
+  useFocusEffect: (cb: () => void) => {
+    mockRefocus = cb;
+    jest.requireActual('react').useEffect(cb, [cb]);
+  },
 }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({ Skeleton: () => null, SkeletonList: () => null }));
@@ -82,4 +87,24 @@ test('a past day: the calorie card is not a link', async () => {
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   expect(await calorieCardLink(isoDate(yesterday))).toBeUndefined();
+});
+
+test('today: a double tap on the calorie card opens Nutrition once', async () => {
+  const link = await calorieCardLink(todayISO());
+  const press = link!.props.onPress as () => void;
+  act(() => {
+    press();
+    press();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/dashboard/nutrition');
+});
+
+test('today: after the tab regains focus the calorie card opens Nutrition again', async () => {
+  const link = await calorieCardLink(todayISO());
+  const press = link!.props.onPress as () => void;
+  act(() => press());
+  act(() => mockRefocus());
+  act(() => press());
+  expect(router.push).toHaveBeenCalledTimes(2);
 });

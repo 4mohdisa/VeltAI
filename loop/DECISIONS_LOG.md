@@ -16858,3 +16858,10 @@
 - 2026-12-05 00:13 Nutrition calories card guard moves to round 1246 after the checkpoint, keeping the one screen per round order.
 - 2026-12-05 00:13 Shared push guard hook stays deferred until the unguarded pushes are closed.
 - 2026-12-05 00:13 No Isa question asked: all open items are already on Blocked on Isa or the owner checks list.
+- 2026-12-05 00:14 Chose the queued 1246 item (Nutrition push guard) because it is the smallest next fix and matches the Claude Code NEXT line.
+- 2026-12-05 00:14 Jev suggested 90% run; the choice agrees, no override.
+- 2026-12-05 00:14 Round 1245 counted as a checkpoint, so Row 31 clean count stays at 1 of 10.
+- 2026-12-05 00:14 Prompt limits the change to one push so the round stays small and testable.
+- 2026-12-05 00:14 Loop rejected the previous prompt for 8 numbered steps; this prompt uses 5 steps (the loop limit) and keeps the same single task.
+- 2026-12-05 00:14 Kept the queue order: Nutrition push first, one push per round, shared hook later, because the shared hook is a refactor and bug fixes come first in Row 31.
+- 2026-12-05 00:14 Extend the existing food tab test file instead of creating a new one, per repo practice.
