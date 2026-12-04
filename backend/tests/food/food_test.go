@@ -219,6 +219,17 @@ func (f *fakeStore) CreateSaved(_ context.Context, s food.SavedFood) (food.Saved
 	return s, nil
 }
 
+func (f *fakeStore) UpdateSaved(_ context.Context, s food.SavedFood) (food.SavedFood, error) {
+	for i, old := range f.saved {
+		if old.ID == s.ID {
+			s.Barcode, s.CreatedAt = old.Barcode, old.CreatedAt
+			f.saved[i] = s
+			return s, nil
+		}
+	}
+	return food.SavedFood{}, food.ErrNotFound
+}
+
 func (f *fakeStore) GetSavedOwner(_ context.Context, id string) (string, error) {
 	for _, s := range f.saved {
 		if s.ID == id {
@@ -591,6 +602,39 @@ func TestSavedDelete(t *testing.T) {
 	}
 	if len(f.saved) != 0 {
 		t.Error("saved food not removed")
+	}
+}
+
+func TestSavedUpdate(t *testing.T) {
+	f := &fakeStore{}
+	s, _ := f.CreateSaved(context.Background(), food.SavedFood{UserID: "user_1", FoodName: "Bar", Calories: 100})
+	rr := do(t, newMux(f, nil), "PUT", "/api/food/saved/"+s.ID, "user_1", map[string]any{"food_name": "Stew", "calories": 250})
+	if rr.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rr.Code)
+	}
+	if got := f.saved[0]; got.FoodName != "Stew" || got.Calories != 250 || got.UserID != "user_1" {
+		t.Errorf("saved = %+v, want Stew at 250 kcal for user_1", got)
+	}
+}
+
+func TestSavedUpdateOtherUser403(t *testing.T) {
+	f := &fakeStore{}
+	s, _ := f.CreateSaved(context.Background(), food.SavedFood{UserID: "user_2", FoodName: "Bar"})
+	rr := do(t, newMux(f, nil), "PUT", "/api/food/saved/"+s.ID, "user_1", map[string]any{"food_name": "Stew"})
+	if rr.Code != http.StatusForbidden {
+		t.Fatalf("status = %d, want 403", rr.Code)
+	}
+	if f.saved[0].FoodName != "Bar" {
+		t.Error("another user's saved food was changed")
+	}
+}
+
+func TestSavedUpdateMissingFoodName400(t *testing.T) {
+	f := &fakeStore{}
+	s, _ := f.CreateSaved(context.Background(), food.SavedFood{UserID: "user_1", FoodName: "Bar"})
+	rr := do(t, newMux(f, nil), "PUT", "/api/food/saved/"+s.ID, "user_1", map[string]any{"food_name": " "})
+	if rr.Code != http.StatusBadRequest {
+		t.Fatalf("status = %d, want 400", rr.Code)
 	}
 }
 

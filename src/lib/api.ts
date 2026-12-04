@@ -1160,6 +1160,7 @@ export const api = {
   savedFoods: {
     list: () => req.get<SavedFood[]>('/api/food/saved'),
     create: (input: SavedFoodInput) => req.post<SavedFood>('/api/food/saved', input),
+    update: (id: string, input: SavedFoodInput) => req.put<SavedFood>(`/api/food/saved/${id}`, input),
     delete: (id: string) => req.del<{ deleted: boolean }>(`/api/food/saved/${id}`),
   },
 

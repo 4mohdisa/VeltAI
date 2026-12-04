@@ -114,6 +114,7 @@ type Store interface {
 	LoggedDays(ctx context.Context, userID string, from, to *string) ([]string, error)
 	ListSaved(ctx context.Context, userID string) ([]SavedFood, error)
 	CreateSaved(ctx context.Context, s SavedFood) (SavedFood, error)
+	UpdateSaved(ctx context.Context, s SavedFood) (SavedFood, error)
 	GetSavedOwner(ctx context.Context, id string) (string, error)
 	DeleteSaved(ctx context.Context, id string) error
 

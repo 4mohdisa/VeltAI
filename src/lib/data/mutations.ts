@@ -2,7 +2,7 @@
 // `mutate`. Each performs the optimistic local store update first (the app must
 // keep working with no backend), then fires the corresponding API call in the
 // background; failures are logged and the local state stands.
-import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type Recipe, type WeeklySchedule, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
+import { api, ApiError, type FoodLog, type FoodLogInput, type FoodLogPatch, type GymExerciseInput, type GymSessionInput, type Recipe, type SavedFoodInput, type WeeklySchedule, type ScanConfirmInput, type ScanPipelineStart } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { track } from '@/lib/analytics';
 import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
@@ -316,6 +316,8 @@ const withQueueKey = (itemId: string, op: (queueKey: string) => Promise<void>) =
 // always does: it answers with the body it was sent, even when the row was saved
 // before the edit and nothing was written.
 onEditedLanded((row, edits, path) => {
+  // A saved dish's create carries its edits in its body: it lands with them.
+  if (path === SAVED_FOODS_PATH) return;
   const held: Record<string, unknown> = row;
   const missing = Object.entries(edits).filter(
     ([field, value]) => path === SCAN_CONFIRM_PATH || (field in held && held[field] !== value),
@@ -726,8 +728,36 @@ const deleteServerSaved = async (id: string): Promise<void> => {
   }
 };
 
-// Local-only: the backend has no saved-food update endpoint (only list/create/delete).
-export const editSavedFood = (id: string, patch: Partial<SavedFood>) => food().editSavedFood(id, patch);
+const SAVED_EDIT_PATH = `${SAVED_FOODS_PATH}#edit`;
+type SavedEdit = { id: string; input: SavedFoodInput };
+onReplay(SAVED_EDIT_PATH, (m) => {
+  const { id, input } = m.body as SavedEdit;
+  return api.savedFoods.update(id, input);
+});
+
+/** Rewrite a saved dish. A dish on the server is sent as a PUT, keyed by its id so a
+ *  newer edit takes the place of one still queued; a dish whose create is still queued
+ *  takes the edit into that create. Kept on 5xx, 429, 408, timeout, lost connection
+ *  and 401, like a logged meal. The store changes once it is saved or kept; a refusal
+ *  throws and changes nothing, and so does a session that ended meanwhile. */
+export async function editSavedFood(id: string, patch: Partial<SavedFood>): Promise<void> {
+  const startedIn = queueSession();
+  const landedId = await pendingSavedCreates.get(id);
+  const rowId = landedId ?? id;
+  const current = food().savedFoods.find((f) => f.id === rowId);
+  if (!current || queueSession() !== startedIn) return;
+  const { id: _id, ...dish } = { ...current, ...patch };
+  const input = savedInputFromApp(dish);
+  if (isServerId(rowId)) {
+    await discardQueued(rowId);
+    await runOrQueue(SAVED_EDIT_PATH, { id: rowId, input } satisfies SavedEdit, undefined, rowId, () => showToast(sessionExpiredToast()));
+  } else {
+    const key = savedQueueKeys.get(id);
+    if (key) await amendQueued(key, input);
+  }
+  if (queueSession() !== startedIn) return;
+  food().editSavedFood(rowId, patch);
+}
 
 export const unsaveFood = (id: string) => {
   food().unsaveFood(id);

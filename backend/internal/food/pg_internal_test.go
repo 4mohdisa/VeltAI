@@ -160,6 +160,11 @@ func TestPGSavedFoods(t *testing.T) {
 		})
 	}
 
+	bar.FoodName, bar.Calories, bar.Barcode = "Protein Bar XL", 260, ptrTo("ignored")
+	if got, err := s.UpdateSaved(ctx, bar); err != nil || got.FoodName != "Protein Bar XL" || got.Calories != 260 || got.Barcode != nil {
+		t.Fatalf("UpdateSaved = %+v, %v, want the new name and calories, barcode unchanged", got, err)
+	}
+
 	if err := s.DeleteSaved(ctx, bar.ID); err != nil {
 		t.Fatalf("DeleteSaved: %v", err)
 	}

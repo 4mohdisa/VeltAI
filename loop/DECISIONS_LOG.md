@@ -17483,3 +17483,8 @@
 - 2026-12-05 03:43 Chose the checkpoint because runOrQueue is shared by every queued write and changed in the last round; the report also recommended it.
 - 2026-12-05 03:43 Logged the checkpoint totals to a file in /tmp and read only the tail, because the 1381 totals were cut off.
 - 2026-12-05 03:43 Kept the schedule-queue behaviour as built, since Isa's question 14 is still open and a rollback is the fallback.
+- 2026-12-05 03:44 Chose the editSavedFood bug hunt: it is a stale-data-after-write check, which counts toward the Row 31 exit, and the report flagged it as local only.
+- 2026-12-05 03:44 Rejected the report's recommended shared offline toast key: it needs es and fr changes, which Isa's English only override forbids.
+- 2026-12-05 03:44 Kept the refactor candidate off the count: refactors do not count toward Row 31.
+- 2026-12-05 03:44 Checkpoint 1382 accepted: tsc 0, Jest 566 suites / 4,907 tests / 10 snapshots, Go -race 50 packages ok, lint 0. Next checkpoint at 1390.
+- 2026-12-05 03:44 Schedule save queuing (built 1381) stays in place pending Isa's question 14.

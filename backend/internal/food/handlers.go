@@ -34,6 +34,7 @@ func Register(mux *http.ServeMux, s Store, sc *SearchClient) {
 	mux.HandleFunc("GET /api/food/barcode/{barcode}", h.barcode)
 	mux.HandleFunc("GET /api/food/saved", h.listSaved)
 	mux.HandleFunc("POST /api/food/saved", h.createSaved)
+	mux.HandleFunc("PUT /api/food/saved/{id}", h.updateSaved)
 	mux.HandleFunc("DELETE /api/food/saved/{id}", h.deleteSaved)
 	mux.HandleFunc("POST /api/food/quick-add", h.quickAdd)
 	mux.HandleFunc("GET /api/food/portion-memory", h.portionMemory)
@@ -404,24 +405,53 @@ func (h *handler) listSaved(w http.ResponseWriter, r *http.Request) {
 	httpx.JSON(w, http.StatusOK, saved)
 }
 
-func (h *handler) createSaved(w http.ResponseWriter, r *http.Request) {
+// decodeSaved reads a saved food from the body for the signed-in user. False means
+// the 400 is written.
+func decodeSaved(w http.ResponseWriter, r *http.Request) (SavedFood, bool) {
 	var s SavedFood
 	if err := httpx.Decode(r, &s); err != nil {
 		httpx.Error(w, http.StatusBadRequest, err.Error())
-		return
+		return s, false
 	}
 	if strings.TrimSpace(s.FoodName) == "" {
 		httpx.Error(w, http.StatusBadRequest, "food_name is required")
+		return s, false
+	}
+	s.UserID = auth.UserID(r.Context())
+	return s, true
+}
+
+func (h *handler) createSaved(w http.ResponseWriter, r *http.Request) {
+	s, ok := decodeSaved(w, r)
+	if !ok {
 		return
 	}
 	s.ID = ""
-	s.UserID = auth.UserID(r.Context())
 	created, err := h.store.CreateSaved(r.Context(), s)
 	if err != nil {
 		httpx.Error(w, http.StatusInternalServerError, "failed to save food")
 		return
 	}
 	httpx.JSON(w, http.StatusCreated, created)
+}
+
+// updateSaved replaces a saved dish's name, brand, serving and macros. Its barcode stays.
+func (h *handler) updateSaved(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	if !authorize(w, r, h.store.GetSavedOwner, id) {
+		return
+	}
+	s, ok := decodeSaved(w, r)
+	if !ok {
+		return
+	}
+	s.ID = id
+	updated, err := h.store.UpdateSaved(r.Context(), s)
+	if err != nil {
+		httpx.Error(w, http.StatusInternalServerError, "failed to update saved food")
+		return
+	}
+	httpx.JSON(w, http.StatusOK, updated)
 }
 
 func (h *handler) deleteSaved(w http.ResponseWriter, r *http.Request) {

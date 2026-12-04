@@ -58,6 +58,7 @@ import { overEntryLimit } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { closeOrFallback } from '@/lib/nav';
+import { queueSession } from '@/lib/offline/queue';
 
 // The search catalog carries no per-food serving suggestions, so a manual hit
 // gets the standard four.
@@ -319,18 +320,27 @@ export default function FoodDetailScreen() {
         }}
         secondary={{
           label: t('food.saveChanges'),
-          run: (draft) => {
+          run: async (draft) => {
             if (dishChangesSaved.current) return;
             dishChangesSaved.current = true;
-            editSavedFood(item.id, {
-              name: draft.name,
-              servingG: draft.quantityG,
-              calories: draft.calories,
-              protein: draft.protein,
-              carbs: draft.carbs,
-              fat: draft.fat,
-              ...(draft.fibre != null ? { fibre: draft.fibre } : {}),
-            });
+            const session = queueSession();
+            try {
+              await editSavedFood(item.id, {
+                name: draft.name,
+                servingG: draft.quantityG,
+                calories: draft.calories,
+                protein: draft.protein,
+                carbs: draft.carbs,
+                fat: draft.fat,
+                ...(draft.fibre != null ? { fibre: draft.fibre } : {}),
+              });
+            } catch {
+              if (queueSession() !== session) return;
+              dishChangesSaved.current = false;
+              showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
+              return;
+            }
+            if (queueSession() !== session) return;
             close();
           },
         }}

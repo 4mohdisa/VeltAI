@@ -238,6 +238,16 @@ func (s *PGStore) CreateSaved(ctx context.Context, f SavedFood) (SavedFood, erro
 	return scanSaved(row)
 }
 
+// UpdateSaved leaves user_id, barcode and created_at as they are.
+func (s *PGStore) UpdateSaved(ctx context.Context, f SavedFood) (SavedFood, error) {
+	row := s.q.QueryRow(ctx, `UPDATE saved_foods SET food_name = $2, brand = $3, calories = $4,
+		protein = $5, carbs = $6, fat = $7, fibre = $8, serving_size = $9, serving_unit = $10
+		WHERE id::text = $1
+		RETURNING `+savedCols,
+		f.ID, f.FoodName, f.Brand, f.Calories, f.Protein, f.Carbs, f.Fat, f.Fibre, f.ServingSize, f.ServingUnit)
+	return scanSaved(row)
+}
+
 // id::text comparison keeps malformed ids a clean not-found instead of a
 // uuid parse error (same pattern as gym/goals/ai stores).
 func (s *PGStore) GetSavedOwner(ctx context.Context, id string) (string, error) {
