@@ -26,7 +26,7 @@ export function sessionsOn(sessions: GymSession[], date: string): GymSession[] {
 
 /** What one exercise was last logged as: the API stores one row per exercise,
  *  so this is the set count and the top set's reps and weight. */
-export type LastSets = { sets: number; reps?: number; weight?: number };
+export type LastSets = { sets: number; reps?: number; weight?: number; weight_unit?: string };
 
 /**
  * The sets `name` was logged with in the newest session other than `currentId`
@@ -47,6 +47,8 @@ export function lastSetsFor(name: string, sessions: GymSession[], currentId: str
     sets: ex.sets,
     ...(ex.reps != null ? { reps: ex.reps } : {}),
     ...(ex.weight != null ? { weight: ex.weight } : {}),
+    // The weight keeps the unit it was logged in, so 135 lb is never saved as 135 kg.
+    ...(ex.weight != null && ex.weight_unit ? { weight_unit: ex.weight_unit } : {}),
   };
 }
 

@@ -108,10 +108,13 @@ function toNum(s: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
+// The values a row's sets start from: how the exercise was last logged, else the plan.
+const seedOf = (row: Row) => ({ ...row.planned, ...row.last });
+
 // Prefill the log form with one row per set, seeded with the reps and weight the
 // exercise was last logged with, else the planned ones.
 function seedSets(row: Row): SetEntry[] {
-  const p = { ...row.planned, ...row.last };
+  const p = seedOf(row);
   const count = Math.min(Math.max(p.sets ?? 3, 1), 12);
   const reps = p.reps != null ? String(p.reps) : '';
   const weight = p.weight != null ? String(p.weight) : '';
@@ -183,7 +186,7 @@ function inputFor(row: Row, st: RowState | undefined): GymExerciseInput | null {
     sets: st.sets.length > 0 ? st.sets.length : undefined,
     reps: top?.reps ?? firstReps,
     weight: top?.weight,
-    weight_unit: top !== null ? row.planned.weight_unit ?? 'kg' : undefined,
+    weight_unit: top !== null ? seedOf(row).weight_unit ?? 'kg' : undefined,
     rest_seconds: row.planned.rest_seconds,
     rpe: st.rpe != null && st.rpe >= 1 ? st.rpe : undefined, // 0 = "not set"
   };
@@ -308,10 +311,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
   const addSet = (row: Row) =>
     setStates((prev) => {
       const cur = prev[row.key] ?? initialStateFor(row, mode);
-      const last = cur.sets[cur.sets.length - 1] ?? {
-        reps: row.planned.reps != null ? String(row.planned.reps) : '',
-        weight: row.planned.weight != null ? String(row.planned.weight) : '',
-      };
+      const last = cur.sets[cur.sets.length - 1] ?? seedSets(row)[0];
       return { ...prev, [row.key]: { ...cur, sets: [...cur.sets, { ...last }], checked: true } };
     });
 

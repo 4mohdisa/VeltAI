@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1280, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1281, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps, up to 3 same-kind screens. Prompts end DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1275: tsc 0, Jest 537 suites (4,751 tests), Go -race 49 packages ok. Tests added since (1278, 1279) not yet in a full run. Next checkpoint at 1290.
+1275: tsc 0, Jest 537 suites (4,751 tests), Go -race 49 packages ok. Tests added since (1278, 1279, 1280 Go parity test) not yet in a full run. Next checkpoint at 1290.
 
 ## Row 31 exit
-Clean rounds since last bug (1273): 2 of 10 (1276, 1278). Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273.
-Gate, pin, render, closing-check, sweep, no-change, refactor, wording and checkpoint rounds do not count. Bug hunt rounds with no bug count as clean. 1279 (wording) does not count.
+Clean rounds since last bug (1273): 3 of 10 (1276, 1278, 1280). Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273.
+Gate, pin, render, closing-check, sweep, no-change, refactor, wording and checkpoint rounds do not count. Bug hunt rounds with no bug count as clean. 1279 (wording) and 1277 (gate) do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Wording rule: rows say built, never verified (Isa verifies).
@@ -18,13 +18,12 @@ Export: useExportShare() in src/lib/exportShare.ts, used by profile/index.tsx an
 
 ## Fixed
 1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274.
-Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277.
+Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280.
 
 ## Loop queue
-1280: Go DeriveGoals cross check against app deriveTargets (in progress).
-1281: read gym log and session screens for bugs.
+1281: read gym log and session screens for bugs (in progress).
 1282: property test for streak day boundaries and daylight saving.
-Then rotate: read screen code, property test, diff review of changed files, rerun verify. Checkpoint 1290.
+Then rotate: read screen code, property test, diff review of changed files, rerun verify. Checkpoint 1290 (full Jest and Go -race).
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.

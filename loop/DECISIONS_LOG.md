@@ -17027,3 +17027,7 @@
 - 2026-12-05 00:59 Excluded the Go-only 'active' activity level from the test because the app type lacks it; recorded as a gap, not a fix (product choice).
 - 2026-12-05 00:59 Did not stop on Jev's 7% stop signal: the exit rule is not met and no owner-only blocker exists.
 - 2026-12-05 00:59 Kept the Jev advisory note only in the notes, never in the prompt.
+- 2026-12-05 01:00 Chose 1281 (gym screens bug read) over the full Jest run: the full run is due at checkpoint 1290, and the queue order is kept. Jev not asked (no-ask rule).
+- 2026-12-05 01:00 1280 counted as a clean bug hunt round (Go DeriveGoals and app deriveTargets agree on 8 seeded cases). Clean count now 3 of 10.
+- 2026-12-05 01:00 Go 'active' (1.725) activity level without an app match stays in Not fixed; no change this round.
+- 2026-12-05 01:00 Full Jest run is deferred to checkpoint 1290 unless a changed test file fails.
