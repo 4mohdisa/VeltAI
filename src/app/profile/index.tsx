@@ -11,8 +11,7 @@
 // it onto the root stack unchanged. Same three parts as the scaffold: grey page,
 // blurred header strip, floating glass back button. Streak-only (no XP, no
 // ranks, no points).
-import { useRef, useState, useSyncExternalStore } from 'react';
-import { Alert, Share, View, ScrollView } from 'react-native';
+import { Alert, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -31,15 +30,14 @@ import { FloatingHeader } from '@/components/navigation/FloatingHeader';
 import { GlassBackButton } from '@/components/navigation/GlassButtons';
 import { StreakCounter } from '@/components/domain/StreakCounter';
 import { showToast } from '@/components/display/toastStore';
-import { api } from '@/lib/api';
 import { hasProEntitlement, isBillingEnabled, restorePurchases } from '@/lib/billing/purchases';
 import { useAppState } from '@/lib/auth/appState';
 import { isDevBuild } from '@/lib/env';
 import { usePushOnce } from '@/lib/nav';
-import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
+import { useExportShare } from '@/lib/exportShare';
+import { queueSession } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
-import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 // Restore Purchases (Apple requires this for any app with IAP). Result via toast.
 // Guards against a double tap: the row has no busy state, so without this a
@@ -89,36 +87,7 @@ export default function ProfileScreen() {
     error: gymError,
     refetch: refetchGym,
   } = useGym();
-  const [exporting, setExporting] = useState(false);
-  // `exporting` only updates on the next render, so a second tap in the same frame would export again.
-  // Holds the account whose export is open, so another account signed in meanwhile can export.
-  const exportOpenFor = useRef<string | null | undefined>(null);
-  const account = useSyncExternalStore(subscribe, queueAccount);
-  const [askedAs, setAskedAs] = useState(account);
-  if (askedAs !== account) {
-    setAskedAs(account);
-    setExporting(false);
-  }
-
-  // GET /api/export → the iOS share sheet (save to Files, AirDrop, mail). Free
-  // for every user: access to your own data is never plan-gated.
-  const exportData = async () => {
-    if (exportOpenFor.current === account) return;
-    exportOpenFor.current = account;
-    setExporting(true);
-    try {
-      const data = await api.profile.export();
-      // A's data never opens in a share sheet once another account (or no one) is signed in.
-      if (queueAccount() !== account) return;
-      const { action } = await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.exportTitle') });
-      if (action === Share.sharedAction) recordFeatureUse('export');
-    } catch {
-      if (queueAccount() === account) showToast({ message: t('settings.exportError'), tone: 'error' });
-    } finally {
-      if (exportOpenFor.current === account) exportOpenFor.current = null;
-      if (queueAccount() === account) setExporting(false);
-    }
-  };
+  const { exporting, exportData } = useExportShare();
 
   // SIGN_OUT → machine purges every store (unsent writes wait), ends the Clerk
   // session (signOutSeam), RevenueCat identity resets via the bridge.

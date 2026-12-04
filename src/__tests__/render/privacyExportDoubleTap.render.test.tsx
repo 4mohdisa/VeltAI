@@ -31,7 +31,13 @@ const METRICS: Metrics = {
 
 const EXPORT = { exported_for: 'user_1', food_logs: [{ food_name: 'Oats' }] };
 
-afterEach(() => jest.restoreAllMocks());
+// Export runs only for a signed in account.
+beforeEach(() => setQueueAccount('user-a'));
+
+afterEach(async () => {
+  jest.restoreAllMocks();
+  await setQueueAccount(null);
+});
 
 test('Export exports once for two taps in the same frame, and again after it answers', async () => {
   const tree = renderScreen(

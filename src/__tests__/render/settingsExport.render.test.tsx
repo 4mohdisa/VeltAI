@@ -8,6 +8,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import ProfileScreen from '@/app/profile/index';
 import { useFeatureUse } from '@/lib/feedback/featureUse';
 import en from '@/lib/i18n/locales/en.json';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockExport = jest.fn();
@@ -46,13 +47,18 @@ const EXPORT = { exported_for: 'user_1', food_logs: [{ food_name: 'Oats' }] };
 
 let shareSpy: jest.SpyInstance;
 
-beforeEach(() => {
+// Export runs only for a signed in account.
+beforeEach(async () => {
+  await setQueueAccount('user-a');
   useFeatureUse.getState().reset();
   mockExport.mockReset().mockResolvedValue(EXPORT);
   shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
 });
 
-afterEach(() => shareSpy.mockRestore());
+afterEach(async () => {
+  shareSpy.mockRestore();
+  await setQueueAccount(null);
+});
 
 async function render() {
   const tree = renderScreen(

@@ -6,6 +6,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
 import en from '@/lib/i18n/locales/en.json';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockExport = jest.fn();
@@ -35,7 +36,13 @@ const METRICS: Metrics = {
 
 const EXPORT = { exported_for: 'user_1', food_logs: [{ food_name: 'Oats' }] };
 
-afterEach(() => jest.restoreAllMocks());
+// Export runs only for a signed in account.
+beforeEach(() => setQueueAccount('user-a'));
+
+afterEach(async () => {
+  jest.restoreAllMocks();
+  await setQueueAccount(null);
+});
 
 test('"Export my data" exports once for two taps in the same frame, and again after it answers', async () => {
   const tree = renderScreen(

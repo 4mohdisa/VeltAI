@@ -16956,3 +16956,12 @@
 - 2026-12-05 00:42 Kept the 1267 checkpoint over the 1268 export dedupe, as recorded in the notes, because the 1266 restore edit needs a full run first.
 - 2026-12-05 00:42 Failing tests in a checkpoint are recorded for the next round, not fixed in the same round, to keep the checkpoint free of file changes.
 - 2026-12-05 00:42 Did not reopen Blocked on Isa items; the es and fr files stay untouched.
+- 2026-12-05 00:43 Chose the export dedupe (1268) because it is the next queued task and removes duplicated logic before the signed-out fix.
+- 2026-12-05 00:43 Chose settings.exportTitle as the single share subject, since profile/index.tsx is the main export entry point. Recorded in the prompt so Claude Code notes it in DONE.
+- 2026-12-05 00:43 Folded the 1263 restore toast account check into this round, because the notes list it as a bug to verify in 1268.
+- 2026-12-05 00:43 Checkpoint 1267 is green (tsc 0, Jest 536 suites, 4,746 tests, 10 snapshots), so the next full run is at 1272 as planned.
+- 2026-12-05 00:43 Rewrote the rejected prompt to 5 steps and one component (the shared export helper), per the loop note.
+- 2026-12-05 00:43 Export share subject is settings.exportTitle, as decided in round 1268.
+- 2026-12-05 00:43 Signed out export is fixed inside the helper (session check before request), so it is one change.
+- 2026-12-05 00:43 Restore toast check deferred to the next round to keep this prompt to one component.
+- 2026-12-05 00:43 Checkpoint with Go -race stays at 1272 per the queue.

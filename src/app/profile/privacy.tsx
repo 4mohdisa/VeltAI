@@ -1,8 +1,7 @@
 // E9 · Privacy
 // Privacy policy + terms (the in-app documents — no account or network
 // needed); product analytics opt-out; data export via the share sheet.
-import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
-import { Share } from 'react-native';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -12,10 +11,10 @@ import { showToast } from '@/components/display/toastStore';
 import { api } from '@/lib/api';
 import { hasAiConsent, revokeAiConsent, WithdrawalNotSavedError } from '@/lib/ai/consent';
 import { formatLongDate } from '@/lib/formatting';
+import { useExportShare } from '@/lib/exportShare';
 import { navigate } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
-import { recordFeatureUse } from '@/lib/feedback/featureUse';
 
 /** When the server recorded AI consent, or null if it has none or can't be read. */
 async function readConsentedAt(): Promise<string | null> {
@@ -33,10 +32,7 @@ export default function PrivacyScreen() {
   const { t } = useTranslation();
   const analyticsEnabled = useSettingsStore((s) => s.analyticsEnabled);
   const setAnalyticsEnabled = useSettingsStore((s) => s.setAnalyticsEnabled);
-  const [exporting, setExporting] = useState(false);
-  // `exporting` only updates on the next render, so a second tap in the same frame would export again.
-  // Holds the account whose export is open, so another account signed in meanwhile can export.
-  const exportOpenFor = useRef<string | null | undefined>(null);
+  const { exporting, exportData } = useExportShare();
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
@@ -49,7 +45,6 @@ export default function PrivacyScreen() {
     setAiConsent(null);
     setConsentedAt(null);
     setRevoking(false);
-    setExporting(false);
     setIsSignedOut(account === undefined);
   }
 
@@ -96,27 +91,6 @@ export default function PrivacyScreen() {
     }
   };
 
-  // GET /api/export → hand the JSON to the iOS share sheet (save to Files,
-  // AirDrop, mail — the user chooses).
-  // ponytail: shares the JSON as text — fine for personal data volumes; write
-  // to a temp file via expo-file-system if exports ever get huge.
-  const exportData = async () => {
-    if (exportOpenFor.current === account) return;
-    exportOpenFor.current = account;
-    setExporting(true);
-    try {
-      const data = await api.profile.export();
-      // A's data never opens in a share sheet once another account (or no one) is signed in.
-      if (queueAccount() !== account) return;
-      const { action } = await Share.share({ message: JSON.stringify(data, null, 2) }, { subject: t('settings.privacyDetails.exportSubject') });
-      if (action === Share.sharedAction) recordFeatureUse('export');
-    } catch {
-      if (queueAccount() === account) showToast({ message: t('settings.exportError'), tone: 'error' });
-    } finally {
-      if (exportOpenFor.current === account) exportOpenFor.current = null;
-      if (queueAccount() === account) setExporting(false);
-    }
-  };
 
   return (
     <Screen variant="floating" eyebrow={t('settings.privacyEyebrow')} title={t('settings.privacy')} showBack contentStyle={{ gap: 22 }}>
