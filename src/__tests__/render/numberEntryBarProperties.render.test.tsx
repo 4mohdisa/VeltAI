@@ -1,8 +1,8 @@
 // PHASE4_ROWS.md row 31, hunt round 880: property tests on what NumberEntryBar
 // (src/components/common/NumberEntryBar.tsx) keeps from any typed or pasted text.
 // 600 seeded strings of digits, comma, point, minus, space and letters, through
-// the rendered bar. The thousands separator (1,234 read as 1.234) is a known
-// issue and is not asserted here. Round 897: text with a minus, or longer than
+// the rendered bar. Round 1315: a pasted thousands comma (1,234) is kept as
+// 1234, not read as 1.234. Round 897: text with a minus, or longer than
 // the cap once kept, is refused whole, and a lone point cannot be done. Pure
 // render, no network.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
@@ -164,5 +164,20 @@ describe('round 1287: the Done pill speaks the app language', () => {
     const { tree } = renderBar('decimal');
     expect(allText(tree)).toContain(done);
     expect(allText(tree)).not.toContain('Done');
+  });
+});
+
+describe('round 1315: a pasted thousands comma in decimal mode', () => {
+  test.each([
+    ['1,234', '1234', 1234],
+    ['1,234.5', '1234.5', 1234.5],
+    ['12,5', '12.5', 12.5],
+    ['1.5', '1.5', 1.5],
+    ['0,500', '0.500', 0.5],
+    ['', '', 0],
+  ])('%p is kept as %p', (typed, shown, value) => {
+    const { onChange, type } = renderBar('decimal');
+    type(typed);
+    expect(onChange).toHaveBeenCalledWith(shown, value);
   });
 });

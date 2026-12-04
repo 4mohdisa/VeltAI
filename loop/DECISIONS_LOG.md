@@ -17173,3 +17173,6 @@
 - 2026-12-05 01:52 Lint fixes limited to 8 findings or fewer and no design decisions, so the round stays small; larger groups go to LAUNCH_ERRORS.md.
 - 2026-12-05 01:52 Refactors (busy and stale guard, 0.453592 literals) stay queued and do not count toward the Row 31 exit.
 - 2026-12-05 01:52 Jev risk signal (0.9, low confidence) read as advisory; the loop continues because no owner step blocks this task and the exit rule is not met.
+- 2026-12-05 01:53 1314: lint is clean (expo lint, max-warnings 0, no findings), so nothing went to LAUNCH_ERRORS.md. Lint stage closed.
+- 2026-12-05 01:53 1315: a comma followed by exactly three digits with no dot is a thousands separator in decimal mode, matching whole-number mode. Otherwise a comma is a decimal point. Chosen because it is a small, testable parser fix on a known bug.
+- 2026-12-05 01:53 1315 counts as a bug round only if the new tests fail before the fix.
