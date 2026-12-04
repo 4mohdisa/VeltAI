@@ -16910,3 +16910,10 @@
 - 2026-12-05 00:30 Chose the Food tab push guard migration because it is the last copy of the guard and the queue order says 1257 next. Jev ranked the same top task and agrees with the run action (95%).
 - 2026-12-05 00:30 Kept the checkpoint at 1262 so the full suite runs after the push guard migration is done.
 - 2026-12-05 00:30 Parked the stale comment cleanup in gymStreakStripFootnote.render.test.tsx as a closing check, not its own round.
+- 2026-12-05 00:31 Ran the checkpoint now, not at 1262, because the report flagged six refactor rounds (1252 to 1257) that need a full gate before more guard work.
+- 2026-12-05 00:31 Checkpoint is a gate round, so it does not count toward the Row 31 exit rule.
+- 2026-12-05 00:31 Stale comment in gymStreakStripFootnote.render.test.tsx parked again to keep this round to gates only.
+- 2026-12-05 00:31 Next checkpoint moved to round 1266 (every 8 rounds from here).
+- 2026-12-05 00:32 Rewrote the rejected prompt to 5 numbered steps (the loop limit is 5) and kept every required point: branch rule, no git, no prettier --write, no jest -u, Node path, Go database URL, report ending.
+- 2026-12-05 00:32 Chose the checkpoint over the stale comment fix because the notes say the checkpoint is due now and covers the push guard rounds.
+- 2026-12-05 00:32 Kept the stale comment parked this round so the checkpoint only runs checks.
