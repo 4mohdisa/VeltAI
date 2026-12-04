@@ -15,7 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Alert, RefreshControl, SectionList, View, type TextInput } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -75,6 +75,7 @@ import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { DietaryRequirement, ScanFeedbackRating, ScanItemStatus } from '@/lib/types';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
+import { usePushOnce } from '@/lib/nav';
 
 const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
@@ -326,19 +327,7 @@ export default function FoodLogScreen() {
 
   // One push per visit, whichever add, calendar or Nutrition control is tapped: a quick
   // second tap would open the screen twice. Coming back to the Food tab arms it again.
-  const opening = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      opening.current = false;
-    }, []),
-  );
-  // prepare runs only for the push that goes ahead, so a blocked second tap changes nothing.
-  const pushOnce = (href: Href, prepare?: () => void) => {
-    if (opening.current) return;
-    opening.current = true;
-    prepare?.();
-    router.push(href);
-  };
+  const { pushOnce } = usePushOnce();
   const openAdd = (mealSlot?: MealSlot) =>
     pushOnce(mealSlot ? { pathname: '/food/add', params: { slot: mealSlot } } : '/food/add');
   const openCalendar = () => pushOnce('/food/calendar');

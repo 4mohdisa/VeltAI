@@ -16907,3 +16907,6 @@
 - 2026-12-05 00:29 Kept the queue order: plan.tsx is the next push guard, then food.tsx, then the 1262 checkpoint. Reason: the queue is already agreed and the change is small.
 - 2026-12-05 00:29 Scoped the round to one component, as the loop limit requires. Reason: one component per prompt.
 - 2026-12-05 00:29 Refactor rounds do not count toward the Row 31 exit, so the clean round count stays at 0 of 10. Reason: the exit rule excludes refactor rounds.
+- 2026-12-05 00:30 Chose the Food tab push guard migration because it is the last copy of the guard and the queue order says 1257 next. Jev ranked the same top task and agrees with the run action (95%).
+- 2026-12-05 00:30 Kept the checkpoint at 1262 so the full suite runs after the push guard migration is done.
+- 2026-12-05 00:30 Parked the stale comment cleanup in gymStreakStripFootnote.render.test.tsx as a closing check, not its own round.
