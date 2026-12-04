@@ -471,7 +471,9 @@ function GymSession({ session }: { session: number }): JSX.Element {
   // is what was finished.
   const finishWorkout = useCallback(
     async (successMessage: string) => {
-      if (checkingRef.current) return;
+      // A save already under way: a second tap in the same frame would read today as
+      // logged by it and ask to save again.
+      if (checkingRef.current || leavingRef.current) return;
       if (!dirty) {
         showToast({ message: t('gymSession.nothingTicked'), tone: 'warn' });
         return;

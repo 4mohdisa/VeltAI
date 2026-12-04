@@ -16992,3 +16992,7 @@
 - 2026-12-05 00:49 Jev suggested ask (68%). Rejected again: Isa's rule is never ask, park and carry on.
 - 2026-12-05 00:49 The restore toast account check (round 1263) is treated as done, per the last report's NEXT, so it is not handed out again.
 - 2026-12-05 00:49 Profile settings row push guards are treated as done (usePushOnce already used there), so the handover's NEXT item is closed.
+- 2026-12-05 00:51 Stale save part of 1273: covered by the per-session remount and gymLogSessionAccountSwitch.render.test.tsx, so no extra queueSession check. No reply to Isa needed (no ask rule).
+- 2026-12-05 00:51 Next round checks the gym session Finish handler, since it has the same same-frame submit pattern as log-session.tsx.
+- 2026-12-05 00:51 exportSubject removal and the save-before-confirm food report stay parked; both need Isa's input.
+- 2026-12-05 00:51 Row 31 bug count reset clock unchanged: 1273 was a bug, so clean rounds stay at 0 of 10.

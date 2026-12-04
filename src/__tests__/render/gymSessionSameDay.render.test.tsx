@@ -248,6 +248,16 @@ test('opened from the log sheet, which has read today: an added exercise can sti
   expect(canFinish(tree)).toBe(true);
 });
 
+test('loaded: two taps in the same frame save one session', async () => {
+  mockParams.mode = 'picker';
+  const tree = await renderSession();
+  pickExtra(tree);
+  await finishTwiceInOneTap(tree);
+  expect(statusReads()).toBe(0);
+  expect(creates()).toBe(1);
+  expect(sheetShown(tree)).toBe(false);
+});
+
 test('workout_logged is tracked once per save, with no properties, and not while the sheet is asking', async () => {
   const trackSpy = jest.spyOn(analytics, 'track');
   const logged = () => trackSpy.mock.calls.filter(([name]) => name === 'workout_logged');
