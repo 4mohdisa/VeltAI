@@ -16933,3 +16933,12 @@
 - 2026-12-05 00:37 1263: restore toast account check chosen as a bug fix from the Not fixed list. It is a real bug, so it counts toward the soak exit rule. Jev ranks the same pick at 70%.
 - 2026-12-05 00:37 1263: export dedupe deferred. It is a refactor and does not count toward the exit rule.
 - 2026-12-05 00:37 1263: no closing checks in this round, per the speed override on closing checks.
+- 2026-12-05 00:38 1264: chose the session-keyed restore guard because it is a real bug the 1263 report named, and it sits in Row 31 scope.
+- 2026-12-05 00:38 1264: did not choose the Thinking of leaving guard now, because it is a one-line push guard with lower impact; queued for next bug hunt.
+- 2026-12-05 00:38 1264: export dedupe stays parked, because it is a refactor and does not count toward the exit rule.
+- 2026-12-05 00:38 1264: no new prompt about restore, since the 1263 fix is already verified and only the guard scope changes.
+- 2026-12-05 00:39 Chose the Thinking of leaving push guard: it is the only known unguarded push left in the push guard list, and it is a small, testable bug fix.
+- 2026-12-05 00:39 Prompt cut to 5 numbered steps to match the loop's limit, which rejected the last 8-step prompt.
+- 2026-12-05 00:39 Counted this round as a bug fix, so the Row 31 clean count stays at 0 of 10.
+- 2026-12-05 00:39 Export dedupe and the signed-out 401 are refactor or harmless items, so they wait until after the 1266 checkpoint.
+- 2026-12-05 00:39 Notes trimmed under 600 words by merging repeated lists. No item was dropped.

@@ -1,12 +1,11 @@
 // Rows 8 and 9, Settings side: the Subscription and "Thinking of leaving" rows on
 // the main Settings list (src/app/profile/index.tsx). Typed routes lack
-// /profile/leaving, so that row opens it through navigate().
+// /profile/leaving, so that row casts its href.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
 import en from '@/lib/i18n/locales/en.json';
-import { navigate } from '@/lib/nav';
 import { act, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/api', () => ({
@@ -21,8 +20,6 @@ jest.mock('@/lib/data', () => ({
     refetch: jest.fn(),
   }),
 }));
-
-jest.mock('@/lib/nav', () => ({ ...jest.requireActual('@/lib/nav'), navigate: jest.fn() }));
 
 jest.mock('@/components/domain/StreakCounter', () => ({ StreakCounter: () => null }));
 
@@ -53,22 +50,27 @@ async function render() {
   return tree;
 }
 
-async function pressRow(label: string) {
+async function pressRow(label: string, presses = 1) {
   const tree = await render();
   const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === label)[0];
   expect(row).toBeDefined();
   await act(async () => {
-    row.props.onPress();
+    for (let i = 0; i < presses; i++) row.props.onPress();
   });
 }
 
 test('pressing Thinking of leaving opens /profile/leaving', async () => {
   await pressRow(en.subscription.leaving.settingsRow);
-  expect(navigate).toHaveBeenCalledTimes(1);
-  expect(navigate).toHaveBeenCalledWith('/profile/leaving');
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/profile/leaving');
 });
 
 test('pressing Subscription opens /profile/subscription', async () => {
   await pressRow(en.settings.subscription);
   expect(router.push).toHaveBeenCalledWith('/profile/subscription');
+});
+
+test('a double tap on Thinking of leaving opens /profile/leaving once', async () => {
+  await pressRow(en.subscription.leaving.settingsRow, 2);
+  expect(router.push).toHaveBeenCalledTimes(1);
 });
