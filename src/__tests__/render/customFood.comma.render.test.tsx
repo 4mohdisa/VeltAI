@@ -7,15 +7,6 @@ import { useFoodStore } from '@/lib/data/foodStore';
 import en from '@/lib/i18n/locales/en.json';
 import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
-const mockCreateSaved = jest.fn();
-jest.mock('@/lib/api', () => ({
-  ...jest.requireActual('@/lib/api'),
-  api: {
-    ...jest.requireActual('@/lib/api').api,
-    savedFoods: { create: (...args: unknown[]) => mockCreateSaved(...args) },
-  },
-}));
-
 const mockRunOrQueue = jest.fn();
 jest.mock('@/lib/offline/queue', () => ({
   ...jest.requireActual('@/lib/offline/queue'),
@@ -52,7 +43,6 @@ function typeCalories(calories: string) {
 
 beforeEach(() => {
   useFoodStore.getState().reset();
-  mockCreateSaved.mockReset().mockReturnValue(new Promise(() => {}));
   mockRunOrQueue.mockReset().mockReturnValue(new Promise(() => {}));
   mockShowToast.mockClear();
 });
@@ -61,8 +51,10 @@ test('"250,5" enables Save, and the saved food and its log carry 250.5', () => {
   const form = typeCalories('250,5');
   expect([form.error(), form.disabled()]).toEqual([undefined, false]);
   form.press();
-  expect(mockCreateSaved).toHaveBeenCalledWith(expect.objectContaining({ food_name: 'Feast', calories: 250.5 }));
-  expect(mockRunOrQueue.mock.calls[0][1]).toEqual(expect.objectContaining({ calories: 250.5 }));
+  expect(mockRunOrQueue.mock.calls.map((c) => c.slice(0, 2))).toEqual([
+    ['/api/food/saved', expect.objectContaining({ food_name: 'Feast', calories: 250.5 })],
+    ['/api/food/logs', expect.objectContaining({ calories: 250.5 })],
+  ]);
 });
 
 test('"abc" still shows the calorie error and keeps Save disabled', () => {
@@ -73,6 +65,6 @@ test('"abc" still shows the calorie error and keeps Save disabled', () => {
 test('a comma value over the bound is still refused as too large', () => {
   const form = typeCalories('20001,5');
   form.press();
-  expect([mockCreateSaved.mock.calls, mockRunOrQueue.mock.calls]).toEqual([[], []]);
+  expect(mockRunOrQueue).not.toHaveBeenCalled();
   expect(mockShowToast).toHaveBeenCalledWith({ message: en.labelScan.amountTooLarge, tone: 'error' });
 });

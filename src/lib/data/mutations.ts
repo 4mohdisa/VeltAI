@@ -683,16 +683,47 @@ export const deleteFoodItem = (id: string) => {
 };
 
 // --- Saved foods ---
+// Kept for the connection to come back, as a logged meal is: a create is queued under
+// its key, and a delete is queued once the row has a server id.
+const SAVED_FOODS_PATH = '/api/food/saved';
+const SAVED_DELETE_PATH = `${SAVED_FOODS_PATH}#delete`;
+/** The create's queue key of each dish saved on this device, by local id. */
+const savedQueueKeys = new Map<string, string>();
+
 export const saveFood = (f: Omit<SavedFood, 'id'>) => {
   const id = food().saveFood(f);
+  const key = newQueueKey();
+  savedQueueKeys.set(id, key);
+  const swap = (row: { id: string }) => swapSavedId(id, row.id);
   trackCreate(
     pendingSavedCreates,
     id,
-    api.savedFoods.create(savedInputFromApp(f)).then((row) => {
-      swapSavedId(id, row.id);
+    runOrQueue(SAVED_FOODS_PATH, savedInputFromApp(f), swap, key).then((row) => {
+      if (!row) return null;
+      swap(row);
       return row.id;
     }),
   );
+};
+
+const sendSavedDelete = async (id: string): Promise<void> => {
+  try {
+    await api.savedFoods.delete(id);
+  } catch (e) {
+    if (!(e instanceof ApiError && e.status === 404)) throw e;
+  }
+};
+
+onReplay(SAVED_DELETE_PATH, (m) => sendSavedDelete((m.body as { id: string }).id), { independent: true });
+
+const deleteServerSaved = async (id: string): Promise<void> => {
+  const by = beginWrite();
+  try {
+    await sendSavedDelete(id);
+  } catch (e) {
+    if (!isRetryable(e)) throw e;
+    await keepWrite(by, SAVED_DELETE_PATH, { id });
+  }
 };
 
 // Local-only: the backend has no saved-food update endpoint (only list/create/delete).
@@ -700,7 +731,10 @@ export const editSavedFood = (id: string, patch: Partial<SavedFood>) => food().e
 
 export const unsaveFood = (id: string) => {
   food().unsaveFood(id);
-  withServerId(pendingSavedCreates, id, (serverId) => api.savedFoods.delete(serverId));
+  // Still queued: take the create back once its first try is decided.
+  const key = savedQueueKeys.get(id);
+  if (key) sync((pendingSavedCreates.get(id) ?? Promise.resolve()).then(() => discardQueued(key)));
+  withServerId(pendingSavedCreates, id, deleteServerSaved);
 };
 
 // --- Gym ---

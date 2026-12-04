@@ -17394,3 +17394,8 @@
 - 2026-12-05 03:12 Kept the 1366 freeze Done fix as the next task (Jev 96%, smallest user-visible problem).
 - 2026-12-05 03:12 Test first, proven to fail before the fix, so the fix is shown to matter.
 - 2026-12-05 03:12 No checkpoint this round; next checkpoint stays at 1380.
+- 2026-12-05 03:14 1366 counted as a bug (freeze Done enabled on a trained day or broken streak). Clean-round counter reset to 0 of 10.
+- 2026-12-05 03:14 1366 changed input, not assertion, in freeze.render 'Done is enabled' (last workout set to yesterday). Accepted: the old input was one the server refuses, so the test now matches real use.
+- 2026-12-05 03:14 Chose the saved food offline-queue bug over the offsetDays refactor, because Row 31 counts bug-finding rounds and the refactor does not count.
+- 2026-12-05 03:14 Freeze sheet explanation text for disabled Done stays with Isa (needs a new en string, a design decision).
+- 2026-12-05 03:14 Checkpoint still due at 1380.

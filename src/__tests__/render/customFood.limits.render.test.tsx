@@ -1,20 +1,11 @@
 // Custom food (src/app/food/custom-food.tsx), opened from a meal so Save also logs
 // 100 g: values over the server's per-entry bound send no request, write nothing to
 // the queue and say why; values exactly at the bound save and log as before. The
-// real saveFood and logMeal run; only the saved-food POST and the queue are mocked.
+// real saveFood and logMeal run; only the queue is mocked.
 import CustomFoodScreen from '@/app/food/custom-food';
 import { useFoodStore } from '@/lib/data/foodStore';
 import en from '@/lib/i18n/locales/en.json';
 import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
-
-const mockCreateSaved = jest.fn();
-jest.mock('@/lib/api', () => ({
-  ...jest.requireActual('@/lib/api'),
-  api: {
-    ...jest.requireActual('@/lib/api').api,
-    savedFoods: { create: (...args: unknown[]) => mockCreateSaved(...args) },
-  },
-}));
 
 const mockRunOrQueue = jest.fn();
 jest.mock('@/lib/offline/queue', () => ({
@@ -47,7 +38,6 @@ function saveWithCalories(calories: string) {
 
 beforeEach(() => {
   useFoodStore.getState().reset();
-  mockCreateSaved.mockReset().mockReturnValue(new Promise(() => {}));
   mockRunOrQueue.mockReset().mockReturnValue(new Promise(() => {}));
   mockShowToast.mockClear();
 });
@@ -55,16 +45,15 @@ beforeEach(() => {
 test('over the bound: no request, nothing queued, and the reason is shown', () => {
   const saved = useFoodStore.getState().savedFoods;
   saveWithCalories('20001');
-  expect([mockCreateSaved.mock.calls, mockRunOrQueue.mock.calls]).toEqual([[], []]);
+  expect(mockRunOrQueue).not.toHaveBeenCalled();
   expect(useFoodStore.getState().savedFoods).toBe(saved);
   expect(mockShowToast).toHaveBeenCalledWith({ message: en.labelScan.amountTooLarge, tone: 'error' });
 });
 
 test('exactly at the bound: the food is saved and 100 g of it is logged as before', () => {
   saveWithCalories('20000');
-  expect(mockCreateSaved).toHaveBeenCalledWith(expect.objectContaining({ food_name: 'Feast', calories: 20000 }));
-  expect(mockRunOrQueue.mock.calls[0].slice(0, 2)).toEqual([
-    '/api/food/logs',
-    expect.objectContaining({ food_name: 'Feast', calories: 20000, quantity: 100 }),
+  expect(mockRunOrQueue.mock.calls.map((c) => c.slice(0, 2))).toEqual([
+    ['/api/food/saved', expect.objectContaining({ food_name: 'Feast', calories: 20000 })],
+    ['/api/food/logs', expect.objectContaining({ food_name: 'Feast', calories: 20000, quantity: 100 })],
   ]);
 });

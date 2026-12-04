@@ -1,8 +1,8 @@
 // PHASE4_ROWS.md row 31, hunt round 1050: the logged-food sheet (src/app/food/detail.tsx)
 // stays open after "Save to my dishes", so that pill saves its food as one dish: two taps
 // in the same frame, or another tap once the save has gone through, add nothing more.
-// The real saveFood runs; only the server create is held, mocked the way
-// customFood.limits.render.test.tsx mocks it.
+// The real saveFood runs; only the server create is held. It goes through the offline
+// queue (round 1367), so the queue's POST is what is mocked.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodDetailScreen from '@/app/food/detail';
@@ -14,10 +14,7 @@ import { act, buttonWithTitle, renderScreen } from './helpers';
 const mockCreateSaved = jest.fn();
 jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
-  api: {
-    ...jest.requireActual('@/lib/api').api,
-    savedFoods: { create: (...args: unknown[]) => mockCreateSaved(...args) },
-  },
+  replayQueuedPost: (_path: string, body: unknown) => mockCreateSaved(body),
 }));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
