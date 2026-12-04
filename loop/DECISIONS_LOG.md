@@ -17510,3 +17510,7 @@
 - 2026-12-05 03:54 Kept the saved-food bounds task as the Now item; checkpoint 1390 stays next.
 - 2026-12-05 03:54 Row 31 bug count unchanged until this round's result is known; this round is not counted yet.
 - 2026-12-05 03:54 Trimmed NOTES to under 600 words; moved refactor items into one line.
+- 2026-12-05 03:56 Round 1389 is the log-session.tsx fallback fix from the queue; the checkpoint stays at 1390 as already planned.
+- 2026-12-05 03:56 A new en-only key is allowed when no existing key fits; es and fr stay untouched and fall back to English.
+- 2026-12-05 03:56 Kept the prompt to one screen and 5 numbered steps, per the loop rule.
+- 2026-12-05 03:56 Go saved-food bounds stay on the list for a later round; the Go side is a server check, not a screen change.

@@ -70,9 +70,10 @@ const volumeOf = (te: TemplateExercise) =>
   (te.planned_reps ?? 0) *
   displayToKg(te.planned_weight ?? 0, te.planned_weight_unit === 'lb' ? 'lb' : 'kg');
 
-/** The plan, verbatim — what "It went as planned" commits; cardio minutes go in notes, as /gym/session's do. */
-const inputFor = (te: TemplateExercise): GymExerciseInput => ({
-  name: te.exercise?.name ?? 'Exercise',
+/** The plan, verbatim — what "It went as planned" commits; cardio minutes go in notes, as /gym/session's do.
+ *  `fallbackName` names an exercise that has none, in the app language. */
+const inputFor = (te: TemplateExercise, fallbackName: string): GymExerciseInput => ({
+  name: te.exercise?.name ?? fallbackName,
   sets: te.planned_sets ?? undefined,
   reps: te.planned_reps ?? undefined,
   weight: te.planned_weight ?? undefined,
@@ -155,7 +156,7 @@ function LogSession() {
     setSavedHere(true);
     logGymSession(
       { durationMin: derivedMinutes > 0 ? derivedMinutes : undefined },
-      { name: planName, exercises: ticked.map(inputFor), completionRate: ticked.length / planned.length },
+      { name: planName, exercises: ticked.map((te) => inputFor(te, t('gymSession.exerciseFallback'))), completionRate: ticked.length / planned.length },
     );
     setCelebrating(true);
   };

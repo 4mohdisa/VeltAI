@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1388, Row 31 bug hunt)
+# Lume Loop Notes: Phase 4 (round 1389, Row 31 bug hunt)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. One screen per prompt, max 5 numbered steps. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
@@ -20,13 +20,14 @@ The PUT saved-food route exists only on the local backend; it must be deployed b
 Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze takes no day, always today, waits for server (mutations.ts). Freezes never queued. Freeze refund on same-day training in gymStore.ts. Close fallback: closeOrFallback(nav, fallbackPath) in src/lib/nav.ts.
 402 paywall: onePaywallAtATime (src/lib/billing/upgradePrompt.ts). Restore: oneRestoreAtATime (src/lib/billing/restoreGuard.ts). Push guard: usePushOnce (src/lib/nav.ts).
 Food writes: logMeal (queued), saveFoodLog (waits for server), saveFood, unsaveFood, editSavedFood (queued via runOrQueue). A queued edit folds into a queued create for the same dish. unsaveFood restores the dish on a refused delete.
+Saved-food bounds: ENTRY_LIMITS in src/lib/food/entryLimits.ts via overEntryLimit (custom-food.tsx, detail.tsx). Go saved-food create and update lack MaxItemCalories and MaxItemMacroG.
 Schedule saves: queued offline (1381). Refused choices roll back only if still the latest choice for that day (1386). Refused saves (4xx) roll back. runOrQueue uses a path's registered sender on first try.
 Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
 
 ## Loop queue
-Now: round 1388, saved-food create and edit calorie and macro bounds (custom-food.tsx), matching food log bounds.
-Next: checkpoint 1390 (full tsc, Jest, Go -race, lint). Then log-session.tsx line 74 'Exercise' fallback.
+Now: round 1389, log-session.tsx line 74 'Exercise' fallback (en key only if none exists).
+Next: checkpoint 1390 (full tsc, Jest, Go -race, lint). Then Go saved-food MaxItemCalories and MaxItemMacroG bounds.
 Refactor (not counted): goBackOrHome in GlassButtons.tsx repeats closeOrFallback; log-session.tsx and muscles.tsx inline copies; five freeze duplicates; sendSavedDelete and sendDelete near copies; freezeDate and frozenDates both store the freeze day.
 
 ## NEXT (Isa)
@@ -52,7 +53,7 @@ Refactor (not counted): goBackOrHome in GlassButtons.tsx repeats closeOrFallback
 gymSession.unitKg always says kg (needs en-only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure. Delete workout control. Offline freeze behaviour. es and fr gym.freeze.failed. Lb label for gym value box. Whether launch needs a way to delete a workout. Saved-food Idempotency-Key migration. Quick add stay-open after log with nothing behind. New recipe destination. Hosted unit migrations.
 
 ## Not fixed (spotted)
-Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. Log-session.tsx line 74 stores English fallback 'Exercise'. createTemplate has no idempotency key. Offline toast on schedule uses labelScan.savedOffline (shared key rejected: needs es/fr). Editing a saved dish is local only if the PUT fails (queued on transient failure). sendSavedDelete and sendDelete are near copies. Saved-food create and edit lack the calorie and macro bounds that food logs have (being fixed in 1388). 65 old .bak files in /tmp (not ours, leave alone).
+Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. Log-session.tsx line 74 stores English fallback 'Exercise' (being fixed in 1389). createTemplate has no idempotency key. Offline toast on schedule uses labelScan.savedOffline (shared key rejected: needs es/fr). Editing a saved dish is local only if the PUT fails (queued on transient failure). sendSavedDelete and sendDelete are near copies. Saved-food create and update lack calorie and macro bounds in Go (app checks them). 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
