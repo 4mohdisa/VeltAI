@@ -18,10 +18,16 @@ jest.mock('@/components/display', () => ({
   SkeletonCard: () => null,
 }));
 
+// Every focus callback the screen and its lists registered, so a test can play the screen
+// regaining focus.
+const mockFocusCallbacks = new Set<() => void>();
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
   useLocalSearchParams: () => ({}),
-  useFocusEffect: (cb: () => void) => jest.requireActual('react').useEffect(cb, [cb]),
+  useFocusEffect: (cb: () => void) => {
+    mockFocusCallbacks.add(cb);
+    jest.requireActual('react').useEffect(cb, [cb]);
+  },
   usePathname: () => '/food/meals',
   Href: {},
 }));
@@ -83,4 +89,19 @@ test('a double tap on + opens the new recipe screen once', async () => {
   });
   expect(router.push).toHaveBeenCalledTimes(1);
   expect(router.push).toHaveBeenCalledWith('/food/new-recipe');
+});
+
+test('after My Meals regains focus, + opens the new recipe screen again', async () => {
+  const tree = await renderMeals();
+  jest.mocked(router.push).mockClear();
+  const [plus] = findAll(tree, (p) => p.accessibilityLabel === 'New recipe' && typeof p.onPress === 'function');
+  const press = plus.props.onPress as () => void;
+  act(() => {
+    press();
+    press();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  act(() => mockFocusCallbacks.forEach((cb) => cb()));
+  act(() => press());
+  expect(router.push).toHaveBeenCalledTimes(2);
 });

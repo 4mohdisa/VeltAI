@@ -16891,3 +16891,7 @@
 - 2026-12-05 00:23 1252: Kept scope to LumeTabBar only, because one component per prompt and max 5 steps apply. Other push guards wait for later rounds.
 - 2026-12-05 00:23 1252: Refactor round does not count toward the Row 31 exit, as recorded in the notes.
 - 2026-12-05 00:23 1252: Chose the shared push guard over the Food tab pushes because it removes the duplicate the last report flagged, and it is a small test-backed change.
+- 2026-12-05 00:25 Chose food/meals.tsx as the next push guard move, as queued in the loop queue; it is the smallest remaining screen and follows the approved one-component-per-round rule.
+- 2026-12-05 00:25 Accepted the usePushOnce placement in src/lib/nav.ts (no hooks folder exists) and the pushOnce plus rearm API, since the tab bar already uses it and it works.
+- 2026-12-05 00:25 Jev ranked the same candidate first with 97% confidence; no reason to deviate.
+- 2026-12-05 00:25 This is a refactor round, so it does not count toward the Row 31 clean-round exit rule.
