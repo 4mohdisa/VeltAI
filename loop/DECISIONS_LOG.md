@@ -16842,3 +16842,10 @@
 - 2026-12-05 00:08 Kept the checkpoint as the pick. The loop note for this round requires a checkpoint with no file changes, and the notes schedule the full checkpoint for round 1242. Jev's 92% on the calendar guard is advisory and it is the next round's task.
 - 2026-12-05 00:08 Added Go -race to the checkpoint because the notes list it with the full Jest and tsc run for round 1242.
 - 2026-12-05 00:08 Round 1241 plan screen guard built: 3 of 3 pass, and the old file fails the double tap case with 2 pushes.
+- 2026-12-05 00:09 Chose the two-test fix first: checkpoint 1242 was red, and a red gate outranks new work.
+- 2026-12-05 00:09 Used fake timers to fix the weekday test, not a date check, so it passes on any day.
+- 2026-12-05 00:09 Calendar guard moves to round 1244 because this is the single follow-up for the flagged report.
+- 2026-12-05 00:09 Jev 93% pick was the calendar guard; overridden for the red gate, which is a concrete reason Jev cannot see.
+- 2026-12-05 00:10 Kept the loop's 5 numbered step limit after the last prompt was rejected, so Claude Code gets one round for the fixes and a later round for the Food guard.
+- 2026-12-05 00:10 Red gate outranks the calendar guard, so the two failing tests come first (reason: a red checkpoint blocks trust in every later round).
+- 2026-12-05 00:10 French weekday test pinned to a fixed Wednesday with fake timers, because the old check was date dependent and failed on Saturdays.

@@ -79,11 +79,16 @@ test('MyScheduleCard: the day-after-tomorrow weekday follows the app language, i
     await i18n.changeLanguage('fr');
   });
   schedule({ loading: false, isError: false });
-  const now = new Date();
-  const dayAfter = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
-  const text = allText(renderScreen(<MyScheduleCard />));
-  expect(text).toContain(dayAfter.toLocaleDateString(dateLocale('fr'), { weekday: 'short' }));
-  expect(text).not.toContain(dayAfter.toLocaleDateString(dateLocale('en'), { weekday: 'short' }));
+  // A Wednesday, so the day after tomorrow is Friday: English "Mon" would also match "Mon programme".
+  jest.useFakeTimers({ now: new Date(2026, 11, 2, 9, 0, 0) });
+  try {
+    const dayAfter = new Date(2026, 11, 4);
+    const text = allText(renderScreen(<MyScheduleCard />));
+    expect(text).toContain(dayAfter.toLocaleDateString(dateLocale('fr'), { weekday: 'short' }));
+    expect(text).not.toContain(dayAfter.toLocaleDateString(dateLocale('en'), { weekday: 'short' }));
+  } finally {
+    jest.useRealTimers();
+  }
 });
 
 test('GymCalendar: legend, nav labels, weekday letters and day labels follow the app language', async () => {

@@ -5,7 +5,7 @@
 // exists elsewhere. It does not:
 //
 //   Summary   GymStatusCard's button calls logGymSession() directly → ONE tap.
-//   Gym tab   GymSessionButton pushes /gym/log-session, which opens the sheet;
+//   Gym tab   GymSessionButton opens /gym/log-session through the tab's push guard, a sheet;
 //             the session is logged by a SECOND tap on the sheet's own pill.
 //
 // So removing the card would delete the only one-tap log in the app. It stays,
@@ -27,7 +27,7 @@ test('Summary logs a session in one tap', () => {
 });
 
 test('the Gym tab does not: its button opens the sheet', () => {
-  expect(gymTab).toContain("router.push('/gym/log-session')");
+  expect(gymTab).toContain("onPress={() => open('/gym/log-session')}");
   expect(gymTab).toContain('<GymSessionButton');
 });
 
