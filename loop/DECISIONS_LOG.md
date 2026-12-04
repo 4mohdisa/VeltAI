@@ -17169,3 +17169,7 @@
 - 2026-12-05 01:51 Round 1312 unit-path tests pin existing behaviour; the mutation proof is parked for later, not run now, to keep this round a pure checkpoint.
 - 2026-12-05 01:51 Refactor of the 0.453592 and 2.54 literals is parked behind the checkpoint; refactors do not count toward the Row 31 exit.
 - 2026-12-05 01:51 Round 1313 is a checkpoint and a test pin round, so it does not count toward the 10 clean rounds.
+- 2026-12-05 01:52 Chose the lint stage first: it is the only verify stage not run since 1304, and the 1313 report named it as the next step.
+- 2026-12-05 01:52 Lint fixes limited to 8 findings or fewer and no design decisions, so the round stays small; larger groups go to LAUNCH_ERRORS.md.
+- 2026-12-05 01:52 Refactors (busy and stale guard, 0.453592 literals) stay queued and do not count toward the Row 31 exit.
+- 2026-12-05 01:52 Jev risk signal (0.9, low confidence) read as advisory; the loop continues because no owner step blocks this task and the exit rule is not met.

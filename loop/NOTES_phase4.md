@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 1313, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1314, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps. Every prompt states the loop/phase4 only rule and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt. Every prompt ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-Last full verify 1304 green (tsc 0, Jest 547 suites, 4,813 tests, Go -race 49 ok, migrations 10 of 10, secrets clean, manifest OK).
-Round 1313 runs a full checkpoint: tsc, full Jest, Go -race, secrets, manifest. Covers tests added after 1304 (1305, 1310, 1312).
+Last full checkpoint 1313 green: tsc 0, Jest 549 suites, 4,826 tests, 10 snapshots; Go -race 49 ok; migrations passed; secrets clean (1,388 files); manifest OK.
+Lint stage not yet run for a full verify. Round 1314 runs it (read-mostly, fixes only 8 or fewer simple findings).
 
 ## Row 31 exit
 Clean rounds since last bug: 1 of 10 (1310 property test, no bug).
 Bugs: 1235 1236 1237 1246 1248 1263 1264 1268 1273 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294 1295 1296 1298 1303 1305.
-Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only rounds; 1277 1279 1282 1290 1297; 1298 fix rounds; 1302; 1304; 1306 to 1309; 1311; 1312.
+Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only rounds; 1277 1279 1282 1290 1297; 1298 fix rounds; 1302; 1304; 1306 to 1309; 1311; 1312; 1313.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Rows say built, never verified (Isa verifies).
@@ -28,7 +28,7 @@ Parity: Go DeriveGoals and app deriveTargets agree on six cases (1285).
 Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280 1285 1307.
 
 ## Loop queue
-1313: full checkpoint (tsc, Jest, Go -race, secrets, manifest).
+1314: lint stage of verify (findings to LAUNCH_ERRORS.md if over 8).
 Later: mutation proof of bodyFromOnboarding unit-path tests (1312).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor).
 Later: dedupe busy and stale guard shared by restore and useExportShare (refactor).
@@ -59,7 +59,7 @@ Bodyweight reps in /gym/muscles volume (weight 1 server rule, option a or b).
 es and fr plannedSetsWeight have no space before unit. Needs Isa's OK.
 
 ## Not fixed (spotted)
-Lint import rules. expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Decimal mode: pasted '1,234' read as 1.234. Restore and useExportShare each build their own busy and stale guard. Go 'active' not in app ActivityLevel. Five rounded 0.453592 literals in backend. weight_unit has no check constraint. Muscle volume: bodyweight reps count as weight 1 on server only. Stored mixed-unit muscle totals wrong until rebuilt. Same-frame second Finish on root /gym/session can open 'already logged' sheet. 76 suites print console output. hooks.ts bodyFromOnboarding converts inches with its own 2.54. HeightUnit 'ftin' in app vs server 'in' (harmless while onboarding sends cm only).
+Lint import rules (being recorded in round 1314). expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Decimal mode: pasted '1,234' read as 1.234. Restore and useExportShare each build their own busy and stale guard. Go 'active' not in app ActivityLevel. Five rounded 0.453592 literals in backend. weight_unit has no check constraint. Muscle volume: bodyweight reps count as weight 1 on server only. Stored mixed-unit muscle totals wrong until rebuilt. Same-frame second Finish on root /gym/session can open 'already logged' sheet. 76 suites print console output. hooks.ts bodyFromOnboarding converts inches with its own 2.54. HeightUnit 'ftin' in app vs server 'in' (harmless while onboarding sends cm only).
 
 ## Parked
 Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. About 60 old /tmp/*.bak files (not ours, leave alone).
