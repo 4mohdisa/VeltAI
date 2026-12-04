@@ -17544,3 +17544,12 @@
 - 2026-12-05 04:08 Round 1397 chose candidate 1: the wrong field name in a real server error message is a defect within Row 31 scope. Checkpoint stays scheduled for 1400.
 - 2026-12-05 04:08 Jev ranked stop first; the stop rule is not met (Row 31 open, 0 of 10 clean rounds), so run.
 - 2026-12-05 04:08 The older-row negative serving_size edit case is parked, not fixed: the app never sends negative values and changing stored data is an owner decision.
+- 2026-12-05 04:09 Round 1398: chose the parity bug hunt because the last server bound change (1396, 1397) was a real gap and the app and server limits were never proven equal.
+- 2026-12-05 04:09 Round 1398: the 1397 report was flagged partly done, but its DONE and CHECKED sections are complete (proof step, full run 28 packages ok). No follow-up round spent.
+- 2026-12-05 04:09 Round 1398: the checkpoint stays at 1400, as planned.
+- 2026-12-05 04:09 Round 1398: the createTemplate idempotency key and the negative serving_size edit case stay parked as owner or later decisions.
+- 2026-12-05 04:10 Chose the parity check: it is the open Now item and a bug hunt round can count toward the Row 31 exit.
+- 2026-12-05 04:10 Kept the saved-food serving-size message fix from 1398 as a fix, so the clean streak resets to 0 of 10.
+- 2026-12-05 04:10 Did not follow Jev's stop signal (42 percent): Row 31 exit is not met and the loop has open work.
+- 2026-12-05 04:10 Did not use action ask: Isa's standing rule is park and carry on.
+- 2026-12-05 04:10 Checkpoint stays at 1400 and the delete helper merge is parked as a refactor.
