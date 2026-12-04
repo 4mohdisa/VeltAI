@@ -1,22 +1,23 @@
-# Lume Loop Notes: Phase 4 (round 1415)
+# Lume Loop Notes: Phase 4 (round 1416)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never run git (read .git/HEAD). Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Prompts have at most 5 numbered steps.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Prompts have at most 8 numbered steps.
 
 ## Checkpoint
-Last full gates 1415 (due now): run this round. Last good: tsc 0; Jest 575 suites, 4,943 tests, 10 snapshots; Go -race 50 ok; ESLint 0. Next full gates: 1430.
+Last full gates 1415 passed: tsc 0; Jest 576 suites, 4,949 tests, 10 snapshots; Go -race 50 ok; ESLint 0. Next full gates: 1430.
 
 ## Row 31 exit
-Clean rounds in a row: 0 of 10. Reset at 1410 (log POST retry finds). Refactor rounds do not count.
+Clean rounds in a row: 0 of 10. Reset at 1410 (log POST retry finds). Refactor and housekeeping rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
 
 ## Loop queue
-Done: sendSavedDelete and sendDelete merged (1395). goBackOrHome folded into closeOrFallback in src/lib/nav.ts (1414), including log-session and muscles.
-Now (1415): full gates checkpoint.
-Then: five freeze duplicates; freezeDate vs frozenDates; drop unused router parameter from closeOrFallback.
+Done: sendSavedDelete and sendDelete merged (1395). goBackOrHome folded into closeOrFallback in src/lib/nav.ts (1414, 1415 gates green).
+Now (1416): read the five freeze duplicates and freezeDate vs frozenDates for bugs (bug hunt, counts).
+Then: add rounds 1278 to 1403 to PHASE4_ROWS.md Row 31 log (housekeeping, not counted).
+Then: drop unused router parameter from closeOrFallback (refactor, not counted); merge freeze duplicates (refactor, not counted).
 Blocked: addExerciseToTemplate unqueued POST (needs Isa's double tap choice).
-Housekeeping (not counted): PHASE4_ROWS.md log 1278 to 1414 and this file at a checkpoint.
+Housekeeping: this file at the 1430 checkpoint.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -32,15 +33,16 @@ gymSession.unitKg says kg. Comma in whole-number mode. Muscle volume unit label.
 Double tap log on recipes and saved meals (RecipesList.tsx confirmLog, SavedMealsList.tsx logNow, api.ts recipes.log and savedMeals.log). Options: 1 queue with replay checks (rewrite about 20 failure assertions as an approved change); 2 read the day's rows before a retry, no queue, 5xx not kept; 3 Idempotency-Key on both log routes on the server (the exact fix). Parked after two attempts.
 
 ## Not fixed (spotted)
-Template retry after rename makes a second workout. Value not a number shows 'too large'. Plan uses UTC when zone unreadable. Many files fail prettier --check. Recents on recipe screen only cover selected day. Lb celebration one decimal, kg whole kg. Shared expo-router mock lacks useNavigation. Mixed-unit muscle totals wrong until rebuilt. 82 suites print console output. planned_weight_unit on template_exercises. Saved-food delete test worklets warning. createTemplate has no idempotency key. Saved-food serving_size has no server bound. closeOrFallback router argument unused by callers. 65 old .bak files in /tmp (not ours, leave alone).
+Template retry after rename makes a second workout. useCreateOnce misses a rename between timeout and retry. Value not a number shows 'too large'. Plan uses UTC when zone unreadable. Many files fail prettier --check. Recents on recipe screen only cover selected day. Lb celebration one decimal, kg whole kg. Shared expo-router mock lacks useNavigation. Mixed-unit muscle totals wrong until rebuilt. 82 suites print console output. planned_weight_unit on template_exercises. Saved-food delete test worklets warning. createTemplate has no idempotency key. Saved-food serving_size has no server bound. closeOrFallback router argument always global router. addExerciseToTemplate not queued. 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check. Detail sheet active flag. Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text. null quiet hours. 0 kcal rule. formatGrams. 403 source. restore and useExportShare busy guard.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() === session before toast or navigation after a write. Whole-number mode reads a comma as thousands separator. Tests importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev advisory only. Unsent saves kept after expired session. Refactors and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline; takes no day. Saved-food create queued though backend ignores Idempotency-Key. Edited saved dish goes through PUT, queued on transient failure. Refused saved-food delete restores dish with error toast. LB factor gap harmless up to 1,500 lb. Server bound parked for Isa.
-1412: Double tap fix parked after two reports with no code change.
-1414: goBackOrHome folded into closeOrFallback; report flagged no code change needed beyond callers.
-1415: Jev ask score ignored (action ask is forbidden); full gates chosen because due.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() === session before toast or navigation after a write. Whole-number mode reads a comma as thousands separator. Tests importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev advisory only. Unsent saves kept after expired session. Refactors, housekeeping and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline; takes no day. Saved-food create queued though backend ignores Idempotency-Key. Edited saved dish goes through PUT, queued on transient failure. Refused saved-food delete restores dish with error toast. LB factor gap harmless up to 1,500 lb. Server bound parked for Isa. No Idempotency-Key header without Isa's approval; useCreateOnce is app only.
+1409: round reverted; queueing recipe and saved-meal logs would rewrite about 20 tests.
+1412: double tap fix parked after two reports with no code change.
+1415: Jev ask score ignored (action ask is forbidden).
+1416: freeze bug hunt chosen (counts); Jev stop score ignored because stop needs all rows BUILT or EXACT and soak exit.
 
-Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. zsh: ${=VAR} splits lists. jest.mock factories reference only mock* variables. Do not spread actual.api inside a jest.mock of @/lib/api. A new backend route must be added to tests/authz_routes_test.go.
+Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. zsh: ${=VAR} splits lists. jest.mock factories reference only mock* variables. Mocks of api.recipes or api.gym need list or getTemplates (useCreateOnce reads the list first). A new backend route must be added to tests/authz_routes_test.go.

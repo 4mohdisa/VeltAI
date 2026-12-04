@@ -842,9 +842,10 @@ export async function saveScheduleDay(day: number, templateId: string | null, on
 export const applyFreeze = async () => {
   if (gym().streak.freezesAvailable <= 0) return;
   const by = queueSession();
-  await api.gym.freeze();
+  const row = await api.gym.freeze();
   if (queueSession() !== by) return;
-  gym().applyFreeze();
+  // The server picks the day; a reply that crosses midnight must not move it.
+  gym().applyFreeze(row?.last_freeze_date ?? undefined);
   recordFeatureUse('streaks');
 };
 

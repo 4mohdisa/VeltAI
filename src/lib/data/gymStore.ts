@@ -110,8 +110,8 @@ type GymState = {
   /** Take back a session the server refused. Its day stays logged while another
    *  session holds it: one in the store, or (`dayQueued`) one still queued. */
   removeSession: (id: string, day: string, dayQueued: boolean) => void;
-  /** Spend a freeze token to protect today, the only day the server freezes. */
-  applyFreeze: () => void;
+  /** Spend a freeze token on `day` (the server's last_freeze_date; today when absent). */
+  applyFreeze: (day?: string) => void;
 
   /** Sign-out: back to the seeded initial state (no user data retained). */
   reset: () => void;
@@ -169,15 +169,15 @@ export const useGymStore = create<GymState>((set) => ({
       };
     }),
 
-  applyFreeze: () =>
+  applyFreeze: (day = todayISO()) =>
     set((s) =>
       s.streak.freezesAvailable <= 0
         ? s
         : {
             // The day it covers, as the server's last_freeze_date: training on it refunds the freeze.
-            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: todayISO() },
+            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: day },
             // By date, not by grid slot.
-            frozenDates: [...new Set([...s.frozenDates, todayISO()])],
+            frozenDates: [...new Set([...s.frozenDates, day])],
           },
     ),
 }));

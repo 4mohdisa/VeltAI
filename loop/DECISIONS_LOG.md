@@ -17619,3 +17619,6 @@
 - 2026-12-05 04:36 Ignored the Jev ask score: the brief forbids action ask, so only run or stop apply.
 - 2026-12-05 04:36 Marked the goBackOrHome refactor done: the report folded all copies into closeOrFallback, and the log-session and muscles copies were included, so they leave the queue.
 - 2026-12-05 04:36 Left addExerciseToTemplate unqueued: it needs Isa's double tap option first, so it stays blocked.
+- 2026-12-05 04:37 1416: chose the freeze bug hunt because it is a Row 31 method and can count toward the 10 clean rounds; the PHASE4_ROWS.md log backfill is housekeeping and does not count, so it goes next.
+- 2026-12-05 04:37 1416: Jev stop score ignored. Stop requires every row BUILT or EXACT and the soak exit met, which is not true (Row 31 is 0 of 10 clean, Maestro not installed).
+- 2026-12-05 04:37 1416: no Idempotency-Key, no queue change for addExerciseToTemplate; both need Isa's choice (Blocked on Isa).
