@@ -1,8 +1,9 @@
 // PHASE4_ROWS.md row 31, round 1278: property tests for the calorie safety floor
-// (guideline 1.4.1). A derived target never falls below calorieFloor(sex); a typed goal
-// outside the band is refused by the check both goal screens use (clampCalories(x) !== x),
-// never accepted by being raised; every number is finite and rounded the way the code
-// rounds; the same inputs always give the same output. Seeded, so a failure replays.
+// (guideline 1.4.1). A derived target never falls below calorieFloor(sex). The goal screens
+// (src/app/onboarding/targets.tsx, src/app/profile/goals.tsx) refuse a typed number below the
+// floor with the check clampCalories(x) !== x; at the floor, clampCalories in
+// src/lib/settings/store.ts only raises a value, as a backstop. Every number is finite and rounded the way the code rounds;
+// the same inputs always give the same output. Seeded, so a failure replays.
 import { calorieFloor, deriveTargets, type DeriveInput } from '@/lib/onboarding/deriveTargets';
 import { CALORIE_TARGET_MAX, clampCalories } from '@/lib/settings/store';
 import type { ActivityLevel, Goal, Sex } from '@/lib/types';
@@ -51,7 +52,7 @@ test('a derived target is never below the floor, is finite, rounded to 10 and re
   }
 });
 
-test('a typed goal below the floor is refused, never accepted by being raised', () => {
+test('a typed goal below the floor fails the screens\' refusal check clampCalories(x) !== x', () => {
   const rand = seeded(1279);
   for (let i = 0; i < CASES; i++) {
     const sex = SEXES[i % SEXES.length];
@@ -71,7 +72,7 @@ test('a typed goal inside the band is kept as typed', () => {
   }
 });
 
-test('the store backstop always lands inside the band as a whole number, the same every time', () => {
+test('the store backstop clampCalories raises or lowers into the band as a whole number, the same every time', () => {
   const rand = seeded(1281);
   for (let i = 0; i < CASES; i++) {
     const sex = SEXES[i % SEXES.length];

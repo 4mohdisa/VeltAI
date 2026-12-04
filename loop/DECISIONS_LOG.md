@@ -17017,3 +17017,8 @@
 - 2026-12-05 00:56 Chose the queued 1278 property test. The handover's Profile guard item is already listed under Push guard in these notes, so it is not repeated.
 - 2026-12-05 00:56 Did not ask Isa. Jev's 68% ask signal was rejected under the no-ask rule.
 - 2026-12-05 00:56 Left the Jev risk score unacted: the round only adds a test file and runs one gate.
+- 2026-12-05 00:58 Chose the wording fix first because the automatic flag is a follow-up for round 1278, which is allowed once per task (rule 6).
+- 2026-12-05 00:58 The Go parity test waits one round so this closing check is not run twice in a row for the same task.
+- 2026-12-05 00:58 Corrected the floor decision: screens refuse a below-floor goal; clampCalories only raises as a backstop (the 1278 report showed the old wording was wrong).
+- 2026-12-05 00:58 Counted round 1278 as a clean bug hunt round (property test, no bug found). Clean count is now 2 of 10.
+- 2026-12-05 00:58 Full Jest checkpoint stays at 1290 unless the 1278 tests fail in a targeted run.
