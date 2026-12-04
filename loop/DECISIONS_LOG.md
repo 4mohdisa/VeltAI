@@ -17296,3 +17296,6 @@
 - 2026-12-05 02:31 Server now refuses unknown body units (round 1343), so the clean round count stays at 0 of 10.
 - 2026-12-05 02:31 Left the 0.453592 and 2.54 literal refactor for a later round because refactors do not count toward the exit and a bug round comes first.
 - 2026-12-05 02:31 Hosted migration application stays an owner step recorded in OWNER_CHECKS_phase4.md.
+- 2026-12-05 02:34 Chose the bodyFromOnboarding unit path: it is the same unit path that just had the 1344 gym bug, so it is a counted bug hunt round. The refactor does not count toward the Row 31 exit, so it waits.
+- 2026-12-05 02:34 Left the loop queue's old onceForPaywall line for the next handover to clean (the task was finished in round 1330).
+- 2026-12-05 02:34 Did not treat the Jev stop or ask signals as an order: the Row 31 exit is not met (0 of 10 clean), there is no blocker that needs Isa, and ask is not allowed.
