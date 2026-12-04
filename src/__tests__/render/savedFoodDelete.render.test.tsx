@@ -21,6 +21,7 @@ const DISH_ID = '44444444-4444-4444-8444-444444444444';
 const ROW = { id: DISH_ID, food_name: 'Oats', calories: 300, protein: 28, carbs: 40, fat: 8, fibre: 0, serving_size: 250 };
 let onServer: boolean;
 let refuse: boolean;
+let gone: boolean;
 let offline: boolean;
 
 beforeEach(async () => {
@@ -28,12 +29,17 @@ beforeEach(async () => {
   await setQueueAccount('user-a');
   onServer = true;
   refuse = false;
+  gone = false;
   offline = false;
   useFoodStore.setState({ savedFoods: [] });
   useToastStore.getState().dismiss();
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string, init: RequestInit) => {
     if (init.method === 'DELETE' && new URL(url).pathname === `/api/food/saved/${DISH_ID}`) {
       if (offline) throw new TypeError('Network request failed');
+      if (gone) {
+        onServer = false;
+        return { ok: false, status: 404, json: async () => ({ data: null, error: { message: 'not found' } }) };
+      }
       if (refuse) return { ok: false, status: 403, json: async () => ({ data: null, error: { message: 'forbidden' } }) };
       onServer = false;
       return { ok: true, status: 200, json: async () => ({ data: { deleted: true }, error: null }) };
@@ -58,6 +64,15 @@ async function removeOats() {
 }
 
 test('a removed dish stays gone after the saved foods are read again', async () => {
+  await removeOats();
+  await act(() => hydrateSavedFoods());
+
+  expect(dishShown()).toBe(false);
+  expect(useToastStore.getState().current?.message).toBe(en.food.savedRemoved);
+});
+
+test('a remove the server answers 404 counts as deleted: the dish stays gone, with no error', async () => {
+  gone = true;
   await removeOats();
   await act(() => hydrateSavedFoods());
 

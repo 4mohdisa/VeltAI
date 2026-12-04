@@ -17533,3 +17533,6 @@
 - 2026-12-05 04:03 Chose candidate 1 because Jev ranks run highest (38%) and the checkpoint is a small, low-risk task; the refactor and bound wait until after the checkpoint.
 - 2026-12-05 04:03 Closed the LB_PER_KG and LB_TO_KG item in Not fixed as harmless: the 1393 property test shows typed weights up to 1,500 lb round trip exactly.
 - 2026-12-05 04:03 Round 1393 counted as clean (property tests only, no bug found, no source change), so the clean-round count stays at 0 of 10 with the reset at 1386.
+- 2026-12-05 04:04 Chose candidate 1 (merge delete senders) per the loop queue, since it is the next step and is small and testable.
+- 2026-12-05 04:04 Refactor does not count toward Row 31 exit, per the existing notes rule.
+- 2026-12-05 04:04 Checkpoint at 1400 stays scheduled after this merge.

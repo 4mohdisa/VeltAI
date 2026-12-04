@@ -633,10 +633,11 @@ export const editFoodItem = (id: string, patch: Partial<NewFoodItem>, slot?: Mea
 const markDeleted = (id: string, deleted: boolean) =>
   useFoodStore.setState((s) => ({ deletedIds: { ...s.deletedIds, [id]: deleted } }));
 
-/** Delete a row on the server, which may already have. */
-const sendDelete = async (id: string): Promise<void> => {
+/** Delete a row on the server through `remove`. A 404 means it is already gone, which
+ *  counts as deleted; every other failure is thrown for the caller to keep or refuse. */
+const sendDelete = async (remove: (id: string) => Promise<unknown>, id: string): Promise<void> => {
   try {
-    await api.foodLogs.delete(id);
+    await remove(id);
   } catch (e) {
     if (!(e instanceof ApiError && e.status === 404)) throw e;
   }
@@ -651,7 +652,7 @@ const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   const by = beginWrite();
   const body: FoodDelete = { id, day };
   try {
-    await sendDelete(id);
+    await sendDelete(api.foodLogs.delete, id);
   } catch (e) {
     if (by.session !== queueSession()) {
       if (isRetryable(e)) await keepWrite(by, FOOD_DELETE_PATH, body);
@@ -665,7 +666,7 @@ const deleteServerFood = async (id: string, day?: string): Promise<void> => {
   }
 };
 
-onReplay(FOOD_DELETE_PATH, (m) => sendDelete((m.body as FoodDelete).id), { independent: true });
+onReplay(FOOD_DELETE_PATH, (m) => sendDelete(api.foodLogs.delete, (m.body as FoodDelete).id), { independent: true });
 
 export const deleteFoodItem = (id: string) => {
   const itemId = currentMealId(id);
@@ -713,15 +714,7 @@ export const saveFood = (f: Omit<SavedFood, 'id'>) => {
   );
 };
 
-const sendSavedDelete = async (id: string): Promise<void> => {
-  try {
-    await api.savedFoods.delete(id);
-  } catch (e) {
-    if (!(e instanceof ApiError && e.status === 404)) throw e;
-  }
-};
-
-onReplay(SAVED_DELETE_PATH, (m) => sendSavedDelete((m.body as { id: string }).id), { independent: true });
+onReplay(SAVED_DELETE_PATH, (m) => sendDelete(api.savedFoods.delete, (m.body as { id: string }).id), { independent: true });
 
 /** Delete a saved dish on the server. One worth another try (isRetryable) is kept; one
  *  the server refuses puts `dish` back, and a toast says so, rather than letting the next
@@ -729,7 +722,7 @@ onReplay(SAVED_DELETE_PATH, (m) => sendSavedDelete((m.body as { id: string }).id
 const deleteServerSaved = (dish: SavedFood | undefined) => async (id: string): Promise<void> => {
   const by = beginWrite();
   try {
-    await sendSavedDelete(id);
+    await sendDelete(api.savedFoods.delete, id);
   } catch (e) {
     if (isRetryable(e)) return keepWrite(by, SAVED_DELETE_PATH, { id });
     if (!dish || by.session !== queueSession()) return;
