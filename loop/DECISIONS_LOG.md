@@ -17001,3 +17001,7 @@
 - 2026-12-05 00:53 Cut the prompt to 5 numbered steps because the loop rejects prompts over 5 steps; the rejection is enforced, so it overrides the brief's 8 step allowance for this round.
 - 2026-12-05 00:53 Round 1275 is re-run as the checkpoint that covers 1273 and 1274, because the previous attempt was rejected before it ran.
 - 2026-12-05 00:53 Gate failures are fixed only when the cause is one file or one test, to keep the checkpoint round small.
+- 2026-12-05 00:54 Chose the food search bug hunt because the handover queue lists it next after checkpoint 1275, and it is a core feature path.
+- 2026-12-05 00:54 Left the Gym Finish same-frame double tap parked: it is rare, the report says it is existing design, and a guard there could break the already-logged sheet.
+- 2026-12-05 00:54 Kept the prompt to 5 numbered steps, per the loop rule in the notes. The 8-step prompt was rejected before.
+- 2026-12-05 00:54 Bug hunt rounds with no bug count as clean rounds for the Row 31 exit rule, so no-bug results are still counted.
