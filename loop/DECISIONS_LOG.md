@@ -17317,3 +17317,7 @@
 - 2026-12-05 02:41 Chose the full checkpoint: the last refactor touched shared app and server code, and the handover NEXT line asks for it.
 - 2026-12-05 02:41 Kept the prompt to 5 numbered steps because the loop rejected the 8 step prompt. This follows the loop's current limit over the brief's older 8 step override.
 - 2026-12-05 02:41 Bug hunt on gym save and finish paths stays next after this checkpoint, since the checkpoint is a closing gate and does not count toward the exit rule.
+- 2026-12-05 02:43 Chose the gym save and finish bug hunt over the unit constant tests: the loop queue names it as next, it counts toward the Row 31 exit, and the unit tests are a refactor-type round that does not count.
+- 2026-12-05 02:43 Did not treat the Jev 'stop' signal (26%) as a reason to stop: no stop condition is met (Row 31 exit is 0 of 10 clean rounds, and owner steps are parked, not blocking).
+- 2026-12-05 02:43 Kept the Jev 'ask' signal out of the choice: action ask is never used (Isa chose park and carry on).
+- 2026-12-05 02:43 Round 1349 checkpoint numbering in the last report was an assumption; this loop round is recorded as 1350 checkpoint, next round 1351.

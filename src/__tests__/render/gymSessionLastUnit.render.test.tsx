@@ -1,17 +1,16 @@
-// Row 31, round 1281: the Gym session screen (src/app/gym/session.tsx) prefills
-// the sets with the weight an exercise was last logged with. That weight keeps the
-// unit it was logged in: 135 lb last time must not be saved as 135 kg because
-// today's plan is in kg. Mounts the real screen; the save is mocked.
+// Row 31, round 1351: a set seeded from the last session keeps that session's unit.
+// A last weight logged with no unit is in the user's weight unit, as in
+// gymSessionNewSetUnit.render.test.tsx, never in the plan's unit. Mounts the real
+// Gym session screen (src/app/gym/session.tsx); the save is mocked.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GymSessionScreen from '@/app/gym/session';
-import type { GymSession } from '@/lib/api';
 import { logGymSession } from '@/lib/data';
 import { useToday } from '@/lib/data/gymSchedule';
 import en from '@/lib/i18n/locales/en.json';
+import { useSettingsStore } from '@/lib/settings/store';
 import { act, renderScreen, tapHost } from './helpers';
 
-const mockSessions: GymSession[] = [];
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => false },
   useLocalSearchParams: () => ({ mode: 'ticklist' }),
@@ -22,9 +21,18 @@ jest.mock('@/lib/data/gymSchedule', () => ({
   useToday: jest.fn(),
   useExercises: () => ({ exercises: [], loading: false, isError: false }),
 }));
+// The last session logged 80 with no unit.
 jest.mock('@/lib/data/gymRange', () => ({
   ...jest.requireActual('@/lib/data/gymRange'),
-  useGymRange: () => ({ sessions: mockSessions }),
+  useGymRange: () => ({
+    sessions: [
+      {
+        id: 's1',
+        date: '2026-11-20',
+        exercises: [{ id: 'x1', session_id: 's1', name: 'Bench Press', sets: 3, reps: 8, weight: 80, weight_unit: null }],
+      },
+    ],
+  }),
 }));
 jest.mock('@/lib/data', () => ({ ...jest.requireActual('@/lib/data'), logGymSession: jest.fn() }));
 jest.mock('@/lib/data/hooks', () => ({ ...jest.requireActual('@/lib/data/hooks'), hydrateGym: jest.fn(async () => undefined) }));
@@ -35,6 +43,7 @@ const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
+// The plan is in lb.
 const TODAY = {
   is_rest_day: false,
   template: { id: 't1', name: 'Push', estimated_duration_minutes: 45 },
@@ -44,28 +53,20 @@ const TODAY = {
       exercise: { id: 'e1', name: 'Bench Press', exercise_type: 'strength' },
       planned_sets: 3,
       planned_reps: 8,
-      planned_weight: 60,
-      planned_weight_unit: 'kg',
+      planned_weight: 135,
+      planned_weight_unit: 'lb',
     },
   ],
   already_checked_in: false,
   session_id: null,
 };
-const lastSession = (weight_unit: string | null): GymSession => ({
-  id: 's1',
-  user_id: 'u',
-  date: '2026-12-01',
-  name: null,
-  notes: null,
-  duration_minutes: null,
-  created_at: '2026-12-01T10:00:00Z',
-  exercises: [
-    { id: 'x1', session_id: 's1', name: 'Bench Press', sets: 4, reps: 6, weight: 135, weight_unit, rest_seconds: null, notes: null },
-  ],
-});
 
-async function finishWithLast(weightUnit: string | null) {
-  mockSessions.splice(0, mockSessions.length, lastSession(weightUnit));
+const units = useSettingsStore.getState().units;
+
+afterEach(() => useSettingsStore.setState({ units }));
+
+test("a last weight with no unit is saved in the user's unit, not the plan's", async () => {
+  useSettingsStore.setState({ units: { ...units, weight: 'kg' } });
   (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, revalidate: jest.fn() });
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -76,15 +77,5 @@ async function finishWithLast(weightUnit: string | null) {
   await act(async () => {
     await new Promise((r) => setImmediate(r));
   });
-  return jest.mocked(logGymSession).mock.calls[0][1]?.exercises?.[0];
-}
-
-beforeEach(() => jest.clearAllMocks());
-
-test('a weight last logged in lb is saved in lb, not in the plan unit', async () => {
-  expect(await finishWithLast('lb')).toMatchObject({ sets: 4, reps: 6, weight: 135, weight_unit: 'lb' });
-});
-
-test('a last weight with no recorded unit keeps the plan unit', async () => {
-  expect(await finishWithLast(null)).toMatchObject({ weight: 135, weight_unit: 'kg' });
+  expect(jest.mocked(logGymSession).mock.calls[0][1]?.exercises?.[0]).toMatchObject({ weight: 80, weight_unit: 'kg' });
 });

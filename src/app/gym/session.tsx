@@ -111,7 +111,12 @@ function toNum(s: string): number | undefined {
 }
 
 // The values a row's sets start from: how the exercise was last logged, else the plan.
-const seedOf = (row: Row) => ({ ...row.planned, ...row.last });
+// A last weight keeps its own unit, or none: never the plan's.
+const seedOf = (row: Row) => ({
+  ...row.planned,
+  ...row.last,
+  ...(row.last?.weight != null && { weight_unit: row.last.weight_unit }),
+});
 
 // The unit a weight is in: the one recorded with it, else the user's weight unit.
 const unitOf = (values: { weight_unit?: string }, weightUnit: WeightUnit) => values.weight_unit ?? weightUnit;
