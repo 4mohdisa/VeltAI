@@ -417,7 +417,7 @@ func decodeSaved(w http.ResponseWriter, r *http.Request) (SavedFood, bool) {
 		httpx.Error(w, http.StatusBadRequest, "food_name is required")
 		return s, false
 	}
-	if msg := ValidateItemValues(s.Calories, s.Protein, s.Carbs, s.Fat, s.Fibre, nil); msg != "" {
+	if msg := ValidateItemValues(s.Calories, s.Protein, s.Carbs, s.Fat, s.Fibre, s.ServingSize); msg != "" {
 		httpx.Error(w, http.StatusBadRequest, msg)
 		return s, false
 	}

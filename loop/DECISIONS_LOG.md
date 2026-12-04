@@ -17536,3 +17536,8 @@
 - 2026-12-05 04:04 Chose candidate 1 (merge delete senders) per the loop queue, since it is the next step and is small and testable.
 - 2026-12-05 04:04 Refactor does not count toward Row 31 exit, per the existing notes rule.
 - 2026-12-05 04:04 Checkpoint at 1400 stays scheduled after this merge.
+- 2026-12-05 04:06 Round 1396: chose the saved-food serving_size bound (candidate 1). It is a real server gap that the app already guards, and it is a bug hunt round that can count toward the Row 31 exit.
+- 2026-12-05 04:06 Round 1396: the checkpoint stays at 1400 as scheduled.
+- 2026-12-05 04:06 Round 1396: Jev ranked stop highest, but the stop rule (all rows BUILT or EXACT and the soak exit met) is not true yet, so I continue with a small in scope task.
+- 2026-12-05 04:06 Round 1395 delete merge is done (sendDelete with a 404 test). Removed from the queue.
+- 2026-12-05 04:06 createTemplate idempotency key stays parked as a refactor, not a bug.

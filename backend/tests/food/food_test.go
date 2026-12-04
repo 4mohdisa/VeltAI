@@ -639,7 +639,7 @@ func TestSavedUpdateMissingFoodName400(t *testing.T) {
 }
 
 // A saved dish is held to the per-item bounds a food log is (food.ValidateItemValues),
-// on create and on update.
+// its serving size to a log's quantity bound, on create and on update.
 func TestSavedBounds(t *testing.T) {
 	type boundCase struct {
 		name  string
@@ -647,7 +647,7 @@ func TestSavedBounds(t *testing.T) {
 		value float64
 		ok    bool
 	}
-	limits := map[string]float64{"calories": food.MaxItemCalories}
+	limits := map[string]float64{"calories": food.MaxItemCalories, "serving_size": food.MaxItemGrams}
 	for _, macro := range []string{"protein", "carbs", "fat", "fibre"} {
 		limits[macro] = food.MaxItemMacroG
 	}
