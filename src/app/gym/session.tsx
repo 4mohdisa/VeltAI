@@ -113,6 +113,9 @@ function toNum(s: string): number | undefined {
 // The values a row's sets start from: how the exercise was last logged, else the plan.
 const seedOf = (row: Row) => ({ ...row.planned, ...row.last });
 
+// The unit a weight is in: the one recorded with it, else the user's weight unit.
+const unitOf = (values: { weight_unit?: string }, weightUnit: WeightUnit) => values.weight_unit ?? weightUnit;
+
 // Prefill the log form with one row per set, seeded with the reps and weight the
 // exercise was last logged with, else the planned ones.
 function seedSets(row: Row): SetEntry[] {
@@ -147,14 +150,14 @@ function initialStateFor(row: Row, mode: SessionMode | undefined): RowState {
   return EMPTY_STATE;
 }
 
-function summaryOf(row: Row, t: TFunction): string {
+function summaryOf(row: Row, t: TFunction, weightUnit: WeightUnit): string {
   const p = row.planned;
   if (row.isCardio) {
     return p.duration_minutes != null ? t('gym.loggedMinutes', { minutes: p.duration_minutes }) : t('gymSession.cardio');
   }
   const sets = { sets: p.sets ?? '?', reps: p.reps ?? '?' };
   return p.weight != null
-    ? t('gymSession.plannedSetsWeight', { ...sets, weight: p.weight, unit: p.weight_unit ?? 'kg' })
+    ? t('gymSession.plannedSetsWeight', { ...sets, weight: p.weight, unit: unitOf(p, weightUnit) })
     : t('gymSession.plannedSets', sets);
 }
 
@@ -189,7 +192,7 @@ function inputFor(row: Row, st: RowState | undefined, weightUnit: WeightUnit): G
     sets: st.sets.length > 0 ? st.sets.length : undefined,
     reps: top?.reps ?? firstReps,
     weight: top?.weight,
-    weight_unit: top !== null ? seedOf(row).weight_unit ?? weightUnit : undefined,
+    weight_unit: top !== null ? unitOf(seedOf(row), weightUnit) : undefined,
     rest_seconds: row.planned.rest_seconds,
     rpe: st.rpe != null && st.rpe >= 1 ? st.rpe : undefined, // 0 = "not set"
   };
@@ -578,7 +581,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
               {row.isExtra ? `  ${t('gymSession.added')}` : ''}
             </Text>
             <Text variant="footnote" color={color.secondaryLabel}>
-              {summaryOf(row, t)}
+              {summaryOf(row, t, weightUnit)}
             </Text>
           </Pressable>
 

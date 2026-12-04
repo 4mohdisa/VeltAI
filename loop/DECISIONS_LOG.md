@@ -17133,3 +17133,7 @@
 - 2026-12-05 01:39 Jev ask (64%) not followed: the no-ask rule holds. Jev signals advisory only.
 - 2026-12-05 01:39 Round 1303 counted as a bug round (new-set weight_unit fallback 'kg' fixed for lb users); clean-round counter stays at 0 of 10.
 - 2026-12-05 01:39 Lb value box label stays blocked on Isa (gymSession.unitKg), not retried.
+- 2026-12-05 01:40 Round 1305 is a bug hunt round, not a checkpoint: the 1304 checkpoint stays the last full verify, so the next full verify waits for the next checkpoint.
+- 2026-12-05 01:40 Picked summaryOf fallback first: it is a concrete, reproducible code read bug that touches a known lb user path and can be fixed in one small change.
+- 2026-12-05 01:40 Jev suggested ask at 57%. Rejected: the no-ask rule holds, and stop is not warranted while Row 31 is at 0 of 10 clean rounds.
+- 2026-12-05 01:40 Lb label for the gym value box (gymSession.unitKg) stays blocked on Isa. Not retried.
