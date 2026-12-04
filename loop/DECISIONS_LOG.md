@@ -17101,3 +17101,6 @@
 - 2026-12-05 01:28 Bug 1295 recorded for the formatMass and formatEnergy -0 fix, which the 1296 report confirmed with tests.
 - 2026-12-05 01:28 Full verify checkpoint is included as step 5 so it is not delayed again; the -0 sweep is small enough to share the round.
 - 2026-12-05 01:28 Formatters found with -0 but unfixed in 1296 (volume, height, spokenEnergy) are now in this round's scope, as the report's NEXT line asked.
+- 2026-12-05 01:31 Chose candidate 1: a real unit bug with a clear fix and a test. Candidate 2 needs Isa's product call, and candidate 3 is a refactor parked for later.
+- 2026-12-05 01:31 Round 1297 counted as a gate and checkpoint round, so it does not reset the clean counter. Bugs 1292 to 1296 are recorded now.
+- 2026-12-05 01:31 Verify checkpoint 1297 is the new full baseline: tsc 0, Jest 545 suites and 4,809 tests, Go -race 50 packages ok.
