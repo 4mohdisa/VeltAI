@@ -17459,3 +17459,8 @@
 - 2026-12-05 03:34 Chose new-recipe close fallback: it is the next queued item and a one-screen, one-line fix in the same pattern as custom-food.tsx.
 - 2026-12-05 03:34 Checkpoint stays at 1380 as the notes say; no full suite this round.
 - 2026-12-05 03:34 custom-food.tsx Save bug (round 1377) counts toward Row 31: it was found and fixed, and its double-tap guard blocked later saves.
+- 2026-12-05 03:35 1378 new-recipe.tsx: no bug, no change, no test. Both exits already have fallbacks. Round does not count toward Row 31 (closing check without a bug).
+- 2026-12-05 03:35 The automatic flag on 1378 (tests not run) is moot: no file changed, so no check was needed. Type check is included in the next prompt instead of a separate closing round.
+- 2026-12-05 03:35 Recipe save with nothing behind it goes to /food/meals (recipes list), not the Food tab. Kept as is; added to Blocked on Isa as a question for later.
+- 2026-12-05 03:35 Row 31 counter stays 0 of 10: 1378 was a closing check without a bug.
+- 2026-12-05 03:35 Chosen candidate 1: it is next in the queue and is a real close-fallback check. Jev's 75% run signal agrees.
