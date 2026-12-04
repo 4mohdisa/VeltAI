@@ -22,6 +22,7 @@ jest.mock('@/lib/api', () => ({
   api: {
     gym: {
       getTemplate: (...args: unknown[]) => mockGetTemplate(...args),
+      getTemplates: () => Promise.resolve([]),
       createTemplate: (...args: unknown[]) => mockCreateTemplate(...args),
       updateTemplate: (...args: unknown[]) => mockUpdateTemplate(...args),
       getExercises: (...args: unknown[]) => mockGetExercises(...args),

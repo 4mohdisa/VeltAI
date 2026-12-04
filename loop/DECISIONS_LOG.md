@@ -17577,3 +17577,11 @@
 - 2026-12-05 04:18 Round 1404 counted as a fix, not clean. Clean rounds stay at 0 of 10.
 - 2026-12-05 04:18 Refactor of sendSavedDelete and sendDelete stays parked until after Row 31 fixes, since it does not count.
 - 2026-12-05 04:18 Prompt names loop/phase4 as the only branch after the 1403 rejection.
+- 2026-12-05 04:20 Round 1406 chose createTemplate duplicate-write fix over the sendSavedDelete merge: a retried template create can create a second template, which is a live data bug, while the merge is a refactor that does not count.
+- 2026-12-05 04:20 If the backend does not dedupe on Idempotency-Key, the fix is app side only (no automatic replay after transient failure) and the server unique key goes to OWNER_CHECKS_phase4.md, consistent with the saved_foods decision.
+- 2026-12-05 04:20 Round 1406 will count as a fix, not a clean round, so the Row 31 clean counter stays at 0 of 10.
+- 2026-12-05 04:20 Notes trimmed: finished items removed, the stale 'Now' queue item for the recipe grams limit removed (done in 1405).
+- 2026-12-05 04:21 Round 1407: rewrote the rejected prompt to 5 numbered steps, the script's current cap, which is within the brief's 8 step limit.
+- 2026-12-05 04:21 Kept createTemplate duplicate fix as the task (round 1406 choice; live data bug beats refactor).
+- 2026-12-05 04:21 Left the server side bound and Idempotency-Key items parked for Isa (no change to backend).
+- 2026-12-05 04:21 Notes condensed to under 600 words; no items dropped, only merged.

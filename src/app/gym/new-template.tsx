@@ -62,6 +62,10 @@ function NewTemplate({ session }: { session: number }) {
   const [saving, setSaving] = useState(false);
   // Set in the same tap, so a second tap before the next render does not save again.
   const sending = useRef(false);
+  // The workouts there before this draft was first sent. The server takes no Idempotency-Key
+  // for a new workout, so a try that failed after the server saved it (a timeout) would be
+  // saved twice by Save again; a later try first looks for a new workout by this name.
+  const templatesBefore = useRef<Set<string> | null>(null);
   // Edit mode only: the prefill read, so "no exercises" is never shown for a
   // workout that has not loaded or failed to load.
   const [prefill, setPrefill] = useState<'loading' | 'failed' | 'ready'>(editing ? 'loading' : 'ready');
@@ -135,7 +139,11 @@ function NewTemplate({ session }: { session: number }) {
             sort_order: i,
           })),
         };
-        await api.gym.createTemplate(input);
+        const before = templatesBefore.current;
+        const templates = await api.gym.getTemplates();
+        templatesBefore.current ??= new Set(templates.map((tpl) => tpl.id));
+        const landed = before !== null && templates.some((tpl) => !before.has(tpl.id) && tpl.name === input.name);
+        if (!landed) await api.gym.createTemplate(input);
         track('template_created');
       }
       if (queueSession() !== session) return;

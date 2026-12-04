@@ -21,6 +21,7 @@ const mockCreateTemplate = jest.fn();
 jest.mock('@/lib/api', () => ({
   api: {
     gym: {
+      getTemplates: () => Promise.resolve([]),
       createTemplate: (...args: unknown[]) => mockCreateTemplate(...args),
       getExercises: () => Promise.resolve([]),
     },
