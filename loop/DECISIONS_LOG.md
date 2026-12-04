@@ -16946,3 +16946,13 @@
 - 2026-12-05 00:40 Moved the checkpoint to round 1267 so the full suite covers the restore fix and the Thinking of leaving guard.
 - 2026-12-05 00:40 Kept the export dedupe and signed-out export 401 as the next queue items; no change this round.
 - 2026-12-05 00:40 Did not run prettier or jest -u; both are banned by the loop rules.
+- 2026-12-05 00:42 Jev put 80% on export dedupe (1268). Kept the checkpoint (1267) because the 1266 restore change edits a module-level guard in profile/index.tsx, and the last full run was 1258. Running the full suite before a refactor of the same screen files catches regressions in the right order. Concrete reason, written here because Jev cannot see the 1266 change scope.
+- 2026-12-05 00:42 Checkpoint runs with --ci inside a perl alarm, no -u, no prettier, consistent with the gotchas.
+- 2026-12-05 00:42 Export dedupe (1268) is the next task, so the handover names both files fully.
+- 2026-12-05 00:42 Round 1267 is the checkpoint the loop note asked for. The prompt was rewritten to one task with five numbered steps, because the loop rejects prompts with more than five steps.
+- 2026-12-05 00:42 Go -race is left to the next checkpoint (1272) so this round covers only the full app suite and tsc, as the loop note asks.
+- 2026-12-05 00:42 Export dedupe (1268) is kept as the next task after the checkpoint result, since the restore edit from 1266 needs a full run first.
+- 2026-12-05 00:42 Rewrote the rejected 1267 checkpoint prompt to name the loop/phase4 branch check first, as the loop note requires.
+- 2026-12-05 00:42 Kept the 1267 checkpoint over the 1268 export dedupe, as recorded in the notes, because the 1266 restore edit needs a full run first.
+- 2026-12-05 00:42 Failing tests in a checkpoint are recorded for the next round, not fixed in the same round, to keep the checkpoint free of file changes.
+- 2026-12-05 00:42 Did not reopen Blocked on Isa items; the es and fr files stay untouched.
