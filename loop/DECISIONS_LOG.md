@@ -17224,3 +17224,6 @@
 - 2026-12-05 02:08 Chose seePlans guard over the other two candidates: it is an open bug in the queue with a clear fix and a direct test, and the restore guard that came just before it is now shared, so the same pattern applies.
 - 2026-12-05 02:08 Kept the rule of one bug round per task; this round counts toward the Row 31 exit only if it finds a real bug, so it is logged as a bug round candidate.
 - 2026-12-05 02:08 Jev suggested run at 83% confidence; agreed, no reason to override.
+- 2026-12-05 02:10 Chose the paywall opener check: the last report named it as the next step, and it is a real bug hunt round that counts toward the exit.
+- 2026-12-05 02:10 Kept Row 31 clean-round count at 0 of 10: round 1325 was a bug fix (seePlans double tap and stale answer), so it resets the count.
+- 2026-12-05 02:10 Parked the bodyFromOnboarding unit-path tests and the literal folding for later rounds, per the queue order.

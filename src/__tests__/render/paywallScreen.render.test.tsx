@@ -9,8 +9,9 @@ import PaywallScreen from '@/app/onboarding/paywall';
 import { showToast } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
 import { WINBACK_REASON } from '@/lib/nav';
+import { setQueueAccount } from '@/lib/offline/queue';
 import { getEntitlementState, getOfferings, purchasePackage, restorePurchases } from '@/lib/purchases/revenuecat';
-import type { Offering, RestoreResult } from '@/lib/purchases/types';
+import type { Offering, PurchaseResult, RestoreResult } from '@/lib/purchases/types';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, allText, buttonWithTitle, findAll, renderScreen, screenTitle } from './helpers';
 
@@ -279,5 +280,75 @@ describe('paywall reason', () => {
   test('no reason opens with no message, as before', async () => {
     expect(await failedPurchaseFrom()).toEqual([]);
     storeErrorOnly();
+  });
+});
+
+describe('round 1326: one purchase or restore at a time, for the account that asked', () => {
+  beforeEach(() => jest.mocked(router.push).mockClear());
+  afterEach(() => setQueueAccount(null));
+
+  /** Presses twice in one act, before the screen renders again. */
+  const pressTwiceInOneFrame = async (tree: ReturnType<typeof renderScreen>, title: string) => {
+    const onPress = pressable(tree, title)!.props.onPress as () => void;
+    await act(async () => {
+      onPress();
+      onPress();
+    });
+    await flush();
+  };
+
+  test('two Subscribe taps in the same frame start one purchase', async () => {
+    const tree = await render();
+    await pressTwiceInOneFrame(tree, p.subscribe);
+    expect(purchasePackage).toHaveBeenCalledTimes(1);
+    expect(mockPost).toHaveBeenCalledTimes(1);
+  });
+
+  test('a second Subscribe tap while the store sheet is still open does nothing', async () => {
+    let finish: (r: PurchaseResult) => void = () => undefined;
+    jest.mocked(purchasePackage).mockReturnValue(new Promise((r) => (finish = r)));
+    const tree = await render();
+    const onPress = pressable(tree, p.subscribe)!.props.onPress as () => void;
+    await act(async () => onPress());
+    await act(async () => onPress());
+    expect(purchasePackage).toHaveBeenCalledTimes(1);
+    await act(async () => finish({ kind: 'cancelled' }));
+    await flush();
+  });
+
+  test('a purchase answered after the account changed shows nothing, saves nothing and stays put', async () => {
+    let finish: (r: PurchaseResult) => void = () => undefined;
+    jest.mocked(purchasePackage).mockReturnValue(new Promise((r) => (finish = r)));
+    const tree = await render();
+    await press(tree, p.subscribe);
+    await act(async () => {
+      await setQueueAccount('user_other');
+      finish({ kind: 'purchased' });
+    });
+    await flush();
+    expect(showToast).not.toHaveBeenCalled();
+    expect(mockPost).not.toHaveBeenCalled();
+    expect(router.push).not.toHaveBeenCalledWith('/onboarding/done');
+    expect(buttonWithTitle(tree, p.subscribe)!.props.loading).toBe(false);
+  });
+
+  test('two Restore taps in the same frame start one restore', async () => {
+    const tree = await render();
+    await pressTwiceInOneFrame(tree, p.restore);
+    expect(restorePurchases).toHaveBeenCalledTimes(1);
+  });
+
+  test('a restore answered after the account changed shows nothing and saves nothing', async () => {
+    let finish: (r: RestoreResult) => void = () => undefined;
+    jest.mocked(restorePurchases).mockReturnValue(new Promise((r) => (finish = r)));
+    const tree = await render();
+    await press(tree, p.restore);
+    await act(async () => {
+      await setQueueAccount('user_other');
+      finish({ kind: 'ok', state: 'active' });
+    });
+    await flush();
+    expect(showToast).not.toHaveBeenCalled();
+    expect(mockPost).not.toHaveBeenCalled();
   });
 });

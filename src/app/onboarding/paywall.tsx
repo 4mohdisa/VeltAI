@@ -40,7 +40,9 @@ import {
   purchasePackage,
   restorePurchases,
 } from '@/lib/purchases/revenuecat';
-import { queueAccount } from '@/lib/offline/queue';
+import { queueAccount, queueSession } from '@/lib/offline/queue';
+import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
+import { ownerGuard } from '@/lib/ownerGuard';
 import type { Offering, PurchasablePackage } from '@/lib/purchases/types';
 import { setHasCompletedOnboarding } from '@/lib/storage/secureStore';
 import { claimOnboardingAnswers, onboardingPayload, useOnboardingStore, validateOnboardingPayload } from '@/lib/stores/onboarding';
@@ -90,6 +92,11 @@ export default function PaywallScreen() {
 
   const [submitting, setSubmitting] = useState(false);
   const [restoring, setRestoring] = useState(false);
+  // The busy states only update on the next render, so a second tap in the same frame
+  // would start a second purchase. Keyed by session, so a store answer that lands after
+  // a sign-out or account change says nothing to the next account. Restore shares
+  // oneRestoreAtATime with Profile and Subscription.
+  const [oncePerPurchase] = useState(() => ownerGuard(queueSession));
   const billing = isBillingEnabled();
   const [plans, setPlans] = useState<Plans>({ status: 'loading' });
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -246,50 +253,56 @@ export default function PaywallScreen() {
 
   // Buy the selected package; only a purchase goes on to save. Cancelling is a
   // choice, not a fault: the screen stays as it was, with no message.
-  const handleContinue = async () => {
-    setSubmitting(true);
-    if (!billing) {
-      await completeOnboarding();
-      return;
-    }
-    if (!selected) {
-      setSubmitting(false);
-      return;
-    }
-    const result = await purchasePackage(selected);
-    if (result.kind !== 'purchased') {
-      if (result.kind === 'error') showToast({ message: t('onboarding.paywall.storeError'), tone: 'info' });
-      setSubmitting(false);
-      return;
-    }
-    if (isEntitledState(await getEntitlementState())) {
-      showToast({ message: t('subscription.welcomePro'), tone: 'success' });
-    }
-    await completeIfSubscribed();
-  };
+  const handleContinue = () =>
+    oncePerPurchase(queueSession(), async (isCurrent) => {
+      setSubmitting(true);
+      if (!billing) {
+        await completeOnboarding();
+        return;
+      }
+      if (!selected) {
+        setSubmitting(false);
+        return;
+      }
+      const result = await purchasePackage(selected);
+      if (!isCurrent() || result.kind !== 'purchased') {
+        if (isCurrent() && result.kind === 'error') showToast({ message: t('onboarding.paywall.storeError'), tone: 'info' });
+        setSubmitting(false);
+        return;
+      }
+      const entitled = isEntitledState(await getEntitlementState());
+      if (!isCurrent()) {
+        setSubmitting(false);
+        return;
+      }
+      if (entitled) showToast({ message: t('subscription.welcomePro'), tone: 'success' });
+      await completeIfSubscribed();
+    });
 
   const restore = async () => {
     if (!billing) {
       showToast({ message: t('profile.billingNotConfigured'), tone: 'info' });
       return;
     }
-    setRestoring(true);
-    const result = await restorePurchases();
-    setRestoring(false);
-    if (result.kind === 'cancelled') return;
-    if (result.kind === 'error') {
-      showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
-      return;
-    }
-    const restored = isEntitledState(result.state);
-    showToast({
-      message: restored ? t('profile.subscriptionRestored') : t('onboarding.paywall.noSubscription'),
-      tone: restored ? 'success' : 'info',
+    await oneRestoreAtATime(queueSession(), async (isCurrent) => {
+      setRestoring(true);
+      const result = await restorePurchases();
+      setRestoring(false);
+      if (!isCurrent() || result.kind === 'cancelled') return;
+      if (result.kind === 'error') {
+        showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
+        return;
+      }
+      const restored = isEntitledState(result.state);
+      showToast({
+        message: restored ? t('profile.subscriptionRestored') : t('onboarding.paywall.noSubscription'),
+        tone: restored ? 'success' : 'info',
+      });
+      if (restored) {
+        setSubmitting(true);
+        await completeIfSubscribed();
+      }
     });
-    if (restored) {
-      setSubmitting(true);
-      await completeIfSubscribed();
-    }
   };
 
   const showCta = billing ? plans.status === 'ready' : isDevBuild();
