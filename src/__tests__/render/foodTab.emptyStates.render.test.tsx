@@ -23,6 +23,7 @@ jest.mock('@/components/display/LoadingSkeleton', () => ({
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
   useFoodLog: jest.fn(),
+  useFoodSearch: () => ({ results: [], isLoading: false, error: null, refetch: jest.fn() }),
 }));
 
 let mockDepth = 0;
@@ -166,4 +167,34 @@ test('a double tap on the calendar controls opens the calendar once', async () =
   act(() => pickers.forEach((n) => (n.props.onPress as () => void)()));
   expect(router.push).toHaveBeenCalledTimes(1);
   expect(router.push).toHaveBeenCalledWith('/food/calendar');
+});
+
+test('a double tap on a logged food opens the detail sheet once', async () => {
+  const tree = await renderFoodTab({ data: [PAST_DAY_MEAL] });
+  jest.mocked(router.push).mockClear();
+  const row = findAll(tree, (p) => p.item != null && typeof p.onPress === 'function')[0];
+  const open = row.props.onPress as () => void;
+  act(() => {
+    open();
+    open();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/food/detail');
+});
+
+test('a double tap on Add custom food after a search with no matches opens it once', async () => {
+  const tree = await renderFoodTab({});
+  const search = findAll(
+    tree,
+    (p) => p.placeholder === en.foodLog.searchPlaceholder && typeof p.onChangeText === 'function',
+  )[0];
+  act(() => (search.props.onChangeText as (text: string) => void)('zzz'));
+  jest.mocked(router.push).mockClear();
+  const addCustom = buttonWithTitle(tree, en.foodLog.addCustomFood)!.props.onPress as () => void;
+  act(() => {
+    addCustom();
+    addCustom();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/food/custom-food', params: { slot: expect.any(String) } });
 });

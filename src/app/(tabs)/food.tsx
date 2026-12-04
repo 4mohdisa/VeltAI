@@ -332,9 +332,11 @@ export default function FoodLogScreen() {
       opening.current = false;
     }, []),
   );
-  const pushOnce = (href: Href) => {
+  // prepare runs only for the push that goes ahead, so a blocked second tap changes nothing.
+  const pushOnce = (href: Href, prepare?: () => void) => {
     if (opening.current) return;
     opening.current = true;
+    prepare?.();
     router.push(href);
   };
   const openAdd = (mealSlot?: MealSlot) =>
@@ -383,39 +385,40 @@ export default function FoodLogScreen() {
   // A logged row and a search result open the SAME detail sheet, in different
   // modes. The subject travels through the store, never the URL — a food name
   // and its macros are personal data.
-  const openRow = (row: FoodRow, slot: MealSlot) => {
-    openFoodDetail({
-      mode: 'logged',
-      slot,
-      item: {
-        id: row.id,
-        name: row.name,
-        quantityG: row.quantityG,
-        calories: row.calories,
-        protein: row.protein,
-        carbs: row.carbs,
-        fat: row.fat,
-        ...(row.fibre != null ? { fibre: row.fibre } : {}),
-        version: row.version,
-      },
-    });
-    router.push('/food/detail');
-  };
+  const openRow = (row: FoodRow, slot: MealSlot) =>
+    pushOnce('/food/detail', () =>
+      openFoodDetail({
+        mode: 'logged',
+        slot,
+        item: {
+          id: row.id,
+          name: row.name,
+          quantityG: row.quantityG,
+          calories: row.calories,
+          protein: row.protein,
+          carbs: row.carbs,
+          fat: row.fat,
+          ...(row.fibre != null ? { fibre: row.fibre } : {}),
+          version: row.version,
+        },
+      }),
+    );
 
   const pick = (food: FoodSearchHit) => {
     // An API hit's per100 keeps an unknown figure null; its own fields read 0.
     const { calories, protein, carbs, fat } = food.per100 ?? { ...food, calories: food.kcalPer100 };
-    openFoodDetail({
-      mode: 'search',
-      name: food.name,
-      kcalPer100: calories,
-      proteinPer100: protein,
-      carbsPer100: carbs,
-      fatPer100: fat,
-      fibrePer100: food.fibre,
-      slot: addSlot,
-    });
-    router.push('/food/detail');
+    pushOnce('/food/detail', () =>
+      openFoodDetail({
+        mode: 'search',
+        name: food.name,
+        kcalPer100: calories,
+        proteinPer100: protein,
+        carbsPer100: carbs,
+        fatPer100: fat,
+        fibrePer100: food.fibre,
+        slot: addSlot,
+      }),
+    );
   };
 
   // The design's one-tap add: the row's trailing + logs the result straight to
@@ -679,7 +682,7 @@ export default function FoodLogScreen() {
               title={t('foodLog.noMatches', { query: query.trim() })}
               message={t('foodLog.noMatchesHint')}
               actionLabel={t('foodLog.addCustomFood')}
-              onAction={() => router.push({ pathname: '/food/custom-food', params: { slot: addSlot } })}
+              onAction={() => pushOnce({ pathname: '/food/custom-food', params: { slot: addSlot } })}
             />
           ) : loadError ? (
             <ErrorState
@@ -711,7 +714,7 @@ export default function FoodLogScreen() {
             <Pressable
               haptic={false}
               minTapTarget={false}
-              onPress={() => router.push('/food/custom-food')}
+              onPress={() => pushOnce('/food/custom-food')}
               accessibilityLabel={t('foodLog.addCustomFood')}
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.md }}
             >

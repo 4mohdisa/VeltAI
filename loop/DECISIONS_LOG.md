@@ -16865,3 +16865,7 @@
 - 2026-12-05 00:14 Loop rejected the previous prompt for 8 numbered steps; this prompt uses 5 steps (the loop limit) and keeps the same single task.
 - 2026-12-05 00:14 Kept the queue order: Nutrition push first, one push per round, shared hook later, because the shared hook is a refactor and bug fixes come first in Row 31.
 - 2026-12-05 00:14 Extend the existing food tab test file instead of creating a new one, per repo practice.
+- 2026-12-05 00:16 Chose the food.tsx pushes next because the handover and queue list them as the open double tap bug in the same file as round 1246, so it stays one small fix.
+- 2026-12-05 00:16 Kept the history and insights pushes out of this round to hold the one step per round limit; they stay in the queue.
+- 2026-12-05 00:16 Did not start the shared push guard hook yet; it is larger than one round and comes after the food.tsx pushes are guarded.
+- 2026-12-05 00:16 Jev ranked run first with high confidence; I agree, no override.
