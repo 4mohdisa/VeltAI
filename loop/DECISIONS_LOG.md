@@ -17206,3 +17206,7 @@
 - 2026-12-05 02:01 Re-sent round 1321 with the branch rule written in full, because the loop rejected the previous prompt for not naming loop/phase4 only.
 - 2026-12-05 02:01 Kept the bug hunt ahead of the refactors, as before, because refactors do not count toward the Row 31 exit.
 - 2026-12-05 02:01 Kept Jev's advice to run (not ask or stop): the gates are green and the task is one small component.
+- 2026-12-05 02:02 Counted 1321 as a clean bug hunt round (no bug found), so the Row 31 exit is at 1 of 10.
+- 2026-12-05 02:02 Chose the queued 1322 refactor, which matches the planned order and Isa's rule that refactors split per component.
+- 2026-12-05 02:02 Kept the helper for useExportShare only this round; restore follows in 1323 so each prompt touches one component.
+- 2026-12-05 02:02 Did not add a never-cleared ref for the second Finish tap (1321 report): the existing guard is correct and the rounds 1316 tests cover it.
