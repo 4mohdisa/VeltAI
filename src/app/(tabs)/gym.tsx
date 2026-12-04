@@ -99,6 +99,19 @@ export default function GymLogScreen() {
       refetchCurrent();
     }, [refetchMonth, refetchCurrent]),
   );
+  // One push per visit, whichever row or button is tapped: a quick second tap would open its
+  // screen twice. Coming back to the Gym tab arms it again.
+  const opening = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      opening.current = false;
+    }, []),
+  );
+  const open = (href: Href) => {
+    if (opening.current) return;
+    opening.current = true;
+    router.push(href);
+  };
   const reload = useCallback(() => {
     refetch();
     refetchMonth();
@@ -158,7 +171,7 @@ export default function GymLogScreen() {
           <Card
             variant="elevated"
             padded={false}
-            onPress={() => router.push('/gym/streak')}
+            onPress={() => open('/gym/streak')}
             accessibilityLabel={t('gym.streakDetailLabel', { count: streak.current })}
             style={{ paddingVertical: space.md, paddingHorizontal: space.lg }}
           >
@@ -211,7 +224,7 @@ export default function GymLogScreen() {
             <GymSessionButton
               logged={false}
               disabled={gymLoading || gymError != null}
-              onPress={() => router.push('/gym/log-session')}
+              onPress={() => open('/gym/log-session')}
             />
           ) : null}
 
@@ -223,10 +236,10 @@ export default function GymLogScreen() {
           <SettingsList
             title={t('gym.training')}
             rows={[
-              { icon: 'calendar', label: t('gym.mySchedule'), onPress: () => router.push('/gym/schedule' as Href) },
-              { icon: 'barbell', label: t('gym.myWorkouts'), onPress: () => router.push('/gym/templates' as Href) },
-              { icon: 'snow', label: t('gym.applyStreakFreeze'), onPress: () => router.push('/gym/freeze') },
-              { icon: 'time', label: t('gym.sessionHistory'), onPress: () => router.push('/gym/history') },
+              { icon: 'calendar', label: t('gym.mySchedule'), onPress: () => open('/gym/schedule' as Href) },
+              { icon: 'barbell', label: t('gym.myWorkouts'), onPress: () => open('/gym/templates' as Href) },
+              { icon: 'snow', label: t('gym.applyStreakFreeze'), onPress: () => open('/gym/freeze') },
+              { icon: 'time', label: t('gym.sessionHistory'), onPress: () => open('/gym/history') },
             ]}
           />
         </Animated.View>

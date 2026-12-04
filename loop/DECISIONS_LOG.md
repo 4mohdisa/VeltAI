@@ -16820,3 +16820,11 @@
 - 2026-12-05 00:00 Chose the Food tab add button guard because the last report named it as the next task and it is the same bug class as 1236.
 - 2026-12-05 00:00 The loop note about a flagged report refers to the older handover; the latest report ran tsc (0 errors) and the changed Jest file, so no follow-up round was spent on it.
 - 2026-12-05 00:00 Kept the Gym tab and plan screen for a later round to stay inside the time box for this bug class.
+- 2026-12-05 00:02 Chose the Gym tab guard because it is the queued next item from the last report and matches the bug pattern fixed in 1235 and 1236 and in food.tsx.
+- 2026-12-05 00:02 Food tab's other unguarded pushes are logged as open, not in this round, to keep one fix per round.
+- 2026-12-05 00:02 Round 1240 stays the checkpoint; no full suite now.
+- 2026-12-05 00:02 Used one follow-up for the flagged Food tab report: its latest report was clean on checks, so no second follow-up is needed.
+- 2026-12-05 00:03 Round 1238 covers gym.tsx only. The last prompt was rejected for covering more than one screen, so the Gym tab and plan screen are split into separate rounds.
+- 2026-12-05 00:03 Food tab pushes (calendar, Nutrition, logged row and search result, custom food) and the plan screen push stay queued, one screen per round.
+- 2026-12-05 00:03 Notes rewritten under 600 words: finished items removed and repeated blocked items merged.
+- 2026-12-05 00:03 Reused the food.tsx openAdd pattern for the guard so the fix stays consistent across tabs.
