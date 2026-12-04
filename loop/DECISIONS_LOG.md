@@ -17244,3 +17244,6 @@
 - 2026-12-05 02:16 Checkpoint is due next round, since the last full run was 1319 and many rounds have passed since.
 - 2026-12-05 02:16 Refactor rounds do not count toward the Row 31 exit, so the clean round count stays at 0 of 10.
 - 2026-12-05 02:16 No ask action used. No new owner steps needed this round.
+- 2026-12-05 02:17 1331 chosen as the checkpoint per the loop note: tsc and full Jest only, no file changes. Jev's ask/stop lean does not apply because Isa cannot be asked and the task is read-only.
+- 2026-12-05 02:17 Go -race and lint moved to round 1332 so this round stays one task, as the loop note asks.
+- 2026-12-05 02:17 Round 1330 (onceForPaywall removed from See plans) accepted: its report says eslint and tsc are clean, 6 suites and 59 tests pass, and the removal proof fails 5 tests as expected. Counts as a gate round, not a clean round.
