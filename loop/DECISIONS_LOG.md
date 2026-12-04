@@ -17437,3 +17437,12 @@
 - 2026-12-05 03:27 Round 1372 freeze close fix counted as a bug found (close did nothing with nothing behind it). Clean streak stays at 0 of 10.
 - 2026-12-05 03:27 Refactor candidates are not counted toward Row 31, so they wait until after the bug round.
 - 2026-12-05 03:27 Checkpoint stays at 1380 as set by Isa's notes.
+- 2026-12-05 03:28 Round 1373 quick-add close fix accepted: it was a real bug, so it counts toward Row 31. Its report is clean, so no follow-up round.
+- 2026-12-05 03:28 Food screens with nothing behind the sheet fall back to /(tabs)/food, the same route ai-consent and ai-query use.
+- 2026-12-05 03:28 Quick add still stays open after a successful log (AUDIT_REPORT M4). A second tap can log the entry twice. Parked for Isa's call. Not a loop task.
+- 2026-12-05 03:28 saved.tsx chosen next: same identical close bug as quick-add, next in the queue, counts only if it finds a bug.
+- 2026-12-05 03:28 Checkpoint stays at round 1380.
+- 2026-12-05 03:29 Rewrote the rejected prompt to 5 numbered steps, the loop cap. The older brief's 8-step allowance does not apply.
+- 2026-12-05 03:29 Chose saved.tsx as the next task, as the notes queue and the last report recommend. It is one screen with one test.
+- 2026-12-05 03:29 Fallback route is /(tabs)/food, the same as quick-add, because saved foods are logged on the Food tab.
+- 2026-12-05 03:29 Kept Isa's open questions in NEXT and Blocked on Isa. None are approved by this round.

@@ -29,6 +29,7 @@ import { SLOTS, foodItemFromSaved } from '@/lib/data/mappers';
 import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
 import { overEntryLimit } from '@/lib/food/entryLimits';
 import { formatDecimal } from '@/lib/units';
+import { closeOrFallback } from '@/lib/nav';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
 
 const toEditable = (f: SavedFood): DetailItem => ({ id: f.id, ...foodItemFromSaved(f) });
@@ -72,7 +73,7 @@ export default function SavedFoodsScreen() {
   };
 
   return (
-    <SheetContent variant="leading" title={t('food.savedTitle')} onClose={() => router.canGoBack() && router.back()}>
+    <SheetContent variant="leading" title={t('food.savedTitle')} onClose={() => closeOrFallback(router, '/(tabs)/food')}>
       <TextField
         placeholder={t('food.savedSearchPlaceholder')}
         value={query}

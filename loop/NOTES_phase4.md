@@ -1,34 +1,32 @@
-# Lume Loop Notes: Phase 4 (1373 next)
+# Lume Loop Notes: Phase 4 (1374 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. One screen or component per prompt. Max 8 numbered steps. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. One screen or component per prompt. Max 5 numbered steps per prompt (loop cap: an 8-step prompt was rejected at 1373). Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1370 clean: tsc 0; Jest 557 suites, 4,884 tests, 10 snapshots. Next checkpoint: 1380.
 
 ## Row 31 exit
 Clean bug-free rounds in a row: 0 of 10 (reset by 1372).
-Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369, 1372. All fixed.
-Not counted: gate, render, closing-check without a bug, refactor, wording, checkpoint, follow-up, read-only, comment, rejected prompt, safety cleanup rounds.
+Bugs found: 1351, 1358, 1359, 1360, 1366, 1367, 1369, 1372, 1373 (quick-add close). All fixed.
+Not counted: gate, render, closing check without a bug, refactor, wording, checkpoint, follow-up, read-only, comment, rejected prompt, safety cleanup.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
 
 ## Code notes
-Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze takes no day, every freeze is today, waits for server (mutations.ts). Freezes never queued. Freeze refund on same-day training in gymStore.ts. Close fallback: closeOrFallback(nav, fallbackPath) in src/lib/nav.ts (used by freeze.tsx).
+Owner guard: src/lib/ownerGuard.ts. Freeze: applyFreeze takes no day, always today, waits for server (mutations.ts). Freezes never queued. Freeze refund on same-day training in gymStore.ts. Close fallback: closeOrFallback(nav, fallbackPath) in src/lib/nav.ts.
 402 paywall: onePaywallAtATime (src/lib/billing/upgradePrompt.ts). Restore: oneRestoreAtATime (src/lib/billing/restoreGuard.ts). Push guard: usePushOnce (src/lib/nav.ts).
 Food writes: logMeal (queued), saveFoodLog (waits for server), saveFood and unsaveFood (queued via runOrQueue).
 Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
 
 ## Loop queue
-Now: 1373 quick-add.tsx: stale data after write check and close fallback (counts if it finds a bug).
-Next: one-screen rounds with closeOrFallback: saved.tsx, add.tsx, detail.tsx, custom-food.tsx, new-recipe.tsx, session.tsx (each counts only if it finds a bug).
-Later: 1374+ bug hunt by reading one screen's code for stale data after a write (counts).
+Now: 1374 saved.tsx close fallback to /(tabs)/food (counts if it finds a bug).
+Next: one-screen rounds with closeOrFallback: add.tsx, detail.tsx, custom-food.tsx, new-recipe.tsx, session.tsx (each counts only if it finds a bug).
+Later: 1380 checkpoint. Then bug hunt: read one screen's code for stale data after a write (counts).
 Later (refactor, not counted): log-session.tsx and muscles.tsx inline close copies; five freeze duplicates; sendSavedDelete and sendDelete near copies.
-Later: log-session.tsx line 74 English fallback 'Exercise'.
-Later: quick log during in-flight freeze leaves device out of step until refresh.
-Later: createTemplate has no idempotency key.
-Parked for Isa decision: saved-food create Idempotency-Key (needs unique key, hosted migration).
+Later: log-session.tsx line 74 English fallback 'Exercise'. Quick log during in-flight freeze leaves device out of step until refresh. createTemplate has no idempotency key.
+Parked for Isa decision: saved-food create Idempotency-Key (needs hosted migration). Quick add stays open after success (possible double log).
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -45,17 +43,18 @@ Parked for Isa decision: saved-food create Idempotency-Key (needs unique key, ho
 12. Is a streak or freeze change from another device shown only after pull-to-refresh or relaunch acceptable?
 13. Freeze sheet: is a reason line for disabled Done wanted? (needs en string)
 14. Should schedule saves that fail offline queue like food logs, or keep rolling back?
+15. Quick add after a successful log: close to Food tab, or stay open (double log risk)?
 
 ## Blocked on Isa (do not retry)
-gymSession.unitKg always says kg (needs en only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit (kg or user unit). Gym leave alert status-read failure. Delete workout control. Offline freeze behaviour. es and fr gym.freeze.failed. Lb label for gym value box. Whether launch needs a way to delete a workout. Saved-food Idempotency-Key migration.
+gymSession.unitKg always says kg (needs en-only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure. Delete workout control. Offline freeze behaviour. es and fr gym.freeze.failed. Lb label for gym value box. Whether launch needs a way to delete a workout. Saved-food Idempotency-Key migration.
 
 ## Not fixed (spotted)
-Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. Dev builds seeded from mock data have no lastGymDate. editSavedFood is local only, lost on refresh. If saved-food delete is refused outright, dish returns on refresh with no message. Freeze sheet offers Done on a day already trained. freezeDate and frozenDates both store the freeze day. Schedule save that fails offline rolls back, not queued. sendSavedDelete and sendDelete near copies. Close does nothing when nothing is behind a sheet (quick-add, saved, add, detail, custom-food, new-recipe, session). 65 old .bak files in /tmp (not ours, leave alone).
+Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. planned_weight_unit is on template_exercises, not gym_exercises. units.ts: LB_PER_KG and LB_TO_KG not exact reciprocals. editSavedFood is local only, lost on refresh. Saved-food delete refused outright: dish returns on refresh with no message. Freeze sheet offers Done on a day already trained. freezeDate and frozenDates both store the freeze day. Schedule save that fails offline rolls back, not queued. Close does nothing with nothing behind the sheet in add, detail, custom-food, new-recipe, session (saved in progress). 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session. Refactors, comment fixes and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline instead of queueing. Freeze takes no day, always today. Prompts cover one screen or component. Checkpoint at 1380.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session. Refactors and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline instead of queueing. Freeze takes no day, always today. Prompts cover one screen or component and at most 5 numbered steps. Food screens with nothing behind the sheet fall back to /(tabs)/food. Checkpoint at 1380.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists.
