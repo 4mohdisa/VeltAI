@@ -638,6 +638,61 @@ func TestSavedUpdateMissingFoodName400(t *testing.T) {
 	}
 }
 
+// A saved dish is held to the per-item bounds a food log is (food.ValidateItemValues),
+// on create and on update.
+func TestSavedBounds(t *testing.T) {
+	type boundCase struct {
+		name  string
+		field string
+		value float64
+		ok    bool
+	}
+	limits := map[string]float64{"calories": food.MaxItemCalories}
+	for _, macro := range []string{"protein", "carbs", "fat", "fibre"} {
+		limits[macro] = food.MaxItemMacroG
+	}
+	var cases []boundCase
+	for field, limit := range limits {
+		cases = append(cases,
+			boundCase{field + " at the limit", field, limit, true},
+			boundCase{field + " one over", field, limit + 1, false},
+			boundCase{field + " negative", field, -1, false},
+		)
+	}
+	for _, tc := range cases {
+		body := map[string]any{"food_name": "Feast", "calories": 500, tc.field: tc.value}
+		t.Run("create "+tc.name, func(t *testing.T) {
+			f := &fakeStore{}
+			rr := do(t, newMux(f, nil), "POST", "/api/food/saved", "user_1", body)
+			want := http.StatusBadRequest
+			if tc.ok {
+				want = http.StatusCreated
+			}
+			if rr.Code != want {
+				t.Fatalf("status = %d, want %d: %s", rr.Code, want, rr.Body.String())
+			}
+			if stored := len(f.saved) == 1; stored != tc.ok {
+				t.Errorf("stored = %v, want %v", stored, tc.ok)
+			}
+		})
+		t.Run("update "+tc.name, func(t *testing.T) {
+			f := &fakeStore{}
+			s, _ := f.CreateSaved(context.Background(), food.SavedFood{UserID: "user_1", FoodName: "Bar", Calories: 100})
+			rr := do(t, newMux(f, nil), "PUT", "/api/food/saved/"+s.ID, "user_1", body)
+			want := http.StatusBadRequest
+			if tc.ok {
+				want = http.StatusOK
+			}
+			if rr.Code != want {
+				t.Fatalf("status = %d, want %d: %s", rr.Code, want, rr.Body.String())
+			}
+			if changed := f.saved[0].FoodName == "Feast"; changed != tc.ok {
+				t.Errorf("changed = %v, want %v", changed, tc.ok)
+			}
+		})
+	}
+}
+
 func TestSavedDeleteOtherUser403(t *testing.T) {
 	f := &fakeStore{}
 	s, _ := f.CreateSaved(context.Background(), food.SavedFood{UserID: "user_2", FoodName: "Bar"})

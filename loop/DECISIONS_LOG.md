@@ -17523,3 +17523,6 @@
 - 2026-12-05 03:59 Chose the checkpoint follow-up first: the loop flagged the report as partly done, and the full Go suite was not re-run after the route fix. This is the one allowed follow-up round.
 - 2026-12-05 03:59 Next round goes to the Go saved-food bounds task, which is the top loop queue item.
 - 2026-12-05 03:59 Full Go -race run counts as the checkpoint, not as a closing check, so the closing check rule does not apply.
+- 2026-12-05 04:00 Round 1392: chose the Go saved-food bounds task (candidate 1) because it is the next queued item and closes a real server gap where the app checks limits but the backend does not.
+- 2026-12-05 04:00 Refactors (candidates 2 and 3) do not count toward Row 31 and wait until the bounds task is done.
+- 2026-12-05 04:00 Kept the checkpoint due at round 1400 and did not run a full suite this round.

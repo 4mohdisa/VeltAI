@@ -405,8 +405,8 @@ func (h *handler) listSaved(w http.ResponseWriter, r *http.Request) {
 	httpx.JSON(w, http.StatusOK, saved)
 }
 
-// decodeSaved reads a saved food from the body for the signed-in user. False means
-// the 400 is written.
+// decodeSaved reads a saved food from the body for the signed-in user, held to the
+// same per-item bounds as a food log. False means the 400 is written.
 func decodeSaved(w http.ResponseWriter, r *http.Request) (SavedFood, bool) {
 	var s SavedFood
 	if err := httpx.Decode(r, &s); err != nil {
@@ -415,6 +415,10 @@ func decodeSaved(w http.ResponseWriter, r *http.Request) (SavedFood, bool) {
 	}
 	if strings.TrimSpace(s.FoodName) == "" {
 		httpx.Error(w, http.StatusBadRequest, "food_name is required")
+		return s, false
+	}
+	if msg := ValidateItemValues(s.Calories, s.Protein, s.Carbs, s.Fat, s.Fibre, nil); msg != "" {
+		httpx.Error(w, http.StatusBadRequest, msg)
 		return s, false
 	}
 	s.UserID = auth.UserID(r.Context())
