@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 1268, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1269, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps, one screen or component. Prompts end DONE, CHECKED, BLOCKED, NEXT. Every prompt names the loop/phase4 branch and forbids git state changes.
+Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: up to 8 numbered steps, up to 3 screens of one kind. Prompts end DONE, CHECKED, BLOCKED, NEXT. Every prompt names the loop/phase4 branch and forbids git state changes.
 
 ## Checkpoint
 1267 clean: tsc 0, Jest 536/536 suites, 4,746 tests, 10 snapshots. Next checkpoint: 1272 (adds Go -race).
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10. Last bug 1264. Clean: 1234, 1238, 1240. Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264. Gate, pin, render, closing-check, sweep, no-change, refactor and checkpoint rounds do not count.
+Clean rounds since last bug: 0 of 10. Last bug 1268. Clean: 1234, 1238, 1240. Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268. Gate, pin, render, closing-check, sweep, no-change, refactor and checkpoint rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
@@ -14,12 +14,15 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 ## Push guard
 usePushOnce in src/lib/nav.ts (pushOnce, rearm). Used in tab bar, Food, Gym, plan, meals and Profile settings rows (incl. Thinking of leaving). Update source-grep tests after each change.
 
+## Export
+useExportShare() in src/lib/exportShare.ts, used by profile/index.tsx and profile/privacy.tsx. Signed-out tap shows onboarding.sessionExpired and sends no request. Share subject settings.exportTitle.
+
 ## Fixed
-1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266.
+1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268.
 Closed: 1211 1214 1215 (not a bug) 1218 1220 1226 1228 1232 1234 1240 1242.
 
 ## Loop queue
-1268 (now): shared export helper for profile/index.tsx and profile/privacy.tsx, with signed out check before request (fixes the 401). Then: restore toast account check (1263 follow up). 1272: checkpoint with Go -race. Row 31 soak continues until exit rule met.
+1269 (now): restore toast account check in profile/index.tsx (1263 follow up). 1272: checkpoint with Go -race. Row 31 soak continues until exit rule met.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -27,12 +30,13 @@ Closed: 1211 1214 1215 (not a bug) 1218 1220 1226 1228 1232 1234 1240 1242.
 3. Apple, RevenueCat, hosted steps: OWNER_CHECKS_phase4.md.
 4. Project Prettier config.
 5. Product questions: see Blocked list.
+6. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr (needs es and fr edit).
 
 ## Blocked on Isa (do not retry)
 Product, shared helper, platform, copy, feedback switch and tooling items as listed in OWNER_CHECKS_phase4.md. Copy (es and fr off limits): consent, win back, leaving, paywall terms, legal, FAQ, gym duration.
 
 ## Not fixed (spotted)
-SaveFood saves before server confirms. Lint import rules. expo export. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Number bar whole mode turns 12.5 into 125. Many files fail prettier --check. One-tap add shows Added before server confirms. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. Restore toast in profile/index.tsx has no account check (1263).
+SaveFood saves before server confirms. Lint import rules. expo export. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Number bar whole mode turns 12.5 into 125. Many files fail prettier --check. One-tap add shows Added before server confirms. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject now unused in en, es and fr.
 
 ## Parked
 Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx.

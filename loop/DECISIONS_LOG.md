@@ -16965,3 +16965,8 @@
 - 2026-12-05 00:43 Signed out export is fixed inside the helper (session check before request), so it is one change.
 - 2026-12-05 00:43 Restore toast check deferred to the next round to keep this prompt to one component.
 - 2026-12-05 00:43 Checkpoint with Go -race stays at 1272 per the queue.
+- 2026-12-05 00:46 Chose the restore toast account check because it is the next item in the loop queue and is a real bug (1263 follow up).
+- 2026-12-05 00:46 Recorded round 1268 as a bug fix (signed-out export sent a request and got a 401), which resets the clean round count to 0 of 10.
+- 2026-12-05 00:46 Parked removal of settings.privacyDetails.exportSubject: it needs Isa's OK to edit es and fr, and es and fr are off limits by his override.
+- 2026-12-05 00:46 Kept Row 31 PARTIAL. Its exit rule (10 clean rounds with gates green) is not met yet.
+- 2026-12-05 00:46 Did not treat the Jev 'ask' signal as a reason to stop. Isa's rule is never to ask, so the action is run.
