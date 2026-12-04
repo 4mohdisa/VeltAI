@@ -31,6 +31,8 @@ import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
 import { logGymSession } from '@/lib/data';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { useUnitPreferences } from '@/lib/settings/store';
+import type { WeightUnit } from '@/lib/units';
 
 // One row in the checklist — a planned template exercise or a user-added extra.
 type Row = {
@@ -157,8 +159,9 @@ function summaryOf(row: Row, t: TFunction): string {
 }
 
 // Collapse a row's state into the single GymExercise the API stores (one row per
-// exercise): the top set by weight drives weight/reps; sets = how many logged.
-function inputFor(row: Row, st: RowState | undefined): GymExerciseInput | null {
+// exercise): the top set by weight drives weight/reps; sets = how many logged. A
+// weight with no unit from the last session or plan is in the user's weight unit.
+function inputFor(row: Row, st: RowState | undefined, weightUnit: WeightUnit): GymExerciseInput | null {
   if (!st || !st.checked) return null;
   if (row.isCardio) {
     // Schema-driven cardio → send the captured parameters (the backend computes
@@ -186,7 +189,7 @@ function inputFor(row: Row, st: RowState | undefined): GymExerciseInput | null {
     sets: st.sets.length > 0 ? st.sets.length : undefined,
     reps: top?.reps ?? firstReps,
     weight: top?.weight,
-    weight_unit: top !== null ? seedOf(row).weight_unit ?? 'kg' : undefined,
+    weight_unit: top !== null ? seedOf(row).weight_unit ?? weightUnit : undefined,
     rest_seconds: row.planned.rest_seconds,
     rpe: st.rpe != null && st.rpe >= 1 ? st.rpe : undefined, // 0 = "not set"
   };
@@ -201,6 +204,7 @@ export default function GymSessionScreen(): JSX.Element {
 
 function GymSession({ session }: { session: number }): JSX.Element {
   const { t } = useTranslation();
+  const weightUnit = useUnitPreferences().weight;
   const { today, loading, isError, refetch, revalidate } = useToday();
   const { sessions: history } = useGymRange(HISTORY_DAYS, useLocalDay());
   const navigation = useNavigation();
@@ -434,7 +438,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
       const all = [...plannedRows, ...extras];
       const inputs = all
-        .map((r) => inputFor(r, states[r.key] ?? initialStateFor(r, mode)))
+        .map((r) => inputFor(r, states[r.key] ?? initialStateFor(r, mode), weightUnit))
         .filter((x): x is GymExerciseInput => x !== null);
       const doneCount = plannedRows.filter((r) => (states[r.key] ?? initialStateFor(r, mode)).checked).length;
       const rate = plannedRows.length > 0 ? doneCount / plannedRows.length : undefined;
@@ -461,7 +465,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
         revalidate();
       }
     },
-    [plannedRows, extras, states, today, mode, revalidate],
+    [plannedRows, extras, states, today, mode, revalidate, weightUnit],
   );
 
   // A second workout on a logged day is allowed, but only once the user confirms it.

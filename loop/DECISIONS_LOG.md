@@ -17121,3 +17121,11 @@
 - 2026-12-05 01:35 Bug 1298 recorded as fixed in rounds 1299 (backend) and 1300 (app); it does not count as a clean round.
 - 2026-12-05 01:35 Clean round counter reset to 0 of 10; the bodyweight-as-1 volume issue is queued, not fixed this round.
 - 2026-12-05 01:35 Kept the 5-step prompt cap from the loop rule; no code change unless a gate is red.
+- 2026-12-05 01:37 Chose the weight_unit fallback over bodyweight volume: wrong saved unit is a data correctness bug for lb users, so it goes first.
+- 2026-12-05 01:37 Jev ranked a different order; kept my pick because the fix is small, data correctness is at stake, and the item is already in the queue. Jev is advisory only.
+- 2026-12-05 01:37 Row 31 counter stays at 0 of 10: this round is a bug fix and counts as a bug round.
+- 2026-12-05 01:37 Rewrote the rejected round 1302 prompt to name the loop/phase4 branch rule first, read .git/HEAD before any edit, and forbid any git command that changes history or the branch.
+- 2026-12-05 01:37 Kept the prompt to 5 numbered steps, one component, and the four-line report format, per the loop rules.
+- 2026-12-05 01:37 Chose the weight_unit fallback because it is a real data bug (lb sets saved as kg) and a small, testable fix.
+- 2026-12-05 01:37 Counted round 1303 as a bug round, since it fixes a bug found by bug hunting. The clean-round counter stays at 0 of 10.
+- 2026-12-05 01:37 Kept Jev's signals out of the prompt. Jev's 27% ask score was not used; the loop never asks.
