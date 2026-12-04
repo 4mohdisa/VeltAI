@@ -17514,3 +17514,9 @@
 - 2026-12-05 03:56 A new en-only key is allowed when no existing key fits; es and fr stay untouched and fall back to English.
 - 2026-12-05 03:56 Kept the prompt to one screen and 5 numbered steps, per the loop rule.
 - 2026-12-05 03:56 Go saved-food bounds stay on the list for a later round; the Go side is a server check, not a screen change.
+- 2026-12-05 03:57 Chose the checkpoint first because the notes schedule it at 1390 and the last full run was at 1382; the Go bounds task follows it.
+- 2026-12-05 03:57 Notes file rewritten to drop the finished round 1389 item and the stale 'Not fixed' entry for the log-session fallback, which the latest report fixed.
+- 2026-12-05 03:57 No Jev signals this round, so the choice rests on the loop queue in the notes.
+- 2026-12-05 03:57 Chose the round 1390 checkpoint. The previous checkpoint prompt was rejected by the loop (6 steps), so it is due again now, and this prompt has 5 steps to satisfy both the loop limit and Isa's 8 step override.
+- 2026-12-05 03:57 Kept the Go saved-food bounds task as the next task after this checkpoint, because it is the top item in the loop queue and is a server side safety gap.
+- 2026-12-05 03:57 Refactors do not count toward Row 31 and stay parked behind the bug hunt.

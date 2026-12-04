@@ -82,6 +82,7 @@ var authzRoutes = []authzRoute{
 	{"GET /api/food/portion-memory", protected, ""},
 	{"GET /api/food/saved", protected, ""},
 	{"POST /api/food/saved", protected, ""},
+	{"PUT /api/food/saved/{id}", protected, ""},
 	{"DELETE /api/food/saved/{id}", protected, ""},
 
 	{"GET /api/gym/sessions", protected, ""},
