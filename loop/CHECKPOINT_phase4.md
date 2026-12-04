@@ -1,0 +1,7 @@
+## Round 1349: full checkpoint after the units refactor (rounds 1347 and 1348)
+
+- tsc --noEmit errors: 0
+- Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 550 of 550 suites passed, 4,866 of 4,866 tests passed, 10 of 10 snapshots passed
+- Go test -race -count=1 ./...: 50 packages ok, 0 failed (10 packages have no test files)
+- ESLint (expo lint src scripts --max-warnings 0): 0 findings
+- Fix made: none, every gate passed

@@ -17310,3 +17310,10 @@
 - 2026-12-05 02:39 kgPerLb = 0.45359237 in gym/schedule.go stays as it is: the precision is deliberate, and changing it would shift stored muscle totals. Ruling recorded here so it is not raised again.
 - 2026-12-05 02:39 Refactor rounds (1347) do not count toward Row 31 exit.
 - 2026-12-05 02:39 Next round is a bug hunt round (counts toward exit) on the gym session save and finish paths, not more refactors.
+- 2026-12-05 02:41 Chose the full checkpoint first: the last refactor touched shared app and server code, and the notes set the next full checkpoint at round 1350.
+- 2026-12-05 02:41 Jev suggested ask or stop. Ask is never allowed. Stop is not warranted: no gate is red and no step is dangerous. Run chosen.
+- 2026-12-05 02:41 Kept the kgPerLb constant untouched, as the 1348 ruling says.
+- 2026-12-05 02:41 Compressed the notes to fit the 600 word limit. No open item was dropped, only shortened.
+- 2026-12-05 02:41 Chose the full checkpoint: the last refactor touched shared app and server code, and the handover NEXT line asks for it.
+- 2026-12-05 02:41 Kept the prompt to 5 numbered steps because the loop rejected the 8 step prompt. This follows the loop's current limit over the brief's older 8 step override.
+- 2026-12-05 02:41 Bug hunt on gym save and finish paths stays next after this checkpoint, since the checkpoint is a closing gate and does not count toward the exit rule.
