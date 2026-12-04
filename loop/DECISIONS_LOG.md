@@ -17291,3 +17291,8 @@
 - 2026-12-05 02:28 Round 1342 onceForPaywall: the guard was already removed in round 1330 and the report confirms no code or test names it. Marked done and dropped from the queue, because it came back five times.
 - 2026-12-05 02:28 Chose the server unit validation (candidate 1) over the literal refactor: it is a real input gap, and the refactor does not count toward the Row 31 exit.
 - 2026-12-05 02:28 Accepted height units are 'cm' and 'in' because the app sends cm only and the server reads 'in'. 'ftin' stays display only and is not accepted by the server.
+- 2026-12-05 02:31 Chose the gym unit bug round: it is a real data integrity gap found in the same class as round 1343, and bug rounds count toward the Row 31 exit.
+- 2026-12-05 02:31 Removed onceForPaywall from the loop queue: the notes say it was removed in round 1330 and the handover entry is stale.
+- 2026-12-05 02:31 Server now refuses unknown body units (round 1343), so the clean round count stays at 0 of 10.
+- 2026-12-05 02:31 Left the 0.453592 and 2.54 literal refactor for a later round because refactors do not count toward the exit and a bug round comes first.
+- 2026-12-05 02:31 Hosted migration application stays an owner step recorded in OWNER_CHECKS_phase4.md.

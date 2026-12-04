@@ -173,6 +173,17 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 - [ ] **Apply `supabase/migrations/20261130000001_feedback_feature_rating.sql` to hosted Supabase before deploying the backend.** The deploy order matters: without it every feedback save and My feedback read fails. The old backend keeps working after it is applied.
 - [ ] **Apply `supabase/migrations/20261201000001_food_logs_user_food_name_idx.sql` to hosted Supabase at a quiet time.** It adds one index and blocks food log writes while it builds. The backend works with or without it.
 - [ ] **Apply `supabase/migrations/20261201000002_scan_sessions_food_log_set_null.sql` to hosted Supabase with the normal migration step.** Until then, deleting a scanned food on the hosted backend returns 500.
+- [ ] **Check the unit columns, then apply `supabase/migrations/20261205000001_body_unit_checks.sql` and `supabase/migrations/20261205000002_gym_unit_checks.sql` to hosted Supabase.** They add check constraints: `onboarding.height_unit` cm or in, `onboarding.weight_unit`, `goals.weight_unit`, `gym_exercises.weight_unit` and `template_exercises.planned_weight_unit` kg or lb, null allowed. Any existing row with another value makes the file fail and roll back whole, so run this first and fix or null out any row it returns:
+
+  ```sql
+  select 'onboarding.height_unit' as col, height_unit as val, count(*) from onboarding where height_unit not in ('cm', 'in') group by 2
+  union all select 'onboarding.weight_unit', weight_unit, count(*) from onboarding where weight_unit not in ('kg', 'lb') group by 2
+  union all select 'goals.weight_unit', weight_unit, count(*) from goals where weight_unit not in ('kg', 'lb') group by 2
+  union all select 'gym_exercises.weight_unit', weight_unit, count(*) from gym_exercises where weight_unit not in ('kg', 'lb') group by 2
+  union all select 'template_exercises.planned_weight_unit', planned_weight_unit, count(*) from template_exercises where planned_weight_unit not in ('kg', 'lb') group by 2;
+  ```
+
+  The backend already refuses other values, so deploy it with or before these files.
 - [ ] **Choose the hosted pool size.** The server now defaults to 10 connections unless `LUME_DB_MAX_CONNS` or `pool_max_conns` says otherwise. Keep the total across instances below the database's connection limit.
 - [ ] Row 30: in hosting, rename any variable that still has the old product prefix to `LUME_*` (old names still work, with a warning) and remove the old daily free scans variable (nothing reads it); in production Clerk, allow the `lume://` scheme, not `veltai://`.
 

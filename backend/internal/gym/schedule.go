@@ -282,6 +282,11 @@ func (h scheduleHandler) createTemplate(w http.ResponseWriter, r *http.Request) 
 		httpx.Error(w, http.StatusBadRequest, "name is required")
 		return
 	}
+	for _, ex := range in.Exercises {
+		if !validWeightUnit(w, "planned_weight_unit", ex.PlannedWeightUnit) {
+			return
+		}
+	}
 	t, err := h.s.CreateTemplate(r.Context(), auth.UserID(r.Context()), in.Name, in.EstimatedDurationMinutes, in.Exercises)
 	if errors.Is(err, ErrNotFound) {
 		httpx.Error(w, http.StatusNotFound, "exercise not found")
@@ -364,6 +369,9 @@ func (h scheduleHandler) addTemplateExercise(w http.ResponseWriter, r *http.Requ
 		httpx.Error(w, http.StatusBadRequest, "exercise_id is required")
 		return
 	}
+	if !validWeightUnit(w, "planned_weight_unit", in.PlannedWeightUnit) {
+		return
+	}
 	te, err := h.s.AddTemplateExercise(r.Context(), t.ID, in)
 	if errors.Is(err, ErrNotFound) {
 		httpx.Error(w, http.StatusNotFound, "exercise not found")
@@ -423,6 +431,9 @@ func (h scheduleHandler) patchTemplateExercise(w http.ResponseWriter, r *http.Re
 		te.PlannedWeight = in.PlannedWeight
 	}
 	if in.PlannedWeightUnit != nil {
+		if !validWeightUnit(w, "planned_weight_unit", in.PlannedWeightUnit) {
+			return
+		}
 		te.PlannedWeightUnit = in.PlannedWeightUnit
 	}
 	if in.PlannedDurationMinutes != nil {

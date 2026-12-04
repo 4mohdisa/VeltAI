@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 1343 next)
+# Lume Loop Notes: Phase 4 (round 1344 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps (loop limit), up to 3 screens of one kind. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
 1338 (done, clean): tsc 0 errors; Jest --ci 550 suites, 4,866 tests, 10 snapshots; Go -race 50 ok; lint 0.
 Next full checkpoint: round 1353.
 
 ## Row 31 exit
-Clean rounds since last bug: 0 of 10 (last bug 1334: barcode scanner closed during lookup opened detail sheet; fixed with mounted ref).
+Clean rounds since last bug: 0 of 10 (last bug 1343: server accepted unknown body units; fixed with validation and check constraints).
 Not counted: gate, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
 Counted: bug rounds.
 
@@ -16,16 +16,17 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 
 ## Code notes
 Owner guard: src/lib/ownerGuard.ts, ownerGuard(current) gives once per owner mark plus isCurrent().
-402 paywall: onePaywallAtATime in src/lib/billing/upgradePrompt.ts. See plans is guarded by it. onceForPaywall removed (round 1330).
+402 paywall: onePaywallAtATime in src/lib/billing/upgradePrompt.ts. onceForPaywall removed (round 1330).
 Shared restore guard: oneRestoreAtATime in src/lib/billing/restoreGuard.ts.
 Push guard: usePushOnce in src/lib/nav.ts.
 Barcode scanner: mounted ref in src/app/food/barcode-scan.tsx.
 Food detail: lookup effect in src/app/food/detail.tsx has an active flag no test can prove. Leave it.
 Decimal entry: NumberEntryBar sanitise. Whole-number mode: comma is a thousands separator.
 Height: app sends cm only; 'ftin' is display only; server reads 'in' only.
+Body units: onboarding and PUT /api/goals refuse unknown height and weight units (unitIs helper). Migration 20261205000001 adds check constraints on onboarding and goals.
 
 ## Loop queue
-1343 (running): server rejects unknown weight_unit and height_unit (test first, then fix, then check constraint migration).
+1344 (next): gym_exercises weight_unit and planned_weight_unit accept any string (server validation, test first, then migration).
 Next: checkpoint (1353).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor, does not count).
 Later: mutation proof of bodyFromOnboarding unit-path tests; add lb, in, null unit, null value cases.
@@ -36,16 +37,17 @@ Later: stored muscle totals stay mixed kg and lb until rebuilt (server).
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
 2. Install Maestro. Set a +clerk_test E2E_EMAIL.
 3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
-4. Project Prettier config.
-5. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr.
-6. Name the screen and button for the save-before-confirm food bug, if still seen.
-7. Decide Go 'active' (1.725) activity level: add to app or remove from Go.
-8. Confirm paste readings: '1,234.5' gives 1234.5; '0,500' gives 0.5; '1.234,5' gives 1234.5; '1.234' stays 1.234; '12.345,678' refused at the 6 character cap.
-9. Decide the comma in whole-number mode.
-10. Decide the lb label for the gym value box, and whether muscle volume numbers get a unit label.
-11. Decide bodyweight reps in /gym/muscles volume: a keep, or b count as 0.
-12. Approve es and fr edit for plannedSetsWeight (space before unit).
-13. Confirm ownerGuard clears its mark when a run ends.
+4. Apply migration 20261205000001 to hosted only after checking body unit columns for other values.
+5. Project Prettier config.
+6. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr.
+7. Name the screen and button for the save-before-confirm food bug, if still seen.
+8. Decide Go 'active' (1.725) activity level: add to app or remove from Go.
+9. Confirm paste readings: '1,234.5' gives 1234.5; '0,500' gives 0.5; '1.234,5' gives 1234.5; '1.234' stays 1.234; '12.345,678' refused at the 6 character cap.
+10. Decide the comma in whole-number mode.
+11. Decide the lb label for the gym value box, and whether muscle volume numbers get a unit label.
+12. Decide bodyweight reps in /gym/muscles volume: a keep, or b count as 0.
+13. Approve es and fr edit for plannedSetsWeight (space before unit).
+14. Confirm ownerGuard clears its mark when a run ends.
 
 ## Blocked on Isa (do not retry)
 Gym value box always says kg (gymSession.unitKg). Needs an en only key.
@@ -61,6 +63,6 @@ Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --chec
 Detail sheet active flag test (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard. About 60 old /tmp/*.bak files (not ours, leave alone).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward the exit. Prompts capped at 5 numbered steps. Repeated report on one task: park and move on (round 1342).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Bug rounds count toward the exit. Repeated report on one task: park and move on (round 1342). Server refuses unknown body units (round 1343).
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting.

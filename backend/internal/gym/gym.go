@@ -381,7 +381,7 @@ func (h handler) createExercise(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusBadRequest, "name is required")
 		return
 	}
-	if !validRPE(w, in.RPE) {
+	if !validRPE(w, in.RPE) || !validWeightUnit(w, "weight_unit", in.WeightUnit) {
 		return
 	}
 	e := Exercise{
@@ -411,6 +411,16 @@ func (h handler) createExercise(w http.ResponseWriter, r *http.Request) {
 func validRPE(w http.ResponseWriter, rpe *int) bool {
 	if rpe != nil && (*rpe < 1 || *rpe > 10) {
 		httpx.Error(w, http.StatusBadRequest, "rpe must be between 1 and 10")
+		return false
+	}
+	return true
+}
+
+// validWeightUnit allows an absent unit (kg) or kg or lb (mirrors the DB CHECK); any
+// other value would be read as kg, so it writes 400 and returns false.
+func validWeightUnit(w http.ResponseWriter, field string, unit *string) bool {
+	if unit != nil && *unit != "kg" && *unit != "lb" {
+		httpx.Error(w, http.StatusBadRequest, field+" must be kg or lb")
 		return false
 	}
 	return true
@@ -453,6 +463,9 @@ func (h handler) patchExercise(w http.ResponseWriter, r *http.Request) {
 		e.Weight = in.Weight
 	}
 	if in.WeightUnit != nil {
+		if !validWeightUnit(w, "weight_unit", in.WeightUnit) {
+			return
+		}
 		e.WeightUnit = in.WeightUnit
 	}
 	if in.RestSeconds != nil {
