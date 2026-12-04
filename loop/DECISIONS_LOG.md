@@ -17184,3 +17184,13 @@
 - 2026-12-05 01:56 es-style '1.234,5' rule: dot is thousands and comma is decimal only when the last separator is a comma and every dot separates 3-digit groups. Chosen by me because the queue asked for it; Isa should confirm (added to his list).
 - 2026-12-05 01:56 Plain '1.234' in decimal mode stays 1.234: it is ambiguous and no rule was approved to change it.
 - 2026-12-05 01:56 Refactors (busy guard dedupe, literal folding) stay parked: they do not count toward the Row 31 exit.
+- 2026-12-05 01:58 Chose the queued refactor: it is the next item in the loop queue and the 1317 report names it as NEXT. It does not count toward the Row 31 exit, so the exit count stays at 0 of 10.
+- 2026-12-05 01:58 Kept the 1317 decimal rule as built ('1.234,5' gives 1234.5, '1.234' stays 1.234) because it matches the round 1317 test block; Isa's confirmation is still in NEXT (Isa).
+- 2026-12-05 01:58 Counted 1317 as a bug (pasted '1.234,5' read as 1.234), so the clean round count resets to 0.
+- 2026-12-05 01:58 Chose the checkpoint over Jev's top pick (the shared busy and stale guard refactor, 82%) because tests added after the last full run (1304) have not been run in a full suite: 1305, 1310 and 1317. The refactor touches restore and useExportShare, so it needs a known-green baseline first, and source-grep tests may break on it.
+- 2026-12-05 01:58 Prompt kept to one task (checkpoint only, no file changes) to fix the rejected prompt, which asked for more than one thing.
+- 2026-12-05 01:58 Refactor moved to the next round, after this checkpoint is reported green or its failures are known.
+- 2026-12-05 01:59 Kept the 1319 checkpoint as the next action, because the tests from 1305, 1310 and 1317 have not run in a full suite and the refactor needs a green baseline.
+- 2026-12-05 01:59 Cut the prompt to 5 numbered steps after the loop rejected the earlier 6-step prompt, so it passes under either limit.
+- 2026-12-05 01:59 Set Claude Code to make no file changes unless a gate is red, so the checkpoint stays a read-only gate round.
+- 2026-12-05 01:59 Kept Jev's refactor pick as second place. A refactor needs the green baseline first.
