@@ -17069,3 +17069,7 @@
 - 2026-12-05 01:12 Kept the Go 'active' activity level, the comma decision and the lb value box label as Blocked on Isa. They need product calls.
 - 2026-12-05 01:12 Row 31 clean count reset to 0 of 10 after the 1287 bug. Checkpoint stays at 1290.
 - 2026-12-05 01:12 Leaving the settings.privacyDetails.exportSubject removal to Isa's OK (Blocked list).
+- 2026-12-05 01:15 1288 bug fixed: MuscleChart formatVolume used toFixed on the stored value, so 1,150 showed 1.1k. Fixed by rounding to whole hundreds first. units.ts was not the cause.
+- 2026-12-05 01:15 Clean round count reset to 0 of 10 because 1288 found a bug.
+- 2026-12-05 01:15 Jev ask suggestion (38%) not followed: the no-ask rule stands. Jev advisory only.
+- 2026-12-05 01:15 Queue unchanged: 1289 diff review, 1290 checkpoint. Volume edge case (999.6) parked, low value.

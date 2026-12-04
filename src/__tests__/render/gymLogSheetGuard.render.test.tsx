@@ -189,3 +189,13 @@ test('the celebration shows the volume in the user\'s weight unit', () => {
     useSettingsStore.setState({ units });
   }
 });
+
+test('a plan with no sets or minutes logs no duration, and the celebration shows none', () => {
+  const tree = renderSheet({
+    ...PLANNED,
+    exercises: [{ ...PLANNED.exercises[0], planned_sets: null, planned_reps: null, planned_weight: null }],
+  });
+  tapHost(tree, en.gymLog.asPlanned);
+  expect(jest.mocked(logGymSession).mock.calls[0][0]).toEqual({ durationMin: undefined });
+  expect(findAll(tree, (p) => p.time !== undefined)[0].props.time).toBe('—');
+});

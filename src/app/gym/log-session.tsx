@@ -299,7 +299,8 @@ function LogSession() {
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.overlay }}>
           <CelebrationCard
             streakDays={streak.current}
-            time={formatDuration(derivedMinutes)}
+            // No minutes to derive is an unknown duration, as the save records it: a dash, not 0 min.
+            time={derivedMinutes > 0 ? formatDuration(derivedMinutes) : '—'}
             // Nothing here knows a session's burn; the design derives it from body
             // weight, which this screen doesn't have. A dash rather than an invention.
             calories="—"
