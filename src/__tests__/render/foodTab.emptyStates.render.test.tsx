@@ -7,7 +7,10 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
 import FoodLogScreen from '@/app/(tabs)/food';
+import { hasAiConsent } from '@/lib/ai/consent';
+import type { AIAnomaly } from '@/lib/api';
 import { useFoodLog } from '@/lib/data';
+import { useInsights } from '@/lib/data/aiBrain';
 import { useFoodStore, type StoredMeal } from '@/lib/data/foodStore';
 import { todayISO } from '@/lib/data/mappers';
 import en from '@/lib/i18n/locales/en.json';
@@ -35,9 +38,21 @@ jest.mock('@/lib/offline/queue', () => ({
   },
 }));
 
-jest.mock('@/lib/data/aiBrain', () => ({
-  useInsights: () => ({ insights: [], anomalies: [], loading: false, isError: false, dismiss: jest.fn() }),
+jest.mock('@/lib/data/aiBrain', () => ({ useInsights: jest.fn() }));
+
+jest.mock('@/lib/ai/consent', () => ({
+  ...jest.requireActual('@/lib/ai/consent'),
+  hasAiConsent: jest.fn(),
 }));
+
+const insights = (anomalies: AIAnomaly[]) => ({
+  insights: [],
+  anomalies,
+  loading: false,
+  isError: false,
+  dismiss: jest.fn(),
+  refetch: jest.fn(),
+});
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
@@ -69,6 +84,8 @@ const PAST_DAY_MEAL: StoredMeal = {
 
 beforeEach(() => {
   mockDepth = 0;
+  jest.mocked(hasAiConsent).mockResolvedValue(false);
+  jest.mocked(useInsights).mockReturnValue(insights([]));
   useFoodStore.getState().reset();
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(() =>
     Promise.resolve({ ok: true, status: 200, json: async () => ({ data: [], error: null }) }),
@@ -197,4 +214,45 @@ test('a double tap on Add custom food after a search with no matches opens it on
   });
   expect(router.push).toHaveBeenCalledTimes(1);
   expect(router.push).toHaveBeenCalledWith({ pathname: '/food/custom-food', params: { slot: expect.any(String) } });
+});
+
+test('a double tap on Meal history opens it once', async () => {
+  const tree = await renderFoodTab({ data: [PAST_DAY_MEAL] });
+  jest.mocked(router.push).mockClear();
+  const history = findAll(
+    tree,
+    (p) => p.accessibilityLabel === en.foodLog.mealHistory && typeof p.onPress === 'function',
+  )[0];
+  const open = history.props.onPress as () => void;
+  act(() => {
+    open();
+    open();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/food/history');
+});
+
+test('a double tap on the anomaly banner opens Insights once', async () => {
+  jest.mocked(hasAiConsent).mockResolvedValue(true);
+  jest.mocked(useInsights).mockReturnValue(
+    insights([
+      {
+        id: 'anomaly-1',
+        title: 'Unusual spike in sodium',
+        body: 'Sodium intake was well above your recent average yesterday.',
+        dismissed: false,
+        created_at: '2026-01-01T00:00:00.000Z',
+      },
+    ]),
+  );
+  const tree = await renderFoodTab({});
+  jest.mocked(router.push).mockClear();
+  const banner = findAll(tree, (p) => Array.isArray(p.anomalies) && typeof p.onPress === 'function')[0];
+  const open = banner.props.onPress as () => void;
+  act(() => {
+    open();
+    open();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/insights');
 });

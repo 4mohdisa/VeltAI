@@ -491,7 +491,7 @@ export default function FoodLogScreen() {
         // never remounts (no focus loss) when results appear.
         ListHeaderComponent={
           <View style={{ paddingBottom: 14, gap: 14 }}>
-            <ConsentedInsights key={session} session={session} />
+            <ConsentedInsights key={session} session={session} onOpen={() => pushOnce('/insights' as Href)} />
             {/* Eyebrow + large title inside the scroll — the design's header. The
                 eyebrow names the day being shown, which is no longer always today
                 (architecture item 3). */}
@@ -727,7 +727,7 @@ export default function FoodLogScreen() {
             <Pressable
               haptic={false}
               minTapTarget={false}
-              onPress={() => router.push('/food/history')}
+              onPress={() => pushOnce('/food/history')}
               accessibilityLabel={t('foodLog.mealHistory')}
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xs, padding: space.md }}
             >
@@ -755,7 +755,7 @@ export default function FoodLogScreen() {
 /** 5.1.2(i): the insights read waits for AI consent, as the Insights screen does. Without
  *  it the slot stays empty; consent is asked where an AI feature starts (Insights, scans,
  *  Ask Lume). Asked again each time consent changes, and afresh in each session. */
-function ConsentedInsights({ session }: { session: number }) {
+function ConsentedInsights({ session, onOpen }: { session: number; onOpen: () => void }) {
   const [aiConsent, setAiConsent] = useState(false);
   const change = useSyncExternalStore(subscribeAiConsent, aiConsentChanges);
   const [askedAt, setAskedAt] = useState(change);
@@ -772,7 +772,7 @@ function ConsentedInsights({ session }: { session: number }) {
       active = false;
     };
   }, [change, session]);
-  return <>{aiConsent ? <InsightsBanner /> : null}</>;
+  return <>{aiConsent ? <InsightsBanner onOpen={onOpen} /> : null}</>;
 }
 
 // The design's calories card: an elevated white card with the day's energy as
@@ -782,13 +782,13 @@ function ConsentedInsights({ session }: { session: number }) {
 /** Amber anomaly banner: null when there are none, ErrorState when the insights
  *  read failed. Its own component so useInsights mounts, and reads, only after
  *  AI consent. */
-function InsightsBanner() {
+function InsightsBanner({ onOpen }: { onOpen: () => void }) {
   const { anomalies, isError, dismiss } = useInsights();
   return (
     <AnomalyBanner
       anomalies={anomalies}
       isError={isError}
-      onPress={() => router.push('/insights' as Href)}
+      onPress={onOpen}
       onDismiss={(id) => dismiss(id, 'anomaly')}
     />
   );

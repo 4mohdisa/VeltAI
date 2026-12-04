@@ -16869,3 +16869,7 @@
 - 2026-12-05 00:16 Kept the history and insights pushes out of this round to hold the one step per round limit; they stay in the queue.
 - 2026-12-05 00:16 Did not start the shared push guard hook yet; it is larger than one round and comes after the food.tsx pushes are guarded.
 - 2026-12-05 00:16 Jev ranked run first with high confidence; I agree, no override.
+- 2026-12-05 00:18 Chose the history and insights push guard: it is the next item in the 1247 report and the smallest step that closes the Food tab push family.
+- 2026-12-05 00:18 Kept the prompt to 5 numbered steps (loop limit) and named the test file and helper so Claude Code does not search.
+- 2026-12-05 00:18 Shared push hook waits until all Food tab pushes are guarded, to keep this round small.
+- 2026-12-05 00:18 Compressed the notes to fit the 600 word limit. No items were dropped; Blocked on Isa and Parked lists are kept as one line per group.
