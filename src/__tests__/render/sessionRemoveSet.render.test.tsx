@@ -125,3 +125,33 @@ test('removing every set shows the empty note, unticks the exercise and saves no
   await finish(tree);
   expect(logGymSession).not.toHaveBeenCalled();
 });
+
+test('Add set on a row with every set removed starts from the last session, in its unit', async () => {
+  const lastSession = {
+    id: 's1',
+    user_id: 'u',
+    date: '2026-11-20',
+    name: 'Push',
+    notes: null,
+    duration_minutes: 50,
+    created_at: '2026-11-20T10:00:00Z',
+    exercises: [
+      { id: 'e1', session_id: 's1', name: 'Bench Press', sets: 4, reps: 6, weight: 135, weight_unit: 'lb', rest_seconds: null, notes: null },
+    ],
+  };
+  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) => {
+    if (url.includes('/api/gym/today')) return json(TODAY);
+    if (url.includes('/api/gym/sessions')) return json([lastSession]);
+    return json([]);
+  });
+  const tree = await openSets();
+  expect(setCount(tree)).toBe(4);
+  for (const n of [4, 3, 2, 1]) removeSet(tree, n);
+  expect(setCount(tree)).toBe(0);
+  press(buttonWithTitle(tree, en.gymSession.addSet)!);
+  expect(setCount(tree)).toBe(1);
+  await finish(tree);
+  expect(savedExercises()).toEqual([
+    expect.objectContaining({ name: 'Bench Press', sets: 1, reps: 6, weight: 135, weight_unit: 'lb' }),
+  ]);
+});

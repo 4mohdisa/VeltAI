@@ -17034,3 +17034,7 @@
 - 2026-12-05 01:02 Round 1282 is a gate round, not a bug hunt round. Round 1281 changed Add set behaviour, and its report says the other gym session render tests have not been run. Running them first is safer than a new bug hunt.
 - 2026-12-05 01:02 Previous report said BLOCKED for the lb value box label because es and fr would need a string. Under the English only override, a new en only key is allowed and the fallback covers it. Parked for a later bug round, not this one.
 - 2026-12-05 01:02 Previous report's NEXT (full Jest suite) is deferred to the 1290 checkpoint, as set in the notes. Only the affected test files run now.
+- 2026-12-05 01:05 1282 gate round finished with no failures, so the Add set change is covered by the 52 matching files passing; no bug found, so it counts as a clean round for the notes but not toward the exit count.
+- 2026-12-05 01:05 The lb value box label (gymSession.unitKg) has now come back twice. Moved it to Blocked on Isa and will not retry it, per the loop note.
+- 2026-12-05 01:05 Chose the render test for Add set after removing all sets, since the last report found no test covers it and it is the closest open gap in the gym session code.
+- 2026-12-05 01:05 Checkpoint stays at 1290 (full Jest and Go -race).
