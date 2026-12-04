@@ -17345,3 +17345,6 @@
 - 2026-12-05 02:52 Rewrote the prompt with 5 numbered steps, not 8, because the loop rejected the last prompt for step count. Five steps satisfies both the 8 step limit and the older 5 step rule.
 - 2026-12-05 02:52 Did not run a full checkpoint: the next checkpoint is at 1365 as planned.
 - 2026-12-05 02:52 Kept the rule that a bug-free round or a refactor does not count toward the Row 31 exit.
+- 2026-12-05 02:53 1357: chose the templates.tsx delete path bug hunt; it counts toward Row 31 exit and is next in the queue. Jev 75% advisory, same choice as 1356.
+- 2026-12-05 02:53 1356 report (no bug in schedule.tsx) counted as a clean bug-free round: clean count now 3 of 10.
+- 2026-12-05 02:53 Prompt kept to 5 numbered steps per the loop limit.
