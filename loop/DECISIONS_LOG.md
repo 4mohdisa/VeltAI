@@ -17589,3 +17589,7 @@
 - 2026-12-05 04:23 Round 1408 counts as clean only if the audit finds no duplicate. A fix round is not clean.
 - 2026-12-05 04:23 Refactor and housekeeping stay queued and do not count toward Row 31.
 - 2026-12-05 04:23 Template name-rename gap from 1407 is parked: it needs a backend key or a larger change, and the 1407 fix already covers the common case.
+- 2026-12-05 04:25 Chose the checkpoint because the loop note says this round is a checkpoint: tsc and full app Jest, no file changes. Full gates were last run at 1400, so the next due point (1410) is near.
+- 2026-12-05 04:25 Recorded the repeated blocker (server Idempotency-Key on POST recipes and POST gym templates) under Blocked on Isa and will not retry it. The recipe and template audits both stop at it.
+- 2026-12-05 04:25 Row 31 clean-round counter stays at 0 of 10: rounds 1407 and 1408 were fixes, not clean rounds.
+- 2026-12-05 04:25 Notes trimmed to fit the 600 word limit. Finished items were removed; open items and Isa's list were kept.
