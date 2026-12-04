@@ -16,6 +16,7 @@ import { Text } from '@/components/primitives/Text';
 import { color, layout, radius, shadow, space, surface } from '@/lib/design/tokens';
 import { useReduceTransparency } from '@/lib/design/reduceTransparency';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
+import { closeOrFallback } from '@/lib/nav';
 
 const LIQUID = isLiquidGlassAvailable();
 const SIZE = layout.tapTarget; // 44pt — HIG minimum touch target
@@ -109,8 +110,7 @@ export type GlassNavButtonProps = {
 // fall through to nothing at all: no navigation, no disabled state, no
 // feedback. Fall back to the app's home tab so there is always a way out.
 function goBackOrHome() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/(tabs)');
+  closeOrFallback(router, '/(tabs)');
 }
 
 export function GlassBackButton({ onPress, label, testID }: GlassNavButtonProps & { label?: string }) {

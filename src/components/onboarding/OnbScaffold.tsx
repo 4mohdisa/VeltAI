@@ -14,6 +14,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { color, radius, space } from '@/lib/design/tokens';
+import { closeOrFallback } from '@/lib/nav';
 import { ONBOARDING_ROOT } from '@/lib/onboarding/resume';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 
@@ -76,7 +77,7 @@ export function OnbScaffold({
   // back falls back to the start of the flow; the answers stay in the store.
   // ponytail: Welcome, not the previous step; no shared step-order list exists.
   const handleBack =
-    onBack ?? (() => (router.canGoBack() ? router.back() : router.replace(ONBOARDING_ROOT as Href)));
+    onBack ?? (() => closeOrFallback(router, ONBOARDING_ROOT as Href));
 
   const header = (
     <>

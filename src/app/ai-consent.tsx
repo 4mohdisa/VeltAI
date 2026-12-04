@@ -18,7 +18,7 @@ import { showToast } from '@/components/display/toastStore';
 import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
 import { acceptAiConsent, hasAiConsent } from '@/lib/ai/consent';
-import { replace } from '@/lib/nav';
+import { closeOrFallback, replace } from '@/lib/nav';
 import { queueSession } from '@/lib/offline/queue';
 
 const SECTIONS = ['what', 'who', 'why'] as const;
@@ -27,7 +27,7 @@ const SECTIONS = ['what', 'who', 'why'] as const;
 type Status = 'idle' | 'saving' | 'saved' | 'error';
 
 // Back to whoever pushed this screen; with no history, the Food tab.
-const leave = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/food'));
+const leave = () => closeOrFallback(router, '/(tabs)/food');
 const returnTo = (origin: string | undefined) => (origin ? replace(origin) : leave());
 
 export default function AiConsentScreen() {

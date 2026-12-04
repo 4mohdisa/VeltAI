@@ -17611,3 +17611,7 @@
 - 2026-12-05 04:32 1413: Chose the delete helper merge again because it is the queued refactor and is behaviour neutral. It needs no Isa decision.
 - 2026-12-05 04:32 1413: Jev asked for ask or stop. Ask is forbidden and the task is a concrete, testable refactor with a clear gate, so run was kept, as in round 1412.
 - 2026-12-05 04:32 1413: The double tap logging stays parked. Options are already on Blocked on Isa, so no question is re-asked.
+- 2026-12-05 04:33 1414: sendDelete merge is already done (round 1395), so it is removed from the queue and not repeated.
+- 2026-12-05 04:33 1414: picked goBackOrHome as the next refactor, the first open item in the queue. It is a small, testable change that does not touch the blocked double tap code.
+- 2026-12-05 04:33 1414: this is not a checkpoint round. Full gates stay at 1415.
+- 2026-12-05 04:33 1414: Jev advised run (45%) and the last task was clean (83%). Keeping run with no override.

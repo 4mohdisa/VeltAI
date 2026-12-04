@@ -16,7 +16,7 @@ import { Text } from '@/components/primitives/Text';
 import { TypingIndicator } from '@/components/ai';
 import { useAIQuery } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
-import { navigate } from '@/lib/nav';
+import { closeOrFallback, navigate } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { color, space, radius, layout, surface, categoryAccent } from '@/lib/design/tokens';
 
@@ -92,7 +92,7 @@ function AskLume({ session }: { session: number }) {
           <Pressable
             // Opened from a deep link or as the entry screen there is no history:
             // land on the Food tab, as AI consent does.
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/food'))}
+            onPress={() => closeOrFallback(router, '/(tabs)/food')}
             accessibilityLabel={t('aiQuery.back')}
             style={{ alignSelf: 'flex-start' }}
           >

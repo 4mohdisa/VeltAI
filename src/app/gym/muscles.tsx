@@ -16,6 +16,7 @@
 import type { JSX } from 'react';
 import { ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
+import { closeOrFallback } from '@/lib/nav';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -128,7 +129,7 @@ export default function MuscleFocusScreen(): JSX.Element {
       >
         <Pressable
           haptic={false}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/gym'))}
+          onPress={() => closeOrFallback(router, '/(tabs)/gym')}
           accessibilityLabel={t('common.goBack')}
           style={({ pressed }) => ({ opacity: pressed ? BACK_PRESSED_OPACITY : opacity.full })}
         >

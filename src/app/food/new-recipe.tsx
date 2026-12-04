@@ -25,7 +25,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
-import { replace } from '@/lib/nav';
+import { closeOrFallback } from '@/lib/nav';
 import { queueSession } from '@/lib/offline/queue';
 import { color, layout, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
@@ -140,8 +140,7 @@ export default function NewRecipeScreen() {
       await createOnce(recipeName, () => api.recipes.create({ name: recipeName, serving_count: servingCount, ingredients }));
       if (queueSession() !== session) return release();
       showToast({ message: t('newRecipe.saved'), tone: 'success' });
-      if (router.canGoBack()) router.back();
-      else replace('/food/meals');
+      closeOrFallback(router, '/food/meals');
     } catch (e) {
       devWarn('[recipe] create failed:', e);
       if (queueSession() !== session) return release();
