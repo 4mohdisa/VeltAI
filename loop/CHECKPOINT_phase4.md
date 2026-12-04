@@ -32,3 +32,11 @@
 ## Checkpoint 1390 (2026-12-05)
 
 - 2026-12-05, round 1390: tsc errors 0; Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5) 570 of 570 suites, 4,918 of 4,918 tests, 10 of 10 snapshots passed; Go test -race -count=1 ./... 50 packages ok, 0 failed, 10 with no test files (full rerun after the fix; the first run failed TestAuthzRoutesTableIsComplete in backend/tests because PUT /api/food/saved/{id}, added in round 1384, was missing from tests/authz_routes_test.go, now added as protected); ESLint (npx eslint src --ext .ts,.tsx) 0 findings
+
+## Checkpoint 1400 (2026-12-05)
+
+- tsc --noEmit errors: 0 (4 s)
+- Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 572 of 572 suites passed, 4,936 of 4,936 tests passed, 10 of 10 snapshots passed (21 s)
+- Go test -race -count=1 ./...: 50 packages ok, 0 failed, 10 with no test files (18 s)
+- ESLint (npm run lint, expo lint src scripts): 0 errors, 0 warnings (5 s)
+- Fix made: none, every gate passed

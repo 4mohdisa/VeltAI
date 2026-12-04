@@ -17553,3 +17553,8 @@
 - 2026-12-05 04:10 Did not follow Jev's stop signal (42 percent): Row 31 exit is not met and the loop has open work.
 - 2026-12-05 04:10 Did not use action ask: Isa's standing rule is park and carry on.
 - 2026-12-05 04:10 Checkpoint stays at 1400 and the delete helper merge is parked as a refactor.
+- 2026-12-05 04:12 Round 1399 counted as a bug fix, not a clean round: the app's overEntryLimit let negative values through while the server refuses them. Row 31 clean count reset to 0 of 10.
+- 2026-12-05 04:12 Chose the scheduled checkpoint at 1400 because the notes list it as next and the last full gates are from 1391.
+- 2026-12-05 04:12 The recipes-versus-app limit comparison is the next bug hunt round, after the checkpoint.
+- 2026-12-05 04:12 Rewrote the notes: removed stale items (saved-food edit persist, serving_size bound, Exercise fallback, LB_TO_KG) that the 1394 handover and the 1399 report show as done.
+- 2026-12-05 04:12 Negative value wording (labelScan.amountTooLarge) parked: a new en string is needed, and users cannot type negatives.
