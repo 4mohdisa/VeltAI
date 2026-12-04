@@ -17038,3 +17038,12 @@
 - 2026-12-05 01:05 The lb value box label (gymSession.unitKg) has now come back twice. Moved it to Blocked on Isa and will not retry it, per the loop note.
 - 2026-12-05 01:05 Chose the render test for Add set after removing all sets, since the last report found no test covers it and it is the closest open gap in the gym session code.
 - 2026-12-05 01:05 Checkpoint stays at 1290 (full Jest and Go -race).
+- 2026-12-05 01:06 Round 1283 counted as a clean bug hunt round (render test pinned existing behaviour, no bug). Clean count now 1 of 10.
+- 2026-12-05 01:06 Chose the celebration unit check over the Go parity test: it is a user visible suspicion with a code path to read, and the parity test can follow.
+- 2026-12-05 01:06 Kept the Jev ranking out of the prompt. Its second opinion (run 47%) matches the chosen action anyway.
+- 2026-12-05 01:06 Tests stay on the existing expo-router mock in the file; no shared mock changes (Isa's rule for Profile tests).
+- 2026-12-05 01:07 Chose the queued bug hunt (1284) because it is the next item in the loop queue and a concrete suspected bug.
+- 2026-12-05 01:07 Rewrote the rejected prompt to state the branch rule first (work only on loop/phase4, read .git/HEAD, no state changing git, no push, no main).
+- 2026-12-05 01:07 Kept the prompt to 5 numbered steps and the required DONE, CHECKED, BLOCKED, NEXT report format.
+- 2026-12-05 01:07 Told the prompt not to retry the blocked gymSession.unitKg label, since Isa has already said not to.
+- 2026-12-05 01:07 Required a fail-without-fix proof for the new test, per the gotcha rule.

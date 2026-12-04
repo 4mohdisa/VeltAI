@@ -30,6 +30,7 @@ import { currentStreak } from '@/lib/data/gymStore';
 import { useToday } from '@/lib/data/gymSchedule';
 import { formatDuration } from '@/lib/formatting';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { useUnitPreferences } from '@/lib/settings/store';
 import { displayToKg, formatWeight } from '@/lib/units';
 import type { GymExerciseInput, TemplateExercise } from '@/lib/api';
 
@@ -63,7 +64,7 @@ const SET_MINUTES = 3.2;
 const minutesOf = (te: TemplateExercise) =>
   te.planned_duration_minutes ?? Math.round((te.planned_sets ?? 0) * SET_MINUTES);
 
-/** The design's session volume in kg: sets × reps × load. Cardio plans none. */
+/** The design's session volume in kg (shown in the user's weight unit): sets × reps × load. Cardio plans none. */
 const volumeOf = (te: TemplateExercise) =>
   (te.planned_sets ?? 0) *
   (te.planned_reps ?? 0) *
@@ -109,6 +110,7 @@ function LogSession() {
     refetch: refetchGym,
   } = useGym();
   const streak = currentStreak(storedStreak);
+  const weightUnit = useUnitPreferences().weight;
   const { today, loading, refetch } = useToday();
   const [celebrating, setCelebrating] = useState(false);
   const [savedHere, setSavedHere] = useState(false);
@@ -301,7 +303,7 @@ function LogSession() {
             // Nothing here knows a session's burn; the design derives it from body
             // weight, which this screen doesn't have. A dash rather than an invention.
             calories="—"
-            volume={formatWeight(Math.round(ticked.reduce((a, te) => a + volumeOf(te), 0)), 'kg')}
+            volume={formatWeight(Math.round(ticked.reduce((a, te) => a + volumeOf(te), 0)), weightUnit)}
             timeLabel={t('gymLog.celebration.time')}
             caloriesLabel={t('gymLog.celebration.calories')}
             volumeLabel={t('gymLog.celebration.volume')}

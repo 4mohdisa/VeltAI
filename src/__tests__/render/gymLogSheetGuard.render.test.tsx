@@ -8,6 +8,7 @@ import LogSessionScreen from '@/app/gym/log-session';
 import { logGymSession } from '@/lib/data';
 import { useToday } from '@/lib/data/gymSchedule';
 import { todayISO } from '@/lib/data/mappers';
+import { useSettingsStore } from '@/lib/settings/store';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen, tapHost } from './helpers';
 
@@ -174,4 +175,17 @@ test('logged before midnight: the new day can be saved', () => {
   expect(router.replace).not.toHaveBeenCalled();
   tapHost(tree, en.gymLog.asPlanned);
   expect(logGymSession).toHaveBeenCalledTimes(1);
+});
+
+test('the celebration shows the volume in the user\'s weight unit', () => {
+  const units = useSettingsStore.getState().units;
+  useSettingsStore.setState({ units: { ...units, weight: 'lb' } });
+  try {
+    const tree = renderSheet();
+    tapHost(tree, en.gymLog.asPlanned);
+    // 3 × 10 × 60 kg = 1,800 kg = 3,968.3 lb.
+    expect(findAll(tree, (p) => p.volume !== undefined)[0].props.volume).toBe('3,968.3 lb');
+  } finally {
+    useSettingsStore.setState({ units });
+  }
 });

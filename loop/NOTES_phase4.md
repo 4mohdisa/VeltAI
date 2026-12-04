@@ -1,19 +1,21 @@
-# Lume Loop Notes: Phase 4 (round 1283, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1284, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps, up to 3 same-kind screens. Prompts end DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps. Every prompt states the branch rule first and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1275: tsc 0, Jest 537 suites (4,751 tests), Go -race 49 packages ok. Tests added since (1278, 1279, 1280, 1281, 1282) not yet in a full run. Next checkpoint at 1290.
+1275: tsc 0, Jest 537 suites (4,751 tests), Go -race 49 packages ok. Tests added 1278 to 1283 not yet in a full run. Next checkpoint 1290 (full Jest and Go -race).
 
 ## Row 31 exit
-Clean rounds since last bug (1281): 0 of 10. Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273, 1281.
-Gate, pin, render, closing-check, sweep, no-change, refactor, wording and checkpoint rounds do not count. Bug hunt rounds with no bug count as clean. 1279 (wording), 1277 (gate) and 1282 (gate) do not count.
+Clean rounds since last bug (1281): 1 of 10 (1283 counted clean).
+Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273, 1281.
+Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint rounds; 1277, 1279, 1282.
+1284: pending (bug hunt on celebration volume unit).
 
 ## Status
-All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Wording rule: rows say built, never verified (Isa verifies).
+All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Rows say built, never verified (Isa verifies).
 
 ## Code notes
-Push guard: usePushOnce in src/lib/nav.ts. Used in tab bar, Food, Gym, plan, meals, Profile settings rows. Update source-grep tests after each change.
+Push guard: usePushOnce in src/lib/nav.ts, used in tab bar, Food, Gym, plan, meals, Profile settings rows. Update source-grep tests after each change.
 Export: useExportShare() in src/lib/exportShare.ts, used by profile/index.tsx and profile/privacy.tsx. Signed out sends no request. Share subject settings.exportTitle.
 Gym session: seedOf(row) in src/app/gym/session.tsx merges last session over plan. LastSets carries weight_unit (gymRange.ts).
 
@@ -22,30 +24,31 @@ Gym session: seedOf(row) in src/app/gym/session.tsx merges last session over pla
 Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280.
 
 ## Loop queue
-1283: render test, Add set after removing every set on a gym row (sessionRemoveSet.render.test.tsx). Prove by removing the fill code first.
-Then rotate: read screen code, property test, diff review of changed files, rerun verify. Checkpoint 1290 (full Jest and Go -race).
+1284: bug hunt, log-session celebration volume unit (first prompt rejected for missing branch rule; rewritten).
+Then rotate: read screen code, property test, diff review of changed files, rerun verify. Checkpoint 1290.
+Later: Go DeriveGoals vs app deriveTargets parity test; Go 'active' activity level vs app ActivityLevel type.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
 2. Install Maestro. Set a +clerk_test E2E_EMAIL.
-3. Apple, RevenueCat, hosted steps: OWNER_CHECKS_phase4.md.
+3. Apple, RevenueCat and hosted steps: OWNER_CHECKS_phase4.md.
 4. Project Prettier config.
 5. Product questions: see Blocked list.
-6. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr (needs es and fr edit).
-7. Name the screen and button for the save-before-confirm food bug, if you still see it.
+6. Approve removing unused settings.privacyDetails.exportSubject from en, es and fr.
+7. Name the screen and button for the save-before-confirm food bug, if still seen.
 8. Decide whether the root-opened /gym/session same-frame Finish case needs its own guard.
 
 ## Blocked on Isa (do not retry)
-Product, shared helper, platform, copy, feedback switch and tooling items as listed in OWNER_CHECKS_phase4.md. Copy (es and fr off limits): consent, win back, leaving, paywall terms, legal, FAQ, gym duration.
-Gym session value box always says kg after a weight (gymSession.unitKg), even for lb rows. Needs an en only key (es and fr fall back). Came back twice, do not retry.
+Product, shared helper, platform, copy, feedback switch and tooling items: OWNER_CHECKS_phase4.md. Copy (es and fr off limits): consent, win back, leaving, paywall terms, legal, FAQ, gym duration.
+Gym value box always says kg after a weight (gymSession.unitKg), even for lb rows. Needs an en only key. Do not retry.
 
 ## Not fixed (spotted)
-Lint import rules. expo export. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Number bar whole mode turns 12.5 into 125. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused in en, es and fr. Save-before-confirm food bug: no repro yet. Restore toast has no account check (profile/index.tsx). Export duplicated in profile/index.tsx and profile/privacy.tsx. Gym Finish on a root-opened /gym/session that cannot go back: same-frame second tap can open the already-logged sheet (rare). Recents on the recipe screen only cover the selected Food tab day (product choice). Go activity table has 'active' (1.725) that the app ActivityLevel type lacks. Log-session celebration shows volume in kg whatever unit is preferred (seen in code, not confirmed).
+Lint import rules. expo export. Plan uses UTC when zone unreadable. Half-down rounding (1.15 kg shows 1.1). Number bar whole mode turns 12.5 into 125. Many files fail prettier --check. Closing scanner during barcode lookup can open detail sheet. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. settings.privacyDetails.exportSubject unused. Save-before-confirm food bug: no repro. Restore toast has no account check (profile/index.tsx). Export duplicated in profile/index.tsx and profile/privacy.tsx. Same-frame second Finish on root-opened /gym/session can open already-logged sheet (rare). Recents on recipe screen only cover selected day (product choice). Go 'active' (1.725) not in app ActivityLevel. Log-session celebration volume in kg whatever unit (being checked in 1284).
 
 ## Parked
-Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. Go DeriveGoals vs app deriveTargets parity test. Open from earlier handovers: es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source.
+Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. Go DeriveGoals parity test. Shared expo-router mock in render/setup.ts has no useNavigation (gym session tests carry their own). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Screens (onboarding targets, Profile Goals) refuse a goal below the floor (clampCalories(x) !== x). Store clampCalories only raises or lowers into the band as a backstop. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Refused input saves nothing. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Export subject: settings.exportTitle. Save-before-confirm food bug not found (no SaveFood component; one-tap adds have no confirm step). Tests that open Profile use the shared expo-router mock in render/setup.ts. Jev ask rejected again (no-ask rule). Prompt capped at 5 steps.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Screens refuse a goal below the floor (clampCalories(x) !== x); store clampCalories only raises or lowers as a backstop. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Refused input saves nothing. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Export subject: settings.exportTitle. Save-before-confirm food bug not found (no SaveFood component). Tests that open Profile use the shared expo-router mock in render/setup.ts. Jev ask rejected (no-ask rule). Prompt capped at 5 steps.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Pass changed test files to Jest separately. Source-grep tests break on refactors. Spy on expo-router with jest.requireMock. React Compiler wraps onPress. Never pgrep -fl on node wrappers. Prove each new test by removing its fix first.
