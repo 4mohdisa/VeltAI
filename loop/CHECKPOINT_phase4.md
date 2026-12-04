@@ -12,3 +12,12 @@
 - Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 554 of 554 suites passed, 4,876 of 4,876 tests passed, 10 of 10 snapshots passed
 - Go test -race -count=1 ./...: 50 packages ok, 0 failed (10 packages have no test files)
 - ESLint (expo lint src scripts): 0 findings
+
+## Checkpoint 1380 (2026-12-05)
+
+- Follow-up to round 1379, whose type check and tests were not run
+- tsc --noEmit errors: 0
+- Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 565 of 565 suites passed, 4,904 of 4,904 tests passed, 10 of 10 snapshots passed
+- Go test -race -count=1 ./...: 50 packages ok, 0 failed (10 packages have no test files)
+- ESLint (npm run lint, expo lint src scripts, import rules from eslint-config-expo): 0 findings
+- Fix made: none, every gate passed

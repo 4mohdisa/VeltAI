@@ -17464,3 +17464,8 @@
 - 2026-12-05 03:35 Recipe save with nothing behind it goes to /food/meals (recipes list), not the Food tab. Kept as is; added to Blocked on Isa as a question for later.
 - 2026-12-05 03:35 Row 31 counter stays 0 of 10: 1378 was a closing check without a bug.
 - 2026-12-05 03:35 Chosen candidate 1: it is next in the queue and is a real close-fallback check. Jev's 75% run signal agrees.
+- 2026-12-05 03:36 Chose the 1380 checkpoint: it is the scheduled gate and also closes the automatic flag on round 1379 in one round, which is the single follow-up allowed by override 6.
+- 2026-12-05 03:36 Jev ranks run at 57% and gives a 6% clean-finish chance for the last task. I kept run because this task is a read-only gate with a clear pass or fail, not a code change. Jev's low figure refers to the previous task.
+- 2026-12-05 03:36 Handover said the next checkpoint is 1381, but the notes say 1380. Used 1380 because it is the scheduled checkpoint in the notes.
+- 2026-12-05 03:36 Saved-food create is queued even though the backend ignores Idempotency-Key, because losing a dish is worse than a rare duplicate. Recorded from the handover.
+- 2026-12-05 03:36 Row 31 counter stays at 0 of 10. Round 1380 is a gate and does not count as a bug-free round.
