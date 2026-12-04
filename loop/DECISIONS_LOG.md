@@ -16921,3 +16921,7 @@
 - 2026-12-05 00:33 Chose a bug-hunt round on the export screen, because export is a core feature with an untested write path and it counts toward the 10-round exit.
 - 2026-12-05 00:33 Kept the 'add Row 31 line' item out of this prompt. The shared push guard already lives in src/lib/nav.ts, so it is noted in the notes file only.
 - 2026-12-05 00:33 Used the 5-step limit from the notes and one screen per prompt.
+- 2026-12-05 00:34 Chose the export screen read from the last report's NEXT, and folded the flagged tsc check into this round as step 1, since it is one cheap check.
+- 2026-12-05 00:34 Did not run the full Jest suite, because the checkpoint is round 1266 and the flag only needs tsc plus changed tests.
+- 2026-12-05 00:34 Kept the rule of one screen per prompt and five numbered steps.
+- 2026-12-05 00:34 Counted no clean round for 1260 or 1261 unless a bug is found; the exit rule stays 0 of 10.
