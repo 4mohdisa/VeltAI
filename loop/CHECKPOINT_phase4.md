@@ -21,3 +21,10 @@
 - Go test -race -count=1 ./...: 50 packages ok, 0 failed (10 packages have no test files)
 - ESLint (npm run lint, expo lint src scripts, import rules from eslint-config-expo): 0 findings
 - Fix made: none, every gate passed
+
+## Checkpoint 1382 (2026-12-05)
+
+- Round 1382, 2026-12-05, tsc --noEmit errors: 0
+- Round 1382, 2026-12-05, Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 566 of 566 suites passed, 4,907 of 4,907 tests passed, 10 of 10 snapshots passed
+- Round 1382, 2026-12-05, Go test -race -count=1 ./...: 50 packages ok, 0 failed (10 packages have no test files)
+- Round 1382, 2026-12-05, ESLint (npm run lint, expo lint src scripts, import rules from eslint-config-expo): 0 findings

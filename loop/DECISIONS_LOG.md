@@ -17480,3 +17480,6 @@
 - 2026-12-05 03:39 Checkpoint 1381 counts were not captured because output was cut off. Next checkpoint at 1390 writes Jest output to a file and reads the totals from its tail, so the totals are recorded.
 - 2026-12-05 03:39 Checkpoint 1381 counts as a read-only checkpoint, not a clean bug-free round for Row 31. Row 31 clean round count stays at 0 of 10.
 - 2026-12-05 03:39 Kept the prompt at 5 numbered steps to pass the loop rule.
+- 2026-12-05 03:43 Chose the checkpoint because runOrQueue is shared by every queued write and changed in the last round; the report also recommended it.
+- 2026-12-05 03:43 Logged the checkpoint totals to a file in /tmp and read only the tail, because the 1381 totals were cut off.
+- 2026-12-05 03:43 Kept the schedule-queue behaviour as built, since Isa's question 14 is still open and a rollback is the fallback.
