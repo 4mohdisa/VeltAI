@@ -26,6 +26,8 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { useGymPatterns } from '@/lib/data/gymSchedule';
 import { categoryAccent, color, opacity, radius, space, surface } from '@/lib/design/tokens';
+import { useUnitPreferences } from '@/lib/settings/store';
+import { kgToDisplay } from '@/lib/units';
 
 /** The design's in-bar back circle and its chevron. No token covers them; the
  *  Pressable still gives the full 44pt tap target. */
@@ -38,12 +40,14 @@ export default function MuscleFocusScreen(): JSX.Element {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { patterns, loading, isError, refetch } = useGymPatterns();
+  const weightUnit = useUnitPreferences().weight;
   const map = patterns?.muscle_volume_map ?? null;
 
   // The known groups plus anything else the server actually sent (the library
   // also carries `cardio` and `full_body`), so nothing real is hidden.
   const groups = map ? Array.from(new Set([...MUSCLE_GROUPS, ...Object.keys(map)])) : MUSCLE_GROUPS;
-  const volumeOf = (g: string) => map?.[g] ?? 0;
+  // The server sums volume in kg; show it in the user's weight unit.
+  const volumeOf = (g: string) => kgToDisplay(map?.[g] ?? 0, weightUnit);
   const total = groups.reduce((sum, g) => sum + volumeOf(g), 0);
   const max = Math.max(0, ...groups.map(volumeOf));
   const hasData = max > 0;

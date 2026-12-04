@@ -17114,3 +17114,6 @@
 - 2026-12-05 01:32 Treated the report's claim that 1298 mixes units on the server as correct. The app-side fix in the old plan is withdrawn.
 - 2026-12-05 01:32 Did not ask Isa about the lb unit label on the muscle numbers. It stays on the Blocked list.
 - 2026-12-05 01:32 Bodyweight reps and the session.tsx weight_unit fallback stay in the queue, not this round.
+- 2026-12-05 01:34 Chose the app side of bug 1298 because the backend round is done and the notes queue lists it next.
+- 2026-12-05 01:34 Kept the lb label question with Isa (already on Blocked on Isa), so no new unit label is added.
+- 2026-12-05 01:34 Recorded round 1299 as complete and the backend conversion as built; old stored totals stay mixed until rebuilt (noted, not a new bug).
