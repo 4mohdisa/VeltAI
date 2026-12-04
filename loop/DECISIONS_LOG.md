@@ -17399,3 +17399,6 @@
 - 2026-12-05 03:14 Chose the saved food offline-queue bug over the offsetDays refactor, because Row 31 counts bug-finding rounds and the refactor does not count.
 - 2026-12-05 03:14 Freeze sheet explanation text for disabled Done stays with Isa (needs a new en string, a design decision).
 - 2026-12-05 03:14 Checkpoint still due at 1380.
+- 2026-12-05 03:18 1368: Jev ranked the schedule.tsx comment fix first at 84%. I looked again. I chose it because the saved-food Idempotency fix needs a unique key migration on saved_foods, and Isa has not approved that schema change. Parked it under Loop queue until he decides.
+- 2026-12-05 03:18 1367 result accepted: saved food offline save and delete now go through the offline queue. Real bug, so the clean-round streak resets to 0 of 10.
+- 2026-12-05 03:18 Row 31 clean-round count stays 0 of 10. Comment fixes and refactors do not count.

@@ -1,7 +1,7 @@
 // My Schedule — the 7-day weekly plan. Each row shows the assigned workout (or
 // "Rest day"); tapping opens a sheet to pick one of the user's templates or a
-// rest day. Schedule writes are best-effort: the row updates optimistically so
-// the choice sticks even if the API call fails.
+// rest day. The row updates at once; if the save fails, the row goes back to the
+// read schedule and a toast says so. Either way the schedule is read again.
 import { useState, useSyncExternalStore } from 'react';
 import { PixelRatio, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
