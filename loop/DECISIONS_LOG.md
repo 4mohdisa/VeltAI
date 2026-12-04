@@ -17541,3 +17541,6 @@
 - 2026-12-05 04:06 Round 1396: Jev ranked stop highest, but the stop rule (all rows BUILT or EXACT and the soak exit met) is not true yet, so I continue with a small in scope task.
 - 2026-12-05 04:06 Round 1395 delete merge is done (sendDelete with a 404 test). Removed from the queue.
 - 2026-12-05 04:06 createTemplate idempotency key stays parked as a refactor, not a bug.
+- 2026-12-05 04:08 Round 1397 chose candidate 1: the wrong field name in a real server error message is a defect within Row 31 scope. Checkpoint stays scheduled for 1400.
+- 2026-12-05 04:08 Jev ranked stop first; the stop rule is not met (Row 31 open, 0 of 10 clean rounds), so run.
+- 2026-12-05 04:08 The older-row negative serving_size edit case is parked, not fixed: the app never sends negative values and changing stored data is an owner decision.

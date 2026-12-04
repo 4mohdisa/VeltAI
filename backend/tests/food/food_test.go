@@ -639,7 +639,8 @@ func TestSavedUpdateMissingFoodName400(t *testing.T) {
 }
 
 // A saved dish is held to the per-item bounds a food log is (food.ValidateItemValues),
-// its serving size to a log's quantity bound, on create and on update.
+// its serving size to a log's quantity bound, on create and on update. A refusal names
+// the field sent: serving_size on a dish, quantity on a log.
 func TestSavedBounds(t *testing.T) {
 	type boundCase struct {
 		name  string
@@ -659,6 +660,12 @@ func TestSavedBounds(t *testing.T) {
 			boundCase{field + " negative", field, -1, false},
 		)
 	}
+	refusal := func(tc boundCase) string {
+		if tc.value < 0 {
+			return tc.field + " must not be negative"
+		}
+		return tc.field + " is implausibly large"
+	}
 	for _, tc := range cases {
 		body := map[string]any{"food_name": "Feast", "calories": 500, tc.field: tc.value}
 		t.Run("create "+tc.name, func(t *testing.T) {
@@ -670,6 +677,9 @@ func TestSavedBounds(t *testing.T) {
 			}
 			if rr.Code != want {
 				t.Fatalf("status = %d, want %d: %s", rr.Code, want, rr.Body.String())
+			}
+			if !tc.ok {
+				wantErrorEnvelope(t, rr, want, refusal(tc))
 			}
 			if stored := len(f.saved) == 1; stored != tc.ok {
 				t.Errorf("stored = %v, want %v", stored, tc.ok)
@@ -686,8 +696,24 @@ func TestSavedBounds(t *testing.T) {
 			if rr.Code != want {
 				t.Fatalf("status = %d, want %d: %s", rr.Code, want, rr.Body.String())
 			}
+			if !tc.ok {
+				wantErrorEnvelope(t, rr, want, refusal(tc))
+			}
 			if changed := f.saved[0].FoodName == "Feast"; changed != tc.ok {
 				t.Errorf("changed = %v, want %v", changed, tc.ok)
+			}
+		})
+	}
+	for _, tc := range []boundCase{
+		{"log quantity one over", "quantity", food.MaxItemGrams + 1, false},
+		{"log quantity negative", "quantity", -1, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := &fakeStore{}
+			rr := do(t, newMux(f, nil), "POST", "/api/food/logs", "user_1", map[string]any{"food_name": "Oats", "calories": 300, tc.field: tc.value})
+			wantErrorEnvelope(t, rr, http.StatusBadRequest, refusal(tc))
+			if len(f.logs) != 0 {
+				t.Errorf("stored %d logs, want none", len(f.logs))
 			}
 		})
 	}

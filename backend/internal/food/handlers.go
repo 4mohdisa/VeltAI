@@ -76,7 +76,8 @@ func ValidMealType(m *string) bool {
 }
 
 // ValidateItemValues checks one logged item's numbers; returns "" when fine.
-func ValidateItemValues(calories, protein, carbs, fat, fibre float64, quantity *float64) string {
+// quantityField is the name the request sent quantity under, used in the message.
+func ValidateItemValues(calories, protein, carbs, fat, fibre float64, quantityField string, quantity *float64) string {
 	type bound struct {
 		name string
 		v    float64
@@ -90,7 +91,7 @@ func ValidateItemValues(calories, protein, carbs, fat, fibre float64, quantity *
 		{"fibre", fibre, MaxItemMacroG},
 	}
 	if quantity != nil {
-		checks = append(checks, bound{"quantity", *quantity, MaxItemGrams})
+		checks = append(checks, bound{quantityField, *quantity, MaxItemGrams})
 	}
 	for _, c := range checks {
 		if c.v < 0 {
@@ -181,7 +182,7 @@ func (h *handler) createLog(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusBadRequest, "food_name is required")
 		return
 	}
-	if msg := ValidateItemValues(l.Calories, l.Protein, l.Carbs, l.Fat, l.Fibre, l.Quantity); msg != "" {
+	if msg := ValidateItemValues(l.Calories, l.Protein, l.Carbs, l.Fat, l.Fibre, "quantity", l.Quantity); msg != "" {
 		httpx.Error(w, http.StatusBadRequest, msg)
 		return
 	}
@@ -228,7 +229,7 @@ func (h *handler) patchLog(w http.ResponseWriter, r *http.Request) {
 		}
 		return *v
 	}
-	if msg := ValidateItemValues(deref(p.Calories), deref(p.Protein), deref(p.Carbs), deref(p.Fat), deref(p.Fibre), p.Quantity); msg != "" {
+	if msg := ValidateItemValues(deref(p.Calories), deref(p.Protein), deref(p.Carbs), deref(p.Fat), deref(p.Fibre), "quantity", p.Quantity); msg != "" {
 		httpx.Error(w, http.StatusBadRequest, msg)
 		return
 	}
@@ -417,7 +418,7 @@ func decodeSaved(w http.ResponseWriter, r *http.Request) (SavedFood, bool) {
 		httpx.Error(w, http.StatusBadRequest, "food_name is required")
 		return s, false
 	}
-	if msg := ValidateItemValues(s.Calories, s.Protein, s.Carbs, s.Fat, s.Fibre, s.ServingSize); msg != "" {
+	if msg := ValidateItemValues(s.Calories, s.Protein, s.Carbs, s.Fat, s.Fibre, "serving_size", s.ServingSize); msg != "" {
 		httpx.Error(w, http.StatusBadRequest, msg)
 		return s, false
 	}
@@ -487,7 +488,7 @@ func (h *handler) quickAdd(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusBadRequest, "calories is required")
 		return
 	}
-	if msg := ValidateItemValues(*req.Calories, 0, 0, 0, 0, nil); msg != "" {
+	if msg := ValidateItemValues(*req.Calories, 0, 0, 0, 0, "quantity", nil); msg != "" {
 		httpx.Error(w, http.StatusBadRequest, msg)
 		return
 	}
