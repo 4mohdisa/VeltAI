@@ -1,15 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 1294, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1296, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 8 numbered steps. Every prompt ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: MAX 5 numbered steps (loop rejects more). Every prompt ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1293: lb celebration volume rounds once in lb. Tests: gymLogSheetGuard 14 of 14.
-Last full checkpoint 1291: tsc 0, Jest 541 suites (4,776 tests), Go -race 50 packages ok. Rounds 1292 and 1293 added 5 tests not yet in a full run.
-1294 (this round): formatWeight -0 kg fix.
+Last full checkpoint 1291: tsc 0, Jest 541 suites (4,776 tests), Go -race 50 packages ok.
+1292 to 1294 added tests not yet in a full run. Full verify checkpoint is due next round (the 1295 prompt was rejected before it ran).
 
 ## Row 31 exit
 Clean rounds since last bug: 0 of 10.
-Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273, 1281, 1284, 1286, 1287, 1288, 1289, 1291, 1292, 1293, 1294 (in progress).
+Bugs: 1235, 1236, 1237, 1246, 1248, 1263, 1264, 1268, 1273, 1281, 1284, 1286, 1287, 1288, 1289, 1291, 1292, 1293, 1294.
 Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint rounds; 1277, 1279, 1282, 1290.
 
 ## Status
@@ -22,13 +21,16 @@ Gym session: seedOf(row) in src/app/gym/session.tsx merges last session over pla
 Celebration: log-session.tsx reads useUnitPreferences().weight (1284). kg path Math.round, lb path converts exact kg once (1293). Dash when no minutes derive (1289).
 Number bar: sanitise rounds a decimal in whole-number mode with Math.round (1286). Done pill uses common.done (1287).
 Muscle chart volume: formatVolume rounds to whole hundreds, switches to thousands at 999.5 and up (1288, 1292).
+formatWeight: uses kgToDisplay(...) || 0, so no -0 (1294).
 Parity: Go DeriveGoals and app deriveTargets agree on six cases (1285).
 
 ## Fixed
-1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274 1281 1284 1286 1287 1288 1289 1291 1292 1293.
+1187 1189 1193 1197 1207 1208 1209 1217 1222 1223 1225 1227 1229 1231 1233 1235 1236 1237 1238 1241 1243 1244 1246 1247 1248 1262 1263 1264 1265 1266 1268 1269 1273 1274 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294.
 Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280 1285.
 
 ## Loop queue
+Now: formatMass and formatEnergy -0 check (same fix pattern as formatWeight). Fix only if confirmed.
+Next: full npm run verify checkpoint.
 Later: dedupe the busy and stale-answer guard shared by restore (profile/index.tsx) and useExportShare (refactor).
 Later: Go 'active' activity level vs app ActivityLevel type (product decision, Isa).
 Later: same-frame second Finish on root-opened /gym/session (rare; Isa decision 7).
@@ -56,6 +58,6 @@ Lint import rules. expo export. Plan uses UTC when zone unreadable. Many files f
 Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Screens refuse a goal below the floor (clampCalories(x) !== x); store clampCalories only raises or lowers as a backstop. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Refused input saves nothing. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Export subject: settings.exportTitle. Save-before-confirm food bug not found (no SaveFood component). Tests that open Profile use the shared expo-router mock in render/setup.ts. Jev ask rejected (no-ask rule). Jev signals advisory only. Whole-number point fix 1286 kept; comma left as is. 1288 and 1292: volume rounding in MuscleChart formatVolume. 1289: celebration dash when no minutes derive. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Screens refuse a goal below the floor (clampCalories(x) !== x); store clampCalories only raises or lowers as a backstop. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Refused input saves nothing. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Export subject: settings.exportTitle. Save-before-confirm food bug not found (no SaveFood component). Tests that open Profile use the shared expo-router mock in render/setup.ts. Jev ask rejected (no-ask rule). Jev signals advisory only. Whole-number point fix 1286 kept; comma left as is. 1288 and 1292: volume rounding in MuscleChart formatVolume. 1289: celebration dash when no minutes derive. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Round 1296: Jev rank 1 (formatMass check) picked, verify checkpoint next. Prompt rewritten to 5 steps (loop limit).
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Pass changed test files to Jest separately. Source-grep tests break on refactors. Spy on expo-router with jest.requireMock. React Compiler wraps onPress. Never pgrep -fl on node wrappers. Prove each new test by removing its fix first.

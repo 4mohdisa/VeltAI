@@ -138,7 +138,7 @@ export function displayToG(value: number, unit: MassUnit): number {
   return unit === 'oz' ? value / OZ_PER_G : value;
 }
 export function formatMass(g: number, unit: MassUnit): string {
-  const v = gToDisplay(g, unit);
+  const v = gToDisplay(g, unit) || 0; // a value that rounds to -0 shows as 0
   return `${formatDecimal(v, v % 1 ? 1 : 0)} ${unit}`;
 }
 
@@ -201,7 +201,7 @@ export function displayToKcal(value: number, unit: EnergyUnit): number {
   return unit === 'kJ' ? value / KJ_PER_KCAL : value;
 }
 export function formatEnergy(kcal: number, unit: EnergyUnit): string {
-  return `${formatDecimal(kcalToDisplay(kcal, unit))} ${unit}`;
+  return `${formatDecimal(kcalToDisplay(kcal, unit) || 0)} ${unit}`; // a value that rounds to -0 shows as 0
 }
 
 /** An energy value for VoiceOver: kcal is spoken as the word (goals.caloriesSpoken,

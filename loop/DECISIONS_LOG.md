@@ -17091,3 +17091,9 @@
 - 2026-12-05 01:24 Bugs 1292 and 1293 recorded as fixed in the Row 31 counter; clean-round count stays 0 of 10 until a round finds nothing new.
 - 2026-12-05 01:24 Kept the comma, Go active level, UI copy and the same-frame Finish question with Isa (OWNER_CHECKS_phase4.md); not retried.
 - 2026-12-05 01:24 No stop: Row 31 exit rule not met and no gate is red.
+- 2026-12-05 01:26 Round 1295 runs the full verify checkpoint first, because tests from rounds 1292 to 1294 have not run in a full suite yet.
+- 2026-12-05 01:26 Bug 1294 (formatWeight -0) counted as a bug, so the clean-round counter stays at 0 of 10.
+- 2026-12-05 01:26 formatMass and formatEnergy -0 check moved to the next bug hunt round, to keep closing checks from running two rounds in a row.
+- 2026-12-05 01:26 Picked the formatMass and formatEnergy check, agreeing with Jev rank 1. Reason: it is the next queued bug hunt and matches the formatWeight fix, so it is a small, concrete step.
+- 2026-12-05 01:26 The full verify checkpoint is still due. It runs next round, because the last prompt was rejected before it ran.
+- 2026-12-05 01:26 Rewrote the prompt to 5 numbered steps, because the loop limit is 5 (the brief's 8-step rule was overridden by the loop note).
