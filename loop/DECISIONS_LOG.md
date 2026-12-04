@@ -17165,3 +17165,7 @@
 - 2026-12-05 01:50 Chose candidate 1 because the last report named it as the next step and it pins a real unit path with no test. Shared constants and guard dedupe are refactors and do not count toward the Row 31 exit.
 - 2026-12-05 01:50 Kept the follow-up to one round. This is new coverage, not a fix for a flagged task.
 - 2026-12-05 01:50 Row 31 clean-round count stays at 1 of 10. Read-only round 1311 does not count.
+- 2026-12-05 01:51 Chose the full checkpoint because tests added after 1304 (1305, 1310, 1312) have never run in a full suite; this is the open gap from the last handover.
+- 2026-12-05 01:51 Round 1312 unit-path tests pin existing behaviour; the mutation proof is parked for later, not run now, to keep this round a pure checkpoint.
+- 2026-12-05 01:51 Refactor of the 0.453592 and 2.54 literals is parked behind the checkpoint; refactors do not count toward the Row 31 exit.
+- 2026-12-05 01:51 Round 1313 is a checkpoint and a test pin round, so it does not count toward the 10 clean rounds.

@@ -1,14 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 1312, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1313, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps. Every prompt states the loop/phase4 only rule and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-Last full verify 1304 green (tsc 0, Jest 547 suites, 4,813 tests, Go -race 49 ok, migrations 10 of 10, secrets clean, manifest OK). Next full verify on the next checkpoint round. Tests added after 1304 (1305, 1310, 1312) not yet in a full run.
+Last full verify 1304 green (tsc 0, Jest 547 suites, 4,813 tests, Go -race 49 ok, migrations 10 of 10, secrets clean, manifest OK).
+Round 1313 runs a full checkpoint: tsc, full Jest, Go -race, secrets, manifest. Covers tests added after 1304 (1305, 1310, 1312).
 
 ## Row 31 exit
 Clean rounds since last bug: 1 of 10 (1310 property test, no bug).
 Bugs: 1235 1236 1237 1246 1248 1263 1264 1268 1273 1281 1284 1286 1287 1288 1289 1291 1292 1293 1294 1295 1296 1298 1303 1305.
-Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only rounds; 1277 1279 1282 1290 1297; 1298 fix rounds; 1302; 1304; 1306 to 1309; 1311.
+Not counted: gate, pin, render, closing-check, sweep, no-change, refactor, wording, checkpoint, follow-up, read-only rounds; 1277 1279 1282 1290 1297; 1298 fix rounds; 1302; 1304; 1306 to 1309; 1311; 1312.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Rows say built, never verified (Isa verifies).
@@ -16,8 +17,8 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 ## Code notes
 Push guard: usePushOnce in src/lib/nav.ts. Update source-grep tests after each change.
 Export: useExportShare() in src/lib/exportShare.ts.
-Gym session: seedOf(row), inputFor(unit), unitOf(values, weightUnit) in src/app/gym/session.tsx. New-set unit: plan, then last session, then user's weight unit.
-Celebration: kg Math.round, lb converts exact kg once. Dash when no minutes derive.
+Gym session: seedOf(row), inputFor(unit), unitOf(values, weightUnit) in src/app/gym/session.tsx.
+Celebration: kg Math.round, lb converts exact kg once.
 Muscle volume: backend sums in kg (weight missing = 1.0). App converts with kgToDisplay in volumeOf.
 Formatting: -0 guarded with || 0 in all formatters. Property test in src/__tests__/unitsSigned.properties.test.ts.
 Parity: Go DeriveGoals and app deriveTargets agree on six cases (1285).
@@ -27,7 +28,8 @@ Parity: Go DeriveGoals and app deriveTargets agree on six cases (1285).
 Closed (not bugs or intended): 1211 1214 1215 1218 1220 1226 1228 1232 1234 1240 1242 1271 1276 1277 1278 1280 1285 1307.
 
 ## Loop queue
-1312: bodyFromOnboarding unit-path tests (in progress).
+1313: full checkpoint (tsc, Jest, Go -race, secrets, manifest).
+Later: mutation proof of bodyFromOnboarding unit-path tests (1312).
 Later: fold 0.453592 and 2.54 literals onto shared constants (refactor).
 Later: dedupe busy and stale guard shared by restore and useExportShare (refactor).
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 8).
@@ -63,6 +65,6 @@ Lint import rules. expo export. Plan uses UTC when zone unreadable. Many files f
 Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). Router.push not cleared in measurements.render.test.tsx. es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. About 60 old /tmp/*.bak files (not ours, leave alone).
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Prompts capped at 5 steps. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy).
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ref checked at handler start, never cleared. Whole-number mode reads a comma as a thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Prompts capped at 5 steps. Unsent saves after expired session are kept and sent after sign in; cleared only if a different account signs in. Refactors do not count toward the Row 31 exit. Bodyweight reps in muscle volume stay weight 1 (volumeNote copy). Round 1312 pin tests: mutation proof parked.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Source-grep tests break on refactors. Prove each new test by removing its fix first. zsh does not split $vars; pipe file lists into while read.
