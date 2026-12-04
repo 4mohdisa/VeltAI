@@ -17324,3 +17324,7 @@
 - 2026-12-05 02:46 1352 picked log-session leave alert bug hunt (the NEXT from the 1351 report, counts toward exit) over the unit constant pin tests (refactor). Jev run signal agrees, so no override.
 - 2026-12-05 02:46 1351: gym seedOf uses the last session's unit for a weight, else the user's weight unit (round 1303 rule). Kept until Isa decides the no-unit meaning.
 - 2026-12-05 02:46 Clean rounds since last bug stay at 0 of 10; 1351 was a bug round.
+- 2026-12-05 02:48 1352: leave-alert Save ignored during Finish check was not a real bug (1351 report: Finish already saves once). Parked, no further rounds on it.
+- 2026-12-05 02:48 1352: picked the spotted failure path in session.tsx (status read fails after leave-alert Save) as a bug round, since it can be proven with a test that fails first.
+- 2026-12-05 02:48 1352: the unit constant tests stay queued as a refactor, not counted toward the Row 31 exit.
+- 2026-12-05 02:48 Jev run 58% (advisory) agrees with running a small bug round; kept the choice because the report gives a concrete reproduction.
