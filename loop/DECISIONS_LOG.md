@@ -17615,3 +17615,7 @@
 - 2026-12-05 04:33 1414: picked goBackOrHome as the next refactor, the first open item in the queue. It is a small, testable change that does not touch the blocked double tap code.
 - 2026-12-05 04:33 1414: this is not a checkpoint round. Full gates stay at 1415.
 - 2026-12-05 04:33 1414: Jev advised run (45%) and the last task was clean (83%). Keeping run with no override.
+- 2026-12-05 04:36 Chose the full gates checkpoint because the notes schedule it for round 1415; it also resets the drift risk after the refactor run.
+- 2026-12-05 04:36 Ignored the Jev ask score: the brief forbids action ask, so only run or stop apply.
+- 2026-12-05 04:36 Marked the goBackOrHome refactor done: the report folded all copies into closeOrFallback, and the log-session and muscles copies were included, so they leave the queue.
+- 2026-12-05 04:36 Left addExerciseToTemplate unqueued: it needs Isa's double tap option first, so it stays blocked.
