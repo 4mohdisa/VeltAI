@@ -17117,3 +17117,7 @@
 - 2026-12-05 01:34 Chose the app side of bug 1298 because the backend round is done and the notes queue lists it next.
 - 2026-12-05 01:34 Kept the lb label question with Isa (already on Blocked on Isa), so no new unit label is added.
 - 2026-12-05 01:34 Recorded round 1299 as complete and the backend conversion as built; old stored totals stay mixed until rebuilt (noted, not a new bug).
+- 2026-12-05 01:35 Chose the checkpoint verify: the muscle volume change spans backend and app and needs a full gate before the bug hunt continues.
+- 2026-12-05 01:35 Bug 1298 recorded as fixed in rounds 1299 (backend) and 1300 (app); it does not count as a clean round.
+- 2026-12-05 01:35 Clean round counter reset to 0 of 10; the bodyweight-as-1 volume issue is queued, not fixed this round.
+- 2026-12-05 01:35 Kept the 5-step prompt cap from the loop rule; no code change unless a gate is red.
