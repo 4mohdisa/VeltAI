@@ -16977,3 +16977,8 @@
 - 2026-12-05 00:47 Marked the restore toast account check as done: it was fixed in round 1263 and tested in profileExportAccount.render.test.tsx. The round 1270 report confirmed this.
 - 2026-12-05 00:47 Kept the export subject removal parked, because it needs Isa's OK to edit es and fr.
 - 2026-12-05 00:47 Did not ask Isa anything (Jev's ask signal ignored; the brief forbids asking).
+- 2026-12-05 00:48 Chose run over Jev's ask (88%). Ask is forbidden by Isa's rule, and the SaveFood question is answered by evidence: grep finds no SaveFood component, and one-tap adds are the intended design (Phase 1), so no question is needed.
+- 2026-12-05 00:48 Closed the SaveFood report as not reproduced. No code change. Logged in Not fixed.
+- 2026-12-05 00:48 Chose the checkpoint (1272) because the flagged report said tests were not run. Running the gates clears that flag directly.
+- 2026-12-05 00:48 Kept Row 31 at 0 of 10 clean rounds. Gate and no-change rounds do not count.
+- 2026-12-05 00:48 The unused settings.privacyDetails.exportSubject key stays parked: removing it needs es and fr edits, which Isa has ruled off limits.
