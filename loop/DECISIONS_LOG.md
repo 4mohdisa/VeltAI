@@ -17022,3 +17022,8 @@
 - 2026-12-05 00:58 Corrected the floor decision: screens refuse a below-floor goal; clampCalories only raises as a backstop (the 1278 report showed the old wording was wrong).
 - 2026-12-05 00:58 Counted round 1278 as a clean bug hunt round (property test, no bug found). Clean count is now 2 of 10.
 - 2026-12-05 00:58 Full Jest checkpoint stays at 1290 unless the 1278 tests fail in a targeted run.
+- 2026-12-05 00:59 Kept queue order: 1280 Go and app formula cross check, as the handover asked.
+- 2026-12-05 00:59 Counted 1280 as a bug hunt round (cross check); it stays clean only if it finds no bug.
+- 2026-12-05 00:59 Excluded the Go-only 'active' activity level from the test because the app type lacks it; recorded as a gap, not a fix (product choice).
+- 2026-12-05 00:59 Did not stop on Jev's 7% stop signal: the exit rule is not met and no owner-only blocker exists.
+- 2026-12-05 00:59 Kept the Jev advisory note only in the notes, never in the prompt.
