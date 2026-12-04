@@ -17469,3 +17469,10 @@
 - 2026-12-05 03:36 Handover said the next checkpoint is 1381, but the notes say 1380. Used 1380 because it is the scheduled checkpoint in the notes.
 - 2026-12-05 03:36 Saved-food create is queued even though the backend ignores Idempotency-Key, because losing a dish is worse than a rare duplicate. Recorded from the handover.
 - 2026-12-05 03:36 Row 31 counter stays at 0 of 10. Round 1380 is a gate and does not count as a bug-free round.
+- 2026-12-05 03:37 1380 checkpoint is clean (tsc 0, Jest 565/4904/10 snapshots, Go -race 50 ok, lint 0); next checkpoint at 1390.
+- 2026-12-05 03:37 Offline schedule saves are queued like food logs, not rolled back. Isa's question 14 is unanswered; this follows the queued direction already in the notes. Freezes stay unqueued.
+- 2026-12-05 03:37 Refactor of closeOrFallback copies is not counted toward Row 31, so it is parked behind the bug hunt work.
+- 2026-12-05 03:38 Chose the checkpoint because the loop note says this round is a checkpoint and the notes set the next checkpoint at 1390 counts.
+- 2026-12-05 03:38 Kept the prompt to 5 numbered steps because the loop rejected an 8-step prompt.
+- 2026-12-05 03:38 Told Claude Code to change no files, including the checkpoint log, so the round stays read only as instructed; the 1381 result goes into the notes from this report.
+- 2026-12-05 03:38 Left the schedule queue work for the next round to keep this round to one task.
