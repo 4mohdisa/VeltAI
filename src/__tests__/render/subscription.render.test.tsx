@@ -17,7 +17,13 @@ import { Linking, Platform } from 'react-native';
 import { router } from 'expo-router';
 import { showToast } from '@/components/display/toastStore';
 import { APPLE_SUBSCRIPTIONS_URL } from '@/lib/billing/subscriptionLinks';
-import { __setPurchasesModule, setDevEntitled, type CustomerInfo, type PurchasesModule } from '@/lib/billing/purchases';
+import {
+  __setPurchasesModule,
+  __setPurchasesUIModule,
+  setDevEntitled,
+  type CustomerInfo,
+  type PurchasesModule,
+} from '@/lib/billing/purchases';
 import en from '@/lib/i18n/locales/en.json';
 import { paywallHref } from '@/lib/nav';
 import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
@@ -355,5 +361,80 @@ describe('Expired plan', () => {
     expect(allText(tree)).not.toContain(en.subscription.expired.body);
     expect(buttonWithTitle(tree, en.subscription.expired.resubscribe)).toBeUndefined();
     expect(buttonWithTitle(tree, en.subscription.manage)).toBeDefined();
+  });
+});
+
+describe('round 1325: See plans', () => {
+  const presentPaywall = jest.fn<Promise<string>, []>();
+  /** Opens the paywall and keeps it open until `close` is called with its result. */
+  const paywallOpen = () => {
+    let close: (result: string) => void = () => undefined;
+    presentPaywall.mockImplementationOnce(() => new Promise((r) => (close = r)));
+    return (result: string) => close(result);
+  };
+  const renderNotEntitled = async () => {
+    __setPurchasesModule(fakeStore({}));
+    (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) =>
+      url.includes('/api/subscription') ? json({ ...ACTIVE, status: 'none', is_active: false }) : json({}),
+    );
+    const tree = render();
+    await settle();
+    return tree;
+  };
+  const seePlans = (tree: Awaited<ReturnType<typeof renderNotEntitled>>) =>
+    buttonWithTitle(tree, en.subscription.seePlans)!.props.onPress as () => void;
+
+  beforeEach(() => {
+    presentPaywall.mockReset().mockResolvedValue('CANCELLED');
+    __setPurchasesUIModule({ presentPaywall });
+    jest.mocked(router.push).mockClear();
+    jest.mocked(router.replace).mockClear();
+  });
+  afterEach(async () => {
+    __setPurchasesUIModule(null);
+    __setPurchasesModule(null);
+    await setQueueAccount(null);
+  });
+
+  test('two taps in the same frame open the paywall once', async () => {
+    const tree = await renderNotEntitled();
+    const press = seePlans(tree);
+    await act(async () => {
+      press();
+      press();
+    });
+    await settle();
+    expect(presentPaywall).toHaveBeenCalledTimes(1);
+  });
+
+  test('a second tap while the paywall is still open does nothing', async () => {
+    const close = paywallOpen();
+    const tree = await renderNotEntitled();
+    await act(async () => seePlans(tree)());
+    await act(async () => seePlans(tree)());
+    expect(presentPaywall).toHaveBeenCalledTimes(1);
+    await act(async () => close('CANCELLED'));
+  });
+
+  test('a purchase answered after the account changed shows nothing and goes nowhere', async () => {
+    const close = paywallOpen();
+    const tree = await renderNotEntitled();
+    await act(async () => seePlans(tree)());
+    await act(async () => {
+      await setQueueAccount('user_other');
+      close('PURCHASED');
+    });
+    await settle();
+    expect(showToast).not.toHaveBeenCalled();
+    expect(router.push).not.toHaveBeenCalled();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  test('a purchase answered for the same account still welcomes the user', async () => {
+    presentPaywall.mockResolvedValueOnce('PURCHASED');
+    const tree = await renderNotEntitled();
+    await act(async () => seePlans(tree)());
+    await settle();
+    expect(showToast).toHaveBeenCalledWith({ message: en.subscription.welcomePro, tone: 'success' });
   });
 });

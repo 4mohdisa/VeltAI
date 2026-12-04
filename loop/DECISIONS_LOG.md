@@ -17221,3 +17221,6 @@
 - 2026-12-05 02:06 Row 31 clean count reset to 0 of 10: round 1323 found a real bug (manage and restore stale and same frame taps).
 - 2026-12-05 02:06 Refactor round does not count toward the Row 31 exit, per Isa's overrides.
 - 2026-12-05 02:06 Kept the seePlans guard as a bug candidate for a later bug round rather than bundling it into the refactor (one kind per prompt).
+- 2026-12-05 02:08 Chose seePlans guard over the other two candidates: it is an open bug in the queue with a clear fix and a direct test, and the restore guard that came just before it is now shared, so the same pattern applies.
+- 2026-12-05 02:08 Kept the rule of one bug round per task; this round counts toward the Row 31 exit only if it finds a real bug, so it is logged as a bug round candidate.
+- 2026-12-05 02:08 Jev suggested run at 83% confidence; agreed, no reason to override.
