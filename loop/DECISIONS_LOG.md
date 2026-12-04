@@ -17031,3 +17031,6 @@
 - 2026-12-05 01:00 1280 counted as a clean bug hunt round (Go DeriveGoals and app deriveTargets agree on 8 seeded cases). Clean count now 3 of 10.
 - 2026-12-05 01:00 Go 'active' (1.725) activity level without an app match stays in Not fixed; no change this round.
 - 2026-12-05 01:00 Full Jest run is deferred to checkpoint 1290 unless a changed test file fails.
+- 2026-12-05 01:02 Round 1282 is a gate round, not a bug hunt round. Round 1281 changed Add set behaviour, and its report says the other gym session render tests have not been run. Running them first is safer than a new bug hunt.
+- 2026-12-05 01:02 Previous report said BLOCKED for the lb value box label because es and fr would need a string. Under the English only override, a new en only key is allowed and the fallback covers it. Parked for a later bug round, not this one.
+- 2026-12-05 01:02 Previous report's NEXT (full Jest suite) is deferred to the 1290 checkpoint, as set in the notes. Only the affected test files run now.
