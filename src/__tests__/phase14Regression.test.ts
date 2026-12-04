@@ -214,7 +214,7 @@ describe('claim 3 · third-party-AI consent', () => {
     const food = read('app/(tabs)/food.tsx');
     expect(food).toContain('<AnomalyBanner');
     expect(food).toContain('useInsights()');
-    ordered(food, 'void hasAiConsent().then', '{aiConsent ? <InsightsBanner /> : null}', 'food');
+    ordered(food, 'void hasAiConsent().then', '{aiConsent ? <InsightsBanner onOpen={onOpen} /> : null}', 'food');
   });
 
   test('the morning brief fetches nothing before consent', () => {

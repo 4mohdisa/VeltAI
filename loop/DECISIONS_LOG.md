@@ -16873,3 +16873,11 @@
 - 2026-12-05 00:18 Kept the prompt to 5 numbered steps (loop limit) and named the test file and helper so Claude Code does not search.
 - 2026-12-05 00:18 Shared push hook waits until all Food tab pushes are guarded, to keep this round small.
 - 2026-12-05 00:18 Compressed the notes to fit the 600 word limit. No items were dropped; Blocked on Isa and Parked lists are kept as one line per group.
+- 2026-12-05 00:20 Chose the checkpoint first because three bug rounds (1246 to 1248) landed since the last full run at 1245, and the push guard changes touch the Food tab test set.
+- 2026-12-05 00:20 Kept the shared push guard hook as the next task after the checkpoint, since it removes five duplicated copies and is the recorded queue item.
+- 2026-12-05 00:20 Row 31 exit count stays at 0 of 10 because the last bug was round 1248 and checkpoint rounds do not count.
+- 2026-12-05 00:20 Gave the checkpoint a rule to fix only small red gates, so a large failure is listed under BLOCKED instead of consuming rounds.
+- 2026-12-05 00:21 Ran the 1249 checkpoint because the notes schedule it now, covering rounds 1246 to 1248, before more bug rounds count toward the exit rule.
+- 2026-12-05 00:21 Did not start the shared push guard hook yet: it is a refactor and should wait until the checkpoint is green.
+- 2026-12-05 00:21 Rewrote the rejected prompt so it states the loop/phase4-only rule, the no-git rule, and the other safety rules, and stays within 5 numbered steps.
+- 2026-12-05 00:21 Left the Row 31 exit count unchanged at 0 of 10 because checkpoint rounds do not count.
