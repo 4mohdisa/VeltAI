@@ -18,6 +18,7 @@ import { mealSlotName } from '@/lib/mealSlotName';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { overEntryLimit } from '@/lib/food/entryLimits';
+import { closeOrFallback } from '@/lib/nav';
 
 type Macros = { calories: string; protein: string; carbs: string; fat: string; fibre: string };
 
@@ -40,9 +41,7 @@ export default function CustomFoodScreen() {
   // save the food, and log it, again.
   const saved = useRef(false);
 
-  const close = () => {
-    if (router.canGoBack()) router.back();
-  };
+  const close = () => closeOrFallback(router, '/(tabs)/food');
 
   // Actually persist the custom food to the saved-foods list (AUDIT_REPORT.md M6):
   // previously this only toasted and discarded the entry.

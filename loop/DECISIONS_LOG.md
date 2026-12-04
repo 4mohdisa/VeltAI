@@ -17453,3 +17453,6 @@
 - 2026-12-05 03:31 Kept the report to one screen and five steps, per the loop cap rule.
 - 2026-12-05 03:31 Bugs in detail.tsx beyond the close path are reported, not fixed, to keep the round to one change.
 - 2026-12-05 03:31 Round 1376 counts toward Row 31 only if it finds a bug; the one closing check per task limit still applies.
+- 2026-12-05 03:33 1377: chose custom-food.tsx close fallback. It is next in the loop queue and uses the same closeOrFallback pattern proven in 1376, so it is the smallest safe step.
+- 2026-12-05 03:33 1376 counted as a bug round (detail.tsx close did nothing with nothing behind it). Row 31 clean-round counter reset to 0 of 10.
+- 2026-12-05 03:33 Refactors (inline close copies, freeze duplicates) stay out of the Row 31 count and are parked until after the checkpoint.
