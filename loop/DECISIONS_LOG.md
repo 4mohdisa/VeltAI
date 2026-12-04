@@ -16996,3 +16996,8 @@
 - 2026-12-05 00:51 Next round checks the gym session Finish handler, since it has the same same-frame submit pattern as log-session.tsx.
 - 2026-12-05 00:51 exportSubject removal and the save-before-confirm food report stay parked; both need Isa's input.
 - 2026-12-05 00:51 Row 31 bug count reset clock unchanged: 1273 was a bug, so clean rounds stay at 0 of 10.
+- 2026-12-05 00:52 Chose the checkpoint first because the last one was round 1272 and the notes name it as the next step.
+- 2026-12-05 00:52 Checkpoint rounds do not count toward the 10 clean-round exit rule, as the notes state.
+- 2026-12-05 00:53 Cut the prompt to 5 numbered steps because the loop rejects prompts over 5 steps; the rejection is enforced, so it overrides the brief's 8 step allowance for this round.
+- 2026-12-05 00:53 Round 1275 is re-run as the checkpoint that covers 1273 and 1274, because the previous attempt was rejected before it ran.
+- 2026-12-05 00:53 Gate failures are fixed only when the cause is one file or one test, to keep the checkpoint round small.
