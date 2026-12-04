@@ -17353,3 +17353,13 @@
 - 2026-12-05 02:54 Did not ask Isa about the missing delete-workout path. It stays on the Blocked list; the loop carries on.
 - 2026-12-05 02:54 Kept the checkpoint at 1365 as queued; no full suite this round.
 - 2026-12-05 02:54 Compressed the notes file to stay under 600 words. No facts dropped: Blocked, Not fixed and Isa items are kept as one-liners.
+- 2026-12-05 02:57 Kept the 1358 freeze fix (no spend or mark before server confirm; error toast on refusal). Reason: a false success message is a real bug. Offline freeze now shows an error. Isa to confirm (Blocked).
+- 2026-12-05 02:57 Chose the streak.tsx bug hunt: it is the direct follow-up on the freeze bug and counts toward the Row 31 exit.
+- 2026-12-05 02:57 Did not start checkpoint 1365 early: it runs at its scheduled round.
+- 2026-12-05 02:57 Chose the streak.tsx bug hunt because it is the queued Row 31 task and counts toward the exit rule. Jev ranked it first too (84%).
+- 2026-12-05 02:57 Kept the prompt at 8 numbered steps or fewer, per the current rule.
+- 2026-12-05 02:57 Left the checkpoint for round 1365 as the notes say. No full suite this round.
+- 2026-12-05 02:57 1359 prompt was rejected for 8 numbered steps (limit 5): rewritten as 5 steps, same task
+- 2026-12-05 02:57 Chose the streak.tsx bug hunt: Row 31 still needs clean bug hunt rounds and the freeze fix at 1358 makes this the closest risk
+- 2026-12-05 02:57 Kept the checkpoint at 1365 as planned; a full suite now would cost more than it finds
+- 2026-12-05 02:57 Refactor pins stay parked until the bug hunt exit is met (refactors do not count toward Row 31)

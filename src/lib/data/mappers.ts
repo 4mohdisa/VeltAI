@@ -293,7 +293,9 @@ export const streakFromApi = (row: GymStreak): Streak => ({
   // so the "Total" tile no longer depends on how many sessions the app fetched.
   totalGymDays: row.total_days,
   freezesAvailable: row.freeze_used ? 0 : 1, // one freeze per streak (backend semantics)
-  gymLoggedToday: row.last_gym_date === todayISO(),
+  // A freeze moves last_gym_date to the day it covers, and training that day clears
+  // last_freeze_date (backend bumpStreak), so a day still frozen was not trained.
+  gymLoggedToday: row.last_gym_date === todayISO() && row.last_freeze_date !== row.last_gym_date,
   lastGymDate: row.last_gym_date,
   freezeDate: row.last_freeze_date ?? null,
 });
