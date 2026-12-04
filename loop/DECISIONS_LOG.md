@@ -17446,3 +17446,6 @@
 - 2026-12-05 03:29 Chose saved.tsx as the next task, as the notes queue and the last report recommend. It is one screen with one test.
 - 2026-12-05 03:29 Fallback route is /(tabs)/food, the same as quick-add, because saved foods are logged on the Food tab.
 - 2026-12-05 03:29 Kept Isa's open questions in NEXT and Blocked on Isa. None are approved by this round.
+- 2026-12-05 03:30 1374 counted as a bug round: saved.tsx close did nothing with nothing behind it; fixed with closeOrFallback and a render test that failed before the fix. Clean-round counter reset by 1374.
+- 2026-12-05 03:30 1375 chose add.tsx: same handler and same bug class as saved.tsx, one screen, small and testable.
+- 2026-12-05 03:30 Refactor of inline close copies stays parked: it does not count toward Row 31.
