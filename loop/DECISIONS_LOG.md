@@ -17585,3 +17585,7 @@
 - 2026-12-05 04:21 Kept createTemplate duplicate fix as the task (round 1406 choice; live data bug beats refactor).
 - 2026-12-05 04:21 Left the server side bound and Idempotency-Key items parked for Isa (no change to backend).
 - 2026-12-05 04:21 Notes condensed to under 600 words; no items dropped, only merged.
+- 2026-12-05 04:23 Round 1408 picks the unqueued recipe create POST: same duplicate risk as createTemplate in 1407, and the 1407 report flagged it as spotted but not fixed.
+- 2026-12-05 04:23 Round 1408 counts as clean only if the audit finds no duplicate. A fix round is not clean.
+- 2026-12-05 04:23 Refactor and housekeeping stay queued and do not count toward Row 31.
+- 2026-12-05 04:23 Template name-rename gap from 1407 is parked: it needs a backend key or a larger change, and the 1407 fix already covers the common case.

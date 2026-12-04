@@ -30,6 +30,7 @@ import { queueSession } from '@/lib/offline/queue';
 import { color, layout, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
+import { useCreateOnce } from '@/lib/data/useCreateOnce';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { api, type RecipeIngredient } from '@/lib/api';
@@ -65,6 +66,7 @@ export default function NewRecipeScreen() {
   const [saving, setSaving] = useState(false);
   // Set in the same tap, so a second tap before the next render does not save again.
   const sending = useRef(false);
+  const createOnce = useCreateOnce(api.recipes.list);
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState<Stage | null>(null);
 
@@ -134,7 +136,8 @@ export default function NewRecipeScreen() {
       setSaving(false);
     };
     try {
-      await api.recipes.create({ name: name.trim(), serving_count: servingCount, ingredients });
+      const recipeName = name.trim();
+      await createOnce(recipeName, () => api.recipes.create({ name: recipeName, serving_count: servingCount, ingredients }));
       if (queueSession() !== session) return release();
       showToast({ message: t('newRecipe.saved'), tone: 'success' });
       if (router.canGoBack()) router.back();
@@ -145,7 +148,7 @@ export default function NewRecipeScreen() {
       showToast({ message: t('newRecipe.saveFailed'), tone: 'error' });
       release();
     }
-  }, [canSave, name, servingCount, ingredients, t]);
+  }, [canSave, name, servingCount, ingredients, t, createOnce]);
 
   return (
     <Screen

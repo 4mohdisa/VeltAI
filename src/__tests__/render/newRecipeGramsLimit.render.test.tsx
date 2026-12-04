@@ -23,7 +23,7 @@ jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
   api: {
     ...jest.requireActual('@/lib/api').api,
-    recipes: { create: (...args: unknown[]) => mockCreateRecipe(...args) },
+    recipes: { list: () => Promise.resolve([]), create: (...args: unknown[]) => mockCreateRecipe(...args) },
   },
 }));
 

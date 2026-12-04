@@ -15,7 +15,7 @@ import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
-  api: { ...jest.requireActual('@/lib/api').api, recipes: { create: jest.fn() } },
+  api: { ...jest.requireActual('@/lib/api').api, recipes: { list: () => Promise.resolve([]), create: jest.fn() } },
 }));
 
 const FIXTURE_FOOD: FoodResult = { name: 'Chicken breast', kcalPer100: 165, protein: 31, carbs: 0, fat: 3.6, fibre: 0 };
