@@ -17328,3 +17328,6 @@
 - 2026-12-05 02:48 1352: picked the spotted failure path in session.tsx (status read fails after leave-alert Save) as a bug round, since it can be proven with a test that fails first.
 - 2026-12-05 02:48 1352: the unit constant tests stay queued as a refactor, not counted toward the Row 31 exit.
 - 2026-12-05 02:48 Jev run 58% (advisory) agrees with running a small bug round; kept the choice because the report gives a concrete reproduction.
+- 2026-12-05 02:49 1353: Gym leave-alert Save during a failed status read stays an Isa decision (options a, b, c). Parked, no fix, test already deleted by the last report.
+- 2026-12-05 02:49 1353: Chose the log-session.tsx bug hunt because the last report named it as the next real-save-path check and it counts toward the Row 31 exit. The checkpoint stays at 1365.
+- 2026-12-05 02:49 1353: Pin-constants test deferred; it is a refactor and does not count toward exit.
