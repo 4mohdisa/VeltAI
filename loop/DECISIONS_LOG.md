@@ -17161,3 +17161,7 @@
 - 2026-12-05 01:48 Round 1310 property test found no bug, so it counts as clean: 1 of 10.
 - 2026-12-05 01:48 Chose the code-reading bug hunt over the refactor, because refactors do not count toward the Row 31 exit.
 - 2026-12-05 01:48 Maestro random runs stay parked until Isa installs Maestro (NEXT item 2).
+- 2026-12-05 01:50 Closed the automatic flag on the last report: it changed no code, so no type check or Jest run was needed for it.
+- 2026-12-05 01:50 Chose candidate 1 because the last report named it as the next step and it pins a real unit path with no test. Shared constants and guard dedupe are refactors and do not count toward the Row 31 exit.
+- 2026-12-05 01:50 Kept the follow-up to one round. This is new coverage, not a fix for a flagged task.
+- 2026-12-05 01:50 Row 31 clean-round count stays at 1 of 10. Read-only round 1311 does not count.
