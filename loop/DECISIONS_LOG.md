@@ -16849,3 +16849,7 @@
 - 2026-12-05 00:10 Kept the loop's 5 numbered step limit after the last prompt was rejected, so Claude Code gets one round for the fixes and a later round for the Food guard.
 - 2026-12-05 00:10 Red gate outranks the calendar guard, so the two failing tests come first (reason: a red checkpoint blocks trust in every later round).
 - 2026-12-05 00:10 French weekday test pinned to a fixed Wednesday with fake timers, because the old check was date dependent and failed on Saturdays.
+- 2026-12-05 00:11 Chose the food.tsx calendar guard: it is the next queue item and the last report's NEXT. Jev also ranks run first, so no second look is needed.
+- 2026-12-05 00:11 Deferred the full Jest rerun: the 1243 fixes were confirmed per file. The full suite runs at the checkpoint round 1246, keeping the 15 round rule.
+- 2026-12-05 00:11 Deferred the shared push guard hook: a refactor across five files, parked until the unguarded pushes are closed. This avoids a refactor in a fix round.
+- 2026-12-05 00:11 Reject a one line Row 31 note this round: the prompt is a fix round, which does not count toward the 10 clean rounds.

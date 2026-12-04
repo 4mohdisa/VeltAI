@@ -153,3 +153,17 @@ test('a double tap on Add meal opens the Add sheet once', async () => {
   expect(router.push).toHaveBeenCalledTimes(1);
   expect(router.push).toHaveBeenCalledWith('/food/add');
 });
+
+test('a double tap on the calendar controls opens the calendar once', async () => {
+  const tree = await renderFoodTab({});
+  jest.mocked(router.push).mockClear();
+  const pickDay = en.food.pickDayLabel.replace('{{date}}', '');
+  const pickers = findAll(
+    tree,
+    (p) => typeof p.onPress === 'function' && String(p.accessibilityLabel ?? '').endsWith(pickDay),
+  );
+  expect(pickers.length).toBeGreaterThanOrEqual(2);
+  act(() => pickers.forEach((n) => (n.props.onPress as () => void)()));
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(router.push).toHaveBeenCalledWith('/food/calendar');
+});

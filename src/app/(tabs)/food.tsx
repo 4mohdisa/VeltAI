@@ -324,8 +324,8 @@ export default function FoodLogScreen() {
     setFeedbackSession(session || null); // only prompt when there's a session to rate
   };
 
-  // One push of the Add sheet per visit, whichever add control is tapped: a quick second tap
-  // would open it twice. Coming back to the Food tab arms it again.
+  // One push per visit, whichever add or calendar control is tapped: a quick second tap
+  // would open the screen twice. Coming back to the Food tab arms it again.
   const opening = useRef(false);
   useFocusEffect(
     useCallback(() => {
@@ -336,6 +336,11 @@ export default function FoodLogScreen() {
     if (opening.current) return;
     opening.current = true;
     router.push(mealSlot ? { pathname: '/food/add', params: { slot: mealSlot } } : '/food/add');
+  };
+  const openCalendar = () => {
+    if (opening.current) return;
+    opening.current = true;
+    router.push('/food/calendar');
   };
 
   const discardReady = () => readyItems.forEach((i) => discardScannedItem(i.id));
@@ -492,7 +497,7 @@ export default function FoodLogScreen() {
             <View style={{ paddingHorizontal: space.xs }}>
               <Pressable
                 haptic={false}
-                onPress={() => router.push('/food/calendar')}
+                onPress={openCalendar}
                 accessibilityLabel={t('food.pickDayLabel', { date: dayLabel })}
                 style={({ pressed }) => ({
                   alignSelf: 'flex-start',
@@ -543,7 +548,7 @@ export default function FoodLogScreen() {
                 today={today}
                 onSelect={setSelectedDate}
                 loggedDays={loggedDays}
-                onOpenCalendar={() => router.push('/food/calendar')}
+                onOpenCalendar={openCalendar}
               />
             ) : null}
             {!searching && !loading && !loadError && itemCount > 0 ? (
