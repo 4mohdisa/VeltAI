@@ -17520,3 +17520,6 @@
 - 2026-12-05 03:57 Chose the round 1390 checkpoint. The previous checkpoint prompt was rejected by the loop (6 steps), so it is due again now, and this prompt has 5 steps to satisfy both the loop limit and Isa's 8 step override.
 - 2026-12-05 03:57 Kept the Go saved-food bounds task as the next task after this checkpoint, because it is the top item in the loop queue and is a server side safety gap.
 - 2026-12-05 03:57 Refactors do not count toward Row 31 and stay parked behind the bug hunt.
+- 2026-12-05 03:59 Chose the checkpoint follow-up first: the loop flagged the report as partly done, and the full Go suite was not re-run after the route fix. This is the one allowed follow-up round.
+- 2026-12-05 03:59 Next round goes to the Go saved-food bounds task, which is the top loop queue item.
+- 2026-12-05 03:59 Full Go -race run counts as the checkpoint, not as a closing check, so the closing check rule does not apply.

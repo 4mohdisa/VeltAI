@@ -1,9 +1,9 @@
-# Lume Loop Notes: Phase 4 (round 1390, checkpoint due)
+# Lume Loop Notes: Phase 4 (round 1391, checkpoint follow-up)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: up to 8 numbered steps (loop rejected a 6 step prompt: keep to 5 to be safe), up to 3 screens of one kind. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: up to 8 numbered steps (keep to 5 to be safe), up to 3 screens of one kind. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
 ## Checkpoint
-1390 due now (full tsc, Jest, Go -race, lint). Next checkpoint: 1400.
+1390: tsc 0, Jest 570 suites / 4,918 tests / 10 snapshots, lint 0. Go: 50 ok after the authz route fix (PUT /api/food/saved/{id} marked protected). Full Go re-run due now (follow-up, round 1391). Next checkpoint: 1400.
 
 ## Row 31 exit
 Clean bug-free rounds in a row: 0 of 10 (reset by 1386).
@@ -24,8 +24,8 @@ Unit constants: src/lib/units.ts. Go: energy.LbToKg, energy.InchToCm.
 Migrations 20261205000001 and 20261205000002 (hosted not applied).
 
 ## Loop queue
-Now: round 1390 checkpoint.
-Next: Go saved-food MaxItemCalories and MaxItemMacroG bounds.
+Now: round 1391 checkpoint follow-up (full Go -race run, log entry).
+Next: Go saved-food MaxItemCalories and MaxItemMacroG bounds via ValidateItemValues, table driven test.
 Refactor (not counted): goBackOrHome in GlassButtons.tsx repeats closeOrFallback; log-session.tsx and muscles.tsx inline copies; five freeze duplicates; sendSavedDelete and sendDelete near copies; freezeDate and frozenDates both store the freeze day.
 
 ## NEXT (Isa)
@@ -57,6 +57,6 @@ Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --chec
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session. Refactors and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline instead of queueing. Freeze takes no day, always today. Saved-food create queued even though backend ignores Idempotency-Key. Food and recipe screens with nothing behind them fall back to /(tabs)/food or /food/meals. Schedule saves queue offline like food logs. Edited saved dish goes through PUT and is queued on transient failure; refused edit keeps old dish and shows error. Refused saved-food delete restores dish with error toast. Shared offline toast key rejected: needs es and fr, against English only override.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Stale data: check queueSession() === session before any toast or navigation after a write. Double tap guard: ownerGuard. Whole-number mode reads a comma as thousands separator. A test importing React Native must be *.render.test.tsx. Tests go in src/__tests__, never src/app. Jev signals advisory only. Unsent saves kept after expired session. Refactors and safety cleanups do not count toward Row 31. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline instead of queueing. Freeze takes no day, always today. Saved-food create queued even though backend ignores Idempotency-Key. Food and recipe screens with nothing behind them fall back to /(tabs)/food or /food/meals. Schedule saves queue offline like food logs. Edited saved dish goes through PUT and is queued on transient failure; refused edit keeps old dish and shows error. Refused saved-food delete restores dish with error toast. Shared offline toast key rejected: needs es and fr, against English only override. Round 1391: checkpoint follow-up used (flagged partly done), then the loop moves to the Go bounds task.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists. jest.mock factories can only reference variables named mock*. When proving a date fix, shift with addDays(todayISO()).
