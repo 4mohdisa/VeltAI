@@ -17529,3 +17529,7 @@
 - 2026-12-05 04:01 Round 1393: property test on units.ts (candidate 1), since it is a logic bug hunt that can count toward Row 31 and the notes flag the non exact reciprocals.
 - 2026-12-05 04:01 Refactor of sendSavedDelete and sendDelete waits (not counted toward Row 31).
 - 2026-12-05 04:01 Checkpoint stays due at round 1400.
+- 2026-12-05 04:03 Round 1394 is the checkpoint the loop note asks for now, ahead of the 1400 schedule, so the full type check and full app suite run before more changes.
+- 2026-12-05 04:03 Chose candidate 1 because Jev ranks run highest (38%) and the checkpoint is a small, low-risk task; the refactor and bound wait until after the checkpoint.
+- 2026-12-05 04:03 Closed the LB_PER_KG and LB_TO_KG item in Not fixed as harmless: the 1393 property test shows typed weights up to 1,500 lb round trip exactly.
+- 2026-12-05 04:03 Round 1393 counted as clean (property tests only, no bug found, no source change), so the clean-round count stays at 0 of 10 with the reset at 1386.
