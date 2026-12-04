@@ -17080,3 +17080,6 @@
 - 2026-12-05 01:18 Did not pick the shared busy and stale guard refactor: it is a refactor, which does not count toward the bug exit and is parked behind the gate.
 - 2026-12-05 01:18 Kept the rule that a failing stage is fixed only if it is a single small file, otherwise parked. Keeps the loop moving without a product call.
 - 2026-12-05 01:18 Jev ranked the Go gate lower than a bug-read task. Kept the gate because the notes say 1291 is the scheduled gate and the last Go run was before the 1278 to 1290 test additions.
+- 2026-12-05 01:21 Chose bug 1292 (formatVolume 999.6) because it is a concrete, testable bug with a clear right answer and needs no product call.
+- 2026-12-05 01:21 Decimal-mode comma and the lb value label stay blocked on Isa, so they are not picked.
+- 2026-12-05 01:21 Dedupe guard is a refactor and does not count toward the exit rule, so it waits in the queue.

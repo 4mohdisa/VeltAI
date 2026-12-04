@@ -52,7 +52,9 @@ export function muscleLabel(muscle: string): string {
  *  volume / 1000 rounds the binary value and showed 1.1k. */
 export function formatVolume(volume: number): string {
   if (volume <= 0) return '—';
-  return volume >= 1000 ? `${(Math.round(volume / 100) / 10).toFixed(1)}k` : String(Math.round(volume));
+  // A volume that rounds to 1,000 shows as 1.0k, never as 1000.
+  const whole = Math.round(volume);
+  return whole >= 1000 ? `${(Math.round(volume / 100) / 10).toFixed(1)}k` : String(whole);
 }
 
 /** One muscle row: name, a track filled to its share of the busiest group, and

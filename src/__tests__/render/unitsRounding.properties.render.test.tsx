@@ -66,3 +66,14 @@ describe('training volume', () => {
     for (const v of volumes) expect([v, BAD_TEXT.test(formatTrainingVolume(v))]).toEqual([v, false]);
   });
 });
+
+describe('round 1292: a volume just under 1,000', () => {
+  test.each([
+    [999.4, '999'],
+    [999.5, '1.0k'],
+    [999.6, '1.0k'],
+    [1000, '1.0k'],
+  ])('%p shows %p, never 1000', (volume, shown) => {
+    expect(formatTrainingVolume(volume)).toBe(shown);
+  });
+});
