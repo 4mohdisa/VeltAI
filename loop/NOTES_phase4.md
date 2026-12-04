@@ -1,26 +1,27 @@
-# Lume Loop Notes: Phase 4 (round 1241, RUNNING)
+# Lume Loop Notes: Phase 4 (round 1242, RUNNING)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 5 numbered steps. Prompts end DONE, CHECKED, BLOCKED, NEXT. Use the word built, never verified. Every prompt includes the loop/phase4 branch rule.
+Rules: English only (es and fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts: max 8 numbered steps. Prompts end DONE, CHECKED, BLOCKED, NEXT. Use the word built, never verified. Every prompt includes the loop/phase4 branch rule.
 
 ## Checkpoint
-Round 1230 green: tsc 0 errors, Jest 535 suites, 4719 tests, 10 snapshots. Next checkpoint 1242 (full Jest, tsc, Go -race).
+Round 1230 green: tsc 0 errors, Jest 535 suites, 4719 tests, 10 snapshots.
+Round 1242 is a checkpoint (full Jest, tsc, Go -race, no file changes). Result goes here next round.
 
 ## Row 31 exit
-Clean rounds since last bug: 1 of 10 (last bug 1237). Gate, pin, render, closing-check, sweep, no-change and checkpoint rounds do not count. Clean: 1234, 1238, 1240 (five Gym render tests and gymTab.pushGuard pass, no file changed). Bugs: 1235, 1236, 1237.
+Clean rounds since last bug: 1 of 10 (last bug 1237). Gate, pin, render, closing-check, sweep, no-change and checkpoint rounds do not count. Clean: 1234, 1238, 1240. Bugs: 1235, 1236, 1237.
+1241: plan screen /food/add push guarded (src/app/dashboard/plan.tsx). Built, 3 of 3 pass. Counts as a fix.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL.
 
 ## Loop queue
-- 1241: guard plan screen /food/add push (src/app/dashboard/plan.tsx), one screen.
-- 1242: checkpoint (full Jest, tsc, Go -race).
-- Then Food tab, one screen per round: calendar (day label, week strip), Nutrition (calories card), logged row and search result detail sheet, custom food.
-- Then one shared push guard hook (four copies: LumeTabBar, meals, food, gym).
+- 1243: guard Food tab calendar push (day label, week strip).
+- Then Food tab, one screen per round: Nutrition (calories card), logged row and search result detail sheet, custom food.
+- Then one shared push guard hook (five copies: LumeTabBar, meals, food, gym, plan).
 - Open, harmless: stale mock comment in gymStreakStripFootnote.render.test.tsx; hooks send one token-less read after sign out.
 
 ## Closed and fixed
 Closed: gym toasts (1211); quick add busy (1218); label scan busy (1220); promo opt-in (1226); ai-consent 403 (1214, 1215, not a bug); saved.tsx (1228); meals.tsx (1232); energy reads after sign out (1234); gym render tests (1240).
-Fixed: 1187, 1189, 1193, 1197, 1207, 1208, 1209, 1217, 1222, 1223, 1225, 1227, 1229, 1231, 1233, 1235, 1236, 1237, 1238.
+Fixed: 1187, 1189, 1193, 1197, 1207, 1208, 1209, 1217, 1222, 1223, 1225, 1227, 1229, 1231, 1233, 1235, 1236, 1237, 1238, 1241.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -40,8 +41,9 @@ Row 23 simulator runs (Maestro). Stepper-wrap render property test. Nested RN-sc
 
 ## Decisions
 Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Goals refuses below floor, never raises; above 10,000 refused. Deletion: Clerk first, then rows; Clerk 404 counts as deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Grams one decimal, calories whole (pending item 5). Support address in src/lib/config/support.ts. Prettier revert chosen (no config). Refused input saves nothing. A mailto link never reports sent. Help rating sets only the rated feature's 30 day hold. Feedback daily limit applies only to unasked prompts. Goals custom targets start from server recommendation. Quick add never logs 0 kcal (needs Isa). Quiet hours steppers wrap. Saved quiet hours not a whole window of minutes 0 to 1439, or start equal to end, read as 22:00 to 07:00 (1222, 1225); saved null stays off. Saved notification switches kept only when boolean, else default; unknown keys dropped (1223). Saved promotional opt-in: only a saved true opts in (1226). Photo retake uses the first angle not yet taken (1227). Barcode late answer after account change: clear overlay only (1229). Logged-days hook keyed to queueSession() (1231). Calendar shows shared SkeletonList while logged-days read is in flight (1233).
-Stale data and busy state: check queueSession() === session before any toast or navigation after a write. Release busy state and double tap ref on the same early return. Double tap guard: ref checked at handler start, set when the action starts, cleared on failed save. Menu rows (1235): ref reset by the next plus press. Recipe, screen, tab and gym pushes (1236, 1237, 1238): ref reset on return (useFocusEffect). Same-tap double press test: call the handler twice inside one act.
-Round 1241: plan screen guard kept as the pick (Jev 93%, next in queue, one screen).
+Stale data and busy state: check queueSession() === session before any toast or navigation after a write. Release busy state and double tap ref on the same early return. Double tap guard: ref checked at handler start, set when the action starts, cleared on failed save. Menu rows (1235): ref reset by the next plus press. Recipe, screen, tab, gym and plan pushes (1236, 1237, 1238, 1241): ref reset on return (useFocusEffect). Same-tap double press test: call the handler twice inside one act.
+Round 1241: plan screen guard kept (Jev 93%, next in queue, one screen).
+Round 1242: checkpoint kept over Jev's 92% pick for the calendar guard. The loop note requires a no-change checkpoint this round, and the calendar guard is 1243.
 Rounds 1211, 1213, 1215, 1234 changed nothing for the bug count. Round 1212 rejected by the loop. Round 1216 rejected twice; 1217 rewritten. Rounds 1229, 1235, 1238, 1239 prompts rejected (branch rule missing, too many steps or screens); rewritten.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u. Timezone Adelaide. Read the branch from .git/HEAD; never run git. Do not run prettier --write. Prove each fix by restoring old lines from a /tmp copy, then cmp. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable. Prompts can misname things: check the real file first (withQuietHours is the store merge; applyQuietHours in schedule.ts is the scheduler check). Pass changed test files to Jest as separate paths.

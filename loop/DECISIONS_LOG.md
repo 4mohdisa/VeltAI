@@ -16839,3 +16839,6 @@
 - 2026-12-05 00:06 The shared push guard hook waits until the remaining per-screen guards are in, so one extraction can cover all of them at once.
 - 2026-12-05 00:06 Round 1241 is not a checkpoint. The checkpoint moves to round 1242 (full Jest, tsc, Go -race), since the Gym follow-up is finished.
 - 2026-12-05 00:06 Gym render test stale comment (gymStreakStripFootnote) is parked as harmless: the local mock is still valid.
+- 2026-12-05 00:08 Kept the checkpoint as the pick. The loop note for this round requires a checkpoint with no file changes, and the notes schedule the full checkpoint for round 1242. Jev's 92% on the calendar guard is advisory and it is the next round's task.
+- 2026-12-05 00:08 Added Go -race to the checkpoint because the notes list it with the full Jest and tsc run for round 1242.
+- 2026-12-05 00:08 Round 1241 plan screen guard built: 3 of 3 pass, and the old file fails the double tap case with 2 pushes.
