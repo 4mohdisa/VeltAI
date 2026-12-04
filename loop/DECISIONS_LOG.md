@@ -16925,3 +16925,8 @@
 - 2026-12-05 00:34 Did not run the full Jest suite, because the checkpoint is round 1266 and the flag only needs tsc plus changed tests.
 - 2026-12-05 00:34 Kept the rule of one screen per prompt and five numbered steps.
 - 2026-12-05 00:34 Counted no clean round for 1260 or 1261 unless a bug is found; the exit rule stays 0 of 10.
+- 2026-12-05 00:35 Chose the row guard over the restore toast: it is the same double tap bug class already fixed on the Food and Gym tabs, and the hook already exists.
+- 2026-12-05 00:35 This round is the one allowed follow-up for the flagged last report: it runs tsc and the changed Jest files, since the flag said checks were not run.
+- 2026-12-05 00:35 Jev ranks run at 94%. Agreed, no reason to override.
+- 2026-12-05 00:35 Restore toast account check and export duplication stay in NEXT, not this round, to keep the change small.
+- 2026-12-05 00:35 Kept the Row 31 exit count unchanged: this is a fix round, so it does not count as a clean round.

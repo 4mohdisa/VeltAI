@@ -16,7 +16,7 @@ import { Alert, Share, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { router, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 
 import { Avatar } from '@/components/display/Avatar';
 import { Card } from '@/components/display/Card';
@@ -35,7 +35,7 @@ import { api } from '@/lib/api';
 import { hasProEntitlement, isBillingEnabled, restorePurchases } from '@/lib/billing/purchases';
 import { useAppState } from '@/lib/auth/appState';
 import { isDevBuild } from '@/lib/env';
-import { navigate } from '@/lib/nav';
+import { navigate, usePushOnce } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
@@ -75,6 +75,7 @@ async function restore(t: TFunction): Promise<void> {
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const profile = useUserProfile();
   const insets = useSafeAreaInsets();
   const { dispatch } = useAppState();
@@ -190,27 +191,27 @@ export default function ProfileScreen() {
         <SettingsList
           title={t('settings.groupAccount')}
           rows={[
-            { icon: 'person-outline', label: t('settings.account'), onPress: () => router.push('/profile/account') },
-            { icon: 'card-outline', tint: accent.purple, label: t('settings.subscription'), onPress: () => router.push('/profile/subscription') },
+            { icon: 'person-outline', label: t('settings.account'), onPress: () => pushOnce('/profile/account') },
+            { icon: 'card-outline', tint: accent.purple, label: t('settings.subscription'), onPress: () => pushOnce('/profile/subscription') },
             { icon: 'heart-outline', label: t('subscription.leaving.settingsRow'), onPress: () => navigate('/profile/leaving') },
             { icon: 'refresh-outline', label: t('profile.restorePurchases'), onPress: () => void restore(t) },
-            { icon: 'flag-outline', tint: categoryAccent.calories, label: t('settings.goals'), onPress: () => router.push('/profile/goals') },
-            { icon: 'options-outline', tint: categoryAccent.positive, label: t('settings.scanAccuracy'), onPress: () => router.push('/profile/scan-calibration' as Href) },
-            { icon: 'sparkles-outline', tint: categoryAccent.ai, label: t('profile.aiInsights'), onPress: () => router.push('/insights' as Href) },
+            { icon: 'flag-outline', tint: categoryAccent.calories, label: t('settings.goals'), onPress: () => pushOnce('/profile/goals') },
+            { icon: 'options-outline', tint: categoryAccent.positive, label: t('settings.scanAccuracy'), onPress: () => pushOnce('/profile/scan-calibration' as Href) },
+            { icon: 'sparkles-outline', tint: categoryAccent.ai, label: t('profile.aiInsights'), onPress: () => pushOnce('/insights' as Href) },
           ]}
         />
         <SettingsList
           title={t('settings.groupApp')}
           rows={[
-            { icon: 'options-outline', label: t('settings.preferences'), onPress: () => router.push('/profile/preferences') },
-            { icon: 'link-outline', tint: accent.turquoise, label: t('profile.connectedApps'), onPress: () => router.push('/profile/integrations' as Href) },
+            { icon: 'options-outline', label: t('settings.preferences'), onPress: () => pushOnce('/profile/preferences') },
+            { icon: 'link-outline', tint: accent.turquoise, label: t('profile.connectedApps'), onPress: () => pushOnce('/profile/integrations' as Href) },
           ]}
         />
         <NotificationSettingsList />
         <SettingsList
           title={t('settings.groupAbout')}
           rows={[
-            { icon: 'shield-checkmark-outline', label: t('settings.privacy'), onPress: () => router.push('/profile/privacy') },
+            { icon: 'shield-checkmark-outline', label: t('settings.privacy'), onPress: () => pushOnce('/profile/privacy') },
             {
               icon: 'download-outline',
               label: exporting ? t('settings.exportPreparing') : t('settings.exportTitle'),
@@ -221,12 +222,12 @@ export default function ProfileScreen() {
               icon: 'chatbox-ellipses-outline',
               label: t('profile.helpAndFeedback'),
               accessibilityHint: t('profile.helpAndFeedbackHint'),
-              onPress: () => router.push('/profile/feedback' as Href),
+              onPress: () => pushOnce('/profile/feedback' as Href),
             },
-            { icon: 'document-text-outline', label: t('profile.termsOfService'), onPress: () => router.push('/legal/terms' as Href) },
-            { icon: 'lock-closed-outline', label: t('profile.privacyPolicy'), onPress: () => router.push('/legal/privacy' as Href) },
-            { icon: 'help-circle-outline', label: t('settings.support'), onPress: () => router.push('/profile/support') },
-            { icon: 'information-circle-outline', label: t('settings.about'), onPress: () => router.push('/profile/about') },
+            { icon: 'document-text-outline', label: t('profile.termsOfService'), onPress: () => pushOnce('/legal/terms' as Href) },
+            { icon: 'lock-closed-outline', label: t('profile.privacyPolicy'), onPress: () => pushOnce('/legal/privacy' as Href) },
+            { icon: 'help-circle-outline', label: t('settings.support'), onPress: () => pushOnce('/profile/support') },
+            { icon: 'information-circle-outline', label: t('settings.about'), onPress: () => pushOnce('/profile/about') },
           ]}
         />
         <SettingsList
@@ -236,7 +237,7 @@ export default function ProfileScreen() {
               icon: 'trash-outline',
               label: t('profile.deleteAccount'),
               destructive: true,
-              onPress: () => router.push('/profile/delete-account'),
+              onPress: () => pushOnce('/profile/delete-account'),
             },
           ]}
         />

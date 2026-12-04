@@ -9,11 +9,6 @@ import en from '@/lib/i18n/locales/en.json';
 import { navigate } from '@/lib/nav';
 import { act, findAll, renderScreen } from './helpers';
 
-jest.mock('expo-router', () => ({
-  ...jest.requireActual('expo-router'),
-  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
-}));
-
 jest.mock('@/lib/api', () => ({
   api: { profile: { export: jest.fn() } },
 }));
@@ -27,7 +22,7 @@ jest.mock('@/lib/data', () => ({
   }),
 }));
 
-jest.mock('@/lib/nav', () => ({ navigate: jest.fn() }));
+jest.mock('@/lib/nav', () => ({ ...jest.requireActual('@/lib/nav'), navigate: jest.fn() }));
 
 jest.mock('@/components/domain/StreakCounter', () => ({ StreakCounter: () => null }));
 

@@ -58,3 +58,34 @@ test('the Privacy Policy row in Settings opens /legal/privacy', async () => {
   expect(router.push).toHaveBeenCalledTimes(1);
   expect(router.push).toHaveBeenCalledWith('/legal/privacy');
 });
+
+test('a double tap on a Settings row opens it once, and coming back arms it again', async () => {
+  const focusCallbacks = new Set<() => void>();
+  const focus = jest
+    .spyOn(jest.requireMock<typeof import('expo-router')>('expo-router'), 'useFocusEffect')
+    .mockImplementation((cb) => {
+      focusCallbacks.add(cb as () => void);
+    });
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <ProfileScreen />
+    </SafeAreaProvider>,
+  );
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.privacyPolicy)[0];
+  await act(async () => {
+    row.props.onPress();
+    row.props.onPress();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+  await act(async () => {
+    focusCallbacks.forEach((cb) => cb());
+  });
+  await act(async () => {
+    row.props.onPress();
+  });
+  expect(router.push).toHaveBeenCalledTimes(2);
+  focus.mockRestore();
+});

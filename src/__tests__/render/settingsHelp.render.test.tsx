@@ -8,11 +8,6 @@ import ProfileScreen from '@/app/profile/index';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
-jest.mock('expo-router', () => ({
-  ...jest.requireActual('expo-router'),
-  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
-}));
-
 jest.mock('@/lib/api', () => ({
   api: { profile: { export: jest.fn() } },
 }));
