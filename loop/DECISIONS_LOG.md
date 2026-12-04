@@ -17348,3 +17348,8 @@
 - 2026-12-05 02:53 1357: chose the templates.tsx delete path bug hunt; it counts toward Row 31 exit and is next in the queue. Jev 75% advisory, same choice as 1356.
 - 2026-12-05 02:53 1356 report (no bug in schedule.tsx) counted as a clean bug-free round: clean count now 3 of 10.
 - 2026-12-05 02:53 Prompt kept to 5 numbered steps per the loop limit.
+- 2026-12-05 02:54 Chose the freeze.tsx bug hunt: it is the next queued item and counts toward the Row 31 exit rule.
+- 2026-12-05 02:54 Counted the 1357 templates.tsx round as a clean bug hunt (no bug found, no change). Row 31 exit count is now 4 of 10.
+- 2026-12-05 02:54 Did not ask Isa about the missing delete-workout path. It stays on the Blocked list; the loop carries on.
+- 2026-12-05 02:54 Kept the checkpoint at 1365 as queued; no full suite this round.
+- 2026-12-05 02:54 Compressed the notes file to stay under 600 words. No facts dropped: Blocked, Not fixed and Isa items are kept as one-liners.

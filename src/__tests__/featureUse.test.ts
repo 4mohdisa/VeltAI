@@ -58,13 +58,13 @@ test('a logged session records gym_session, and a repeat tap that logs nothing d
   expect(last()).toBeNull();
 });
 
-test('a used freeze records streaks, and a refused one does not', () => {
+test('a used freeze records streaks, and a refused one does not', async () => {
   jest.spyOn(api.gym, 'freeze').mockResolvedValue({} as never);
   useGymStore.setState((s) => ({ streak: { ...s.streak, freezesAvailable: 0 } }));
-  applyFreeze();
+  await applyFreeze();
   expect(last()).toBeNull();
   useGymStore.setState((s) => ({ streak: { ...s.streak, freezesAvailable: 1 } }));
-  applyFreeze();
+  await applyFreeze();
   expect(last()).toEqual({ feature: 'streaks', at: NOW });
 });
 

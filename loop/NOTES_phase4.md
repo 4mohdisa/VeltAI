@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1357 next)
+# Lume Loop Notes: Phase 4 (round 1358 next)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never push, merge, switch or run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Max 5 numbered steps per prompt. Every prompt names loop/phase4 and ends DONE, CHECKED, BLOCKED, NEXT.
 
@@ -6,7 +6,7 @@ Rules: English only (es, fr untouched). Never action ask. Never prettier --write
 1350 clean: tsc 0; Jest 550 suites, 4,866 tests; Go -race 50 ok; lint 0. Next checkpoint 1365.
 
 ## Row 31 exit
-Clean bug-free rounds: 3 of 10 (1354 log-session, 1355 new-template, 1356 schedule.tsx; no bug). Last bug 1351 (gym seedOf unit, fixed).
+Clean bug-free rounds: 4 of 10 (1354 log-session, 1355 new-template, 1356 schedule.tsx, 1357 templates.tsx). Last bug 1351 (gym seedOf unit, fixed).
 Counted: bug hunt rounds. Not counted: gate, render, closing-check, refactor, wording, checkpoint, follow-up, read-only, rejected prompt rounds.
 
 ## Status
@@ -19,7 +19,7 @@ Server refuses unknown body and gym units. Migrations 20261205000001 and 2026120
 Gym seedOf: weight from last session carries its unit; none means user's weight unit.
 
 ## Loop queue
-Now: 1357 bug hunt on src/app/gym/templates.tsx (delete workout path).
+Now: 1358 bug hunt on src/app/gym/freeze.tsx (streak freeze: double spend, failed write, session check).
 Then: 1365 checkpoint.
 Later (refactor, not counted): Jest pin for LB_TO_KG and INCH_TO_CM; Go LbToKg and InchToCm test.
 Later: Go 'active' activity level vs app ActivityLevel (Isa decision 8).
@@ -43,12 +43,13 @@ Later: createTemplate retry can duplicate a workout (no idempotency key). Server
 14. Confirm ownerGuard clears its mark when a run ends.
 15. Decide what a weight with no unit means: kg or user's weight unit.
 16. Decide gym leave alert Save when status read fails: a stay with notice (current), b save and leave, c leave without saving.
+17. Decide whether launch needs a way to delete a workout (API and server support it; app has no control).
 
 ## Blocked on Isa (do not retry)
-gymSession.unitKg always says kg (needs en only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure.
+gymSession.unitKg always says kg (needs en only key). Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. es and fr plannedSetsWeight space. Weight with no unit. Gym leave alert status-read failure. Delete workout control.
 
 ## Not fixed (spotted)
-units.ts: LB_PER_KG 2.2046226218 and LB_TO_KG 0.453592 not exact reciprocals. Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. log-session.tsx line 74 English fallback 'Exercise'. Celebration 'Nice' leaves sheet open when no screen behind it. planned_weight_unit is on template_exercises, not gym_exercises. schedule.tsx header comment (lines 3-4) says choice sticks on API failure; code rolls back. Schedule instant rows never cleared after read; screen does not refresh on return after a workout rename. /tmp .bak files (not ours, leave alone).
+units.ts: LB_PER_KG 2.2046226218 and LB_TO_KG 0.453592 not exact reciprocals. Expo export. Plan uses UTC when zone unreadable. Many files fail prettier --check. Saved food and streak freezes bypass queue. Stale comment in gymStreakStripFootnote.render.test.tsx. Recents on recipe screen only cover selected day. Lb celebration shows one decimal, kg whole kg. Shared expo-router mock in render/setup.ts has no useNavigation. Go 'active' not in app ActivityLevel. Stored mixed-unit muscle totals wrong until rebuilt. 76 suites print console output. log-session.tsx line 74 English fallback 'Exercise'. Celebration 'Nice' leaves sheet open when no screen behind it. planned_weight_unit is on template_exercises, not gym_exercises. schedule.tsx header comment (lines 3-4) says choice sticks on API failure; code rolls back. Schedule instant rows never cleared after read; no refresh on return after a workout rename. /tmp .bak files (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check (not a real bug). Detail sheet active flag (cannot prove). Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text, null quiet hours, 0 kcal rule, formatGrams, server limits, 403 source. restore and useExportShare build the same busy and stale guard.
@@ -58,8 +59,6 @@ Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie f
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci only, inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. lume_test_local has no migrations applied. Source-grep tests break on refactors. Prove each new test by removing its fix first. Clear Linking.openURL spy before asserting. zsh: use ${=VAR} to split lists.
 
-LATEST CLAUDE CODE REPORT (1356): no bug in gym/schedule.tsx assign path (choose, PUT with template_id, catch rollback, session check, body shape all correct). No change, no test. tsc 0. Spotted items moved to Not fixed.
+LATEST CLAUDE CODE REPORT (1357): no delete-workout path in templates.tsx; api.gym.deleteTemplate exists but nothing calls it. No change, no test. tsc 0. Server deletes set schedule days to rest days (safe). Asked Isa whether launch needs delete (listed in NEXT 17).
 
-JEV: run 75% (advisory). Chose the bug hunt that counts toward exit.
-
-LOOP NOTE: 1356 prompt rejected once (8 steps). Now 5 steps max.
+JEV: run 46% (advisory). Chose the bug hunt that counts toward exit.

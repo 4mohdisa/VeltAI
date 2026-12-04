@@ -751,11 +751,15 @@ export const logGymSession = (
   );
 };
 
-export const applyFreeze = (offsetDays = 0) => {
+// Spent only once the server has frozen the day: it refuses a covered day or a broken
+// streak, and nothing rebuilds a frozen day from the server. Rejects when refused.
+export const applyFreeze = async (offsetDays = 0) => {
   if (gym().streak.freezesAvailable <= 0) return;
+  const by = queueSession();
+  await api.gym.freeze();
+  if (queueSession() !== by) return;
   gym().applyFreeze(offsetDays);
   recordFeatureUse('streaks');
-  sync(api.gym.freeze());
 };
 
 

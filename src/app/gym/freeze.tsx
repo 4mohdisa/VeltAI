@@ -4,6 +4,7 @@
 // read with nothing stored shows the LoadFailedNotice with Retry; with no streak
 // to protect yet, an empty state points to logging a session instead. At 0
 // freezes Done is off, and a caption says why.
+import { useState } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,8 @@ import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { color, space } from '@/lib/design/tokens';
 import { useGym, applyFreeze } from '@/lib/data';
+import { queueSession } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 
 export default function FreezeScreen() {
   const { t } = useTranslation();
@@ -35,16 +38,26 @@ export default function FreezeScreen() {
   const close = () => {
     if (router.canGoBack()) router.back();
   };
+  // One freeze request at a time: a second tap while the first runs spends nothing.
+  const [oncePerFreeze] = useState(() => ownerGuard(queueSession));
+  const freeze = () =>
+    oncePerFreeze(queueSession(), async (isCurrent) => {
+      try {
+        await applyFreeze(0);
+      } catch {
+        if (isCurrent()) showToast({ message: t('gym.freeze.failed'), tone: 'error' });
+        return;
+      }
+      if (!isCurrent()) return;
+      showToast({ message: t('gym.freeze.applied'), tone: 'success' });
+      close();
+    });
 
   return (
     <SheetContent
       title={t('gym.freeze.title')}
       onClose={close}
-      onDone={() => {
-        applyFreeze(0);
-        showToast({ message: t('gym.freeze.applied'), tone: 'success' });
-        close();
-      }}
+      onDone={() => void freeze()}
       doneDisabled={!hasStreak || streak.freezesAvailable === 0}
     >
       {isLoading && !hasStreak ? null : error && !hasStreak ? (
