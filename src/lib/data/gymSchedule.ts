@@ -63,15 +63,13 @@ export function useApi<T>(
   }
 
   // revalidate (below) reads through these instead of closing over fetcher/
-  // fallback directly, so its own identity can stay empty-deps and stable —
+  // isShape directly, so its own identity can stay empty-deps and stable —
   // see its comment. Updated in a layout effect, not during render, so they hold
   // the latest values before any effect (a focus revalidate included) runs.
   const fetcherRef = useRef(fetcher);
-  const fallbackRef = useRef(fallback);
   const isShapeRef = useRef(isShape);
   useLayoutEffect(() => {
     fetcherRef.current = fetcher;
-    fallbackRef.current = fallback;
     isShapeRef.current = isShape;
   });
 
@@ -107,19 +105,18 @@ export function useApi<T>(
   // Same read as refetch, without the loading flash — for a background
   // revalidate (e.g. a screen regaining focus) where blanking the card to a
   // skeleton would be a visible regression, not a refresh. Reads fetcher/
-  // fallback through the refs above rather than closing over them, so this
+  // isShape through the refs above rather than closing over them, so this
   // callback's own identity stays stable — a caller listing it in a
   // useFocusEffect/useCallback deps array won't have that effect re-fire on
   // every re-render revalidate's own resolution causes. The session change above starts
   // its own read, so one of the last account's, failed or not, changes nothing here.
+  // A failed background read changes nothing either: loaded data stays on screen, and
+  // only a load or refetch sets the error state.
   const revalidate = useCallback(() => {
     storeInSession(readInSession(fetcherRef.current(), isShapeRef.current), (d) => {
       setData(d);
       setIsError(false);
-    }).catch(() => {
-      setData(fallbackRef.current);
-      setIsError(true);
-    });
+    }).catch(() => undefined);
   }, []);
 
   return { data, loading, isError, refetch, revalidate };

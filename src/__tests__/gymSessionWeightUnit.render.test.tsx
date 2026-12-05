@@ -87,7 +87,7 @@ test.each([
 ] as const)('%s: the boxes, pad and save all use one unit', async (_, userUnit, history, weight, shown) => {
   useSettingsStore.setState({ units: { ...units, weight: userUnit } });
   mockHistory = [...history];
-  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, refetch: jest.fn() });
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <GymSessionScreen />

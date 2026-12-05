@@ -65,7 +65,7 @@ const settle = () =>
 beforeEach(async () => {
   jest.clearAllMocks();
   await setQueueAccount('user-a');
-  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, refetch: jest.fn() });
 });
 
 function tickedAsA(): Tree {

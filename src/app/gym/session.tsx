@@ -210,7 +210,7 @@ export default function GymSessionScreen(): JSX.Element {
 function GymSession({ session }: { session: number }): JSX.Element {
   const { t } = useTranslation();
   const weightUnit = useUnitPreferences().weight;
-  const { today, loading, isError, refetch, revalidate } = useToday();
+  const { today, loading, isError, refetch } = useToday();
   const { sessions: history } = useGymRange(HISTORY_DAYS, useLocalDay());
   const navigation = useNavigation();
   const { mode: modeParam } = useLocalSearchParams<{ mode?: string }>();
@@ -476,10 +476,12 @@ function GymSession({ session }: { session: number }): JSX.Element {
         setStates((prev) =>
           Object.fromEntries(all.map((r) => [r.key, { ...(prev[r.key] ?? initialStateFor(r, mode, weightUnit)), checked: false }])),
         );
-        revalidate();
+        // A full read, not a background one: if it fails the day is unknown, so the load
+        // failure replaces Finish and the day cannot be saved again unconfirmed.
+        refetch();
       }
     },
-    [plannedRows, extras, states, today, mode, revalidate, weightUnit],
+    [plannedRows, extras, states, today, mode, refetch, weightUnit],
   );
 
   // Opened at the root, a save leaves the screen open with every row unticked. The

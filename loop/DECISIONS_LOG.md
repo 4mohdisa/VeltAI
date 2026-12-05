@@ -18053,3 +18053,6 @@
 - 2026-12-06 02:21 Prompt cut to 5 numbered steps: the loop script rejected the 8-step prompt in round 1513, and the script limit wins over the brief's 8-step rule.
 - 2026-12-06 02:21 Chose the schedule stale-list check: it is the open follow-up from the 1513 report and is a small, testable fix in the same pattern as templates.tsx.
 - 2026-12-06 02:21 Kept the Row 31 clean streak at 0: round 1513 found and fixed two bugs, so this round does not count as clean until its result is known.
+- 2026-12-06 02:23 Chose the useApi revalidate fix: it is in the latest report's NEXT, the on-return reads from 1514 make it more likely to show, and it is a small change with a failing test first.
+- 2026-12-06 02:23 Kept the change to the revalidate path only, so Jev's low confidence on risk is covered by a small task.
+- 2026-12-06 02:23 Win back and timeout items stay parked; the Win back target is not clear enough to change without a decision.

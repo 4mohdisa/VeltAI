@@ -56,7 +56,7 @@ test.each([
   ['lb', 'kg', '@ 60 kg'],
 ] as const)('a %s user with plan unit %p sees %p', (weight, planUnit, shown) => {
   useSettingsStore.setState({ units: { ...units, weight } });
-  (useToday as jest.Mock).mockReturnValue({ today: todayWith(planUnit), loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today: todayWith(planUnit), loading: false, isError: false, refetch: jest.fn() });
   const text = allText(
     renderScreen(
       <SafeAreaProvider initialMetrics={METRICS}>

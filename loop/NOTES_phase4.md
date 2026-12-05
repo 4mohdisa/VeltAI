@@ -1,15 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 1514)
+# Lume Loop Notes: Phase 4 (round 1515)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only; read .git/HEAD, never run git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompts: max 5 numbered steps (loop script rejects more; round 1513), branch rule, end with DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompts: max 5 numbered steps, branch rule, end with DONE, CHECKED, BLOCKED, NEXT.
 
 ## Status
 41 rows in PHASE4_ROWS.md: 39 BUILT (owner check pending: 20, 23, 26, 27, 32; 33 partial), 2 PARTIAL (23 no Maestro, 31 soak). None EXACT, none DIFFERENT.
 
 ## Row 31 soak
-Clean streak: 0 (1512 and 1513 fixed My Workouts stale list and double tap).
+Clean streak: 0 (1512 to 1514 fixed My Workouts stale list, double tap, and schedule return on focus).
 Last green checkpoint: 1511 (tsc, Jest). Go race from 1510 green (49 packages).
 Next checkpoint: 1520.
 Exit: gates green, Row 23 done, 10 clean rounds in a row. Row 23 is the blocker.
+
+## In progress
+useApi revalidate: a failed background read must keep the loaded list (gymSchedule.ts, shared). Failing test first. On-return reads from 1514 make this more visible.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec. Run a live scan; rotate LUME_TEST_GEMINI_API_KEY.
@@ -26,10 +29,10 @@ Exit: gates green, Row 23 done, 10 clean rounds in a row. Row 23 is the blocker.
 Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASCII digits, minus sign, unknown units, 0 g save, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 
 ## Parked
-todayISO dedupe (import cycle). Row 33 groups 3 to 13. Test tidy: merge parser property files, slim numberEntryBarProperties, round1 copied thrice, rename customFoodValues.ts, expo-router mock lacks useNavigation. Console noise. Food logs GET timeout in full runs. After es and fr: drop gymSession.padWeight, unitKg. UI: Gym leave alert Save; sign in dots 7 of 11; weight caption codes; lone '.' in boxes; Button lacks double-press guard; ring skeleton follows Food tab day; freeze sheet caption when Done off; empty state Log gym session double-tap guard; Win back Not now uses router.back. Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; createTemplate bounds; custom food no queueSession check; plan UTC fallback; 400+ digit decimals; exercise-progress empty name runs full library search; best set window differs. Gym: useApi revalidate replaces a loaded list with the error notice on a failed background read (gymSchedule.ts, shared).
+todayISO dedupe (import cycle). Row 33 groups 3 to 13. Test tidy: merge parser property files, slim numberEntryBarProperties, round1 copied thrice, rename customFoodValues.ts, expo-router mock lacks useNavigation. Console noise. Food logs GET timeout in full runs. After es and fr: drop gymSession.padWeight, unitKg. UI: Gym leave alert Save; sign in dots 7 of 11; weight caption codes; lone '.' in boxes; Button lacks double-press guard; ring skeleton follows Food tab day; freeze sheet caption when Done off; empty state Log gym session double-tap guard; Win back Not now uses router.back. Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; createTemplate bounds; custom food no queueSession check; plan UTC fallback; 400+ digit decimals; exercise-progress empty name runs full library search; best set window differs.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Deletion: Clerk first; 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() before toast or navigation after a write. Whole-number mode: comma is thousands. RN tests are *.render.test.tsx in src/__tests__. Unsent saves kept after expiry. kgPerLb in gym/schedule.go kept. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Gym set unit stored with the row. Uncapped decimals pinned unset. '1,000' reads 1. Stop needs Row 23 and 31 done. Ask not allowed. Jev low confidence: prefer small soak rounds. A new bug gets a failing test first. todayISO dedupe dropped (import cycle). 1513: My Workouts stale list and double tap fixed (usePushOnce, focus revalidate, gymTemplatesReturn.render.test.tsx). Prompt limit 5 steps (round 1513 rejection).
+Calorie floor 1500 (1200 female). Deletion: Clerk first; 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() before toast or navigation after a write. Whole-number mode: comma is thousands. RN tests are *.render.test.tsx in src/__tests__. Unsent saves kept after expiry. kgPerLb in gym/schedule.go kept. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Gym set unit stored with the row. Uncapped decimals pinned unset. '1,000' reads 1. Stop needs Row 23 and 31 done. Ask not allowed. Jev low confidence: prefer small soak rounds. A new bug gets a failing test first. todayISO dedupe dropped (import cycle). 1513: My Workouts stale list and double tap fixed (usePushOnce, focus revalidate). 1514: useRevalidateOnReturn in src/lib/nav.ts shared by templates and schedule. 1515: useApi revalidate chosen over Win back and timeout (small, failing test first).
 
 ## Gotchas
 Node 22.23.5 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci, perl alarm (no timeout command), TZ Australia/Adelaide, bash -c, never -u. verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Mid-file TZ change never reaches Date. reactCompiler on: mocked hooks must be stores. New route goes in authz_routes_test.go. Never pgrep -fl on node. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Logs in /tmp/lume-soak/.

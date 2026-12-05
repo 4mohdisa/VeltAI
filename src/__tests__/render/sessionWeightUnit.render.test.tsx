@@ -65,7 +65,7 @@ test.each([
   ['lb', 'kg', 'kg'],
 ] as const)('a %s user with a plan in %s sees and saves %s', async (userUnit, planUnit, shown) => {
   useSettingsStore.setState({ units: { ...units, weight: userUnit } });
-  (useToday as jest.Mock).mockReturnValue({ today: todayWith(planUnit), loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today: todayWith(planUnit), loading: false, isError: false, refetch: jest.fn() });
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <GymSessionScreen />

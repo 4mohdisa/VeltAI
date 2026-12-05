@@ -86,7 +86,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockHistory = [];
   useSettingsStore.setState({ units: { ...units, weight: 'kg' } });
-  (useToday as jest.Mock).mockReturnValue({ today, loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today, loading: false, isError: false, refetch: jest.fn() });
 });
 afterEach(() => useSettingsStore.setState({ units }));
 

@@ -58,7 +58,7 @@ afterEach(() => useSettingsStore.setState({ units }));
 
 test.each(['lb', 'kg'] as const)("a set with no recorded unit is saved in the user's unit (%s)", async (weight) => {
   useSettingsStore.setState({ units: { ...units, weight } });
-  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, refetch: jest.fn() });
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <GymSessionScreen />

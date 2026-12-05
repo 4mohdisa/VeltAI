@@ -52,7 +52,7 @@ const TODAY = {
 };
 
 function renderSession() {
-  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, revalidate: jest.fn() });
+  (useToday as jest.Mock).mockReturnValue({ today: TODAY, loading: false, isError: false, refetch: jest.fn() });
   return renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <GymSessionScreen />

@@ -143,10 +143,23 @@ test('useApi clears isError when a refetch succeeds after a failed load', async 
   api.unmount();
 });
 
-test('useApi reports isError after a failed revalidate', async () => {
+// Round 1515: a background read that fails must not swap a loaded list for the error notice.
+test('useApi keeps the loaded data, with no error, after a failed revalidate', async () => {
   const fetcher = jest.fn<Promise<string[]>, []>().mockResolvedValueOnce(['Back Squat']).mockRejectedValueOnce(NETWORK_DOWN);
   const api = await mountApi(fetcher);
   expect(api.current()).toMatchObject({ data: ['Back Squat'], isError: false });
+
+  TestRenderer.act(() => api.current()?.revalidate());
+  await settle();
+
+  expect(api.current()).toMatchObject({ data: ['Back Squat'], loading: false, isError: false });
+  api.unmount();
+});
+
+test('useApi still shows the error of a failed first load after a failed revalidate', async () => {
+  const fetcher = jest.fn<Promise<string[]>, []>().mockRejectedValue(NETWORK_DOWN);
+  const api = await mountApi(fetcher);
+  expect(api.current()).toMatchObject({ data: [], isError: true });
 
   TestRenderer.act(() => api.current()?.revalidate());
   await settle();
@@ -324,12 +337,13 @@ describe('a read still out when its user leaves', () => {
   });
 });
 
-test('revalidate rejects an answer of the wrong shape', async () => {
+// A wrong shape is a failed read; from round 1515 a failed background read keeps what was loaded.
+test('revalidate rejects an answer of the wrong shape and keeps the loaded day', async () => {
   mockGetToday.mockResolvedValueOnce(WORKOUT).mockResolvedValueOnce([WORKOUT]);
   const hook = await mountHook(useToday, undefined);
   expect(hook.latest()?.today).toEqual(WORKOUT);
   TestRenderer.act(() => hook.latest()?.revalidate());
   await settle();
-  expect(hook.latest()).toMatchObject({ today: null, loading: false, isError: true });
+  expect(hook.latest()).toMatchObject({ today: WORKOUT, loading: false, isError: false });
   hook.unmount();
 });
