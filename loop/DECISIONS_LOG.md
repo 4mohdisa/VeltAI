@@ -18283,3 +18283,12 @@
 - 2026-12-06 03:51 Left the saved food 4xx-with-no-message and the food undo items unfixed: both are listed as decisions for Isa in NEXT (Isa), so they are not bugs to fix alone.
 - 2026-12-06 03:51 Kept the merge of the two detailSubject property files parked: it is test tidy, and the rotation for this round is screen reading.
 - 2026-12-06 03:51 Soak streak stays at 2 of 10 until a round records no bug; no status words change this round.
+- 2026-12-06 03:53 Chose the checkpoint now (1578), not in 1579 as the rotation said. Reason: round 1577 was a bug fix, the clean streak resets to 0, and the unexplained git diff count needs a gate run to confirm no files moved. The diff review moves to 1579 and the next checkpoint to 1582.
+- 2026-12-06 03:53 Clean streak reset to 0 of 10: round 1577 found and fixed a bug (saved dish sheet double close).
+- 2026-12-06 03:53 Told Claude Code to use file timestamps, not git, to explain the 4 files and 10 deletions. Its earlier git diff --stat broke the never run git rule; that is recorded here.
+- 2026-12-06 03:53 Saved food Delete double-tap guard and the 4xx error message are queued for later rounds, not this one. Checkpoint rounds change no files unless a gate is red.
+- 2026-12-06 03:54 Chose the checkpoint (candidate 1) because the 1577 report flagged an unexplained change count, and the clean streak needs a green full gate.
+- 2026-12-06 03:54 Wrote the prompt to say 'work only on the loop/phase4 branch' and to forbid every git command, including read-only ones, to satisfy the rejected prompt's note and the never-run-git rule together.
+- 2026-12-06 03:54 Asked for the 1577 diff explanation via stat and file listing, not git, because the 1577 slip came from running git diff.
+- 2026-12-06 03:54 Kept the 1578 checkpoint code-free unless a gate is red, per the decision on checkpoint rounds.
+- 2026-12-06 03:54 Jev ranked run 69%, so no change. Ask was not used: Isa's rule is never to ask.
