@@ -18214,3 +18214,8 @@
 - 2026-12-06 03:26 1562 found a real bug (saveFood dropped a food on a 401) so the Row 31 clean streak resets to 0, even though the parked item itself was not a bug.
 - 2026-12-06 03:26 Chose the full checkpoint: 1562 changed a shared data function, and the handover rule says a checkpoint must follow a shared change.
 - 2026-12-06 03:26 Checkpoint rounds change no files, so the fix stays as the 1562 commit with its failing test first.
+- 2026-12-06 03:27 1563 checkpoint was green (tsc 0, Jest 618 suites and 5197 tests, Go race 50 ok), so the clean streak goes to 1 (no file change this round).
+- 2026-12-06 03:27 Method rotation continues: property tests (1564), then diff review (1565), then verify (1566).
+- 2026-12-06 03:27 Added the missing PHASE4_ROWS.md lines for 1559, 1560 and 1562 in the same round that changes a file, as the notes asked.
+- 2026-12-06 03:27 Row 23 counts as BUILT with owner check pending once its flows are written, since the brief says to park the Maestro install and write the flows anyway. The Maestro run is an owner step. Flagged for a later round, not this one.
+- 2026-12-06 03:27 Chose the property test over diff review because the calorie floor is pure logic with no open checks, and a small test-only round keeps the streak movable.

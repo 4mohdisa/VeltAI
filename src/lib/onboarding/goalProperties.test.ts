@@ -7,6 +7,7 @@
 import { calorieFloor, deriveTargets, type DeriveInput } from '@/lib/onboarding/deriveTargets';
 import { CALORIE_TARGET_MAX, clampCalories } from '@/lib/settings/store';
 import type { ActivityLevel, Goal, Sex } from '@/lib/types';
+import { pickFrom } from '@/__tests__/helpers/seededPick';
 
 const CASES = 1000;
 
@@ -80,5 +81,37 @@ test('the store backstop clampCalories raises or lowers into the band as a whole
     const out = clampCalories(n, sex);
     expect([sex, n, Number.isInteger(out) && out >= calorieFloor(sex) && out <= CALORIE_TARGET_MAX]).toEqual([sex, n, true]);
     expect(clampCalories(n, sex)).toBe(out);
+  }
+});
+
+/** Whole numbers from `from` to `to`, both ends included. */
+const span = (from: number, to: number): number[] => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+// Round 1564: the macros split from a target the user adjusted (onboarding targets screen).
+// The screens keep that target a whole number between the floor and the maximum.
+test('an adjusted target keeps its calories, and its macros are whole, finite and add back up to it', () => {
+  const pick = pickFrom(1564);
+  for (let i = 0; i < CASES; i++) {
+    const sex = pick(SEXES);
+    const input: DeriveInput = {
+      age: pick(span(13, 100)),
+      sex,
+      height_cm: pick(span(120, 220)),
+      weight_kg: pick(span(30, 250)),
+      activity_level: pick(ACTIVITY),
+      goal: pick(GOALS),
+      calorie_target: pick(span(calorieFloor(sex), CALORIE_TARGET_MAX)),
+    };
+    const out = deriveTargets(input);
+    const context = JSON.stringify(input);
+    expect([context, out.calories]).toEqual([context, input.calorie_target]);
+    for (const v of Object.values(out)) {
+      expect([context, Number.isInteger(v) && v >= 0]).toEqual([context, true]);
+    }
+    expect([context, out.fibre >= 25]).toEqual([context, true]);
+    // Rounding each macro to a whole gram moves the sum by at most 2 kcal; carbs at 0 were clamped.
+    const kcal = out.protein * 4 + out.carbs * 4 + out.fat * 9;
+    if (out.carbs > 0) expect([context, Math.abs(kcal - out.calories) <= 2]).toEqual([context, true]);
+    expect(deriveTargets({ ...input })).toEqual(out);
   }
 });
