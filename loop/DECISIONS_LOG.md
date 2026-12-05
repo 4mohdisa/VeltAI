@@ -18264,3 +18264,6 @@
 - 2026-12-06 03:42 Counted round 1572 as clean (property tests, no bug found), so the clean streak is 2 of 10.
 - 2026-12-06 03:42 Parked the decimal-above-floor corrupt-record case from 1572: not reachable through normal use, and the rule pins whole numbers in the onboarding target. Recorded in Parked, not as a new bug.
 - 2026-12-06 03:42 Kept the server goals floor question (Isa decision 12) open; goals.go is not to be touched without Isa.
+- 2026-12-06 03:44 Moved the checkpoint from 1576 to 1574 because round 1573 changed two scan screens and the latest report asked for a full checkpoint now.
+- 2026-12-06 03:44 Soak clean streak reset to 0 of 10 after the 1573 camera close fix; the streak restarts after this checkpoint if green.
+- 2026-12-06 03:44 Round 1574 changes no files except PHASE4_ROWS.md unless a gate is red, per the checkpoint rule.
