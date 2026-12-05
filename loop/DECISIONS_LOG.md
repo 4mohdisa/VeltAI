@@ -17947,3 +17947,7 @@
 - 2026-12-06 01:53 Round 1491: full verify checkpoint chosen, as queued after the verify:go preflight (Jev top pick, matches queue).
 - 2026-12-06 01:53 Folded the stale README test counts into the checkpoint round, since the verify run gives the correct numbers and it costs no extra round.
 - 2026-12-06 01:53 Soak streak restarts from this round if the verify run is green.
+- 2026-12-06 01:55 Round 1491 full verify was green, so it counts as clean streak 1 for the Row 31 exit rule.
+- 2026-12-06 01:55 Chose a code read of nutrition.tsx (soak method 1) because it is a core daily screen and has not been read in this soak.
+- 2026-12-06 01:55 Simulator and Maestro skipped: Maestro is not installed and simulator runs are only for row 23 and soak checkpoints.
+- 2026-12-06 01:55 Kept the Blocked on Isa and Parked lists out of the hunt so the same items are not reported again.
