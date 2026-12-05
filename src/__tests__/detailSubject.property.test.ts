@@ -67,11 +67,9 @@ describe('presetsFor', () => {
     }
   });
 
-  // Pinned, not fixed: past about 9e307 g the doubled chip overflows to Infinity. No row
-  // reaches it, since the entry limit caps a quantity at 20000 g; the property above stops
-  // at 1e300 for that reason.
-  it('overflows the doubled chip only at the top of the finite range', () => {
-    expect(presetsFor(Number.MAX_VALUE)).toEqual([8.988465674311579e307, Number.MAX_VALUE, Infinity]);
+  // Past about 9e307 g the larger chips overflow; they are dropped, not offered as Infinity.
+  it('drops a chip that overflows at the top of the finite range', () => {
+    expect(presetsFor(Number.MAX_VALUE)).toEqual([8.988465674311579e307, Number.MAX_VALUE]);
   });
 
   // Design choice for Isa, not a bug: chips are whole grams, so a row logged at 37.5 g

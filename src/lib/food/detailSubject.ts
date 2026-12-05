@@ -86,7 +86,7 @@ export function basisOf(
 
 /** Serving presets around what was logged: half, as logged, one and a half, double. */
 export const presetsFor = (grams: number): number[] =>
-  grams > 0 ? [...new Set([0.5, 1, 1.5, 2].map((k) => Math.round(grams * k)))].filter((g) => g > 0) : [];
+  grams > 0 ? [...new Set([0.5, 1, 1.5, 2].map((k) => Math.round(grams * k)))].filter((g) => g > 0 && Number.isFinite(g)) : [];
 
 type DetailSubjectState = {
   subject: DetailSubject | null;

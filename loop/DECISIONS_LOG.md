@@ -17927,3 +17927,12 @@
 - 2026-12-06 01:47 Round 1485 is a clean round: the parser property test found no failure, so the clean streak is now 1 of 10.
 - 2026-12-06 01:47 Chose the number entry property test over the presetsFor guard: it is the queued soak item, and the Infinity case is unreachable, so it can wait.
 - 2026-12-06 01:47 Relabelled the parked 'Label scan no queueSession check' note to name custom food, as the last report asked.
+- 2026-12-06 01:48 Chose the presetsFor guard: it is the next queued soak item and a small, provable fix with a failing test first.
+- 2026-12-06 01:48 Relabel of the parked note is a notes-only edit; folded into a later round to keep this round to one source task.
+- 2026-12-06 01:48 Random Maestro stays parked: Maestro is not installed and Isa owns that step.
+- 2026-12-06 01:48 Jev suggested ask; not used because Isa's rule is never ask. Recorded as advisory only.
+- 2026-12-06 01:48 Round 1485 and 1486 counted as clean (no source change, property tests held). Clean streak is now 2.
+- 2026-12-06 01:48 Round 1487 prompt was rejected for 8 numbered steps; loop limit is 5. New prompt has 5 steps.
+- 2026-12-06 01:48 Picked queue item 1 (presetsFor Infinity guard) because the queue says it is next and it is a small, testable fix.
+- 2026-12-06 01:48 Relabelled the parked note: the 'Label scan no queueSession check' entry is removed, because the same point is already listed as 'Custom food save has no queueSession check'.
+- 2026-12-06 01:48 Random Maestro stays parked until Maestro is installed (owner step 2).
