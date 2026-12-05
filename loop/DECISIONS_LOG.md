@@ -18292,3 +18292,16 @@
 - 2026-12-06 03:54 Asked for the 1577 diff explanation via stat and file listing, not git, because the 1577 slip came from running git diff.
 - 2026-12-06 03:54 Kept the 1578 checkpoint code-free unless a gate is red, per the decision on checkpoint rounds.
 - 2026-12-06 03:54 Jev ranked run 69%, so no change. Ask was not used: Isa's rule is never to ask.
+- 2026-12-06 03:56 Chose the delete double tap guard over the scheduled diff review: it is a concrete, reproducible bug found in 1577 and the flagged item is still open. The diff review moves to 1580 and the rotation shifts by one round.
+- 2026-12-06 03:56 Guard goes in each handler, not the generic Button, because the Button double press guard is parked as a broader change.
+- 2026-12-06 03:56 Checkpoint 1578 was green and changed no source files; its Row 31 note line is the only edit, so the clean streak stays at 0 of 10 until a bug-free checkpoint round is counted again.
+- 2026-12-06 03:56 Flagged 'partly done' report at 1578 is not a repeat; no follow-up needed beyond this round's task.
+- 2026-12-06 03:57 Kept the rotation: 1579 is the Delete double tap fix, which replaces the diff review for this round, as planned in the notes.
+- 2026-12-06 03:57 The prompt covers three Delete buttons of one kind (food sheet, saved food, saved meal), within the three screen limit.
+- 2026-12-06 03:57 Did not run full suites or Maestro this round: type check and changed tests only; checkpoint is 1582.
+- 2026-12-06 03:57 Reused the existing delete guard pattern if present, to avoid duplicated logic.
+- 2026-12-06 03:57 Jev ranks 1579 at 81 percent for the next action; the risk of 1.0 is acceptable for a small, tested bug fix, so no change.
+- 2026-12-06 03:57 Kept rotation: 1579 is the double tap bug fix (the notes say a bug fix replaces the diff review this round).
+- 2026-12-06 03:57 Named the three screens in one prompt, which is within the rule of up to 3 screens of the same kind.
+- 2026-12-06 03:57 Kept the Row 31 clean streak at 0 of 10, since this round fixes a bug and a bug resets the streak.
+- 2026-12-06 03:57 Stricter rule applied: no full suite on this non checkpoint round, and no git at all, including read only.

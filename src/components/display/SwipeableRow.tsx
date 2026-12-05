@@ -34,16 +34,30 @@ export function SwipeableRow({
 }: SwipeableRowProps) {
   const { t } = useTranslation();
   const ref = useRef<SwipeableMethods>(null);
+  // One confirm at a time: a second tap while one is open would raise another, and
+  // confirming both would delete twice. Cleared when the confirm is answered, since a
+  // recycled or index-keyed row can show another item afterwards.
+  const confirming = useRef(false);
   const actionLabel = deleteLabel ?? t('common.delete');
 
   const confirmDelete = () => {
+    if (confirming.current) return;
+    confirming.current = true;
     haptics.warning(); // destructive confirm appears (HIG §9), paired with the alert
     Alert.alert(confirmTitle ?? actionLabel, confirmMessage, [
-      { text: t('common.cancel'), style: 'cancel', onPress: () => ref.current?.close() },
+      {
+        text: t('common.cancel'),
+        style: 'cancel',
+        onPress: () => {
+          confirming.current = false;
+          ref.current?.close();
+        },
+      },
       {
         text: actionLabel,
         style: 'destructive',
         onPress: () => {
+          confirming.current = false;
           haptics.impactHeavy(); // destructive swipe completes
           ref.current?.close();
           onDelete();

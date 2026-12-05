@@ -59,6 +59,7 @@ import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { closeOrFallback } from '@/lib/nav';
 import { queueSession } from '@/lib/offline/queue';
+import { useMounted } from '@/lib/useMounted';
 
 // The search catalog carries no per-food serving suggestions, so a manual hit
 // gets the standard four.
@@ -142,13 +143,7 @@ export default function FoodDetailScreen() {
   // "Save changes" leaves the sheet, which stays mounted until navigation finishes.
   const dishChangesSaved = useRef(false);
   // A dish save can land after the sheet was closed, which already went back once.
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
+  const mounted = useMounted();
 
   const close = () => {
     clearDetail();
@@ -572,8 +567,8 @@ function DetailForm({
 
   // The pad has no ceiling; the server refuses an entry over its bound, and
   // offline it would show in the day until then. The sheet stays open to fix it.
-  // Every onDone leaves the sheet, which stays mounted until navigation finishes,
-  // so a second tap in that time would log or edit the food again.
+  // Every onDone and remove leaves the sheet, which stays mounted until navigation
+  // finishes, so a second tap in that time would log, edit or delete the food again.
   const done = useRef(false);
   /** The current values, or null after saying why they are too large to write. */
   const valuesWithinLimit = (): FoodValues | null => {
@@ -818,6 +813,8 @@ function DetailForm({
                   text: t('common.delete'),
                   style: 'destructive',
                   onPress: () => {
+                    if (done.current) return;
+                    done.current = true;
                     haptics.impactHeavy();
                     remove.run();
                   },
