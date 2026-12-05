@@ -18083,3 +18083,6 @@
 - 2026-12-06 02:32 Rewrote the rejected prompt to 5 numbered steps, because the loop limit is 5 (the brief's 8 step allowance is overridden by the loop script). Every point from the last report is kept.
 - 2026-12-06 02:32 Chose the grep sweep: it is the NEXT item in the latest report and the soak needs new bug finds. Jev says ask, but this is never an option.
 - 2026-12-06 02:32 Kept the English 'Today' label in newTodaySession out of this round. It is low risk and parked, so the sweep stays small.
+- 2026-12-06 02:33 Chose the week screen midnight fix: the last report named it as the next step and it matches the round 1523 pattern.
+- 2026-12-06 02:33 Kept the newTodaySession English label for later: no screen reads it yet, so it is lower risk than a visible stale label.
+- 2026-12-06 02:33 Row 31 soak continues; the exit rule still needs Row 23 (owner step, Maestro missing), so no stop.
