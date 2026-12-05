@@ -126,6 +126,7 @@ export default function LabelScanScreen() {
       } catch {
         base64 = undefined;
       }
+      if (!stillHere()) return;
       if (!base64) {
         // No native camera in dev / capture failed → empty review, hand-enter.
         showToast({ message: t('labelScan.cameraUnavailable'), tone: 'warn' });

@@ -96,6 +96,7 @@ export default function PhotoCaptureScreen() {
         throw new Error('no frame');
       }
     } catch {
+      if (!stillHere()) return;
       // A capture failure must never look like a successful scan. This used to
       // call startPhotoScan() with no image and toast 'Scanning your meal…',
       // which logged three invented foods into the user's day. Dev keeps that

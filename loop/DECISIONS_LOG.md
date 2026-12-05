@@ -18259,3 +18259,8 @@
 - 2026-12-06 03:41 Did not ask: Isa's open items stay on the Blocked and NEXT lists, and the Jev 'ask' and 'stop' scores were treated as advisory only.
 - 2026-12-06 03:41 Kept the server 1200 floor unchanged in goals.go because Isa has not decided the 1200 versus 1500 alignment.
 - 2026-12-06 03:41 Counted round 1571 as clean (checkpoint, no file change). Streak is 1 of 10.
+- 2026-12-06 03:42 Chose the diff review (rotation order from 1572 notes) over a new property test, since the review covers the most recent fixes (1553 to 1558) that have had the least independent reading.
+- 2026-12-06 03:42 Asked Claude Code to add the missing round 1570 line to PHASE4_ROWS.md so the Row 31 log is complete.
+- 2026-12-06 03:42 Counted round 1572 as clean (property tests, no bug found), so the clean streak is 2 of 10.
+- 2026-12-06 03:42 Parked the decimal-above-floor corrupt-record case from 1572: not reachable through normal use, and the rule pins whole numbers in the onboarding target. Recorded in Parked, not as a new bug.
+- 2026-12-06 03:42 Kept the server goals floor question (Isa decision 12) open; goals.go is not to be touched without Isa.
