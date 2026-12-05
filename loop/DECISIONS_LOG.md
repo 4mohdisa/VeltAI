@@ -18035,3 +18035,10 @@
 - 2026-12-06 02:16 1509: Subscription Resubscribe gets the same usePushOnce guard as winback (same bug class found by the same method; a new bug gets a failing test first).
 - 2026-12-06 02:16 Win back Not now router.back left as parked: harmless while only Subscription opens the screen.
 - 2026-12-06 02:16 Row 31 clean streak stays at 0; the round after a bug fix does not count as clean.
+- 2026-12-06 02:17 Round 1510 is the full checkpoint because 1506, 1508 and 1509 changed app code and the last checkpoint was 1505.
+- 2026-12-06 02:17 Chose the checkpoint over the Win back fix: it is harmless today, and the soak rule is clean gates first.
+- 2026-12-06 02:17 Kept the soak clean streak at 0 until this checkpoint is green.
+- 2026-12-06 02:17 Jev signals show low confidence, so this round stays a small gate round with no new feature work.
+- 2026-12-06 02:17 Rejected prompt rewritten to 5 numbered steps, the loop maximum. The brief's 8-step limit (override 5) conflicts with the loop rule; the loop rule wins for this round.
+- 2026-12-06 02:17 Full checkpoint now, because rounds 1506, 1508 and 1509 changed app code and the soak exit needs a green full run.
+- 2026-12-06 02:17 Did not add a row or change status; the checkpoint only verifies.
