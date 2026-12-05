@@ -18449,3 +18449,7 @@
 - 2026-12-06 04:54 Parked the localDate move: the brief says micro refactors are parked, not their own rounds.
 - 2026-12-06 04:54 Did not choose ask or stop: Isa said never ask, and no stop condition is met (Row 31 is still PARTIAL).
 - 2026-12-06 04:54 Jev signals were advisory only (ask 41%, confidence 0.11); kept run because the brief forbids asking and no concrete reason points elsewhere.
+- 2026-12-06 04:56 Chose the calendar next-month guard: the last report found a real year-blind comparison in calendar.tsx, and it is a concrete bug the soak should fix with a failing test first.
+- 2026-12-06 04:56 Setting the store guard is deferred: the WeekStrip fix already stops the only path to a future day, so the store guard is defence in depth for a later round.
+- 2026-12-06 04:56 Round 1604 found a bug, so the clean streak resets to 0 of 10.
+- 2026-12-06 04:56 Jev signals were advisory only; the choice rests on the concrete calendar.tsx bug the report named, which the signals do not reflect.

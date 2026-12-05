@@ -55,7 +55,8 @@ export default function FoodCalendarScreen() {
 
   const cells = monthGrid(month);
   const monthLabel = formatMonthYear(fromIso(month));
-  const nextDisabled = addMonths(month, 1) > today && fromIso(month).getMonth() === fromIso(today).getMonth();
+  // Year and month together, as YYYY-MM: nothing after today's month has happened.
+  const nextDisabled = month.slice(0, 7) >= today.slice(0, 7);
 
   if (error) {
     return (
