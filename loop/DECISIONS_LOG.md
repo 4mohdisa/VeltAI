@@ -18228,3 +18228,8 @@
 - 2026-12-06 03:31 If the next report is still partly done, park the leftover under Parked and move on; no third round.
 - 2026-12-06 03:31 Verify rotation moves to 1567 after this follow-up, since the follow-up takes the 1566 slot.
 - 2026-12-06 03:31 Floor values stay unchanged; the submission reuses the deriveTargets clamp rather than copying it.
+- 2026-12-06 03:33 Round 1567 is a verify checkpoint per the method rotation (verify was due at 1566, moved to 1567).
+- 2026-12-06 03:33 Checkpoint changes no files, so any red gate is recorded with file and line and fixed in the next round, not here.
+- 2026-12-06 03:33 The goals.go:405 unknown-sex floor (1200 server, 1500 app) is a policy choice, so it goes to Isa as decision 13 instead of being changed.
+- 2026-12-06 03:33 Rounds 1565 and 1566 each had a failing test first; 1566 closed its follow-up with no leftover, so it is not parked.
+- 2026-12-06 03:33 Soak clean streak stays 0 until a clean round after the 1566 fix.
