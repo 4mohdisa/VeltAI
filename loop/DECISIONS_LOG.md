@@ -18180,3 +18180,6 @@
 - 2026-12-06 03:09 Kept the MorningBriefCard strings parked: under the English-only override they are not a bug.
 - 2026-12-06 03:09 Saved foods double-tap stays open for Isa (Next item 11).
 - 2026-12-06 03:09 Round 1552 was a fix, so the clean streak stays 0.
+- 2026-12-06 03:11 Round 1554 is the checkpoint the loop note asks for: type check and full app Jest only, no file changes, because the last checkpoint (1550) is stale and the useMounted change from 1553 has untested importers.
+- 2026-12-06 03:11 Failures are reported this round and fixed next round, so the checkpoint itself stays a pure read.
+- 2026-12-06 03:11 Clean streak stays at 0 until this checkpoint is green; 1553 was a fix round, so it does not count as clean.
