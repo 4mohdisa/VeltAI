@@ -18114,3 +18114,7 @@
 - 2026-12-06 02:44 Jev ranks ask first (not allowed) and stop second. Kept run because row 31 is not at its exit rule yet (clean streak 0), and the soak needs more clean rounds. Low Jev confidence, so this is a small round.
 - 2026-12-06 02:44 Session.date readers that go stale at midnight were ruled out in rounds 1526 and 1527, so they are not a candidate.
 - 2026-12-06 02:44 Row 23 stays blocked on owner steps (Maestro install, E2E account). It is not a reason to stop before the soak exit.
+- 2026-12-06 02:46 Chose candidate 1: it is the only gym write path with no account-switch test, and the latest report names it as NEXT. Small and safe for a soak round.
+- 2026-12-06 02:46 Jev top pick was ask (not allowed); stop was second. Run kept because Row 23 and Row 31 are still open, so the stop rule is not met, and the soak clean streak is 0.
+- 2026-12-06 02:46 Test-first rule applied: the test is written before any app change. The app change is made only if the test fails.
+- 2026-12-06 02:46 Candidate 2 (session.date midnight readers) and candidate 3 (TodayCard failed-read test) are parked for later soak rounds.
