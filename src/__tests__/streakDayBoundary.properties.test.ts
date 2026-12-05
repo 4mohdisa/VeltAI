@@ -9,7 +9,8 @@
 // spends a freeze on one day (applyFreeze) and draws the month (monthView).
 import type { GymSession } from '@/lib/api';
 import { shiftISO } from '@/lib/data/energyRange';
-import { addDays, fromIso, isoDate, monthGrid } from '@/lib/data/foodDays';
+import { monthGrid } from '@/lib/data/foodDays';
+import { addDays, fromIso, isoDate } from '@/lib/date/localDate';
 import { monthView } from '@/lib/data/gymRange';
 import { countToday, currentStreak, useGymStore, type Streak } from '@/lib/data/gymStore';
 import { todayISO } from '@/lib/data/mappers';

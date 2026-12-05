@@ -35,7 +35,7 @@ import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { formatWeekdayDate } from '@/lib/formatting';
 import { useDashboard, useFibreConsumed, logGymSession } from '@/lib/data';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { useEnergyWeek } from '@/lib/data/energy';

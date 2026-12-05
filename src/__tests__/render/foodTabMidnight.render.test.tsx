@@ -6,7 +6,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodLogScreen from '@/app/(tabs)/food';
 import { useFoodStore } from '@/lib/data/foodStore';
-import { addDays, fromIso } from '@/lib/data/foodDays';
+import { addDays, fromIso } from '@/lib/date/localDate';
 import { formatWeekdayDate } from '@/lib/formatting';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';

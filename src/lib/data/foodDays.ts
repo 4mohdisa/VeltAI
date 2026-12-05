@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
-import { isoDate } from '@/lib/date/localDate';
+import { addDays, fromIso, isoDate } from '@/lib/date/localDate';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { Async } from './hooks';
 
@@ -75,23 +75,7 @@ export function useLoggedDays(): LoggedDays {
   return { data: days, days, isLoading: loading, loading, error, refetch };
 }
 
-// --- pure date helpers, exported so the node suite can test them directly -----
-
-export { isoDate };
-
-/** Parse an ISO day into a LOCAL midnight Date. `new Date('2026-01-15')` parses
- *  as UTC and lands on the previous day west of Greenwich. */
-export function fromIso(iso: string): Date {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, (m ?? 1) - 1, d ?? 1);
-}
-
-/** `iso` shifted by whole days, as ISO. */
-export function addDays(iso: string, delta: number): string {
-  const d = fromIso(iso);
-  d.setDate(d.getDate() + delta);
-  return isoDate(d);
-}
+// --- pure calendar helpers, exported so the node suite can test them directly ---
 
 /** The seven ISO dates of the week containing `iso`, Monday first. */
 export function weekOf(iso: string): string[] {

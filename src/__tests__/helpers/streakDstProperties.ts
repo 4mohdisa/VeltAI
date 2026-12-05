@@ -1,7 +1,7 @@
 // The gym store streak fixtures and its daylight saving properties, shared by the
 // streak property files so each can run them in its own zone. Nothing here sets a
 // time zone: the calling file names it in its docblock.
-import { addDays, fromIso } from '@/lib/data/foodDays';
+import { addDays, fromIso } from '@/lib/date/localDate';
 import { useGymStore, type Streak } from '@/lib/data/gymStore';
 import { pickFrom, type Pick } from './seededPick';
 

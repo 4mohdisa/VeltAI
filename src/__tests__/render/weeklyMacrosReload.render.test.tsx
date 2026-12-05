@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 import { useWeeklyMacros } from '@/lib/data';
 import { api, type FoodLog } from '@/lib/api';
-import { isoDate } from '@/lib/data/foodDays';
+import { isoDate } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';

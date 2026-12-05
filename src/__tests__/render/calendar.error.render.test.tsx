@@ -5,7 +5,8 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodCalendarScreen from '@/app/food/calendar';
-import { isoDate, type LoggedDays } from '@/lib/data/foodDays';
+import type { LoggedDays } from '@/lib/data/foodDays';
+import { isoDate } from '@/lib/date/localDate';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 

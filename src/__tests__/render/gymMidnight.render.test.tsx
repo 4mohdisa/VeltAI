@@ -10,7 +10,7 @@ import { AppState } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GymLogScreen from '@/app/(tabs)/gym';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { monthTitle } from '@/lib/data/gymRange';
 import { useGymStore } from '@/lib/data/gymStore';

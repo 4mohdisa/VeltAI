@@ -24,7 +24,8 @@ import { TodayCard, MuscleChart, MyScheduleCard, GymPatternsCard } from '@/compo
 import { categoryAccent, color, motion, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { useGym } from '@/lib/data';
-import { addMonths, fromIso } from '@/lib/data/foodDays';
+import { addMonths } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { currentStreak } from '@/lib/data/gymStore';
 import { monthSummary, monthTitle, monthView, useGymMonth } from '@/lib/data/gymRange';

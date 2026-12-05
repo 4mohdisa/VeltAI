@@ -20,7 +20,7 @@ import { showToast } from '@/components/display/toastStore';
 import { color, space } from '@/lib/design/tokens';
 import { closeOrFallback } from '@/lib/nav';
 import { useGym, applyFreeze } from '@/lib/data';
-import { addDays } from '@/lib/data/foodDays';
+import { addDays } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { queueSession } from '@/lib/offline/queue';
 import { ownerGuard } from '@/lib/ownerGuard';

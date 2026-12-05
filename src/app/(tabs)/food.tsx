@@ -63,7 +63,8 @@ import {
 import { subscribeToFoodLogStatus } from '@/lib/data/realtime';
 import { useFoodStore } from '@/lib/data/foodStore';
 import type { FoodSearchHit } from '@/lib/data/mappers';
-import { fromIso, useLoggedDays } from '@/lib/data/foodDays';
+import { useLoggedDays } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { WeekStrip } from '@/components/food/WeekStrip';
 import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';

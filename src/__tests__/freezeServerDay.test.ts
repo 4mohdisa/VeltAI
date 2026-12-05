@@ -4,7 +4,7 @@
 // midnight froze one day on the server and a different day on the device, and
 // training on the device's day then refunded a freeze the server never refunded.
 import { api } from '@/lib/api';
-import { addDays } from '@/lib/data/foodDays';
+import { addDays } from '@/lib/date/localDate';
 import { useGymStore } from '@/lib/data/gymStore';
 import { todayISO } from '@/lib/data/mappers';
 import { applyFreeze } from '@/lib/data/mutations';

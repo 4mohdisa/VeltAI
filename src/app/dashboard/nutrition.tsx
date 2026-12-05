@@ -40,7 +40,7 @@ import { DailyMacroRing } from '@/components/domain/DailyMacroRing';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
 import { dayMonth, weekdayLetter } from '@/lib/data/energyRange';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { useUnitPreferences } from '@/lib/settings/store';

@@ -5,7 +5,7 @@ jest.mock('@/lib/api', () => ({ api: { foodLogs: { list: jest.fn() } } }));
 
 import { api } from '@/lib/api';
 import { fetchWeeklyMacros } from '@/lib/data/hooks';
-import { addDays, isoDate } from '@/lib/data/foodDays';
+import { addDays, isoDate } from '@/lib/date/localDate';
 
 const listMock = api.foodLogs.list as jest.Mock;
 

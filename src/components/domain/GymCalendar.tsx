@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { formatWeekdayDate } from '@/lib/formatting';
 import type { MonthDay } from '@/lib/data/gymRange';
 import { categoryAccent, color, layout, ROUNDED_FACE_BY_WEIGHT, space } from '@/lib/design/tokens';

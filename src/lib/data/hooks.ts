@@ -18,7 +18,7 @@ import {
   todayISO,
   type FoodSearchHit,
 } from './mappers';
-import { addDays, isoDate } from './foodDays';
+import { addDays, isoDate } from '@/lib/date/localDate';
 import { storeInSession } from './session';
 import {
   bodyFromOnboarding,

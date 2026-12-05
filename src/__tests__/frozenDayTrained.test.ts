@@ -4,7 +4,7 @@
 // takes the refund back with the day.
 import { logGymSession } from '@/lib/data/mutations';
 import { useGymStore } from '@/lib/data/gymStore';
-import { addDays } from '@/lib/data/foodDays';
+import { addDays } from '@/lib/date/localDate';
 import { todayISO } from '@/lib/data/mappers';
 
 jest.mock('@/lib/offline/queue', () => ({

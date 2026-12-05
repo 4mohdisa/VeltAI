@@ -8,7 +8,7 @@
 // (bumpStreak). The device reads that (streakFromApi) and mirrors it (countToday).
 import type { GymStreak } from '@/lib/api';
 import { shiftISO } from '@/lib/data/energyRange';
-import { addDays, fromIso } from '@/lib/data/foodDays';
+import { addDays, fromIso } from '@/lib/date/localDate';
 import { currentStreak, useGymStore, type Streak } from '@/lib/data/gymStore';
 import { streakFromApi, todayISO } from '@/lib/data/mappers';
 import { logGymSession } from '@/lib/data/mutations';

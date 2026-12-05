@@ -5,7 +5,7 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodCalendarScreen from '@/app/food/calendar';
-import { fromIso, isoDate } from '@/lib/data/foodDays';
+import { fromIso, isoDate } from '@/lib/date/localDate';
 import { formatWeekdayDate } from '@/lib/formatting';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
@@ -27,7 +27,7 @@ jest.mock('@/components/display/LoadingSkeleton', () => ({
 
 jest.mock('@/lib/data/foodDays', () => {
   const actual = jest.requireActual('@/lib/data/foodDays');
-  const days = new Set([actual.isoDate(new Date())]);
+  const days = new Set([jest.requireActual('@/lib/date/localDate').isoDate(new Date())]);
   return {
     ...actual,
     useLoggedDays: () => ({ data: days, days, isLoading: false, loading: false, error: null, refetch: () => undefined }),

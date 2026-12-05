@@ -8,7 +8,7 @@ import { intensityOf, monthSummary, monthTitle, monthView } from '@/lib/data/gym
 import type { GymSession } from '@/lib/api';
 import i18n from '@/lib/i18n';
 import { dateLocale } from '@/lib/formatting';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { todayISO } from '@/lib/data/mappers';
 
 let n = 0;

@@ -3,7 +3,7 @@
 // still queued, once. Real store and queue; fetch is
 // mocked (foodServerMock.ts), and the list call answers one day at a time.
 import { api, type FoodLog } from '@/lib/api';
-import { addDays, isoDate } from '@/lib/data/foodDays';
+import { addDays, isoDate } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { fetchWeeklyMacros, hydrateFoodLog } from '@/lib/data/hooks';
 import { deleteFoodItem, editFoodItem, logMeal } from '@/lib/data/mutations';

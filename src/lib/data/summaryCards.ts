@@ -7,7 +7,8 @@ import type { EnergyBalance, GymSession } from '@/lib/api';
 import { dateLocale, formatHoursMinutes } from '@/lib/formatting';
 import i18n from '@/lib/i18n';
 import { burnOf, mean, netOf, weekdayLetter } from './energyRange';
-import { fromIso, weekOf } from './foodDays';
+import { weekOf } from './foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { sessionsOn } from './gymRange';
 
 /** Today's row out of the 7-day window, or null when the window lacks it. */

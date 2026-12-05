@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 
-import { addDays, fromIso } from './foodDays';
+import { addDays, fromIso } from '@/lib/date/localDate';
 import { todayISO } from './mappers';
 
 /** Report the next local midnight, then the one after it. A day can be 23 or 25 hours

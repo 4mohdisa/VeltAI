@@ -5,7 +5,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import FoodLogScreen from '@/app/(tabs)/food';
-import { isoDate } from '@/lib/data/foodDays';
+import { isoDate } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { todayISO } from '@/lib/data/mappers';
 import en from '@/lib/i18n/locales/en.json';

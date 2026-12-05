@@ -15,7 +15,7 @@ import { Text } from '@/components/primitives/Text';
 import { color, layout, space } from '@/lib/design/tokens';
 import { formatDuration, formatRelativeDate } from '@/lib/formatting';
 import { useGym } from '@/lib/data';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 
 export default function GymHistoryScreen() {

@@ -161,9 +161,12 @@ describe('the date helpers behind the week strip and calendar', () => {
   // These are the classic timezone traps. `new Date('2026-01-15')` parses as
   // UTC, so west of Greenwich it is the 14th — which would file a log under the
   // wrong day and light the wrong dot.
-  const { isoDate, fromIso, addDays, weekOf, monthGrid, addMonths } =
+  const { weekOf, monthGrid, addMonths } =
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     require('@/lib/data/foodDays') as typeof import('@/lib/data/foodDays');
+  const { isoDate, fromIso, addDays } =
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require('@/lib/date/localDate') as typeof import('@/lib/date/localDate');
 
   test('fromIso round-trips through isoDate in the LOCAL calendar', () => {
     expect(isoDate(fromIso('2026-01-15'))).toBe('2026-01-15');

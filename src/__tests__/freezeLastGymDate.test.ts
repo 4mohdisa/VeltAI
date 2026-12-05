@@ -3,7 +3,7 @@
 // device kept yesterday as the last gym day. Training on the frozen day and then losing
 // that session put yesterday back, a day the server had already moved past.
 import { api, type GymStreak } from '@/lib/api';
-import { addDays } from '@/lib/data/foodDays';
+import { addDays } from '@/lib/date/localDate';
 import { useGymStore } from '@/lib/data/gymStore';
 import { streakFromApi, todayISO } from '@/lib/data/mappers';
 import { applyFreeze } from '@/lib/data/mutations';

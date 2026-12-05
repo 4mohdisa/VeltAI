@@ -9,7 +9,7 @@ import { AppState } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodCalendarScreen from '@/app/food/calendar';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { formatMonthYear, formatWeekdayDate } from '@/lib/formatting';
 import en from '@/lib/i18n/locales/en.json';

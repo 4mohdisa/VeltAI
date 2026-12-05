@@ -9,7 +9,7 @@ import { AppState } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import TrainingDetailScreen from '@/app/dashboard/training';
-import { fromIso } from '@/lib/data/foodDays';
+import { fromIso } from '@/lib/date/localDate';
 import { formatRelativeDate } from '@/lib/formatting';
 import { act, findAll, renderScreen } from './helpers';
 

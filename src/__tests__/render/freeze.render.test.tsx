@@ -7,7 +7,7 @@
 // screen all run.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
-import { addDays } from '@/lib/data/foodDays';
+import { addDays } from '@/lib/date/localDate';
 import { useGymStore } from '@/lib/data/gymStore';
 import { todayISO } from '@/lib/data/mappers';
 import FreezeScreen from '@/app/gym/freeze';

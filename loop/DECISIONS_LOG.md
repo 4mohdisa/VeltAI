@@ -18464,3 +18464,7 @@
 - 2026-12-06 05:00 Kept the checkpoint round as chosen in round 1607, since seven rounds changed three areas and the last full run was at 1599.
 - 2026-12-06 05:00 Forbade all state changing git and any file edit outside a failing gate, so the checkpoint stays read only when green.
 - 2026-12-06 05:00 Kept Row 31 PARTIAL; clean streak is still counted from this checkpoint only if all gates are green.
+- 2026-12-06 05:02 Picked the localDate move: Jev ranks it 94% and Claude Code reports the recipe edit move onto basisOf was already done in round 1593, so that item is removed from Parked.
+- 2026-12-06 05:02 Counted round 1607 as clean: tsc 0, full Jest 632 suites, Go race 50 ok, verify 0, lint on changed files clean, no new bug. Clean streak is 1 of 10.
+- 2026-12-06 05:02 Next checkpoint at round 1615 (every 8 rounds).
+- 2026-12-06 05:02 Kept the rule that no date helper is re-exported as an alias, so no alias cleanup is created.

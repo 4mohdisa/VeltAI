@@ -9,7 +9,7 @@
 // streakDayBoundary.properties.test.ts covers the day keys and the month view; the
 // daylight saving properties are shared with streakProperties.newYork.test.ts.
 import type { GymStreak } from '@/lib/api';
-import { addDays, fromIso } from '@/lib/data/foodDays';
+import { addDays, fromIso } from '@/lib/date/localDate';
 import { useGymStore } from '@/lib/data/gymStore';
 import { streakFromApi, todayISO } from '@/lib/data/mappers';
 import { shiftISO } from '@/lib/data/energyRange';

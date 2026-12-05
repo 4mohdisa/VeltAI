@@ -1,12 +1,12 @@
 // Day totals across daylight saving, shared by the dayTotalsDst property files so each runs
 // them in its own zone. Nothing here sets a time zone: the calling file names it in its
 // docblock, since Date keeps the zone a test file starts in. A food is filed under the local
-// day of the moment it is logged (isoDate in src/lib/data/foodDays.ts) and summed per day by
+// day of the moment it is logged (isoDate in src/lib/date/localDate.ts) and summed per day by
 // the food store (logMeal and recompute in src/lib/data/foodStore.ts); Intl's calendar for
 // the zone is the oracle. The app has no meal streak (the gym streak is the server's, see
 // streakDayBoundary.properties.test.ts), so the run of logged days is walked with addDays,
 // as every day list in the app is.
-import { addDays, isoDate } from '@/lib/data/foodDays';
+import { addDays, isoDate } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { pickFrom, type Pick } from './seededPick';
 

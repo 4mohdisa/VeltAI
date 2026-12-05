@@ -2,7 +2,7 @@
 // labels: the week arrows read weekStrip.previousWeek and weekStrip.nextWeek,
 // and today's chip ends with gymCalendar.todaySuffix, in en, es and fr.
 import { WeekStrip } from '@/components/food/WeekStrip';
-import { isoDate } from '@/lib/data/foodDays';
+import { isoDate } from '@/lib/date/localDate';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';

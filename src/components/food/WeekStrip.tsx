@@ -11,7 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { addDays, fromIso, weekOf } from '@/lib/data/foodDays';
+import { weekOf } from '@/lib/data/foodDays';
+import { addDays, fromIso } from '@/lib/date/localDate';
 import { formatMonthYear, formatWeekdayDate } from '@/lib/formatting';
 import { categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 
