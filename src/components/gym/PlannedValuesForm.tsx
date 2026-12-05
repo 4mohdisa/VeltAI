@@ -17,6 +17,7 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { color, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { entryNumber } from '@/lib/numberEntry';
+import { useUnitPreferences } from '@/lib/settings/store';
 import type { ExerciseLibraryItem } from '@/lib/types';
 
 export type PlannedValues = {
@@ -62,11 +63,15 @@ export function PlannedValuesForm({
 }): JSX.Element {
   const { t } = useTranslation();
   const isCardio = exercise.exercise_type === 'cardio';
+  const weightUnit = useUnitPreferences().weight;
 
   const [sets, setSets] = useState<number>(initial?.sets ?? 3);
   const [reps, setReps] = useState<string>(initial?.reps != null ? String(initial.reps) : '10');
   const [weight, setWeight] = useState<string>(initial?.weight != null ? String(initial.weight) : '');
-  const [unit, setUnit] = useState<'kg' | 'lb'>(initial?.weight_unit === 'lb' ? 'lb' : 'kg');
+  // A plan with no unit starts in the user's weight unit, the session screen's fallback too.
+  const [unit, setUnit] = useState<'kg' | 'lb'>(
+    initial?.weight_unit === 'lb' || initial?.weight_unit === 'kg' ? initial.weight_unit : weightUnit,
+  );
   const [duration, setDuration] = useState<string>(
     initial?.duration_minutes != null ? String(initial.duration_minutes) : '',
   );

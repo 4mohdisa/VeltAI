@@ -17828,3 +17828,7 @@
 - 2026-12-06 01:16 Did not treat this round as a clean soak round yet: it counts only if it finds no new bug, so the clean count stays at 0 of 10 until the result is known.
 - 2026-12-06 01:16 Did not run the Row 23 Maestro flow: Maestro is not installed and the brief reserves simulator runs for Row 23 and the soak rows.
 - 2026-12-06 01:16 Jev suggested stop or ask. Kept run: the brief forbids ask and the round can finish without Isa.
+- 2026-12-06 01:21 Chose run over Jev's ask or stop: the brief forbids ask, and this is the next soak method named in the last report.
+- 2026-12-06 01:21 Chose PlannedValuesForm.tsx because the last report recommends it and it shares the entryNumber path with the fixed bug.
+- 2026-12-06 01:21 Maestro random runs skipped in the rotation because Maestro is still not installed; the rotation moves to property tests after this round.
+- 2026-12-06 01:21 Clean round counter stays at 0 of 10 because round 1463 found a bug.
