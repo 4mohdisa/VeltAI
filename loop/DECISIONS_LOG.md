@@ -17678,3 +17678,7 @@
 - 2026-12-06 00:18 Backfill (1431) stays queued: it is housekeeping and does not change code, so it can wait without blocking Row 31.
 - 2026-12-06 00:18 Still parked, not asked: double tap log options, label scan and custom food refusal confirmation, Gemini key rotation and hosted steps all remain on Blocked on Isa.
 - 2026-12-06 00:18 Jev advisory: it rates the next action close to a tie (ask 38, run 35) with low confidence. I chose run because the loop never asks and the queue item is a cheap, bounded check.
+- 2026-12-06 00:19 Picked the queued property round 1429 because it is a bug hunt round that can count toward Row 31.
+- 2026-12-06 00:19 The 1428 flag (tests not run) is treated as handled: no files under src or backend changed, so there were no changed tests to run. No follow-up round.
+- 2026-12-06 00:19 Housekeeping and diff review stay queued for 1430 and 1431 as planned.
+- 2026-12-06 00:19 No Isa question: the property round uses only local files and deterministic data.
