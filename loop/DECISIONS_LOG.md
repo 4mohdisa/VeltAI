@@ -18219,3 +18219,8 @@
 - 2026-12-06 03:27 Added the missing PHASE4_ROWS.md lines for 1559, 1560 and 1562 in the same round that changes a file, as the notes asked.
 - 2026-12-06 03:27 Row 23 counts as BUILT with owner check pending once its flows are written, since the brief says to park the Maestro install and write the flows anyway. The Maestro run is an owner step. Flagged for a later round, not this one.
 - 2026-12-06 03:27 Chose the property test over diff review because the calorie floor is pure logic with no open checks, and a small test-only round keeps the streak movable.
+- 2026-12-06 03:29 Round 1565 is the diff review method, narrowed to the onboarding target path because the 1564 report left the 0 kcal case open there and it is the only concrete unreviewed risk.
+- 2026-12-06 03:29 Step 2 allows no code change if no caller can reach 0 kcal, so the round does not invent a bug fix.
+- 2026-12-06 03:29 Simulator and Maestro not run: Row 31 rounds only run them in row 23 or the soak checkpoints, and the Maestro run is an owner step.
+- 2026-12-06 03:29 Clean streak counted as 2 (1563 checkpoint green, 1564 property test found no bug). It resets if 1565 finds a bug.
+- 2026-12-06 03:29 Missing PHASE4_ROWS.md lines for 1553 and 1558 are parked as a candidate, not done now, to keep this round to one task.

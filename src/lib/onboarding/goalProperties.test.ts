@@ -115,3 +115,17 @@ test('an adjusted target keeps its calories, and its macros are whole, finite an
     expect(deriveTargets({ ...input })).toEqual(out);
   }
 });
+
+// Round 1565: a target adjusted to 1200 as female stayed 1200 after going back and changing
+// sex to male, so the preview showed a target under the male floor. Any adjusted target under
+// the floor for the sex, 0 included, now reads as the floor.
+test('an adjusted target under the floor for the sex reads as the floor', () => {
+  const pick = pickFrom(1565);
+  const rand = seeded(1565);
+  for (let i = 0; i < CASES; i++) {
+    const sex = pick(SEXES);
+    const below = pick(span(0, calorieFloor(sex) - 1));
+    const out = deriveTargets({ ...drawInput(rand), sex, calorie_target: below });
+    expect([sex, below, out.calories]).toEqual([sex, below, calorieFloor(sex)]);
+  }
+});
