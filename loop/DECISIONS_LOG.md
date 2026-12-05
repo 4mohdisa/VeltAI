@@ -18207,3 +18207,7 @@
 - 2026-12-06 03:23 Checkpoint changes no files, per the existing rule. Missing PHASE4_ROWS.md lines for 1559 and 1560 wait for the next round that changes files.
 - 2026-12-06 03:23 Jev ranked run first (65%). Kept the run choice; the checkpoint is a concrete reason Jev cannot see, since it depends on the last green run.
 - 2026-12-06 03:23 The loop does not need a Go race run this round: no Go file has changed since 1540.
+- 2026-12-06 03:24 Round 1561 checkpoint was green, so the Row 31 clean streak starts at 1561 (count 1). No files changed in that round.
+- 2026-12-06 03:24 Chose the custom food queueSession bug hunt over a checkpoint: the streak needs clean bug hunt rounds, and the parked item is a concrete, rule-backed check.
+- 2026-12-06 03:24 Added the missing 1559 and 1560 lines to PHASE4_ROWS.md as step 5 of this round, so the notes stay accurate. This is a documentation change, not a behaviour change.
+- 2026-12-06 03:24 Kept the stop rule: Row 23 (Maestro) and Row 31 (soak) must both be done before stopping. Row 23 stays PARTIAL until Isa installs Maestro and sets E2E_EMAIL.

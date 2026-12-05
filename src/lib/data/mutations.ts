@@ -865,7 +865,7 @@ export const saveFood = (f: Omit<SavedFood, 'id'>) => {
   trackCreate(
     pendingSavedCreates,
     id,
-    runOrQueue(SAVED_FOODS_PATH, savedInputFromApp(f), swap, key).then((row) => {
+    runOrQueue(SAVED_FOODS_PATH, savedInputFromApp(f), swap, key, () => showToast(sessionExpiredToast())).then((row) => {
       if (!row) return null;
       swap(row);
       return row.id;
