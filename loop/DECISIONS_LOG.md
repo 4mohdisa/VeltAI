@@ -17702,3 +17702,11 @@
 - 2026-12-06 00:28 addExerciseToTemplate double add stays parked (the double tap choice is Isa's), so it is not picked.
 - 2026-12-06 00:28 The comma and blank macro decisions stay with Isa; the prompt tells the round not to change them.
 - 2026-12-06 00:28 Checkpoint stays at 1435 as the notes say.
+- 2026-12-06 00:31 1434: no bug found in gym set entry. Clean round, count goes to 1 of 10. Pure parser moved unchanged to src/lib/numberEntry.ts (no behaviour change).
+- 2026-12-06 00:31 1435: checkpoint runs before the queued refactors, as the queue said.
+- 2026-12-06 00:31 Next checkpoint set to 1445 (about every 10 rounds).
+- 2026-12-06 00:31 Open design questions from 1434 (0 reps refused? non-ASCII digits dropped silently?) go to Blocked on Isa, not changed.
+- 2026-12-06 00:32 Chose the checkpoint because the loop note says round 1435 is a checkpoint and asks for exactly one task: full tsc and full app Jest, no file changes.
+- 2026-12-06 00:32 Kept the prompt to 5 numbered steps to satisfy the rejection notice.
+- 2026-12-06 00:32 Jev ranked asking Isa at 42%. Not used: Isa does not take questions, and the checkpoint is a read only check that needs no answer.
+- 2026-12-06 00:32 ESLint and Go -race deferred to the 1445 checkpoint to keep this round to one task.
