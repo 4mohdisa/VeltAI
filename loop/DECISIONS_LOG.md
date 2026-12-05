@@ -18267,3 +18267,9 @@
 - 2026-12-06 03:44 Moved the checkpoint from 1576 to 1574 because round 1573 changed two scan screens and the latest report asked for a full checkpoint now.
 - 2026-12-06 03:44 Soak clean streak reset to 0 of 10 after the 1573 camera close fix; the streak restarts after this checkpoint if green.
 - 2026-12-06 03:44 Round 1574 changes no files except PHASE4_ROWS.md unless a gate is red, per the checkpoint rule.
+- 2026-12-06 03:46 1575 is the bug hunt on seeded user flows, per the method rotation in the notes (Isa is away, so no simulator).
+- 2026-12-06 03:46 Row 23 stays PARTIAL until Maestro is installed by Isa, so a parse check adds nothing now.
+- 2026-12-06 03:46 The clean streak stays at 0 of 10 until a clean round is recorded after the 1573 fix.
+- 2026-12-06 03:47 Re-sent the rejected 1575 prompt with 5 numbered steps, because the loop enforces a maximum of 5 and rejected 8. The brief's 8-step override is not accepted by the loop, so 5 is the working cap.
+- 2026-12-06 03:47 Kept the 1575 bug hunt on seeded meal flows, since it was the in-progress task and the rotation is unchanged.
+- 2026-12-06 03:47 Did not follow Jev's 53% ask signal: Isa said never ask, and the open items are already parked for him.
