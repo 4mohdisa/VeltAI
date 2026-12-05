@@ -7,6 +7,8 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import AIQueryScreen from '@/app/ai-query';
 import { useToastStore } from '@/components/display/toastStore';
 import { hasAiConsent } from '@/lib/ai/consent';
+import { ApiError } from '@/lib/api';
+import { presentPaywall } from '@/lib/billing/purchases';
 import en from '@/lib/i18n/locales/en.json';
 import { setQueueAccount } from '@/lib/offline/queue';
 import { act, findAll, renderScreen, unmountAll } from './helpers';
@@ -21,6 +23,10 @@ jest.mock('@/lib/api', () => ({
 }));
 
 jest.mock('@/lib/ai/consent', () => ({ hasAiConsent: jest.fn() }));
+jest.mock('@/lib/billing/purchases', () => ({
+  isBillingEnabled: () => true,
+  presentPaywall: jest.fn().mockResolvedValue('cancelled'),
+}));
 jest.mock('@/lib/analytics', () => ({ ...jest.requireActual('@/lib/analytics'), track: jest.fn() }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({
   Skeleton: () => null,
@@ -59,6 +65,7 @@ function expectNothingAfterLeaving() {
   expect(router.replace).not.toHaveBeenCalled();
   expect(router.back).not.toHaveBeenCalled();
   expect(useToastStore.getState().current).toBeNull();
+  expect(presentPaywall).not.toHaveBeenCalled();
 }
 
 beforeEach(async () => {
@@ -67,6 +74,7 @@ beforeEach(async () => {
   jest.mocked(router.push).mockClear();
   jest.mocked(router.replace).mockClear();
   jest.mocked(router.back).mockClear();
+  jest.mocked(presentPaywall).mockClear();
   useToastStore.setState({ current: null });
   await setQueueAccount('user-a');
 });
@@ -88,6 +96,16 @@ test.each([true, false])('a consent read (%s) that lands after leaving sends not
 test.each([
   ['an answer', (answer: (v: unknown) => void) => answer({ answer: 'Your iron is low this week.' })],
   ['a failure', (_: unknown, fail: (e: Error) => void) => fail(new TypeError('Network request failed'))],
+  [
+    'a daily limit refusal (429)',
+    (_: unknown, fail: (e: Error) => void) => fail(new ApiError(429, 'No more.', { code: 'ai_daily_limit_reached' })),
+  ],
+  ['a consent refusal (403)', (_: unknown, fail: (e: Error) => void) => fail(new ApiError(403, 'ai_consent_required'))],
+  [
+    'a Pro refusal (402)',
+    (_: unknown, fail: (e: Error) => void) =>
+      fail(new ApiError(402, 'This feature is part of Lume Pro.', { upgradeRequired: true, reason: 'trial_ended' })),
+  ],
 ])('%s that lands after leaving shows and opens nothing', async (_label, end) => {
   let answer: (v: unknown) => void = () => undefined;
   let fail: (e: Error) => void = () => undefined;

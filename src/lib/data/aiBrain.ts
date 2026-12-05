@@ -4,16 +4,17 @@
 // empty/loading/not-enough-data states with or without a backend. See src/lib/api ai.* for the endpoint
 // reconciliation (anomalies + PATCH mark-shown/engaged have no server route and
 // resolve to empty/no-op).
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { showToast } from '@/components/display/toastStore';
 import { api, ApiError } from '@/lib/api';
 import { hasAiConsent } from '@/lib/ai/consent';
 import i18n from '@/lib/i18n';
 import type { AIAnomaly, AIBrainProfile, AIInsight, MorningBrief } from '@/lib/types';
-import { handleUpgradeRequired } from '@/lib/billing/upgradePrompt';
+import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { useMounted } from '@/lib/useMounted';
 import { isAnomalies, isAnswer, isInsights, isMorningBrief, isProfile } from './aiShapes';
 import { readInSession } from './session';
 
@@ -198,13 +199,7 @@ export function useAIQuery(): {
 } {
   const [loading, setLoading] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
+  const mounted = useMounted();
 
   const ask = useCallback(async (question: string): Promise<string | null> => {
     if (mounted.current) {
@@ -220,8 +215,12 @@ export function useAIQuery(): {
       return res.answer ?? '';
     } catch (e) {
       // 402 = the server's entitlement gate refused: present the paywall rather
-      // than the "AI unavailable" state, which would be a lie.
-      if (await handleUpgradeRequired(e)) return '';
+      // than the "AI unavailable" state, which would be a lie. A screen already
+      // closed opens nothing: not the paywall, the consent screen or a toast.
+      if (isUpgradeRequired(e)) {
+        if (mounted.current) await handleUpgradeRequired(e);
+        return '';
+      }
       // 403 ai_consent_required = the server has no AI-partner consent on
       // record for this user. Not an outage, and not something to pay for:
       // open the consent screen and let them decide.
@@ -229,15 +228,17 @@ export function useAIQuery(): {
         // Lazy require, as in consent.ts: the node-env jest suites import this
         // module, and expo-router (behind nav) must not load at module scope.
         const { navigate } = require('@/lib/nav') as typeof import('@/lib/nav');
-        navigate('/ai-consent');
+        if (mounted.current) navigate('/ai-consent');
         return i18n.t('aiQuery.consentNeeded');
       }
       // 429 ai_daily_limit_reached = today's AI allowance is used up. The
       // server's message says when it resets; show it as scan.ts does, keep
       // the unavailable state under it, and return null so the question is kept.
       if (e instanceof ApiError && e.code === 'ai_daily_limit_reached') {
-        showToast({ message: e.message, tone: 'info' });
-        if (mounted.current) setUnavailable(true);
+        if (mounted.current) {
+          showToast({ message: e.message, tone: 'info' });
+          setUnavailable(true);
+        }
         return null;
       }
       // 503 carries the server's own explanation ("could not verify your
@@ -252,7 +253,7 @@ export function useAIQuery(): {
     } finally {
       if (mounted.current) setLoading(false);
     }
-  }, []);
+  }, [mounted]);
 
   return { ask, loading, unavailable };
 }
