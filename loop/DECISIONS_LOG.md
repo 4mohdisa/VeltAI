@@ -17905,3 +17905,7 @@
 - 2026-12-06 01:41 Rewrote the rejected prompt to state the loop/phase4 branch rule first, with no git commands and no branch changes, and kept it to 5 numbered steps.
 - 2026-12-06 01:41 Chose the custom-food.tsx code read (candidate 1) because it is the last food entry screen no bug hunt has traced, and the bug hunt needs fresh code paths.
 - 2026-12-06 01:41 Kept the presetsFor Infinity fix parked: it is unreachable under the 20,000 g cap, so it is not worth a round yet.
+- 2026-12-06 01:42 Chose the follow-up checks over a new code read: the last report was flagged for tests not run, and the brief allows one follow-up per flagged task.
+- 2026-12-06 01:42 No file changes this round, so the check is read-only and cannot create a new red gate.
+- 2026-12-06 01:42 Round 1480 is not counted as a clean round until the flag clears, to match how 1477 to 1479 were treated.
+- 2026-12-06 01:42 Kept Jev's 'ask' signal out: action ask is not allowed, so the choice is run or stop, and stop has no basis here.
