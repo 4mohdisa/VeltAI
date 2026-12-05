@@ -196,7 +196,7 @@ test('a screen opened again while a delete runs shows it, sends no second delete
   unmountAll();
 
   const again = render();
-  await reachFinalStep(again)();
+  await act(async () => (buttonWithTitle(again, 'Delete account')!.props.onPress as () => void)());
   expect(mockDelete).toHaveBeenCalledTimes(1);
   expect(buttonWithTitle(again, 'Delete account')!.props.loading).toBe(true);
 
@@ -205,6 +205,17 @@ test('a screen opened again while a delete runs shows it, sends no second delete
   expect(mockShowToast).toHaveBeenCalledWith({ message: 'Your account has been deleted.', tone: 'success' });
   expect(mockDispatch).toHaveBeenCalledTimes(1);
   expect(mockDispatch).toHaveBeenCalledWith({ type: 'ACCOUNT_DELETED' });
+});
+
+// Round 1560: it opened at the first step, with no spinner and Cancel greyed out for no reason shown.
+test('a screen opened again while a delete runs opens on the running delete', async () => {
+  mockDelete.mockReturnValueOnce(new Promise(() => undefined));
+  await reachFinalStep(render())();
+  unmountAll();
+
+  const again = render();
+  expect(buttonWithTitle(again, 'Continue')).toBeUndefined();
+  expect(buttonWithTitle(again, 'Delete account')!.props.loading).toBe(true);
 });
 
 test('the final step asks to type DELETE, with only DELETE in bold', () => {

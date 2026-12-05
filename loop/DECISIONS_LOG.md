@@ -18199,3 +18199,7 @@
 - 2026-12-06 03:19 Rejected the Claude Code NEXT (translate MorningBriefCard strings): English-only override means these are not a bug, so no translation.
 - 2026-12-06 03:19 Clean streak reset to 0 because 1558 was a bug fix. The 1558 and 1542 PHASE4_ROWS.md lines wait for the next bug hunt round, since checkpoint rounds change no files.
 - 2026-12-06 03:19 Checkpoint 1559 is a read-only round, so no Go run; Go race was last green at 1540 and backend is unchanged since.
+- 2026-12-06 03:21 1560: bug hunt on the delete account reopen path chosen over a checkpoint, because the last checkpoint (1559) was green and nothing changed since.
+- 2026-12-06 03:21 1560: combined the missing PHASE4_ROWS.md lines for rounds 1554 to 1558 into the same prompt, since they are documentation only and the handover flagged them.
+- 2026-12-06 03:21 1560: run chosen over ask or stop. Row 23 (Maestro, E2E_EMAIL) and Row 31 are still open, so the stop rule is not met. Row 23 is an owner step and is parked, not a blocker.
+- 2026-12-06 03:21 1560: Jev ranked run highest (47%) with low confidence (0.20); kept run, which matches the local plan.

@@ -36,7 +36,8 @@ export default function DeleteAccountScreen() {
   const confirmWord = t('settings.deleteAccountDetails.confirmWord');
   const { dispatch } = useAppState();
   const navigation = useNavigation();
-  const [step, setStep] = useState(0);
+  // A screen opened again while its session's delete runs opens on that delete.
+  const [step, setStep] = useState(() => (useDeletingIn.getState().session === queueSession() ? 2 : 0));
   const [confirmText, setConfirmText] = useState('');
   const leavingRef = useRef(false); // true once Cancel leaves the flow (skip the guard)
 
