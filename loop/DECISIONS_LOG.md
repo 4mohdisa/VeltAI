@@ -17738,3 +17738,7 @@
 - 2026-12-06 00:42 Jev 1442 said ask 86%. Kept run: the brief forbids ask, stop is not warranted (Row 31 exit rule and many rows still open), and the render test works without the move Jev's view depends on.
 - 2026-12-06 00:42 Checkpoint at 1445 stays due. Do not spend round 1442 on checkpoint checks.
 - 2026-12-06 00:42 Round 1442 is a bug hunt round. If it is clean it counts toward the 10 clean rounds.
+- 2026-12-06 00:44 1443: chose the useCreateOnce bug hunt over Jev's 91% pick (addExerciseToTemplate refactor). Reason Jev cannot see: the notes queue all refactors after the checkpoint at 1445, and only bug hunt rounds move the Row 31 clean count toward the exit rule. The refactor stays next after the checkpoint.
+- 2026-12-06 00:44 1442 report was clean, so the automatic partly-done flag on the handover does not need a follow-up round. Clean count set to 1 of 10.
+- 2026-12-06 00:44 Round 1443 is a bug hunt round. Rounds 1444 and 1445 follow, with 1445 as the checkpoint (tsc, Jest, Go -race, ESLint).
+- 2026-12-06 00:44 Owner checks stay as they are; no new Isa decision needed this round.
