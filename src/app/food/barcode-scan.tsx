@@ -2,7 +2,7 @@
 // Camera in barcode-detect mode (no shutter). A reticle frames the code; on
 // detect we move to the product confirm. A "Simulate" button stands in where no
 // physical barcode is available.
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -21,6 +21,7 @@ import { isDevBuild } from '@/lib/env';
 import { lookupBarcodeResult, slotFromParam, type BarcodeLookup } from '@/lib/data';
 import { openFoodDetail } from '@/lib/food/detailSubject';
 import { queueSession } from '@/lib/offline/queue';
+import { useMounted } from '@/lib/useMounted';
 
 // A barcode in our mock database (resolves) vs one that isn't (not-found path).
 const KNOWN_CODE = '9300605000000';
@@ -34,13 +35,7 @@ export default function BarcodeScanScreen() {
   const [miss, setMiss] = useState<Exclude<BarcodeLookup['status'], 'found'> | null>(null);
   const [lookingUp, setLookingUp] = useState(false);
   const handled = useRef(false);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
+  const mounted = useMounted();
 
   // Database lookup only — NO AI. Found → confirm (with the scanned code so it
   // fetches the right product); not found → label-photo fallback; failed (offline,

@@ -38,6 +38,7 @@ import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { typedFigure, typedNumber } from '@/lib/food/customFoodValues';
 import { queueSession } from '@/lib/offline/queue';
+import { useMounted } from '@/lib/useMounted';
 import type { MealSlot } from '@/lib/mock/data';
 
 type Phase = 'capture' | 'reading' | 'review';
@@ -100,10 +101,14 @@ export default function LabelScanScreen() {
   // Set in the same tap, as `sending` is for Save, so a second tap before the reading
   // screen shows does not take a second photo or send a second scan.
   const capturing = useRef(false);
+  const mounted = useMounted();
 
   const capture = async () => {
     if (capturing.current) return;
     capturing.current = true;
+    // Closed, or signed out, while the label was read: the answer shows and opens nothing.
+    const session = queueSession();
+    const stillHere = () => mounted.current && queueSession() === session;
     try {
       // 5.1.2(i): label photos go to Google Gemini — the consent screen comes
       // before the first capture; nothing is taken or sent without it.
@@ -129,9 +134,12 @@ export default function LabelScanScreen() {
         return;
       }
       try {
-        prefillFrom(await api.scan.label(base64));
+        const reading = await api.scan.label(base64);
+        if (!stillHere()) return;
+        prefillFrom(reading);
         track('scan_completed', { entry: 'label' });
       } catch (e) {
+        if (!stillHere()) return;
         // 402 = out of free scans: surface the paywall, not a generic failure
         // dressed up as a reading problem (audit 2026-08-06).
         if (isUpgradeRequired(e)) {

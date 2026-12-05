@@ -18134,3 +18134,11 @@
 - 2026-12-06 02:51 1541: chose the midnight staleness grep because the handover names it as NEXT and it is a read-first bug hunt that needs no owner input.
 - 2026-12-06 02:51 1541: Jev ask 42% vs run 45%, kept run. Small soak round, no owner input needed, margin is small.
 - 2026-12-06 02:51 1541: no full suite, no simulator, no git. Changed tests only, per the testing rules.
+- 2026-12-06 02:52 Chose the food log and scan double tap method because the handover says the stale date hunt is finished and this area has no recorded pass yet.
+- 2026-12-06 02:52 Kept Row 31 PARTIAL; the exit rule still needs Row 23 (Maestro) and 10 clean rounds, so no stop.
+- 2026-12-06 02:52 Jev stop signal (32%) not followed: no danger, no Isa dependency in this task, and the soak still has open bug classes to check.
+- 2026-12-06 02:52 Win back back button decision left with Isa (fallback kept as home).
+- 2026-12-06 02:53 Prompt limited to 5 numbered steps because the loop rejected the last prompt for having 8 (the validator cap is 5, which overrides the brief's 8).
+- 2026-12-06 02:53 Kept the 1542 soak method (double tap and leave mid save on food log and scan screens) as the next task, since no stale-date bug was found in 1526, 1527 or 1541.
+- 2026-12-06 02:53 Jev's ask signal (44%) not followed: the brief forbids asking Isa, so the loop carries on with a run.
+- 2026-12-06 02:53 Jev's stop signal (26%) not followed: the Row 31 soak still has open bug classes and the exit rule is not met.
