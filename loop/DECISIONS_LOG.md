@@ -17770,3 +17770,12 @@
 - 2026-12-06 00:52 Simulator captures are allowed here because Row 33 names them; no simulator flow is run outside rows 23 and the soak.
 - 2026-12-06 00:52 Chose the checkpoint over Row 33 group 1 captures. The loop note says this round is a checkpoint and asks for only the full type check and full app test suite with no file changes. Jev's 87% for captures is noted; the captures come next round.
 - 2026-12-06 00:52 Reason Jev cannot see: the last prompt was rejected, and the gates must be green before screenshots are taken, so a red baseline would make the capture results unreliable.
+- 2026-12-06 00:53 Chose the group 1 captures because the 1450 checkpoint is green and the loop queue puts Row 33 group 1 at round 1451.
+- 2026-12-06 00:53 Kept the ESLint and Go -race run for the 1455 checkpoint, so it does not follow a closing check round (rule on two closing checks in a row).
+- 2026-12-06 00:53 Capture-only round: no screen changes, so the Row 33 time box (ends 1457) is not affected by code risk.
+- 2026-12-06 00:53 Jev ranked a different candidate (captures pick). Kept ours: the loop queue says captures follow the checkpoint, which is now green.
+- 2026-12-06 00:53 Stayed on loop/phase4 and did not run any git command; read-only checks only.
+- 2026-12-06 00:54 Chose Row 33 group 2 because the queue says groups 2 to 4 at rounds 1452 to 1454, and the checkpoint at 1450 was green.
+- 2026-12-06 00:54 Kept the ESLint and Go -race checkpoint for round 1455 as queued, so it does not run in two rounds in a row.
+- 2026-12-06 00:54 Rewrote the prompt to 4 steps (the loop allows 5) and added the loop/phase4 branch rule, to fix the rejected prompt.
+- 2026-12-06 00:54 Agreed with Jev (run 59%) and kept the queue order; no concrete reason to override.
