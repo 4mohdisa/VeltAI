@@ -23,7 +23,11 @@ export const seededRow = (pick: Pick): DetailItem => ({
   fat: pick(MACRO),
 });
 
-/** The values the sheet saves after a serving change to `grams` (the pad sends whole grams). */
+/** A logged row with a fibre figure, also to one decimal place. */
+export const seededFibreRow = (pick: Pick): DetailItem => ({ ...seededRow(pick), fibre: pick(MACRO) });
+
+/** The values the sheet saves after a serving change to `grams` (the pad sends whole grams).
+ *  Fibre only when the row has one, as the sheet's draft does. */
 export function rescale(item: DetailItem, grams: number): DetailItem {
   const basis = basisOf(item);
   if (!basis) throw new Error('a row with a weight has a basis');
@@ -35,6 +39,7 @@ export function rescale(item: DetailItem, grams: number): DetailItem {
     protein: roundFigure(String(scaled.protein), MACRO_PRECISION),
     carbs: roundFigure(String(scaled.carbs), MACRO_PRECISION),
     fat: roundFigure(String(scaled.fat), MACRO_PRECISION),
+    ...(scaled.fibre != null ? { fibre: roundFigure(String(scaled.fibre), MACRO_PRECISION) } : {}),
   };
 }
 

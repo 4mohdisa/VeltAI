@@ -18405,3 +18405,7 @@
 - 2026-12-06 04:38 Checkpoint rounds change no files unless a gate is red (existing decision).
 - 2026-12-06 04:38 Prompt restates the loop/phase4 branch rule first and forbids state-changing git, per the 1594 rejection note.
 - 2026-12-06 04:38 Chip versus seed rounding mismatch stays parked for Isa; changing it alters logged values.
+- 2026-12-06 04:40 Chose the rescale property merge: test only, closes two parked items, and matches the Claude Code suggestion and the soak plan order (fibre property, merge, review).
+- 2026-12-06 04:40 Clean streak counted as 1 of 10 for checkpoint 1596 (green, no new bug), per the notes rule.
+- 2026-12-06 04:40 Row 23 stays PARTIAL until flows are written; Maestro install is an owner step, so it is not a blocker for the soak.
+- 2026-12-06 04:40 Notes condensed to stay under 600 words. Parked and Isa items are kept, finished work is removed.
