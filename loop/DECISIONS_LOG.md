@@ -18003,3 +18003,6 @@
 - 2026-12-06 02:08 Kept the owner check pending notes and the Decide list (item 4, Meals today) as they are, since they need Isa.
 - 2026-12-06 02:08 Stop is not allowed yet: Row 23 needs Maestro installed by Isa, so the loop keeps running soak rounds.
 - 2026-12-06 02:08 Ask is not used: the Isa rule is park and carry on.
+- 2026-12-06 02:10 Round 1503 report was flagged for tests not run. Used the one allowed follow-up to run tsc and full Jest (no closing check pair in a row beyond this).
+- 2026-12-06 02:10 Dropped the timeout command from Jest runs; the perl alarm is the only guard, as the last report found timeout is not installed.
+- 2026-12-06 02:10 Soak streak counts 1504 only if tsc and full Jest are green.
