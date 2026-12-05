@@ -17862,3 +17862,8 @@
 - 2026-12-06 01:29 Chose the number entry caller diff review because the queue says it is next and it covers the open number entry questions.
 - 2026-12-06 01:29 Random Maestro stays parked until Maestro is installed by Isa; it is not a candidate this round.
 - 2026-12-06 01:29 Blocked items are excluded from the re-hunt, as the prompt says.
+- 2026-12-06 01:31 1471 diff review of number entry callers found no proven bug, so it counts as clean: clean rounds now 2 of 10 (1470 and 1471).
+- 2026-12-06 01:31 1472 runs the verify command, the next method in the soak cycle, because Maestro is still not installed.
+- 2026-12-06 01:31 Jev advice to stop (43%) noted but not followed: the soak exit rule (10 clean rounds, all gates green) is not met, and no hosted or dangerous action is pending.
+- 2026-12-06 01:31 Jev advice to ask (38%) not used: loop rules never allow ask; owner steps stay parked.
+- 2026-12-06 01:31 Spotted items from 1471 (lone dot shown in the gym set box, sets 0 shown in the pad while the box shows 1) are logged under Not fixed, not turned into a row, because they are cosmetic and save nothing wrong.
