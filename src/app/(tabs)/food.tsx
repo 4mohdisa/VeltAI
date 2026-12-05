@@ -67,6 +67,7 @@ import { fromIso, useLoggedDays } from '@/lib/data/foodDays';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { WeekStrip } from '@/components/food/WeekStrip';
 import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
+import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { useInsights } from '@/lib/data/aiBrain';
 import { aiConsentChanges, hasAiConsent, subscribeAiConsent } from '@/lib/ai/consent';
@@ -426,22 +427,25 @@ export default function FoodLogScreen() {
   };
   useEffect(() => useDetailSubject.subscribe((s, prev) => s.logs !== prev.logs && dropSlot()), [dropSlot]);
   const quickAdd = (food: FoodSearchHit) => {
-    logMeal(
-      addSlot,
-      {
-        name: food.name,
-        quantityG: SEARCH_DEFAULT_G,
-        calories: Math.round(food.kcalPer100),
-        // Same per-100 g basis as the energy figure, to the 1 decimal place the
-        // sheet saves. A catalog result may carry macros; a missing one logs as 0
-        // (the local dev catalog carries calories only).
-        protein: Math.round((food.protein ?? 0) * 10) / 10,
-        carbs: Math.round((food.carbs ?? 0) * 10) / 10,
-        fat: Math.round((food.fat ?? 0) * 10) / 10,
-        ...(food.fibre != null ? { fibre: Math.round(food.fibre * 10) / 10 } : {}),
-      },
-      'manual',
-    );
+    const item = {
+      name: food.name,
+      quantityG: SEARCH_DEFAULT_G,
+      calories: Math.round(food.kcalPer100),
+      // Same per-100 g basis as the energy figure, to the 1 decimal place the
+      // sheet saves. A catalog result may carry macros; a missing one logs as 0
+      // (the local dev catalog carries calories only).
+      protein: Math.round((food.protein ?? 0) * 10) / 10,
+      carbs: Math.round((food.carbs ?? 0) * 10) / 10,
+      fat: Math.round((food.fat ?? 0) * 10) / 10,
+      ...(food.fibre != null ? { fibre: Math.round(food.fibre * 10) / 10 } : {}),
+    };
+    // Search figures come unchecked from Open Food Facts and USDA; the server would refuse this log.
+    const refused = entryLimitMessage({ ...item, quantity: item.quantityG });
+    if (refused) {
+      showToast({ message: t(refused), tone: 'error' });
+      return;
+    }
+    logMeal(addSlot, item, 'manual');
     showToast({
       message: t('foodLog.addedToMeal', {
         energy: formatEnergy(Math.round(food.kcalPer100), energyUnit),

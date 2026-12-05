@@ -17638,3 +17638,10 @@
 - 2026-12-06 00:04 Chose property based tests over the Jev top pick (backfill). Reason: Row 31 exit needs clean bug hunt rounds, and the backfill counts as housekeeping that does not count. The backfill moves to the 1430 checkpoint round, which is already housekeeping.
 - 2026-12-06 00:04 Clean count reset to 0 at 1419 stays. Round 1420 counts only if it finds no new bug.
 - 2026-12-06 00:04 Jev ask score ignored again (action ask is forbidden).
+- 2026-12-06 00:05 1421: bug hunt by reading entry limit input path chosen (counts toward Row 31), since 1420 was a property round and the method rotation calls for code reading next.
+- 2026-12-06 00:05 Backfill kept for the 1430 checkpoint, as set in the 1420 decision; it is housekeeping and does not count.
+- 2026-12-06 00:05 Jev suggested the backfill; kept my pick because Row 31 needs counting bug hunt rounds.
+- 2026-12-06 00:05 Clean count is 1 of 10 after 1420 (property round found no bug). Refactors, housekeeping and checkpoints do not count.
+- 2026-12-06 00:06 1421: entry limit input read chosen over Jev's backfill pick, because Row 31 needs counting rounds; backfill moved to the 1430 checkpoint.
+- 2026-12-06 00:06 1421: the rejected prompt had 6 numbered steps; this prompt has 5 to satisfy the loop's limit, and the rest of the content is kept.
+- 2026-12-06 00:06 1421: no owner decisions needed; no Idempotency-Key or server change proposed.

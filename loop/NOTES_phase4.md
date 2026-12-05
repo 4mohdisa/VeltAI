@@ -1,20 +1,20 @@
-# Lume Loop Notes: Phase 4 (round 1420)
+# Lume Loop Notes: Phase 4 (round 1421)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never run git (read .git/HEAD). Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Prompts have at most 8 numbered steps. Every prompt names loop/phase4 only.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Max 5 numbered steps per prompt (loop validator). Every prompt names loop/phase4 only.
 
 ## Checkpoint
 Last full gates 1415: tsc 0; Jest 576 suites, 4,949 tests, 10 snapshots; Go -race 50 ok; ESLint 0. Next full gates: 1430.
 
 ## Row 31 exit
-Clean rounds in a row: 0 of 10. Reset at 1419 (bug found: non-number shows too large). Round 1420 is a property based round. Refactor and housekeeping rounds do not count.
+Clean rounds in a row: 1 of 10 (1420, no bug). Reset at 1419. Refactor and housekeeping rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
 
 ## Loop queue
-Done: sendSavedDelete and sendDelete merged (1395). goBackOrHome folded into closeOrFallback (1414). Freeze bug fixed (1416). closeOrFallback router param dropped (1418). Non-number entry shows not-a-number (1419, entryLimits.ts, counts as a finding).
-Now (1420): property based tests on entryLimitMessage.
-Then: checkpoint 1430 (full gates, rewrite this file). Backfill rounds 1278 to 1403 in PHASE4_ROWS.md from git log (housekeeping, at checkpoint).
+Now (1421): read entry limit input path and callers for bugs (counts; earlier prompt rejected for 6 steps, resent with 5).
+Then 1422 to 1429 by method rotation: property, diff review, read code, verify (Maestro unavailable).
+Checkpoint 1430: full gates, rewrite this file, backfill rounds 1278 to 1403 in PHASE4_ROWS.md from git log (housekeeping).
 Blocked: addExerciseToTemplate unqueued POST (needs Isa's double tap choice).
 
 ## NEXT (Isa)
@@ -29,10 +29,10 @@ Blocked: addExerciseToTemplate unqueued POST (needs Isa's double tap choice).
 
 ## Blocked on Isa (do not retry)
 gymSession.unitKg says kg. Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. Weight with no unit. Gym leave alert status read. Delete workout control at launch. Lb label gym value box. Idempotency-Key: saved food, gym template, recipe create. Quick add stay-open. New recipe destination. Hosted unit migrations. Server bound for recipe and saved-meal logs. es and fr for labelScan.amountNegative and labelScan.amountNotNumber.
-Double tap log on recipes and saved meals (RecipesList.tsx confirmLog, SavedMealsList.tsx logNow, api.ts recipes.log and savedMeals.log). Options: 1 queue with replay checks (rewrite about 20 failure assertions as an approved change); 2 read the day's rows before a retry, no queue, 5xx not kept; 3 Idempotency-Key on both log routes on the server. Parked after two attempts.
+Double tap log on recipes and saved meals (RecipesList.tsx confirmLog, SavedMealsList.tsx logNow, api.ts recipes.log and savedMeals.log). Options: 1 queue with replay checks (about 20 failure assertions rewritten as an approved change); 2 read the day's rows before a retry, no queue, 5xx not kept; 3 Idempotency-Key on both log routes. Parked after two attempts.
 
 ## Not fixed (spotted)
-Template retry after rename makes a second workout. useCreateOnce misses a rename between timeout and retry. Plan uses UTC when zone unreadable. Many files fail prettier --check. Recents on recipe screen only cover selected day. Lb celebration one decimal, kg whole kg. Shared expo-router mock lacks useNavigation. Mixed-unit muscle totals wrong until rebuilt. 82 suites print console output. planned_weight_unit on template_exercises. Saved-food delete test worklets warning. createTemplate has no idempotency key. Saved-food serving_size has no server bound. addExerciseToTemplate not queued (tap again can add twice). After a freeze, local lastGymDate stays yesterday while the server moves it to today. 65 old .bak files in /tmp (not ours, leave alone).
+Template retry after rename makes a second workout. useCreateOnce misses a rename between timeout and retry. Plan uses UTC when zone unreadable. Many files fail prettier --check. Recents on recipe screen only cover selected day. Lb celebration one decimal, kg whole kg. Shared expo-router mock lacks useNavigation. Mixed-unit muscle totals wrong until rebuilt. 82 suites print console output. planned_weight_unit on template_exercises. Saved-food delete test worklets warning. createTemplate has no idempotency key. Saved-food serving_size has no server bound. addExerciseToTemplate not queued (tap again can add twice). After a freeze, local lastGymDate stays yesterday while server moves it to today. Entry limit test names (entryLimitProperties vs entryLimitsProperties) easy to confuse. 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check. Detail sheet active flag. Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text. null quiet hours. 0 kcal rule. formatGrams. 403 source. restore and useExportShare busy guard. closeOrFallback router parameter always global (only unit test passes a fake).
@@ -45,6 +45,7 @@ Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie f
 1416: freeze bug hunt chosen (counts) and fixed.
 1417 and 1418: closeOrFallback router refactor (does not count).
 1419: too large bug chosen (counts as a finding, resets clean count).
-1420: property based round chosen over Jev's backfill pick (Row 31 needs counting bug hunt rounds; backfill is housekeeping, moved to the 1430 checkpoint).
+1420: property based round (counts, no bug).
+1421: entry limit input read chosen over Jev's backfill pick (counts); backfill moved to 1430 checkpoint. Prompt cut to 5 steps after rejection.
 
-Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. jest.mock factories reference only mock* variables. Mocks of api.recipes or api.gym need list or getTemplates. A new backend route must be added to tests/authz_routes_test.go.
+Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. jest.mock factories reference only mock* variables. Mocks of api.recipes or api.gym need list or getTemplates. A new backend route must be added to tests/authz_routes_test.go. 65 .bak files in /tmp are not ours; leave alone.
