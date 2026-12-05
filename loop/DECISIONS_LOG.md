@@ -18254,3 +18254,8 @@
 - 2026-12-06 03:39 Chose the checkpoint: the onboarding store changed in round 1570, and checkpoints must run after store changes before the clean streak counts again.
 - 2026-12-06 03:39 Rewrote the rejected prompt to name the loop/phase4 branch, forbid git commands and pushes, and keep the checkpoint to no file changes unless a gate is red.
 - 2026-12-06 03:39 Server goals floor (1200 when sex unknown) stays unchanged until Isa decides, as recorded in the NEXT list.
+- 2026-12-06 03:41 Chose the calorie floor property tests because the rotation after checkpoint 1571 names them next; the diff review is next round.
+- 2026-12-06 03:41 Did not stop: Row 23 is still PARTIAL (no Maestro, owner check pending) and the soak needs 10 clean rounds, so the stop rule is not met.
+- 2026-12-06 03:41 Did not ask: Isa's open items stay on the Blocked and NEXT lists, and the Jev 'ask' and 'stop' scores were treated as advisory only.
+- 2026-12-06 03:41 Kept the server 1200 floor unchanged in goals.go because Isa has not decided the 1200 versus 1500 alignment.
+- 2026-12-06 03:41 Counted round 1571 as clean (checkpoint, no file change). Streak is 1 of 10.

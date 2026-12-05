@@ -4,8 +4,9 @@
 // floor with the check clampCalories(x) !== x; at the floor, clampCalories in
 // src/lib/settings/store.ts only raises a value, as a backstop. Every number is finite and rounded the way the code rounds;
 // the same inputs always give the same output. Seeded, so a failure replays.
-import { calorieFloor, deriveTargets, type DeriveInput } from '@/lib/onboarding/deriveTargets';
+import { calorieFloor, deriveTargets, withCalorieFloor, type DeriveInput } from '@/lib/onboarding/deriveTargets';
 import { CALORIE_TARGET_MAX, clampCalories } from '@/lib/settings/store';
+import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { ActivityLevel, Goal, Sex } from '@/lib/types';
 import { pickFrom } from '@/__tests__/helpers/seededPick';
 
@@ -127,5 +128,61 @@ test('an adjusted target under the floor for the sex reads as the floor', () => 
     const below = pick(span(0, calorieFloor(sex) - 1));
     const out = deriveTargets({ ...drawInput(rand), sex, calorie_target: below });
     expect([sex, below, out.calories]).toEqual([sex, below, calorieFloor(sex)]);
+  }
+});
+
+// Round 1572: withCalorieFloor, shared by the targets preview, the onboarding POST and the
+// stored target on a sex change. The floors are written out here, not read from calorieFloor,
+// so a changed floor fails.
+const FLOOR: Record<Sex, number> = { male: 1500, female: 1200, other: 1500 };
+const CALORIES = [...span(0, 3000), ...span(11900, 15100).map((n) => n / 10)];
+
+test('withCalorieFloor is never below the floor or the value given, and a second pass changes nothing', () => {
+  const pick = pickFrom(1572);
+  for (let i = 0; i < CASES; i++) {
+    const sex = pick(SEXES);
+    const calories = pick(CALORIES);
+    const out = withCalorieFloor(sex, calories);
+    expect([sex, calories, out]).toEqual([sex, calories, Math.max(FLOOR[sex], calories)]);
+    expect([sex, calories, withCalorieFloor(sex, out)]).toEqual([sex, calories, out]);
+  }
+});
+
+test.each([
+  ['female', 1199, 1200],
+  ['female', 1200, 1200],
+  ['female', 1499, 1499],
+  ['female', 1500, 1500],
+  ['female', 1199.5, 1200],
+  ['female', 1200.5, 1200.5],
+  ['male', 1199, 1500],
+  ['male', 1200, 1500],
+  ['male', 1499, 1500],
+  ['male', 1500, 1500],
+  ['male', 1499.9, 1500],
+  ['male', 1500.5, 1500.5],
+  ['other', 1200, 1500],
+  ['other', 1499.9, 1500],
+  ['other', 1500, 1500],
+] as [Sex, number, number][])('withCalorieFloor(%s, %d) is %d', (sex, calories, want) => {
+  expect(withCalorieFloor(sex, calories)).toBe(want);
+});
+
+test('a stored target is raised to the new floor on a sex change, and never lowered', () => {
+  const pick = pickFrom(1573);
+  for (let i = 0; i < CASES; i++) {
+    const store = useOnboardingStore.getState();
+    store.reset();
+    store.setMeasurements({ sex: pick(SEXES) });
+    const target = pick(span(1200, 3000));
+    store.setCalorieTarget(target);
+    let before = target;
+    for (let step = 0; step < 3; step++) {
+      const sex = pick(SEXES);
+      useOnboardingStore.getState().setMeasurements({ sex });
+      const after = useOnboardingStore.getState().calorie_target ?? 0;
+      expect([target, sex, after]).toEqual([target, sex, Math.max(FLOOR[sex], before)]);
+      before = after;
+    }
   }
 });
