@@ -18401,3 +18401,7 @@
 - 2026-12-06 04:36 Rewrote the prompt to state the loop/phase4 branch rule first, forbid every state-changing git command, and check .git/HEAD before any change, because the last prompt was rejected for missing this.
 - 2026-12-06 04:36 Kept the round small (no full suite) and the full checkpoint for round 1596, as the notes plan.
 - 2026-12-06 04:36 Pinned differing rounding rather than changing the screen, following the existing decision to pin current behaviour and never widen a limit.
+- 2026-12-06 04:38 Chose checkpoint 1596 because the soak plan requires full gates after the 1595 barcode seed change.
+- 2026-12-06 04:38 Checkpoint rounds change no files unless a gate is red (existing decision).
+- 2026-12-06 04:38 Prompt restates the loop/phase4 branch rule first and forbids state-changing git, per the 1594 rejection note.
+- 2026-12-06 04:38 Chip versus seed rounding mismatch stays parked for Isa; changing it alters logged values.
