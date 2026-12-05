@@ -17667,3 +17667,14 @@
 - 2026-12-06 00:16 Checkpoint rounds do not count toward Row 31, so the clean count stays at 0 of 10.
 - 2026-12-06 00:16 Custom food protein, carbs and fat now use typedFigure, so unreadable text is refused, not saved as 0 g. Logged in Decisions and Blocked on Isa for confirmation.
 - 2026-12-06 00:16 The backfill of rounds 1278 to 1403 is housekeeping and is queued for 1431, not this round.
+- 2026-12-06 00:18 1427: read only bug hunt on the label scan serving fallback. The recipe and saved-meal double tap is blocked on Isa and was not retried, as the loop note asks, so this surface does not depend on it.
+- 2026-12-06 00:18 1427: Jev rates the risk of continuing as high, but this round changes no code and runs no tests, so the run stays.
+- 2026-12-06 00:18 1426 checkpoint green (tsc 0, Jest 582 suites and 5,014 tests, ESLint 0, Go -race 50 ok). Checkpoint rounds do not count toward Row 31.
+- 2026-12-06 00:18 1427: the rejected prompt had 6 numbered steps (max 5). Rewritten as 5 steps with the same read-only task, so the prompt runs.
+- 2026-12-06 00:18 1427: chose the label scan trace over the backfill, because the trace was the queued task and is read-only. The backfill stays on the 1431 housekeeping slot.
+- 2026-12-06 00:18 1427: Jev ranks ask and run close. Run chosen: the task is read-only, concrete and needs no answer from Isa. Ask is not allowed under the loop rules.
+- 2026-12-06 00:18 Chose the queued 1428 verification round: the 1427 trace is already recorded in Not fixed, and the 1426 checkpoint is green, so a cheap check on changes since then is the safest next step.
+- 2026-12-06 00:18 Kept the prompt at 5 numbered steps and included the branch rule, the no git rule and the report format, since the last prompt was rejected for missing the branch rule.
+- 2026-12-06 00:18 Backfill (1431) stays queued: it is housekeeping and does not change code, so it can wait without blocking Row 31.
+- 2026-12-06 00:18 Still parked, not asked: double tap log options, label scan and custom food refusal confirmation, Gemini key rotation and hosted steps all remain on Blocked on Isa.
+- 2026-12-06 00:18 Jev advisory: it rates the next action close to a tie (ask 38, run 35) with low confidence. I chose run because the loop never asks and the queue item is a cheap, bounded check.
