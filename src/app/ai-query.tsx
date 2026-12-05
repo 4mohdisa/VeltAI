@@ -17,6 +17,7 @@ import { useAIQuery } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
 import { closeOrFallback, navigate } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { useMounted } from '@/lib/useMounted';
 import { color, space, radius, layout, surface, categoryAccent } from '@/lib/design/tokens';
 
 const SUGGESTION_KEYS = [
@@ -48,6 +49,9 @@ function AskLume({ session }: { session: number }) {
   // ask(), after the consent read, so a second press or Return in that gap must
   // not send the question again.
   const sending = useRef(false);
+  const mounted = useMounted();
+  // A reply for a screen that has closed, or for an earlier session, counts for nothing.
+  const isCurrent = () => mounted.current && queueSession() === session;
 
   const canSend = input.trim().length > 0 && !loading;
 
@@ -60,16 +64,16 @@ function AskLume({ session }: { session: number }) {
       // the consent screen comes before the first send. The typed question stays
       // in the field, so after accepting the user sends it again.
       if (!(await hasAiConsent())) {
-        if (queueSession() === session) navigate('/ai-consent');
+        if (isCurrent()) navigate('/ai-consent');
         return;
       }
-      if (queueSession() !== session) return;
+      if (!isCurrent()) return;
       setAttempted(true);
       setQuestion(q);
       setAnswer('');
       setInput('');
       const res = await ask(q); // never throws; '' on unavailable
-      if (queueSession() !== session) return;
+      if (!isCurrent()) return;
       if (res === null) {
         setInput(q);
         return;

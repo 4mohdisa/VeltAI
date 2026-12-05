@@ -18142,3 +18142,11 @@
 - 2026-12-06 02:53 Kept the 1542 soak method (double tap and leave mid save on food log and scan screens) as the next task, since no stale-date bug was found in 1526, 1527 or 1541.
 - 2026-12-06 02:53 Jev's ask signal (44%) not followed: the brief forbids asking Isa, so the loop carries on with a run.
 - 2026-12-06 02:53 Jev's stop signal (26%) not followed: the Row 31 soak still has open bug classes and the exit rule is not met.
+- 2026-12-06 02:55 Round 1544 issues the leave-mid-request check for AI query, insights card and morning brief (3 screens, within the 3 screen cap).
+- 2026-12-06 02:55 Scan calibration moves to the next round because the step cap and the 3 screen rule limit this prompt.
+- 2026-12-06 02:55 Saved foods Add double tap stays parked for Isa; it is not a bug the loop should decide.
+- 2026-12-06 02:55 Jev stop and ask signals not followed: the last task was clean (1542 report), no Isa only step blocks this, and the reason to continue is the fixed batch in NEXT.
+- 2026-12-06 02:55 Row 31 soak clean streak stays 0 until the next checkpoint; a bug fix in 1542 reset it.
+- 2026-12-06 02:55 Round 1544 prompt rejected by the validator for covering three screens; split into one screen per round (AI query first, then insights card, morning brief, scan calibration).
+- 2026-12-06 02:55 Kept the loop's leave-mid-request check as the next task, since Jev ranks the same top candidate and the last task finished cleanly.
+- 2026-12-06 02:55 Saved Add double tap and AI consent after leave stay parked for Isa's decision (NEXT items 11 and 12).
