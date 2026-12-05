@@ -17924,3 +17924,6 @@
 - 2026-12-06 01:45 Relabelled the parked note on queueSession to custom food, since label-scan already checks queueSession.
 - 2026-12-06 01:45 Chose the label parser property test over the number entry test because the parser feeds saved food values and carries the refuse rules being confirmed by Isa.
 - 2026-12-06 01:45 Soak clean streak stays at 0; the 1484 fix is a follow-up, not a clean round. Counting starts from 1485 if no bug is found.
+- 2026-12-06 01:47 Round 1485 is a clean round: the parser property test found no failure, so the clean streak is now 1 of 10.
+- 2026-12-06 01:47 Chose the number entry property test over the presetsFor guard: it is the queued soak item, and the Infinity case is unreachable, so it can wait.
+- 2026-12-06 01:47 Relabelled the parked 'Label scan no queueSession check' note to name custom food, as the last report asked.

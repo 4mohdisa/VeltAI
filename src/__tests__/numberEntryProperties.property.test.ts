@@ -144,3 +144,57 @@ describe('decimal entries at the pad caps', () => {
     expect(entryNumber(kept ?? '')).toBeUndefined();
   });
 });
+
+describe.each([1484, 2484])('seed %i, 300 cases', (seed) => {
+  const SEEDED_RUNS = 300;
+  const seeded = () => {
+    const pick = pickFrom(seed);
+    return Array.from({ length: SEEDED_RUNS }, () => ({ raw: text(pick, pick([TOKENS, NO_MINUS])), mode: pick(MODES), cap: pick(CAPS) }));
+  };
+
+  it('reads every kept entry as a finite number of 0 or more, or unset', () => {
+    for (const { raw, mode, cap } of seeded()) {
+      const kept = keptEntry(raw, mode, cap);
+      const n = kept === null ? undefined : entryNumber(kept);
+      if (n !== undefined) expect({ raw, finite: Number.isFinite(n), atLeastZero: n >= 0 }).toEqual({ raw, finite: true, atLeastZero: true });
+    }
+  });
+
+  it('gives the same kept entry and number for the same input every time', () => {
+    for (const { raw, mode, cap } of seeded()) {
+      const kept = keptEntry(raw, mode, cap);
+      expect(keptEntry(raw, mode, cap)).toBe(kept);
+      if (kept !== null) expect(entryNumber(kept)).toBe(entryNumber(kept));
+    }
+  });
+
+  it('refuses any entry with a typed minus, never reading it as 0', () => {
+    const pick = pickFrom(seed);
+    for (let i = 0; i < SEEDED_RUNS; i++) {
+      const raw = `${text(pick, NO_MINUS)}-${text(pick, NO_MINUS)}`;
+      expect({ raw, kept: keptEntry(raw, pick(MODES), pick(CAPS)) }).toEqual({ raw, kept: null });
+    }
+  });
+
+  it('reads a comma in a whole-number entry as a thousands separator', () => {
+    const pick = pickFrom(seed);
+    for (let i = 0; i < SEEDED_RUNS; i++) {
+      const groups = Array.from({ length: pick([1, 2, 3]) }, () => Array.from({ length: 3 }, () => pick(DIGITS)).join(''));
+      const raw = [pick(['1', '12', '123']), ...groups].join(',');
+      expect({ raw, kept: keptEntry(raw, 'numeric', Number.MAX_SAFE_INTEGER) }).toEqual({ raw, kept: raw.replace(/,/g, '') });
+    }
+  });
+
+  it('rounds a short pasted decimal half up to the whole number Math.round gives, never NaN', () => {
+    const pick = pickFrom(seed);
+    const digits = (max: number) => Array.from({ length: pick([...Array(max + 1).keys()]) }, () => pick(DIGITS)).join('');
+    for (let i = 0; i < SEEDED_RUNS; i++) {
+      const raw = `${digits(6)}.${digits(3)}`;
+      const kept = keptEntry(raw, 'numeric', Number.MAX_SAFE_INTEGER);
+      const expected = /\d/.test(raw) ? String(Math.round(Number(raw))) : '';
+      expect({ raw, kept }).toEqual({ raw, kept: expected });
+      const n = entryNumber(kept ?? '');
+      expect(n === undefined || Number.isInteger(n)).toBe(true);
+    }
+  });
+});
