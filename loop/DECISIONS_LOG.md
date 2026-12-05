@@ -18046,3 +18046,10 @@
 - 2026-12-06 02:19 Treated 1511 as clean for the streak only after the Go log is confirmed green in step 1 of the next round.
 - 2026-12-06 02:19 Kept Row 23 PARTIAL: the brief says Maestro install is an owner step, but the exit rule and the stop rule still require Row 23 done, so it stays on the blocked list for Isa.
 - 2026-12-06 02:19 Did not run a full checkpoint this round: the next one is 1520 to keep rounds small.
+- 2026-12-06 02:21 Chose the schedule screen check because the last report named it as the next task and the same bug class was just fixed on My Workouts.
+- 2026-12-06 02:21 Left useApi revalidate unchanged: it is shared behaviour outside this screen, and a change there needs a wider test pass than one soak round.
+- 2026-12-06 02:21 Clean streak reset to 0 because round 1512 found and fixed two real bugs; the exit rule needs 10 clean rounds in a row.
+- 2026-12-06 02:21 Row 23 stays blocked on Isa (Maestro install and E2E_EMAIL), so no simulator flow this round.
+- 2026-12-06 02:21 Prompt cut to 5 numbered steps: the loop script rejected the 8-step prompt in round 1513, and the script limit wins over the brief's 8-step rule.
+- 2026-12-06 02:21 Chose the schedule stale-list check: it is the open follow-up from the 1513 report and is a small, testable fix in the same pattern as templates.tsx.
+- 2026-12-06 02:21 Kept the Row 31 clean streak at 0: round 1513 found and fixed two bugs, so this round does not count as clean until its result is known.

@@ -28,6 +28,18 @@ export function usePushOnce(): { pushOnce: (href: Href, prepare?: () => void) =>
   return { pushOnce, rearm };
 }
 
+/** Read again when the screen comes back into focus, for a list another screen edits and
+ *  then goes back from. The first focus is the mount, which already reads. */
+export function useRevalidateOnReturn(revalidate: () => void): void {
+  const focused = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (focused.current) revalidate();
+      focused.current = true;
+    }, [revalidate]),
+  );
+}
+
 // Same single-cast seam for replace — used when a sheet should hand off to a
 // full-screen flow (the sheet is replaced, not stacked under the new screen).
 export function replace(href: Href | string): void {

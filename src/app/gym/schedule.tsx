@@ -3,6 +3,7 @@
 // rest day. The row updates at once; if the save fails, the row goes back to the
 // read schedule and a toast says so. Offline it is queued and stays, and a toast
 // says it will sync. Either way the schedule is read again.
+import type { Href } from 'expo-router';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { PixelRatio, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +20,7 @@ import { sessionExpiredToast } from '@/lib/auth/sessionExpiredToast';
 import { useSchedule, useTemplates } from '@/lib/data/gymSchedule';
 import { saveScheduleDay } from '@/lib/data/mutations';
 import { categoryAccent, color, layout, opacity, radius, space, surface } from '@/lib/design/tokens';
-import { navigate } from '@/lib/nav';
+import { usePushOnce, useRevalidateOnReturn } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { ScheduleDay, WorkoutTemplate } from '@/lib/types';
 
@@ -52,8 +53,12 @@ export default function ScheduleScreen() {
 
 function Schedule({ session }: { session: number }) {
   const { t, i18n } = useTranslation();
-  const { schedule, loading: sLoading, isError: sError, refetch } = useSchedule();
-  const { templates, loading: tLoading } = useTemplates();
+  const { schedule, loading: sLoading, isError: sError, refetch, revalidate: revalidateSchedule } = useSchedule();
+  const { templates, loading: tLoading, revalidate: revalidateTemplates } = useTemplates();
+  // New or Edit workout saves and goes back here: read the workouts and the week again.
+  useRevalidateOnReturn(revalidateSchedule);
+  useRevalidateOnReturn(revalidateTemplates);
+  const { pushOnce } = usePushOnce();
   // Optimistic per-day overrides keyed by day_of_week — render these over the
   // fetched rows so a choice shows immediately, even offline.
   const [overrides, setOverrides] = useState<Record<number, ScheduleDay>>({});
@@ -206,10 +211,7 @@ function Schedule({ session }: { session: number }) {
                 label={t('gymTemplates.newWorkoutLabel')}
                 sublabel={t('gymTemplates.emptyMessage')}
                 selected={false}
-                onPress={() => {
-                  setActiveDay(null);
-                  navigate('/gym/new-template');
-                }}
+                onPress={() => pushOnce('/gym/new-template', () => setActiveDay(null))}
               />
             ) : null}
             <SheetRow
@@ -234,6 +236,7 @@ function musclePhrase(template: WorkoutTemplate): string {
 
 function MyWorkouts({ templates, days }: { templates: WorkoutTemplate[]; days: ScheduleDay[] }) {
   const { t, i18n } = useTranslation();
+  const { pushOnce } = usePushOnce();
   return (
     <View style={{ gap: space.md }}>
       <Text
@@ -258,7 +261,7 @@ function MyWorkouts({ templates, days }: { templates: WorkoutTemplate[]; days: S
             key={template.id}
             variant="elevated"
             padded={false}
-            onPress={() => navigate(`/gym/new-template?id=${template.id}`)}
+            onPress={() => pushOnce(`/gym/new-template?id=${template.id}` as Href)}
             accessibilityLabel={`${template.name}, ${sub}, ${when}`}
             style={{ borderRadius: radius.lg, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md }}
           >
