@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1547)
+# Lume Loop Notes: Phase 4 (round 1548)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only; never run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompts: one screen or component per prompt, max 5 numbered steps, branch rule in every prompt, end with DONE, CHECKED, BLOCKED, NEXT.
 
@@ -6,27 +6,26 @@ Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. 
 41 rows: 39 BUILT (owner check pending: 20, 23, 26, 27, 32; 33 partial), 2 PARTIAL (23 no Maestro, 31 soak). None EXACT, none DIFFERENT.
 
 ## Row 31 soak
-Clean streak: 0 (1545 and 1546 fixed AI query leave-mid-request).
+Clean streak: 1 (1547 insights leave-mid-request, no bug). 1545 and 1546 were fixes.
 Last green checkpoint: 1538 (tsc 0 errors, Jest 610 suites, 5,159 tests, 10 snapshots). Go race green at 1540.
+Due at next checkpoint: aiQuery, aiQueryAccountSwitch, aiQueryCopy, aiQueryEmpty, aiQueryEmptyAnswer (not run since the 1546 useAIQuery change).
 Exit: gates green, Row 23 done, 10 clean rounds in a row.
 
 ## In progress
-1547: insights card leave-mid-request check, plus the existing AI query regression tests (aiQuery403, aiQueryDailyLimit, aiQuery503, upgradePrompt) that 1546 did not run.
-Then morning brief, scan calibration, one per round.
+1548: morning brief card leave-mid-request check.
+Then scan calibration, one per round.
 
 ## Recent (done)
-1546 useAIQuery uses shared useMounted: 429 toast, 403 consent and 402 paywall skipped after close. 7 render cases pass.
+1547 insights feed already safe, no app change; five-case render test added; aiQuery403 mock fixed (real isUpgradeRequired).
+1546 useAIQuery uses shared useMounted: 429 toast, 403 consent and 402 paywall skipped after close.
 1545 ai-query.tsx: queueSession plus useMounted guard before navigate, send or toast.
 1544 rejected by validator (three screens in one prompt); split.
 1542 label scan Capture ignores reply after close or session change; shared src/lib/useMounted.ts, also used by barcode-scan.tsx.
-1541 stale date grep: no bug. 1540 Go race green, no change.
-1537 offline flush toast counts only the signed-in user's dropped writes.
-1536 freeze sheet account-switch test. 1535 gym account-switch audit, no bug.
-1534 TodayCard reads once. 1533 exercise-progress skips library search on empty name.
-1529 Win back Not now uses closeOrFallback('/profile/subscription'). 1531 freeze caption says why Done is off.
-1528 'Today' label kept (no screen shows it).
-1506 freeze Done uses useLocalDay. 1508/1509 usePushOnce on Win back and Subscription.
-1512/1514 My Workouts and My schedule revalidate on return (useRevalidateOnReturn).
+1541 stale date grep: no bug. 1540 Go race green. 1537 offline flush toast counts signed-in user only.
+1536 freeze account-switch test. 1535 gym account switch, no bug. 1534 TodayCard reads once.
+1533 exercise-progress skips library search on empty name. 1529 Win back Not now uses closeOrFallback.
+1531 freeze caption says why Done is off. 1528 'Today' label kept. 1506 freeze Done uses useLocalDay.
+1508/1509 usePushOnce on Win back and Subscription. 1512/1514 useRevalidateOnReturn on My Workouts and My schedule.
 1515 failed revalidate keeps data. 1523 history names days at render.
 
 ## NEXT (Isa)

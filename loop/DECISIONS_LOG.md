@@ -18156,3 +18156,7 @@
 - 2026-12-06 02:59 Chose the insights card check (next in the notes) and folded in the existing AI query regression tests that the last report flagged as not run, in the same round, so the closing check is not repeated on its own next round.
 - 2026-12-06 02:59 Did not follow the Jev stop or ask signals: the stop rule needs Row 23 and Row 31 done, and Row 23 is blocked on Maestro and E2E_EMAIL, which Isa must supply. Ask is not allowed.
 - 2026-12-06 02:59 Kept the change to one component per prompt and five numbered steps, per the prompt cap.
+- 2026-12-06 03:01 1547 clean round (insights feed had no guard to add; five-case test added) starts the soak streak at 1; 1546 was a fix, not clean.
+- 2026-12-06 03:01 Morning brief card is next, as the 1547 report recommended, then scan calibration.
+- 2026-12-06 03:01 The aiQuery test set (aiQuery, aiQueryAccountSwitch, aiQueryCopy, aiQueryEmpty, aiQueryEmptyAnswer) waits for the next full checkpoint, not this round.
+- 2026-12-06 03:01 Jev said run; no concrete reason to deviate. Kept the next single small task.
