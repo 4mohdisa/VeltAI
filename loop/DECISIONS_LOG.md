@@ -18319,3 +18319,7 @@
 - 2026-12-06 04:04 Clean streak set to 1 of 10 from round 1581 (property tests found no bug). Counted from the report, not re-derived.
 - 2026-12-06 04:04 Rescale-export idea parked, not started: it changes product code and no checkpoint should do that.
 - 2026-12-06 04:04 Jev's signal (ask 56%) is not acted on: the checkpoint is the planned round, and no Isa question is needed because it is a read-only gate round.
+- 2026-12-06 04:07 Followed the planned method rotation: 1583 is the whole Phase 4 diff review. Jev ranked asking first at 48%, but the brief forbids asking, and this is a low risk review round.
+- 2026-12-06 04:07 Counted the 1582 checkpoint as a clean round (no bug, all gates green): clean streak 2 of 10.
+- 2026-12-06 04:07 Review list built from file mtimes against loop/NOTES_phase3.md, since git is not allowed. Recorded in /tmp/lume-soak/1583-files.txt.
+- 2026-12-06 04:07 Review round changes no files unless a regression is found. Duplicates are recorded only, not refactored, to keep the streak safe.
