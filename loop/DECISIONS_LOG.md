@@ -17725,3 +17725,11 @@
 - 2026-12-06 00:37 1439: chose the session weight pad read (candidate 1). The useCreateOnce gap waits on Isa's Idempotency-Key answer, so it is not a bug hunt round yet.
 - 2026-12-06 00:37 1439: the earlier 'addExerciseToTemplate can add an exercise twice' item is removed from the open list, as the report asks.
 - 2026-12-06 00:37 1439: Jev said ask 61%, run 27%. Ask is not allowed under Isa's no-questions rule. Run kept because the task is a read-only check with a clear exit.
+- 2026-12-06 00:40 1440: screen code read on the gym template editor, the next method in the rotation. useCreateOnce waits for Isa's Idempotency-Key answer.
+- 2026-12-06 00:40 Housekeeping parked: removing gymSession.padWeight from en would break parity, because es and fr still hold the key and may not be edited.
+- 2026-12-06 00:40 Checkpoint stays due at 1445 (tsc, Jest, Go -race, ESLint). 1440 is not a checkpoint round.
+- 2026-12-06 00:40 Jev advisory: ask was 61% and run 27%. Ask is not allowed, so run is chosen.
+- 2026-12-06 00:41 1441: the rejected 8 step prompt was rewritten with 5 numbered steps, the loop maximum, and the same goal.
+- 2026-12-06 00:41 1441: chose the property test over the useCreateOnce rename, because that item still waits for Isa's Idempotency-Key answer.
+- 2026-12-06 00:41 1441: the Row 31 counter stays at its recorded value. The 1440 result is not in the reports, so it is not counted until its report arrives.
+- 2026-12-06 00:41 1441: Jev asked for ask 42% and run 54%. Ask is not allowed, so run is kept.
