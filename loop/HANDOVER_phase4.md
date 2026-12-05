@@ -1,43 +1,40 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1576 to 1591
+HANDOVER: Lume, branch loop/phase4, rounds 1592 to 1608
 
 STATUS
-No PHASE4_ROWS.md status changed: 39 of 41 rows are BUILT. Row 23 (no Maestro run) and Row 31 (soak) are PARTIAL. The Row 31 notes have lines up to round 1581. Rounds 1582 to 1591 have no note lines because those prompts forbade editing PHASE4_ROWS.md, so add them if a later prompt allows. Last full gates were at checkpoint 1589: tsc 0, Jest 628 suites and 5246 tests, 10 snapshots, Go race 50 ok, npm run verify exit 0 after a lint fix.
+PHASE4_ROWS.md was not edited. As far as I know, 39 of 41 rows are BUILT, and Rows 23 (no Maestro run) and 31 (soak) are PARTIAL. Row 31 notes are missing for rounds 1582 onward. Last full gates, checkpoint 1607: tsc 0, Jest 632 suites, 5,362 tests, 10 snapshots, Go race 50 ok (cached), verify 0. Round 1608 ran only targeted checks.
 
-BUILT (each fix had a failing test first and a mutation check)
-- 1577: a saved dish save that lands after the sheet closed no longer goes back twice (food/detail.tsx, which now uses useMounted).
-- 1579: double tap on Delete. The detail sheet reuses its done guard; SwipeableRow opens one confirm at a time and clears it on Cancel or Delete.
-- 1580: clampCalories now goes through withCalorieFloor.
-- 1586: recent foods (useFoodSearch in src/lib/data/hooks.ts) come from basisOf and skip rows with no weight. basisOf accepts any row with the five figures.
-- 1587: the recipe search formats kcal per 100 g with formatNumber.
-- 1589: recentFoodsBasis.render.test.tsx uses mountHook (it was a lint error).
-- 1591: ingredientFrom moved to src/lib/food/recipeIngredient.ts.
-- Property tests: src/lib/food/{detailSubject.property, detailSubjectRescale.property, basisRescaleProperties, servingRescaleProperties}.test.ts. The shared model is in src/__tests__/helpers/servingRescale.ts.
+BUILT
+- src/lib/date/localDate.ts holds the only isoDate, fromIso and addDays. foodDays.ts keeps weekOf, monthGrid and addMonths, with no re-exports.
+- src/lib/food/detailRescale.ts holds rescaleServing, roundFigure and MACRO_PRECISION, used by detail.tsx.
+- recipeIngredient.ts: ingredientFood (recipe edit through basisOf), also used by the barcode seed.
+- Fixed: recipe edit half-kcal rounding; WeekStrip "Next week" passing today; the calendar next-month guard (compares YYYY-MM); setSelectedDate refuses future days.
+- Pins with mutation checks: label scan, barcode seed, local-date copies, MyScheduleCard, SavedMealsList "days ago", the merged servingRescale.property.test.ts.
+- Shared test helper src/__tests__/helpers/localDateCases.ts (Adelaide cases, setClock, runZone).
 
 IN PROGRESS
-Nothing open. Next suggested step: move the recipe edit path (editRow's per-100 g sum in new-recipe.tsx) onto basisOf, and move the detail sheet's rescale step (applyGrams and num in detail.tsx) into src/lib/food, so the test helper drops its mirrors.
+Nothing. Next: checkpoint full gates (1608 touched 44 files).
 
 DECISIONS
-- Pin current rounding behaviour. Never widen a limit to hide a bug.
-- Mutation checks on scratch copies or with backups, restore confirmed by cmp.
-- Test files never go in src/app (expo-router would treat them as routes).
-- The saved-food 4xx refusal is parked in OWNER_CHECKS_phase4.md, not fixed.
+- Pin current rounding first. Never widen a limit. Swap to a shared helper only when outputs match.
+- Every pin gets a mutation check, with the original restored from backup and confirmed by cmp.
+- Tests never go in src/app; render tests go in src/__tests__/render.
 
 GOTCHAS
-- Never run git; read .git/HEAD only.
-- zsh does not split variables: use bash -c.
-- Use perl alarm for timeouts. Logs go in /tmp/lume-soak/.
-- verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
-- Run expo lint on changed files every round. Targeted Jest runs missed a react-hooks/globals error until checkpoint 1589.
-- Exclude backend/.env from checksums.
+- Never run git; read .git/HEAD only. Use bash -c, Node 22, TZ=Australia/Adelaide, perl alarm.
+- Logs go in /tmp/lume-soak/. verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
+- Targeted runs miss tests that check source text (phase14Regression broke in 1598), so run full gates after refactors.
+- findAll on text matches each Text layer, so dedupe matches.
+- Quoted heredocs break inside bash -c; use the Edit tool.
+- localDate.pin.test.ts and foodStore.ts changed on disk outside my edits; check before editing.
 
-FOR ISA (parked)
-- The serving drift, where basisOf rescales from rounded values.
-- backend/internal/goals/goals.go:405 uses a 1200 kcal floor when sex is unknown; the app uses 1500.
-- The saved-food 4xx refusal.
+FOR ISA
+- Serving chips (rescaleServing) disagree with the barcode seed at .x5 edges: 22.5 g protein per 100 g at 6 g gives 1.4 at the seed but 1.3 from a chip.
+- Label scan rounds kcal twice: 0.45 shows as 1.
+- goals.go:405 floor (1200 vs 1500), the saved-food 4xx refusal, and the serving drift (all parked).
 
 SPOTTED, NOT FIXED
-- Per-100 g maths is repeated in label-scan.tsx and the barcode seed in detail.tsx.
-- The local-date builder is written four times: isoDate, todayISO, api.ts morning brief, history.tsx.
-- CALORIE_TARGET_MIN is used only by a test that pins it.
-- Five rescale property test files could merge.
-- The detail sheet can still open a second delete confirm (the second Delete is ignored).
+- Label scan serving-size edit does not rescale the figures.
+- foodDates.test.ts builds today itself.
+- weekOf, monthGrid and addMonths could join localDate.ts.
+- CALORIE_TARGET_MIN is used only by a pinning test.
+- The rescale test helper only checks fibre one way.
