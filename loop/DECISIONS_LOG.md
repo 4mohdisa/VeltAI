@@ -18310,3 +18310,7 @@
 - 2026-12-06 04:01 Added the 4xx refusal question to OWNER_CHECKS_phase4.md (one line) so Isa can decide show error or stay silent.
 - 2026-12-06 04:01 Recorded the second confirm on a double tap in the food sheet as parked (only the second Delete is ignored, the first confirm can still open twice).
 - 2026-12-06 04:01 Saved meal Delete does not exist in SavedMealsList.tsx, so the 1579 saved meal item is closed as not applicable.
+- 2026-12-06 04:03 Chose the rotation (property tests at 1581, checkpoint at 1582) over the report's suggested checkpoint at 1581: the last green checkpoint is 1578 (3 rounds ago) and a checkpoint can follow next round without a gap.
+- 2026-12-06 04:03 Kept the report's 'Spotted, not fixed' items out of this round: they are cleanup, not bugs, and they are already in the parked list.
+- 2026-12-06 04:03 Used the existing pinned drift limit (1576) as the property bound, so no new rounding rule is invented.
+- 2026-12-06 04:03 Statuses unchanged (39 BUILT, 2 PARTIAL); Row 31 stays PARTIAL until the exit rule is met.

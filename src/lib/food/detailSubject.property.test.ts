@@ -1,45 +1,11 @@
-// Row 31, round 1576: property tests on the serving rescale of a logged row. The sheet
-// (src/app/food/detail.tsx, applyGrams and draft) scales basisOf(row) to the new serving,
-// rounds kcal to whole numbers and macros to MACRO_PRECISION, and saves those rounded
-// values; the next edit rescales from them. These tests pin that behaviour as it is.
-import { basisOf, type DetailItem } from '@/lib/food/detailSubject';
-import { pickFrom, type Pick } from '@/__tests__/helpers/seededPick';
+// Row 31, round 1576: property tests on the serving rescale of a logged row, as the food detail
+// sheet does it (modelled in src/__tests__/helpers/servingRescale.ts). They pin it as it is.
+import type { DetailItem } from '@/lib/food/detailSubject';
+import { pickFrom } from '@/__tests__/helpers/seededPick';
+import { GRAMS, rescale, roundTripLimit, seededRow as row } from '@/__tests__/helpers/servingRescale';
 
 const RUNS = 600;
-// detail.tsx keeps grams and macros to one decimal place (its MACRO_PRECISION).
-const MACRO_PRECISION = 10;
 const EPSILON = 1e-9;
-
-const num = (v: number, precision = 1) => Math.max(0, Math.round(v * precision) / precision);
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const GRAMS = [...range(400).map((g) => g + 1), 750, 1000, 2500];
-const KCAL = [...range(1200), 2400, 5000];
-const MACRO = range(1500).map((v) => v / MACRO_PRECISION);
-
-const row = (pick: Pick): DetailItem => ({
-  id: 'x',
-  name: 'Food',
-  quantityG: pick(GRAMS),
-  calories: pick(KCAL),
-  protein: pick(MACRO),
-  carbs: pick(MACRO),
-  fat: pick(MACRO),
-});
-
-/** The values the sheet saves after a serving change to `grams` (the pad sends whole grams). */
-function rescale(item: DetailItem, grams: number): DetailItem {
-  const basis = basisOf(item);
-  if (!basis) throw new Error('a row with a weight has a basis');
-  const factor = num(grams, MACRO_PRECISION) / 100;
-  return {
-    ...item,
-    quantityG: num(grams, MACRO_PRECISION),
-    calories: num(Math.round(basis.calories * factor)),
-    protein: num(basis.protein * factor, MACRO_PRECISION),
-    carbs: num(basis.carbs * factor, MACRO_PRECISION),
-    fat: num(basis.fat * factor, MACRO_PRECISION),
-  };
-}
 
 describe('serving rescale of a logged row', () => {
   it('drifts 10 kcal at 7 g to 9 kcal after 3 g and back (the known case)', () => {
@@ -59,7 +25,7 @@ describe('serving rescale of a logged row', () => {
       const back = rescale(rescale(item, grams), item.quantityG);
       const drift = Math.abs(back.calories - item.calories);
       const ratio = item.quantityG / grams;
-      expect({ item, grams, withinRatioBound: drift <= 0.5 + 0.5 * ratio + EPSILON, withinOne: ratio >= 3 || drift <= 1 }).toEqual({
+      expect({ item, grams, withinRatioBound: drift <= roundTripLimit(item.quantityG, grams) + EPSILON, withinOne: ratio >= 3 || drift <= 1 }).toEqual({
         item,
         grams,
         withinRatioBound: true,
