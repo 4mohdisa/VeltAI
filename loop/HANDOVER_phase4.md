@@ -1,39 +1,36 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1526 to 1542
+HANDOVER: Lume, branch loop/phase4, rounds 1545 to 1559
 
 STATUS
-No row in PHASE4_ROWS.md changed status. 39 of 41 rows are BUILT; 23 (no Maestro) and 31 (soak) are PARTIAL. Last checkpoint (round 1538) was green: tsc 0 errors, Jest 610 suites, 5,159 tests, 10 snapshots. Go race (round 1540): 50 packages ok (33 from cache), 0 races. Rounds 1537 and 1542 fixed bugs, so the soak clean streak is 0.
+No row in PHASE4_ROWS.md changed status. 39 of 41 rows are BUILT; 23 (no Maestro) and 31 (soak) are PARTIAL. Last checkpoint (round 1559) was green: tsc 0 errors, Jest 618 suites, 5,195 tests, 10 snapshots. No Go file changed, so no Go race run. Rounds 1553 and 1558 fixed bugs, so the soak clean streak is 0.
 
-BUILT (Row 31; each fix had a failing test first unless noted)
-- 1529: Not now on Win back uses closeOrFallback('/profile/subscription') (src/app/profile/winback.tsx).
-- 1531: the freeze sheet's caption says why Done is off; Done is off whenever there is a reason (src/app/gym/freeze.tsx, en key gym.freeze.notYesterday, listed English-only in src/__tests__/localeParity.test.ts).
-- 1533: useExercises(null) skips the read; exercise-progress passes null for an empty name (src/lib/data/gymSchedule.ts).
-- 1534: TodayCard uses useRevalidateOnReturn, so it reads once on mount (src/components/gym/TodayCard.tsx).
-- 1537: runFlush shows "discarded" only for the signed-in user's own dropped writes (src/lib/offline/queue.ts).
-- 1542: label scan Capture ignores a reply after the screen closed or the session changed. New shared hook src/lib/useMounted.ts, also used by barcode-scan.tsx. Round 1542 has no line in PHASE4_ROWS.md yet; add one.
-- Tests only, no fix needed: 1530 TodayCard focus retry; 1536 freeze account switch.
-- Clean rounds: 1526, 1527 and 1541 (stale dates), 1528 (week screen), 1535 (gym account switch).
+BUILT (Row 31; each fix had a failing test first, then a mutation check)
+- 1545: Ask Lume (src/app/ai-query.tsx) and useAIQuery (src/lib/data/aiBrain.ts) do nothing after the screen closes: no paid AI call, consent screen, toast or paywall.
+- 1546, 1548, 1549: insights feed, morning brief card and scan calibration were already safe; tests only.
+- 1550, 1555: two tests that pinned old behaviour or text were corrected (aiBrain.briefProfile.test.ts, phase14Regression claim 3).
+- 1551, 1552: photo capture and label scan ignore a consent check that lands after the screen closes.
+- 1553: new shared hook useStillHere in src/lib/useMounted.ts (screen still open and same session). Label scan and photo capture both use it.
+- 1557: delete account review, clean.
+- 1558: src/app/profile/delete-account.tsx holds the in-flight delete in a module-level zustand store keyed by queue session. A reopened screen shows it and sends no second delete.
 
 IN PROGRESS
 Nothing open.
 
 DECISIONS
-- Stale-date hunts are done; three rounds found nothing. Switch methods.
-- An existing test that asserts a bug gets corrected, with its wording updated.
-- An English-only key goes in the ENGLISH_ONLY list in localeParity.test.ts.
-- Mutation-check a test that passes on its first run: remove the guard from a backup copy, run the test, then restore the file and check it with cmp.
+- The delete store is keyed by session, not account: in local dev the account is always undefined, and the account-deleted purge (clearQueue) always starts a new session.
+- A successful delete keeps its mark, so back can't step the flow backwards during the route to onboarding. A failure clears it so the user can retry.
+- ownerGuard can't be read by a screen, so it was not reused there.
 
 GOTCHAS
-- The repo has no Prettier config, so prettier --check flags every file; ignore it.
-- The shared expo-router mock's canGoBack returns true; mock it locally to test fallbacks.
-- To fire focus more than once, capture the callbacks in a mockFocusCallbacks Set.
-- In zsh a $files list is one word; use bash -c.
-- Logs go in /tmp/lume-soak/.
+- Run Jest from the repo root, or the @/ paths fail.
+- phase14Regression.test.ts pins screen source text; refactors can break it.
+- Module-level stores persist across tests: settingsDeleteAccount calls closeQueueSession in beforeEach.
+- Running only named test files missed a regression once; checkpoints matter.
 
 SPOTTED, NOT FIXED
-- Saved foods' Add has no double-tap guard, so a quick double tap logs twice. Isa to decide; the list stays open by design.
-- Photo capture and label scan can open AI consent after the user has left, if they leave during the consent check.
-- newTodaySession saves the English 'Today' (gymStore.ts:90). Parked: no screen shows it.
-- Win back's back button falls back to the home tab; Not now falls back to Subscription. Isa to decide.
+- PHASE4_ROWS.md has no lines for rounds 1554 to 1558 (1558 is a real fix).
+- MorningBriefCard has hard-coded English ("Good morning", "Good afternoon", "Good evening", "Read more").
+- Saved foods' Add has no double-tap guard (Isa to decide).
+- Win back: Back falls back to Home, Not now to Subscription (Isa to decide).
 
 NEXT
-Apply the leave-mid-request check to the AI query screen, the insights and morning brief cards, and scan calibration.
+Bug hunt on the delete account reopen path, then add the round 1558 line to PHASE4_ROWS.md.
