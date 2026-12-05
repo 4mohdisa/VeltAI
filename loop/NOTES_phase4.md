@@ -1,20 +1,20 @@
-# Lume Loop Notes: Phase 4 (round 1429)
+# Lume Loop Notes: Phase 4 (round 1430)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never run git (read .git/HEAD). Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Max 5 numbered steps. Up to 3 screens of one kind. Every prompt says work only on loop/phase4.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Up to 8 steps. Up to 3 screens of one kind. Every prompt says work only on loop/phase4.
 
 ## Checkpoint
 1426 green: tsc 0; Jest 582 suites, 5,014 tests, 10 snapshots; ESLint 0. Go -race 50 ok. Next checkpoint: 1435.
 
 ## Row 31
-Clean rounds in a row: 0 of 10. Reset at 1425 (custom food saved unreadable protein, carbs or fat as 0 g). Earlier resets: 1424, 1422, 1419, 1421. Refactor, housekeeping, verification and checkpoint rounds do not count.
+Clean rounds in a row: 1 of 10. Round 1429 (property) found no bug that fits the design; two conflicts parked under Blocked. Reset at 1425 (custom food saved unreadable macros as 0 g). Earlier resets: 1424, 1422, 1419, 1421. Refactor, housekeeping, verification and checkpoint rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
 
 ## Loop queue
-1429: property round on label scan and custom food parsing (sent).
-1430: diff review of custom food and label scan changes since 1423.
+1430: diff review of custom food and label scan code, read only (sent).
 1431: housekeeping: backfill rounds 1278 to 1403 in PHASE4_ROWS.md from git log.
+1432 on: bug hunt, rotating methods (screen code read, property tests, regression review).
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -29,6 +29,7 @@ All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23
 
 ## Blocked on Isa (do not retry)
 gymSession.unitKg says kg. Comma in whole-number mode. Muscle volume unit label. Bodyweight reps in volume. Weight with no unit. Gym leave alert status read. Delete workout control at launch. Lb label gym value box. Idempotency-Key: saved food, gym template, recipe create. Quick add stay-open. New recipe destination. Hosted unit migrations. Server bound for recipe and saved-meal logs. es and fr for labelScan strings. Refusal of negative or unreadable figures (confirm).
+New: blank macro value is accepted as 0 g (tests pin it); the parser reads '1,000' as 1 because it has no whole-number mode. Decide: refuse blanks, and comma as decimal only, or keep.
 Double tap log on recipes and saved meals (RecipesList.tsx confirmLog, SavedMealsList.tsx logNow, api.ts recipes.log and savedMeals.log). Options: 1 queue with replay checks; 2 read the day's rows before a retry, no queue; 3 Idempotency-Key on both log routes. Parked after two attempts. Do not retry.
 addExerciseToTemplate unqueued POST (needs the double tap choice).
 
@@ -39,6 +40,6 @@ Label scan serving size becomes 100 g when unreadable or blank. customFoodValues
 Gym leave alert Save during finish check. Detail sheet active flag. Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text. null quiet hours. 0 kcal rule. formatGrams. 403 source. restore and useExportShare busy guard. closeOrFallback router parameter always global. Rename customFoodValues.ts. Entry limit test names easy to confuse.
 
 ## Decisions
-Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() === session before toast or navigation after a write. Whole-number mode reads a comma as thousands separator. Tests importing React Native must be *.render.test.tsx. Tests go in src/__tests__. Jev advisory only. Unsent saves kept after expired session. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline. Saved-food create queued though backend ignores Idempotency-Key. Edited saved dish goes through PUT. No Idempotency-Key header without Isa's approval; useCreateOnce is app only. 1409: recipe and saved-meal queueing reverted. 1412: double tap parked. 1424 and 1425: label scan and custom food refuse negative and unreadable figures (Isa to confirm). 1428: verification round, no files changed, no tests run, no follow-up needed.
+Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie floor 1500 (1200 female). Deletion: Clerk first, then rows; Clerk 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No food, body or workout values in analytics. Analytics and notifications off by default. Snapshots by hand, never -u. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() === session before toast or navigation after a write. Whole-number mode reads a comma as thousands separator. Tests importing React Native must be *.render.test.tsx. Tests go in src/__tests__. Jev advisory only. Unsent saves kept after expired session. Repeated report on one task: park and move on. kgPerLb in gym/schedule.go kept on purpose. Freezing fails offline. Saved-food create queued though backend ignores Idempotency-Key. Edited saved dish goes through PUT. No Idempotency-Key header without Isa's approval; useCreateOnce is app only. 1409: recipe and saved-meal queueing reverted. 1412: double tap parked. 1424 and 1425: label scan and custom food refuse negative and unreadable figures (Isa to confirm). 1428: verification round, no files changed. 1429: property round, no product code changed. 1430: diff review, read only, Claude Code does not run git.
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. jest.mock factories reference only mock* variables. Mocks of api.recipes or api.gym need list or getTemplates. A new backend route must be added to tests/authz_routes_test.go. 65 .bak files in /tmp are not ours; leave alone.

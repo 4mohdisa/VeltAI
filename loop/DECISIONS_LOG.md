@@ -17682,3 +17682,6 @@
 - 2026-12-06 00:19 The 1428 flag (tests not run) is treated as handled: no files under src or backend changed, so there were no changed tests to run. No follow-up round.
 - 2026-12-06 00:19 Housekeeping and diff review stay queued for 1430 and 1431 as planned.
 - 2026-12-06 00:19 No Isa question: the property round uses only local files and deterministic data.
+- 2026-12-06 00:21 Round 1429 counted as clean (1 of 10). It found no bug that fits the current design. The two conflicts (blank value as 0 g, thousands comma) are design questions parked under Blocked, not code bugs.
+- 2026-12-06 00:21 Chose 1430 diff review as queued, since the label scan and custom food code changed in 1424 and 1425.
+- 2026-12-06 00:21 Prompt is read only for git. Claude Code reads the files, because the loop commits and the manager never runs git.
