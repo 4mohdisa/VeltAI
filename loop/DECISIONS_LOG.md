@@ -18203,3 +18203,7 @@
 - 2026-12-06 03:21 1560: combined the missing PHASE4_ROWS.md lines for rounds 1554 to 1558 into the same prompt, since they are documentation only and the handover flagged them.
 - 2026-12-06 03:21 1560: run chosen over ask or stop. Row 23 (Maestro, E2E_EMAIL) and Row 31 are still open, so the stop rule is not met. Row 23 is an owner step and is parked, not a blocker.
 - 2026-12-06 03:21 1560: Jev ranked run highest (47%) with low confidence (0.20); kept run, which matches the local plan.
+- 2026-12-06 03:23 1561 is a full checkpoint, not a bug hunt: round 1560 changed delete account code and the last full Jest run was 1559, so the clean streak needs a green full run before counting.
+- 2026-12-06 03:23 Checkpoint changes no files, per the existing rule. Missing PHASE4_ROWS.md lines for 1559 and 1560 wait for the next round that changes files.
+- 2026-12-06 03:23 Jev ranked run first (65%). Kept the run choice; the checkpoint is a concrete reason Jev cannot see, since it depends on the last green run.
+- 2026-12-06 03:23 The loop does not need a Go race run this round: no Go file has changed since 1540.
