@@ -17944,3 +17944,6 @@
 - 2026-12-06 01:51 Maestro random run stays queued until Isa installs Maestro; it cannot run now.
 - 2026-12-06 01:51 This is a source change, so the Row 31 clean streak resets to 0 and restarts after the next green checkpoint.
 - 2026-12-06 01:51 Kept Jev's advisory low confidence in mind: the task is small (one script, one test, one gate), so it is not a risky change.
+- 2026-12-06 01:53 Round 1491: full verify checkpoint chosen, as queued after the verify:go preflight (Jev top pick, matches queue).
+- 2026-12-06 01:53 Folded the stale README test counts into the checkpoint round, since the verify run gives the correct numbers and it costs no extra round.
+- 2026-12-06 01:53 Soak streak restarts from this round if the verify run is green.

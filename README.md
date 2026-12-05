@@ -38,7 +38,7 @@ and SSO to work end to end.
 ## Test
 
 ```bash
-npx tsc --noEmit && npm run lint && npm test   # app: types, lint, 377 suites, 2,550 tests
+npx tsc --noEmit && npm run lint && npm test   # app: types, lint, 597 suites, 5,123 tests
 ```
 
 ```bash
