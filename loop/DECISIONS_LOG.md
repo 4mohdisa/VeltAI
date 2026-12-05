@@ -18103,3 +18103,6 @@
 - 2026-12-06 02:39 Prompt kept to 5 numbered steps because the loop script rejects more than 5; the brief allows 8, so the script limit wins for now (Isa to confirm).
 - 2026-12-06 02:39 Chose the freeze reason (in progress from 1531) to finish the open item before a new bug is opened.
 - 2026-12-06 02:39 Jev ranked run at 55%; accepted, since the task is small and a failing test comes first.
+- 2026-12-06 02:41 Chose candidate 1: it is the NEXT item from the last report and a clear, small, testable fix.
+- 2026-12-06 02:41 Freeze reason (round 1531) closed as done; es and fr for gym.freeze.notYesterday left for Isa.
+- 2026-12-06 02:41 Kept the 5 step prompt limit from the script; brief allows 8, so Isa should confirm.

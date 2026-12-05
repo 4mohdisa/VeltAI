@@ -155,7 +155,8 @@ export function useTemplates(): {
   return { templates: data, loading, isError, refetch, revalidate };
 }
 
-export function useExercises(filters?: ExerciseFilters): {
+/** null skips the read, for a caller with nothing to look up. */
+export function useExercises(filters?: ExerciseFilters | null): {
   exercises: ExerciseLibraryItem[];
   loading: boolean;
   isError: boolean;
@@ -165,7 +166,7 @@ export function useExercises(filters?: ExerciseFilters): {
   // when the caller changes category/search.
   const key = JSON.stringify(filters ?? {});
   const { data, loading, isError, refetch } = useApi<ExerciseLibraryItem[]>(
-    () => api.gym.getExercises(filters),
+    () => (filters === null ? Promise.resolve([]) : api.gym.getExercises(filters)),
     [],
     [key],
     isExercises,

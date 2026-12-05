@@ -157,7 +157,7 @@ export default function ExerciseProgressScreen(): JSX.Element {
   const { t } = useTranslation();
   const title = name || t('gymExerciseProgress.exerciseFallback');
   const { progress, loading, isError, refetch } = useExerciseProgress(name);
-  const { exercises, loading: libraryLoading } = useExercises({ q: name });
+  const { exercises, loading: libraryLoading } = useExercises(name ? { q: name } : null);
   const exercise = exercises.find((ex) => ex.name.toLowerCase() === name.toLowerCase());
 
   const history = (() => {
