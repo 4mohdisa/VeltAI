@@ -179,7 +179,8 @@ describe('claim 3 · third-party-AI consent', () => {
 
   test('photo capture asks for consent before any frame is taken or uploaded', () => {
     const src = read('app/food/photo-capture.tsx');
-    ordered(src, 'if (!(await hasAiConsent())) {', "navigate('/ai-consent');", 'photo-capture');
+    ordered(src, 'const isGiven = await hasAiConsent();', 'if (!isGiven) {', 'photo-capture');
+    ordered(src, 'if (!isGiven) {', "navigate('/ai-consent');", 'photo-capture');
     ordered(src, "navigate('/ai-consent');", 'takePictureAsync', 'photo-capture');
     // Nothing is enqueued for upload ahead of the guard either.
     ordered(src, "navigate('/ai-consent');", 'setShots(', 'photo-capture');
@@ -187,7 +188,8 @@ describe('claim 3 · third-party-AI consent', () => {
 
   test('label scan asks for consent before capture', () => {
     const src = read('app/food/label-scan.tsx');
-    ordered(src, 'if (!(await hasAiConsent())) {', "navigate('/ai-consent');", 'label-scan');
+    ordered(src, 'const isGiven = await hasAiConsent();', 'if (!isGiven) {', 'label-scan');
+    ordered(src, 'if (!isGiven) {', "navigate('/ai-consent');", 'label-scan');
     ordered(src, "navigate('/ai-consent');", 'takePictureAsync', 'label-scan');
     ordered(src, "navigate('/ai-consent');", 'api.scan.label(', 'label-scan');
   });

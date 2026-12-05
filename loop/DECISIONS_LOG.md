@@ -18183,3 +18183,6 @@
 - 2026-12-06 03:11 Round 1554 is the checkpoint the loop note asks for: type check and full app Jest only, no file changes, because the last checkpoint (1550) is stale and the useMounted change from 1553 has untested importers.
 - 2026-12-06 03:11 Failures are reported this round and fixed next round, so the checkpoint itself stays a pure read.
 - 2026-12-06 03:11 Clean streak stays at 0 until this checkpoint is green; 1553 was a fix round, so it does not count as clean.
+- 2026-12-06 03:12 1555: chose the stale test fix first; it is the one flagged failure and this is its single allowed follow-up.
+- 2026-12-06 03:12 1555: will edit claim 3 of phase14Regression.test.ts to the new consent text (test only, app unchanged). Reason: the test pins old wording; the order check is kept.
+- 2026-12-06 03:12 1554 checkpoint result stays red until 1555 is green; clean streak stays 0.
