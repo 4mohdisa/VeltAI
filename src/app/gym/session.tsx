@@ -87,10 +87,11 @@ const VALUE_FONT_SIZE = 16;
 const VALUE_LINE_HEIGHT = 20;
 
 /** The numbers this screen types into, with the design's pad captions, keyboards
- *  and in-box unit suffixes. The design caps every one of them at five digits. */
+ *  and in-box unit suffixes. The design caps every one of them at five digits. A set's
+ *  weight has no fixed suffix: it names the unit the set is saved in. */
 type PadField = 'weight' | 'reps' | 'duration' | 'distance';
-const PADS: Record<PadField, { labelKey: string; mode: NumberEntryMode; unitKey: string }> = {
-  weight: { labelKey: 'gymSession.padWeight', mode: 'decimal', unitKey: 'gymSession.unitKg' },
+const PADS: Record<PadField, { labelKey: string; mode: NumberEntryMode; unitKey?: string }> = {
+  weight: { labelKey: 'gymSession.padWeightUnit', mode: 'decimal' },
   reps: { labelKey: 'gymSession.padReps', mode: 'numeric', unitKey: 'gymSession.unitReps' },
   duration: { labelKey: 'gymSession.padMinutes', mode: 'numeric', unitKey: 'gymSession.unitMin' },
   // The design logs cardio as speed segments and has no distance pad; this app
@@ -369,6 +370,14 @@ function GymSession({ session }: { session: number }): JSX.Element {
     else updateCardio(row, pad.field, text);
   };
 
+  // A field's unit: a set's weight is in the unit inputFor saves it in.
+  const unitFor = (target: PadTarget): string => {
+    const { unitKey } = PADS[target.field];
+    if (unitKey) return t(unitKey);
+    const row = rows.find((r) => r.key === target.rowKey);
+    return unitOf(row ? seedOf(row) : {}, weightUnit);
+  };
+
   // The design's value box: the number and its unit on a tile that lights up
   // while its pad is open. Tapping it again closes the pad.
   const valueBox = (target: PadTarget, value: string, accessibilityLabel: string) => (
@@ -398,7 +407,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
         {value || '—'}
       </Text>
       <Text variant="caption" color={color.tertiaryLabel}>
-        {t(PADS[target.field].unitKey)}
+        {unitFor(target)}
       </Text>
     </Pressable>
   );
@@ -768,7 +777,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
       {pad ? (
         <NumberEntryBar
-          label={t(PADS[pad.field].labelKey)}
+          label={t(PADS[pad.field].labelKey, { unit: unitFor(pad) })}
           value={entry}
           mode={PADS[pad.field].mode}
           maxLength={PAD_MAX_LENGTH}

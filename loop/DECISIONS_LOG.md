@@ -17721,3 +17721,7 @@
 - 2026-12-06 00:35 1438: the fix may only be a client side in-flight guard and rollback. No Idempotency-Key, no backend change, since the brief and Isa's rule forbid both without approval.
 - 2026-12-06 00:35 Jev run 57 percent, ask 40 percent: run chosen, because the task is a single bounded function with a test. Jev is advisory only.
 - 2026-12-06 00:35 Clean round counter stays 0 of 10 until this round is judged.
+- 2026-12-06 00:37 1439: addExerciseToTemplate closed as not reproduced (no app caller, report 1438). Its wrapper and apiSurface case are kept; delete-or-keep parked for a later cleanup round.
+- 2026-12-06 00:37 1439: chose the session weight pad read (candidate 1). The useCreateOnce gap waits on Isa's Idempotency-Key answer, so it is not a bug hunt round yet.
+- 2026-12-06 00:37 1439: the earlier 'addExerciseToTemplate can add an exercise twice' item is removed from the open list, as the report asks.
+- 2026-12-06 00:37 1439: Jev said ask 61%, run 27%. Ask is not allowed under Isa's no-questions rule. Run kept because the task is a read-only check with a clear exit.

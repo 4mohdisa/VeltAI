@@ -214,6 +214,8 @@ const ENGLISH_ONLY = new Set([
   'settings.privacyDetails.aiTurnOffNotSaved',
   // The display name save error (src/app/profile/account.tsx).
   'settings.accountDetails.nameNotSaved',
+  // The Gym session weight pad caption in the set's unit (src/app/gym/session.tsx).
+  'gymSession.padWeightUnit',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();

@@ -573,6 +573,7 @@
     "save": "Save",
     "keepEditing": "Keep editing",
     "padWeight": "Weight · kg",
+    "padWeightUnit": "Weight · {{unit}}",
     "padReps": "Reps",
     "padMinutes": "Minutes",
     "padDistance": "Distance · km",
