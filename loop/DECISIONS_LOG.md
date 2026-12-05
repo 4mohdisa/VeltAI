@@ -17713,3 +17713,11 @@
 - 2026-12-06 00:33 Chose the freeze lastGymDate bug over the refactors: it is a correctness issue in a bug hunt round, and the refactors are queued for after checkpoint.
 - 2026-12-06 00:33 Jev ranked ask 39%, run 51%. Run chosen. No question to Isa, because the loop never asks.
 - 2026-12-06 00:33 The bug hunt is still Row 31 round 1 of 10. Its count stays at 1 until this report is read.
+- 2026-12-06 00:35 1437: chose the addExerciseToTemplate duplicate bug hunt. It is a real Row 31 bug candidate and a bug hunt round counts toward the clean streak.
+- 2026-12-06 00:35 1437: Jev said run 50%, ask 47%. Ask is not allowed, so run was chosen.
+- 2026-12-06 00:35 1437: useCreateOnce rename bug left for the next round to keep this round to one step.
+- 2026-12-06 00:35 1437: checkpoint stays at 1445 as scheduled; this round does not run the full gates.
+- 2026-12-06 00:35 1438: prompt rewritten to 5 numbered steps (the loop rejected 6). Same task as round 1437 to keep the bug hunt rotation.
+- 2026-12-06 00:35 1438: the fix may only be a client side in-flight guard and rollback. No Idempotency-Key, no backend change, since the brief and Isa's rule forbid both without approval.
+- 2026-12-06 00:35 Jev run 57 percent, ask 40 percent: run chosen, because the task is a single bounded function with a test. Jev is advisory only.
+- 2026-12-06 00:35 Clean round counter stays 0 of 10 until this round is judged.
