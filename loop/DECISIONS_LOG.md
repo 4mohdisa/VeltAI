@@ -18342,3 +18342,13 @@
 - 2026-12-06 04:12 Kept each prompt to 5 numbered steps, which satisfies both the 8 step brief limit and the 5 step loop rule.
 - 2026-12-06 04:12 Did not read .git for the branch check; the notes say never read .git, and the loop runs on loop/phase4 already.
 - 2026-12-06 04:12 Recount of the clean streak: 1581 to 1584 all found no new bug, so the streak is 4, not 3. The earlier count missed 1581.
+- 2026-12-06 04:14 Chose the review round 1586 as the rotation says. Jev preferred a checkpoint; kept the review because the streak needs a bug-hunt round and the checkpoint is due at 1588.
+- 2026-12-06 04:14 Counted 1585 as clean: green checkpoint, no bug, no file change. Clean streak is now 5 of 10.
+- 2026-12-06 04:14 Left the three owner decisions (serving drift, server 1200 floor, saved food 4xx) on Blocked on Isa; they need Isa, not a round.
+- 2026-12-06 04:14 Prompt kept to 5 numbered steps (loop limit) and asks for a failing test before any fix, per the decisions list.
+- 2026-12-06 04:14 Full suites deferred to the 1588 checkpoint; this round runs only touched tests.
+- 2026-12-06 04:14 Kept action run, not ask: the brief forbids ask and Isa chose park-and-carry-on. Jev's 68% ask score was noted and not followed for that reason.
+- 2026-12-06 04:14 Rewrote the rejected prompt: it now names loop/phase4 only, bans branch switches, pushes, merges and all git commands, and bans reading .git.
+- 2026-12-06 04:14 Handover said to read .git/HEAD to confirm the branch, but the notes say never read .git. Followed the stricter rule; the loop script owns branch checks.
+- 2026-12-06 04:14 Round 1586 is a review round. A file change needs a failing test first and a mutation check. No change is allowed without a found bug.
+- 2026-12-06 04:14 Kept the 1588 checkpoint plan. Full suites stay off this round.

@@ -40,6 +40,7 @@ import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitl
 import { loadQueue, pendingCount, queueAccount, subscribe } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
+import { basisOf } from '@/lib/food/detailSubject';
 import {
   foodCatalog,
   mockPlan,
@@ -254,17 +255,17 @@ export function useFoodSearch(query: string): FoodSearchState {
     for (const m of [...meals].reverse()) {
       for (const it of [...m.items].reverse()) {
         const key = it.name.toLowerCase();
-        if (seen.has(key)) continue;
+        // A row with no weight (a kcal-only quick add) has no per 100 g figures to offer.
+        const basis = basisOf(it);
+        if (!basis || seen.has(key)) continue;
         seen.add(key);
-        const per100 = it.quantityG > 0 ? Math.round((it.calories / it.quantityG) * 100) : it.calories;
-        const scale = it.quantityG > 0 ? 100 / it.quantityG : 1;
         out.push({
           name: it.name,
-          kcalPer100: per100,
-          protein: it.protein * scale,
-          carbs: it.carbs * scale,
-          fat: it.fat * scale,
-          fibre: it.fibre == null ? undefined : it.fibre * scale,
+          kcalPer100: Math.round(basis.calories),
+          protein: basis.protein,
+          carbs: basis.carbs,
+          fat: basis.fat,
+          fibre: basis.fibre,
         });
         if (out.length === 5) return out;
       }

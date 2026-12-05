@@ -69,7 +69,7 @@ export const productBasis = (p: BarcodeProduct): FoodPer100 =>
  *  only honest basis it has: no catalog lookup. Fibre is included only when the
  *  row has one. Null for a row with no weight, e.g. a kcal-only quick add. */
 export function basisOf(
-  item: DetailItem,
+  item: Partial<DetailItem> & Pick<DetailItem, 'quantityG' | 'calories' | 'protein' | 'carbs' | 'fat'>,
 ): { calories: number; protein: number; carbs: number; fat: number; fibre?: number } | null {
   if (!(item.quantityG > 0)) return null;
   const k = 100 / item.quantityG;
