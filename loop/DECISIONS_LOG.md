@@ -18160,3 +18160,8 @@
 - 2026-12-06 03:01 Morning brief card is next, as the 1547 report recommended, then scan calibration.
 - 2026-12-06 03:01 The aiQuery test set (aiQuery, aiQueryAccountSwitch, aiQueryCopy, aiQueryEmpty, aiQueryEmptyAnswer) waits for the next full checkpoint, not this round.
 - 2026-12-06 03:01 Jev said run; no concrete reason to deviate. Kept the next single small task.
+- 2026-12-06 03:02 Chose scan calibration leave check because it is the next item on the soak list; 1547 and 1548 were clean, so this continues the clean streak.
+- 2026-12-06 03:02 Folded the missing 1542 PHASE4_ROWS.md line into this prompt (cheap, avoids a separate round).
+- 2026-12-06 03:02 Left the AI query test group for the next full checkpoint round, as already recorded in the notes; the loop script decides the checkpoint timing.
+- 2026-12-06 03:02 MorningBriefCard hard-coded English strings are not a bug under the English-only override (the app is forced to English), so no change; noted only.
+- 2026-12-06 03:02 Jev suggested running the next action at 92% confidence; agreed, a single screen check is a small task and fits the time box.
