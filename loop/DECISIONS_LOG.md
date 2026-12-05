@@ -18247,3 +18247,10 @@
 - 2026-12-06 03:37 Used a failing test first and a mutation check, per the Row 31 rule for every bug fix.
 - 2026-12-06 03:37 Asked Claude Code to add the missing 1553 to 1568 soak lines to PHASE4_ROWS.md, since the notes say these rounds were never recorded.
 - 2026-12-06 03:37 Left the server goals floor (goals.go:405, 1200 when sex is unknown) as an open Isa decision, not changed.
+- 2026-12-06 03:38 Chose the checkpoint: the 1570 fix changed the onboarding store, and the notes require a full checkpoint after that kind of change.
+- 2026-12-06 03:38 Stored calorie target is raised, never lowered, when sex changes (pinned in onboarding.submit.test.ts). Kept, since a lowered target could break a user's plan.
+- 2026-12-06 03:38 Server PUT /api/goals floor (1,200 when sex unknown) left open for Isa. The app stays at 1,500; no change this round.
+- 2026-12-06 03:38 Clean streak restarts from this checkpoint; a green checkpoint with no new bug counts as 1.
+- 2026-12-06 03:39 Chose the checkpoint: the onboarding store changed in round 1570, and checkpoints must run after store changes before the clean streak counts again.
+- 2026-12-06 03:39 Rewrote the rejected prompt to name the loop/phase4 branch, forbid git commands and pushes, and keep the checkpoint to no file changes unless a gate is red.
+- 2026-12-06 03:39 Server goals floor (1200 when sex unknown) stays unchanged until Isa decides, as recorded in the NEXT list.
