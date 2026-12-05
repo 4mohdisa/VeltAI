@@ -165,7 +165,12 @@ export const useOnboardingStore = create<OnboardingState>()(
       setTrainingDays: (training_days) => set({ training_days }),
       setCuisines: (cuisines) => set({ cuisines }),
       setDietaryReqs: (dietary_requirements) => set({ dietary_requirements }),
-      setMeasurements: (m) => set((s) => ({ ...s, ...m })),
+      setMeasurements: (m) =>
+        set((s) => ({
+          ...s,
+          ...m,
+          ...(m.sex && s.calorie_target != null ? { calorie_target: withCalorieFloor(m.sex, s.calorie_target) } : {}),
+        })),
       setCalorieTarget: (calorie_target) => set({ calorie_target }),
       setBodyType: (body_type) => set({ body_type }),
       markCompleted: () => set({ completed: true }),

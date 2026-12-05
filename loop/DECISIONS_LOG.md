@@ -18239,3 +18239,11 @@
 - 2026-12-06 03:35 1569: the loop rejected the previous prompt because it did not name the loop/phase4 branch. Rewritten to state the branch rule, the no-git rule and the no-file-change rule explicitly.
 - 2026-12-06 03:35 1569: this round is a checkpoint, so it changes no files and fixes nothing. The 1568 fix moves to the next round.
 - 2026-12-06 03:35 1569: clean streak reset to 0 because round 1568 found a bug (onboarding calorie target under the floor), which is not fixed yet.
+- 2026-12-06 03:37 1570: chose the open 1568 bug fix (failing test first, reuse withCalorieFloor) because it is the only known open bug and the soak rule requires fixing found bugs before counting clean rounds.
+- 2026-12-06 03:37 1570: the prompt forbids git, es and fr edits and snapshot updates, matching the standing rules after the 1569 rejection.
+- 2026-12-06 03:37 1570: NEXT (Isa) item 6 (es and fr strings) removed because Isa set English only and these strings are not translated.
+- 2026-12-06 03:37 Chose the 1568 fix: it is the open concrete bug, and the Row 31 soak needs the clean streak to restart from a fixed state.
+- 2026-12-06 03:37 Kept the prompt to 4 numbered steps because the loop rejected a 6-step prompt; the 5-step cap applies in practice.
+- 2026-12-06 03:37 Used a failing test first and a mutation check, per the Row 31 rule for every bug fix.
+- 2026-12-06 03:37 Asked Claude Code to add the missing 1553 to 1568 soak lines to PHASE4_ROWS.md, since the notes say these rounds were never recorded.
+- 2026-12-06 03:37 Left the server goals floor (goals.go:405, 1200 when sex is unknown) as an open Isa decision, not changed.
