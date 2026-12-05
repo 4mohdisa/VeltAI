@@ -349,6 +349,18 @@ describe('Expired plan', () => {
     expect(router.push).toHaveBeenCalledWith(href);
   });
 
+  test('two taps on Resubscribe in the same frame open the paywall once', async () => {
+    const tree = await renderStatus('expired', false);
+    jest.mocked(router.push).mockClear();
+    const resubscribe = buttonWithTitle(tree, en.subscription.expired.resubscribe)!.props.onPress as () => void;
+    await act(async () => {
+      resubscribe();
+      resubscribe();
+    });
+    expect(router.push).toHaveBeenCalledTimes(1);
+    expect(router.push).toHaveBeenCalledWith(paywallHref());
+  });
+
   test('a cancelled plan past its period end shows the expired state and one action', async () => {
     const tree = await renderStatus('cancelled', false);
     expect(allText(tree)).toContain(en.subscription.expired.badge);

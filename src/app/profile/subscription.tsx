@@ -6,6 +6,7 @@
 // management, both reachable from here. An expired plan says what ended and
 // what stays; Apple's page cannot restart it, so its one Resubscribe opens the
 // app's paywall. A cancelled plan still running opens the win back screen.
+import type { Href } from 'expo-router';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -22,7 +23,7 @@ import { hasProEntitlement, isBillingEnabled, presentPaywall, restorePurchases }
 import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
 import { onePaywallAtATime } from '@/lib/billing/upgradePrompt';
 import { useServerEntitlement } from '@/lib/data';
-import { navigate, paywallHref } from '@/lib/nav';
+import { paywallHref, usePushOnce } from '@/lib/nav';
 import { isDevBuild } from '@/lib/env';
 import { queueSession } from '@/lib/offline/queue';
 import { ownerGuard } from '@/lib/ownerGuard';
@@ -54,6 +55,7 @@ export default function SubscriptionScreen() {
   const billing = isBillingEnabled();
 
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const [restoring, setRestoring] = useState(false);
   const [managing, setManaging] = useState(false);
   // The busy state only updates on the next render, so a second tap in the same frame
@@ -143,7 +145,7 @@ export default function SubscriptionScreen() {
           {expired || cancelled ? (
             <Button
               title={t('subscription.expired.resubscribe')}
-              onPress={() => navigate(expired ? paywallHref() : '/profile/winback')}
+              onPress={() => pushOnce((expired ? paywallHref() : '/profile/winback') as Href)}
             />
           ) : null}
           {expired || checking ? null : effectiveEntitled ? (

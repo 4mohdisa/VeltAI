@@ -18032,3 +18032,6 @@
 - 2026-12-06 02:14 Chose winback.tsx as the next soak target (the report's NEXT), because it is a screen with entitlement logic not yet read this soak.
 - 2026-12-06 02:14 Parked the two cosmetic freeze items (no caption when Done is off for a non-yesterday workout; no double-tap guard on the empty state Log button).
 - 2026-12-06 02:14 Row 23 stays blocked on Maestro and E2E_EMAIL, so the soak continues and the loop does not stop.
+- 2026-12-06 02:16 1509: Subscription Resubscribe gets the same usePushOnce guard as winback (same bug class found by the same method; a new bug gets a failing test first).
+- 2026-12-06 02:16 Win back Not now router.back left as parked: harmless while only Subscription opens the screen.
+- 2026-12-06 02:16 Row 31 clean streak stays at 0; the round after a bug fix does not count as clean.
