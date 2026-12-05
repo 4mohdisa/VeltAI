@@ -97,3 +97,11 @@ expo-doctor at the row 32 closing check (round 929, expo-doctor@1.21.9): 19 of 2
    - DOCUMENTED, not fixed (927): the 404 comes from the request URL, not the app; package.json `"main": "expo-router/entry"` and no `index` file exists. Correct URL: `http://localhost:<port>/node_modules/expo-router/entry.bundle?platform=ios&dev=true` (HTTP 200 in step 1).
 
 Group 3 summary (round 927): 7 FIXED (items 17 to 23), 0 PARKED, 1 DOCUMENTED (item 24, a request URL issue with no app change needed).
+
+## Round 1453: launch crash
+
+25. Simulator launch (iPhone 17 Pro, iOS 26.5), red screen: `Uncaught Error: Tried to register two views with the same name RNSScreen`, from `src/components/navigation/BottomSheet.tsx:22` (its `react-native-screens` import) via `NotificationPriming.tsx` and the root `_layout.tsx`.
+   - Cause: two copies of react-native-screens in the bundle, 4.26.2 at the top level and 4.30.1 nested at `node_modules/expo-router/node_modules/react-native-screens` (left in package-lock.json after expo-router moved to 56.2.22 in round 925). The native build was also stale (RNScreens 4.25.2).
+   - FIXED (1453, local dependency dedupe decided by Isa): the nested entry was removed from package-lock.json and from node_modules, leaving one copy, 4.26.2. That is the only version both the SDK (`bundledNativeModules.json`: `~4.26.0`) and expo-router (`^4.26.0`) accept, so package.json stays `~4.26.0`. `npm ls react-native-screens` shows `4.26.2 deduped` under expo-router. No package was added. `pod update --no-repo-update` in ios/ (git ignored) brought the native pods up to node_modules (RNScreens 4.26.2, ExpoModulesCore 56.0.27); the Debug build succeeded and the app launches to Sign in, with no `two views with the same name` error in the Metro output or the simulator log.
+   - OPEN: `npm install --dry-run` lists 43 optional packages for other platforms (lightningcss, @unrs/resolver-binding, @sentry/cli for Linux, Windows, Android and wasm) missing from package-lock.json. This predates round 1453; a plain `npm install` would add them to the lock file. `npm dedupe` was not run, since it would add 52 packages and change jest internals.
+   - OPEN: Metro warns `Require cycle: src/lib/data/hooks.ts -> src/lib/data/mutations.ts -> src/lib/data/hooks.ts`.

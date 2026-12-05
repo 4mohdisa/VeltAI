@@ -17779,3 +17779,12 @@
 - 2026-12-06 00:54 Kept the ESLint and Go -race checkpoint for round 1455 as queued, so it does not run in two rounds in a row.
 - 2026-12-06 00:54 Rewrote the prompt to 4 steps (the loop allows 5) and added the loop/phase4 branch rule, to fix the rejected prompt.
 - 2026-12-06 00:54 Agreed with Jev (run 59%) and kept the queue order; no concrete reason to override.
+- 2026-12-06 00:56 1453: the launch crash blocks Row 32 and every Row 33 capture, so the dependency dedupe comes first. It is local, stays on the same Expo SDK and adds no packages, so it is allowed.
+- 2026-12-06 00:56 1453: Jev said stop (28%). Not followed: stopping would leave Rows 32 and 33 blocked, and the change is local and reversible.
+- 2026-12-06 00:56 1453: group 1 and group 2 captures move to rounds 1454 and 1455. The 1455 checkpoint moves to 1456.
+- 2026-12-06 00:56 1453: the Row 33 time box still ends at 1457. Groups not captured by then are parked, not dropped silently.
+- 2026-12-06 00:56 Kept the prompt at 5 numbered steps. The loop rejected the previous prompt for having 6 steps, and the brief's cap of 8 does not match the loop's cap, so 5 is safe for both.
+- 2026-12-06 00:56 Chose the Row 32 dedupe over Row 33 captures: nothing can be captured until the app launches, and Isa approved the dedupe at 1453.
+- 2026-12-06 00:56 Used the notes queue (1453 to 1456) over the handover summary, which is from rounds 1416 to 1433 and is stale.
+- 2026-12-06 00:56 Jev said ask 69% and stop 12%. Not followed: the loop never asks, and stopping blocks Rows 32 and 33. Risk of the dedupe is limited to local dependencies, and the step says to report instead of adding packages.
+- 2026-12-06 00:56 Launch screenshot goes to /tmp, not the repo, per the screenshot rule.
