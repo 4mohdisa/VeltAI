@@ -18453,3 +18453,7 @@
 - 2026-12-06 04:56 Setting the store guard is deferred: the WeekStrip fix already stops the only path to a future day, so the store guard is defence in depth for a later round.
 - 2026-12-06 04:56 Round 1604 found a bug, so the clean streak resets to 0 of 10.
 - 2026-12-06 04:56 Jev signals were advisory only; the choice rests on the concrete calendar.tsx bug the report named, which the signals do not reflect.
+- 2026-12-06 04:58 Chose the setSelectedDate guard: the last report named it as the only route to a future month, and it is a small, testable change that closes a soak-relevant path.
+- 2026-12-06 04:58 Kept Row 31 at 0 of 10 clean rounds: round 1605 was a bug fix, so the clean count restarts from the next round.
+- 2026-12-06 04:58 Set the prompt step limit to the brief's current rule (8 steps) and dropped the older 5-step line from the notes.
+- 2026-12-06 04:58 Recorded the Isa-only items unchanged; none is approved by this round.

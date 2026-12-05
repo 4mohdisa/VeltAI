@@ -110,6 +110,10 @@ export type ScannedItemPatch = Partial<
 let counter = 0;
 const nextId = (prefix: string) => `${prefix}_${Date.now().toString(36)}_${(counter++).toString(36)}`;
 
+/** A YYYY-MM-DD day after the device's today. Such days sort as text, so the strings compare
+ *  as dates; a string that is not a day is left to the caller, as before. */
+const isFutureDay = (date: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(date) && date > isoDate();
+
 const seedSaved = (): SavedFood[] => (isDevBuild() ? mockSavedFoods.map((f) => ({ ...f })) : []);
 
 function seedMeals(): StoredMeal[] {
@@ -196,7 +200,7 @@ type FoodState = {
 
   // --- day selection ---
   /** Show a different day. Cached days appear instantly; an unfetched day is
-   *  empty until its hydration lands. */
+   *  empty until its hydration lands. A day after today is refused. */
   setSelectedDate: (date: string) => void;
   /** Midnight or a time zone change moved "today": a UI that was showing today
    *  moves with it. A day the user chose stays. */
@@ -290,7 +294,7 @@ export const useFoodStore = create<FoodState>((set) => {
     },
 
     setSelectedDate: (date) =>
-      set((s) => ({ selectedDate: date, selectedOn: isoDate(), meals: s.byDate[date] ?? [] })),
+      set((s) => (isFutureDay(date) ? s : { selectedDate: date, selectedOn: isoDate(), meals: s.byDate[date] ?? [] })),
 
     followToday: () =>
       set((s) => {
