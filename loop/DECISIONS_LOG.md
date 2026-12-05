@@ -18211,3 +18211,6 @@
 - 2026-12-06 03:24 Chose the custom food queueSession bug hunt over a checkpoint: the streak needs clean bug hunt rounds, and the parked item is a concrete, rule-backed check.
 - 2026-12-06 03:24 Added the missing 1559 and 1560 lines to PHASE4_ROWS.md as step 5 of this round, so the notes stay accurate. This is a documentation change, not a behaviour change.
 - 2026-12-06 03:24 Kept the stop rule: Row 23 (Maestro) and Row 31 (soak) must both be done before stopping. Row 23 stays PARTIAL until Isa installs Maestro and sets E2E_EMAIL.
+- 2026-12-06 03:26 1562 found a real bug (saveFood dropped a food on a 401) so the Row 31 clean streak resets to 0, even though the parked item itself was not a bug.
+- 2026-12-06 03:26 Chose the full checkpoint: 1562 changed a shared data function, and the handover rule says a checkpoint must follow a shared change.
+- 2026-12-06 03:26 Checkpoint rounds change no files, so the fix stays as the 1562 commit with its failing test first.
