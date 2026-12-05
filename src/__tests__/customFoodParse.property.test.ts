@@ -53,3 +53,17 @@ describe.each([1422, 2422])('seed %i', (seed) => {
     }
   });
 });
+
+// Round 1425: protein, carbs and fat read unreadable text as 0 g and saved it, where label
+// scan refuses the same text as not a number. Calories never save it: the form shows the
+// calorie error and keeps Save off (customFood.comma.render.test.tsx).
+describe.each(['protein', 'carbs', 'fat'] as const)('%s', (field) => {
+  test.each(['1e3', '0x1f', 'Infinity', '+5', '1 000', ' abc '])('"%s" is refused as not a number, as label scan refuses it', (text) => {
+    expect(entryLimitMessage(customFoodValues({ ...BLANK, [field]: text }))).toBe('labelScan.amountNotNumber');
+  });
+
+  test('blank is 0 g, and spaces around a valid number are trimmed', () => {
+    expect(customFoodValues({ ...BLANK, [field]: '  ' })[field]).toBe(0);
+    expect(customFoodValues({ ...BLANK, [field]: ' 12,5 ' })[field]).toBe(12.5);
+  });
+});

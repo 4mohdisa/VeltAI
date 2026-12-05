@@ -17657,3 +17657,8 @@
 - 2026-12-06 00:12 1424: the previous prompt was rejected for having 8 numbered steps (loop max 5). Rewrote it with 5 numbered steps; the brief's 8-step limit is superseded by the loop's rejection, so 5 is used.
 - 2026-12-06 00:12 1424: label scan amount property round chosen; Jev and the loop queue agree.
 - 2026-12-06 00:12 1424: the rejected prompt's content is kept, only the step count changed. No es or fr text touched.
+- 2026-12-06 00:15 Chose the diff review over a full checkpoint: the queue has the checkpoint at 1430, and a focused review of the four changed files is cheaper and catches the shared parser risk first.
+- 2026-12-06 00:15 Jev ranked ask first, which is not allowed. Run was second and matched the queue, so I kept it.
+- 2026-12-06 00:15 Row 31 clean count stays at 0. Round 1424 found a bug and reset it. Round 1425 counts as clean only if it finds no bug.
+- 2026-12-06 00:15 Label scan now refuses negative and unreadable figures instead of saving 0. This reverses behaviour an earlier test pinned. Isa must confirm it (Blocked on Isa).
+- 2026-12-06 00:15 customFoodValues.ts keeps its name this round. The rename is parked so the diff review stays small.

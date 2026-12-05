@@ -17,15 +17,16 @@ export function typedNumber(s: string): number | null {
  *  limit to refuse rather than save as 0. */
 export const typedFigure = (s: string): number => typedNumber(s) ?? (s.trim() === '' ? 0 : Number.NaN);
 
-/** The figures of a custom food. A blank or unreadable macro is 0 g; a blank or
- *  unreadable fibre is "not known", which is not 0 g, so it is left out. */
+/** The figures of a custom food, read as label scan reads them: a blank macro is 0 g and
+ *  an unreadable one NaN, for the entry limit to refuse; a blank or unreadable fibre is
+ *  "not known", which is not 0 g, so it is left out. */
 export function customFoodValues(f: CustomFoodFields): CustomFoodValues {
   const fibre = typedNumber(f.fibre);
   return {
-    calories: typedNumber(f.calories) ?? 0,
-    protein: typedNumber(f.protein) ?? 0,
-    carbs: typedNumber(f.carbs) ?? 0,
-    fat: typedNumber(f.fat) ?? 0,
+    calories: typedFigure(f.calories),
+    protein: typedFigure(f.protein),
+    carbs: typedFigure(f.carbs),
+    fat: typedFigure(f.fat),
     ...(fibre != null ? { fibre } : {}),
   };
 }
