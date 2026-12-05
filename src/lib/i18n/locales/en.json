@@ -680,6 +680,7 @@
       "confirm_one": "Use your {{count}} freeze for today?",
       "confirm_other": "Use 1 of your {{count}} freezes for today?",
       "noneLeft": "No freezes left to use today.",
+      "notYesterday": "A freeze only covers today when your last workout was yesterday.",
       "explainer": "A freeze protects your {{days}}-day streak on a planned rest day — it just keeps the streak alive."
     },
     "applyStreakFreeze": "Apply a streak freeze",

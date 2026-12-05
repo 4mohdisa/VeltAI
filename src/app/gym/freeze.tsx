@@ -3,8 +3,8 @@
 // tick-right applies. Freezes protect a day from breaking the streak. A failed
 // read with nothing stored shows the LoadFailedNotice with Retry; with no streak
 // to protect yet, an empty state points to logging a session instead. At 0
-// freezes Done is off, and a caption says why. Done is also off unless the last
-// workout was yesterday: the server refuses a day already trained or a broken streak.
+// freezes Done is off, and so it is unless the last workout was yesterday: the server
+// refuses a day already trained or a broken streak. A caption says which.
 import { useState } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
@@ -35,6 +35,13 @@ export default function FreezeScreen() {
   } = useGym();
   const today = useLocalDay();
   const hasStreak = streak.longest > 0 || streak.totalGymDays > 0;
+  // Why Done is off, if it is: no freeze left, or the last workout was not yesterday.
+  const reason =
+    streak.freezesAvailable === 0
+      ? t('gymStreak.noFreezes')
+      : streak.lastGymDate !== addDays(today, -1)
+        ? t('gym.freeze.notYesterday')
+        : null;
   // The server freezes TODAY and nothing else: POST /api/gym/streak/freeze takes
   // no date, and sets last_freeze_date = today (backend/internal/gym/gym.go).
   // This sheet used to default to tomorrow, and to pass through an `offset` from
@@ -61,7 +68,7 @@ export default function FreezeScreen() {
       title={t('gym.freeze.title')}
       onClose={close}
       onDone={() => void freeze()}
-      doneDisabled={!hasStreak || streak.freezesAvailable === 0 || streak.lastGymDate !== addDays(today, -1)}
+      doneDisabled={!hasStreak || reason !== null}
     >
       {isLoading && !hasStreak ? null : error && !hasStreak ? (
         <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
@@ -85,9 +92,9 @@ export default function FreezeScreen() {
             <Text variant="callout" color={color.gray500} style={{ textAlign: 'center' }}>
               {t('gym.freeze.explainer', { days: streak.current })}
             </Text>
-            {streak.freezesAvailable === 0 ? (
+            {reason ? (
               <Text variant="caption" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
-                {t('gymStreak.noFreezes')}
+                {reason}
               </Text>
             ) : null}
           </View>

@@ -18097,3 +18097,9 @@
 - 2026-12-06 02:37 Chose the TodayCard test: smallest soak round, a known test gap, and it matches Jev's low confidence advice to prefer small soak rounds.
 - 2026-12-06 02:37 Win back back button keeps its home fallback; Not now uses Subscription. Left as a choice for Isa, not changed, since it is a one-line change he can decide on.
 - 2026-12-06 02:37 Round 1529 Win back fix counts as a fix (failing test first), so the clean streak stays at 0.
+- 2026-12-06 02:39 Chose the freeze sheet reason (candidate 1) because it is a visible dead end and the last report named it as NEXT; the other two are low risk and can wait.
+- 2026-12-06 02:39 Kept English only: the new reason string goes in en only, per Isa's override 1.
+- 2026-12-06 02:39 Jev ranked the run action at 76%; I agree, since the task is small and has a clear test.
+- 2026-12-06 02:39 Prompt kept to 5 numbered steps because the loop script rejects more than 5; the brief allows 8, so the script limit wins for now (Isa to confirm).
+- 2026-12-06 02:39 Chose the freeze reason (in progress from 1531) to finish the open item before a new bug is opened.
+- 2026-12-06 02:39 Jev ranked run at 55%; accepted, since the task is small and a failing test comes first.

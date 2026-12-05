@@ -216,6 +216,8 @@ const ENGLISH_ONLY = new Set([
   'settings.accountDetails.nameNotSaved',
   // The Gym session weight pad caption in the set's unit (src/app/gym/session.tsx).
   'gymSession.padWeightUnit',
+  // Why the freeze sheet's Done is off when the last workout was not yesterday (src/app/gym/freeze.tsx).
+  'gym.freeze.notYesterday',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();
