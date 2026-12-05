@@ -17893,3 +17893,15 @@
 - 2026-12-06 01:38 1476 result recorded: detail.tsx read found no new bug and no source change; 0 g save stays on Isa's list.
 - 2026-12-06 01:38 The as logged chip rounding (37.5 g shows 38 g) is a design choice for Isa, so it is pinned in a test, not changed.
 - 2026-12-06 01:38 Row 33 is recorded as BUILT partial (groups 3 to 13 parked), per the time box; the handover's DIFFERENT note is stale.
+- 2026-12-06 01:40 Chose the checkpoint task because the handover says this round is a checkpoint with one task only.
+- 2026-12-06 01:40 Did not follow Jev's 30% ask score: the ask action is not allowed.
+- 2026-12-06 01:40 Corrected the status count to 31 BUILT (notes said 32). Rows 23 and 31 are PARTIAL, so 33 minus 2 is 31.
+- 2026-12-06 01:40 Kept the presetsFor Infinity fix in the queue, not this round: this round changes no files.
+- 2026-12-06 01:40 Compressed the notes to fit the 600-word limit. No open item was dropped; repeats were merged.
+- 2026-12-06 01:41 Rewrote the rejected prompt to 5 numbered steps (loop limit) and kept the custom-food.tsx code read as the next bug hunt, as the handover recommends.
+- 2026-12-06 01:41 Did not pick the presetsFor Infinity fix: the value is unreachable with the 20,000 g entry cap, so the code read comes first and the fix stays in the queue.
+- 2026-12-06 01:41 Kept the design choices (whole-gram chips, refusing negative and blank figures) out of scope and pinned in the notes, not changed without Isa's answer.
+- 2026-12-06 01:41 Jev ranked run at 55%. Chose run without a second look because the row 31 queue is a clean bug hunt with a small blast radius.
+- 2026-12-06 01:41 Rewrote the rejected prompt to state the loop/phase4 branch rule first, with no git commands and no branch changes, and kept it to 5 numbered steps.
+- 2026-12-06 01:41 Chose the custom-food.tsx code read (candidate 1) because it is the last food entry screen no bug hunt has traced, and the bug hunt needs fresh code paths.
+- 2026-12-06 01:41 Kept the presetsFor Infinity fix parked: it is unreachable under the 20,000 g cap, so it is not worth a round yet.
