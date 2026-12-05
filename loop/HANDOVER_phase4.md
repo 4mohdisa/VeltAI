@@ -1,46 +1,42 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1416 to 1433
+HANDOVER: Lume, branch loop/phase4, rounds 1434 to 1455
 
 STATUS
-No PHASE4_ROWS.md row changed status. Rows are 38 BUILT, Row 23 PARTIAL, Row 31 PARTIAL, Row 33 DIFFERENT; none EXACT. Nothing is in progress. Clean bug-hunt rounds in a row: 0 of 10, reset by the 1433 bug fix.
-Checkpoint 1426: tsc 0; Jest 582 suites, 5,014 tests, 10 snapshots; Go -race 50 ok; ESLint 0. Later rounds ran only targeted tests. The Row 31 log now covers rounds 1278 to 1403 (backfilled in round 1431).
+No PHASE4_ROWS.md status changed. Of 33 rows, 30 are BUILT; Row 23 is PARTIAL, Row 31 is PARTIAL (clean rounds 0 of 10) and Row 33 is DIFFERENT. Checkpoint 1445: tsc 0; Jest 587 suites, 5,052 tests, 10 snapshots. ESLint and Go -race were not run.
 
-BUILT (rounds 1416 to 1433)
-- 1416: a freeze records the day the server returns (gymStore.ts, mutations.ts).
-- closeOrFallback in src/lib/nav.ts takes no router parameter.
-- 1418: a NaN total gets labelScan.amountNotNumber (src/lib/food/entryLimits.ts).
-- 1421: the Food tab search "+" runs the entry-limit check.
-- 1422, 1424, 1425: one shared parser in src/lib/food/customFoodValues.ts (typedNumber, typedFigure), used by custom-food.tsx and label-scan.tsx. Negative or unreadable macros are refused; blank macros read as 0.
-- 1433: label scan refuses a blank, unreadable or zero serving size (labelScan.servingSizeNeeded) instead of logging 100 g.
-- Property tests: entryLimitProperties, customFoodParse.property, labelScanAmount.property, foodValueParse.property.
+BUILT
+- 1434: src/lib/numberEntry.ts (keptEntry, entryNumber), moved out unchanged; gymSetEntry.property.test.ts.
+- 1436: a freeze sets lastGymDate to the server's day (gymStore.ts applyFreeze; freezeLastGymDate.test.ts).
+- 1439: the gym session weight box and pad name the unit the set is saved in (session.tsx unitFor; new en-only key gymSession.padWeightUnit; sessionWeightUnit.render.test.tsx).
+- 1442: gymSessionWeightUnit.render.test.tsx (last-log units), clean.
+- 1443 and 1444: useCreateOnce matches every name a draft was sent with, so a rename after a timeout no longer saves a duplicate (newTemplate/newRecipeRetryAfterTimeout.render.test.tsx).
+- 1453: launch crash fixed. A nested react-native-screens 4.30.1 was removed from package-lock.json and node_modules, leaving 4.26.2 (the SDK pins ~4.26.0). The pods were updated (ios/ is git ignored). LAUNCH_ERRORS.md item 25.
+
+IN PROGRESS
+Row 33 screen pack. The plan is SCREEN_PACK_PLAN.md: 63 screens in 13 groups. Group 1 was captured in round 1455 into /tmp/lume_screen_pack/ (g1_1 to g1_3, INDEX.txt). Group 2 (Onboarding) is next.
 
 DECISIONS
-- New strings are English only and go on the ENGLISH_ONLY list in src/__tests__/localeParity.test.ts.
-- fast-check is not installed; use src/__tests__/helpers/seededPick.ts and add no dependency.
-- A comma is always a decimal point in food figures. Blank macros read as 0. Both conflict with properties requested in round 1429 and are parked for Isa.
-- Refactor, verification, housekeeping and checkpoint rounds do not count toward Row 31.
+- New strings are English only and go on ENGLISH_ONLY in localeParity.test.ts.
+- No fast-check; use src/__tests__/helpers/seededPick.ts.
+- Move code into a pure module only when the round allows it (1441 was refused).
+- The screen pack stays in /tmp only. Reach screens with `xcrun simctl openurl lume://<route>`.
 
 BLOCKED ON ISA
-- Confirm the refusal of negative or unreadable macros and of a bad serving size.
-- es and fr text for labelScan.amountNotNumber, amountNegative and servingSizeNeeded.
-- Blank macro values and "1,000" read as 1.
-- A server clamp for Open Food Facts and USDA search figures.
-- Earlier items: Idempotency-Key, double-tap logs on recipes and saved meals, backend deploy.
-
-SPOTTED, NOT FIXED
-- loop/NOTES_phase4.md says every row is BUILT except Row 31; the table also has Row 23 PARTIAL and Row 33 DIFFERENT.
-- Three overlapping parser property files.
-- The customFoodValues.ts name is misleading (parked).
-- round1 is copied in label scan, onboarding measurements and the Food tab.
-- addExerciseToTemplate can add an exercise twice after a failure.
-- useCreateOnce misses a rename made between a timeout and the retry.
-- After a freeze, the local lastGymDate stays yesterday.
+- A rename after a timeout: keep the first name or update it?
+- es and fr text for gymSession.padWeightUnit and the labelScan strings.
+- Refuse 0 reps? Non-ASCII digits are dropped without warning.
+- 43 optional platform packages are missing from package-lock.json.
+- Earlier items: Idempotency-Key, server search clamp, backend deploy.
 
 GOTCHAS
 - Never run git; read .git/HEAD. Node 22: ~/.nvm/versions/node/v22.23.5/bin.
-- Jest: --ci inside a perl alarm, TZ=Australia/Adelaide, never -u, never prettier --write.
-- Go: LUME_TEST_DATABASE_URL='postgres://localhost:5432/lume_test_local?sslmode=disable', -race -count=1.
-- A test that imports React Native must be named *.render.test.tsx.
-- zsh does not word-split $VARS; use bash -c for file lists.
-- Prove each fix: remove it, see the test fail, restore, compare SHA-256.
-- Leave the .bak files in /tmp alone.
-- The checkpoint is due at 1435.
+- Jest: --ci in a perl alarm, TZ=Australia/Adelaide, never -u. zsh does not split $VARS; use bash -c.
+- Simulator: iPhone 17 Pro, iOS 26.5, UDID AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Metro: `CI=1 EXPO_PUBLIC_API_URL=http://localhost:8080 npx expo start --port 8081`. There is no root .env. The backend is already running on :8080 from backend/.
+- Expo rewrites expo-env.d.ts when Metro starts (git ignored). Never use pgrep -fl on node.
+
+SPOTTED, NOT FIXED
+- A require cycle between hooks.ts and mutations.ts causes the "Open debugger to view warnings" bar in every capture.
+- Every launch shows "Your session ended" (local dev auth gets a 401).
+- gymSession.padWeight is unused. api.gym.addExerciseToTemplate has no caller.
+- The parser property files overlap. round1 is copied in three places.
+- loop/NOTES_phase4.md gives the wrong row statuses.
+- /tmp/lume_screen_pack/launch.png is not listed in INDEX.txt.
