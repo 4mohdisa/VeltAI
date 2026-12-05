@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { useNavigation } from 'expo-router';
 import { Trans, useTranslation } from 'react-i18next';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { create } from 'zustand';
 import { Icon } from '@/components/primitives/Icon';
 import { Screen } from '@/components/navigation/Screen';
 import { Button } from '@/components/forms/Button';
@@ -18,12 +19,17 @@ import { useAppState } from '@/lib/auth/appState';
 import { api } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
-import { queueAccount, subscribe } from '@/lib/offline/queue';
+import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
 
 /** The design's side padding on this screen. No token covers it. */
 const SIDE_PADDING = 24;
 
 const DELETED_DATA = ['identity', 'profile', 'gym', 'food', 'ai', 'integrations'] as const;
+
+// The session a delete was asked in, held outside the screen: a screen opened again while it
+// runs shows it and cannot send a second one, and another session can still delete its own.
+// A success keeps it, as its sign-out ends that session for good; a failure clears it.
+const useDeletingIn = create<{ session: number | null }>(() => ({ session: null }));
 
 export default function DeleteAccountScreen() {
   const { t } = useTranslation();
@@ -32,23 +38,20 @@ export default function DeleteAccountScreen() {
   const navigation = useNavigation();
   const [step, setStep] = useState(0);
   const [confirmText, setConfirmText] = useState('');
-  const [deleting, setDeleting] = useState(false);
   const leavingRef = useRef(false); // true once Cancel leaves the flow (skip the guard)
-  // `deleting` reaches the button only on the next render, so a second press in the
-  // same moment must not send a second delete. Holds the account being deleted, so
-  // another account that signs in meanwhile can still delete its own.
-  const sendingFor = useRef<string | undefined | null>(null);
 
   // The flow belongs to the account it was begun in: another one signed in starts afresh,
   // with no spinner. A sign-out does not, as the delete's own sign-out finishes the flow.
   const account = useSyncExternalStore(subscribe, queueAccount);
   const [shownFor, setShownFor] = useState(account);
+  const [shownIn, setShownIn] = useState(queueSession);
   if (account !== undefined && account !== shownFor) {
     setShownFor(account);
+    setShownIn(queueSession());
     setStep(0);
     setConfirmText('');
-    setDeleting(false);
   }
+  const deleting = useDeletingIn((s) => s.session === shownIn);
 
   // Back (header tap, swipe, hardware) steps BACK through the flow instead of
   // popping the whole screen; the `deleting` guard lets the post-delete route
@@ -69,9 +72,9 @@ export default function DeleteAccountScreen() {
     // The answer belongs to the account that asked. Its own sign-out (the deletion can end
     // the session first) still finishes the flow; another account signed in by then is left alone.
     const askedBy = queueAccount();
-    if (sendingFor.current === askedBy) return;
-    sendingFor.current = askedBy;
-    setDeleting(true);
+    const askedIn = queueSession();
+    if (useDeletingIn.getState().session === askedIn) return;
+    useDeletingIn.setState({ session: askedIn });
     const anotherSignedIn = () => queueAccount() !== undefined && queueAccount() !== askedBy;
     try {
       await api.profile.delete();
@@ -79,12 +82,10 @@ export default function DeleteAccountScreen() {
       showToast({ message: t('settings.deleteAccountDetails.deleted'), tone: 'success' });
       dispatch({ type: 'ACCOUNT_DELETED' });
     } catch {
+      if (useDeletingIn.getState().session === askedIn) useDeletingIn.setState({ session: null });
       if (anotherSignedIn()) return;
       // Never the server's text: it is written for logs, not for the user.
       showToast({ message: t('settings.deleteAccountDetails.failed'), tone: 'error' });
-      setDeleting(false);
-    } finally {
-      if (sendingFor.current === askedBy) sendingFor.current = null;
     }
   };
 

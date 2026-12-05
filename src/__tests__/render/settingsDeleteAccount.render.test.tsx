@@ -11,8 +11,9 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import DeleteAccountScreen from '@/app/profile/delete-account';
 import { APPLE_SUBSCRIPTIONS_URL, openManageSubscription } from '@/lib/billing/subscriptionLinks';
+import { closeQueueSession } from '@/lib/offline/queue';
 import { type } from '@/lib/design/tokens';
-import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpers';
 
 const mockDelete = jest.fn();
 const mockDispatch = jest.fn();
@@ -85,11 +86,14 @@ function hostTextsReading(root: ReactTestInstance, text: string): ReactTestInsta
 
 const fontWeightOf = (node: ReactTestInstance) => StyleSheet.flatten(node.props.style).fontWeight;
 
-beforeEach(() => {
+// A delete that succeeds is held for its session, which the sign-out purge (mocked here) ends;
+// each test starts in a session of its own, as the next sign-in does.
+beforeEach(async () => {
   mockDelete.mockReset();
   mockDispatch.mockReset();
   mockGoBack.mockReset();
   mockShowToast.mockReset();
+  await closeQueueSession();
 });
 
 afterEach(() => {
@@ -181,6 +185,25 @@ test('two presses in the same moment send one delete, and a failed one can be re
   await act(async () => fail(new ApiError(502, 'try again')));
   await act(async () => (buttonWithTitle(tree, 'Delete account')!.props.onPress as () => void)());
   expect(mockDelete).toHaveBeenCalledTimes(2);
+  expect(mockDispatch).toHaveBeenCalledWith({ type: 'ACCOUNT_DELETED' });
+});
+
+test('a screen opened again while a delete runs shows it, sends no second delete and signs out once', async () => {
+  let succeed!: (body: { deleted: boolean }) => void;
+  mockDelete.mockReturnValueOnce(new Promise((resolve) => (succeed = resolve))).mockResolvedValue({ deleted: true });
+  await reachFinalStep(render())();
+  expect(mockDelete).toHaveBeenCalledTimes(1);
+  unmountAll();
+
+  const again = render();
+  await reachFinalStep(again)();
+  expect(mockDelete).toHaveBeenCalledTimes(1);
+  expect(buttonWithTitle(again, 'Delete account')!.props.loading).toBe(true);
+
+  await act(async () => succeed({ deleted: true }));
+  expect(mockShowToast).toHaveBeenCalledTimes(1);
+  expect(mockShowToast).toHaveBeenCalledWith({ message: 'Your account has been deleted.', tone: 'success' });
+  expect(mockDispatch).toHaveBeenCalledTimes(1);
   expect(mockDispatch).toHaveBeenCalledWith({ type: 'ACCOUNT_DELETED' });
 });
 

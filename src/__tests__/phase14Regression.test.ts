@@ -50,7 +50,7 @@ describe('claim 1 · account deletion', () => {
     // and re-enables the button instead of purging local state.
     const catchBlock = src.slice(src.indexOf('} catch'));
     expect(catchBlock).not.toContain('ACCOUNT_DELETED');
-    expect(catchBlock).toContain('setDeleting(false)');
+    expect(catchBlock).toContain('useDeletingIn.setState({ session: null })');
   });
 
   test('ACCOUNT_DELETED purges every store and blocks cached-data hydration', () => {

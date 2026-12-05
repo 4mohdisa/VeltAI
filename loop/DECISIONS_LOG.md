@@ -18192,3 +18192,6 @@
 - 2026-12-06 03:13 Checkpoint rounds change no files, so the loop does not commit any change this round.
 - 2026-12-06 03:14 Chose the delete account screen audit over the MorningBriefCard translation that Jev and the last report ranked first. Reason: the notes already park MorningBriefCard hard-coded strings as not a bug under the English-only override (Isa's override 1 keeps es and fr untouched, so new en keys would add churn with no user-visible gain). Account deletion is the highest risk write left unaudited in the soak, so it is the better use of a soak round.
 - 2026-12-06 03:14 The clean round 1556 counts as the first clean round of the new streak (streak now 1).
+- 2026-12-06 03:16 1558: chose the delete account reopen bug over the MorningBriefCard translation, because that item is parked and the English-only override makes it churn with no gain.
+- 2026-12-06 03:16 1558: fix uses a shared or module level in flight guard, with a failing test first and a mutation check, per the rule for new bugs.
+- 2026-12-06 03:16 1557 result (clean, no files changed) counts as clean round 2 of 10 for the soak exit rule.
