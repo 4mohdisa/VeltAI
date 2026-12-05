@@ -18165,3 +18165,7 @@
 - 2026-12-06 03:02 Left the AI query test group for the next full checkpoint round, as already recorded in the notes; the loop script decides the checkpoint timing.
 - 2026-12-06 03:02 MorningBriefCard hard-coded English strings are not a bug under the English-only override (the app is forced to English), so no change; noted only.
 - 2026-12-06 03:02 Jev suggested running the next action at 92% confidence; agreed, a single screen check is a small task and fits the time box.
+- 2026-12-06 03:04 Chose the checkpoint: five AI query tests were marked due and have not run since the 1546 useAIQuery change, so a green full run comes before more soak rounds.
+- 2026-12-06 03:04 Kept Row 31 PARTIAL: Row 23 (Maestro) is still blocked on Isa, so the stop rule cannot be met.
+- 2026-12-06 03:04 Jev suggested run at 53% and ask at 30%. Ask is not allowed. Chose run (no new reason against it).
+- 2026-12-06 03:04 Treated 1549 as a clean round (no fix). Clean streak is now 3.
