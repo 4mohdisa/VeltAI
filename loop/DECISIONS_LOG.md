@@ -17832,3 +17832,14 @@
 - 2026-12-06 01:21 Chose PlannedValuesForm.tsx because the last report recommends it and it shares the entryNumber path with the fixed bug.
 - 2026-12-06 01:21 Maestro random runs skipped in the rotation because Maestro is still not installed; the rotation moves to property tests after this round.
 - 2026-12-06 01:21 Clean round counter stays at 0 of 10 because round 1463 found a bug.
+- 2026-12-06 01:23 1465 chose the property test (method rotation: the queue puts property tests after the screen code read). The heaviest-set reps bug is a data change, so it waits for a separate fix round.
+- 2026-12-06 01:23 Round 1464 result is not a clean round (it found a bug), so clean rounds stay 0 of 10.
+- 2026-12-06 01:23 Parser property file merge stays parked, so this round adds a file and does not merge.
+- 2026-12-06 01:23 Round 1466 runs the parser property test, the next method in the soak rotation. Round 1465's report is missing from this brief, so the prompt first checks for existing parser property tests and avoids duplicates.
+- 2026-12-06 01:23 Parser property file merge stays parked; this round only adds missing properties.
+- 2026-12-06 01:23 No fast-check; seededPick helper used, per the existing decision.
+- 2026-12-06 01:23 Jev's advice was not followed: the next method in the rotation is the cleaner choice, and the parser test is a small task.
+- 2026-12-06 01:24 Latest report repeats the PlannedValuesForm unit fix already recorded at 1464, so it is not counted as a clean round. Clean rounds stay 0 of 10.
+- 2026-12-06 01:24 Round 1467 runs the parser property test as the report recommends and as method rotation requires. Jev ranks the same candidates, so no second look is needed.
+- 2026-12-06 01:24 The property test pins open Isa questions (negative figures, 0 reps, non-ASCII digits) in comments and does not change them, because the brief and notes forbid deciding them alone.
+- 2026-12-06 01:24 Three overlapping parser property files are left for the parked merge task, to avoid a large refactor in a soak round.
