@@ -18094,3 +18094,6 @@
 - 2026-12-06 02:35 Chose the Win back dead end: a user visible navigation bug on a Row 31 soak screen, small, testable with one failing render test first.
 - 2026-12-06 02:35 Jev suggested asking (28%); not used, because ask is not allowed and the loop continues on its own.
 - 2026-12-06 02:35 The 1528 closing check is treated as finished; no second closing check on the same task.
+- 2026-12-06 02:37 Chose the TodayCard test: smallest soak round, a known test gap, and it matches Jev's low confidence advice to prefer small soak rounds.
+- 2026-12-06 02:37 Win back back button keeps its home fallback; Not now uses Subscription. Left as a choice for Isa, not changed, since it is a one-line change he can decide on.
+- 2026-12-06 02:37 Round 1529 Win back fix counts as a fix (failing test first), so the clean streak stays at 0.
