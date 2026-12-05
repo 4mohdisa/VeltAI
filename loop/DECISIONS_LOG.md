@@ -18233,3 +18233,9 @@
 - 2026-12-06 03:33 The goals.go:405 unknown-sex floor (1200 server, 1500 app) is a policy choice, so it goes to Isa as decision 13 instead of being changed.
 - 2026-12-06 03:33 Rounds 1565 and 1566 each had a failing test first; 1566 closed its follow-up with no leftover, so it is not parked.
 - 2026-12-06 03:33 Soak clean streak stays 0 until a clean round after the 1566 fix.
+- 2026-12-06 03:35 1568: chose the onboarding stored target floor because it is the open item named in the 1567 report and matches the read-screen method in the rotation.
+- 2026-12-06 03:35 1568: the clean streak is 1 after the 1567 checkpoint found nothing new; no change to the exit rule.
+- 2026-12-06 03:35 Notes condensed to fit the 600 word limit; no decision or Isa item was dropped.
+- 2026-12-06 03:35 1569: the loop rejected the previous prompt because it did not name the loop/phase4 branch. Rewritten to state the branch rule, the no-git rule and the no-file-change rule explicitly.
+- 2026-12-06 03:35 1569: this round is a checkpoint, so it changes no files and fixes nothing. The 1568 fix moves to the next round.
+- 2026-12-06 03:35 1569: clean streak reset to 0 because round 1568 found a bug (onboarding calorie target under the floor), which is not fixed yet.
