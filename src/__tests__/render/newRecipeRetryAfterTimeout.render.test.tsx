@@ -1,7 +1,9 @@
 // PHASE4_ROWS.md row 31, round 1408: a new recipe (src/app/food/new-recipe.tsx) whose save
 // times out after the server saved it is not saved again by Save Recipe. The server takes
 // no Idempotency-Key for recipes, so the retry first looks for a recipe by this name that
-// was not there before the first try (useCreateOnce). api.recipes is a small in-memory server.
+// was not there before the first try (useCreateOnce). A rename between the tries is matched
+// by any name the draft was sent with. api.recipes is a small in-memory server.
+import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NewRecipeScreen from '@/app/food/new-recipe';
@@ -49,34 +51,38 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 
-/** A new recipe named `name` with 80 g of oats; returns a tap on Save Recipe. */
-function draft(name: string): () => Promise<void> {
+/** A new recipe named `name` with 80 g of oats; returns a tap on Save Recipe and a rename. */
+function draft(name: string): { save: () => Promise<void>; rename: (to: string) => void } {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <NewRecipeScreen />
     </SafeAreaProvider>,
   );
-  act(() => (findAll(tree, (p) => p.label === 'Name')[0].props.onChangeText as (v: string) => void)(name));
+  const rename = (to: string) =>
+    act(() => (findAll(tree, (p) => p.label === 'Name')[0].props.onChangeText as (v: string) => void)(to));
+  rename(name);
   act(() => (buttonWithTitle(tree, 'Add ingredient')!.props.onPress as () => void)());
   act(() => (findAll(tree, (p) => p.accessibilityLabel === 'Add Oats')[0].props.onPress as () => void)());
   act(() => (findAll(tree, (p) => p.accessibilityLabel === 'Quantity in grams')[0].props.onChangeText as (v: string) => void)('80'));
   act(() => (buttonWithTitle(tree, 'Add to recipe')!.props.onPress as () => void)());
-  return async () => {
+  const save = async () => {
     await act(async () => (buttonWithTitle(tree, 'Save Recipe')!.props.onPress as () => void)());
   };
+  return { save, rename };
 }
 
 beforeEach(async () => {
   mockServer.recipes = [];
   mockServer.timeOutAfterSave = false;
   mockCreateRecipe.mockClear();
+  jest.mocked(router.back).mockClear();
   useToastStore.getState().dismiss();
   await __resetForTests();
   await setQueueAccount('user-a');
 });
 
 test('Save Recipe again after a timeout the server had saved leaves one recipe and says it is saved', async () => {
-  const save = draft('Overnight oats');
+  const { save } = draft('Overnight oats');
   mockServer.timeOutAfterSave = true;
 
   await save();
@@ -90,9 +96,21 @@ test('Save Recipe again after a timeout the server had saved leaves one recipe a
 
 test('a recipe of the same name saved before this draft does not stop the draft saving', async () => {
   mockServer.recipes = [{ id: 'old', name: 'Overnight oats' } as Recipe];
-  const save = draft('Overnight oats');
+  const { save } = draft('Overnight oats');
 
   await save();
   expect(mockServer.recipes.map((r) => r.id)).toEqual(['old', 'rec_2']);
   expect(useToastStore.getState().current?.message).toBe(en.newRecipe.saved);
+});
+
+test('a rename between a timeout the server had saved and Save Recipe again does not save a second recipe', async () => {
+  const { save, rename } = draft('Overnight oats');
+  mockServer.timeOutAfterSave = true;
+
+  await save();
+  rename('Overnight oats, berries');
+  await save();
+  expect(mockServer.recipes).toHaveLength(1);
+  expect(mockCreateRecipe).toHaveBeenCalledTimes(1);
+  expect(router.back).toHaveBeenCalledTimes(1);
 });

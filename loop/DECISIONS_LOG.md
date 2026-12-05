@@ -17742,3 +17742,12 @@
 - 2026-12-06 00:44 1442 report was clean, so the automatic partly-done flag on the handover does not need a follow-up round. Clean count set to 1 of 10.
 - 2026-12-06 00:44 Round 1443 is a bug hunt round. Rounds 1444 and 1445 follow, with 1445 as the checkpoint (tsc, Jest, Go -race, ESLint).
 - 2026-12-06 00:44 Owner checks stay as they are; no new Isa decision needed this round.
+- 2026-12-06 00:46 Ran the checkpoint at 1444, one round early, because round 1443 changed a hook shared by two screens.
+- 2026-12-06 00:46 Kept the rename behaviour as built: a saved row keeps the name it was first sent with. Changing it needs an update call and Isa's answer, so it is parked under Blocked on Isa.
+- 2026-12-06 00:46 Round 1443 counts as a bug fix, so the clean-round streak resets to 0 of 10.
+- 2026-12-06 00:46 The recipe rename render test is queued as a refactor after the checkpoint, because it adds a test and does not find a bug.
+- 2026-12-06 00:46 Refactors stay queued after the checkpoint. Only bug hunt rounds count toward the exit rule.
+- 2026-12-06 00:46 1445: chose the recipe rename render test because the shared hook fix is only tested on the template screen, so the recipe path is unguarded.
+- 2026-12-06 00:46 1445: this is a refactor and test round, so it does not count toward the 10 clean bug-hunt rounds.
+- 2026-12-06 00:46 1445: the checkpoint ran at 1444, so the next full checkpoint is due at 1455, not 1445.
+- 2026-12-06 00:46 1445: the rename question stays open; the saved row keeps its first name until Isa answers.
