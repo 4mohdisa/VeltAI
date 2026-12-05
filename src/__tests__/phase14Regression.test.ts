@@ -239,8 +239,10 @@ describe('claim 5 · timezone anchoring', () => {
     const localExpected = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     expect(todayISO()).toBe(localExpected);
     // Derived from the local getters — a toISOString() slice would be UTC and
-    // would put a 23:50 meal on the wrong day west of Greenwich.
-    expect(read('lib/data/mappers.ts')).toContain('d.getFullYear()');
+    // would put a 23:50 meal on the wrong day west of Greenwich. Since round 1598
+    // the one local date builder is lib/date/localDate.ts, which todayISO calls.
+    expect(read('lib/data/mappers.ts')).toContain('todayISO = (): string => isoDate();');
+    expect(read('lib/date/localDate.ts')).toContain('d.getFullYear()');
   });
 
   test('both energy hooks anchor their request on the local date', () => {

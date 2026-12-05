@@ -18413,3 +18413,12 @@
 - 2026-12-06 04:43 Counted round 1597 as a clean round (merged property files, fibre property added, mutation check caught the planted bug, no new bug). Clean streak is now 2 of 10.
 - 2026-12-06 04:43 Kept the local-date helper step pinned first, so no behaviour changes without a failing test.
 - 2026-12-06 04:43 Jev signal ranks run at 47%, ask 31%, stop 22%; run chosen, which matches the brief's no-question rule. Jev is not mentioned in the prompt.
+- 2026-12-06 04:46 Chose the checkpoint: 1598 changed modules many tests import, and the report asks for full gates before more work.
+- 2026-12-06 04:46 Rejected the detail rescale move: it would change code before the checkpoint confirms the tree is green.
+- 2026-12-06 04:46 Rejected the recipe edit move for the same reason; it is queued for the next non-checkpoint round.
+- 2026-12-06 04:46 Jev suggested ask at 58%, but the brief forbids asking. Treated as advisory only; stop is not allowed while Row 23 and Row 31 are open.
+- 2026-12-06 04:46 Counted 1598 as a clean round (refactor, no new bug). It needs this checkpoint to confirm the streak.
+- 2026-12-06 04:46 Rewrote the rejected 1599 prompt into 5 numbered steps because the loop validator caps prompts at 5 steps (the brief's 8 step line is superseded by that validator).
+- 2026-12-06 04:46 Kept the planned 1599 checkpoint round; a checkpoint is needed after the 1598 change touched widely imported modules.
+- 2026-12-06 04:46 Jev suggested ask, but the brief forbids ask and says park and carry on, so action is run.
+- 2026-12-06 04:46 Did not start the recipe edit or rescale moves this round; they are not confirmed by a checkpoint yet.
