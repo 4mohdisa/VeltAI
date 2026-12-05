@@ -16,6 +16,7 @@ import { Button, SegmentedField, TextField } from '@/components/forms';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { color, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
+import { entryNumber } from '@/lib/numberEntry';
 import type { ExerciseLibraryItem } from '@/lib/types';
 
 export type PlannedValues = {
@@ -50,12 +51,6 @@ const PADS: Record<PadField, { labelKey: string; mode: NumberEntryMode }> = {
 };
 const PAD_MAX_LENGTH = 5;
 
-// Parse a numeric text field; blank / non-numeric → undefined (field unset).
-function toNum(s: string): number | undefined {
-  const n = parseFloat(s);
-  return Number.isFinite(n) ? n : undefined;
-}
-
 export function PlannedValuesForm({
   exercise,
   initial,
@@ -81,7 +76,7 @@ export function PlannedValuesForm({
   const [entry, setEntry] = useState('');
 
   const submit = () => {
-    const rest_seconds = toNum(rest);
+    const rest_seconds = entryNumber(rest);
     if (isCardio) {
       // Minutes come from a plain field, not the number bar, and the API stores
       // them whole: anything but ASCII digits saves no duration.
@@ -89,10 +84,10 @@ export function PlannedValuesForm({
       onSubmit({ sets, duration_minutes: Number.isSafeInteger(minutes) ? minutes : undefined, rest_seconds });
       return;
     }
-    const w = toNum(weight);
+    const w = entryNumber(weight);
     onSubmit({
       sets,
-      reps: toNum(reps),
+      reps: entryNumber(reps),
       weight: w,
       weight_unit: w !== undefined ? unit : undefined,
       rest_seconds,

@@ -30,6 +30,7 @@ import { color, motion, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
 import { logGymSession } from '@/lib/data';
+import { entryNumber } from '@/lib/numberEntry';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useUnitPreferences } from '@/lib/settings/store';
 import type { WeightUnit } from '@/lib/units';
@@ -104,12 +105,6 @@ type PadTarget = { field: PadField; rowKey: string; index: number };
 const samePad = (a: PadTarget | null, b: PadTarget) =>
   a != null && a.field === b.field && a.rowKey === b.rowKey && a.index === b.index;
 
-// Blank / non-numeric → undefined (field unset), matching PlannedValuesForm.
-function toNum(s: string): number | undefined {
-  const n = parseFloat(s);
-  return Number.isFinite(n) ? n : undefined;
-}
-
 // The values a row's sets start from: how the exercise was last logged, else the plan.
 // A last weight keeps its own unit, or none: never the plan's.
 const seedOf = (row: Row) => ({
@@ -178,8 +173,8 @@ function inputFor(row: Row, st: RowState | undefined, weightUnit: WeightUnit): G
       return { name: row.name, parameters: st.params, rest_seconds: row.planned.rest_seconds };
     }
     const parts: string[] = [];
-    const dur = toNum(st.duration);
-    const dist = toNum(st.distance);
+    const dur = entryNumber(st.duration);
+    const dist = entryNumber(st.distance);
     if (dur != null) parts.push(`${dur} min`);
     if (dist != null) parts.push(`${dist} km`);
     return { name: row.name, rest_seconds: row.planned.rest_seconds, notes: parts.length > 0 ? parts.join(' · ') : undefined };
@@ -187,8 +182,8 @@ function inputFor(row: Row, st: RowState | undefined, weightUnit: WeightUnit): G
   let top: { reps?: number; weight: number } | null = null;
   let firstReps: number | undefined;
   for (let i = 0; i < st.sets.length; i++) {
-    const reps = toNum(st.sets[i].reps);
-    const weight = toNum(st.sets[i].weight);
+    const reps = entryNumber(st.sets[i].reps);
+    const weight = entryNumber(st.sets[i].weight);
     if (i === 0) firstReps = reps;
     if (weight != null && (top === null || weight > top.weight)) top = { reps, weight };
   }

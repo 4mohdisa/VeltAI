@@ -14,8 +14,10 @@ import { useTranslation } from 'react-i18next';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { color, layout, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
+import { keptEntry, type NumberEntryMode } from '@/lib/numberEntry';
 
-export type NumberEntryMode = 'numeric' | 'decimal';
+export type { NumberEntryMode };
+
 
 export type NumberEntryBarProps = {
   /** Eyebrow copy for the field being edited, e.g. "Calories · kcal". */
@@ -28,25 +30,6 @@ export type NumberEntryBarProps = {
   mode?: NumberEntryMode;
   maxLength?: number;
 };
-
-// The native keyboard feeds the whole string: a decimal comma (es/fr keyboards)
-// reads as a point, unless the text is grouped in thousands (a pasted 1,234 or
-// 1,234.5; an es-style 1.234,5 drops its grouping points first), strip what the
-// mode disallows, keep a single decimal group, drop leading zeros. Whole-number
-// mode rounds a pasted decimal rather than dropping its point, so 12.5 is kept
-// as 13, never as 125.
-const THOUSANDS_GROUPED = /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/;
-const POINT_GROUPED = /^[1-9]\d{0,2}(\.\d{3})+,\d*$/;
-
-function sanitise(raw: string, mode: NumberEntryMode): string {
-  const text = mode === 'decimal' && POINT_GROUPED.test(raw) ? raw.replace(/\./g, '') : raw;
-  const kept = text
-    .replace(/,/g, mode === 'decimal' && !THOUSANDS_GROUPED.test(text) ? '.' : '')
-    .replace(/[^0-9.]/g, '')
-    .replace(/^(\d*\.\d*).*$/, '$1');
-  const whole = mode === 'decimal' || !kept.includes('.') ? kept : /\d/.test(kept) ? String(Math.round(parseFloat(kept))) : '';
-  return whole.replace(/^0+(?=\d)/, '');
-}
 
 export function NumberEntryBar({
   label,
@@ -89,10 +72,9 @@ export function NumberEntryBar({
           inputMode={mode}
           value={value}
           onChangeText={(raw) => {
-            // No field takes a negative, and a key past the cap is refused, not cut later:
-            // a refused change is never passed on, so the input shows `value` again.
-            const next = sanitise(raw, mode);
-            if (raw.includes('-') || next.length > maxLength) return;
+            // A refused change is never passed on, so the input shows `value` again.
+            const next = keptEntry(raw, mode, maxLength);
+            if (next === null) return;
             onChange(next, parseFloat(next || '0') || 0);
           }}
           placeholder="0"

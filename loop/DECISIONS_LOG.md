@@ -17697,3 +17697,8 @@
 - 2026-12-06 00:26 1433: a clean result counts toward Row 31 only if it is a bug hunt round with no product change; the clean count stays at 1 of 10 until the round is reported.
 - 2026-12-06 00:26 1433: the label scan refusal of negative and unreadable macros stays as is until Isa confirms it.
 - 2026-12-06 00:26 1433: the Jev advisory (run 84%, ask 14%, risk 1.7) agrees with running a small bug hunt task; not a question to Isa, no change of pick.
+- 2026-12-06 00:28 Round 1434 is a bug hunt on the gym set entry parser (property method), as the 1433 report suggested and the rotation in the notes requires.
+- 2026-12-06 00:28 Merge of the three parser property files and the customFoodValues.ts rename are refactors, so they wait until after the 1435 checkpoint and do not count toward Row 31.
+- 2026-12-06 00:28 addExerciseToTemplate double add stays parked (the double tap choice is Isa's), so it is not picked.
+- 2026-12-06 00:28 The comma and blank macro decisions stay with Isa; the prompt tells the round not to change them.
+- 2026-12-06 00:28 Checkpoint stays at 1435 as the notes say.
