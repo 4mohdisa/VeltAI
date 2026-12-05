@@ -18436,3 +18436,7 @@
 - 2026-12-06 04:50 The soak clean streak restarts at 1602 because 1600 found a new local-day bug and 1601 fixed nothing.
 - 2026-12-06 04:50 Ignored the Jev advisory to ask Isa. The brief forbids questions, so this round runs.
 - 2026-12-06 04:50 If MyScheduleCard already behaves correctly, the round pins that with a test and mutation check instead of changing code.
+- 2026-12-06 04:52 Chose the SavedMealsList pin: it is the last known local-day maths suspect in the Row 31 streak, and the 1602 report recommended it.
+- 2026-12-06 04:52 Counted round 1602 as clean: it added a passing pin and made no fix, so the streak is 1 of 10 from 1602.
+- 2026-12-06 04:52 Kept one component per prompt, as the notes require, rather than the brief's 3-screen allowance.
+- 2026-12-06 04:52 Jev suggested ask or stop; the brief forbids asking and a red-gate stop does not apply, so I continued with a small pin-first task.
