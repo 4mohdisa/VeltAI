@@ -18173,3 +18173,6 @@
 - 2026-12-06 03:06 Chose candidate 1 over the label scan because it has the same fix but a smaller blast radius; Jev agrees (run 87%), no reason to look again.
 - 2026-12-06 03:06 Round 1550 stays marked not clean, so the soak clean streak stays 0 until it is rebuilt.
 - 2026-12-06 03:06 Row 23 stays blocked (Maestro missing, E2E_EMAIL missing); owner step already in OWNER_CHECKS_phase4.md, not a stop reason.
+- 2026-12-06 03:08 Chose the label scan consent guard because the notes and last report both name it as next and it is the same small fix as 1551.
+- 2026-12-06 03:08 Kept the 1551 pattern (shared useMounted, one check after the consent check) so both scan screens behave the same.
+- 2026-12-06 03:08 Left the MorningBriefCard English strings parked: English-only override makes them correct for launch.

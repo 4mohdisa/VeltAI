@@ -106,13 +106,15 @@ export default function LabelScanScreen() {
   const capture = async () => {
     if (capturing.current) return;
     capturing.current = true;
-    // Closed, or signed out, while the label was read: the answer shows and opens nothing.
+    // Closed, or signed out, while consent was checked or the label read: the answer shows and opens nothing.
     const session = queueSession();
     const stillHere = () => mounted.current && queueSession() === session;
     try {
       // 5.1.2(i): label photos go to Google Gemini — the consent screen comes
       // before the first capture; nothing is taken or sent without it.
-      if (!(await hasAiConsent())) {
+      const isGiven = await hasAiConsent();
+      if (!stillHere()) return;
+      if (!isGiven) {
         navigate('/ai-consent');
         return;
       }

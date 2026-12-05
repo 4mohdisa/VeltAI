@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1551)
+# Lume Loop Notes: Phase 4 (round 1552)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only; never run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompts: max 5 numbered steps, one screen or component per prompt, branch rule in every prompt, end with DONE, CHECKED, BLOCKED, NEXT.
 
@@ -12,11 +12,12 @@ Last green checkpoint: 1550 (tsc 0, Jest 615 suites, 5,183 tests, 10 snapshots).
 Exit: gates green, Row 23 done, 10 clean rounds in a row.
 
 ## In progress
-1551: photo capture leave-during-consent-check guard (useMounted). Label scan next.
+1552: label scan Capture leave-during-consent-check guard (same as 1551, useMounted).
 
 ## Recent (done)
+1551 photo capture leave-during-consent guard (2 leave cases, 1 stay case, mutation checked).
 1550 checkpoint green; aiBrain.briefProfile daily-limit test asks while mounted (not clean).
-1549 scan calibration leave-mid-request: clean, 4-case render test, mutation checked.
+1549 scan calibration leave-mid-request: clean.
 1548 morning brief card clean. 1547 insights feed safe. 1546 useAIQuery uses shared useMounted. 1545 ai-query.tsx queueSession and useMounted guard. 1544 rejected by validator (split). 1542 label scan Capture ignores reply after close; shared src/lib/useMounted.ts. 1541 stale date grep: no bug. 1540 Go race green. 1537 offline flush toast counts signed-in user only. 1536 freeze account switch test. 1535 gym account switch, no bug. 1534 TodayCard reads once. 1533 exercise-progress skips library search on empty name. 1529 Win back Not now uses closeOrFallback. 1531 freeze caption says why Done is off. 1506 freeze Done uses useLocalDay. 1508/1509 usePushOnce on Win back and Subscription. 1512/1514 useRevalidateOnReturn on My Workouts and My schedule. 1515 failed revalidate keeps data. 1523 history names days at render.
 
 ## NEXT (Isa)
