@@ -17880,3 +17880,11 @@
 - 2026-12-06 01:35 1475 chose the servingToCanonical property test over parser work, as the 1474 report recommends. Every label save goes through it.
 - 2026-12-06 01:35 The latest handover (rounds 1434 to 1455) lists Row 33 as DIFFERENT and is stale. NOTES status (Row 33 BUILT, groups 3 to 13 parked) is used.
 - 2026-12-06 01:35 Label scan saving ml as quantityG is a data model decision, not a label scan fix. Kept on Not fixed.
+- 2026-12-06 01:36 Chose the screen read over the second property test: Row 31 rotates methods one per round, and the last round was a property test, so this round is a code read.
+- 2026-12-06 01:36 Followed the Claude Code recommendation (detail.tsx), since no review round has traced applyGrams end to end yet.
+- 2026-12-06 01:36 Clean round count goes to 1 of 10 because round 1475 found no bug.
+- 2026-12-06 01:36 Did not run simulator flows: this is a soak round, but a code read needs none; the Maestro run waits for Isa to install Maestro.
+- 2026-12-06 01:36 The handover says Row 33 is DIFFERENT while the notes say BUILT (partial, groups 3 to 13 parked). I keep the notes version and will confirm against PHASE4_ROWS.md when the next report comes in.
+- 2026-12-06 01:37 Chose the detail.tsx code read: the latest report named it the main untraced food quantity path, and the notes already queued it for 1476.
+- 2026-12-06 01:37 Kept to 5 numbered steps, since a loop note rejected an 8 step prompt for exceeding the maximum of 5.
+- 2026-12-06 01:37 Left product questions (unknown units, search clamp, macro refusal) with Isa, so the round stays a pure bug read.
