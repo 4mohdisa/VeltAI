@@ -60,6 +60,7 @@ const ENGLISH_ONLY = new Set([
   'labelScan.amountTooLarge',
   'labelScan.amountNegative',
   'labelScan.amountNotNumber',
+  'labelScan.servingSizeNeeded',
   'gym.freeze.failed',
   'savedMeals.logName',
   'profile.integrations.syncTimeUnknown',

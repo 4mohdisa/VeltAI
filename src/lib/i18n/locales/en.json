@@ -1042,6 +1042,7 @@
     "amountTooLarge": "This amount is too large to log as one entry. Lower the serving count or the amount.",
     "amountNegative": "An amount cannot be negative. Check the values and try again.",
     "amountNotNumber": "One of the values is not a number. Check the values and try again.",
+    "servingSizeNeeded": "Enter a serving size above 0 to log this food.",
     "reviewTitle": "Nutrition Label Scanned",
     "saveButton": "Save to food log",
     "confidenceHigh": "High confidence",

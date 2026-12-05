@@ -17689,3 +17689,11 @@
 - 2026-12-06 00:22 Told Claude Code to build the backfill from loop files, not git log, because the notes say Claude Code does not run git.
 - 2026-12-06 00:22 Told Claude Code to write 'not recorded' rather than invent content for rounds with no record.
 - 2026-12-06 00:22 Left the three overlapping parser property files for a later refactor round, since merging them deletes tests and does not count toward Row 31.
+- 2026-12-06 00:26 Round 1432 follows the loop queue (bug hunt, label scan screen read) rather than repeating the housekeeping round.
+- 2026-12-06 00:26 The automatic flag on round 1431 concerned a docs-only housekeeping round. No product code changed after the 1426 checkpoint (1427 to 1431 were verification, property, diff review and docs), so the type check and tests from 1426 still stand. This counts as the one follow-up allowed; no separate closing check round is spent on it.
+- 2026-12-06 00:26 The Row 31 log backfill (1278 to 1403) is accepted as written. Rounds marked not recorded or result not recorded stay as they are.
+- 2026-12-06 00:26 Negative and unreadable macro refusals stay in place until Isa confirms them. Blank-value and comma decisions stay Blocked on Isa.
+- 2026-12-06 00:26 1433: the 1432 prompt was rejected for 6 steps, so this prompt has 5 steps and keeps the 1432 label scan bug hunt.
+- 2026-12-06 00:26 1433: a clean result counts toward Row 31 only if it is a bug hunt round with no product change; the clean count stays at 1 of 10 until the round is reported.
+- 2026-12-06 00:26 1433: the label scan refusal of negative and unreadable macros stays as is until Isa confirms it.
+- 2026-12-06 00:26 1433: the Jev advisory (run 84%, ask 14%, risk 1.7) agrees with running a small bug hunt task; not a question to Isa, no change of pick.

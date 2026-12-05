@@ -152,7 +152,13 @@ export default function LabelScanScreen() {
   const save = async () => {
     if (sending.current) return;
     const qty = servings;
-    const size = num(servingSize) || 100;
+    // A blank, unreadable or zero serving size is refused, not logged as 100 g; a negative
+    // one reaches the entry limit check below.
+    const size = typedNumber(servingSize);
+    if (size == null || size === 0) {
+      showToast({ message: t('labelScan.servingSizeNeeded'), tone: 'error' });
+      return;
+    }
     // A negative or unreadable figure reaches the entry limit check below, which refuses it.
     const cal = typedFigure(calories);
     const p = typedFigure(protein);

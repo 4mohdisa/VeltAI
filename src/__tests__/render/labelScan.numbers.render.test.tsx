@@ -112,6 +112,18 @@ test.each([
   expect(useToastStore.getState().current).toMatchObject({ message, tone: 'error' });
 });
 
+// Round 1433: a blank, unreadable or zero serving size used to be logged as 100 g.
+test.each(['', '  ', 'abc', '1e3', '0'])('serving size "%s" is not logged as 100 g, it is refused and says why', async (size) => {
+  await typeAndSave({ 'Serving size': size });
+  expect(mockSaveFoodLog).not.toHaveBeenCalled();
+  expect(useToastStore.getState().current).toMatchObject({ message: en.labelScan.servingSizeNeeded, tone: 'error' });
+});
+
+test('a typed serving size is logged as typed', async () => {
+  await typeAndSave({ 'Serving size': '45,5' }, 2);
+  expect(savedBody().quantity).toBe(91);
+});
+
 test('a lone point in fibre is unknown, not 0 g', async () => {
   await typeAndSave({ 'Fibre (g)': '.' });
   expect(savedBody().fibre).toBeUndefined();
