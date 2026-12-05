@@ -17710,3 +17710,6 @@
 - 2026-12-06 00:32 Kept the prompt to 5 numbered steps to satisfy the rejection notice.
 - 2026-12-06 00:32 Jev ranked asking Isa at 42%. Not used: Isa does not take questions, and the checkpoint is a read only check that needs no answer.
 - 2026-12-06 00:32 ESLint and Go -race deferred to the 1445 checkpoint to keep this round to one task.
+- 2026-12-06 00:33 Chose the freeze lastGymDate bug over the refactors: it is a correctness issue in a bug hunt round, and the refactors are queued for after checkpoint.
+- 2026-12-06 00:33 Jev ranked ask 39%, run 51%. Run chosen. No question to Isa, because the loop never asks.
+- 2026-12-06 00:33 The bug hunt is still Row 31 round 1 of 10. Its count stays at 1 until this report is read.

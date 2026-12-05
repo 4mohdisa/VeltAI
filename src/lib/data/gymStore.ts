@@ -175,7 +175,8 @@ export const useGymStore = create<GymState>((set) => ({
         ? s
         : {
             // The day it covers, as the server's last_freeze_date: training on it refunds the freeze.
-            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: day },
+            // The server also moves last_gym_date to that day, so the streak runs through it.
+            streak: { ...s.streak, freezesAvailable: s.streak.freezesAvailable - 1, freezeDate: day, lastGymDate: day },
             // By date, not by grid slot.
             frozenDates: [...new Set([...s.frozenDates, day])],
           },
