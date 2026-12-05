@@ -17751,3 +17751,7 @@
 - 2026-12-06 00:46 1445: this is a refactor and test round, so it does not count toward the 10 clean bug-hunt rounds.
 - 2026-12-06 00:46 1445: the checkpoint ran at 1444, so the next full checkpoint is due at 1455, not 1445.
 - 2026-12-06 00:46 1445: the rename question stays open; the saved row keeps its first name until Isa answers.
+- 2026-12-06 00:48 1446: housekeeping round for the Row 31 log (missing lines 1436 and 1443), not counted toward the 10 clean rounds, because it is a log fix, not a bug hunt.
+- 2026-12-06 00:48 1446: the row statuses in this notes file were wrong (it said all rows BUILT except Row 31); PHASE4_ROWS.md is the source of truth. Corrected below.
+- 2026-12-06 00:48 1446: addExerciseToTemplate is checked for callers before any deletion; no deletion this round.
+- 2026-12-06 00:48 1446: the rename question stays with Isa; the saved row keeps its first name until he answers.
