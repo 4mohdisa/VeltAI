@@ -40,6 +40,12 @@ the dev-only "Open debugger to view warnings" bar.
 | Targets | `/onboarding/targets` | `src/app/onboarding/targets.tsx` | static |
 | Done | `/onboarding/done` | `src/app/onboarding/done.tsx` | static |
 
+Status (round 1456): captured, 3 of 3 planned for this round (Goal, Activity, Training days),
+3 of 10 in the group, on the iPhone 17 Pro simulator (iOS 26.5) in light mode against the
+local backend. Each opened directly by deep link and shows a preselected default. On Training
+days the dev-only "Open debugger to view warnings" bar covers the Continue button. Cuisine to
+Done are still to capture.
+
 ## 3. Food
 
 | Screen | Route | File | States |

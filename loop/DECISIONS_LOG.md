@@ -17793,3 +17793,7 @@
 - 2026-12-06 01:02 1455: Accepted the 1454 dedupe result: one react-native-screens copy at 4.26.2, matching the Expo SDK pin. The lock file was edited by hand, no packages added, pods updated to match node_modules. Launch crash counted as fixed.
 - 2026-12-06 01:02 1455: Row 32 stays PARTIAL until the rest of LAUNCH_ERRORS.md (tsc, lint, export, doctor items) is confirmed clean.
 - 2026-12-06 01:02 1455: Kept the 43 optional platform packages question for Isa, not changed in package-lock.json.
+- 2026-12-06 01:04 1456: The automatic flag on the 1455 report (type check not run) is ignored. No TypeScript changed in that round, so a type check was not needed.
+- 2026-12-06 01:04 1456: Group 2 is one prompt with three screens, as the plan order and the queue say.
+- 2026-12-06 01:04 1456: The launch.png line is added to INDEX.txt inside this group 2 prompt, since it is a capture bookkeeping fix and changes no code.
+- 2026-12-06 01:04 1456: PHASE4_ROWS.md is the source of truth for row status. The handover's 'Row 33 DIFFERENT' is treated as wrong until the file is checked.
