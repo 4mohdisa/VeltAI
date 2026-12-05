@@ -1,49 +1,43 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1456 to 1477
+HANDOVER: Lume, branch loop/phase4, rounds 1478 to 1499
 
 STATUS
-Of 33 rows in PHASE4_ROWS.md, 31 are BUILT; Rows 23 and 31 are PARTIAL. Changed this session:
-- Row 32 is BUILT, note "owner check pending".
-- Row 33 is BUILT, note "partial: groups 3 to 13 parked, time box ended round 1457".
-Row 31 soak continues. Last full verify (round 1472) was green: tsc 0, lint 0, Jest 590 suites and 5,066 tests, Go race 49 packages, migrations 10, secrets scan clean, manifest OK.
+PHASE4_ROWS.md is unchanged this session: no row changed status. 31 rows are BUILT (owner check pending on 20, 23, 26, 27 and 32; row 33 partial). Rows 23 (no Maestro) and 31 (soak) are PARTIAL. Last checkpoint (round 1494) was green: tsc 0 errors, Jest 597 suites and 5,123 tests, Go race 49 packages, migrations 10 tests, secrets scan clean, manifest OK.
 
-BUILT
-- 1457: partial screen pack in /tmp/lume_screen_pack/ (Lume_screen_pack.pdf, CHATGPT_PROMPT.md, INDEX.txt). 6 of 63 screens.
-- 1458: hooks.ts and mutations.ts require cycle removed. The food hydrators and onboarding mappers moved into src/lib/data/mutations.ts; hooks.ts re-exports them.
-- 1463: gym session sets keep the unit they were seeded in (src/app/gym/session.tsx).
-- 1464: PlannedValuesForm defaults to the user's weight unit.
-- 1467: whole-number pad rounding uses BigInt, not exponent notation (src/lib/numberEntry.ts).
-- 1474: label scan's local row carries fibre (src/app/food/label-scan.tsx).
-- New property files: numberEntryProperties, servingToCanonical, detailSubject.
+BUILT THIS SESSION
+- 1484: label scan capture double tap fixed with a capturing ref (src/app/food/label-scan.tsx). Test: src/__tests__/labelScan.captureDoublePress.render.test.tsx.
+- 1488: presetsFor drops non-finite chips (src/lib/food/detailSubject.ts). Test: src/__tests__/presetsFor.finite.test.ts. One test in detailSubject.property.test.ts that had pinned the Infinity chip was updated to the fixed behaviour.
+- 1490: scripts/require-local-test-db.js replaces the .mjs guard. It now also refuses a database name outside lume_test* or lume_local*, and exports testDbProblem. Test: src/__tests__/requireLocalTestDb.test.ts.
+- Property tests added: labelParser.property.test.ts, a two-seed block in numberEntryProperties.property.test.ts, and dayTotalsDst.adelaide and dayTotalsDst.utc test files sharing helpers/dayTotalsDstProperties.ts.
+- README Test section counts updated.
 
 IN PROGRESS
-Nothing open. Next recommended: code read of src/app/food/custom-food.tsx.
+Nothing open.
 
 DECISIONS
-- New strings English only, on ENGLISH_ONLY in localeParity.test.ts.
+- Pin design choices in tests rather than change behaviour.
+- New strings English only.
 - Use seededPick, not fast-check.
-- Never re-hunt items on "Blocked on Isa" in loop/NOTES_phase4.md.
-- Pin unreachable or design-choice findings in tests rather than change behaviour.
-- The yellow debugger bar is expected: intentional warnings in clerkEnv.ts:18 and purchases.ts:97 when dev keys are absent. Logged in OWNER_CHECKS_phase4.md.
+- A new bug gets a failing test first.
+- todayISO dedupe dropped: mappers.ts importing foodDays.ts would create the import cycle mappers.ts, foodDays.ts, offline/queue.ts, api.ts, back to mappers.ts.
 
 GOTCHAS
-- Never run git; read .git/HEAD. Node 22 at ~/.nvm/versions/node/v22.23.5/bin.
-- Jest: --ci in a perl alarm, TZ=Australia/Adelaide, never -u, run through bash -c.
-- reactCompiler is on: in render tests, mocked hooks must be stores (useSyncExternalStore) or the screen will not re-render.
-- npm run verify chains its gates with &&, so the first red gate hides the rest.
-- Simulator: UDID AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Metro: CI=1 EXPO_PUBLIC_API_URL=http://localhost:8080 npx expo start --port 8081.
+- Never run git; read .git/HEAD.
+- Node 22 at ~/.nvm/versions/node/v22.23.5/bin.
+- Jest: --ci, inside a perl alarm, TZ=Australia/Adelaide, through bash -c, never -u.
+- verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable, or the Go gate stops.
+- Changing process.env.TZ partway through a Jest file never reaches Date. Use one file per zone with timeZoneEnvironment.js.
+- reactCompiler is on: mocked hooks in render tests must be stores (useSyncExternalStore).
+- The loop script also rewrites loop/NOTES_phase4.md; re-read it before editing.
 
 BLOCKED ON ISA
-- Owner items: Clerk peers, SDK 57, 43 optional packages, npm audit, Clerk pin.
-- Tick the nested react-native-screens box (fixed in code).
-- Zero or blank serving, minus sign, non-ASCII digits, 0 reps.
-- Whole-gram chips (37.5 g offers 38 g).
-- Unknown units such as oz are saved as grams.
+- "Meals today" on src/app/dashboard/nutrition.tsx:73 lists the Food tab's chosen day while the ring and totals use today. nutritionMealsToday.render.test.tsx marks it as an expected failure. Not yet in the Decide list.
+- Existing Decide list in loop/NOTES_phase4.md, including '1,000' parsing and a decimal comma in a whole-number pad ('12,5' reads as 125).
 
 SPOTTED, NOT FIXED
-- presetsFor gives an Infinity chip above about 9e307 (unreachable).
-- FoodItem has no unit, so ml rows show as grams.
-- NumberEntryBar defaults maxLength to 6; other pads pass 5.
-- A lone "." shows in gym and plan value boxes but saves nothing.
-- PlannedValuesForm's initial prop is used only by tests.
-- Shared Button has no double-press guard.
-- Training days screenshot still has the debugger bar.
+- No server length limit on food names (food logs and saved foods).
+- todayISO copies isoDate.
+- Four overlapping parser property files.
+- The ring's loading skeleton follows the Food tab's chosen day, not today.
+
+NEXT
+Add the "Meals today" decision to the Decide list in loop/NOTES_phase4.md, then continue the Row 31 soak.
