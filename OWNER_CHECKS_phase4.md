@@ -213,6 +213,7 @@ Details are in LAUNCH_ERRORS.md.
 - [ ] **Clerk peer dependencies expo-auth-session and react-dom.** @clerk/clerk-expo needs both and neither is installed directly; the SDK 57 copies of expo-constants, expo-linking, expo-web-browser and expo-application nested under expo-auth-session come from this. Items 3, 4, 6 to 9.
 - [ ] **Clerk 2.19.42 installed against the 2.20.4 pin.** package.json has `^2.19.31`. Decide whether to move to 2.20.4.
 - [ ] **Nested react-native-screens 4.30.1.** It is under expo-router from the earlier 4.25.2 install. The top level is now 4.26.2, which satisfies expo-router's `^4.26.0`, so `npm dedupe react-native-screens` should remove it.
+- [ ] **43 optional platform packages missing from package-lock.json.** `npm install --dry-run` lists lightningcss, @unrs/resolver-binding and @sentry/cli builds for Linux, Windows, Android and wasm. A plain `npm install` would add them to the lock file; decide whether to run it. Item 25.
 - [ ] **35 npm audit findings** (22 moderate, 12 high, 1 critical). Run `npm audit` to list them; `npm audit fix` has not been run.
 
 ## Post launch UI
