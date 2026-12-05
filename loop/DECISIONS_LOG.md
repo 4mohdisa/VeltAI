@@ -17965,3 +17965,7 @@
 - 2026-12-06 01:57 Kept the prompt to 5 numbered steps, because the loop rejected an 8 step prompt last time.
 - 2026-12-06 01:57 Meals today mismatch is already in NEXT (Isa) item 4, so it is not lost. The report's concern is already covered.
 - 2026-12-06 01:57 Gates run separately so one red gate does not hide the others.
+- 2026-12-06 01:58 Round 1494 green checkpoint counts as clean streak 2; rounds 1492 and 1493 had no gates, so they do not count.
+- 2026-12-06 01:58 Chose the DST property test over the diff review because streak and daily total logic is the riskiest area for silent day boundary bugs.
+- 2026-12-06 01:58 Meals today on the Macros screen was already in NEXT (Isa) item 4, so the report's BLOCKED line is not added again.
+- 2026-12-06 01:58 Kept the rule of at most 5 numbered steps per prompt (loop limit), even though Isa's override allows 8.
