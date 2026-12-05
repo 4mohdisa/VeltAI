@@ -21,7 +21,7 @@ import { color, space } from '@/lib/design/tokens';
 import { closeOrFallback } from '@/lib/nav';
 import { useGym, applyFreeze } from '@/lib/data';
 import { addDays } from '@/lib/data/foodDays';
-import { todayISO } from '@/lib/data/mappers';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { queueSession } from '@/lib/offline/queue';
 import { ownerGuard } from '@/lib/ownerGuard';
 
@@ -33,6 +33,7 @@ export default function FreezeScreen() {
     error,
     refetch,
   } = useGym();
+  const today = useLocalDay();
   const hasStreak = streak.longest > 0 || streak.totalGymDays > 0;
   // The server freezes TODAY and nothing else: POST /api/gym/streak/freeze takes
   // no date, and sets last_freeze_date = today (backend/internal/gym/gym.go).
@@ -60,7 +61,7 @@ export default function FreezeScreen() {
       title={t('gym.freeze.title')}
       onClose={close}
       onDone={() => void freeze()}
-      doneDisabled={!hasStreak || streak.freezesAvailable === 0 || streak.lastGymDate !== addDays(todayISO(), -1)}
+      doneDisabled={!hasStreak || streak.freezesAvailable === 0 || streak.lastGymDate !== addDays(today, -1)}
     >
       {isLoading && !hasStreak ? null : error && !hasStreak ? (
         <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
