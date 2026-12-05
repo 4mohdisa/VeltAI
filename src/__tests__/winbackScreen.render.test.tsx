@@ -93,3 +93,14 @@ test.each([
   expect(router.replace).toHaveBeenCalledWith('/profile/subscription');
   expect(getOfferings).not.toHaveBeenCalled();
 });
+
+test('two taps on Resubscribe in one frame open the paywall once', async () => {
+  mockEntitlement = { isActive: true, status: 'cancelled' };
+  const tree = await renderWinback();
+  const resubscribe = buttonWithTitle(tree, en.subscription.expired.resubscribe)!.props.onPress as () => void;
+  await act(async () => {
+    resubscribe();
+    resubscribe();
+  });
+  expect(router.push).toHaveBeenCalledTimes(1);
+});

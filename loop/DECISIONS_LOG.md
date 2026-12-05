@@ -18028,3 +18028,7 @@
 - 2026-12-06 02:13 Row 23 stays blocked on Maestro and E2E_EMAIL, which are Isa's steps. No round spent on it.
 - 2026-12-06 02:13 Jev confidence is low (0.04 to 0.20), so I chose a small soak round over ask or stop. Stop still needs Row 23.
 - 2026-12-06 02:13 Did not add the 'Meals today' fix to the Decide list again; it is already listed as item 4.
+- 2026-12-06 02:14 Kept the round 1507 freeze.tsx midnight fix (useLocalDay) and its render test; it resets the clean streak to 0.
+- 2026-12-06 02:14 Chose winback.tsx as the next soak target (the report's NEXT), because it is a screen with entitlement logic not yet read this soak.
+- 2026-12-06 02:14 Parked the two cosmetic freeze items (no caption when Done is off for a non-yesterday workout; no double-tap guard on the empty state Log button).
+- 2026-12-06 02:14 Row 23 stays blocked on Maestro and E2E_EMAIL, so the soak continues and the loop does not stop.

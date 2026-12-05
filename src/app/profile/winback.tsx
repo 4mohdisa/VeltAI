@@ -15,12 +15,13 @@ import { Screen } from '@/components/navigation/Screen';
 import { Text } from '@/components/primitives/Text';
 import { useServerEntitlement } from '@/lib/data';
 import { color, space } from '@/lib/design/tokens';
-import { paywallHref, WINBACK_REASON } from '@/lib/nav';
+import { paywallHref, usePushOnce, WINBACK_REASON } from '@/lib/nav';
 import { getOfferings } from '@/lib/purchases/revenuecat';
 import type { PurchasablePackage } from '@/lib/purchases/types';
 
 export default function WinbackScreen() {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const status = useServerEntitlement()?.status;
   const eligible = status === EXPIRED || status === CANCELLED;
   // undefined while the store loads; null when it has no package to show.
@@ -54,7 +55,7 @@ export default function WinbackScreen() {
         <View style={{ gap: space.sm }}>
           <Button
             title={t('subscription.expired.resubscribe')}
-            onPress={() => router.push(paywallHref(WINBACK_REASON) as Href)}
+            onPress={() => pushOnce(paywallHref(WINBACK_REASON) as Href)}
           />
           <Button title={t('subscription.winback.notNow')} variant="tertiary" onPress={() => router.back()} />
         </View>
