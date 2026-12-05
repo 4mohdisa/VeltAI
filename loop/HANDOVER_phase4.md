@@ -1,43 +1,38 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1478 to 1499
+HANDOVER: Lume, branch loop/phase4, rounds 1500 to 1524
 
 STATUS
-PHASE4_ROWS.md is unchanged this session: no row changed status. 31 rows are BUILT (owner check pending on 20, 23, 26, 27 and 32; row 33 partial). Rows 23 (no Maestro) and 31 (soak) are PARTIAL. Last checkpoint (round 1494) was green: tsc 0 errors, Jest 597 suites and 5,123 tests, Go race 49 packages, migrations 10 tests, secrets scan clean, manifest OK.
+No row in PHASE4_ROWS.md changed status. The table has 41 rows: 39 BUILT (owner check pending on 20, 23, 26, 27 and 32; row 33 partial) and 2 PARTIAL (23, no Maestro; 31, soak). The summary line now reads "Built or exact: 39 of 41". The last checkpoint (round 1524) was green: tsc 0 errors, Jest 603 suites, 5,148 tests, 10 snapshots. Go race (round 1520): 50 packages ok, 0 races. Several rounds fixed bugs, so the soak clean streak has reset.
 
-BUILT THIS SESSION
-- 1484: label scan capture double tap fixed with a capturing ref (src/app/food/label-scan.tsx). Test: src/__tests__/labelScan.captureDoublePress.render.test.tsx.
-- 1488: presetsFor drops non-finite chips (src/lib/food/detailSubject.ts). Test: src/__tests__/presetsFor.finite.test.ts. One test in detailSubject.property.test.ts that had pinned the Infinity chip was updated to the fixed behaviour.
-- 1490: scripts/require-local-test-db.js replaces the .mjs guard. It now also refuses a database name outside lume_test* or lume_local*, and exports testDbProblem. Test: src/__tests__/requireLocalTestDb.test.ts.
-- Property tests added: labelParser.property.test.ts, a two-seed block in numberEntryProperties.property.test.ts, and dayTotalsDst.adelaide and dayTotalsDst.utc test files sharing helpers/dayTotalsDstProperties.ts.
-- README Test section counts updated.
+BUILT THIS SESSION (Row 31 fixes, each with a test that failed first)
+- 1506: the freeze sheet's Done follows midnight via useLocalDay (src/app/gym/freeze.tsx; test render/freezeMidnight).
+- 1508 and 1509: Resubscribe uses usePushOnce on Win back and on Subscription (src/app/profile/winback.tsx, subscription.tsx).
+- 1512 and 1514: My Workouts and My schedule read again on return and guard their pushes. New shared hook useRevalidateOnReturn in src/lib/nav.ts. Tests: render/gymTemplatesReturn, render/gymScheduleReturn.
+- 1515: a failed useApi revalidate keeps the loaded data (src/lib/data/gymSchedule.ts). The gym session screen now uses refetch after a save, so a failed read still hides Finish and stops an unconfirmed second save of the day. Eight session test mocks now return refetch.
+- 1523: Gym history names each day at render against useLocalDay (src/app/gym/history.tsx). GymData.sessions is typed StoredGymSession (src/lib/data/hooks.ts).
 
 IN PROGRESS
 Nothing open.
 
 DECISIONS
-- Pin design choices in tests rather than change behaviour.
-- New strings English only.
-- Use seededPick, not fast-check.
-- A new bug gets a failing test first.
-- todayISO dedupe dropped: mappers.ts importing foodDays.ts would create the import cycle mappers.ts, foodDays.ts, offline/queue.ts, api.ts, back to mappers.ts.
+- A double push is treated as a bug; fix it with usePushOnce.
+- Background reads fail silently; only a load or refetch shows the error state.
+- A read whose failure must block a write uses refetch, not revalidate.
+- New strings English only. Tests go in src/__tests__/render for screens.
+- The exercise-progress kg label is Decide item 9 (needs a unit in the progress read plus an lb key).
 
 GOTCHAS
-- Never run git; read .git/HEAD.
-- Node 22 at ~/.nvm/versions/node/v22.23.5/bin.
-- Jest: --ci, inside a perl alarm, TZ=Australia/Adelaide, through bash -c, never -u.
-- verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable, or the Go gate stops.
-- Changing process.env.TZ partway through a Jest file never reaches Date. Use one file per zone with timeZoneEnvironment.js.
-- reactCompiler is on: mocked hooks in render tests must be stores (useSyncExternalStore).
-- The loop script also rewrites loop/NOTES_phase4.md; re-read it before editing.
-
-BLOCKED ON ISA
-- "Meals today" on src/app/dashboard/nutrition.tsx:73 lists the Food tab's chosen day while the ring and totals use today. nutritionMealsToday.render.test.tsx marks it as an expected failure. Not yet in the Decide list.
-- Existing Decide list in loop/NOTES_phase4.md, including '1,000' parsing and a decimal comma in a whole-number pad ('12,5' reads as 125).
+- No timeout command on this Mac; use a perl alarm.
+- Local jest.mock('expo-router') factories need useFocusEffect if the screen calls it.
+- jest.mock factories may only reference mock* variables.
+- The loop script rewrites loop/NOTES_phase4.md; don't edit it unless asked.
+- Logs go in /tmp/lume-soak/.
 
 SPOTTED, NOT FIXED
-- No server length limit on food names (food logs and saved foods).
-- todayISO copies isoDate.
-- Four overlapping parser property files.
-- The ring's loading skeleton follows the Food tab's chosen day, not today.
+- newTodaySession sets the English label 'Today' (src/lib/data/gymStore.ts:90). Other screens may show session.date directly and go stale at midnight; saved labels also don't follow a change of app language.
+- "Not now" on Win back uses router.back(), not closeOrFallback.
+- TodayCard has no test for its focus revalidate after a failed read.
+- exercise-progress.tsx searches the whole library when the name is empty.
+- The freeze sheet gives no reason when Done is off because the last workout wasn't yesterday.
 
 NEXT
-Add the "Meals today" decision to the Decide list in loop/NOTES_phase4.md, then continue the Row 31 soak.
+Grep for session.date readers and fix any that go stale at midnight, then continue the Row 31 soak.
