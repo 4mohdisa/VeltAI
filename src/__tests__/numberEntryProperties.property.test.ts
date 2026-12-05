@@ -112,3 +112,35 @@ describe('whole-number rounding of a long pasted decimal', () => {
     expect(keptEntry('.', 'numeric', 5)).toBe('');
   });
 });
+
+describe('decimal entries at the pad caps', () => {
+  // The pads cap an entry at 5 characters (gym, planned values, Quick add) or 6
+  // (NumberEntryBar's default, food detail).
+  const PAD_CAPS = [5, 6];
+
+  it('read every entry a pad allows as a finite number, or unset when it has no digit', () => {
+    const pick = pickFrom(1472);
+    let read = 0;
+    for (let i = 0; i < RUNS; i++) {
+      const raw = text(pick, pick([TOKENS, NO_MINUS]));
+      const kept = keptEntry(raw, 'decimal', pick(PAD_CAPS));
+      if (kept === null) continue;
+      const n = entryNumber(kept);
+      // A kept "." is an unfinished entry (NumberEntryBar shows it as one): unset, not NaN.
+      const expected = /\d/.test(kept) ? 'finite' : 'unset';
+      const got = n === undefined ? 'unset' : Number.isFinite(n) ? 'finite' : String(n);
+      expect({ raw, kept, got }).toEqual({ raw, kept, got: expected });
+      if (got === 'finite') read++;
+    }
+    expect(read).toBeGreaterThan(100);
+  });
+
+  it('read an uncapped decimal entry of 400 or more digits as unset', () => {
+    // Open question for Isa, not fixed: parseFloat overflows to Infinity past about
+    // 309 digits, so the entry reads as unset without a warning. The pad caps above
+    // make this unreachable through any pad; only an uncapped call can get here.
+    const kept = keptEntry(`${'9'.repeat(400)}.5`, 'decimal', Number.MAX_SAFE_INTEGER);
+    expect(kept).toBe(`${'9'.repeat(400)}.5`);
+    expect(entryNumber(kept ?? '')).toBeUndefined();
+  });
+});

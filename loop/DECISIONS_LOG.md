@@ -17843,3 +17843,14 @@
 - 2026-12-06 01:24 Round 1467 runs the parser property test as the report recommends and as method rotation requires. Jev ranks the same candidates, so no second look is needed.
 - 2026-12-06 01:24 The property test pins open Isa questions (negative figures, 0 reps, non-ASCII digits) in comments and does not change them, because the brief and notes forbid deciding them alone.
 - 2026-12-06 01:24 Three overlapping parser property files are left for the parked merge task, to avoid a large refactor in a soak round.
+- 2026-12-06 01:27 Round 1467 bug accepted: numberEntry whole-number rounding moved to BigInt on the digits (1e+21 was passing the 5-character cap). Clean round count reset to 0.
+- 2026-12-06 01:27 Chose candidate 1 over the diff review: the shared number pad parser feeds six screens and its decimal path has no property coverage yet.
+- 2026-12-06 01:27 Decimal-mode uncapped entries are pinned as unset, not changed, because every pad caps input and Isa has not decided on refusing or reading minus signs.
+- 2026-12-06 01:27 Chose the decimal-mode property test because the last report named it the recommended next step and it is a small, testable soak task.
+- 2026-12-06 01:27 Jev ranked asking first at 64%. Not followed: the brief forbids asking, and the next step is a small run, not a stop or question.
+- 2026-12-06 01:27 Jev risk 1.5 of 2 (confidence 0.28) read as a reason to keep the task small and one round, not as a reason to stop.
+- 2026-12-06 01:27 Step 6 keeps Isa's open questions out of this round (minus refusal, 0 reps, Idempotency-Key, clamps, es and fr).
+- 2026-12-06 01:27 Prompt includes the branch-only rule and stays within the 8 step limit, after the last prompt was rejected for branch wording and step count.
+- 2026-12-06 01:28 Round 1470: chose the decimal-mode cap property over the diff review, because it was the named next step in the 1469 report and it covers the 400+ digit overflow found in the notes.
+- 2026-12-06 01:28 Round 1470: the uncapped case is pinned as unset with a comment, not changed, because Isa has not decided and the pads cannot reach it.
+- 2026-12-06 01:28 Round 1470: no simulator or Maestro, per Isa's rule that they run only in row 23 and the soak rows.
