@@ -216,6 +216,7 @@ export default function LabelScanScreen() {
           protein: body.protein,
           carbs: body.carbs,
           fat: body.fat,
+          ...(fb != null ? { fibre: fb } : {}),
         },
         body,
         {

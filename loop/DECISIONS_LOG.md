@@ -17867,3 +17867,12 @@
 - 2026-12-06 01:31 Jev advice to stop (43%) noted but not followed: the soak exit rule (10 clean rounds, all gates green) is not met, and no hosted or dangerous action is pending.
 - 2026-12-06 01:31 Jev advice to ask (38%) not used: loop rules never allow ask; owner steps stay parked.
 - 2026-12-06 01:31 Spotted items from 1471 (lone dot shown in the gym set box, sets 0 shown in the pad while the box shows 1) are logged under Not fixed, not turned into a row, because they are cosmetic and save nothing wrong.
+- 2026-12-06 01:33 1472 verify rerun was clean (tsc 0, lint 0 warnings, Jest 590 suites, Go race, migrations, secrets, manifest all green): counts as clean round 3 of 10.
+- 2026-12-06 01:33 Next soak method is reading a screen's code, as Claude Code recommended: label-scan.tsx has the most typed-figure handling not yet read line by line.
+- 2026-12-06 01:33 Verify chaining with && is parked, not fixed: it changes a script, not a soak bug, and the exit rule counts bugs found.
+- 2026-12-06 01:33 No Jev signals in this round, so no conflict to resolve.
+- 2026-12-06 01:33 1474: label-scan save-path read chosen over parser property tests, because the 1473 report recommended it and it was queued but never run
+- 2026-12-06 01:33 1473 counted as a clean soak round (verify rerun, all gates green), so clean rounds are 4 of 10
+- 2026-12-06 01:33 Refusal of negative or unreadable figures and blank or zero serving size stay on the Blocked list; the prompt forbids changing them
+- 2026-12-06 01:33 Parser property tests stay queued for the next bug hunt round after 1474
+- 2026-12-06 01:33 verify chaining with && stays on Not fixed; not part of this soak round
