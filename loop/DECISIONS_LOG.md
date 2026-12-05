@@ -17998,3 +17998,8 @@
 - 2026-12-06 02:07 This doc round does not count toward the soak clean streak. The streak stays at 5; the next soak round starts it again from 5.
 - 2026-12-06 02:07 The loop rejected the last prompt for having 8 steps. This prompt has 5 steps, which meets the loop limit, although the brief allows 8.
 - 2026-12-06 02:07 Ignored the Jev ask signal (ask is not allowed). The stop signal does not apply: Rows 23 and 31 are not done.
+- 2026-12-06 02:08 Round 1503 is a clean soak bug hunt on an untouched src/app screen, because Row 23 is still PARTIAL (no Maestro) and the stop rule is not met.
+- 2026-12-06 02:08 Corrected the Status line in the notes to 41 rows, 39 BUILT, 2 PARTIAL (rows 23 and 31), as the latest report found from the table.
+- 2026-12-06 02:08 Kept the owner check pending notes and the Decide list (item 4, Meals today) as they are, since they need Isa.
+- 2026-12-06 02:08 Stop is not allowed yet: Row 23 needs Maestro installed by Isa, so the loop keeps running soak rounds.
+- 2026-12-06 02:08 Ask is not used: the Isa rule is park and carry on.
