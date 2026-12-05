@@ -18352,3 +18352,7 @@
 - 2026-12-06 04:14 Handover said to read .git/HEAD to confirm the branch, but the notes say never read .git. Followed the stricter rule; the loop script owns branch checks.
 - 2026-12-06 04:14 Round 1586 is a review round. A file change needs a failing test first and a mutation check. No change is allowed without a found bug.
 - 2026-12-06 04:14 Kept the 1588 checkpoint plan. Full suites stay off this round.
+- 2026-12-06 04:18 Chose the recipe search kcal formatting over the planned property tests. Concrete reason: the flagged task's remaining item (finding b, rounded kcal per 100 g compounding in recipe scaling) needs an unrounding change that waits on Isa's serving drift decision, so a follow-up round on it would be blocked. The formatting bug is small, visible on the same screen, and can be fixed now with one failing test.
+- 2026-12-06 04:18 Flagged-task follow-up uses this round's single allowance. The rounding item stays parked under the serving drift decision in OWNER_CHECKS_phase4.md.
+- 2026-12-06 04:18 Property tests on the serving rescale move to round 1588 and the checkpoint follows at 1589.
+- 2026-12-06 04:18 Prompt capped at 5 numbered steps (existing notes rule), though the brief allows up to 8.

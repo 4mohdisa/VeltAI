@@ -276,7 +276,7 @@ export default function NewRecipeScreen() {
                       </Text>
                       <Text variant="footnote" color={color.secondaryLabel}>
                         {r.brand ? `${r.brand} · ` : ''}
-                        {t('newRecipe.kcalPer100', { kcal: r.kcalPer100 })}
+                        {t('newRecipe.kcalPer100', { kcal: formatNumber(r.kcalPer100) })}
                       </Text>
                     </View>
                     <Icon name="add" size={20} color={color.label} />
