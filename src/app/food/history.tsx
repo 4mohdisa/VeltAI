@@ -26,6 +26,7 @@ import { haptics } from '@/lib/haptics';
 import { dateLocale, formatCalories } from '@/lib/formatting';
 import { api } from '@/lib/api';
 import { useFoodStore } from '@/lib/data/foodStore';
+import { isoDate } from '@/lib/date/localDate';
 import { GYM_SESSION_HYDRATE_LIMIT } from '@/lib/data/hooks';
 import { storeInSession } from '@/lib/data/session';
 import { queueSession, subscribe } from '@/lib/offline/queue';
@@ -39,7 +40,7 @@ type DayRow = { iso: string; offset: number; kcal: number; gym: boolean };
 function isoDaysAgo(offset: number): string {
   const d = new Date();
   d.setDate(d.getDate() - offset);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return isoDate(d);
 }
 
 /** "Today" / "Yesterday", else a short date in the app language (not the device's). */

@@ -19,12 +19,10 @@ import type { EntryMethod, FoodResult, MealSlot, SavedFood } from '@/lib/mock/da
 import type { BarcodeProduct, FoodPer100 } from '@/lib/food/barcode';
 import type { QueuedMutation } from '@/lib/offline/queue';
 import type { MacroGoals, ServerEntitlement } from '@/lib/settings/store';
+import { isoDate } from '@/lib/date/localDate';
 import { formatRelativeDate } from '@/lib/formatting';
 
-export const todayISO = (): string => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
+export const todayISO = (): string => isoDate();
 
 /** True for server-generated UUIDs (vs local `it_…`/`s1` mock ids) — used to
  *  skip background API calls that could never address a real row. */

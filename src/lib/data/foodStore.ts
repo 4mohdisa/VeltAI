@@ -31,6 +31,7 @@ import {
 } from '@/lib/mock/data';
 import type { ScanItemStatus } from '@/lib/types';
 import type { FoodLogPatch, ScanConfidenceFactor } from '@/lib/api';
+import { isoDate } from '@/lib/date/localDate';
 import { isDevBuild } from '@/lib/env';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import type { FeatureKey } from '@/lib/feedback/features';
@@ -109,16 +110,6 @@ export type ScannedItemPatch = Partial<
 let counter = 0;
 const nextId = (prefix: string) => `${prefix}_${Date.now().toString(36)}_${(counter++).toString(36)}`;
 
-/** The DEVICE-local calendar date as YYYY-MM-DD. Duplicated from ./mappers
- *  rather than imported: mappers imports this module's types, and the cycle
- *  breaks the node test environment. Same implementation, same contract. */
-function localToday(): string {
-  const d = new Date();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${m}-${day}`;
-}
-
 const seedSaved = (): SavedFood[] => (isDevBuild() ? mockSavedFoods.map((f) => ({ ...f })) : []);
 
 function seedMeals(): StoredMeal[] {
@@ -143,7 +134,7 @@ function seedMeals(): StoredMeal[] {
  *  than showing today's meals again under a different date. */
 function seedByDate(): Record<string, StoredMeal[]> {
   const meals = seedMeals();
-  return meals.length > 0 ? { [localToday()]: meals } : {};
+  return meals.length > 0 ? { [isoDate()]: meals } : {};
 }
 
 // Under-review ('ready') and 'failed' scan rows aren't logged yet, so they
@@ -282,7 +273,7 @@ const withoutItem = (meals: StoredMeal[], itemId: string): StoredMeal[] =>
 
 export const useFoodStore = create<FoodState>((set) => {
   const initial = seedByDate();
-  const today = localToday();
+  const today = isoDate();
   return {
     selectedDate: today,
     selectedOn: today,
@@ -294,16 +285,16 @@ export const useFoodStore = create<FoodState>((set) => {
     deletedIds: {},
     reset: () => {
       const fresh = seedByDate();
-      const day = localToday();
+      const day = isoDate();
       return set({ selectedDate: day, selectedOn: day, byDate: fresh, meals: fresh[day] ?? [], savedFoods: seedSaved(), heldEdits: {}, ownEdits: {}, deletedIds: {} });
     },
 
     setSelectedDate: (date) =>
-      set((s) => ({ selectedDate: date, selectedOn: localToday(), meals: s.byDate[date] ?? [] })),
+      set((s) => ({ selectedDate: date, selectedOn: isoDate(), meals: s.byDate[date] ?? [] })),
 
     followToday: () =>
       set((s) => {
-        const day = localToday();
+        const day = isoDate();
         if (s.selectedDate !== s.selectedOn || s.selectedOn === day) return s;
         return { selectedDate: day, selectedOn: day, meals: s.byDate[day] ?? [] };
       }),

@@ -6,6 +6,7 @@
 // (supabase/migrations/20260711000001_initial_schema.sql).
 import { recordApiCall, reportApiFailure } from '@/debug';
 import { todayISO } from '@/lib/data/mappers';
+import { isoDate } from '@/lib/date/localDate';
 import type { FeatureKey, FeatureRating } from '@/lib/feedback/features';
 
 // Deploy-time config, no code edit needed: set EXPO_PUBLIC_API_URL to the
@@ -1338,7 +1339,7 @@ export const api = {
           const now = new Date();
           // The device's calendar day, not UTC: toISOString() files an
           // Australian morning brief under yesterday.
-          const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+          const today = isoDate(now);
           return {
             id: `brief-${today}`,
             brief: r.brief,

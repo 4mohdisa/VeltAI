@@ -14,6 +14,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
+import { isoDate } from '@/lib/date/localDate';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { Async } from './hooks';
 
@@ -76,11 +77,7 @@ export function useLoggedDays(): LoggedDays {
 
 // --- pure date helpers, exported so the node suite can test them directly -----
 
-/** ISO YYYY-MM-DD for a Date, in the DEVICE's calendar (never UTC — a log made
- *  at 9pm local must not be filed under tomorrow). */
-export function isoDate(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
+export { isoDate };
 
 /** Parse an ISO day into a LOCAL midnight Date. `new Date('2026-01-15')` parses
  *  as UTC and lands on the previous day west of Greenwich. */

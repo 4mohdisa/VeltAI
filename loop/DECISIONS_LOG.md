@@ -18409,3 +18409,7 @@
 - 2026-12-06 04:40 Clean streak counted as 1 of 10 for checkpoint 1596 (green, no new bug), per the notes rule.
 - 2026-12-06 04:40 Row 23 stays PARTIAL until flows are written; Maestro install is an owner step, so it is not a blocker for the soak.
 - 2026-12-06 04:40 Notes condensed to stay under 600 words. Parked and Isa items are kept, finished work is removed.
+- 2026-12-06 04:43 Chose the local-date consolidation: it is a duplicate-review soak method and a differing copy would be a real timezone bug. Smaller than the rounding decisions, which need Isa.
+- 2026-12-06 04:43 Counted round 1597 as a clean round (merged property files, fibre property added, mutation check caught the planted bug, no new bug). Clean streak is now 2 of 10.
+- 2026-12-06 04:43 Kept the local-date helper step pinned first, so no behaviour changes without a failing test.
+- 2026-12-06 04:43 Jev signal ranks run at 47%, ask 31%, stop 22%; run chosen, which matches the brief's no-question rule. Jev is not mentioned in the prompt.
