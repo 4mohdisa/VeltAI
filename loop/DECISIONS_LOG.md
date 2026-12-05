@@ -17876,3 +17876,7 @@
 - 2026-12-06 01:33 Refusal of negative or unreadable figures and blank or zero serving size stay on the Blocked list; the prompt forbids changing them
 - 2026-12-06 01:33 Parser property tests stay queued for the next bug hunt round after 1474
 - 2026-12-06 01:33 verify chaining with && stays on Not fixed; not part of this soak round
+- 2026-12-06 01:35 1474 accepted: label scan fibre was missing from the day entry (a real bug), fixed with labelScanFibre.render.test.tsx. Soak clean count reset to 0.
+- 2026-12-06 01:35 1475 chose the servingToCanonical property test over parser work, as the 1474 report recommends. Every label save goes through it.
+- 2026-12-06 01:35 The latest handover (rounds 1434 to 1455) lists Row 33 as DIFFERENT and is stale. NOTES status (Row 33 BUILT, groups 3 to 13 parked) is used.
+- 2026-12-06 01:35 Label scan saving ml as quantityG is a data model decision, not a label scan fix. Kept on Not fixed.
