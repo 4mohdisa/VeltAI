@@ -18077,3 +18077,9 @@
 - 2026-12-06 02:31 Ask action not used; Jev ask signal (46%) overridden because Isa has said never to ask and park instead.
 - 2026-12-06 02:31 Grep sweep of session.date readers and newTodaySession English Today moved to next round, after checkpoint result is known.
 - 2026-12-06 02:31 Checkpoint prompt makes no edits, so no failing test is fixed mid checkpoint; failures go to next round.
+- 2026-12-06 02:32 Chose the grep sweep: it was the open NEXT item from the handover and the midnight bug class is still unswept.
+- 2026-12-06 02:32 Kept the Row 31 soak running: Row 23 needs Isa's Maestro install and E2E_EMAIL, which is an owner step, so it is not a reason to stop.
+- 2026-12-06 02:32 Kept newTodaySession's English 'Today' out of scope: the app language is forced to English at launch, so this is parked, not fixed.
+- 2026-12-06 02:32 Rewrote the rejected prompt to 5 numbered steps, because the loop limit is 5 (the brief's 8 step allowance is overridden by the loop script). Every point from the last report is kept.
+- 2026-12-06 02:32 Chose the grep sweep: it is the NEXT item in the latest report and the soak needs new bug finds. Jev says ask, but this is never an option.
+- 2026-12-06 02:32 Kept the English 'Today' label in newTodaySession out of this round. It is low risk and parked, so the sweep stays small.
