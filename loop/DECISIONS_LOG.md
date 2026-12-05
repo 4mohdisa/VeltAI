@@ -17652,3 +17652,8 @@
 - 2026-12-06 00:10 Kept the checkpoint, not the Jev top pick (label scan property at 81%): the loop note for this round requires a checkpoint with no file changes, and the 1422 report had a clean-round reset that needs a full gate confirmation before more bug hunting.
 - 2026-12-06 00:10 Label scan property round moved to round 1424, after the checkpoint, so the parser fix is tested against a green baseline.
 - 2026-12-06 00:10 Row 31 clean round count stays at 0 of 10. Checkpoint rounds do not count.
+- 2026-12-06 00:12 1424: label scan property round, as queued in the notes. Counts toward Row 31 if no bug is found; a bug resets the clean count.
+- 2026-12-06 00:12 1424: Jev ranked the same pick first (label scan), so no second look was needed.
+- 2026-12-06 00:12 1424: the previous prompt was rejected for having 8 numbered steps (loop max 5). Rewrote it with 5 numbered steps; the brief's 8-step limit is superseded by the loop's rejection, so 5 is used.
+- 2026-12-06 00:12 1424: label scan amount property round chosen; Jev and the loop queue agree.
+- 2026-12-06 00:12 1424: the rejected prompt's content is kept, only the step count changed. No es or fr text touched.

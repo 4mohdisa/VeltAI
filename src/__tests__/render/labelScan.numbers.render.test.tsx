@@ -1,7 +1,8 @@
-// Label scan review (src/app/food/label-scan.tsx), typed numbers: a minus is not
-// saved, every number box caps its length, a lone point in fibre is unknown, not
-// 0 g, and an entry over the server's bounds is never saved or queued. Same
-// harness as labelScan.render.test.tsx.
+// Label scan review (src/app/food/label-scan.tsx), typed numbers: a negative or
+// unreadable figure is refused and says why (round 1424; it used to save as 0),
+// every number box caps its length, a lone point in fibre is unknown, not 0 g,
+// and an entry over the server's bounds is never saved or queued. Same harness
+// as labelScan.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import LabelScanScreen from '@/app/food/label-scan';
@@ -100,9 +101,15 @@ beforeEach(() => {
   useToastStore.getState().dismiss();
 });
 
-test('a minus is never saved: a negative protein saves as 0', async () => {
-  await typeAndSave({ 'Protein (g)': '-5' });
-  expect(savedBody().protein).toBe(0);
+test.each([
+  ['a negative protein', { 'Protein (g)': '-5' }, en.labelScan.amountNegative],
+  ['a negative fibre', { 'Fibre (g)': '-2' }, en.labelScan.amountNegative],
+  ['an unreadable protein', { 'Protein (g)': '5g' }, en.labelScan.amountNotNumber],
+  ['an unreadable calorie figure', { 'Calories per serving': 'abc' }, en.labelScan.amountNotNumber],
+])('%s is not saved as 0, it is refused and says why', async (_name, typed, message) => {
+  await typeAndSave(typed);
+  expect(mockSaveFoodLog).not.toHaveBeenCalled();
+  expect(useToastStore.getState().current).toMatchObject({ message, tone: 'error' });
 });
 
 test('a lone point in fibre is unknown, not 0 g', async () => {

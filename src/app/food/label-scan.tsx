@@ -36,6 +36,7 @@ import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradeP
 import { mealSlotName } from '@/lib/mealSlotName';
 import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
+import { typedFigure, typedNumber } from '@/lib/food/customFoodValues';
 import { queueSession } from '@/lib/offline/queue';
 import type { MealSlot } from '@/lib/mock/data';
 
@@ -45,13 +46,8 @@ type Band = 'High' | 'Medium' | 'Low';
 const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
-// A typed amount: digits with at most one decimal point or comma (2,5 is 2.5).
-// Blank, a lone point, a minus or anything else is null.
-const amount = (s: string): number | null => {
-  const t = s.trim().replace(',', '.');
-  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
-};
-const num = (s: string): number => amount(s) ?? 0;
+// What a typed figure shows in the totals; saving reads it with typedFigure.
+const num = (s: string): number => typedNumber(s) ?? 0;
 // Same cap as NumberEntryBar's default.
 const AMOUNT_MAX_LENGTH = 6;
 // Task thresholds: >=80 High, >=50 Medium, else Low.
@@ -157,12 +153,13 @@ export default function LabelScanScreen() {
     if (sending.current) return;
     const qty = servings;
     const size = num(servingSize) || 100;
-    const cal = num(calories);
-    const p = num(protein);
-    const c = num(carbs);
-    const f = num(fat);
+    // A negative or unreadable figure reaches the entry limit check below, which refuses it.
+    const cal = typedFigure(calories);
+    const p = typedFigure(protein);
+    const c = typedFigure(carbs);
+    const f = typedFigure(fat);
     // An empty or unreadable fibre field is unknown, so it is left out rather than saved as 0 g.
-    const fibrePer = amount(fibre);
+    const fibrePer = typedNumber(fibre);
     const fb = fibrePer == null ? undefined : fibrePer * qty;
     // A typed "1 cup" or "2 tbsp" is stored in ml at Australian sizes, not as
     // 1 g; grams stay grams.
