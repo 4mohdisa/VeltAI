@@ -17818,3 +17818,8 @@
 - 2026-12-06 01:14 The relaunch check runs as a soak round because simulator runs are allowed there. It is not a new Row 23 flow.
 - 2026-12-06 01:14 Prompt kept to 5 numbered steps because the loop rejected the 6-step prompt. The brief allows 8, so this is a script limit to note for Isa.
 - 2026-12-06 01:14 Round 1461 is verification, so it does not count toward the Row 31 clean-round total.
+- 2026-12-06 01:15 Chose verification over Jev's ask: the action 'ask' is not allowed by the brief, and this round can be completed without Isa. Its result is needed to close the flagged last report, so this is a concrete reason Jev cannot see.
+- 2026-12-06 01:15 The dev-mode warning bar is expected while Clerk and RevenueCat keys are absent. It is not a bug. Recorded as an owner check and not quietened in code.
+- 2026-12-06 01:15 Row 32 stays BUILT with owner check pending. Its Isa-only items remain in OWNER_CHECKS_phase4.md.
+- 2026-12-06 01:15 The report's 'no type check run' flag is closed by this round's tsc and targeted Jest run, not by a repeat of the same task.
+- 2026-12-06 01:15 Row 23 is still PARTIAL. Its Maestro install and flows are queued after the soak verification, since the brief runs simulator work only in row 23 and the soak rows.

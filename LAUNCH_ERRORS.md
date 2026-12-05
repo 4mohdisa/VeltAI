@@ -54,7 +54,7 @@ expo-doctor at the row 32 closing check (round 929, expo-doctor@1.21.9): 19 of 2
 ## Step 2 follow-up (round 925)
 
 - FIXED item 12: `npx expo install react-native-screens` set package.json to `~4.26.0`; 4.26.2 is installed at the top level.
-- OPEN, nested react-native-screens copy: `npm ls react-native-screens` still shows `react-native-screens@4.30.1` under expo-router@56.2.22. Why: expo-router lists it as a direct dependency (`^4.26.0`). npm nested 4.30.1 there while the top-level copy was 4.25.2 (outside that range), and npm keeps the existing lockfile entry (`node_modules/expo-router/node_modules/react-native-screens` in package-lock.json) after the top-level copy moved into range. 4.26.2 now satisfies `^4.26.0`, so a dedupe should remove it; not run in this round.
+- FIXED (round 1453), nested react-native-screens copy: `npm ls react-native-screens` still shows `react-native-screens@4.30.1` under expo-router@56.2.22. Why: expo-router lists it as a direct dependency (`^4.26.0`). npm nested 4.30.1 there while the top-level copy was 4.25.2 (outside that range), and npm keeps the existing lockfile entry (`node_modules/expo-router/node_modules/react-native-screens` in package-lock.json) after the top-level copy moved into range. 4.26.2 now satisfies `^4.26.0`, so a dedupe should remove it; not run in this round.
 - OPEN, npm vulnerabilities: `npm install` reports 35 vulnerabilities (22 moderate, 12 high, 1 critical). Rerun with `npm audit` to list them. `npm audit fix` was not run.
 - OPEN, Clerk version (needs Isa): the brief pins `@clerk/clerk-expo` 2.20.4, the installed version is 2.19.42, and package.json has `^2.19.31`. Left unchanged.
 

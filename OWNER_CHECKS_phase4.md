@@ -215,6 +215,7 @@ Details are in LAUNCH_ERRORS.md.
 - [ ] **Nested react-native-screens 4.30.1.** It is under expo-router from the earlier 4.25.2 install. The top level is now 4.26.2, which satisfies expo-router's `^4.26.0`, so `npm dedupe react-native-screens` should remove it.
 - [ ] **43 optional platform packages missing from package-lock.json.** `npm install --dry-run` lists lightningcss, @unrs/resolver-binding and @sentry/cli builds for Linux, Windows, Android and wasm. A plain `npm install` would add them to the lock file; decide whether to run it. Item 25.
 - [ ] **35 npm audit findings** (22 moderate, 12 high, 1 critical). Run `npm audit` to list them; `npm audit fix` has not been run.
+- [ ] **Yellow 'Open debugger to view warnings' bar in local dev mode.** It is expected while the Clerk and RevenueCat development keys are absent: the two warnings in src/lib/auth/clerkEnv.ts:18 and src/lib/billing/purchases.ts:97 are intentional. Isa may hide them locally or add the keys.
 
 ## Post launch UI
 
