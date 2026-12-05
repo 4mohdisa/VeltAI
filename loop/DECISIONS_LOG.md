@@ -18109,3 +18109,8 @@
 - 2026-12-06 02:43 1534: took Jev's top pick (TodayCard double mount read) over my earlier suggestion. Reason: my earlier pick (exercise-progress empty name) is already done in 1533, the last report named this task as NEXT, and it is small and testable with a failing test first. Jev cannot see that the report already flagged it, so the choice is consistent.
 - 2026-12-06 02:43 1534: no change to the rule that background reads fail silently. The TodayCard fix keeps the focus re-read for real returns from other screens.
 - 2026-12-06 02:43 1534: no change to Decide items for Isa. Gemini model shutdown (1 Dec) and Maestro install remain Isa's urgent steps.
+- 2026-12-06 02:44 Chose the gym account-switch audit because the row 31 clean streak is 0 and the handover named it as the next candidate.
+- 2026-12-06 02:44 Did not pick the Win back fallback: it waits on Isa's choice (Decide 10), and the loop never asks.
+- 2026-12-06 02:44 Jev ranks ask first (not allowed) and stop second. Kept run because row 31 is not at its exit rule yet (clean streak 0), and the soak needs more clean rounds. Low Jev confidence, so this is a small round.
+- 2026-12-06 02:44 Session.date readers that go stale at midnight were ruled out in rounds 1526 and 1527, so they are not a candidate.
+- 2026-12-06 02:44 Row 23 stays blocked on owner steps (Maestro install, E2E account). It is not a reason to stop before the soak exit.
