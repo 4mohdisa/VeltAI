@@ -242,3 +242,4 @@ Nothing new is needed: `verify:go`, `verify:migrations` and `db:reset` refuse to
 ## Decisions for Isa (Row 31)
 
 - Round 1576: (1) a serving edited then edited back can drift a few kcal, because basisOf rescales from the row's rounded saved values; keep a per 100 g basis on logged rows, or accept the drift? (2) backend/internal/goals/goals.go:405 uses a 1200 kcal floor when sex is unknown, the app uses 1500; align them?
+- Round 1580: a saved food or meal the server refuses with a 4xx other than 401 stays in the list with no message. Show a message and drop it, or leave it for the next refresh?

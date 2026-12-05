@@ -18305,3 +18305,8 @@
 - 2026-12-06 03:57 Named the three screens in one prompt, which is within the rule of up to 3 screens of the same kind.
 - 2026-12-06 03:57 Kept the Row 31 clean streak at 0 of 10, since this round fixes a bug and a bug resets the streak.
 - 2026-12-06 03:57 Stricter rule applied: no full suite on this non checkpoint round, and no git at all, including read only.
+- 2026-12-06 04:01 Kept rotation: 1580 is the diff review, per the method rotation in the notes. The report's 4xx fix is a product question on the Isa list (item 13), so it is parked, not built.
+- 2026-12-06 04:01 No git for the diff: git is forbidden even read only, so the review uses the files named in Row 31 notes for rounds 1560 to 1579.
+- 2026-12-06 04:01 Added the 4xx refusal question to OWNER_CHECKS_phase4.md (one line) so Isa can decide show error or stay silent.
+- 2026-12-06 04:01 Recorded the second confirm on a double tap in the food sheet as parked (only the second Delete is ignored, the first confirm can still open twice).
+- 2026-12-06 04:01 Saved meal Delete does not exist in SavedMealsList.tsx, so the 1579 saved meal item is closed as not applicable.

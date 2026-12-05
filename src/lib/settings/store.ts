@@ -12,7 +12,7 @@ import { mockUser } from '@/lib/mock/data';
 import { isObject, withFields } from '@/lib/data/gymShapes';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
-import { calorieFloor } from '@/lib/onboarding/deriveTargets';
+import { withCalorieFloor } from '@/lib/onboarding/deriveTargets';
 import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
 import { readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import type { Sex } from '@/lib/types';
@@ -286,8 +286,7 @@ export const CALORIE_TARGET_MAX = 10000;
  * profile still holds its default.
  */
 export function clampCalories(n: number, sex?: Sex): number {
-  const min = calorieFloor(sex ?? useUserStore.getState().profile.sex);
-  return Math.min(CALORIE_TARGET_MAX, Math.max(min, Math.round(n)));
+  return Math.min(CALORIE_TARGET_MAX, withCalorieFloor(sex ?? useUserStore.getState().profile.sex, Math.round(n)));
 }
 
 // --- Selectors --------------------------------------------------------------
