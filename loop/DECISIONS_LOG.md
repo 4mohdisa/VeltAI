@@ -17788,3 +17788,8 @@
 - 2026-12-06 00:56 Used the notes queue (1453 to 1456) over the handover summary, which is from rounds 1416 to 1433 and is stale.
 - 2026-12-06 00:56 Jev said ask 69% and stop 12%. Not followed: the loop never asks, and stopping blocks Rows 32 and 33. Risk of the dedupe is limited to local dependencies, and the step says to report instead of adding packages.
 - 2026-12-06 00:56 Launch screenshot goes to /tmp, not the repo, per the screenshot rule.
+- 2026-12-06 01:02 1455: Row 33 group 1 first, because the plan order and the loop queue both put it before group 2 and it was never captured.
+- 2026-12-06 01:02 1455: Kept the prompt to 5 steps and at most 3 screens, per the loop cap and Isa's speed rule.
+- 2026-12-06 01:02 1455: Accepted the 1454 dedupe result: one react-native-screens copy at 4.26.2, matching the Expo SDK pin. The lock file was edited by hand, no packages added, pods updated to match node_modules. Launch crash counted as fixed.
+- 2026-12-06 01:02 1455: Row 32 stays PARTIAL until the rest of LAUNCH_ERRORS.md (tsc, lint, export, doctor items) is confirmed clean.
+- 2026-12-06 01:02 1455: Kept the 43 optional platform packages question for Isa, not changed in package-lock.json.

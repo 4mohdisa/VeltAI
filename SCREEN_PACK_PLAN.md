@@ -20,6 +20,11 @@ Preview, Sign up, Measurements, Body type, Targets, Paywall, Done.
 | Welcome | `/onboarding` | `src/app/onboarding/index.tsx` | static |
 | Sign up or sign in | `/onboarding/signup` | `src/app/onboarding/signup.tsx` | loading, data |
 
+Status (round 1455): captured, 3 of 3, on the iPhone 17 Pro simulator (iOS 26.5) in light
+mode against the local backend. Launch gate in its loading state, Welcome, and Sign in
+(data) in local dev auth mode. The Sign in loading state was not captured. Every frame shows
+the dev-only "Open debugger to view warnings" bar.
+
 ## 2. Onboarding
 
 | Screen | Route | File | States |
