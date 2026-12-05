@@ -1,38 +1,39 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1500 to 1524
+HANDOVER: Lume, branch loop/phase4, rounds 1526 to 1542
 
 STATUS
-No row in PHASE4_ROWS.md changed status. The table has 41 rows: 39 BUILT (owner check pending on 20, 23, 26, 27 and 32; row 33 partial) and 2 PARTIAL (23, no Maestro; 31, soak). The summary line now reads "Built or exact: 39 of 41". The last checkpoint (round 1524) was green: tsc 0 errors, Jest 603 suites, 5,148 tests, 10 snapshots. Go race (round 1520): 50 packages ok, 0 races. Several rounds fixed bugs, so the soak clean streak has reset.
+No row in PHASE4_ROWS.md changed status. 39 of 41 rows are BUILT; 23 (no Maestro) and 31 (soak) are PARTIAL. Last checkpoint (round 1538) was green: tsc 0 errors, Jest 610 suites, 5,159 tests, 10 snapshots. Go race (round 1540): 50 packages ok (33 from cache), 0 races. Rounds 1537 and 1542 fixed bugs, so the soak clean streak is 0.
 
-BUILT THIS SESSION (Row 31 fixes, each with a test that failed first)
-- 1506: the freeze sheet's Done follows midnight via useLocalDay (src/app/gym/freeze.tsx; test render/freezeMidnight).
-- 1508 and 1509: Resubscribe uses usePushOnce on Win back and on Subscription (src/app/profile/winback.tsx, subscription.tsx).
-- 1512 and 1514: My Workouts and My schedule read again on return and guard their pushes. New shared hook useRevalidateOnReturn in src/lib/nav.ts. Tests: render/gymTemplatesReturn, render/gymScheduleReturn.
-- 1515: a failed useApi revalidate keeps the loaded data (src/lib/data/gymSchedule.ts). The gym session screen now uses refetch after a save, so a failed read still hides Finish and stops an unconfirmed second save of the day. Eight session test mocks now return refetch.
-- 1523: Gym history names each day at render against useLocalDay (src/app/gym/history.tsx). GymData.sessions is typed StoredGymSession (src/lib/data/hooks.ts).
+BUILT (Row 31; each fix had a failing test first unless noted)
+- 1529: Not now on Win back uses closeOrFallback('/profile/subscription') (src/app/profile/winback.tsx).
+- 1531: the freeze sheet's caption says why Done is off; Done is off whenever there is a reason (src/app/gym/freeze.tsx, en key gym.freeze.notYesterday, listed English-only in src/__tests__/localeParity.test.ts).
+- 1533: useExercises(null) skips the read; exercise-progress passes null for an empty name (src/lib/data/gymSchedule.ts).
+- 1534: TodayCard uses useRevalidateOnReturn, so it reads once on mount (src/components/gym/TodayCard.tsx).
+- 1537: runFlush shows "discarded" only for the signed-in user's own dropped writes (src/lib/offline/queue.ts).
+- 1542: label scan Capture ignores a reply after the screen closed or the session changed. New shared hook src/lib/useMounted.ts, also used by barcode-scan.tsx. Round 1542 has no line in PHASE4_ROWS.md yet; add one.
+- Tests only, no fix needed: 1530 TodayCard focus retry; 1536 freeze account switch.
+- Clean rounds: 1526, 1527 and 1541 (stale dates), 1528 (week screen), 1535 (gym account switch).
 
 IN PROGRESS
 Nothing open.
 
 DECISIONS
-- A double push is treated as a bug; fix it with usePushOnce.
-- Background reads fail silently; only a load or refetch shows the error state.
-- A read whose failure must block a write uses refetch, not revalidate.
-- New strings English only. Tests go in src/__tests__/render for screens.
-- The exercise-progress kg label is Decide item 9 (needs a unit in the progress read plus an lb key).
+- Stale-date hunts are done; three rounds found nothing. Switch methods.
+- An existing test that asserts a bug gets corrected, with its wording updated.
+- An English-only key goes in the ENGLISH_ONLY list in localeParity.test.ts.
+- Mutation-check a test that passes on its first run: remove the guard from a backup copy, run the test, then restore the file and check it with cmp.
 
 GOTCHAS
-- No timeout command on this Mac; use a perl alarm.
-- Local jest.mock('expo-router') factories need useFocusEffect if the screen calls it.
-- jest.mock factories may only reference mock* variables.
-- The loop script rewrites loop/NOTES_phase4.md; don't edit it unless asked.
+- The repo has no Prettier config, so prettier --check flags every file; ignore it.
+- The shared expo-router mock's canGoBack returns true; mock it locally to test fallbacks.
+- To fire focus more than once, capture the callbacks in a mockFocusCallbacks Set.
+- In zsh a $files list is one word; use bash -c.
 - Logs go in /tmp/lume-soak/.
 
 SPOTTED, NOT FIXED
-- newTodaySession sets the English label 'Today' (src/lib/data/gymStore.ts:90). Other screens may show session.date directly and go stale at midnight; saved labels also don't follow a change of app language.
-- "Not now" on Win back uses router.back(), not closeOrFallback.
-- TodayCard has no test for its focus revalidate after a failed read.
-- exercise-progress.tsx searches the whole library when the name is empty.
-- The freeze sheet gives no reason when Done is off because the last workout wasn't yesterday.
+- Saved foods' Add has no double-tap guard, so a quick double tap logs twice. Isa to decide; the list stays open by design.
+- Photo capture and label scan can open AI consent after the user has left, if they leave during the consent check.
+- newTodaySession saves the English 'Today' (gymStore.ts:90). Parked: no screen shows it.
+- Win back's back button falls back to the home tab; Not now falls back to Subscription. Isa to decide.
 
 NEXT
-Grep for session.date readers and fix any that go stale at midnight, then continue the Row 31 soak.
+Apply the leave-mid-request check to the AI query screen, the insights and morning brief cards, and scan calibration.
