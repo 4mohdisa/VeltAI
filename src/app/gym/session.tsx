@@ -62,6 +62,7 @@ type RowState = {
   checked: boolean;
   expanded: boolean; // inline log form open
   sets: SetEntry[]; // strength
+  unit?: string; // the weight unit `sets` were seeded in, kept if a later history read changes the seed
   duration: string; // cardio (no-schema fallback)
   distance: string; // cardio (no-schema fallback)
   params: LoggedParameters; // cardio with a schema
@@ -118,17 +119,17 @@ const seedOf = (row: Row) => ({
 const unitOf = (values: { weight_unit?: string }, weightUnit: WeightUnit) => values.weight_unit ?? weightUnit;
 
 // Prefill the log form with one row per set, seeded with the reps and weight the
-// exercise was last logged with, else the planned ones.
-function seedSets(row: Row): SetEntry[] {
+// exercise was last logged with, else the planned ones, and the unit that weight is in.
+function seedSets(row: Row, weightUnit: WeightUnit): Pick<RowState, 'sets' | 'unit'> {
   const p = seedOf(row);
   const count = Math.min(Math.max(p.sets ?? 3, 1), 12);
   const reps = p.reps != null ? String(p.reps) : '';
   const weight = p.weight != null ? String(p.weight) : '';
-  return Array.from({ length: count }, () => ({ reps, weight }));
+  return { sets: Array.from({ length: count }, () => ({ reps, weight })), unit: unitOf(p, weightUnit) };
 }
 
 // Extras arrive already-logged (the user just set their planned values in the picker).
-function seededState(row: Row): RowState {
+function seededState(row: Row, weightUnit: WeightUnit): RowState {
   if (row.isCardio) {
     return {
       ...EMPTY_STATE,
@@ -136,7 +137,7 @@ function seededState(row: Row): RowState {
       duration: row.planned.duration_minutes != null ? String(row.planned.duration_minutes) : '',
     };
   }
-  return { ...EMPTY_STATE, checked: true, sets: seedSets(row) };
+  return { ...EMPTY_STATE, checked: true, ...seedSets(row, weightUnit) };
 }
 
 // What an untouched PLANNED row starts as. The chooser's two plan-shaped
@@ -144,10 +145,10 @@ function seededState(row: Row): RowState {
 // of it") starts everything ticked, to untick what was skipped, and 'adjust'
 // ("Different weights") additionally opens each row's numbers. Extras are never
 // affected — the picker already writes their state when they are added.
-function initialStateFor(row: Row, mode: SessionMode | undefined): RowState {
+function initialStateFor(row: Row, mode: SessionMode | undefined, weightUnit: WeightUnit): RowState {
   if (row.isExtra) return EMPTY_STATE;
-  if (mode === 'adjust') return { ...seededState(row), expanded: true };
-  if (mode === 'ticklist') return seededState(row);
+  if (mode === 'adjust') return { ...seededState(row, weightUnit), expanded: true };
+  if (mode === 'ticklist') return seededState(row, weightUnit);
   return EMPTY_STATE;
 }
 
@@ -163,8 +164,8 @@ function summaryOf(row: Row, t: TFunction, weightUnit: WeightUnit): string {
 }
 
 // Collapse a row's state into the single GymExercise the API stores (one row per
-// exercise): the top set by weight drives weight/reps; sets = how many logged. A
-// weight with no unit from the last session or plan is in the user's weight unit.
+// exercise): the top set by weight drives weight/reps; sets = how many logged. The
+// weight is in the unit the sets were seeded in.
 function inputFor(row: Row, st: RowState | undefined, weightUnit: WeightUnit): GymExerciseInput | null {
   if (!st || !st.checked) return null;
   if (row.isCardio) {
@@ -193,7 +194,7 @@ function inputFor(row: Row, st: RowState | undefined, weightUnit: WeightUnit): G
     sets: st.sets.length > 0 ? st.sets.length : undefined,
     reps: top?.reps ?? firstReps,
     weight: top?.weight,
-    weight_unit: top !== null ? unitOf(seedOf(row), weightUnit) : undefined,
+    weight_unit: top !== null ? st.unit : undefined,
     rest_seconds: row.planned.rest_seconds,
     rpe: st.rpe != null && st.rpe >= 1 ? st.rpe : undefined, // 0 = "not set"
   };
@@ -269,7 +270,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
   const dayUnknown = isError && !today && (mode === undefined || !hasExercises);
   // Every read goes through this, so an untouched row looks the same to the
   // rows, to `dirty` and to the completion rate.
-  const stateOf = (row: Row) => states[row.key] ?? initialStateFor(row, mode);
+  const stateOf = (row: Row) => states[row.key] ?? initialStateFor(row, mode, weightUnit);
   const dirty = rows.some((r) => stateOf(r).checked);
   // A ticked row whose form has values sends them as its parameters (inputFor).
   // ParameterForm leaves out a refused value, so a required field missing there
@@ -285,13 +286,13 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
   const toggleCheck = (row: Row) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       return { ...prev, [row.key]: { ...cur, checked: !cur.checked } };
     });
 
   const onLogPress = (row: Row) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       if (cur.expanded) return { ...prev, [row.key]: { ...cur, expanded: false } };
       if (row.isCardio) {
         return {
@@ -305,22 +306,24 @@ function GymSession({ session }: { session: number }): JSX.Element {
           },
         };
       }
-      const sets = cur.sets.length > 0 ? cur.sets : seedSets(row);
-      return { ...prev, [row.key]: { ...cur, expanded: true, checked: true, sets } };
+      const seeded = cur.sets.length > 0 ? {} : seedSets(row, weightUnit);
+      return { ...prev, [row.key]: { ...cur, expanded: true, checked: true, ...seeded } };
     });
 
   const updateSet = (row: Row, idx: number, field: keyof SetEntry, value: string) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       const sets = cur.sets.map((s, i) => (i === idx ? { ...s, [field]: value } : s));
       return { ...prev, [row.key]: { ...cur, sets, checked: true } };
     });
 
   const addSet = (row: Row) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
-      const last = cur.sets[cur.sets.length - 1] ?? seedSets(row)[0];
-      return { ...prev, [row.key]: { ...cur, sets: [...cur.sets, { ...last }], checked: true } };
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
+      const last = cur.sets[cur.sets.length - 1];
+      if (last) return { ...prev, [row.key]: { ...cur, sets: [...cur.sets, { ...last }], checked: true } };
+      const { sets, unit } = seedSets(row, weightUnit);
+      return { ...prev, [row.key]: { ...cur, sets: sets.slice(0, 1), unit, checked: true } };
     });
 
   // Logging fewer sets than planned. Removing the last set unticks the row, so a
@@ -328,7 +331,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
   const removeSet = (row: Row, idx: number) => {
     setPad((open) => (open?.rowKey === row.key ? null : open));
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       const sets = cur.sets.filter((_, i) => i !== idx);
       return { ...prev, [row.key]: { ...cur, sets, checked: sets.length > 0 } };
     });
@@ -336,19 +339,19 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
   const updateCardio = (row: Row, field: 'duration' | 'distance', value: string) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       return { ...prev, [row.key]: { ...cur, [field]: value, checked: true } };
     });
 
   const setParams = (row: Row, params: LoggedParameters) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       return { ...prev, [row.key]: { ...cur, params, checked: true } };
     });
 
   const setRpe = (row: Row, rpe: number) =>
     setStates((prev) => {
-      const cur = prev[row.key] ?? initialStateFor(row, mode);
+      const cur = prev[row.key] ?? initialStateFor(row, mode, weightUnit);
       return { ...prev, [row.key]: { ...cur, rpe } };
     });
 
@@ -370,12 +373,12 @@ function GymSession({ session }: { session: number }): JSX.Element {
     else updateCardio(row, pad.field, text);
   };
 
-  // A field's unit: a set's weight is in the unit inputFor saves it in.
+  // A field's unit: a set's weight is in the unit its sets were seeded in, the one inputFor saves.
   const unitFor = (target: PadTarget): string => {
     const { unitKey } = PADS[target.field];
     if (unitKey) return t(unitKey);
     const row = rows.find((r) => r.key === target.rowKey);
-    return unitOf(row ? seedOf(row) : {}, weightUnit);
+    return (row && stateOf(row).unit) ?? weightUnit;
   };
 
   // The design's value box: the number and its unit on a tile that lights up
@@ -424,7 +427,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
       schema: exercise.parameter_schema ?? null,
     };
     setExtras((e) => [...e, row]);
-    setStates((prev) => ({ ...prev, [key]: seededState(row) }));
+    setStates((prev) => ({ ...prev, [key]: seededState(row, weightUnit) }));
     setPickerVisible(false);
   };
 
@@ -450,9 +453,9 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
       const all = [...plannedRows, ...extras];
       const inputs = all
-        .map((r) => inputFor(r, states[r.key] ?? initialStateFor(r, mode), weightUnit))
+        .map((r) => inputFor(r, states[r.key] ?? initialStateFor(r, mode, weightUnit), weightUnit))
         .filter((x): x is GymExerciseInput => x !== null);
-      const doneCount = plannedRows.filter((r) => (states[r.key] ?? initialStateFor(r, mode)).checked).length;
+      const doneCount = plannedRows.filter((r) => (states[r.key] ?? initialStateFor(r, mode, weightUnit)).checked).length;
       const rate = plannedRows.length > 0 ? doneCount / plannedRows.length : undefined;
 
       // create → N exercises → complete goes through the offline queue as ONE
@@ -471,7 +474,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
         setSaving(false);
         // Saved: the next Finish needs fresh ticks, even in a mode that opens ticked.
         setStates((prev) =>
-          Object.fromEntries(all.map((r) => [r.key, { ...(prev[r.key] ?? initialStateFor(r, mode)), checked: false }])),
+          Object.fromEntries(all.map((r) => [r.key, { ...(prev[r.key] ?? initialStateFor(r, mode, weightUnit)), checked: false }])),
         );
         revalidate();
       }

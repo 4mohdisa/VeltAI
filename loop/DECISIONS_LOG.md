@@ -17823,3 +17823,8 @@
 - 2026-12-06 01:15 Row 32 stays BUILT with owner check pending. Its Isa-only items remain in OWNER_CHECKS_phase4.md.
 - 2026-12-06 01:15 The report's 'no type check run' flag is closed by this round's tsc and targeted Jest run, not by a repeat of the same task.
 - 2026-12-06 01:15 Row 23 is still PARTIAL. Its Maestro install and flows are queued after the soak verification, since the brief runs simulator work only in row 23 and the soak rows.
+- 2026-12-06 01:16 Chose the soak bug hunt on the gym session screen because soak rows need clean rounds and the bug hunt method 'screen code read' is next in the queue.
+- 2026-12-06 01:16 Folded the stale LAUNCH_ERRORS.md line fix into this round because the last report flagged it as contradictory and the brief allows housekeeping in a single step.
+- 2026-12-06 01:16 Did not treat this round as a clean soak round yet: it counts only if it finds no new bug, so the clean count stays at 0 of 10 until the result is known.
+- 2026-12-06 01:16 Did not run the Row 23 Maestro flow: Maestro is not installed and the brief reserves simulator runs for Row 23 and the soak rows.
+- 2026-12-06 01:16 Jev suggested stop or ask. Kept run: the brief forbids ask and the round can finish without Isa.
