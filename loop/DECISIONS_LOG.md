@@ -18042,3 +18042,7 @@
 - 2026-12-06 02:17 Rejected prompt rewritten to 5 numbered steps, the loop maximum. The brief's 8-step limit (override 5) conflicts with the loop rule; the loop rule wins for this round.
 - 2026-12-06 02:17 Full checkpoint now, because rounds 1506, 1508 and 1509 changed app code and the soak exit needs a green full run.
 - 2026-12-06 02:17 Did not add a row or change status; the checkpoint only verifies.
+- 2026-12-06 02:19 Chose the templates screen soak round: it is the next unread screen and a small task suits low Jev confidence.
+- 2026-12-06 02:19 Treated 1511 as clean for the streak only after the Go log is confirmed green in step 1 of the next round.
+- 2026-12-06 02:19 Kept Row 23 PARTIAL: the brief says Maestro install is an owner step, but the exit rule and the stop rule still require Row 23 done, so it stays on the blocked list for Isa.
+- 2026-12-06 02:19 Did not run a full checkpoint this round: the next one is 1520 to keep rounds small.
