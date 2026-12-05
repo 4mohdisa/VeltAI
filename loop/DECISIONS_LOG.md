@@ -18072,3 +18072,8 @@
 - 2026-12-06 02:29 Prompt kept to 5 numbered steps, per the loop's limit.
 - 2026-12-06 02:29 Jev signals show low confidence (0.19) with ask ranked first. Ask is not allowed, so I chose run over stop; stop needs Row 23 and 31 done, which is not yet true.
 - 2026-12-06 02:29 Jev signals: prefer small soak rounds, so this round runs only tsc and the changed or gym history Jest files, not the full suite. Next checkpoint stays at round 1530.
+- 2026-12-06 02:31 Round 1524 is the scheduled checkpoint from loop note 1520 cadence (1530 was the next, moved up because the clean streak reset): run full tsc and full app Jest, no edits.
+- 2026-12-06 02:31 Clean streak reset to 0 because round 1523 found and fixed the Gym history midnight label bug.
+- 2026-12-06 02:31 Ask action not used; Jev ask signal (46%) overridden because Isa has said never to ask and park instead.
+- 2026-12-06 02:31 Grep sweep of session.date readers and newTodaySession English Today moved to next round, after checkpoint result is known.
+- 2026-12-06 02:31 Checkpoint prompt makes no edits, so no failing test is fixed mid checkpoint; failures go to next round.
