@@ -17797,3 +17797,11 @@
 - 2026-12-06 01:04 1456: Group 2 is one prompt with three screens, as the plan order and the queue say.
 - 2026-12-06 01:04 1456: The launch.png line is added to INDEX.txt inside this group 2 prompt, since it is a capture bookkeeping fix and changes no code.
 - 2026-12-06 01:04 1456: PHASE4_ROWS.md is the source of truth for row status. The handover's 'Row 33 DIFFERENT' is treated as wrong until the file is checked.
+- 2026-12-06 01:06 1457 is the checkpoint the loop queue set. It also answers the automatic flag from 1456, which changed no TypeScript and ran no checks.
+- 2026-12-06 01:06 Row 33 time box ends at 1457. Groups 3 to 13 and the rest of group 2 are parked, as set in the notes. Row 33 goes to BUILT next round, noted as a partial pack, after the PDF is made from what exists.
+- 2026-12-06 01:06 The PDF and CHATGPT_PROMPT.md come next (1458), so the time box is kept and Row 33 is not left open.
+- 2026-12-06 01:06 Checkpoint rounds do not count toward Row 31 clean rounds, per the notes rule.
+- 2026-12-06 01:07 Rewrote the rejected prompt to 5 numbered steps (loop limit) and kept every required point: branch check, no git, no code change, no Jest or tsc, report format.
+- 2026-12-06 01:07 Closed Row 33 as BUILT (partial) at 1458 because the time box ended at 1457; the remaining groups are parked.
+- 2026-12-06 01:07 Kept the PDF and CHATGPT_PROMPT.md in /tmp/lume_screen_pack/ because the screen pack stays out of the repo.
+- 2026-12-06 01:07 Chose the PDF over more captures because the queue already set it for 1458 and Isa needs the pack for review.

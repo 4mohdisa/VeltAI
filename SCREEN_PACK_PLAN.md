@@ -12,6 +12,14 @@ state is still to be confirmed on the simulator when it is captured.
 Onboarding runs in this order: Welcome, Goal, Activity, Training days, Cuisine, Dietary,
 Preview, Sign up, Measurements, Body type, Targets, Paywall, Done.
 
+## Final status (round 1457)
+
+Partial pack, time box ended. Captured 6 of 63 screens, plus launch.png (an extra Sign in
+frame from the launch fix). Groups finished: 1 (Welcome and sign in). Group 2 (Onboarding) is
+3 of 10. Groups left: the rest of group 2, and groups 3 to 13. The PDF is
+/tmp/lume_screen_pack/Lume_screen_pack.pdf (2 pages) and the review prompt is
+/tmp/lume_screen_pack/CHATGPT_PROMPT.md. Both stay outside the repo.
+
 ## 1. Welcome and sign in
 
 | Screen | Route | File | States |
