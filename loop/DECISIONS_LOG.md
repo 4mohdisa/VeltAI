@@ -17980,3 +17980,8 @@
 - 2026-12-06 02:02 Round 1498: rewrote the prompt to 5 numbered steps because the loop rejected the 8 step version. Isa's 26 Nov override allows 8, but the loop enforces 5, so 5 is the safe limit.
 - 2026-12-06 02:02 Round 1498: kept the queued todayISO dedupe over Jev's ask (77%). Isa forbids ask, and the open question is already NEXT item 4 in these notes.
 - 2026-12-06 02:02 Round 1498: the dedupe stops and reports if the bodies differ or an import cycle appears, so no unsafe change is made without a check.
+- 2026-12-06 02:03 Round 1498 todayISO dedupe parked: making mappers.ts import foodDays.ts closes a cycle (mappers to foodDays to offline/queue to api to mappers). The reverse direction moves isoDate and its callers, which is more than one file, so it is parked too.
+- 2026-12-06 02:03 Round 1499 picks the custom-food.tsx read, which is the next recommended soak task from the handover and needs no Isa input.
+- 2026-12-06 02:03 Jev ask signal (74%) declined: Isa forbids ask, and the read is a small task with a clear next step.
+- 2026-12-06 02:03 Meals today ambiguity stays on the Decide list for Isa. No change to dashboard/nutrition.tsx until he decides.
+- 2026-12-06 02:03 Loop flag on the last report (tests not run): the report ran no gates because nothing changed, so no follow-up round is spent on it. Parked.
