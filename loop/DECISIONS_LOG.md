@@ -17989,3 +17989,12 @@
 - 2026-12-06 02:04 Chose the full verify checkpoint: round 1499 was a read, so no closing check is repeated for the same task, and the notes say the next checkpoint is a full verify.
 - 2026-12-06 02:04 The flagged report (tsc only, no Jest) came from a no-change read round, so no Jest run was needed. It is not a real failure and no follow-up round is spent on it.
 - 2026-12-06 02:04 Clean streak recounted: rounds 1495 to 1499 found no new bug, with the last green checkpoint at 1494. Row 31 exit needs 10 in a row with every gate green.
+- 2026-12-06 02:07 Chose the gym session code read: it is an untouched soak method and it sits near the Gym unit fixes already parked.
+- 2026-12-06 02:07 Did not stop: Row 23 and Row 31 are still PARTIAL and the soak exit rule (streak 10) is not met.
+- 2026-12-06 02:07 Did not ask Isa: Jev's ask signal is ignored because action ask is not allowed.
+- 2026-12-06 02:07 The 36 of 39 count mismatch in PHASE4_ROWS.md is parked as a doc tidy for Row 30, not done as its own round.
+- 2026-12-06 02:07 Round 1500 checkpoint does not count toward the clean streak, so the streak stays at 5 until a clean soak round passes.
+- 2026-12-06 02:07 Switched to the Row 30 doc tidy (Jev 88%). Reason: PHASE4_ROWS.md is the file Isa reads daily and its count is wrong. The fix is a small doc-only change that Jev's ranking supports.
+- 2026-12-06 02:07 This doc round does not count toward the soak clean streak. The streak stays at 5; the next soak round starts it again from 5.
+- 2026-12-06 02:07 The loop rejected the last prompt for having 8 steps. This prompt has 5 steps, which meets the loop limit, although the brief allows 8.
+- 2026-12-06 02:07 Ignored the Jev ask signal (ask is not allowed). The stop signal does not apply: Rows 23 and 31 are not done.
