@@ -18176,3 +18176,7 @@
 - 2026-12-06 03:08 Chose the label scan consent guard because the notes and last report both name it as next and it is the same small fix as 1551.
 - 2026-12-06 03:08 Kept the 1551 pattern (shared useMounted, one check after the consent check) so both scan screens behave the same.
 - 2026-12-06 03:08 Left the MorningBriefCard English strings parked: English-only override makes them correct for launch.
+- 2026-12-06 03:09 Chose the photo capture session gap from the 1552 report: it is a real bug, so a failing test comes first.
+- 2026-12-06 03:09 Kept the MorningBriefCard strings parked: under the English-only override they are not a bug.
+- 2026-12-06 03:09 Saved foods double-tap stays open for Isa (Next item 11).
+- 2026-12-06 03:09 Round 1552 was a fix, so the clean streak stays 0.

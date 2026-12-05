@@ -23,7 +23,7 @@ import { showToast } from '@/components/display/toastStore';
 import { slotFromParam, startMultiPhotoScan, startPhotoScan } from '@/lib/data';
 import { color, radius, space } from '@/lib/design/tokens';
 import { isDevBuild } from '@/lib/env';
-import { useMounted } from '@/lib/useMounted';
+import { useStillHere } from '@/lib/useMounted';
 
 type Angle = 'top' | 'side' | 'oblique';
 type Shot = { base64: string; angle: Angle; uri?: string };
@@ -51,7 +51,7 @@ export default function PhotoCaptureScreen() {
   const [capturing, setCapturing] = useState(false);
   // A second tap lands before `capturing` re-renders; Use clears it never, as the screen leaves.
   const sending = useRef(false);
-  const mounted = useMounted();
+  const startedHere = useStillHere();
 
   // The first angle not taken yet, so a removed shot is retaken as the angle it was.
   const nextAngle: Angle = ANGLE_ORDER.find((angle) => !shots.some((s) => s.angle === angle)) ?? 'oblique';
@@ -78,12 +78,13 @@ export default function PhotoCaptureScreen() {
     if (sending.current || done) return;
     sending.current = true;
     setCapturing(true);
+    const stillHere = startedHere();
     try {
       // 5.1.2(i): photos go to Google Gemini — the consent screen comes before
       // the first capture; nothing is taken or uploaded without it. An answer
-      // after the screen closed opens and takes nothing.
+      // after the screen closed or the session changed opens and takes nothing.
       const isGiven = await hasAiConsent();
-      if (!mounted.current) return;
+      if (!stillHere()) return;
       if (!isGiven) {
         navigate('/ai-consent');
         return;

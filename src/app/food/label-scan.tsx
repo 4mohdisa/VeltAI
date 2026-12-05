@@ -38,7 +38,7 @@ import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { typedFigure, typedNumber } from '@/lib/food/customFoodValues';
 import { queueSession } from '@/lib/offline/queue';
-import { useMounted } from '@/lib/useMounted';
+import { useStillHere } from '@/lib/useMounted';
 import type { MealSlot } from '@/lib/mock/data';
 
 type Phase = 'capture' | 'reading' | 'review';
@@ -101,14 +101,13 @@ export default function LabelScanScreen() {
   // Set in the same tap, as `sending` is for Save, so a second tap before the reading
   // screen shows does not take a second photo or send a second scan.
   const capturing = useRef(false);
-  const mounted = useMounted();
+  const startedHere = useStillHere();
 
   const capture = async () => {
     if (capturing.current) return;
     capturing.current = true;
     // Closed, or signed out, while consent was checked or the label read: the answer shows and opens nothing.
-    const session = queueSession();
-    const stillHere = () => mounted.current && queueSession() === session;
+    const stillHere = startedHere();
     try {
       // 5.1.2(i): label photos go to Google Gemini — the consent screen comes
       // before the first capture; nothing is taken or sent without it.
