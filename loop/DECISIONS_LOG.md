@@ -18278,3 +18278,8 @@
 - 2026-12-06 03:49 Overrode the earlier no-edit rule for OWNER_CHECKS_phase4.md: the brief says owner items are parked there, so the drift and goals floor questions now go in that file.
 - 2026-12-06 03:49 Did not use action ask; the drift and floor questions are parked, not blocking.
 - 2026-12-06 03:49 Checkpoint not due: last full gate was round 1574; next checkpoint is 1579.
+- 2026-12-06 03:51 Chose the rotation step (read screen code) over the checkpoint, because the checkpoint is scheduled for 1579 and the 1576 report's suggestion of 1577 conflicts with the rotation; the rotation keeps the bug hunt moving.
+- 2026-12-06 03:51 Kept the run action with the Jev top choice (run 51%) rather than ask, because Isa set no questions and the task is small and bounded to three screens.
+- 2026-12-06 03:51 Left the saved food 4xx-with-no-message and the food undo items unfixed: both are listed as decisions for Isa in NEXT (Isa), so they are not bugs to fix alone.
+- 2026-12-06 03:51 Kept the merge of the two detailSubject property files parked: it is test tidy, and the rotation for this round is screen reading.
+- 2026-12-06 03:51 Soak streak stays at 2 of 10 until a round records no bug; no status words change this round.

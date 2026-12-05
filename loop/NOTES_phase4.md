@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1576)
+# Lume Loop Notes: Phase 4 (round 1577)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only; never run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompt cap 5 steps. Prompts end with DONE, CHECKED, BLOCKED, NEXT.
 
@@ -6,16 +6,16 @@ Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. 
 41 rows: 39 BUILT (owner check pending: 20, 23, 26, 27, 32; 33 partial), 2 PARTIAL (23 no Maestro, 31 soak). None EXACT, none DIFFERENT.
 
 ## Row 31 soak
-Clean streak: 2 of 10 (1574, 1575 found no bug; 1573 fixed camera close bug).
+Clean streak: 2 of 10 (1574, 1575 found no bug). 1576 found no bug (property tests only).
 Last checkpoint: 1574 green (tsc 0, Jest 620 suites, 5224 tests, 10 snapshots, Go race 49 ok, verify exit 0). Next checkpoint: 1579.
-Row 31 notes in PHASE4_ROWS.md: 1553, 1558, 1565, 1566, 1568, 1570, 1573, 1575, 1576 (pending).
+Row 31 notes in PHASE4_ROWS.md: 1553, 1558, 1565, 1566, 1568, 1570, 1573, 1575, 1576, 1577 (pending).
 Exit: gates green, Row 23 BUILT (owner check pending) once flows written, 10 clean rounds in a row.
 
 ## Method rotation
-1576: property tests on logic (basisOf, serving rescale). 1577: read screen code. 1578: review Phase 4 diff. 1579: checkpoint. Then repeat.
+1577: read screen code (food detail, custom food, saved food add). 1578: review Phase 4 diff. 1579: checkpoint. Then repeat.
 
 ## In progress
-1576: property tests in src/lib/food/detailSubject.property.test.ts; mutation check on basisOf rounding.
+1577: screen code read of food detail, custom food and saved food add.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec. Run live scan; rotate LUME_TEST_GEMINI_API_KEY.
@@ -37,13 +37,16 @@ Exit: gates green, Row 23 BUILT (owner check pending) once flows written, 10 cle
 Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASCII digits, minus sign, unknown units, 0 g save, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 
 ## Parked
-MorningBriefCard hard-coded English (do not translate). Row 33 groups 3 to 13. todayISO dedupe (import cycle). Test tidy: merge parser property files, slim numberEntryBarProperties, round1 copied thrice, rename customFoodValues.ts, goalProperties own generator (use shared pickFrom). Console noise. Food logs GET timeout in full runs. Gym leave alert Save; sign in dots; weight caption codes; lone '.' in boxes; Button double-press guard; ring skeleton follows Food tab day. Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; createTemplate bounds; plan UTC fallback; 400+ digit decimals; best set window; withCalorieFloor decimal above floor (corrupt record only). TodayCard focus revalidate test.
+MorningBriefCard hard-coded English (do not translate). Row 33 groups 3 to 13. todayISO dedupe (import cycle). Test tidy: merge parser property files, merge the two detailSubject property files, slim numberEntryBarProperties, round1 copied thrice, rename customFoodValues.ts, goalProperties own generator (use shared pickFrom). Console noise. Food logs GET timeout in full runs. Gym leave alert Save; sign in dots; weight caption codes; lone '.' in boxes; Button double-press guard; ring skeleton follows Food tab day. Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; createTemplate bounds; plan UTC fallback; 400+ digit decimals; best set window; withCalorieFloor decimal above floor (corrupt record only). TodayCard focus revalidate test.
 
 ## Decisions
-Calorie floor 1500 (1200 female), one helper withCalorieFloor. Stored calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Delete guard is a module zustand store keyed by queue session. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods kept on 401. Unsent saves kept after expiry. Check queueSession() before toast or navigation after a waiting write. Whole-number mode: comma is thousands. '1,000' reads 1. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Double push fixed with usePushOnce. Background reads fail silently; load or refetch shows error. Win back Back keeps home fallback. Mutation-check any test that passes first run. Pinned-wording tests edited to new wording. Checkpoint rounds change no files unless a gate is red. Successful delete keeps its mark; failure clears it. New bug gets failing test first. Stop not met: Row 23 PARTIAL, streak 2 of 10. Loop cap 5 steps per prompt. OWNER_CHECKS may be appended for Isa-only decisions (1576 override of the 1575 no-edit line).
+Calorie floor 1500 (1200 female), one helper withCalorieFloor. Stored calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Delete guard is a module zustand store keyed by queue session. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods kept on 401. Unsent saves kept after expiry. Check queueSession() before toast or navigation after a waiting write. Whole-number mode: comma is thousands. '1,000' reads 1. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Double push fixed with usePushOnce. Background reads fail silently; load or refetch shows error. Win back Back keeps home fallback. Mutation-check any test that passes first run. Pinned-wording tests edited to new wording. Checkpoint rounds change no files unless a gate is red. Successful delete keeps its mark; failure clears it. New bug gets failing test first. Stop not met: Row 23 PARTIAL, streak 2 of 10. Loop cap 5 steps per prompt. OWNER_CHECKS may be appended for Isa-only decisions. Basis rounding drift: pinned limit 0.5 + 0.5 x (original g / new g) kcal (1576).
 
 ## Gotchas
 Node 22.23.5 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci, perl alarm (no timeout command), TZ Australia/Adelaide. Run Jest from repo root (@/ paths), inside bash -c. Go and verify need LUME_TEST_DATABASE_URL. reactCompiler on: mocked hooks must be stores. Module-level stores persist across tests: reset in beforeEach. phase14Regression pins screen source text. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Logs in /tmp/lume-soak/. Running only named test files missed a regression once: checkpoints matter.
 
 ## Flag handling
-Loop flag 'type check or tests failed or not run' after 1575 was judged spurious (no files changed, per step 3). Tsc run in 1576.
+Loop flag 'type check or tests failed or not run' after 1575 was judged spurious. Tsc run in 1576 and 1577 when files change.
+
+## Jev
+Round 1577: chose run (Jev 51%) over ask (41%). Risk 1.3 noted; bounded three screen read keeps the risk low.

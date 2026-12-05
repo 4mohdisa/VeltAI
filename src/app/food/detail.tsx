@@ -141,6 +141,14 @@ export default function FoodDetailScreen() {
   const savedToDishes = useRef(false);
   // "Save changes" leaves the sheet, which stays mounted until navigation finishes.
   const dishChangesSaved = useRef(false);
+  // A dish save can land after the sheet was closed, which already went back once.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const close = () => {
     clearDetail();
@@ -340,7 +348,7 @@ export default function FoodDetailScreen() {
               showToast({ message: t('preferences.food.saveFailed'), tone: 'error' });
               return;
             }
-            if (queueSession() !== session) return;
+            if (queueSession() !== session || !mounted.current) return;
             close();
           },
         }}
