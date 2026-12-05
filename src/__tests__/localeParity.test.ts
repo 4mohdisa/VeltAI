@@ -59,6 +59,7 @@ const ENGLISH_ONLY = new Set([
   'onboarding.measurements.heightRangeIn',
   'labelScan.amountTooLarge',
   'labelScan.amountNegative',
+  'labelScan.amountNotNumber',
   'gym.freeze.failed',
   'savedMeals.logName',
   'profile.integrations.syncTimeUnknown',

@@ -12,7 +12,7 @@ export const ENTRY_LIMITS = {
 type EntryTotals = { calories: number; protein: number; carbs: number; fat: number; fibre?: number; quantity?: number };
 
 /** The message key for a refused entry. */
-export type EntryLimitMessage = 'labelScan.amountNegative' | 'labelScan.amountTooLarge';
+export type EntryLimitMessage = 'labelScan.amountNotNumber' | 'labelScan.amountNegative' | 'labelScan.amountTooLarge';
 
 /** Each total of one entry, with its bound. */
 const boundedTotals = (e: EntryTotals): [number, number][] => [
@@ -21,13 +21,14 @@ const boundedTotals = (e: EntryTotals): [number, number][] => [
   [e.quantity ?? 0, ENTRY_LIMITS.quantity],
 ];
 
-/** Why the server would not take this entry, or null when it would: a negative total,
- *  or one past its bound or not a number at all (a server figure that is missing
- *  reads as NaN once scaled). */
+/** Why the server would not take this entry, or null when it would: a total that is
+ *  not a number (a server figure that is missing reads as NaN once scaled), a negative
+ *  one, or one past its bound. */
 export function entryLimitMessage(e: EntryTotals): EntryLimitMessage | null {
   const totals = boundedTotals(e);
+  if (totals.some(([total]) => Number.isNaN(total))) return 'labelScan.amountNotNumber';
   if (totals.some(([total]) => total < 0)) return 'labelScan.amountNegative';
-  if (totals.some(([total, bound]) => !Number.isFinite(total) || total > bound)) return 'labelScan.amountTooLarge';
+  if (totals.some(([total, bound]) => total > bound)) return 'labelScan.amountTooLarge';
   return null;
 }
 

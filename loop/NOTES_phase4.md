@@ -1,22 +1,21 @@
-# Lume Loop Notes: Phase 4 (round 1418)
+# Lume Loop Notes: Phase 4 (round 1419)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never run git (read .git/HEAD). Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Prompts have at most 5 numbered steps (loop limit). Every prompt names loop/phase4 only.
+Rules: English only (es, fr untouched). Never action ask. Never prettier --write. Never jest -u. One follow-up per flagged task, then park. Prompts end DONE, CHECKED, BLOCKED, NEXT. Prompts have at most 5 numbered steps. Every prompt names loop/phase4 only.
 
 ## Checkpoint
 Last full gates 1415: tsc 0; Jest 576 suites, 4,949 tests, 10 snapshots; Go -race 50 ok; ESLint 0. Next full gates: 1430.
 
 ## Row 31 exit
-Clean rounds in a row: 0 of 10. Reset at 1416 (freeze server day bug). Refactor and housekeeping rounds do not count.
+Clean rounds in a row: 0 of 10. Reset at 1419 (bug found: non-number shows too large). Refactor and housekeeping rounds do not count.
 
 ## Status
 All rows BUILT, none EXACT (Maestro not installed). Owner checks pending: 20, 23, 26, 27, 32. Row 31 PARTIAL. Simulator flows only in row 23 and soak rows.
 
 ## Loop queue
-Done: sendSavedDelete and sendDelete merged (1395). goBackOrHome folded into closeOrFallback (1414). Freeze bug fixed (1416, applyFreeze takes server last_freeze_date; test freezeServerDay.test.ts). Freeze duplicates: none (three layers, nothing to merge).
-Now (1418): drop unused router parameter from closeOrFallback in src/lib/nav.ts (refactor, not counted).
-Then: backfill rounds 1278 to 1403 in PHASE4_ROWS.md Row 31 log (housekeeping, not counted).
+Done: sendSavedDelete and sendDelete merged (1395). goBackOrHome folded into closeOrFallback (1414). Freeze bug fixed (1416). closeOrFallback router param dropped (1418).
+Now (1419): non-number entry shows not-a-number, not too large (entryLimits.ts). Counts as a finding.
+Then: checkpoint 1430 (full gates, rewrite this file). Backfill rounds 1278 to 1403 in PHASE4_ROWS.md from git log (housekeeping).
 Blocked: addExerciseToTemplate unqueued POST (needs Isa's double tap choice).
-Housekeeping: this file at the 1430 checkpoint.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec 2026. Run one live scan, rotate LUME_TEST_GEMINI_API_KEY.
@@ -32,7 +31,7 @@ gymSession.unitKg says kg. Comma in whole-number mode. Muscle volume unit label.
 Double tap log on recipes and saved meals (RecipesList.tsx confirmLog, SavedMealsList.tsx logNow, api.ts recipes.log and savedMeals.log). Options: 1 queue with replay checks (rewrite about 20 failure assertions as an approved change); 2 read the day's rows before a retry, no queue, 5xx not kept; 3 Idempotency-Key on both log routes on the server. Parked after two attempts.
 
 ## Not fixed (spotted)
-Template retry after rename makes a second workout. useCreateOnce misses a rename between timeout and retry. Value not a number shows 'too large'. Plan uses UTC when zone unreadable. Many files fail prettier --check. Recents on recipe screen only cover selected day. Lb celebration one decimal, kg whole kg. Shared expo-router mock lacks useNavigation. Mixed-unit muscle totals wrong until rebuilt. 82 suites print console output. planned_weight_unit on template_exercises. Saved-food delete test worklets warning. createTemplate has no idempotency key. Saved-food serving_size has no server bound. addExerciseToTemplate not queued. After a freeze, local lastGymDate stays yesterday while the server moves it to today (harmless while only the freeze sheet reads it). 65 old .bak files in /tmp (not ours, leave alone).
+Template retry after rename makes a second workout. useCreateOnce misses a rename between timeout and retry. Plan uses UTC when zone unreadable. Many files fail prettier --check. Recents on recipe screen only cover selected day. Lb celebration one decimal, kg whole kg. Shared expo-router mock lacks useNavigation. Mixed-unit muscle totals wrong until rebuilt. 82 suites print console output. planned_weight_unit on template_exercises. Saved-food delete test worklets warning. createTemplate has no idempotency key. Saved-food serving_size has no server bound. addExerciseToTemplate not queued. After a freeze, local lastGymDate stays yesterday while the server moves it to today. 65 old .bak files in /tmp (not ours, leave alone).
 
 ## Parked
 Gym leave alert Save during finish check. Detail sheet active flag. Row 23 simulator runs. Nested RN-screens dedupe. Scan pipeline hunt. GET /api/food/logs timeout in full runs. 342 console.error, 115 console.warn. ARCHITECTURE.md out of date. 49 id::text queries. Unset LUME_TEST_DATABASE_URL skips TestPG silently. react-test-renderer deprecation (Isa). es and fr text. null quiet hours. 0 kcal rule. formatGrams. 403 source. restore and useExportShare busy guard.
@@ -43,7 +42,7 @@ Local Postgres and sandbox keys only. Deploys are Isa's. English only. Calorie f
 1412: double tap fix parked after two reports with no code change.
 1415: Jev ask score ignored (action ask is forbidden).
 1416: freeze bug hunt chosen (counts) and fixed.
-1417: closeOrFallback router refactor chosen (does not count).
-1418: prompt rejected for 8 steps and no branch rule; rewritten with 5 steps and loop/phase4 named. Freeze merge item dropped (no duplicates).
+1417 and 1418: closeOrFallback router refactor (does not count).
+1419: too large bug chosen (counts as a finding, resets clean count).
 
 Gotchas: Node 22 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci inside perl alarm, never -u, TZ Australia/Adelaide. Read branch from .git/HEAD; never run git. Do not run prettier --write. Go DB: postgres://localhost:5432/lume_test_local?sslmode=disable, use -count=1. Source-grep tests break on refactors. Prove each new test by removing its fix first. jest.mock factories reference only mock* variables. Mocks of api.recipes or api.gym need list or getTemplates. A new backend route must be added to tests/authz_routes_test.go.

@@ -17630,3 +17630,8 @@
 - 2026-12-06 00:01 1418: picked the queued closeOrFallback refactor first; it does not count toward Row 31.
 - 2026-12-06 00:01 1418: dropped the 'merge freeze duplicates' item. The three freeze definitions are layers (server, store, mutation), not copies, so there is nothing to merge.
 - 2026-12-06 00:01 1418: Jev stop score ignored because stop needs all rows BUILT or EXACT and the soak exit.
+- 2026-12-06 00:02 1419: chose the 'too large' bug fix. It is a real bug found by reading code, so it counts as a finding and resets the clean-round count to 0 of 10.
+- 2026-12-06 00:02 1419: backfill deferred. It is housekeeping and cannot be done reliably from memory; the next checkpoint round can read the git log instead.
+- 2026-12-06 00:02 1419: double tap on addExerciseToTemplate stays parked. It needs Isa's choice for the wider double tap option, and a button disable would be a UI change.
+- 2026-12-06 00:02 1418: closeOrFallback router refactor accepted (13 call sites, tests pass). Does not count toward Row 31.
+- 2026-12-06 00:02 Checkpoint 1430 still due: full gates, then rewrite this notes file.
