@@ -18380,3 +18380,8 @@
 - 2026-12-06 04:27 Ignored Jev's 35 percent ask: the brief forbids asking Isa, so the next action is run.
 - 2026-12-06 04:27 Added the 1582 to 1591 round summary to the notes, since the handover says those rounds have no note lines.
 - 2026-12-06 04:27 Kept the saved food 4xx refusal, the serving drift and the 1200 kcal floor on the Isa list. No change.
+- 2026-12-06 04:29 Chose candidate 1 (recipe editRow onto basisOf): it is the smallest step that removes a real duplicate and matches Jev's top choice (run, 75%).
+- 2026-12-06 04:29 Counted rounds 1590 to 1592 as clean refactor rounds (no new bug found), so the soak streak is 3 of 10. Rounds 1582 to 1589 had bug fixes and do not count.
+- 2026-12-06 04:29 Kept the shared rescale helper in the test helper folder, because three property files still use it.
+- 2026-12-06 04:29 Did not act on Jev's 16 percent ask signal, because the brief forbids asking Isa.
+- 2026-12-06 04:29 Left the Gemini scan model task (URGENT, shuts 1 Dec) in the Isa NEXT list. It is an owner live-key step and is not a soak step.

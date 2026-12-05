@@ -31,7 +31,7 @@ import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
 import { useCreateOnce } from '@/lib/data/useCreateOnce';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
-import { ingredientFrom } from '@/lib/food/recipeIngredient';
+import { ingredientFood, ingredientFrom } from '@/lib/food/recipeIngredient';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { api, type RecipeIngredient } from '@/lib/api';
 import type { FoodResult } from '@/lib/mock/data';
@@ -78,16 +78,7 @@ export default function NewRecipeScreen() {
   const editRow = (i: number) => {
     const ing = ingredients[i];
     // Back to per-100g, so ingredientFrom rescales every macro to the new grams.
-    const per100 = (total: number) => (ing.quantity_g > 0 ? (total / ing.quantity_g) * 100 : 0);
-    const food: FoodResult = {
-      name: ing.food_name,
-      kcalPer100: per100(ing.calories),
-      protein: per100(ing.protein),
-      carbs: per100(ing.carbs),
-      fat: per100(ing.fat),
-      fibre: per100(ing.fibre),
-    };
-    setStage({ kind: 'qty', food, grams: String(ing.quantity_g), editIndex: i });
+    setStage({ kind: 'qty', food: ingredientFood(ing), grams: String(ing.quantity_g), editIndex: i });
   };
   const setGrams = (text: string) => setStage((s) => (s && s.kind === 'qty' ? { ...s, grams: text } : s));
   const commitQty = () => {

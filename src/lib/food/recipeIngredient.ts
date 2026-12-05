@@ -1,7 +1,22 @@
 // A new recipe's ingredient (src/app/food/new-recipe.tsx): a per 100 g search hit scaled to the
-// grams typed for it. Calories are whole numbers; fibre, protein, carbs and fat keep their decimals.
+// grams typed for it, and back. Calories are whole numbers; fibre, protein, carbs and fat keep their decimals.
 import type { RecipeIngredient } from '@/lib/api';
+import { basisOf } from '@/lib/food/detailSubject';
 import type { FoodResult } from '@/lib/mock/data';
+
+/** The per 100 g food an ingredient is edited from, through basisOf. An ingredient always has a
+ *  weight above 0 (the quantity step refuses anything else); one without reads as all zeros. */
+export function ingredientFood(ing: RecipeIngredient): FoodResult {
+  const basis = basisOf({ quantityG: ing.quantity_g, calories: ing.calories, protein: ing.protein, carbs: ing.carbs, fat: ing.fat, fibre: ing.fibre });
+  return {
+    name: ing.food_name,
+    kcalPer100: basis?.calories ?? 0,
+    protein: basis?.protein ?? 0,
+    carbs: basis?.carbs ?? 0,
+    fat: basis?.fat ?? 0,
+    fibre: basis?.fibre ?? 0,
+  };
+}
 
 /** Scale a per-100g search hit to a fixed gram quantity: calories, plus fibre,
  *  protein, carbs and fat, each per 100 g by grams. */

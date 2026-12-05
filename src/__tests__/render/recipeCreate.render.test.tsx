@@ -42,8 +42,19 @@ beforeEach(() => {
   (useFoodSearch as jest.Mock).mockReturnValue({ results: [], recents: [FIXTURE_FOOD], isLoading: false, error: null, refetch: jest.fn() });
 });
 
-/** Opens the screen, adds 150 g of the fixture food and names the recipe. */
-function renderFilled() {
+/** Types `grams` into the open quantity step and adds it to the recipe. */
+function commitGrams(tree: ReturnType<typeof renderScreen>, grams: string) {
+  act(() => {
+    const field = findAll(tree, (p) => p.accessibilityLabel === 'Quantity in grams')[0];
+    (field.props.onChangeText as (v: string) => void)(grams);
+  });
+  act(() => {
+    (buttonWithTitle(tree, 'Add to recipe')!.props.onPress as () => void)();
+  });
+}
+
+/** Opens the screen, adds `grams` of the fixture food and names the recipe. */
+function renderFilled(grams = '150') {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <NewRecipeScreen />
@@ -53,16 +64,10 @@ function renderFilled() {
     (buttonWithTitle(tree, 'Add ingredient')!.props.onPress as () => void)();
   });
   act(() => {
-    const pick = findAll(tree, (p) => p.accessibilityLabel === 'Add Chicken breast')[0];
+    const pick = findAll(tree, (p) => p.accessibilityLabel === `Add ${FIXTURE_FOOD.name}`)[0];
     (pick.props.onPress as () => void)();
   });
-  act(() => {
-    const grams = findAll(tree, (p) => p.accessibilityLabel === 'Quantity in grams')[0];
-    (grams.props.onChangeText as (v: string) => void)('150');
-  });
-  act(() => {
-    (buttonWithTitle(tree, 'Add to recipe')!.props.onPress as () => void)();
-  });
+  commitGrams(tree, grams);
   act(() => {
     const name = findAll(tree, (p) => p.label === 'Name')[0];
     (name.props.onChangeText as (v: string) => void)('My Curry');
@@ -88,6 +93,33 @@ test('adding an ingredient, naming the recipe and pressing Save Recipe calls api
       { food_name: 'Chicken breast', quantity_g: 150, calories: 248, protein: 46.5, carbs: 0, fat: 5.4, fibre: 0 },
     ],
   });
+});
+
+// 6 g at 10 kcal per 100 g logs 1 kcal; edited to 3 g it is exactly half of that, 0.5 kcal, which
+// rounds half up to 1. The old inline sum, (1 / 6) * 100, gave 0.4999... here and logged 0.
+test('editing an ingredient to a new weight rescales its kcal from the per 100 g basis, rounding half up', async () => {
+  (useFoodSearch as jest.Mock).mockReturnValue({
+    results: [],
+    recents: [{ ...FIXTURE_FOOD, kcalPer100: 10 }],
+    isLoading: false,
+    error: null,
+    refetch: jest.fn(),
+  });
+  const tree = renderFilled('6');
+  act(() => {
+    const row = findAll(tree, (p) => p.accessibilityLabel === `Edit ${FIXTURE_FOOD.name}`)[0];
+    (row.props.onPress as () => void)();
+  });
+  commitGrams(tree, '3');
+
+  await act(async () => {
+    pressSave(tree);
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(mockCreateRecipe.mock.calls[0][0].ingredients).toEqual([
+    expect.objectContaining({ food_name: FIXTURE_FOOD.name, quantity_g: 3, calories: 1 }),
+  ]);
 });
 
 test('two quick presses of Save Recipe create one recipe, and after a failed save the next press saves again', async () => {

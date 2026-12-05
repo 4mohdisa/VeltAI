@@ -1,10 +1,10 @@
 // Row 31, round 1588: property tests on the new recipe screen's rescale: an ingredient from a per
 // 100 g food (ingredientFrom), edited back to its per 100 g figures through basisOf
-// (src/__tests__/helpers/servingRescale.ts), moved to another weight and back. 200 seeded cases each.
-import { ingredientFrom } from '@/lib/food/recipeIngredient';
+// (ingredientFood, the screen's editRow), moved to another weight and back. 200 seeded cases each.
+import { ingredientFood, ingredientFrom } from '@/lib/food/recipeIngredient';
 import type { FoodResult } from '@/lib/mock/data';
 import { pickFrom, type Pick } from '@/__tests__/helpers/seededPick';
-import { GRAMS, recipeFoodOf, roundTripLimit } from '@/__tests__/helpers/servingRescale';
+import { GRAMS, roundTripLimit } from '@/__tests__/helpers/servingRescale';
 
 const RUNS = 200;
 const EPSILON = 1e-9;
@@ -31,8 +31,8 @@ describe('new recipe ingredient rescale, round 1588', () => {
     for (let i = 0; i < RUNS; i++) {
       const ing = ingredientFrom(food(pick), pick(GRAMS));
       const grams = pick(GRAMS);
-      const moved = ingredientFrom(recipeFoodOf(ing), grams);
-      const back = ingredientFrom(recipeFoodOf(moved), ing.quantity_g);
+      const moved = ingredientFrom(ingredientFood(ing), grams);
+      const back = ingredientFrom(ingredientFood(moved), ing.quantity_g);
       const kcal = Math.abs(back.calories - ing.calories) <= roundTripLimit(ing.quantity_g, grams) + EPSILON;
       const macros = MACROS.map((k) => near(back[k], ing[k]));
       expect({ ing, grams, kcal, macros }).toEqual({ ing, grams, kcal: true, macros: [true, true, true, true] });
@@ -43,7 +43,7 @@ describe('new recipe ingredient rescale, round 1588', () => {
     const pick = pickFrom(1589);
     for (let i = 0; i < RUNS; i++) {
       const grams = pick(GRAMS);
-      const ing = ingredientFrom(recipeFoodOf(ingredientFrom(food(pick), pick(GRAMS))), grams);
+      const ing = ingredientFrom(ingredientFood(ingredientFrom(food(pick), pick(GRAMS))), grams);
       const figures = [ing.calories, ...MACROS.map((k) => ing[k])];
       expect({ grams, weight: ing.quantity_g, ok: figures.every((v) => Number.isFinite(v) && v >= 0) }).toEqual({
         grams,
