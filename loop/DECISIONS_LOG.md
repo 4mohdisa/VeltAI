@@ -18393,3 +18393,11 @@
 - 2026-12-06 04:33 Pin current label-scan behaviour before refactoring, so the refactor cannot change results.
 - 2026-12-06 04:33 Use existing shared helpers only (basisOf, rescaleServing, ingredientFrom); no new helper.
 - 2026-12-06 04:33 Full suites wait for the checkpoint at round 1595, as planned.
+- 2026-12-06 04:35 Chose the barcode seed (1595 plan) over a checkpoint because the notes name it as the next step and it is the same maths family as the parked label scan.
+- 2026-12-06 04:35 Label scan kept unchanged: the double kcal rounding changes logged values, so it waits for Isa (item 4).
+- 2026-12-06 04:35 If the barcode seed does not match the shared helper, pin current behaviour and park it rather than change logged values.
+- 2026-12-06 04:35 Full checkpoint moved to round 1596, since this round is a single targeted step.
+- 2026-12-06 04:36 Chose the barcode seed (1595) first, as planned in the notes, because the label scan is settled as left unchanged pending Isa's decision 4.
+- 2026-12-06 04:36 Rewrote the prompt to state the loop/phase4 branch rule first, forbid every state-changing git command, and check .git/HEAD before any change, because the last prompt was rejected for missing this.
+- 2026-12-06 04:36 Kept the round small (no full suite) and the full checkpoint for round 1596, as the notes plan.
+- 2026-12-06 04:36 Pinned differing rounding rather than changing the screen, following the existing decision to pin current behaviour and never widen a limit.

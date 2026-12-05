@@ -1,5 +1,6 @@
 // A new recipe's ingredient (src/app/food/new-recipe.tsx): a per 100 g search hit scaled to the
 // grams typed for it, and back. Calories are whole numbers; fibre, protein, carbs and fat keep their decimals.
+// The barcode sheet (src/app/food/detail.tsx) seeds a product's first serving the same way.
 import type { RecipeIngredient } from '@/lib/api';
 import { basisOf } from '@/lib/food/detailSubject';
 import type { FoodResult } from '@/lib/mock/data';

@@ -56,6 +56,7 @@ import {
 } from '@/lib/food/detailSubject';
 import { MACRO_PRECISION, rescaleServing, roundFigure } from '@/lib/food/detailRescale';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
+import { ingredientFrom } from '@/lib/food/recipeIngredient';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { closeOrFallback } from '@/lib/nav';
@@ -267,7 +268,10 @@ export default function FoodDetailScreen() {
     }
     const p = lookup.product;
     const first = p.servingOptions[0] ?? 100;
-    const scale = (per100: number) => (per100 * first) / 100;
+    const serving = ingredientFrom(
+      { name: p.name, kcalPer100: p.kcalPer100, protein: p.proteinPer100, carbs: p.carbsPer100, fat: p.fatPer100, fibre: p.fibrePer100 },
+      first,
+    );
     const productPer100 = productBasis(p);
     return (
       <DetailForm
@@ -277,11 +281,11 @@ export default function FoodDetailScreen() {
         seed={{
           name: p.name,
           quantityG: first,
-          calories: Math.round(scale(p.kcalPer100)),
-          protein: scale(p.proteinPer100),
-          carbs: scale(p.carbsPer100),
-          fat: scale(p.fatPer100),
-          ...(p.fibrePer100 != null ? { fibre: scale(p.fibrePer100) } : {}),
+          calories: serving.calories,
+          protein: serving.protein,
+          carbs: serving.carbs,
+          fat: serving.fat,
+          ...(p.fibrePer100 != null ? { fibre: serving.fibre } : {}),
         }}
         subLine={`${p.brand ? `${p.brand} · ` : ''}${t('foodLog.per100', { value: figureText(productPer100.calories, formatCalories) })}`}
         servings={p.servingOptions}
