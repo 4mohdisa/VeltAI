@@ -17635,3 +17635,6 @@
 - 2026-12-06 00:02 1419: double tap on addExerciseToTemplate stays parked. It needs Isa's choice for the wider double tap option, and a button disable would be a UI change.
 - 2026-12-06 00:02 1418: closeOrFallback router refactor accepted (13 call sites, tests pass). Does not count toward Row 31.
 - 2026-12-06 00:02 Checkpoint 1430 still due: full gates, then rewrite this notes file.
+- 2026-12-06 00:04 Chose property based tests over the Jev top pick (backfill). Reason: Row 31 exit needs clean bug hunt rounds, and the backfill counts as housekeeping that does not count. The backfill moves to the 1430 checkpoint round, which is already housekeeping.
+- 2026-12-06 00:04 Clean count reset to 0 at 1419 stays. Round 1420 counts only if it finds no new bug.
+- 2026-12-06 00:04 Jev ask score ignored again (action ask is forbidden).
