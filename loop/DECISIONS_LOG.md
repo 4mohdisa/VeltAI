@@ -18169,3 +18169,7 @@
 - 2026-12-06 03:04 Kept Row 31 PARTIAL: Row 23 (Maestro) is still blocked on Isa, so the stop rule cannot be met.
 - 2026-12-06 03:04 Jev suggested run at 53% and ask at 30%. Ask is not allowed. Chose run (no new reason against it).
 - 2026-12-06 03:04 Treated 1549 as a clean round (no fix). Clean streak is now 3.
+- 2026-12-06 03:06 1551: photo capture only, one screen per prompt (notes rule); label scan goes next round as it is the same bug in a second screen.
+- 2026-12-06 03:06 Chose candidate 1 over the label scan because it has the same fix but a smaller blast radius; Jev agrees (run 87%), no reason to look again.
+- 2026-12-06 03:06 Round 1550 stays marked not clean, so the soak clean streak stays 0 until it is rebuilt.
+- 2026-12-06 03:06 Row 23 stays blocked (Maestro missing, E2E_EMAIL missing); owner step already in OWNER_CHECKS_phase4.md, not a stop reason.
