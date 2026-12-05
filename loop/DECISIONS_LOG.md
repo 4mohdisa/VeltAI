@@ -17685,3 +17685,7 @@
 - 2026-12-06 00:21 Round 1429 counted as clean (1 of 10). It found no bug that fits the current design. The two conflicts (blank value as 0 g, thousands comma) are design questions parked under Blocked, not code bugs.
 - 2026-12-06 00:21 Chose 1430 diff review as queued, since the label scan and custom food code changed in 1424 and 1425.
 - 2026-12-06 00:21 Prompt is read only for git. Claude Code reads the files, because the loop commits and the manager never runs git.
+- 2026-12-06 00:22 Chose the backfill (candidate 1) because it is the queued task for round 1431 and the Row 31 log has a gap that makes the count hard to audit.
+- 2026-12-06 00:22 Told Claude Code to build the backfill from loop files, not git log, because the notes say Claude Code does not run git.
+- 2026-12-06 00:22 Told Claude Code to write 'not recorded' rather than invent content for rounds with no record.
+- 2026-12-06 00:22 Left the three overlapping parser property files for a later refactor round, since merging them deletes tests and does not count toward Row 31.
