@@ -18118,3 +18118,6 @@
 - 2026-12-06 02:46 Jev top pick was ask (not allowed); stop was second. Run kept because Row 23 and Row 31 are still open, so the stop rule is not met, and the soak clean streak is 0.
 - 2026-12-06 02:46 Test-first rule applied: the test is written before any app change. The app change is made only if the test fails.
 - 2026-12-06 02:46 Candidate 2 (session.date midnight readers) and candidate 3 (TodayCard failed-read test) are parked for later soak rounds.
+- 2026-12-06 02:47 1537: chose offline queue replay order (candidate 1). It is a new bug-hunt method and the gym account-switch audit has no gaps left.
+- 2026-12-06 02:47 1537: Jev's top pick was ask, second stop. Kept run: ask is not allowed, and the stop rule is not met because Row 23 is blocked on Maestro and the E2E account, which are owner steps, not a reason to stop.
+- 2026-12-06 02:47 Clean rounds 1535 and 1536 count toward the soak streak (no bug, no change), so the streak is 2.

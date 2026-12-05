@@ -346,7 +346,7 @@ export function flush(): Promise<{ flushed: number; remaining: number }> {
 async function runFlush(): Promise<{ flushed: number; remaining: number }> {
   await loadQueue();
   let flushed = 0;
-  let dropped = 0;
+  const dropped: QueuedMutation[] = [];
   const waiting = new Set<QueuedMutation>();
   for (let m: QueuedMutation | undefined; (m = queue.find((q) => isOwn(q) && !waiting.has(q))); ) {
     const startedIn = session;
@@ -367,7 +367,7 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
       landedCallbacks.delete(m.id);
       remove(m);
       refused(m, true);
-      dropped++;
+      dropped.push(m);
       await persist();
       notify();
       continue;
@@ -393,8 +393,10 @@ async function runFlush(): Promise<{ flushed: number; remaining: number }> {
     await persist();
     notify();
   }
-  if (dropped > 0) {
-    showToast({ message: i18n.t('offlineQueue.discarded', { count: dropped }), tone: 'error' });
+  // Only the signed in user hears of their own: the run goes on for an account that signs in meanwhile.
+  const discarded = dropped.filter(isOwn).length;
+  if (discarded > 0) {
+    showToast({ message: i18n.t('offlineQueue.discarded', { count: discarded }), tone: 'error' });
   }
   return { flushed, remaining: pendingCount() };
 }
