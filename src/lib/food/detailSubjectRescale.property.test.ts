@@ -1,5 +1,6 @@
 // Row 31, round 1581: more property tests on the food detail sheet's serving rescale, modelled in
-// src/__tests__/helpers/servingRescale.ts. 200 seeded cases each, fixed seeds.
+// src/__tests__/helpers/servingRescale.ts on the real rescaleServing and roundFigure
+// (src/lib/food/detailRescale.ts). 200 seeded cases each, fixed seeds.
 import { basisOf } from '@/lib/food/detailSubject';
 import { pickFrom } from '@/__tests__/helpers/seededPick';
 import { GRAMS, rescale, roundTripLimit, seededRow } from '@/__tests__/helpers/servingRescale';

@@ -1,16 +1,13 @@
 // The food detail sheet's serving rescale, for property tests. The sheet (src/app/food/detail.tsx,
-// applyGrams and draft) scales basisOf(row) to the new serving, rounds kcal to whole numbers and
-// grams and macros to MACRO_PRECISION, and saves those rounded values; the next edit rescales
-// from them. Its own helpers are private to the screen, so this mirrors them.
+// applyGrams and draft) scales basisOf(row) to the new serving with rescaleServing, rounds kcal to
+// whole numbers and grams and macros to MACRO_PRECISION with roundFigure, and saves those rounded
+// values; the next edit rescales from them.
 import type { RecipeIngredient } from '@/lib/api';
+import { MACRO_PRECISION, rescaleServing, roundFigure } from '@/lib/food/detailRescale';
 import { basisOf, type DetailItem } from '@/lib/food/detailSubject';
 import type { FoodResult } from '@/lib/mock/data';
 import type { Pick } from './seededPick';
 
-/** detail.tsx keeps grams and macros to one decimal place (its MACRO_PRECISION). */
-export const MACRO_PRECISION = 10;
-
-const num = (v: number, precision = 1) => Math.max(0, Math.round(v * precision) / precision);
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 export const GRAMS = [...range(400).map((g) => g + 1), 750, 1000, 2500];
@@ -32,14 +29,14 @@ export const seededRow = (pick: Pick): DetailItem => ({
 export function rescale(item: DetailItem, grams: number): DetailItem {
   const basis = basisOf(item);
   if (!basis) throw new Error('a row with a weight has a basis');
-  const factor = num(grams, MACRO_PRECISION) / 100;
+  const scaled = rescaleServing(basis, String(grams));
   return {
     ...item,
-    quantityG: num(grams, MACRO_PRECISION),
-    calories: num(Math.round(basis.calories * factor)),
-    protein: num(basis.protein * factor, MACRO_PRECISION),
-    carbs: num(basis.carbs * factor, MACRO_PRECISION),
-    fat: num(basis.fat * factor, MACRO_PRECISION),
+    quantityG: roundFigure(String(grams), MACRO_PRECISION),
+    calories: roundFigure(String(scaled.calories)),
+    protein: roundFigure(String(scaled.protein), MACRO_PRECISION),
+    carbs: roundFigure(String(scaled.carbs), MACRO_PRECISION),
+    fat: roundFigure(String(scaled.fat), MACRO_PRECISION),
   };
 }
 

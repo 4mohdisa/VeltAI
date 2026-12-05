@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1591)
+# Lume Loop Notes: Phase 4 (round 1592)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompt cap 5 steps, one component per prompt. Prompts end with DONE, CHECKED, BLOCKED, NEXT.
 
@@ -7,14 +7,16 @@ Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. 
 
 ## Row 31 soak
 Clean streak: 1 of 10 (checkpoint 1589 green after a test-only lint fix).
-Last bugs: 1586 recent foods with no weight; 1587 recipe kcal per 100 g not whole.
+Fixed since 1577: saved dish save after close (useMounted); double tap delete guard; clampCalories via withCalorieFloor; recent foods from basisOf, skip rows with no weight (1586); recipe kcal per 100 g formatNumber (1587); recipe.render uses mountHook (1589); ingredientFrom moved to src/lib/food/recipeIngredient.ts (1591).
+Rounds 1582 to 1591: no note lines were allowed, the summary above covers them.
 Last green checkpoint: 1589 (tsc 0, Jest 628 suites, 5246 tests, Go race 50 ok, verify 0).
-Plan: 1591 ingredientFrom out of new-recipe.tsx into src/lib/food. 1592 detail rescale out of detail.tsx. Then merge rescale property files. Then review, property test, checkpoint.
+Plan: 1592 detail rescale out of detail.tsx into src/lib/food/detailRescale.ts. Then the recipe editRow onto basisOf. Then merge rescale property files. Then review, property test, checkpoint.
 Exit: gates green, Row 23 BUILT (owner check pending) once flows written, 10 clean rounds in a row.
 
 ## Spotted, not fixed (parked)
 Rounded kcal per 100 g in recents compounds when a recipe scales it (needs unrounding; under serving drift decision).
-Duplicates: todayISO, isoDaysAgo vs isoDate and addDays; per-100 g scaling written 3 times; recipe edit sum repeats basisOf; local-date builder written 4 times; CALORIE_TARGET_MIN used only by a pinning test.
+Duplicates: per-100 g to serving maths in label-scan.tsx and the barcode seed in detail.tsx; local-date builder written 4 times; recipe edit sum repeats basisOf; CALORIE_TARGET_MIN used only by a pinning test; five rescale property files could merge.
+Detail sheet can open a second delete confirm (second Delete ignored).
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shuts 1 Dec. Run live scan; rotate LUME_TEST_GEMINI_API_KEY.
@@ -29,7 +31,7 @@ Duplicates: todayISO, isoDaysAgo vs isoDate and addDays; per-100 g scaling writt
 10. Exercise-progress labels all weights kg; needs progress unit and lb key.
 11. Win back: Back goes to Home; point it at Subscription too?
 12. Saved foods Add: double tap guard?
-13. Saved food refused with a 4xx other than 401 stays local, no message. Show an error? (also in OWNER_CHECKS)
+13. Saved food refused with a 4xx other than 401 stays local, no message. Show an error?
 14. Food tab has no undo after delete or edit. Product question.
 
 ## Blocked on Isa (do not retry)
@@ -39,7 +41,7 @@ Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASC
 Food sheet double tap can open a second confirm. MorningBriefCard hard-coded English (do not translate). Row 33 groups 3 to 13. Test tidy: slim numberEntryBarProperties, round1 copied thrice, rename customFoodValues.ts, goalProperties own generator (use shared pickFrom). Console noise. Food logs GET timeout in full runs. Gym leave alert Save; sign in dots; weight caption codes; lone '.' in boxes; ring skeleton follows Food tab day. Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; createTemplate bounds; plan UTC fallback; 400+ digit decimals; best set window; withCalorieFloor decimal above floor (corrupt record only). TodayCard focus revalidate test. detail.tsx hand-checks session and mounted flag (kept: failure toast must show after close).
 
 ## Decisions
-Calorie floor 1500 (1200 female), one helper withCalorieFloor, also used by clampCalories. Stored calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards: food sheet reuses its done flag; SwipeableRow opens one confirm at a time. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods kept on 401. Unsent saves kept after expiry. Check queueSession() before toast or navigation after a waiting write. Whole-number mode: comma is thousands; '1,000' reads 1. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Double push fixed with usePushOnce. Background reads fail silently; load or refetch shows error. Win back Back keeps home fallback. Mutation-check any test that passes first run. Pinned-wording tests edited to new wording. Checkpoint rounds change no files unless a gate is red; checksums confirm it. New bug gets failing test first. Basis rounding drift: pinned limit 0.5 + 0.5 x (original g / new g) kcal. Shared rescale helper in src/__tests__/helpers/servingRescale.ts. Never run git in prompts. Run tsc when files change. expo lint on every changed file each round. Jev advisory only; brief forbids asking. Prompt cap 5 steps; one component per prompt.
+Calorie floor 1500 (1200 female), one helper withCalorieFloor, also used by clampCalories. Stored calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards: food sheet reuses its done flag; SwipeableRow opens one confirm at a time. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods kept on 401. Unsent saves kept after expiry. Check queueSession() before toast or navigation after a waiting write. Whole-number mode: comma is thousands; '1,000' reads 1. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Double push fixed with usePushOnce. Background reads fail silently; load or refetch shows error. Win back Back keeps home fallback. Mutation-check any test that passes first run. Pinned-wording tests edited to new wording. Checkpoint rounds change no files unless a gate is red; checksums confirm it. New bug gets failing test first. Basis rounding drift: pinned limit 0.5 + 0.5 x (original g / new g) kcal. Shared rescale helper in src/__tests__/helpers/servingRescale.ts. Never run git in prompts. Run tsc when files change. expo lint on every changed file each round. Jev advisory only; brief forbids asking. Prompt cap 5 steps; one component per prompt. Pin current rounding behaviour; never widen a limit to hide a bug.
 
 ## Gotchas
-Node 22.23.5 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci, perl alarm (no timeout command), TZ Australia/Adelaide. Run Jest from repo root inside bash -c; use --runTestsByPath for lists. Go and verify need LUME_TEST_DATABASE_URL (postgres://localhost:5432/lume_test_local?sslmode=disable). reactCompiler on: mocked hooks must be stores; a test probe must not write module-level variables (use mountHook). Module-level stores persist across tests: reset in beforeEach. phase14Regression pins screen source text. Test files do not go in src/app. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Logs in /tmp/lume-soak/. Checkpoints matter: skipping lint on changed files let one through to 1589.
+Node 22.23.5 at ~/.nvm/versions/node/v22.23.5/bin. Jest --ci, perl alarm, TZ Australia/Adelaide. Run Jest from repo root inside bash -c; use --runTestsByPath. Go and verify need LUME_TEST_DATABASE_URL (postgres://localhost:5432/lume_test_local?sslmode=disable). reactCompiler on: mocked hooks must be stores; a test probe must not write module-level variables (use mountHook). Module-level stores persist across tests: reset in beforeEach. phase14Regression pins screen source text. Test files do not go in src/app. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Logs in /tmp/lume-soak/. Exclude backend/.env from checksums. Checkpoints matter: run expo lint on changed files every round.

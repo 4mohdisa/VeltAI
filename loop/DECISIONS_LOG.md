@@ -18376,3 +18376,7 @@
 - 2026-12-06 04:25 Prompt limited to five steps and one component (new-recipe.tsx), per Isa's speed override.
 - 2026-12-06 04:25 Targeted Jest and lint only this round; full suite is reserved for the next checkpoint.
 - 2026-12-06 04:25 Jev advisory signal (ask 47%) not followed: brief forbids asking, so run was chosen.
+- 2026-12-06 04:27 Chose the detail rescale step because it is the planned next step in the notes and it removes a test mirror. Jev's 47 percent run is the same action, so it is kept.
+- 2026-12-06 04:27 Ignored Jev's 35 percent ask: the brief forbids asking Isa, so the next action is run.
+- 2026-12-06 04:27 Added the 1582 to 1591 round summary to the notes, since the handover says those rounds have no note lines.
+- 2026-12-06 04:27 Kept the saved food 4xx refusal, the serving drift and the 1200 kcal floor on the Isa list. No change.

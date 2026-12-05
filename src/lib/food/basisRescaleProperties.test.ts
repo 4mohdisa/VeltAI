@@ -5,7 +5,8 @@
 // moved row from the food's own per 100 g figures.
 import type { DetailItem } from '@/lib/food/detailSubject';
 import { pickFrom, type Pick } from '@/__tests__/helpers/seededPick';
-import { GRAMS, MACRO_PRECISION, rescale, roundTripLimit, seededRow } from '@/__tests__/helpers/servingRescale';
+import { GRAMS, rescale, roundTripLimit, seededRow } from '@/__tests__/helpers/servingRescale';
+import { MACRO_PRECISION } from '@/lib/food/detailRescale';
 
 const RUNS = 300;
 const EPSILON = 1e-9;

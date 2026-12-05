@@ -54,6 +54,7 @@ import {
   useDetailSubject,
   type DetailItem,
 } from '@/lib/food/detailSubject';
+import { MACRO_PRECISION, rescaleServing, roundFigure } from '@/lib/food/detailRescale';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
@@ -77,10 +78,6 @@ const PADS: Record<PadKey, { labelKey: string; mode: NumberEntryMode }> = {
   fat: { labelKey: 'food.padFat', mode: 'decimal' },
   fibre: { labelKey: 'food.padFibre', mode: 'decimal' },
 };
-
-/** The design keeps protein, carbs and fat to 1 decimal place: ×10, round, ÷10. Grams
- *  keep the same place, so a half gram logged elsewhere is not rounded up on save. */
-const MACRO_PRECISION = 10;
 
 /** The design's grams chip: a 34pt pill with a 15/20 rounded figure and a 13pt
  *  pencil. No type or spacing token covers either figure. */
@@ -500,20 +497,18 @@ function DetailForm({
   const [editing, setEditing] = useState<PadKey | null>(null);
   const [entry, setEntry] = useState('');
 
-  const num = (v: string, precision = 1) => Math.max(0, Math.round((Number(v) || 0) * precision) / precision);
-
   // What a field shows; an empty one is an unknown figure.
   const shown = (v: string, precision: number, format: (known: number) => string) =>
-    figureText(v === '' ? null : num(v, precision), format);
+    figureText(v === '' ? null : roundFigure(v, precision), format);
 
   const draft = (): FoodValues => ({
     name: name.trim() || seed.name,
-    quantityG: num(grams, MACRO_PRECISION),
-    calories: num(calories),
-    protein: num(protein, MACRO_PRECISION),
-    carbs: num(carbs, MACRO_PRECISION),
-    fat: num(fat, MACRO_PRECISION),
-    ...(fibre != null ? { fibre: num(String(fibre), MACRO_PRECISION) } : {}),
+    quantityG: roundFigure(grams, MACRO_PRECISION),
+    calories: roundFigure(calories),
+    protein: roundFigure(protein, MACRO_PRECISION),
+    carbs: roundFigure(carbs, MACRO_PRECISION),
+    fat: roundFigure(fat, MACRO_PRECISION),
+    ...(fibre != null ? { fibre: roundFigure(String(fibre), MACRO_PRECISION) } : {}),
   });
 
   // Changing the serving rescales from the product/catalog basis — so it also
@@ -521,13 +516,12 @@ function DetailForm({
   const applyGrams = (next: string) => {
     setGrams(next);
     if (!per100) return;
-    const factor = num(next, MACRO_PRECISION) / 100;
-    const scaled = (key: keyof FoodPer100) => (per100[key] ?? 0) * factor;
-    setCalories(field('calories', Math.round(scaled('calories'))));
-    setProtein(field('protein', scaled('protein')));
-    setCarbs(field('carbs', scaled('carbs')));
-    setFat(field('fat', scaled('fat')));
-    if (per100.fibre != null) setFibre(per100.fibre * factor);
+    const scaled = rescaleServing(per100, next);
+    setCalories(field('calories', scaled.calories));
+    setProtein(field('protein', scaled.protein));
+    setCarbs(field('carbs', scaled.carbs));
+    setFat(field('fat', scaled.fat));
+    if (scaled.fibre != null) setFibre(scaled.fibre);
   };
 
   // The pad writes straight into the field it was opened on. Grams goes through
@@ -638,7 +632,7 @@ function DetailForm({
                     color={figureColor('grams')}
                     style={{ fontSize: 15, lineHeight: 20, fontFamily: ROUNDED_FACE_BY_WEIGHT['600'] }}
                   >
-                    {`${num(grams, MACRO_PRECISION)} ${t('food.gramsUnit')}`}
+                    {`${roundFigure(grams, MACRO_PRECISION)} ${t('food.gramsUnit')}`}
                   </Text>
                   {editing === 'grams' ? null : <Icon name="pencil" size={CHIP_GLYPH} color={color.tertiaryLabel} />}
                 </Pressable>
@@ -677,7 +671,7 @@ function DetailForm({
             kcalRow(color.label)
           )}
           <Text variant="footnote" color={color.secondaryLabel}>
-            {t('food.caloriesForGrams', { grams: num(grams, MACRO_PRECISION) })}
+            {t('food.caloriesForGrams', { grams: roundFigure(grams, MACRO_PRECISION) })}
           </Text>
         </View>
 
@@ -693,7 +687,7 @@ function DetailForm({
                   { label: t('nutrition.fat'), value: shown(fat, MACRO_PRECISION, String), tint: categoryAccent.fat },
                   // Fibre only when this food's source carried one — the row is
                   // absent rather than showing a 0 nobody measured.
-                  ...(fibre != null ? [{ label: t('nutrition.fibre'), value: String(num(String(fibre), MACRO_PRECISION)), tint: categoryAccent.fibre }] : []),
+                  ...(fibre != null ? [{ label: t('nutrition.fibre'), value: String(roundFigure(String(fibre), MACRO_PRECISION)), tint: categoryAccent.fibre }] : []),
                 ].map(({ label, value, tint }) => (
                   <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
                     <View style={{ width: space.sm, height: space.sm, borderRadius: radius.full, backgroundColor: tint }} />
@@ -731,7 +725,7 @@ function DetailForm({
               // Fibre only when this food's source carried one — the tile is
               // absent rather than showing a 0 nobody measured.
               ...(fibre != null
-                ? [{ key: 'fibre' as const, label: t('nutrition.fibre'), value: String(num(String(fibre), MACRO_PRECISION)), tint: categoryAccent.fibre }]
+                ? [{ key: 'fibre' as const, label: t('nutrition.fibre'), value: String(roundFigure(String(fibre), MACRO_PRECISION)), tint: categoryAccent.fibre }]
                 : []),
             ].map(({ key, label, value, tint }) => (
               <Pressable
