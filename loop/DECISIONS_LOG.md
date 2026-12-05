@@ -18127,3 +18127,7 @@
 - 2026-12-06 02:49 Kept this round to 5 numbered steps because the loop rejected the last prompt for having 7; the 8-step limit in the brief conflicts with the loop's 5-step limit, so 5 is the safe maximum.
 - 2026-12-06 02:49 Chose the checkpoint (tsc and full Jest) over Go race, because the loop note asks for one thing only and the queue change touched the app side.
 - 2026-12-06 02:49 Jev ran 58% against ask 39%; ask is not allowed, so run stays. Jev's risk score (1.2) and low confidence (0.37) support a small, read-only round.
+- 2026-12-06 02:50 Chose the Go race gate: the last gate not rerun since round 1520, and a read only check is the right size for a soak round (Jev low confidence, prefer small).
+- 2026-12-06 02:50 Jev said ask 47%, run 43%. Kept run: Ask is not allowed, and the gate is a concrete reason to act that Jev cannot see.
+- 2026-12-06 02:50 Round 1539 counted as a clean soak round: the checkpoint found no new bug, so the clean streak goes from 0 to 1.
+- 2026-12-06 02:50 Newly spotted items stay parked, not fixed: newTodaySession English label and Win back fallbacks are already on the list.
