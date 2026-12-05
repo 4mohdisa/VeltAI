@@ -17649,3 +17649,6 @@
 - 2026-12-06 00:08 1422 property round chosen by the method rotation; backfill stays at the 1430 checkpoint
 - 2026-12-06 00:08 Custom food parser fix is in scope because it is our app code; the backend food search clamp stays parked for Isa's approval
 - 2026-12-06 00:08 Notes trimmed under 600 words; Parked and Not fixed lists merged
+- 2026-12-06 00:10 Kept the checkpoint, not the Jev top pick (label scan property at 81%): the loop note for this round requires a checkpoint with no file changes, and the 1422 report had a clean-round reset that needs a full gate confirmation before more bug hunting.
+- 2026-12-06 00:10 Label scan property round moved to round 1424, after the checkpoint, so the parser fix is tested against a green baseline.
+- 2026-12-06 00:10 Row 31 clean round count stays at 0 of 10. Checkpoint rounds do not count.

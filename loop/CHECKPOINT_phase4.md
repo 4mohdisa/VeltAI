@@ -48,3 +48,11 @@
 - Go test -race -count=1 ./...: 50 packages ok, 0 failed, 10 with no test files (16 s)
 - ESLint (npx eslint src): 0 findings (10 s)
 - Fix made: none, every gate passed
+
+## Checkpoint 1423 (2026-12-06)
+
+- tsc --noEmit errors: 0
+- Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 581 of 581 suites passed, 4,982 of 4,982 tests passed, 10 of 10 snapshots passed (21 s)
+- Go test: not run this round
+- ESLint (npx eslint src): 0 findings
+- Fix made: none, every gate passed
