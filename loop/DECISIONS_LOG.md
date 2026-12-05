@@ -17763,3 +17763,10 @@
 - 2026-12-06 00:50 Row 33 split into three rounds: plan first, then simulator captures, then the PDF and CHATGPT_PROMPT.md. This keeps each prompt to one component.
 - 2026-12-06 00:50 The rejected prompt asked for several screens at once. The new prompt covers one task: the screen plan.
 - 2026-12-06 00:50 Jev's 'stop' signal declined: Row 33 is documentation only, low risk, and within the time box.
+- 2026-12-06 00:52 Chose the Welcome and sign in capture because the plan lists it as group 1 and the previous report named it as next.
+- 2026-12-06 00:52 Kept one screen group per round, as the notes require, to keep the prompt small.
+- 2026-12-06 00:52 Treated the previous report's type check flag as cleared: it changed no TS file, so there was nothing to check.
+- 2026-12-06 00:52 Row 33 time box still ends at round 1457; checkpoint still due 1455.
+- 2026-12-06 00:52 Simulator captures are allowed here because Row 33 names them; no simulator flow is run outside rows 23 and the soak.
+- 2026-12-06 00:52 Chose the checkpoint over Row 33 group 1 captures. The loop note says this round is a checkpoint and asks for only the full type check and full app test suite with no file changes. Jev's 87% for captures is noted; the captures come next round.
+- 2026-12-06 00:52 Reason Jev cannot see: the last prompt was rejected, and the gates must be green before screenshots are taken, so a red baseline would make the capture results unreliable.
