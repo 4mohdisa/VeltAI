@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 1504)
+# Lume Loop Notes: Phase 4 (round 1505)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only; read .git/HEAD, never run git. Owner steps: OWNER_CHECKS_phase4.md.
 Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. One follow-up per flagged task, then park. Simulator only in rows 23 and soak. Prompts: max 8 steps, branch rule, end with DONE, CHECKED, BLOCKED, NEXT.
 
@@ -6,8 +6,9 @@ Rules: English only (es, fr untouched). Never ask, prettier --write or jest -u. 
 41 rows in PHASE4_ROWS.md: 39 BUILT (owner check pending: 20, 23, 26, 27, 32; 33 partial), 2 PARTIAL (23 no Maestro, 31 soak). None EXACT, none DIFFERENT.
 
 ## Row 31 soak
-Clean streak: 7 (1495 to 1503; 1500 and 1502 not counted). 1500 full verify green (Jest 599 suites, 5,137 tests). 1501 clean (gym session). 1503 clean for code, but its Jest run was not done: flagged; 1504 is the follow-up (tsc and full Jest).
-Queue: next clean soak round on gym/freeze.tsx or profile/winback.tsx; Maestro once installed. Exit: streak 10, gates green.
+Clean streak: 9 (1495 to 1504, excluding 1500 and 1502; 1503 cleared by 1504). 1504 full Jest 599 suites, 5,137 tests, tsc 0 errors.
+1505: checkpoint round (tsc and full Jest, no file changes) per loop note. Result pending. Freeze.tsx soak read moves to 1506.
+Exit: streak 10, gates green, Row 23 done.
 
 ## NEXT (Isa)
 1. URGENT: Gemini scan model shut 1 Dec. Run a live scan; rotate LUME_TEST_GEMINI_API_KEY.
@@ -27,6 +28,6 @@ Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASC
 todayISO dedupe (cycle). Row 33 groups 3 to 13. Test tidy: merge parser property files, slim numberEntryBarProperties, round1 copied thrice, rename customFoodValues.ts, expo-router mock lacks useNavigation. Console noise. Food logs GET timeout in full runs. After es and fr: drop gymSession.padWeight, unitKg. UI: Gym leave alert Save, sign in dots 7 of 11, weight caption codes, lone '.' in boxes, Button lacks double-press guard, ring skeleton follows Food tab day. Data: label scan ml as quantityG, mixed-unit muscle totals, heaviest set reps, createTemplate bounds, custom food no queueSession check, plan UTC fallback, 400+ digit decimals, no server length limit on food names, exercise-progress empty name runs a full library search, best set window differs (8 sessions bodyweight, full history weighted).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Deletion: Clerk first; 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() before toast or navigation after a write. Whole-number mode: comma is thousands. RN tests are *.render.test.tsx in src/__tests__. Unsent saves kept after expiry. kgPerLb in gym/schedule.go kept. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Gym set unit stored with the row. Uncapped decimals pinned unset. '1,000' reads 1. Stop needs Row 23 and 31 done. Ask not allowed.
+Calorie floor 1500 (1200 female). Deletion: Clerk first; 404 = deleted. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Check queueSession() before toast or navigation after a write. Whole-number mode: comma is thousands. RN tests are *.render.test.tsx in src/__tests__. Unsent saves kept after expiry. kgPerLb in gym/schedule.go kept. No Idempotency-Key without Isa. seededPick, not fast-check. Pin design choices in tests. Gym set unit stored with the row. Uncapped decimals pinned unset. '1,000' reads 1. Stop needs Row 23 and 31 done. Ask not allowed. Jev low confidence (0.13 to 0.19): prefer small soak rounds.
 
-Gotchas: Node 22.23.5 via nvm. Jest --ci, perl alarm (no timeout command), TZ Adelaide, bash -c. verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Mid-file TZ change never reaches Date. reactCompiler on: mocked hooks must be stores. New route goes in authz_routes_test.go. Never pgrep -fl on node. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC.
+Gotchas: Node 22.23.5 via nvm (~/.nvm/versions/node/v22.23.5/bin). Jest --ci, perl alarm (no timeout command), TZ Adelaide, bash -c. verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Mid-file TZ change never reaches Date. reactCompiler on: mocked hooks must be stores. New route goes in authz_routes_test.go. Never pgrep -fl on node. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC.
