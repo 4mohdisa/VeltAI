@@ -17888,3 +17888,8 @@
 - 2026-12-06 01:37 Chose the detail.tsx code read: the latest report named it the main untraced food quantity path, and the notes already queued it for 1476.
 - 2026-12-06 01:37 Kept to 5 numbered steps, since a loop note rejected an 8 step prompt for exceeding the maximum of 5.
 - 2026-12-06 01:37 Left product questions (unknown units, search clamp, macro refusal) with Isa, so the round stays a pure bug read.
+- 2026-12-06 01:38 Chose the property test on basisOf and presetsFor: it was the recommended next step in the 1476 report and it covers every rescale path on the food detail screen.
+- 2026-12-06 01:38 Jev ranked ask first at 64%, but ask is not allowed in this loop, so I kept run.
+- 2026-12-06 01:38 1476 result recorded: detail.tsx read found no new bug and no source change; 0 g save stays on Isa's list.
+- 2026-12-06 01:38 The as logged chip rounding (37.5 g shows 38 g) is a design choice for Isa, so it is pinned in a test, not changed.
+- 2026-12-06 01:38 Row 33 is recorded as BUILT partial (groups 3 to 13 parked), per the time box; the handover's DIFFERENT note is stale.
