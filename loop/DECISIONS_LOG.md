@@ -18186,3 +18186,7 @@
 - 2026-12-06 03:12 1555: chose the stale test fix first; it is the one flagged failure and this is its single allowed follow-up.
 - 2026-12-06 03:12 1555: will edit claim 3 of phase14Regression.test.ts to the new consent text (test only, app unchanged). Reason: the test pins old wording; the order check is kept.
 - 2026-12-06 03:12 1554 checkpoint result stays red until 1555 is green; clean streak stays 0.
+- 2026-12-06 03:13 Chose the checkpoint: 1554 was red and 1555 changed a pinned test, so a green full run is needed before any clean-round count resumes.
+- 2026-12-06 03:13 Kept the soak clean streak at 0; 1555 was a test-only fix and does not count as a clean bug-hunt round until the checkpoint is green.
+- 2026-12-06 03:13 Did not start the MorningBriefCard English string task from the last report: the notes already park it as not a bug under the English-only override.
+- 2026-12-06 03:13 Checkpoint rounds change no files, so the loop does not commit any change this round.
