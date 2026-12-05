@@ -144,7 +144,7 @@ export default function QuickAddScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-      <SheetContent variant="leading" title={t('addMenu.quickAdd')} onClose={() => closeOrFallback(router, '/(tabs)/food')}>
+      <SheetContent variant="leading" title={t('addMenu.quickAdd')} onClose={() => closeOrFallback('/(tabs)/food')}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.xl }}>
           {editing ? null : disc('remove', t('food.quickAddDecrease', { step: STEP }), () => setKcal((n) => Math.max(0, n - STEP)))}
           <Pressable

@@ -144,7 +144,7 @@ export default function FoodDetailScreen() {
 
   const close = () => {
     clearDetail();
-    closeOrFallback(router, '/(tabs)/food');
+    closeOrFallback('/(tabs)/food');
   };
 
   // Logged and gone: the sheet is finished with, so drop the subject on the way

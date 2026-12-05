@@ -4,7 +4,7 @@
 // NOT the old OnboardingStep (which is bound to the legacy 19-step steps.ts).
 import { useEffect, type ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
-import { router, usePathname, type Href } from 'expo-router';
+import { usePathname, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -77,7 +77,7 @@ export function OnbScaffold({
   // back falls back to the start of the flow; the answers stay in the store.
   // ponytail: Welcome, not the previous step; no shared step-order list exists.
   const handleBack =
-    onBack ?? (() => closeOrFallback(router, ONBOARDING_ROOT as Href));
+    onBack ?? (() => closeOrFallback(ONBOARDING_ROOT as Href));
 
   const header = (
     <>

@@ -8,7 +8,7 @@
 // returns once this screen is in front again, if the consent still holds then.
 import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -27,7 +27,7 @@ const SECTIONS = ['what', 'who', 'why'] as const;
 type Status = 'idle' | 'saving' | 'saved' | 'error';
 
 // Back to whoever pushed this screen; with no history, the Food tab.
-const leave = () => closeOrFallback(router, '/(tabs)/food');
+const leave = () => closeOrFallback('/(tabs)/food');
 const returnTo = (origin: string | undefined) => (origin ? replace(origin) : leave());
 
 export default function AiConsentScreen() {

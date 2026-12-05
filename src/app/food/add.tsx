@@ -7,7 +7,7 @@
 // concept, so it has no Scan Label tile and no My Meals tile. Both routes still
 // exist — they are simply not offered here.
 import { View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { closeOrFallback, replace } from '@/lib/nav';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -68,7 +68,7 @@ export default function AddMealScreen() {
     { icon: 'flame', tint: categoryAccent.calories, label: t('addMenu.quickAdd'), description: t('addMenu.quickAddSub'), route: '/food/quick-add', wide: true },
   ];
   return (
-    <SheetContent variant="leading" title={title} onClose={() => closeOrFallback(router, '/(tabs)/food')}>
+    <SheetContent variant="leading" title={title} onClose={() => closeOrFallback('/(tabs)/food')}>
       {/* Cancels the sheet body's 20pt bottom padding, so the 34pt safe-area inset
           alone is the design's 34pt under the grid. */}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.md, marginBottom: -space.xl }}>

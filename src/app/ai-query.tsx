@@ -6,7 +6,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { track } from '@/lib/analytics';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { TextField } from '@/components/forms/TextField';
@@ -92,7 +91,7 @@ function AskLume({ session }: { session: number }) {
           <Pressable
             // Opened from a deep link or as the entry screen there is no history:
             // land on the Food tab, as AI consent does.
-            onPress={() => closeOrFallback(router, '/(tabs)/food')}
+            onPress={() => closeOrFallback('/(tabs)/food')}
             accessibilityLabel={t('aiQuery.back')}
             style={{ alignSelf: 'flex-start' }}
           >

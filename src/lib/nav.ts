@@ -36,9 +36,9 @@ export function replace(href: Href | string): void {
 
 /** Leave a screen or sheet: back to the screen behind it, or to `fallbackPath` when it
  *  was opened with nothing behind it, where back() would do nothing. */
-export function closeOrFallback(nav: Pick<typeof router, 'back' | 'canGoBack' | 'replace'>, fallbackPath: Href): void {
-  if (nav.canGoBack()) nav.back();
-  else nav.replace(fallbackPath);
+export function closeOrFallback(fallbackPath: Href): void {
+  if (router.canGoBack()) router.back();
+  else router.replace(fallbackPath);
 }
 
 /** Paywall reason for the win back screen: an offer to return, not a refusal. */

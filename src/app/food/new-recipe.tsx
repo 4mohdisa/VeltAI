@@ -10,7 +10,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -140,7 +139,7 @@ export default function NewRecipeScreen() {
       await createOnce(recipeName, () => api.recipes.create({ name: recipeName, serving_count: servingCount, ingredients }));
       if (queueSession() !== session) return release();
       showToast({ message: t('newRecipe.saved'), tone: 'success' });
-      closeOrFallback(router, '/food/meals');
+      closeOrFallback('/food/meals');
     } catch (e) {
       devWarn('[recipe] create failed:', e);
       if (queueSession() !== session) return release();

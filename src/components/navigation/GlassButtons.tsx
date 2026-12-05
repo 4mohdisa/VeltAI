@@ -5,7 +5,6 @@
 // Press feedback is opacity only (no spring) via the Pressable primitive.
 import type { ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
-import { router } from 'expo-router';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { BlurView } from 'expo-blur';
 import { useTranslation } from 'react-i18next';
@@ -110,7 +109,7 @@ export type GlassNavButtonProps = {
 // fall through to nothing at all: no navigation, no disabled state, no
 // feedback. Fall back to the app's home tab so there is always a way out.
 function goBackOrHome() {
-  closeOrFallback(router, '/(tabs)');
+  closeOrFallback('/(tabs)');
 }
 
 export function GlassBackButton({ onPress, label, testID }: GlassNavButtonProps & { label?: string }) {

@@ -17622,3 +17622,11 @@
 - 2026-12-05 04:37 1416: chose the freeze bug hunt because it is a Row 31 method and can count toward the 10 clean rounds; the PHASE4_ROWS.md log backfill is housekeeping and does not count, so it goes next.
 - 2026-12-05 04:37 1416: Jev stop score ignored. Stop requires every row BUILT or EXACT and the soak exit met, which is not true (Row 31 is 0 of 10 clean, Maestro not installed).
 - 2026-12-05 04:37 1416: no Idempotency-Key, no queue change for addExerciseToTemplate; both need Isa's choice (Blocked on Isa).
+- 2026-12-06 00:00 Followed the queue: closeOrFallback router parameter first (refactor, does not count toward Row 31). The backfill needs round history Claude Code no longer has in one place, so it waits.
+- 2026-12-06 00:00 The 1416 freeze bug fix found a real bug, so the clean round count for Row 31 resets to 0.
+- 2026-12-06 00:00 Jev stop score ignored: stop needs every row BUILT or EXACT and the soak exit rule met.
+- 2026-12-06 00:00 Jev ask score ignored: action ask is not allowed.
+- 2026-12-06 00:01 1418: previous prompt rejected for 8 numbered steps and no branch rule; new prompt has 5 steps and names loop/phase4 only.
+- 2026-12-06 00:01 1418: picked the queued closeOrFallback refactor first; it does not count toward Row 31.
+- 2026-12-06 00:01 1418: dropped the 'merge freeze duplicates' item. The three freeze definitions are layers (server, store, mutation), not copies, so there is nothing to merge.
+- 2026-12-06 00:01 1418: Jev stop score ignored because stop needs all rows BUILT or EXACT and the soak exit.

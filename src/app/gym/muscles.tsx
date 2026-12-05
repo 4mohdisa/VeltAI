@@ -15,7 +15,6 @@
 //    interval '30 days'`), and it is labelled as that.
 import type { JSX } from 'react';
 import { ScrollView, View } from 'react-native';
-import { router } from 'expo-router';
 import { closeOrFallback } from '@/lib/nav';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -129,7 +128,7 @@ export default function MuscleFocusScreen(): JSX.Element {
       >
         <Pressable
           haptic={false}
-          onPress={() => closeOrFallback(router, '/(tabs)/gym')}
+          onPress={() => closeOrFallback('/(tabs)/gym')}
           accessibilityLabel={t('common.goBack')}
           style={({ pressed }) => ({ opacity: pressed ? BACK_PRESSED_OPACITY : opacity.full })}
         >

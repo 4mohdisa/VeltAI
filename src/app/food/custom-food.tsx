@@ -6,7 +6,7 @@ import { Button } from '@/components/forms/Button';
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 
 import { SheetContent } from '@/components/navigation/SheetContent';
 import { TextField } from '@/components/forms/TextField';
@@ -41,7 +41,7 @@ export default function CustomFoodScreen() {
   // save the food, and log it, again.
   const saved = useRef(false);
 
-  const close = () => closeOrFallback(router, '/(tabs)/food');
+  const close = () => closeOrFallback('/(tabs)/food');
 
   // Actually persist the custom food to the saved-foods list (AUDIT_REPORT.md M6):
   // previously this only toasted and discarded the entry.

@@ -74,7 +74,7 @@ export default function SavedFoodsScreen() {
   };
 
   return (
-    <SheetContent variant="leading" title={t('food.savedTitle')} onClose={() => closeOrFallback(router, '/(tabs)/food')}>
+    <SheetContent variant="leading" title={t('food.savedTitle')} onClose={() => closeOrFallback('/(tabs)/food')}>
       <TextField
         placeholder={t('food.savedSearchPlaceholder')}
         value={query}

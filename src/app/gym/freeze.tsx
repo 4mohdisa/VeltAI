@@ -39,7 +39,7 @@ export default function FreezeScreen() {
   // This sheet used to default to tomorrow, and to pass through an `offset` from
   // the streak screen's 7-day list — both wrote a local freeze on a day the
   // server never froze, so the calendar drew a freeze that no server row backed.
-  const close = () => closeOrFallback(router, '/(tabs)/gym');
+  const close = () => closeOrFallback('/(tabs)/gym');
   // One freeze request at a time: a second tap while the first runs spends nothing.
   const [oncePerFreeze] = useState(() => ownerGuard(queueSession));
   const freeze = () =>

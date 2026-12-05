@@ -141,7 +141,7 @@ function LogSession() {
   const volumeKg = ticked.reduce((a, te) => a + volumeOf(te), 0);
 
   // Opened with nothing behind it, the sheet leaves for the Gym tab instead of staying put.
-  const close = () => closeOrFallback(router, '/(tabs)/gym');
+  const close = () => closeOrFallback('/(tabs)/gym');
 
   // Every tile is a different way the session went, and /gym/session opens in
   // the matching view: per-set numbers, the per-exercise ticks, or the picker.
