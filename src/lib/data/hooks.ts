@@ -34,7 +34,7 @@ import {
 } from './mutations';
 import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
-import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
+import { countToday, useGymStore, type LoggedDay, type StoredGymSession, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
 import { loadQueue, pendingCount, queueAccount, subscribe } from '@/lib/offline/queue';
@@ -45,7 +45,6 @@ import {
   mockPlan,
   mockPlanReason,
   type FoodResult,
-  type GymSession,
   type MacroKey,
 } from '@/lib/mock/data';
 
@@ -450,7 +449,8 @@ export type GymData = {
    *  built from server sessions by useGymMonth + monthView). */
   loggedDays: LoggedDay[];
   frozenDates: string[];
-  sessions: GymSession[];
+  /** Each with its ISO `day`, so a screen can name the day against today as it draws. */
+  sessions: StoredGymSession[];
 };
 
 export function useGym(): Async<GymData> {

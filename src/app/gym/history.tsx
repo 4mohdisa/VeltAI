@@ -1,6 +1,7 @@
 // D6 · Gym session history
 // Reverse-chronological list of past sessions: date, duration, effort, notes.
-// No XP, no verification, no photo — gym logging is a single tap.
+// No XP, no verification, no photo — gym logging is a single tap. Each day is named
+// against today as the screen draws, so a list left open past midnight stays right.
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -12,8 +13,10 @@ import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SkeletonList } from '@/components/display/LoadingSkeleton';
 import { Text } from '@/components/primitives/Text';
 import { color, layout, space } from '@/lib/design/tokens';
-import { formatDuration } from '@/lib/formatting';
+import { formatDuration, formatRelativeDate } from '@/lib/formatting';
 import { useGym } from '@/lib/data';
+import { fromIso } from '@/lib/data/foodDays';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 
 export default function GymHistoryScreen() {
   const { t } = useTranslation();
@@ -23,6 +26,7 @@ export default function GymHistoryScreen() {
     error,
     refetch,
   } = useGym();
+  const now = fromIso(useLocalDay());
 
   return (
     <Screen variant="floating" title={t('gym.sessionHistory')} showBack backLabel={t('gym.title')} contentStyle={{ gap: space.xl }}>
@@ -49,7 +53,7 @@ export default function GymHistoryScreen() {
             }}
           >
             <Text variant="bodyBold" color={color.black}>
-              {session.date}
+              {session.day ? formatRelativeDate(fromIso(session.day), now) : session.date}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
               <Icon name="time-outline" size={14} color={color.gray500} />

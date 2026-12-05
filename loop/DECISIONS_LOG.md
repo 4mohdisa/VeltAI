@@ -18061,3 +18061,14 @@
 - 2026-12-06 02:27 Ask not allowed; stop not allowed because Row 23 and Row 31 exit rules are not met.
 - 2026-12-06 02:27 Added 'Meals today' (nutrition.tsx:73 lists the Food tab day while the ring uses today) to the Decide list, as the handover asked.
 - 2026-12-06 02:27 Win back and TodayCard test kept parked; they are small and do not block the checkpoint.
+- 2026-12-06 02:28 1521: chose the gym history soak round. It has not been read recently, and a small soak round fits Jev's low confidence advice.
+- 2026-12-06 02:28 1521: no checkpoint this round. The 1520 checkpoint is green, so the next full checkpoint is 1530.
+- 2026-12-06 02:28 1521: the Gemini 1 Dec shutdown and the Maestro install stay on the Isa list. They need his keys or his install and cannot be done in a soak round.
+- 2026-12-06 02:28 Round 1521 prompt was rejected for 8 numbered steps, so this prompt has 5 steps to pass the loop check.
+- 2026-12-06 02:28 Kept the soak as a small single-screen read round, following Jev's low confidence advice to prefer small soak rounds.
+- 2026-12-06 02:28 Chose the history screen read because it is the in-progress item from 1521, which never ran.
+- 2026-12-06 02:29 Round 1523 runs the history.tsx read because the 1521 prompt was rejected before it ran and 1522 was never executed.
+- 2026-12-06 02:29 Prompt now states the loop/phase4 branch rule and the no git rule, which was the reason for the loop rejection.
+- 2026-12-06 02:29 Prompt kept to 5 numbered steps, per the loop's limit.
+- 2026-12-06 02:29 Jev signals show low confidence (0.19) with ask ranked first. Ask is not allowed, so I chose run over stop; stop needs Row 23 and 31 done, which is not yet true.
+- 2026-12-06 02:29 Jev signals: prefer small soak rounds, so this round runs only tsc and the changed or gym history Jest files, not the full suite. Next checkpoint stays at round 1530.
