@@ -31,25 +31,11 @@ import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
 import { useCreateOnce } from '@/lib/data/useCreateOnce';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
+import { ingredientFrom } from '@/lib/food/recipeIngredient';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { api, type RecipeIngredient } from '@/lib/api';
 import type { FoodResult } from '@/lib/mock/data';
 import { devWarn } from '@/lib/env';
-
-/** Scale a per-100g search hit to a fixed gram quantity: calories, plus fibre,
- *  protein, carbs and fat, each per 100 g by grams (see file header). */
-function ingredientFrom(food: FoodResult, grams: number): RecipeIngredient {
-  const scale = (per100?: number | null) => ((per100 ?? 0) * grams) / 100;
-  return {
-    food_name: food.name,
-    quantity_g: grams,
-    calories: Math.round(scale(food.kcalPer100)),
-    protein: scale(food.protein),
-    carbs: scale(food.carbs),
-    fat: scale(food.fat),
-    fibre: scale(food.fibre),
-  };
-}
 
 type Stage = { kind: 'search' } | { kind: 'qty'; food: FoodResult; grams: string; editIndex?: number };
 

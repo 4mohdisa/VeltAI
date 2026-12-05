@@ -1,9 +1,10 @@
-// Row 31, round 1588: property tests on the new recipe screen's rescale (modelled in
-// src/__tests__/helpers/servingRescale.ts): an ingredient from a per 100 g food, edited back to its
-// per 100 g figures through basisOf, moved to another weight and back. 200 seeded cases each.
+// Row 31, round 1588: property tests on the new recipe screen's rescale: an ingredient from a per
+// 100 g food (ingredientFrom), edited back to its per 100 g figures through basisOf
+// (src/__tests__/helpers/servingRescale.ts), moved to another weight and back. 200 seeded cases each.
+import { ingredientFrom } from '@/lib/food/recipeIngredient';
 import type { FoodResult } from '@/lib/mock/data';
 import { pickFrom, type Pick } from '@/__tests__/helpers/seededPick';
-import { GRAMS, recipeFoodOf, recipeIngredient, roundTripLimit } from '@/__tests__/helpers/servingRescale';
+import { GRAMS, recipeFoodOf, roundTripLimit } from '@/__tests__/helpers/servingRescale';
 
 const RUNS = 200;
 const EPSILON = 1e-9;
@@ -28,10 +29,10 @@ describe('new recipe ingredient rescale, round 1588', () => {
   it('keeps kcal within 0.5 + 0.5 x (original / new grams) and every macro unchanged after a move and back', () => {
     const pick = pickFrom(1588);
     for (let i = 0; i < RUNS; i++) {
-      const ing = recipeIngredient(food(pick), pick(GRAMS));
+      const ing = ingredientFrom(food(pick), pick(GRAMS));
       const grams = pick(GRAMS);
-      const moved = recipeIngredient(recipeFoodOf(ing), grams);
-      const back = recipeIngredient(recipeFoodOf(moved), ing.quantity_g);
+      const moved = ingredientFrom(recipeFoodOf(ing), grams);
+      const back = ingredientFrom(recipeFoodOf(moved), ing.quantity_g);
       const kcal = Math.abs(back.calories - ing.calories) <= roundTripLimit(ing.quantity_g, grams) + EPSILON;
       const macros = MACROS.map((k) => near(back[k], ing[k]));
       expect({ ing, grams, kcal, macros }).toEqual({ ing, grams, kcal: true, macros: [true, true, true, true] });
@@ -42,7 +43,7 @@ describe('new recipe ingredient rescale, round 1588', () => {
     const pick = pickFrom(1589);
     for (let i = 0; i < RUNS; i++) {
       const grams = pick(GRAMS);
-      const ing = recipeIngredient(recipeFoodOf(recipeIngredient(food(pick), pick(GRAMS))), grams);
+      const ing = ingredientFrom(recipeFoodOf(ingredientFrom(food(pick), pick(GRAMS))), grams);
       const figures = [ing.calories, ...MACROS.map((k) => ing[k])];
       expect({ grams, weight: ing.quantity_g, ok: figures.every((v) => Number.isFinite(v) && v >= 0) }).toEqual({
         grams,
@@ -57,7 +58,7 @@ describe('new recipe ingredient rescale, round 1588', () => {
     const pick = pickFrom(1590);
     for (let i = 0; i < RUNS; i++) {
       const parts = [food(pick), food(pick)].map((f) => ({ f, grams: pick(GRAMS) }));
-      const total = parts.reduce((sum, { f, grams }) => sum + recipeIngredient(f, grams).calories, 0);
+      const total = parts.reduce((sum, { f, grams }) => sum + ingredientFrom(f, grams).calories, 0);
       const exact = parts.reduce((sum, { f, grams }) => sum + (f.kcalPer100 * grams) / 100, 0);
       expect({ parts, within: Math.abs(total - exact) <= 0.5 * parts.length + EPSILON }).toEqual({ parts, within: true });
     }

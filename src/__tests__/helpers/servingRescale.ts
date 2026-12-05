@@ -47,21 +47,6 @@ export function rescale(item: DetailItem, grams: number): DetailItem {
  *  original / new grams, plus 0.5 on the way back. */
 export const roundTripLimit = (originalG: number, newG: number) => 0.5 + 0.5 * (originalG / newG);
 
-/** The new recipe screen's ingredient at `grams` (src/app/food/new-recipe.tsx, ingredientFrom,
- *  private to the screen): kcal rounded to whole numbers, macros and grams as they come. */
-export function recipeIngredient(food: FoodResult, grams: number): RecipeIngredient {
-  const scale = (per100?: number | null) => ((per100 ?? 0) * grams) / 100;
-  return {
-    food_name: food.name,
-    quantity_g: grams,
-    calories: Math.round(scale(food.kcalPer100)),
-    protein: scale(food.protein),
-    carbs: scale(food.carbs),
-    fat: scale(food.fat),
-    fibre: scale(food.fibre),
-  };
-}
-
 /** The per 100 g food an ingredient is edited from (the screen's editRow), through basisOf. */
 export function recipeFoodOf(ing: RecipeIngredient): FoodResult {
   const basis = basisOf({ quantityG: ing.quantity_g, calories: ing.calories, protein: ing.protein, carbs: ing.carbs, fat: ing.fat, fibre: ing.fibre });
