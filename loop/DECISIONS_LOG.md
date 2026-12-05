@@ -18224,3 +18224,7 @@
 - 2026-12-06 03:29 Simulator and Maestro not run: Row 31 rounds only run them in row 23 or the soak checkpoints, and the Maestro run is an owner step.
 - 2026-12-06 03:29 Clean streak counted as 2 (1563 checkpoint green, 1564 property test found no bug). It resets if 1565 finds a bug.
 - 2026-12-06 03:29 Missing PHASE4_ROWS.md lines for 1553 and 1558 are parked as a candidate, not done now, to keep this round to one task.
+- 2026-12-06 03:31 Round 1566 is the one allowed follow-up for the onboarding target path (override 6); it has a failing test first.
+- 2026-12-06 03:31 If the next report is still partly done, park the leftover under Parked and move on; no third round.
+- 2026-12-06 03:31 Verify rotation moves to 1567 after this follow-up, since the follow-up takes the 1566 slot.
+- 2026-12-06 03:31 Floor values stay unchanged; the submission reuses the deriveTargets clamp rather than copying it.

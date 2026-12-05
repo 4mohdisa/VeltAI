@@ -7,6 +7,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
 import i18n from '@/lib/i18n';
+import { withCalorieFloor } from '@/lib/onboarding/deriveTargets';
 import { withinLaunchLimit } from '@/lib/storage/launchRead';
 import { secureStorage } from './secureStorage';
 import type {
@@ -266,6 +267,6 @@ export function onboardingPayload(s: OnboardingSession): {
     // floor: they were never in this payload, so the target-weight field was
     // decoration and "Adjust manually" changed a number that nothing read.
     ...(s.target_weight_kg ? { target_weight: s.target_weight_kg } : {}),
-    ...(s.calorie_target ? { calorie_target: s.calorie_target } : {}),
+    ...(s.calorie_target != null ? { calorie_target: withCalorieFloor(s.sex ?? 'other', s.calorie_target) } : {}),
   };
 }

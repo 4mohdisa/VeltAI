@@ -45,6 +45,12 @@ export function calorieFloor(sex: Sex): number {
   return 1500;
 }
 
+/** `calories`, raised to the floor for `sex`. An adjusted target can be under it once the
+ *  sex changes after it was set. */
+export function withCalorieFloor(sex: Sex, calories: number): number {
+  return Math.max(calorieFloor(sex), calories);
+}
+
 export type DeriveInput = {
   age: number;
   sex: Sex;
@@ -73,8 +79,7 @@ export function deriveTargets(input: DeriveInput): MacroTargets {
   if (input.goal === 'lose') adj = -400;
   else if (input.goal === 'muscle') adj = 250;
 
-  // An adjusted target can be under the floor once the sex changes after it was set.
-  const calories = Math.max(calorieFloor(input.sex), input.calorie_target ?? Math.round((tdee + adj) / 10) * 10);
+  const calories = withCalorieFloor(input.sex, input.calorie_target ?? Math.round((tdee + adj) / 10) * 10);
   const perKg = input.goal === 'muscle' ? 2.0 : 1.8;
   const protein = Math.round(weightKg * perKg);
   const fat = Math.round((calories * 0.25) / 9);
