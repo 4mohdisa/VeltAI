@@ -17985,3 +17985,7 @@
 - 2026-12-06 02:03 Jev ask signal (74%) declined: Isa forbids ask, and the read is a small task with a clear next step.
 - 2026-12-06 02:03 Meals today ambiguity stays on the Decide list for Isa. No change to dashboard/nutrition.tsx until he decides.
 - 2026-12-06 02:03 Loop flag on the last report (tests not run): the report ran no gates because nothing changed, so no follow-up round is spent on it. Parked.
+- 2026-12-06 02:04 Chose run, not ask: the brief forbids ask and the open decisions are already on the Decide list in the notes. Jev's ask vote is advisory and not backed by a concrete reason it can see that the notes lack.
+- 2026-12-06 02:04 Chose the full verify checkpoint: round 1499 was a read, so no closing check is repeated for the same task, and the notes say the next checkpoint is a full verify.
+- 2026-12-06 02:04 The flagged report (tsc only, no Jest) came from a no-change read round, so no Jest run was needed. It is not a real failure and no follow-up round is spent on it.
+- 2026-12-06 02:04 Clean streak recounted: rounds 1495 to 1499 found no new bug, with the last green checkpoint at 1494. Row 31 exit needs 10 in a row with every gate green.
