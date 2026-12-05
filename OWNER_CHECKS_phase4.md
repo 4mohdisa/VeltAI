@@ -234,3 +234,7 @@ From the Row 14b design intent audit (DESIGN_INTENT.md, Fix list). Major visual 
 ## Maestro install
 
 Install Maestro: curl -Ls https://get.maestro.mobile.dev | bash
+
+## Test database guard (round 1490)
+
+Nothing new is needed: `verify:go`, `verify:migrations` and `db:reset` refuse to run unless LUME_TEST_DATABASE_URL names a local lume_test or lume_local database.

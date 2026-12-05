@@ -17940,3 +17940,7 @@
 - 2026-12-06 01:49 Set clean streak to 0 after 1488 because a source change happened; counting restarts from this checkpoint.
 - 2026-12-06 01:49 Folded the relabel note and the Spotted cleanup into this round's step 3 because they are notes only and cost no extra round.
 - 2026-12-06 01:49 Maestro random run stays parked until Maestro is installed (owner step 2).
+- 2026-12-06 01:51 Chose candidate 1: it matches Jev's top pick (94%). It is the only open gap from the round 1489 checkpoint, and a silent Go skip would hide a red gate. Reason written here.
+- 2026-12-06 01:51 Maestro random run stays queued until Isa installs Maestro; it cannot run now.
+- 2026-12-06 01:51 This is a source change, so the Row 31 clean streak resets to 0 and restarts after the next green checkpoint.
+- 2026-12-06 01:51 Kept Jev's advisory low confidence in mind: the task is small (one script, one test, one gate), so it is not a risky change.

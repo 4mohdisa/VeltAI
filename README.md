@@ -49,6 +49,9 @@ cd backend && go build ./... && go vet ./... && gofmt -l . && go test ./... -cou
 cd web && npm run build && npm run lint && npm run typecheck
 ```
 
+`npm run verify` runs every gate; its Go and migration steps stop first unless
+`LUME_TEST_DATABASE_URL` names a local `lume_test*` or `lume_local*` database.
+
 Run the backend tests from inside the monorepo — the `tests/migrations` suite
 reads `../supabase/migrations`.
 
