@@ -64,7 +64,11 @@ export function WeekStrip({ selected, today, onSelect, loggedDays, onOpenCalenda
         <WeekArrow
           direction="forward"
           disabled={days[6] >= today}
-          onPress={() => onSelect(addDays(selected, 7))}
+          // A week on can pass today, which no day cell lets a user pick: it stops at today.
+          onPress={() => {
+            const next = addDays(selected, 7);
+            onSelect(next > today ? today : next);
+          }}
         />
       </View>
 

@@ -18440,3 +18440,12 @@
 - 2026-12-06 04:52 Counted round 1602 as clean: it added a passing pin and made no fix, so the streak is 1 of 10 from 1602.
 - 2026-12-06 04:52 Kept one component per prompt, as the notes require, rather than the brief's 3-screen allowance.
 - 2026-12-06 04:52 Jev suggested ask or stop; the brief forbids asking and a red-gate stop does not apply, so I continued with a small pin-first task.
+- 2026-12-06 04:54 Chose the bug hunt over the refactor: the brief parks micro refactors, and soak rounds should find bugs.
+- 2026-12-06 04:54 Jev suggested ask or stop. Ask is forbidden by the brief. Stop is not allowed while Row 31 is PARTIAL and the clean streak is 2 of 10. Run is the only option that fits.
+- 2026-12-06 04:54 Counted round 1603 as clean: pin test only, no component change, all gates green. Clean streak is now 2 of 10.
+- 2026-12-06 04:54 Round 1604 is a bug hunt on foodDays.ts, with no full suite (the checkpoint is scheduled by the loop script).
+- 2026-12-06 04:54 Rewrote the rejected prompt to 5 numbered steps, which meets the loop's limit and the brief's up to 8 rule.
+- 2026-12-06 04:54 Chose the bug hunt on foodDays.ts because the notes mark round 1604 as in progress on that module and the soak needs clean rounds.
+- 2026-12-06 04:54 Parked the localDate move: the brief says micro refactors are parked, not their own rounds.
+- 2026-12-06 04:54 Did not choose ask or stop: Isa said never ask, and no stop condition is met (Row 31 is still PARTIAL).
+- 2026-12-06 04:54 Jev signals were advisory only (ask 41%, confidence 0.11); kept run because the brief forbids asking and no concrete reason points elsewhere.

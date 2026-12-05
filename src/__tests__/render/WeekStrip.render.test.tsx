@@ -47,3 +47,19 @@ test('Spanish: day letters switch to es.json', async () => {
   expect(letters(tree).join('')).toBe(es.calendar.weekdayLetters);
   expect(hasLabel(tree, es.food.pickDayLabel.replace('{{date}}', formatMonthYear(fromIso(today))))).toBe(true);
 });
+
+// Row 31, round 1604: Next week moves the selected day on by 7, but is enabled while the shown
+// week ends before today. From a day late in that week, 7 on lands after today, which the strip
+// and the calendar never let a user pick, and the Food tab would log into it. It stops at today.
+test.each([
+  ["a Thursday when today is the next Wednesday", "2026-12-09", "2026-12-03", "2026-12-09"],
+  ["across the new year", "2027-01-01", "2026-12-26", "2027-01-01"],
+  ["across the leap day", "2028-02-29", "2028-02-25", "2028-02-29"],
+  ["two weeks back, landing before today", "2026-12-09", "2026-11-26", "2026-12-03"],
+  ["across the DST start, landing on the day before", "2026-10-04", "2026-09-26", "2026-10-03"],
+])("Next week from %s selects no day after today", (_case, day, selected, expected) => {
+  const onSelect = jest.fn();
+  const tree = renderScreen(<WeekStrip selected={selected} today={day} onSelect={onSelect} loggedDays={new Set()} />);
+  act(() => (findAll(tree, (p) => p.accessibilityLabel === en.weekStrip.nextWeek)[0].props.onPress as () => void)());
+  expect(onSelect).toHaveBeenCalledWith(expected);
+});
