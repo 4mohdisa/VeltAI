@@ -17909,3 +17909,6 @@
 - 2026-12-06 01:42 No file changes this round, so the check is read-only and cannot create a new red gate.
 - 2026-12-06 01:42 Round 1480 is not counted as a clean round until the flag clears, to match how 1477 to 1479 were treated.
 - 2026-12-06 01:42 Kept Jev's 'ask' signal out: action ask is not allowed, so the choice is run or stop, and stop has no basis here.
+- 2026-12-06 01:43 Round 1482: chose the label-scan read, the queued next item from the 1481 report, over the property tests.
+- 2026-12-06 01:43 Round 1482: the 1481 follow-up checks passed with no flag, so 1477 to 1481 count as clean. Round 1476 is not on record, so the streak restarts at 1477: 5 of 10 after 1481.
+- 2026-12-06 01:43 Round 1482: a new bug in this read gets a failing test only, with no fix in the same round, so the fix can be proven separately.
