@@ -1,44 +1,46 @@
-HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1395 to 1415
+HANDOVER: Lume, branch loop/phase4, Row 31 (soak and bug hunt), rounds 1416 to 1433
 
 STATUS
-No PHASE4_ROWS.md row is newly built. Every row is still BUILT, none EXACT. Row 31 stays PARTIAL. Nothing is in progress.
-Checkpoint 1415 (in loop/CHECKPOINT_phase4.md): tsc 0 errors; Jest 576 suites, 4,949 tests, 10 snapshots, all passing; Go -race 50 packages ok; ESLint 0 findings.
+No PHASE4_ROWS.md row changed status. Rows are 38 BUILT, Row 23 PARTIAL, Row 31 PARTIAL, Row 33 DIFFERENT; none EXACT. Nothing is in progress. Clean bug-hunt rounds in a row: 0 of 10, reset by the 1433 bug fix.
+Checkpoint 1426: tsc 0; Jest 582 suites, 5,014 tests, 10 snapshots; Go -race 50 ok; ESLint 0. Later rounds ran only targeted tests. The Row 31 log now covers rounds 1278 to 1403 (backfilled in round 1431).
 
-BUILT
-- 1395: one shared sendDelete in src/lib/data/mutations.ts; a 404 counts as already deleted.
-- 1396 to 1398: the Go server checks saved-food serving_size (max 20000, min 0), and its error names serving_size. ValidateItemValues takes a field-name argument.
-- 1399: the app refuses negative entry values. backend/tests/fixtures/entry_limits.json is read by a Go test and a Jest test.
-- 1403: entryLimitMessage in src/lib/food/entryLimits.ts. A negative value shows labelScan.amountNegative, English only and on the localeParity English-only list.
-- 1404: new-recipe.tsx refuses ingredient grams over the entry limit.
-- 1407 and 1408: src/lib/data/useCreateOnce.ts. A retry after a timeout no longer creates a second recipe or workout template.
-- 1415: the go-back-or-fallback copies now call closeOrFallback in src/lib/nav.ts. Covered by navBackFallback.render.test.tsx.
+BUILT (rounds 1416 to 1433)
+- 1416: a freeze records the day the server returns (gymStore.ts, mutations.ts).
+- closeOrFallback in src/lib/nav.ts takes no router parameter.
+- 1418: a NaN total gets labelScan.amountNotNumber (src/lib/food/entryLimits.ts).
+- 1421: the Food tab search "+" runs the entry-limit check.
+- 1422, 1424, 1425: one shared parser in src/lib/food/customFoodValues.ts (typedNumber, typedFigure), used by custom-food.tsx and label-scan.tsx. Negative or unreadable macros are refused; blank macros read as 0.
+- 1433: label scan refuses a blank, unreadable or zero serving size (labelScan.servingSizeNeeded) instead of logging 100 g.
+- Property tests: entryLimitProperties, customFoodParse.property, labelScanAmount.property, foodValueParse.property.
 
 DECISIONS
-- No Idempotency-Key header without Isa's approval. useCreateOnce matches by name against rows that existed before the first try, so it is app only.
-- Refactors and gate checkpoints do not count toward Row 31.
-- Round 1409 was reverted: queueing recipe and saved-meal logs would rewrite about 20 tests that assert today's behaviour.
+- New strings are English only and go on the ENGLISH_ONLY list in src/__tests__/localeParity.test.ts.
+- fast-check is not installed; use src/__tests__/helpers/seededPick.ts and add no dependency.
+- A comma is always a decimal point in food figures. Blank macros read as 0. Both conflict with properties requested in round 1429 and are parked for Isa.
+- Refactor, verification, housekeeping and checkpoint rounds do not count toward Row 31.
 
 BLOCKED ON ISA
-- How recipe and saved-meal logs stop double-logging after a timeout. Options: 1) queue the log and skip the replay if that day's rows show it already landed; 2) no queue, the next tap checks that day's rows first; 3) Idempotency-Key on the server.
-- Idempotency-Key on POST /api/recipes and POST /api/gym/templates.
-- Server limit for recipe and saved-meal logs (backend/internal/recipes writes food_logs unchecked).
-- es and fr text for labelScan.amountNegative.
-- Backend deploy, and the hosted migrations in OWNER_CHECKS_phase4.md section 6.
+- Confirm the refusal of negative or unreadable macros and of a bad serving size.
+- es and fr text for labelScan.amountNotNumber, amountNegative and servingSizeNeeded.
+- Blank macro values and "1,000" read as 1.
+- A server clamp for Open Food Facts and USDA search figures.
+- Earlier items: Idempotency-Key, double-tap logs on recipes and saved meals, backend deploy.
 
 SPOTTED, NOT FIXED
-- addExerciseToTemplate is never queued, so tapping again after a failure can add the exercise twice.
+- loop/NOTES_phase4.md says every row is BUILT except Row 31; the table also has Row 23 PARTIAL and Row 33 DIFFERENT.
+- Three overlapping parser property files.
+- The customFoodValues.ts name is misleading (parked).
+- round1 is copied in label scan, onboarding measurements and the Food tab.
+- addExerciseToTemplate can add an exercise twice after a failure.
 - useCreateOnce misses a rename made between a timeout and the retry.
-- A value that is not a number still shows the "too large" message.
-- The Row 31 log in PHASE4_ROWS.md is missing rounds 1278 to 1403 (recommended next task).
-- closeOrFallback's router parameter is always the global router; only its unit test passes a fake.
+- After a freeze, the local lastGymDate stays yesterday.
 
 GOTCHAS
-- Never run git; read .git/HEAD.
-- Node 22: ~/.nvm/versions/node/v22.23.5/bin.
+- Never run git; read .git/HEAD. Node 22: ~/.nvm/versions/node/v22.23.5/bin.
 - Jest: --ci inside a perl alarm, TZ=Australia/Adelaide, never -u, never prettier --write.
 - Go: LUME_TEST_DATABASE_URL='postgres://localhost:5432/lume_test_local?sslmode=disable', -race -count=1.
-- Tests go in src/__tests__; a test that imports React Native must be named *.render.test.tsx.
-- jest.mock factories may only reference variables named mock*.
-- Mocks of api.recipes or api.gym need list or getTemplates, because useCreateOnce reads the list first.
-- A new backend route must be added to tests/authz_routes_test.go.
-- Prove each test by removing its fix, then restore the file and check its checksum.
+- A test that imports React Native must be named *.render.test.tsx.
+- zsh does not word-split $VARS; use bash -c for file lists.
+- Prove each fix: remove it, see the test fail, restore, compare SHA-256.
+- Leave the .bak files in /tmp alone.
+- The checkpoint is due at 1435.
