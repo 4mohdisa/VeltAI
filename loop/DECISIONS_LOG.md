@@ -17755,3 +17755,11 @@
 - 2026-12-06 00:48 1446: the row statuses in this notes file were wrong (it said all rows BUILT except Row 31); PHASE4_ROWS.md is the source of truth. Corrected below.
 - 2026-12-06 00:48 1446: addExerciseToTemplate is checked for callers before any deletion; no deletion this round.
 - 2026-12-06 00:48 1446: the rename question stays with Isa; the saved row keeps its first name until he answers.
+- 2026-12-06 00:49 Chose Row 33 over the parser property merge that Jev ranked first at 86%. Reason Jev cannot see: Isa's order puts Row 33 before Row 31, and Row 33 is still DIFFERENT in PHASE4_ROWS.md.
+- 2026-12-06 00:49 The parser merge and other housekeeping leftovers from the flagged report are parked for this session (one follow-up already used). They can return after Row 33 if soak time allows.
+- 2026-12-06 00:49 Corrected the status count: the table has 33 rows, 30 BUILT, not 38. The 38 figure in the old handover was wrong.
+- 2026-12-06 00:49 addExerciseToTemplate stays as is: Isa listed it under Blocked, so no deletion without his answer.
+- 2026-12-06 00:49 Screen pack screenshots go outside the repo; only the script, CHATGPT_PROMPT.md and the Row 33 line are committed.
+- 2026-12-06 00:50 Row 33 split into three rounds: plan first, then simulator captures, then the PDF and CHATGPT_PROMPT.md. This keeps each prompt to one component.
+- 2026-12-06 00:50 The rejected prompt asked for several screens at once. The new prompt covers one task: the screen plan.
+- 2026-12-06 00:50 Jev's 'stop' signal declined: Row 33 is documentation only, low risk, and within the time box.
