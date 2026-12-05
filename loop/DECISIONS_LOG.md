@@ -17805,3 +17805,7 @@
 - 2026-12-06 01:07 Closed Row 33 as BUILT (partial) at 1458 because the time box ended at 1457; the remaining groups are parked.
 - 2026-12-06 01:07 Kept the PDF and CHATGPT_PROMPT.md in /tmp/lume_screen_pack/ because the screen pack stays out of the repo.
 - 2026-12-06 01:07 Chose the PDF over more captures because the queue already set it for 1458 and Isa needs the pack for review.
+- 2026-12-06 01:09 Chose Row 32 over Row 31: Isa made launch errors the first priority and Row 32 is still PARTIAL with open items.
+- 2026-12-06 01:09 Did not spend a round on the flagged Row 33 report. Its own text says no code changed, so the 'tests not run' flag does not apply; a closing check would be a second round on the same task. Row 33 stays BUILT as a partial pack (time box ended 1457).
+- 2026-12-06 01:09 Row 33 leftovers parked, not done: row text names SCREEN_PACK.md and SCREEN_PACK.pdf (real files are SCREEN_PACK_PLAN.md and /tmp/lume_screen_pack/Lume_screen_pack.pdf); Pillow needed again for any rebuild; launch.png missing from INDEX.txt.
+- 2026-12-06 01:09 Limited the prompt to one group of 8 steps, as the loop allows.

@@ -7,16 +7,12 @@
 // that update the store optimistically and fire the API call in the background.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
-import { api, ApiError, type FoodLog, type FoodLogInput, type Goals, type Onboarding } from '@/lib/api';
-import { goalTypeOf } from '@/lib/goals/derive';
+import { api, ApiError, type FoodLog } from '@/lib/api';
 import {
   entitlementFromApi,
   foodResultFromApi,
   goalsFromApi,
-  isServerId,
   logFromQueued,
-  mealsFromLogs,
-  savedFoodFromApi,
   sessionsFromApi,
   streakFromApi,
   todayISO,
@@ -25,22 +21,23 @@ import {
 import { addDays, isoDate } from './foodDays';
 import { storeInSession } from './session';
 import {
-  FOOD_LOGS_PATH,
+  bodyFromOnboarding,
   gymSessionQueuedFor,
-  hasPendingCreate,
-  SCAN_CONFIRM_PATH,
+  hydrateFoodLog,
+  hydrateSavedFoods,
+  planFromGoals,
+  queuedCreates,
   showQueuedChanges,
   showQueuedGymSessions,
-  swapMealItemId,
   unsyncedGymSessionCreates,
-  type CreatedMeal,
+  withLocalChanges,
 } from './mutations';
 import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
 import { countToday, useGymStore, type LoggedDay, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
-import { loadQueue, pendingCount, queueAccount, queuedWrites, subscribe, whenLanded } from '@/lib/offline/queue';
+import { loadQueue, pendingCount, queueAccount, subscribe } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
 import {
@@ -51,9 +48,8 @@ import {
   type GymSession,
   type MacroKey,
 } from '@/lib/mock/data';
-import { INCH_TO_CM, LB_TO_KG } from '@/lib/units';
 
-export { storeInSession };
+export { bodyFromOnboarding, hydrateFoodLog, hydrateSavedFoods, planFromGoals, storeInSession };
 
 export type Async<T> = { data: T; isLoading: boolean; error: Error | null; refetch: () => void };
 
@@ -125,131 +121,7 @@ function useHydration(hydrate: () => Promise<void>): { isLoading: boolean; error
   return { isLoading, error, refetch };
 }
 
-// Hydration must not wipe local rows the server can't know about yet: pending
-// scan skeletons (resolvePending still needs to find them), scanned rows awaiting
-// review or in a failed state (status 'ready'/'failed' — not yet confirmed to the
-// server), and optimistic creates whose round-trip hasn't landed (tracked in
-// mutations' pending-create map). Rows with server ids — and the mock seed, which
-// is none of the above — are replaced wholesale by the fetch.
-const keepAcrossHydration = (it: { id: string; pending?: boolean; status?: string }): boolean =>
-  !isServerId(it.id) &&
-  (it.pending === true || it.status === 'ready' || it.status === 'failed' || hasPendingCreate(it.id));
-
-/** Merge fetched meals with local-only items, re-appended into their slot.
- *
- *  Dedupe (audit 2026-08-06): a kept local scan row and a fetched server row
- *  with the SAME scan_session_id are the same underlying food_log — pre-audit
- *  both rendered, so a refresh mid-review duplicated the review card and
- *  double-counted the estimate. The LOCAL copy wins (the poller and the
- *  save/discard handlers are keyed on its id); the server copy is dropped.
- *
- *  Totals use foodStore's countsInTotals — the old local retotal counted
- *  'ready'/'failed' rows the store's own recompute excludes, so the two
- *  disagreed about the same meal.
- */
-function mergeMeals(server: StoredMeal[], prev: StoredMeal[], queued: ReadonlySet<string>): StoredMeal[] {
-  // Queued when the fetch began or since. The server's copy, if it has one, may
-  // predate the write (a scan still 'ready'), so the local copy wins.
-  const isQueued = (it: StoredFoodItem) => it.queueKey !== undefined && queued.has(it.queueKey);
-  const kept = prev
-    .map((m) => ({ ...m, items: m.items.filter((it) => keepAcrossHydration(it) || isQueued(it)) }))
-    .filter((m) => m.items.length > 0);
-  if (kept.length === 0) return server;
-  const keptIds = new Set(kept.flatMap((m) => m.items.map((it) => it.id)));
-  const keptSessions = new Set(kept.flatMap((m) => m.items.flatMap((it) => it.scanSessionId ?? [])));
-  return addItems(
-    server
-      .map((m) => ({
-        ...m,
-        items: m.items.filter((it) => !keptIds.has(it.id) && !(it.scanSessionId && keptSessions.has(it.scanSessionId))),
-      }))
-      .filter((m) => m.items.length > 0),
-    kept,
-  );
-}
-
-/** `base` with each extra meal's items appended to its slot, totals recounted. */
-function addItems(base: StoredMeal[], extra: StoredMeal[]): StoredMeal[] {
-  const total = (items: StoredFoodItem[], key: 'calories' | 'protein' | 'carbs' | 'fat') =>
-    items.reduce((sum, it) => sum + (countsInTotals(it) ? it[key] : 0), 0);
-  const added = base.map((m) => ({
-    ...m,
-    items: [...m.items, ...extra.filter((e) => e.slot === m.slot).flatMap((e) => e.items)],
-  }));
-  return [...added, ...extra.filter((e) => !base.some((m) => m.slot === e.slot))].map((m) => ({
-    ...m,
-    calories: total(m.items, 'calories'),
-    protein: total(m.items, 'protein'),
-    carbs: total(m.items, 'carbs'),
-    fat: total(m.items, 'fat'),
-  }));
-}
-
-/** The day's queued food logs and scan confirms. Call loadQueue first. */
-const queuedCreates = (day: string) =>
-  queuedWrites(FOOD_LOGS_PATH, SCAN_CONFIRM_PATH).filter((m) => (m.body as FoodLogInput).date === day);
-
-/** Put the day's queued creates into the store, each shown once (a row already
- *  there carries its queue key), and return their keys. A row rebuilt here takes
- *  its server id when its write lands. */
-function showQueued(day: string): string[] {
-  const queued = queuedCreates(day);
-  const meals = useFoodStore.getState().byDate[day] ?? [];
-  const shown = new Set(meals.flatMap((m) => m.items.map((it) => it.queueKey)));
-  const missing = queued.filter((m) => !shown.has(m.idempotencyKey));
-  if (missing.length > 0) {
-    const rows = missing.map(logFromQueued);
-    useFoodStore.getState().setDayMeals(day, addItems(meals, mealsFromLogs(rows)));
-    missing.forEach((m, i) => whenLanded<CreatedMeal>(m, (row) => swapMealItemId(rows[i].id, row)));
-  }
-  return queued.map((m) => m.idempotencyKey);
-}
-
-/** Fetched rows as the user left them: without those deleted here, and with the edits
- *  the server does not have. Call showQueuedChanges first. */
-function withLocalChanges(rows: FoodLog[]): FoodLog[] {
-  const { heldEdits, deletedIds } = useFoodStore.getState();
-  return rows.filter((r) => !deletedIds[r.id]).map((r) => ({ ...r, ...heldEdits[r.id] }));
-}
-
-/** The day's rows. Read again when a save of this device landed while they were on their
- *  way: they would put the old value back, under the version that save replaced. */
-async function listFoodLogs(date: string): Promise<FoodLog[]> {
-  const rows = await api.foodLogs.list({ date });
-  const { ownEdits } = useFoodStore.getState();
-  const isReplaced = ({ id, version }: FoodLog) => version !== undefined && ownEdits[id]?.replaced.includes(version);
-  return rows.some(isReplaced) ? api.foodLogs.list({ date }) : rows;
-}
-
 // Module-level hydrators (stable identities for useHydration's deps).
-/** Fetch one day's food log and merge it over what the store already holds for
- *  that day. Defaults to the day the UI is showing. Note the endpoint takes ONE
- *  exact date and no range (backend/internal/food/handlers.go), so a day is the
- *  smallest unit we can ask for. */
-export async function hydrateFoodLog(date?: string): Promise<void> {
-  const day = date ?? useFoodStore.getState().selectedDate;
-  // Not only after the fetch, so a queued row shows when it fails (offline).
-  const read = Promise.all([
-    listFoodLogs(day),
-    loadQueue().then(() => {
-      showQueuedChanges();
-      return showQueued(day);
-    }),
-  ]);
-  await storeInSession(read, ([rows, queuedBefore]) => {
-    const queued = new Set([...queuedBefore, ...showQueued(day)]);
-    const { byDate, setDayMeals } = useFoodStore.getState();
-    setDayMeals(day, mergeMeals(mealsFromLogs(withLocalChanges(rows)), byDate[day] ?? [], queued));
-  });
-}
-/** Exported so it can be tested directly, the same way hydrateFoodLog/hydrateGym are. */
-export async function hydrateSavedFoods(): Promise<void> {
-  await storeInSession(api.savedFoods.list(), (rows) =>
-    useFoodStore.setState((s) => ({
-      savedFoods: [...s.savedFoods.filter(keepAcrossHydration), ...rows.map(savedFoodFromApi)],
-    })),
-  );
-}
 /** Newest sessions the Gym store holds. Older history stays on the server; the
  *  month calendar and date-range views fetch their own windows. */
 export const GYM_SESSION_HYDRATE_LIMIT = 200;
@@ -660,39 +532,6 @@ export async function hydrateProfile(): Promise<void> {
       ...(goalsLanded ? metrics : fromOnboarding),
     });
   });
-}
-
-/** Map the stored onboarding answers onto profile fields. Units are normalised
- *  server-side to cm/kg, but the row records what was sent, so convert here too
- *  rather than trusting one of the two to have done it. */
-export function bodyFromOnboarding(onb: Onboarding | null): Partial<UserProfile> {
-  if (!onb) return {};
-  const out: Partial<UserProfile> = {};
-  if (onb.weight != null) out.weightKg = onb.weight_unit === 'lb' ? onb.weight * LB_TO_KG : onb.weight;
-  if (onb.height != null) out.heightCm = onb.height_unit === 'in' ? onb.height * INCH_TO_CM : onb.height;
-  if (onb.age != null) out.age = onb.age;
-  if (onb.sex === 'male' || onb.sex === 'female' || onb.sex === 'other') out.sex = onb.sex;
-  if (onb.activity_level && ACTIVITY_LEVELS.has(onb.activity_level)) {
-    out.activityLevel = onb.activity_level as UserProfile['activityLevel'];
-  }
-  const goal = goalTypeOf(onb.goal);
-  if (goal) out.goal = goal;
-  return out;
-}
-
-const ACTIVITY_LEVELS = new Set(['sedentary', 'light', 'moderate', 'very_active']);
-
-/** The goal and activity level on the goals row. Profile edits are saved there
- *  (savePlan), so hydrateGoals applies them over the onboarding answers. */
-export function planFromGoals(g: Goals | null): Partial<UserProfile> {
-  if (!g) return {};
-  const out: Partial<UserProfile> = {};
-  const goal = goalTypeOf(g.weight_goal);
-  if (goal) out.goal = goal;
-  if (g.activity_level && ACTIVITY_LEVELS.has(g.activity_level)) {
-    out.activityLevel = g.activity_level as UserProfile['activityLevel'];
-  }
-  return out;
 }
 
 /** Fetch the user's diet and cuisine into the user store (restrictions and

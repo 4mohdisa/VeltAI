@@ -152,7 +152,7 @@ function seedByDate(): Record<string, StoredMeal[]> {
 // 'analyzing' is deliberately NOT excluded: a placeholder row carries zero
 // macros on both sides (CreateAnalyzingLog inserts 0s), so excluding it
 // would change nothing except hide the optimistic row from its meal.
-// Exported because hooks.ts mergeMeals must apply the SAME rule — it had its
+// Exported because mutations.ts mergeMeals must apply the SAME rule — it had its
 // own retotal that counted every row, so a refresh mid-review inflated the
 // day by the unconfirmed estimate (audit 2026-08-06).
 export const countsInTotals = (it: { status?: ScanItemStatus }): boolean =>
