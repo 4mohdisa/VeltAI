@@ -18457,3 +18457,10 @@
 - 2026-12-06 04:58 Kept Row 31 at 0 of 10 clean rounds: round 1605 was a bug fix, so the clean count restarts from the next round.
 - 2026-12-06 04:58 Set the prompt step limit to the brief's current rule (8 steps) and dropped the older 5-step line from the notes.
 - 2026-12-06 04:58 Recorded the Isa-only items unchanged; none is approved by this round.
+- 2026-12-06 05:00 Chose the checkpoint over the parked recipe edit move: seven rounds changed WeekStrip, the calendar and the food store since the last full run at 1599, so a full gate run comes first. Jev ranked the run action highest too.
+- 2026-12-06 05:00 Round 1606 result recorded: setSelectedDate refuses a day after today (isFutureDay in foodStore.ts), 7 of 7 new tests pass, mutation check confirmed.
+- 2026-12-06 05:00 Kept the Blocked on Isa list and the owner items unchanged; none were retried.
+- 2026-12-06 05:00 Rewrote round 1607 to 5 numbered steps because the loop validator rejected 8 steps; the validator limit of 5 is followed here.
+- 2026-12-06 05:00 Kept the checkpoint round as chosen in round 1607, since seven rounds changed three areas and the last full run was at 1599.
+- 2026-12-06 05:00 Forbade all state changing git and any file edit outside a failing gate, so the checkpoint stays read only when green.
+- 2026-12-06 05:00 Kept Row 31 PARTIAL; clean streak is still counted from this checkpoint only if all gates are green.
