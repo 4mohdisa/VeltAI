@@ -2,7 +2,9 @@
 // applyGrams and draft) scales basisOf(row) to the new serving, rounds kcal to whole numbers and
 // grams and macros to MACRO_PRECISION, and saves those rounded values; the next edit rescales
 // from them. Its own helpers are private to the screen, so this mirrors them.
+import type { RecipeIngredient } from '@/lib/api';
 import { basisOf, type DetailItem } from '@/lib/food/detailSubject';
+import type { FoodResult } from '@/lib/mock/data';
 import type { Pick } from './seededPick';
 
 /** detail.tsx keeps grams and macros to one decimal place (its MACRO_PRECISION). */
@@ -44,3 +46,25 @@ export function rescale(item: DetailItem, grams: number): DetailItem {
 /** The most a there-and-back rescale moves kcal: 0.5 at the new serving, scaled back by
  *  original / new grams, plus 0.5 on the way back. */
 export const roundTripLimit = (originalG: number, newG: number) => 0.5 + 0.5 * (originalG / newG);
+
+/** The new recipe screen's ingredient at `grams` (src/app/food/new-recipe.tsx, ingredientFrom,
+ *  private to the screen): kcal rounded to whole numbers, macros and grams as they come. */
+export function recipeIngredient(food: FoodResult, grams: number): RecipeIngredient {
+  const scale = (per100?: number | null) => ((per100 ?? 0) * grams) / 100;
+  return {
+    food_name: food.name,
+    quantity_g: grams,
+    calories: Math.round(scale(food.kcalPer100)),
+    protein: scale(food.protein),
+    carbs: scale(food.carbs),
+    fat: scale(food.fat),
+    fibre: scale(food.fibre),
+  };
+}
+
+/** The per 100 g food an ingredient is edited from (the screen's editRow), through basisOf. */
+export function recipeFoodOf(ing: RecipeIngredient): FoodResult {
+  const basis = basisOf({ quantityG: ing.quantity_g, calories: ing.calories, protein: ing.protein, carbs: ing.carbs, fat: ing.fat, fibre: ing.fibre });
+  if (!basis) throw new Error('a recipe ingredient has a weight');
+  return { name: ing.food_name, kcalPer100: basis.calories, protein: basis.protein, carbs: basis.carbs, fat: basis.fat, fibre: basis.fibre };
+}

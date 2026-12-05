@@ -18356,3 +18356,7 @@
 - 2026-12-06 04:18 Flagged-task follow-up uses this round's single allowance. The rounding item stays parked under the serving drift decision in OWNER_CHECKS_phase4.md.
 - 2026-12-06 04:18 Property tests on the serving rescale move to round 1588 and the checkpoint follows at 1589.
 - 2026-12-06 04:18 Prompt capped at 5 numbered steps (existing notes rule), though the brief allows up to 8.
+- 2026-12-06 04:19 Chose the property tests on the recipe rescale path, the plan from 1587, over the merge and the checkpoint because the checkpoint is planned for 1589.
+- 2026-12-06 04:19 Read the streak as reset to 0 of 10: 1586 and 1587 each fixed a real bug, so they are not clean rounds.
+- 2026-12-06 04:19 Jev suggested ask at 39 percent; not followed. The brief forbids asking and the choice was a plan step, not a new decision.
+- 2026-12-06 04:19 Kept the pinned rounding limit 0.5 + 0.5 x (original g / new g) kcal from the earlier decision, and parked the drift decision for Isa.
