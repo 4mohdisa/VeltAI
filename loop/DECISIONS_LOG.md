@@ -18314,3 +18314,8 @@
 - 2026-12-06 04:03 Kept the report's 'Spotted, not fixed' items out of this round: they are cleanup, not bugs, and they are already in the parked list.
 - 2026-12-06 04:03 Used the existing pinned drift limit (1576) as the property bound, so no new rounding rule is invented.
 - 2026-12-06 04:03 Statuses unchanged (39 BUILT, 2 PARTIAL); Row 31 stays PARTIAL until the exit rule is met.
+- 2026-12-06 04:04 Round 1582 is the checkpoint the rotation calls for (last green checkpoint 1578; the method rotation puts checkpoints at 1582 and 1585).
+- 2026-12-06 04:04 Checkpoint prompt forbids file changes unless a gate is red, per the existing checksum rule.
+- 2026-12-06 04:04 Clean streak set to 1 of 10 from round 1581 (property tests found no bug). Counted from the report, not re-derived.
+- 2026-12-06 04:04 Rescale-export idea parked, not started: it changes product code and no checkpoint should do that.
+- 2026-12-06 04:04 Jev's signal (ask 56%) is not acted on: the checkpoint is the planned round, and no Isa question is needed because it is a read-only gate round.
