@@ -56,18 +56,20 @@ const settle = async () => {
 const field = (tree: ReturnType<typeof renderScreen>, label: string) =>
   findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
 
-async function openReview() {
+const OATS = {
+  food_name: 'Rolled Oats',
+  serving_size_g: 100,
+  calories_per_100g: 370,
+  protein_per_100g: 13,
+  carbs_per_100g: 60,
+  fat_per_100g: 7,
+  fibre_per_100g: 10,
+  confidence: 90,
+};
+
+async function openReview(label = OATS) {
   mockTakePicture.mockResolvedValue({ base64: 'b64' });
-  mockScanLabel.mockResolvedValue({
-    food_name: 'Rolled Oats',
-    serving_size_g: 100,
-    calories_per_100g: 370,
-    protein_per_100g: 13,
-    carbs_per_100g: 60,
-    fat_per_100g: 7,
-    fibre_per_100g: 10,
-    confidence: 90,
-  });
+  mockScanLabel.mockResolvedValue(label);
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <LabelScanScreen />
@@ -81,8 +83,8 @@ async function openReview() {
   return tree;
 }
 
-async function typeAndSave(typed: Record<string, string>, servings = 1) {
-  const tree = await openReview();
+async function typeAndSave(typed: Record<string, string>, servings = 1, label = OATS) {
+  const tree = await openReview(label);
   for (const [label, text] of Object.entries(typed)) {
     act(() => (field(tree, label).props.onChangeText as (v: string) => void)(text));
   }
@@ -143,4 +145,25 @@ test('an entry over the server bound is not saved or queued, and says why', asyn
 test('an entry at the bound saves as before', async () => {
   await typeAndSave({ 'Calories per serving': '1000' }, 20);
   expect(savedBody().calories).toBe(20000);
+});
+
+// Round 1594 pin: a 6 g label serving read from per 100 g figures with rounding edges. kcal is
+// 0.45 exact, rounded to 0.5 and then to 1; fibre is 0.15, rounded to 0.2. The figures are per
+// serving and a typed serving size does not rescale them, so 3 g saves the same figures.
+const SMALL_SERVING = {
+  ...OATS,
+  serving_size_g: 6,
+  calories_per_100g: 7.5,
+  protein_per_100g: 13,
+  carbs_per_100g: 60,
+  fat_per_100g: 7,
+  fibre_per_100g: 2.5,
+};
+
+test.each([
+  ['as read, 6 g', {}, 6],
+  ['with the serving size edited to 3 g', { 'Serving size': '3' }, 3],
+])('a 6 g label serving saved %s logs the rounded per serving figures', async (_name, typed, quantity) => {
+  await typeAndSave(typed, 1, SMALL_SERVING);
+  expect(savedBody()).toMatchObject({ quantity, unit: 'g', calories: 1, protein: 0.8, carbs: 3.6, fat: 0.4, fibre: 0.2 });
 });

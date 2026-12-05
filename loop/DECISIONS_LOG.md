@@ -18385,3 +18385,11 @@
 - 2026-12-06 04:29 Kept the shared rescale helper in the test helper folder, because three property files still use it.
 - 2026-12-06 04:29 Did not act on Jev's 16 percent ask signal, because the brief forbids asking Isa.
 - 2026-12-06 04:29 Left the Gemini scan model task (URGENT, shuts 1 Dec) in the Isa NEXT list. It is an owner live-key step and is not a soak step.
+- 2026-12-06 04:32 Chose the label-scan and barcode seed refactor: it is the next item in the plan and removes duplicated per-100 g maths, which is the cause of the last bug class (1593).
+- 2026-12-06 04:32 Clean streak reset to 0 of 10: 1593 found and fixed a real rounding bug, so refactor rounds before it no longer count as clean.
+- 2026-12-06 04:32 Checkpoint scheduled at 1595 with full gates, since 1594 touches calorie logging.
+- 2026-12-06 04:32 Recipe edit now rounds half kcal up (as the add path does); saved recipes are not changed. Recorded here so Isa knows.
+- 2026-12-06 04:33 Split the rejected 7 step prompt: this round covers only label-scan.tsx, within the 5 step and one screen limit. The barcode seed moves to the next round.
+- 2026-12-06 04:33 Pin current label-scan behaviour before refactoring, so the refactor cannot change results.
+- 2026-12-06 04:33 Use existing shared helpers only (basisOf, rescaleServing, ingredientFrom); no new helper.
+- 2026-12-06 04:33 Full suites wait for the checkpoint at round 1595, as planned.
