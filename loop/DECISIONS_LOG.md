@@ -17854,3 +17854,11 @@
 - 2026-12-06 01:28 Round 1470: chose the decimal-mode cap property over the diff review, because it was the named next step in the 1469 report and it covers the 400+ digit overflow found in the notes.
 - 2026-12-06 01:28 Round 1470: the uncapped case is pinned as unset with a comment, not changed, because Isa has not decided and the pads cannot reach it.
 - 2026-12-06 01:28 Round 1470: no simulator or Maestro, per Isa's rule that they run only in row 23 and the soak rows.
+- 2026-12-06 01:29 Chose the caller diff review: the decimal cap property passed in 1470 with no fix, so the next clean-round check is the code path the entries flow through.
+- 2026-12-06 01:29 Counted round 1470 as clean (no bug found, no fix). Clean rounds now 1 of 10. Round 1469 was not counted because it was logged as a reset-free round without a recorded clean check.
+- 2026-12-06 01:29 Did not use action ask even though Jev leaned to ask (64%). Stop is not met (Row 23 and Row 31 are PARTIAL), so run is the correct action.
+- 2026-12-06 01:29 Kept the Blocked on Isa list out of the bug hunt so Claude Code does not re-open settled questions.
+- 2026-12-06 01:29 Prompt kept to 5 numbered steps because the loop rejected the 8 step prompt; the brief's 8 step limit conflicts with the loop's limit, so 5 is the safe value.
+- 2026-12-06 01:29 Chose the number entry caller diff review because the queue says it is next and it covers the open number entry questions.
+- 2026-12-06 01:29 Random Maestro stays parked until Maestro is installed by Isa; it is not a candidate this round.
+- 2026-12-06 01:29 Blocked items are excluded from the re-hunt, as the prompt says.
