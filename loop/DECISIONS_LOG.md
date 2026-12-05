@@ -18086,3 +18086,8 @@
 - 2026-12-06 02:33 Chose the week screen midnight fix: the last report named it as the next step and it matches the round 1523 pattern.
 - 2026-12-06 02:33 Kept the newTodaySession English label for later: no screen reads it yet, so it is lower risk than a visible stale label.
 - 2026-12-06 02:33 Row 31 soak continues; the exit rule still needs Row 23 (owner step, Maestro missing), so no stop.
+- 2026-12-06 02:35 1527 week.tsx: no change. The earlier claim that Today goes stale was wrong; useLocalDay plus weekMidnight.render.test.tsx already cover it.
+- 2026-12-06 02:35 Next soak round checks session.date readers (newTodaySession, gymStore.ts:90), because it is a live midnight and language bug found by reading code, which the soak cycle asks for.
+- 2026-12-06 02:35 Loop flag on the last report: wording must say built or checked by tests, never verified. Recorded for all later reports and docs.
+- 2026-12-06 02:35 Jev low confidence on this round, so the round stays small (grep, one fix at most, tests only for changed files).
+- 2026-12-06 02:35 Stop rule kept: no stop while Row 23 (owner Maestro and E2E account) and Row 31 exit are open.
