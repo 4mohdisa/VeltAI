@@ -17662,3 +17662,8 @@
 - 2026-12-06 00:15 Row 31 clean count stays at 0. Round 1424 found a bug and reset it. Round 1425 counts as clean only if it finds no bug.
 - 2026-12-06 00:15 Label scan now refuses negative and unreadable figures instead of saving 0. This reverses behaviour an earlier test pinned. Isa must confirm it (Blocked on Isa).
 - 2026-12-06 00:15 customFoodValues.ts keeps its name this round. The rename is parked so the diff review stays small.
+- 2026-12-06 00:16 Chose the checkpoint: the custom food parser changed in rounds 1424 and 1425, and Claude Code's report recommends a full gate run before more Row 31 work.
+- 2026-12-06 00:16 Jev ranked asking first, but action ask is not allowed. Stop is not justified: Row 31 is not met and no danger was found. Running is the advisory-consistent choice.
+- 2026-12-06 00:16 Checkpoint rounds do not count toward Row 31, so the clean count stays at 0 of 10.
+- 2026-12-06 00:16 Custom food protein, carbs and fat now use typedFigure, so unreadable text is refused, not saved as 0 g. Logged in Decisions and Blocked on Isa for confirmation.
+- 2026-12-06 00:16 The backfill of rounds 1278 to 1403 is housekeeping and is queued for 1431, not this round.

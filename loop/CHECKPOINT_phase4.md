@@ -56,3 +56,12 @@
 - Go test: not run this round
 - ESLint (npx eslint src): 0 findings
 - Fix made: none, every gate passed
+
+## Checkpoint 1426 (2026-12-06)
+
+- After the shared parser changes in rounds 1424 and 1425 (src/lib/food/customFoodValues.ts)
+- tsc --noEmit errors: 0 (pass)
+- Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 582 of 582 suites passed, 5,014 of 5,014 tests passed, 10 of 10 snapshots passed (19 s) (pass)
+- Go test -race -count=1 ./... (go1.26.11): 50 packages ok, 0 failed, 10 with no test files (pass)
+- ESLint (npx eslint src): 0 findings (pass)
+- Fix made: none, every gate passed
