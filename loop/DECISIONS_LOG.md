@@ -17645,3 +17645,7 @@
 - 2026-12-06 00:06 1421: entry limit input read chosen over Jev's backfill pick, because Row 31 needs counting rounds; backfill moved to the 1430 checkpoint.
 - 2026-12-06 00:06 1421: the rejected prompt had 6 numbered steps; this prompt has 5 to satisfy the loop's limit, and the rest of the content is kept.
 - 2026-12-06 00:06 1421: no owner decisions needed; no Idempotency-Key or server change proposed.
+- 2026-12-06 00:08 1421 bug counted: the quickAdd entry limit fix resets the clean round count to 0
+- 2026-12-06 00:08 1422 property round chosen by the method rotation; backfill stays at the 1430 checkpoint
+- 2026-12-06 00:08 Custom food parser fix is in scope because it is our app code; the backend food search clamp stays parked for Isa's approval
+- 2026-12-06 00:08 Notes trimmed under 600 words; Parked and Not fixed lists merged

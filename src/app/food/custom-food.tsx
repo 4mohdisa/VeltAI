@@ -18,21 +18,18 @@ import { mealSlotName } from '@/lib/mealSlotName';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
+import { customFoodValues, typedNumber, type CustomFoodFields } from '@/lib/food/customFoodValues';
 import { closeOrFallback } from '@/lib/nav';
-
-type Macros = { calories: string; protein: string; carbs: string; fat: string; fibre: string };
-
-const num = (s: string) => Math.max(0, Number(s.replace(',', '.')) || 0);
 
 export default function CustomFoodScreen() {
   const { t } = useTranslation();
   const { slot } = useLocalSearchParams<{ slot?: string }>();
   const energyUnit = useUnitPreferences().energy;
   const [name, setName] = useState('');
-  const [macros, setMacros] = useState<Macros>({ calories: '', protein: '', carbs: '', fat: '', fibre: '' });
+  const [macros, setMacros] = useState<CustomFoodFields>({ calories: '', protein: '', carbs: '', fat: '', fibre: '' });
 
-  const set = (key: keyof Macros) => (value: string) => setMacros((m) => ({ ...m, [key]: value }));
-  const calorieNum = num(macros.calories);
+  const set = (key: keyof CustomFoodFields) => (value: string) => setMacros((m) => ({ ...m, [key]: value }));
+  const calorieNum = typedNumber(macros.calories) ?? 0;
   // Inline validation (AUDIT_REPORT.md M8): calories must parse to a positive number.
   const calorieError = macros.calories.trim() !== '' && !(calorieNum > 0) ? t('customFood.calorieError') : undefined;
   const canSave = name.trim().length > 0 && calorieNum > 0;
@@ -46,15 +43,7 @@ export default function CustomFoodScreen() {
   // Actually persist the custom food to the saved-foods list (AUDIT_REPORT.md M6):
   // previously this only toasted and discarded the entry.
   const done = () => {
-    const food = {
-      name: name.trim(),
-      calories: num(macros.calories),
-      protein: num(macros.protein),
-      carbs: num(macros.carbs),
-      fat: num(macros.fat),
-      // A blank fibre field is "not known", which is not 0 g.
-      ...(macros.fibre.trim() !== '' ? { fibre: num(macros.fibre) } : {}),
-    };
+    const food = { name: name.trim(), ...customFoodValues(macros) };
     // Per 100 g, and the meal log is 100 g: over the server's per-entry bound it would be refused.
     const refused = entryLimitMessage(food);
     if (refused) {
