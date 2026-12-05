@@ -18328,3 +18328,17 @@
 - 2026-12-06 04:08 Did not treat the flag 'type check or tests failed or not run' as a real failure: no file changed in 1583, so it is spurious (per the flag rule).
 - 2026-12-06 04:08 Jev's 'ask' weight was not followed: the brief forbids asking, and the rotation is planned.
 - 2026-12-06 04:08 Kept the three Isa decisions (serving drift, 1200 server floor, saved food 4xx) in OWNER_CHECKS, not decided here.
+- 2026-12-06 04:10 Chose the checkpoint because the rotation puts 1585 on a checkpoint round; the clean streak needs it.
+- 2026-12-06 04:10 Did not start the suggested property file merge yet: it is a refactor and the rotation comes first. It goes to round 1588 or later.
+- 2026-12-06 04:10 Ignored the ask signal in Jev's advisory: the brief forbids questions, so the loop runs and parks anything that needs Isa.
+- 2026-12-06 04:10 Kept the report's warning that the 'type check or tests failed or not run' flag is spurious when no file changed: the checkpoint prompt still runs tsc, so the log will show this.
+- 2026-12-06 04:10 Recorded the note that the report's shared helper mirrors detail.tsx rounding and that the 1584 suites are a candidate for the merge.
+- 2026-12-06 04:11 Rewrote the prompt to say work only on loop/phase4, never switch, push or merge, and never run git. Fixes the rejected prompt.
+- 2026-12-06 04:11 Kept the checkpoint over Jev's merge pick: the soak method rotation calls for a no-change checkpoint at 1585, and moving files now would make the checksum baseline unusable for the clean streak. The merge goes to a later property or review round (after 1588).
+- 2026-12-06 04:11 The checkpoint is run with --ci and TZ Australia/Adelaide, as the gotchas require.
+- 2026-12-06 04:11 Ask is not used, per the brief. Jev's ask ranking is advisory only.
+- 2026-12-06 04:12 Run the 1585 checkpoint: method rotation needs a no-change checkpoint, so Jev's merge pick (90%) is overruled for this round, as already noted.
+- 2026-12-06 04:12 Kept Jev's stop and ask signals out: Row 31 exit (10 clean rounds, all gates green) is not met and no concrete blocker exists; owner steps are parked in OWNER_CHECKS_phase4.md.
+- 2026-12-06 04:12 Kept each prompt to 5 numbered steps, which satisfies both the 8 step brief limit and the 5 step loop rule.
+- 2026-12-06 04:12 Did not read .git for the branch check; the notes say never read .git, and the loop runs on loop/phase4 already.
+- 2026-12-06 04:12 Recount of the clean streak: 1581 to 1584 all found no new bug, so the streak is 4, not 3. The earlier count missed 1581.
