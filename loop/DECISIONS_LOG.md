@@ -18056,3 +18056,8 @@
 - 2026-12-06 02:23 Chose the useApi revalidate fix: it is in the latest report's NEXT, the on-return reads from 1514 make it more likely to show, and it is a small change with a failing test first.
 - 2026-12-06 02:23 Kept the change to the revalidate path only, so Jev's low confidence on risk is covered by a small task.
 - 2026-12-06 02:23 Win back and timeout items stay parked; the Win back target is not clear enough to change without a decision.
+- 2026-12-06 02:27 Checkpoint first: rounds 1512 to 1515 changed shared useApi and nav.ts, and the notes name round 1520 as the next checkpoint.
+- 2026-12-06 02:27 Jev 49% run, low confidence, so the smallest safe action is a gate run, not a new feature.
+- 2026-12-06 02:27 Ask not allowed; stop not allowed because Row 23 and Row 31 exit rules are not met.
+- 2026-12-06 02:27 Added 'Meals today' (nutrition.tsx:73 lists the Food tab day while the ring uses today) to the Decide list, as the handover asked.
+- 2026-12-06 02:27 Win back and TodayCard test kept parked; they are small and do not block the checkpoint.
