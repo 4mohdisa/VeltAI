@@ -17936,3 +17936,7 @@
 - 2026-12-06 01:48 Picked queue item 1 (presetsFor Infinity guard) because the queue says it is next and it is a small, testable fix.
 - 2026-12-06 01:48 Relabelled the parked note: the 'Label scan no queueSession check' entry is removed, because the same point is already listed as 'Custom food save has no queueSession check'.
 - 2026-12-06 01:48 Random Maestro stays parked until Maestro is installed (owner step 2).
+- 2026-12-06 01:49 Chose the full verify checkpoint because the 1488 source change resets the clean streak and the soak exit rule needs every gate green.
+- 2026-12-06 01:49 Set clean streak to 0 after 1488 because a source change happened; counting restarts from this checkpoint.
+- 2026-12-06 01:49 Folded the relabel note and the Spotted cleanup into this round's step 3 because they are notes only and cost no extra round.
+- 2026-12-06 01:49 Maestro random run stays parked until Maestro is installed (owner step 2).
