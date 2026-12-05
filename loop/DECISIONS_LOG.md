@@ -17969,3 +17969,14 @@
 - 2026-12-06 01:58 Chose the DST property test over the diff review because streak and daily total logic is the riskiest area for silent day boundary bugs.
 - 2026-12-06 01:58 Meals today on the Macros screen was already in NEXT (Isa) item 4, so the report's BLOCKED line is not added again.
 - 2026-12-06 01:58 Kept the rule of at most 5 numbered steps per prompt (loop limit), even though Isa's override allows 8.
+- 2026-12-06 02:01 Chose the todayISO dedupe (queue 2) over a full checkpoint: it is a one-line change with a narrow test set, and the streak needs a green checkpoint after it.
+- 2026-12-06 02:01 Kept run over Jev's ask (89%): Isa forbids action ask, and the open question (Meals today) is already recorded as NEXT item 4, so the loop can keep going on work that does not depend on it. Jev's risk score is low confidence (0.33), and the change is small and reversible.
+- 2026-12-06 02:01 Meals today decision stays with Isa as NEXT item 4. Nothing changed in nutrition.tsx this round.
+- 2026-12-06 02:01 The DST property tests were green, so the streak count stays at 2 until the next checkpoint.
+- 2026-12-06 02:02 Round 1497: todayISO dedupe chosen over a full checkpoint, because it is a one-line change with a clear test scope and the queue item is already agreed.
+- 2026-12-06 02:02 Round 1497: run chosen over Jev's ask (69%). Isa forbids ask, and the open Meals today question is already NEXT item 4 in these notes.
+- 2026-12-06 02:02 Round 1497: the Claude Code prompt names the loop/phase4 branch rule and the no-git rule at the top, because the last prompt was rejected for omitting the branch rule.
+- 2026-12-06 02:02 Round 1497: Meals today (Macros screen) stays open as NEXT item 4 for Isa. No change without his decision.
+- 2026-12-06 02:02 Round 1498: rewrote the prompt to 5 numbered steps because the loop rejected the 8 step version. Isa's 26 Nov override allows 8, but the loop enforces 5, so 5 is the safe limit.
+- 2026-12-06 02:02 Round 1498: kept the queued todayISO dedupe over Jev's ask (77%). Isa forbids ask, and the open question is already NEXT item 4 in these notes.
+- 2026-12-06 02:02 Round 1498: the dedupe stops and reports if the bodies differ or an import cycle appears, so no unsafe change is made without a check.
