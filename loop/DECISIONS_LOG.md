@@ -17920,3 +17920,7 @@
 - 2026-12-06 01:44 Kept this as the single allowed follow-up for the flagged label scan task (round 1482). The rejected prompt never ran, so no second follow-up is used.
 - 2026-12-06 01:44 Jev rates running at 77%, so I kept the run. The fix is one small ref, and the failing test already pins the behaviour.
 - 2026-12-06 01:44 Left the parked queueSession note unchanged this round. Claude Code reports the correction, and I will edit the note in the next round.
+- 2026-12-06 01:45 Round 1484 capture double tap fix accepted: capturing ref in capture(), 11 of 11 suites pass.
+- 2026-12-06 01:45 Relabelled the parked note on queueSession to custom food, since label-scan already checks queueSession.
+- 2026-12-06 01:45 Chose the label parser property test over the number entry test because the parser feeds saved food values and carries the refuse rules being confirmed by Isa.
+- 2026-12-06 01:45 Soak clean streak stays at 0; the 1484 fix is a follow-up, not a clean round. Counting starts from 1485 if no bug is found.
