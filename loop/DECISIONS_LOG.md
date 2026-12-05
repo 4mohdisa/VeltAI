@@ -17733,3 +17733,8 @@
 - 2026-12-06 00:41 1441: chose the property test over the useCreateOnce rename, because that item still waits for Isa's Idempotency-Key answer.
 - 2026-12-06 00:41 1441: the Row 31 counter stays at its recorded value. The 1440 result is not in the reports, so it is not counted until its report arrives.
 - 2026-12-06 00:41 1441: Jev asked for ask 42% and run 54%. Ask is not allowed, so run is kept.
+- 2026-12-06 00:42 Round 1441 report: the property test is blocked by the private helpers in session.tsx. Not counted and not run. Chose a render test through the screen instead, which needs no production move.
+- 2026-12-06 00:42 Round 1442 is the follow-up for the flagged 1441 task. The 1441 task is now closed and not retried in this form.
+- 2026-12-06 00:42 Jev 1442 said ask 86%. Kept run: the brief forbids ask, stop is not warranted (Row 31 exit rule and many rows still open), and the render test works without the move Jev's view depends on.
+- 2026-12-06 00:42 Checkpoint at 1445 stays due. Do not spend round 1442 on checkpoint checks.
+- 2026-12-06 00:42 Round 1442 is a bug hunt round. If it is clean it counts toward the 10 clean rounds.
