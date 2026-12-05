@@ -18091,3 +18091,6 @@
 - 2026-12-06 02:35 Loop flag on the last report: wording must say built or checked by tests, never verified. Recorded for all later reports and docs.
 - 2026-12-06 02:35 Jev low confidence on this round, so the round stays small (grep, one fix at most, tests only for changed files).
 - 2026-12-06 02:35 Stop rule kept: no stop while Row 23 (owner Maestro and E2E account) and Row 31 exit are open.
+- 2026-12-06 02:35 Chose the Win back dead end: a user visible navigation bug on a Row 31 soak screen, small, testable with one failing render test first.
+- 2026-12-06 02:35 Jev suggested asking (28%); not used, because ask is not allowed and the loop continues on its own.
+- 2026-12-06 02:35 The 1528 closing check is treated as finished; no second closing check on the same task.

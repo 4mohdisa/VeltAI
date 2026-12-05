@@ -15,9 +15,11 @@ import { Screen } from '@/components/navigation/Screen';
 import { Text } from '@/components/primitives/Text';
 import { useServerEntitlement } from '@/lib/data';
 import { color, space } from '@/lib/design/tokens';
-import { paywallHref, usePushOnce, WINBACK_REASON } from '@/lib/nav';
+import { closeOrFallback, paywallHref, usePushOnce, WINBACK_REASON } from '@/lib/nav';
 import { getOfferings } from '@/lib/purchases/revenuecat';
 import type { PurchasablePackage } from '@/lib/purchases/types';
+
+const SUBSCRIPTION: Href = '/profile/subscription';
 
 export default function WinbackScreen() {
   const { t } = useTranslation();
@@ -29,7 +31,7 @@ export default function WinbackScreen() {
 
   useEffect(() => {
     if (!eligible) {
-      router.replace('/profile/subscription');
+      router.replace(SUBSCRIPTION);
       return;
     }
     let alive = true;
@@ -57,7 +59,7 @@ export default function WinbackScreen() {
             title={t('subscription.expired.resubscribe')}
             onPress={() => pushOnce(paywallHref(WINBACK_REASON) as Href)}
           />
-          <Button title={t('subscription.winback.notNow')} variant="tertiary" onPress={() => router.back()} />
+          <Button title={t('subscription.winback.notNow')} variant="tertiary" onPress={() => closeOrFallback(SUBSCRIPTION)} />
         </View>
       }
     >
