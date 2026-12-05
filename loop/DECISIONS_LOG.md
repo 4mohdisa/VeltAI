@@ -18153,3 +18153,6 @@
 - 2026-12-06 02:57 Chose the follow-up on the flagged 1545 task (one allowed follow-up): the leftover useAIQuery leak plus the missing 1542 and 1545 row lines, rather than moving on to insights card.
 - 2026-12-06 02:57 Recorded that the 1545 report ran git diff --stat, which breaks the never-run-git rule; it was read only. The prompt repeats the no-git rule.
 - 2026-12-06 02:57 Jev stop and ask signals are not followed; the next action is run with high confidence (96%) and the risk is low (1.4 of 2 at low confidence).
+- 2026-12-06 02:59 Chose the insights card check (next in the notes) and folded in the existing AI query regression tests that the last report flagged as not run, in the same round, so the closing check is not repeated on its own next round.
+- 2026-12-06 02:59 Did not follow the Jev stop or ask signals: the stop rule needs Row 23 and Row 31 done, and Row 23 is blocked on Maestro and E2E_EMAIL, which Isa must supply. Ask is not allowed.
+- 2026-12-06 02:59 Kept the change to one component per prompt and five numbered steps, per the prompt cap.

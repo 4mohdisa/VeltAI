@@ -21,6 +21,7 @@ jest.mock('@/lib/ai/consent', () => ({
 }));
 
 jest.mock('@/lib/billing/upgradePrompt', () => ({
+  isUpgradeRequired: jest.requireActual('@/lib/billing/upgradePrompt').isUpgradeRequired,
   handleUpgradeRequired: jest.fn(() => Promise.resolve(false)),
 }));
 
