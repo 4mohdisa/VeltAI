@@ -97,56 +97,66 @@ export default function LabelScanScreen() {
     setBand(bandFor(r.confidence));
   };
 
+  // Set in the same tap, as `sending` is for Save, so a second tap before the reading
+  // screen shows does not take a second photo or send a second scan.
+  const capturing = useRef(false);
+
   const capture = async () => {
-    // 5.1.2(i): label photos go to Google Gemini — the consent screen comes
-    // before the first capture; nothing is taken or sent without it.
-    if (!(await hasAiConsent())) {
-      navigate('/ai-consent');
-      return;
-    }
-    setPhase('reading');
-    track('scan_started', { entry: 'label' });
-    let base64: string | undefined;
+    if (capturing.current) return;
+    capturing.current = true;
     try {
-      const pic = await cameraRef.current?.takePictureAsync({ base64: true, quality: 0.6 });
-      base64 = pic?.base64;
-    } catch {
-      base64 = undefined;
-    }
-    if (!base64) {
-      // No native camera in dev / capture failed → empty review, hand-enter.
-      showToast({ message: t('labelScan.cameraUnavailable'), tone: 'warn' });
-      track('scan_failed', { entry: 'label', reason: 'camera_unavailable' });
-      setBand('Low');
-      setPhase('review');
-      return;
-    }
-    try {
-      prefillFrom(await api.scan.label(base64));
-      track('scan_completed', { entry: 'label' });
-    } catch (e) {
-      // 402 = out of free scans: surface the paywall, not a generic failure
-      // dressed up as a reading problem (audit 2026-08-06).
-      if (isUpgradeRequired(e)) {
-        track('scan_failed', { entry: 'label', reason: 'quota_exceeded' });
-        handleUpgradeRequired(e);
-        router.back();
+      // 5.1.2(i): label photos go to Google Gemini — the consent screen comes
+      // before the first capture; nothing is taken or sent without it.
+      if (!(await hasAiConsent())) {
+        navigate('/ai-consent');
         return;
       }
-      // Today's AI allowance is used up: say so with the server's message (as
-      // the photo scan does), then still open the zeroed review, since typing
-      // a label in by hand needs no AI.
-      if (e instanceof ApiError && e.code === 'ai_daily_limit_reached') {
-        showToast({ message: e.message, tone: 'info' });
-        track('scan_failed', { entry: 'label', reason: 'quota_exceeded' });
-      } else {
-        // 503 (no GEMINI key) / offline / network → zeroed review to hand-enter.
-        showToast({ message: t('labelScan.readFailed'), tone: 'warn' });
-        track('scan_failed', { entry: 'label', reason: 'read_failed' });
+      setPhase('reading');
+      track('scan_started', { entry: 'label' });
+      let base64: string | undefined;
+      try {
+        const pic = await cameraRef.current?.takePictureAsync({ base64: true, quality: 0.6 });
+        base64 = pic?.base64;
+      } catch {
+        base64 = undefined;
       }
-      setBand('Low');
+      if (!base64) {
+        // No native camera in dev / capture failed → empty review, hand-enter.
+        showToast({ message: t('labelScan.cameraUnavailable'), tone: 'warn' });
+        track('scan_failed', { entry: 'label', reason: 'camera_unavailable' });
+        setBand('Low');
+        setPhase('review');
+        return;
+      }
+      try {
+        prefillFrom(await api.scan.label(base64));
+        track('scan_completed', { entry: 'label' });
+      } catch (e) {
+        // 402 = out of free scans: surface the paywall, not a generic failure
+        // dressed up as a reading problem (audit 2026-08-06).
+        if (isUpgradeRequired(e)) {
+          track('scan_failed', { entry: 'label', reason: 'quota_exceeded' });
+          handleUpgradeRequired(e);
+          router.back();
+          return;
+        }
+        // Today's AI allowance is used up: say so with the server's message (as
+        // the photo scan does), then still open the zeroed review, since typing
+        // a label in by hand needs no AI.
+        if (e instanceof ApiError && e.code === 'ai_daily_limit_reached') {
+          showToast({ message: e.message, tone: 'info' });
+          track('scan_failed', { entry: 'label', reason: 'quota_exceeded' });
+        } else {
+          // 503 (no GEMINI key) / offline / network → zeroed review to hand-enter.
+          showToast({ message: t('labelScan.readFailed'), tone: 'warn' });
+          track('scan_failed', { entry: 'label', reason: 'read_failed' });
+        }
+        setBand('Low');
+      }
+      setPhase('review');
+    } finally {
+      capturing.current = false;
     }
-    setPhase('review');
   };
 
   const save = async () => {

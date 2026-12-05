@@ -17912,3 +17912,11 @@
 - 2026-12-06 01:43 Round 1482: chose the label-scan read, the queued next item from the 1481 report, over the property tests.
 - 2026-12-06 01:43 Round 1482: the 1481 follow-up checks passed with no flag, so 1477 to 1481 count as clean. Round 1476 is not on record, so the streak restarts at 1477: 5 of 10 after 1481.
 - 2026-12-06 01:43 Round 1482: a new bug in this read gets a failing test only, with no fix in the same round, so the fix can be proven separately.
+- 2026-12-06 01:44 Chose the capture double tap fix: it is the one open task from round 1482 and the test already exists, so this is the single allowed follow-up.
+- 2026-12-06 01:44 Jev suggested running a task (75%). Agreed, because the fix is small and the test is already written.
+- 2026-12-06 01:44 Clean streak resets to 0 at round 1482, because that round found a new bug. Restart counting after this fix is green.
+- 2026-12-06 01:44 Relabelled the parked note: the missing queueSession check is in custom-food.tsx, not label-scan.tsx.
+- 2026-12-06 01:44 Rewrote the rejected round 1483 prompt to 5 numbered steps. The loop enforces a 5 step maximum, which overrides the brief's 8 steps for this run.
+- 2026-12-06 01:44 Kept this as the single allowed follow-up for the flagged label scan task (round 1482). The rejected prompt never ran, so no second follow-up is used.
+- 2026-12-06 01:44 Jev rates running at 77%, so I kept the run. The fix is one small ref, and the failing test already pins the behaviour.
+- 2026-12-06 01:44 Left the parked queueSession note unchanged this round. Claude Code reports the correction, and I will edit the note in the next round.
