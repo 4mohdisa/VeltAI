@@ -1,36 +1,34 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1545 to 1559
+HANDOVER: Lume, branch loop/phase4, rounds 1560 to 1575
 
 STATUS
-No row in PHASE4_ROWS.md changed status. 39 of 41 rows are BUILT; 23 (no Maestro) and 31 (soak) are PARTIAL. Last checkpoint (round 1559) was green: tsc 0 errors, Jest 618 suites, 5,195 tests, 10 snapshots. No Go file changed, so no Go race run. Rounds 1553 and 1558 fixed bugs, so the soak clean streak is 0.
+No PHASE4_ROWS.md row changed status. 39 of 41 rows are BUILT. Row 23 (no Maestro run) and Row 31 (soak) are PARTIAL. The last checkpoint (1574) was green: tsc 0 errors, Jest 620 suites, 5224 tests, 10 snapshots, and npm run verify exited 0 (Go race 49 ok, migrations ok, secrets scan clean, privacy manifest OK). Rounds 1574 and 1575 found no bug, so the clean streak stands at 2 if a checkpoint counts. Row 31 notes have lines for every round up to 1575.
 
-BUILT (Row 31; each fix had a failing test first, then a mutation check)
-- 1545: Ask Lume (src/app/ai-query.tsx) and useAIQuery (src/lib/data/aiBrain.ts) do nothing after the screen closes: no paid AI call, consent screen, toast or paywall.
-- 1546, 1548, 1549: insights feed, morning brief card and scan calibration were already safe; tests only.
-- 1550, 1555: two tests that pinned old behaviour or text were corrected (aiBrain.briefProfile.test.ts, phase14Regression claim 3).
-- 1551, 1552: photo capture and label scan ignore a consent check that lands after the screen closes.
-- 1553: new shared hook useStillHere in src/lib/useMounted.ts (screen still open and same session). Label scan and photo capture both use it.
-- 1557: delete account review, clean.
-- 1558: src/app/profile/delete-account.tsx holds the in-flight delete in a module-level zustand store keyed by queue session. A reopened screen shows it and sends no second delete.
+BUILT (Row 31; each fix had a failing test first and a mutation check)
+- 1560: a reopened delete account screen opens on the running delete (src/app/profile/delete-account.tsx).
+- 1562: saveFood keeps a saved food on a 401 and shows the sign-in message (src/lib/data/mutations.ts).
+- 1565, 1566, 1570: calorie floor. A new helper, withCalorieFloor (src/lib/onboarding/deriveTargets.ts), is used by deriveTargets, onboardingPayload and setMeasurements (src/lib/stores/onboarding.ts). A sex change raises the stored target; it is never lowered.
+- 1564, 1572: property tests in src/lib/onboarding/goalProperties.test.ts.
+- 1573: closing a scan screen mid-photo now does nothing (label-scan.tsx, photo-capture.tsx; test cameraCloseMidCapture.render.test.tsx).
 
 IN PROGRESS
-Nothing open.
+Nothing open. Next in rotation is 1576, property tests on logic. Suggested target: basisOf in src/lib/food/detailSubject.ts and the serving rescale.
 
 DECISIONS
-- The delete store is keyed by session, not account: in local dev the account is always undefined, and the account-deleted purge (clearQueue) always starts a new session.
-- A successful delete keeps its mark, so back can't step the flow backwards during the route to onboarding. A failure clears it so the user can retry.
-- ownerGuard can't be read by a screen, so it was not reused there.
+- Floors are 1500 male, 1200 female, 1500 other; they are unchanged. Clamping lives in one helper so the preview, the store and the submission agree.
+- Never run git; read .git/HEAD to confirm the branch.
+- Checkpoint rounds change no files. Confirm that with checksums (sort by path; find order varies).
+- No PHASE4_ROWS.md line is duplicated when it already exists.
 
 GOTCHAS
-- Run Jest from the repo root, or the @/ paths fail.
-- phase14Regression.test.ts pins screen source text; refactors can break it.
-- Module-level stores persist across tests: settingsDeleteAccount calls closeQueueSession in beforeEach.
-- Running only named test files missed a regression once; checkpoints matter.
+- Run Jest from the repo root inside bash -c, because zsh does not split $FILES. Use --runTestsByPath for lists.
+- Module-level stores persist across tests: reset them in beforeEach.
+- phase14Regression.test.ts pins screen source text.
+- Logs go in /tmp/lume-soak/.
+- Prompts sometimes conflict with the rules (for example "git branch" versus never run git; OWNER_CHECKS parking versus step 5). Follow the stricter rule and say so.
 
-SPOTTED, NOT FIXED
-- PHASE4_ROWS.md has no lines for rounds 1554 to 1558 (1558 is a real fix).
-- MorningBriefCard has hard-coded English ("Good morning", "Good afternoon", "Good evening", "Read more").
-- Saved foods' Add has no double-tap guard (Isa to decide).
-- Win back: Back falls back to Home, Not now to Subscription (Isa to decide).
-
-NEXT
-Bug hunt on the delete account reopen path, then add the round 1558 line to PHASE4_ROWS.md.
+SPOTTED, NOT FIXED (for Isa)
+- The server's PUT /api/goals check (backend/internal/goals/goals.go:405) uses a 1200 floor when sex is unknown; the app uses 1500.
+- A serving edited and then edited back can drift a few kcal, because basisOf rescales from the row's rounded values (10 kcal at 7 g becomes 9 kcal after 3 g and back). This is not yet parked in OWNER_CHECKS_phase4.md.
+- A saved food or meal refused with a 4xx other than 401 stays in the list with no message.
+- The food flow has no undo.
+- goalProperties.test.ts keeps its own seeded generator (parked).
