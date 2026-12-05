@@ -18273,3 +18273,8 @@
 - 2026-12-06 03:47 Re-sent the rejected 1575 prompt with 5 numbered steps, because the loop enforces a maximum of 5 and rejected 8. The brief's 8-step override is not accepted by the loop, so 5 is the working cap.
 - 2026-12-06 03:47 Kept the 1575 bug hunt on seeded meal flows, since it was the in-progress task and the rotation is unchanged.
 - 2026-12-06 03:47 Did not follow Jev's 53% ask signal: Isa said never ask, and the open items are already parked for him.
+- 2026-12-06 03:49 Kept the rotation: 1576 is property tests on logic, target basisOf as the latest report suggested.
+- 2026-12-06 03:49 Ignored the loop flag 'type check or tests failed or were not run'. The last round changed no files, so the step 3 rule (no Jest without changed files) applied; this round runs tsc and the new tests.
+- 2026-12-06 03:49 Overrode the earlier no-edit rule for OWNER_CHECKS_phase4.md: the brief says owner items are parked there, so the drift and goals floor questions now go in that file.
+- 2026-12-06 03:49 Did not use action ask; the drift and floor questions are parked, not blocking.
+- 2026-12-06 03:49 Checkpoint not due: last full gate was round 1574; next checkpoint is 1579.

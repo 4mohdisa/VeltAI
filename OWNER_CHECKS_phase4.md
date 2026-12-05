@@ -238,3 +238,7 @@ Install Maestro: curl -Ls https://get.maestro.mobile.dev | bash
 ## Test database guard (round 1490)
 
 Nothing new is needed: `verify:go`, `verify:migrations` and `db:reset` refuse to run unless LUME_TEST_DATABASE_URL names a local lume_test or lume_local database.
+
+## Decisions for Isa (Row 31)
+
+- Round 1576: (1) a serving edited then edited back can drift a few kcal, because basisOf rescales from the row's rounded saved values; keep a per 100 g basis on logged rows, or accept the drift? (2) backend/internal/goals/goals.go:405 uses a 1200 kcal floor when sex is unknown, the app uses 1500; align them?
