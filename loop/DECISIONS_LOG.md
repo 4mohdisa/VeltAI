@@ -17951,3 +17951,17 @@
 - 2026-12-06 01:55 Chose a code read of nutrition.tsx (soak method 1) because it is a core daily screen and has not been read in this soak.
 - 2026-12-06 01:55 Simulator and Maestro skipped: Maestro is not installed and simulator runs are only for row 23 and soak checkpoints.
 - 2026-12-06 01:55 Kept the Blocked on Isa and Parked lists out of the hunt so the same items are not reported again.
+- 2026-12-06 01:56 Chose the checkpoint run because the automatic check flagged round 1492 as not run, and the loop note asks for the full tsc and Jest run as the single next task.
+- 2026-12-06 01:56 Jev advised ask at 91%. Not taken: action ask is not allowed. The run is the only safe action that answers the flag, so Jev's advice is overridden for this round.
+- 2026-12-06 01:56 Round 1492 did not run Jest, so the clean streak of 1 is not confirmed. It stays at 1 until this checkpoint reports green.
+- 2026-12-06 01:56 Added the Meals today day question from the round 1492 report to the Decide list so it is not lost. Isa decides; the fix is parked until he answers.
+- 2026-12-06 01:56 Row 33 groups 3 to 13 stay parked. No change this round.
+- 2026-12-06 01:57 Chose the checkpoint run over the DST property test: round 1492 ran no Jest, so the clean streak is unconfirmed, and the run is the safe answer to the Jev risk flag.
+- 2026-12-06 01:57 Jev said ask 79%. Ask is not allowed, so I ran the checkpoint instead.
+- 2026-12-06 01:57 Re-issued the checkpoint prompt because the loop rejected the previous prompt for not stating the loop/phase4 branch rule. The new prompt states it first.
+- 2026-12-06 01:57 Meals today stays as Isa's Decide item 4. No change in this round.
+- 2026-12-06 01:57 The Macros Meals today mismatch is already listed under Decide item 4, so the report's NEXT line needs no extra note.
+- 2026-12-06 01:57 Chose the checkpoint because the streak is still 1 and the last report did a code read, not the gates. Jev says ask at 70%, but ask is not allowed, and run is the safe answer.
+- 2026-12-06 01:57 Kept the prompt to 5 numbered steps, because the loop rejected an 8 step prompt last time.
+- 2026-12-06 01:57 Meals today mismatch is already in NEXT (Isa) item 4, so it is not lost. The report's concern is already covered.
+- 2026-12-06 01:57 Gates run separately so one red gate does not hide the others.
