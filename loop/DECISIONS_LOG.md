@@ -18121,3 +18121,9 @@
 - 2026-12-06 02:47 1537: chose offline queue replay order (candidate 1). It is a new bug-hunt method and the gym account-switch audit has no gaps left.
 - 2026-12-06 02:47 1537: Jev's top pick was ask, second stop. Kept run: ask is not allowed, and the stop rule is not met because Row 23 is blocked on Maestro and the E2E account, which are owner steps, not a reason to stop.
 - 2026-12-06 02:47 Clean rounds 1535 and 1536 count toward the soak streak (no bug, no change), so the streak is 2.
+- 2026-12-06 02:49 Picked the checkpoint: queue.ts changed in round 1537 and the last full run was round 1524, so the streak is reset and a full run is the next step the report asks for.
+- 2026-12-06 02:49 Jev's top pick was ask, which is not allowed. Jev's run score was 61%, so the run was kept.
+- 2026-12-06 02:49 Candidates 2 and 3 are parked behind the checkpoint, not dropped.
+- 2026-12-06 02:49 Kept this round to 5 numbered steps because the loop rejected the last prompt for having 7; the 8-step limit in the brief conflicts with the loop's 5-step limit, so 5 is the safe maximum.
+- 2026-12-06 02:49 Chose the checkpoint (tsc and full Jest) over Go race, because the loop note asks for one thing only and the queue change touched the app side.
+- 2026-12-06 02:49 Jev ran 58% against ask 39%; ask is not allowed, so run stays. Jev's risk score (1.2) and low confidence (0.37) support a small, read-only round.
