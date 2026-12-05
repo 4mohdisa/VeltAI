@@ -18195,3 +18195,7 @@
 - 2026-12-06 03:16 1558: chose the delete account reopen bug over the MorningBriefCard translation, because that item is parked and the English-only override makes it churn with no gain.
 - 2026-12-06 03:16 1558: fix uses a shared or module level in flight guard, with a failing test first and a mutation check, per the rule for new bugs.
 - 2026-12-06 03:16 1557 result (clean, no files changed) counts as clean round 2 of 10 for the soak exit rule.
+- 2026-12-06 03:19 Chose a checkpoint now because the full suite has not run since the 1558 delete account change, and Row 31 exit needs gates green.
+- 2026-12-06 03:19 Rejected the Claude Code NEXT (translate MorningBriefCard strings): English-only override means these are not a bug, so no translation.
+- 2026-12-06 03:19 Clean streak reset to 0 because 1558 was a bug fix. The 1558 and 1542 PHASE4_ROWS.md lines wait for the next bug hunt round, since checkpoint rounds change no files.
+- 2026-12-06 03:19 Checkpoint 1559 is a read-only round, so no Go run; Go race was last green at 1540 and backend is unchanged since.
