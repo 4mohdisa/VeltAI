@@ -134,20 +134,19 @@ test('an object missing the required fields does not render Rest day', async () 
   expect(text).toContain("Couldn't load your gym data.");
 });
 
-test('a screen regaining focus revalidates silently, without blanking the card', async () => {
+test('the first focus is the mount, which reads once, without blanking the card', async () => {
   mockGetToday.mockResolvedValue(PLANNED_WORKOUT);
 
   const tree = renderScreen(<TodayCard />);
   await settle();
 
-  // The mocked useFocusEffect above ran its callback once on mount, alongside
-  // useToday's own mount fetch — one getToday() call each, both resolved by
-  // the settle() above.
-  expect(mockGetToday).toHaveBeenCalledTimes(2);
+  // The mocked useFocusEffect above ran its callback once on mount. That first focus
+  // is the mount, so only useToday's own mount fetch reads; a return to the tab reads
+  // again (todayCardMountOnce.render.test.tsx).
+  expect(mockGetToday).toHaveBeenCalledTimes(1);
 
-  // Skeleton is mocked to render null, so it leaves no trace of its own — the
-  // real proof that revalidate (not refetch) ran is that the card never fell
-  // back to the empty loading branch: the workout content is still here.
+  // Skeleton is mocked to render null, so it leaves no trace of its own: the card
+  // never fell back to the empty loading branch, and the workout content is here.
   const text = allText(tree);
   expect(text).toContain('Push day');
   expect(text).toContain('Bench press');

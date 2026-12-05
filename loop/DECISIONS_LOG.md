@@ -18106,3 +18106,6 @@
 - 2026-12-06 02:41 Chose candidate 1: it is the NEXT item from the last report and a clear, small, testable fix.
 - 2026-12-06 02:41 Freeze reason (round 1531) closed as done; es and fr for gym.freeze.notYesterday left for Isa.
 - 2026-12-06 02:41 Kept the 5 step prompt limit from the script; brief allows 8, so Isa should confirm.
+- 2026-12-06 02:43 1534: took Jev's top pick (TodayCard double mount read) over my earlier suggestion. Reason: my earlier pick (exercise-progress empty name) is already done in 1533, the last report named this task as NEXT, and it is small and testable with a failing test first. Jev cannot see that the report already flagged it, so the choice is consistent.
+- 2026-12-06 02:43 1534: no change to the rule that background reads fail silently. The TodayCard fix keeps the focus re-read for real returns from other screens.
+- 2026-12-06 02:43 1534: no change to Decide items for Isa. Gemini model shutdown (1 Dec) and Maestro install remain Isa's urgent steps.

@@ -4,8 +4,7 @@
 // chips and the Start action beneath. Self-contained via useToday(); a failed
 // read shows the load-failed notice with a retry.
 import type { JSX } from 'react';
-import { useCallback } from 'react';
-import { router, useFocusEffect, type Href } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { PixelRatio, View, type TextStyle } from 'react-native';
 
@@ -19,6 +18,7 @@ import { useGymRange } from '@/lib/data/gymRange';
 import { useToday } from '@/lib/data/gymSchedule';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { categoryAccent, color, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
+import { useRevalidateOnReturn } from '@/lib/nav';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { displayToKg, formatEnergy, formatWeight } from '@/lib/units';
 
@@ -227,15 +227,9 @@ export function TodayCard(): JSX.Element {
   const { t } = useTranslation();
   const { today, loading, refetch, revalidate } = useToday();
 
-  // A screen regaining focus (e.g. back from logging a session) re-reads
-  // silently — revalidate never flips `loading`, so this never blanks the
-  // card to the skeleton below. revalidate is stable (useApi memoizes it and
-  // reads the fetcher through a ref), so this fires on focus only.
-  useFocusEffect(
-    useCallback(() => {
-      revalidate();
-    }, [revalidate]),
-  );
+  // A return to the tab (e.g. back from logging a session) re-reads silently: revalidate
+  // never flips `loading`, so the card never blanks to the skeleton below.
+  useRevalidateOnReturn(revalidate);
 
   if (loading) {
     return (
