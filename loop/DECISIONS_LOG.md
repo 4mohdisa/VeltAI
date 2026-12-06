@@ -18568,3 +18568,7 @@
 - 2026-12-07 01:00 Kept the round as read-only unless a real bug appears, because the 1629 checkpoint was green and the clean streak should continue.
 - 2026-12-07 01:00 Did not act on the unused fibre return fields or the duplicated per-100 g maths yet: both are on the Parked list and are low risk.
 - 2026-12-07 01:00 Trimmed the notes below 600 words; no open item was dropped, and finished work was removed.
+- 2026-12-07 01:03 Clean streak reset to 0: round 1630 found and fixed a real bug (My dishes double tap), so the exit rule restarts at 0.
+- 2026-12-07 01:03 Chose the new-recipe behaviour test (method 2 in rotation) over the comment fix, because it is a test that can catch a real bug in saving recipes.
+- 2026-12-07 01:03 Kept the saved.tsx comment fix and the food.tsx totals fix in Parked, because they are cosmetic or data neutral today and the speed rule limits follow-up rounds.
+- 2026-12-07 01:03 Put the 1631 test in src/__tests__/render because tests never go in src/app.
