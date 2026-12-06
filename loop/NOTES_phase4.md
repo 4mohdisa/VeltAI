@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 1639)
+# Lume Loop Notes: Phase 4 (round 1640)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. No git state changes. Owner steps in OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Max 5 numbered steps per prompt (loop rejects more). Max 3 screens. Prompts end with DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Max 5 numbered steps per prompt. Max 3 screens. Prompts end with DONE, CHECKED, BLOCKED, NEXT.
 
 ## Status
 41 rows: 40 BUILT, 1 PARTIAL (31 soak). 0 EXACT, 0 DIFFERENT. Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 31 soak
-Clean streak: 0 of 10 (reset by the 1638 fix).
+Clean streak: 1 of 10 (1639 clean: Gym month paging test).
 Fixed: 1623 fibre counts scans (summaryCards.ts). 1630 My dishes double tap (saved.tsx). 1632 failed scans in Food totals (food.tsx). 1638 Summary double push (index.tsx).
-Last green checkpoint 1629. Targeted gates 1630 to 1639. Full checkpoint 1640.
-Method order: 1639 Gym month paging test, 1640 checkpoint, 1641 method 3 (property tests on logic).
+Last green checkpoint 1629. Targeted gates 1630 to 1639. Full checkpoint 1640 (running now).
+Method order: 1641 method 3 (property tests on logic), then 4 (diff review), 5 (verify), 1 (code read). Method 2 waits for Maestro.
 Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 
 ## NEXT (Isa)
@@ -19,7 +19,7 @@ Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 4. Rounding: label scan kcal; serving drift; chip vs barcode at .x5 edges.
 5. goals.go:405 floor 1200 when sex unknown vs app 1500.
 6. Meals today (nutrition.tsx:73) lists the Food tab day; ring uses today. Waiting on Isa.
-7. Product questions: Food tab has no undo after delete or edit; barcode 'Photograph label' passes time-of-day slot; saved foods 4xx refusal shows no message; win back Back goes to Home; exercise progress labels all kg.
+7. Product: Food tab has no undo after delete or edit; barcode 'Photograph label' passes time-of-day slot; saved foods 4xx shows no message; win back Back goes to Home; exercise progress labels all kg.
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASCII digits, minus sign, unknown units, 0 g save, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens. Row 33: seeded recapture (Clerk dev key or local auth bypass), tap tool approval, legal review text, support address on 6.7 screen.

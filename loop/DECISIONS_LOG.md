@@ -18617,3 +18617,9 @@
 - 2026-12-07 01:18 Left the shared foodStore helper for after the 1640 checkpoint, as the notes say.
 - 2026-12-07 01:18 Jev ranks the same top candidate with 89% run confidence, so no second look was needed.
 - 2026-12-07 01:19 1639, method 2 (gym.tsx, foodDays.ts addMonths): no bug. New gymMonthPaging.render.test.tsx pins Gym month paging from 31 March 2026: back to February (reads 02-01..02-28), back to January, forward to March, and Next is disabled there with no April read. A mutation that removed the month-end clamp in addMonths made the test fail. Restored, cmp clean.
+- 2026-12-07 01:20 1640: chose the scheduled full checkpoint. It needs no Isa input. Jev ranked ask first at 46%, but ask is not allowed, so run.
+- 2026-12-07 01:20 1640: Maestro is not installed, so bug hunt method 2 (random Maestro runs) waits for the owner install step. Method order continues 3, 4, 5, then 1, and 2 is skipped until Maestro exists.
+- 2026-12-07 01:20 1639 counted as a clean round, so the clean streak is 1 of 10.
+- 2026-12-07 01:20 Notes trimmed to fit the 600 word limit. No rule or decision was removed.
+- 2026-12-07 01:20 1640, full checkpoint: all green, no source or test change. tsc exit 0; jest --ci 640/640 suites, 5408/5408 tests, exit 0; go test -race ./... 50 packages ok, 10 with no test files, 0 failed, exit 0; npm run lint exit 0; localeParity 3/3 (en, es, fr keys exact).
+- 2026-12-07 01:21 1640 note: the first go run was all cached, so it was rerun with -count=1 minus tests/ai_live (live paid calls, daily cap): 49/49 ok, exit 0 (1640-go-fresh.log). ai_live stays cached ok.
