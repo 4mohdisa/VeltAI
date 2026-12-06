@@ -18468,3 +18468,7 @@
 - 2026-12-06 05:02 Counted round 1607 as clean: tsc 0, full Jest 632 suites, Go race 50 ok, verify 0, lint on changed files clean, no new bug. Clean streak is 1 of 10.
 - 2026-12-06 05:02 Next checkpoint at round 1615 (every 8 rounds).
 - 2026-12-06 05:02 Kept the rule that no date helper is re-exported as an alias, so no alias cleanup is created.
+- 2026-12-07 00:00 Chose the checkpoint over Row 33: round 1608 touched 44 files, and the notes ask for full gates after large refactors. Row 33 is next, since Isa put it first.
+- 2026-12-07 00:00 Kept the run action over Jev's ask 56%: the brief forbids asking, and a checkpoint is a concrete safety step that answers the 1.3 risk score.
+- 2026-12-07 00:00 Pinned the round number at 1609 and the log names at /tmp/lume-soak/1609-*, so logs do not overwrite earlier checkpoints.
+- 2026-12-07 00:00 Row 31 soak clean-streak counter stays at 1 until this checkpoint reports green.
