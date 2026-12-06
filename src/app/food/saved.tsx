@@ -7,7 +7,7 @@
 // Reached from the add-menu's "My dishes" card.
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 
@@ -29,7 +29,7 @@ import { SLOTS, foodItemFromSaved } from '@/lib/data/mappers';
 import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { formatDecimal } from '@/lib/units';
-import { closeOrFallback } from '@/lib/nav';
+import { closeOrFallback, usePushOnce } from '@/lib/nav';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
 
 const toEditable = (f: SavedFood): DetailItem => ({ id: f.id, ...foodItemFromSaved(f) });
@@ -62,11 +62,13 @@ export default function SavedFoodsScreen() {
     showToast({ message: t('food.savedAdded', { name: f.name }), tone: 'success' });
   };
 
-  // Editing / un-saving happens in the one shared detail sheet.
-  const openDish = (f: SavedFood) => {
-    openFoodDetail({ mode: 'saved', item: toEditable(f), ...(targetSlot ? { slot: targetSlot } : {}) });
-    router.push('/food/detail');
-  };
+  // Editing / un-saving happens in the one shared detail sheet. Once per visit: a quick second
+  // tap would stack a second sheet that could log the dish again.
+  const { pushOnce } = usePushOnce();
+  const openDish = (f: SavedFood) =>
+    pushOnce('/food/detail', () =>
+      openFoodDetail({ mode: 'saved', item: toEditable(f), ...(targetSlot ? { slot: targetSlot } : {}) }),
+    );
 
   const unsave = (id: string) => {
     unsaveFood(id);

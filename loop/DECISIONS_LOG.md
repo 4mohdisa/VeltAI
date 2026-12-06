@@ -18564,3 +18564,7 @@
 - 2026-12-07 00:58 Round 1628 counted as a clean round (no bug, targeted gates green, mutation checks done), so the clean streak is 4.
 - 2026-12-07 00:58 Jev signals (run 63%, advisory) agree with running this task; kept the choice.
 - 2026-12-07 00:58 Trimmed the notes below 600 words; finished work and old round detail removed, open owner items kept.
+- 2026-12-07 01:00 Chose the planned method 1 read of saved.tsx and new-recipe.tsx, since the notes set it as round 1630 and it is read first.
+- 2026-12-07 01:00 Kept the round as read-only unless a real bug appears, because the 1629 checkpoint was green and the clean streak should continue.
+- 2026-12-07 01:00 Did not act on the unused fibre return fields or the duplicated per-100 g maths yet: both are on the Parked list and are low risk.
+- 2026-12-07 01:00 Trimmed the notes below 600 words; no open item was dropped, and finished work was removed.

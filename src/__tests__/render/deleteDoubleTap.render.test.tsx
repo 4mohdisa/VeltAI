@@ -18,6 +18,7 @@ import { act, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpe
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
   useLocalSearchParams: () => ({}),
+  useFocusEffect: (cb: () => void) => jest.requireActual<typeof import('react')>('react').useEffect(cb, [cb]),
   usePathname: () => '/food/detail',
 }));
 

@@ -11,6 +11,7 @@ let mockCanGoBack = true;
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => mockCanGoBack },
   useLocalSearchParams: () => ({}),
+  useFocusEffect: (cb: () => void) => jest.requireActual<typeof import('react')>('react').useEffect(cb, [cb]),
 }));
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
