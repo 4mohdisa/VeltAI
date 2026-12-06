@@ -18731,3 +18731,12 @@
 - 2026-12-07 01:50 This round changes no source or test files, per the loop note. The only write is one log line.
 - 2026-12-07 01:50 Kept the rule never to ask Isa. Jev's 57 percent ask signal is advisory only and overruled.
 Round 1654: checkpoint tsc 0 errors pass, Jest 643 suites 5443 tests pass
+- 2026-12-07 01:52 Round 1655 is the verify checkpoint the handover asked for; row 31 is marked BUILT only after exit 0 is recorded.
+- 2026-12-07 01:52 Node 22 forced in the prompt because the 1654 report found the shell defaults to Node 24.
+- 2026-12-07 01:52 Jev ranked ask highest; overruled by the standing never ask rule. Jev rates the risk of continuing at 1.3 of 2, and no gate is red, so the verify run is low risk.
+- 2026-12-07 01:52 No feature changes this round; the checkpoint changes no files unless a gate is red.
+- 2026-12-07 01:52 Rewrote the rejected prompt to 5 numbered steps and added the loop/phase4 branch rule, per the loop note.
+- 2026-12-07 01:52 Kept round 1655 as the verify checkpoint, as planned in the notes, rather than starting a parked polish item.
+- 2026-12-07 01:52 Row 31 stays PARTIAL until the verify exit code is 0; no marking before the result exists.
+- 2026-12-07 01:52 Parked the followToday() sharing task: polish, not its own round, per the time box rules.
+Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migrations, lint, secrets, manifest, i18n)
