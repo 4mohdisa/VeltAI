@@ -18516,3 +18516,10 @@
 - 2026-12-07 00:40 Chose the queued photo-capture.tsx read: the last report named it as the next soak method, and its pipeline is unread.
 - 2026-12-07 00:40 Rewrote the prompt to 5 numbered steps (the limit is now 8 under Isa's override) and added the loop/phase4-only rule that the rejected prompt lacked.
 - 2026-12-07 00:40 Kept the soak clean-round count: 1617 was read only and is not counted; the next checkpoint stays at 1620.
+- 2026-12-07 00:41 Chose the checkpoint: Row 31 exit needs a clean streak, and the last full gates were at 1613. Jev ranks stop highest, but it is advisory and the rows are not all done; a checkpoint is the cheapest real test of the streak.
+- 2026-12-07 00:41 Hard-coded English placeholder rows are not a bug under the English-only override; parked.
+- 2026-12-07 00:41 Extra-angle Use tap feedback is a small UX issue; queued as candidate 2 after the checkpoint.
+- 2026-12-07 00:41 Rounds 1614 to 1619 do not count toward the clean streak (no full gates); streak restarts at 1620 if green.
+- 2026-12-07 00:42 Kept round 1620 as the full-gates checkpoint, because the clean streak needs a real gate run (Jev's stop signal noted, advisory only).
+- 2026-12-07 00:42 Cut the prompt to 5 numbered steps. The brief allows 8, but the loop rejected the previous prompt for exceeding 5, so the loop limit wins for now.
+- 2026-12-07 00:42 Round 1620 is a retry of the rejected prompt, with no file changes unless a gate is red.
