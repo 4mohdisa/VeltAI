@@ -91,6 +91,11 @@ describe("the day's total counts only what is known", () => {
     const t = fibreTotal([meal([item({ fibre: 7 }), item({ id: 'i2' }), item({ id: 'i3', fibre: 4 })])]);
     expect(t).toMatchObject({ consumed: 11, known: true, items: 3, withFibre: 2 });
   });
+
+  test('a scan still under review or failed adds no fibre, like the other macros', () => {
+    const t = fibreTotal([meal([item({ fibre: 7 }), item({ id: 'i2', fibre: 5, status: 'ready' }), item({ id: 'i3', fibre: 3, status: 'failed' })])]);
+    expect(t).toMatchObject({ consumed: 7, known: true, items: 1, withFibre: 1 });
+  });
 });
 
 describe('a serving change rescales fibre, and never conjures it', () => {

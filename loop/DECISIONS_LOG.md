@@ -18531,3 +18531,12 @@
 - 2026-12-07 00:44 Rewrote the rejected prompt: branch lock to loop/phase4, no state changing git, no pushes or merges, .git/HEAD check first.
 - 2026-12-07 00:44 Checkpoint rounds change no files unless a gate is red (existing decision).
 - 2026-12-07 00:44 Jev's 68% ask signal ignored: Isa is away and the loop never asks. Low confidence, so the smallest task was picked.
+- 2026-12-07 00:47 Round 1622 checkpoint was green on tsc, lint, Jest, Go race and verify, so the Row 31 clean streak becomes 1.
+- 2026-12-07 00:47 Round 1620 is not counted as green: its verify log stopped early and its Go run was cached, so it does not add to the streak.
+- 2026-12-07 00:47 Chose the screen code read because the Food tab is the most used surface and carries open items (undo, double tap, rounding).
+- 2026-12-07 00:47 Jev's 'ask' signal (53%) is ignored because the brief forbids questions; 'run' is the closest valid action.
+- 2026-12-07 00:47 Loop script issue (verify timeout, exit code not written, Go run without -count=1) is for the loop owner, not a Claude Code prompt, so it is only noted here.
+- 2026-12-07 00:47 Chose candidate 1 because the bug hunt cycle says method 1 (read screen code) is next after round 1622 gave a clean checkpoint.
+- 2026-12-07 00:47 Did not follow Jev's 62% ask suggestion. Isa said never ask, and Jev is advisory only. The next action is a non-checkpoint round, which keeps the cost low.
+- 2026-12-07 00:47 Prompt now names loop/phase4 as the only branch and bans state changing git, fixing the rejected-prompt loop note.
+- 2026-12-07 00:47 Round 1620 stays not counted. Round 1622 is the only clean round so far (streak 1).

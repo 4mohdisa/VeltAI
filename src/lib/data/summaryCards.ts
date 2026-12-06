@@ -2,7 +2,7 @@
 // cards draw comes through here from a server response or the user's own
 // goals — nothing is estimated, and a value the server could not compute stays
 // null so the card can say so instead of printing a zero.
-import type { StoredMeal } from './foodStore';
+import { countsInTotals, type StoredMeal } from './foodStore';
 import type { EnergyBalance, GymSession } from '@/lib/api';
 import { dateLocale, formatHoursMinutes } from '@/lib/formatting';
 import i18n from '@/lib/i18n';
@@ -94,7 +94,7 @@ export function fibreTotal(meals: StoredMeal[]): { consumed: number; known: bool
   let items = 0;
   let withFibre = 0;
   for (const meal of meals) {
-    for (const item of meal.items) {
+    for (const item of meal.items.filter(countsInTotals)) {
       items++;
       if (item.fibre != null) {
         consumed += item.fibre;
