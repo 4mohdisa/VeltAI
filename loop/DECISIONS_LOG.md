@@ -18503,3 +18503,8 @@
 - 2026-12-07 00:36 Rejected the report's suggestion to restart the streak after 1612: the 1613 checkpoint was green with no new bugs, so the streak is not reset.
 - 2026-12-07 00:36 Chose a bug hunt round (read barcode-scan.tsx and detail.tsx) because the next method in the Row 31 cycle is code reading and the targeted gates are cheap.
 - 2026-12-07 00:36 Did not raise the Jev risk signal (1.3 of 2) as a reason to stop: the loop is inside its bounds, no owner decision blocks it, and the last report was clean.
+- 2026-12-07 00:38 Chose the label-scan code read because round 1616 named it as the closest unread neighbour of the barcode screens, and the soak method is code reading with failing test first.
+- 2026-12-07 00:38 Treated the 1616 automatic flag as a false alarm: the report shows npx tsc --noEmit exit 0 and no source changed, so no tests were owed. Not spending a follow-up round on it.
+- 2026-12-07 00:38 Did not count 1616 as a clean soak round, because no Jest or full gate ran in it. The streak stays at 1 until the 1620 checkpoint.
+- 2026-12-07 00:38 Kept the known label scan serving-rescale gap out of the bug hunt so the round does not repeat a parked item.
+- 2026-12-07 00:38 Full suites stay on the checkpoint at round 1620; this round runs tsc and only changed tests.
