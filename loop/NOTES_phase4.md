@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 1651)
+# Lume Loop Notes: Phase 4 (round 1652)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. No git state changes by Claude Code. Owner steps in OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Prompts end with DONE, CHECKED, BLOCKED, NEXT. MAX 5 numbered steps per prompt (loop enforces 5; 1651 was rejected at 8).
+Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Prompts end with DONE, CHECKED, BLOCKED, NEXT. MAX 5 numbered steps per prompt.
 
 ## Status
 41 rows: 40 BUILT, 1 PARTIAL (31 soak). 0 EXACT, 0 DIFFERENT. Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 31 soak
-Clean streak: 5 of 10 (1645 to 1650). 1650 checkpoint green: verify exit 0, Jest 642 suites and 5433 tests, Go 49 packages ok, migrations ok, secrets scan clean.
-Round 1651: rejected prompt rewritten to 5 steps. Method 1 (Gym tab month paging test) running.
-Rotation next: method 3 (property test on per 100 g rescale), then method 4 (diff review). Method 2 (Maestro) when installed.
-Next checkpoint: round 1655.
+Clean streak: 6 of 10 (1645 to 1651). 1651 found no bug (Gym month paging pinned, mutation checked).
+1652: method 3, property test on per 100 g rescale, running.
+Rotation next: method 4 (diff review). Method 2 (Maestro) when installed.
+Next checkpoint: round 1655 (verify exit 0, Jest, Go, migrations, secrets scan).
 Fixed so far: 1623 fibre counts scans, 1630 My dishes double tap, 1632 failed scans in Food totals, 1638 Summary double push, 1642 label scan kcal double rounding, 1643 label scan saved kcal.
 Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 
@@ -26,7 +26,7 @@ Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASCII digits, minus sign, unknown units, 0 g save, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens. Row 33: seeded recapture (Clerk dev key or local auth bypass), tap tool approval, legal review text, support address on 6.7 screen.
 
 ## Parked (polish, not own rounds)
-Share followToday() then selectedFoodDate() in foodStore.ts, quick-add.tsx, label-scan.tsx, SavedMealsList.tsx, RecipesList.tsx. 'Today' comments in RecipesList, SavedMealsList, saved.tsx. Unused items and withFibre in summaryCards.ts. Detail sheet rescale to src/lib/food. Barcode first serving saves grams to 1 dp (detail.tsx:271). Per-100 g maths repeated in detailRescale.ts:14 and recipeIngredient.ts:24. Food tab pull to refresh blanks rows to skeletons. Macros '1g' label on empty week. roundFigure rounds a typed 0.04 g to 0. Duplicate round1 in label-scan.tsx:49 and onboarding/measurements.tsx:29. Duplicate meal slot list label-scan.tsx:47 (mappers.ts exports SLOTS). Duplicate read-again-on-day-change in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in labelScan.numbers.render, foodRescale.property, property/scaling.property, lib/food/servingRescale.property. Data: mixed-unit muscle totals; heaviest set reps; plan UTC fallback; best set window; withCalorieFloor decimal.
+Share followToday() then selectedFoodDate() in foodStore.ts, quick-add.tsx, label-scan.tsx, SavedMealsList.tsx, RecipesList.tsx. 'Today' comments in RecipesList, SavedMealsList, saved.tsx. Unused items and withFibre in summaryCards.ts. Detail sheet rescale to src/lib/food. Barcode first serving saves grams to 1 dp (detail.tsx:271). Per-100 g maths repeated in detailRescale.ts:14 and recipeIngredient.ts:24 (check in 1652). Food tab pull to refresh blanks rows to skeletons. Macros '1g' label on empty week. roundFigure rounds a typed 0.04 g to 0. Duplicate round1 in label-scan.tsx:49 and onboarding/measurements.tsx:29. Duplicate meal slot list label-scan.tsx:47 (mappers.ts exports SLOTS). Duplicate read-again-on-day-change in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in labelScan.numbers.render, foodRescale.property, property/scaling.property, lib/food/servingRescale.property. Data: mixed-unit muscle totals; heaviest set reps; plan UTC fallback; best set window; withCalorieFloor decimal.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards: food sheet done flag; SwipeableRow one confirm at a time; usePushOnce on My dishes and Summary. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. Whole-number mode: comma is thousands. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Checkpoint rounds change no files unless a gate is red. Row 33: PDF built from /tmp PNGs; SCREEN_PACK/ gitignored. Jev advisory only; overruled by never ask rule.
