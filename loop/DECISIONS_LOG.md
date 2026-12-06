@@ -18487,3 +18487,6 @@
 - 2026-12-07 00:29 Row 23 set to BUILT with owner check pending, since Maestro is missing and the brief allows that when the flows are written.
 - 2026-12-07 00:29 The automatic 'tests not run' flag on the last report is answered: that round changed no src files, so no tests were needed. This is the one follow-up for that task.
 - 2026-12-07 00:29 Clean streak reset to 0 by the Targets fix; checkpoint stays at 1617 as planned.
+- 2026-12-07 00:33 Chose the full gates checkpoint because the last onboarding change ran only targeted Jest and the report recommended it.
+- 2026-12-07 00:33 Kept the Row 33 wording fix for the next round because checkpoint rounds change no files unless a gate is red.
+- 2026-12-07 00:33 Set the clean streak at 0 because round 1612 fixed a bug. Next checkpoint moved to 1620 after this one.
