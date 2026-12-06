@@ -18579,3 +18579,15 @@
 - 2026-12-07 01:07 Clean streak reset to 0 of 10 because round 1632 found and fixed a bug (failed scans counted in Food tab totals).
 - 2026-12-07 01:07 Round 1633 is a check round: no new bug-hunting method runs, and the bug-hunt cycle resumes at method 1 next round.
 - 2026-12-07 01:07 Saved.tsx comments and summaryCards.ts unused fields stay parked to keep this round small.
+- 2026-12-07 01:08 Chose method 1 on meals.tsx because round 1633 was a check round and the method order resumes at 1634.
+- 2026-12-07 01:08 Kept the run action over Jev's ask lean: Isa has said never ask, and the open question is parked on Blocked on Isa.
+- 2026-12-07 01:08 Round 1633 counts as a clean round for the Row 31 streak (its targeted check found nothing new), so the streak is 1 of 10.
+- 2026-12-07 01:08 No checkpoint this round: the last green full gates were at 1629, and the next full gates run at the loop's checkpoint.
+- 2026-12-07 01:08 Mutation check and cmp confirmation required for any fix, per the existing test rule.
+- 2026-12-07 01:08 Rejected loop prompt fixed: every prompt now states the loop/phase4 branch rule and forbids state changing git.
+- 2026-12-07 01:08 Kept method 1 on meals.tsx for round 1634 as the notes already planned; Jev lean to ask ignored because Isa said never ask.
+- 2026-12-07 01:08 Jev risk 1.2 noted as advisory; kept the small single round task, with mutation check and no file changes if no bug is found.
+- 2026-12-07 01:08 1635: loop note says the last prompt was rejected for having 8 numbered steps. The brief allows 8, but to pass the loop check this prompt uses 5 steps.
+- 2026-12-07 01:08 1635: method 1 on meals.tsx is re-issued because the 1634 prompt was rejected before it ran (branch rule note). The prompt now states the branch rule.
+- 2026-12-07 01:08 1635: method 2 moves to 1636 and method 3 to 1637 per the method rotation in the notes.
+- 2026-12-07 01:08 1635: no full gates. Checkpoint stays at 1629 green. Next full checkpoint at the first round where a fix changes shared code, or at round 1640.
