@@ -18543,3 +18543,10 @@
 - 2026-12-07 00:49 Clean streak reset to 0: round 1623 found and fixed a real bug (fibre total counted ready and failed scans), so it is not a clean round.
 - 2026-12-07 00:49 Round 1623 read the Macros detail screen (nutrition.tsx) by mistake. Round 1624 reads the real Food tab (src/app/(tabs)/food.tsx), as the 1623 report suggested.
 - 2026-12-07 00:49 Chose candidate 1 because the 1623 report named the Food tab as the next unread surface and a bug was just found in this area. Method 2 and 3 follow after this round.
+- 2026-12-07 00:51 Round 1624 counted as clean on targeted gates (tsc 0, 34 Food tab suites green, no bug found); the next full checkpoint will confirm it, so the streak is 1 and not yet 10.
+- 2026-12-07 00:51 Followed the method order (2 after 1) rather than the 1624 suggestion to read the detail sheet; the detail sheet goes to round 1628 under method 1.
+- 2026-12-07 00:51 Targeted gates this round, because the last green checkpoint (1622) is recent and the round changes at most one test file.
+- 2026-12-07 00:51 Property test uses seededPick, not fast-check, per the existing decision.
+- 2026-12-07 00:52 Method 3 chosen for round 1626 by the cycle order (1, 2, 3). The queued detail sheet read moves to the next method 1 round (1627).
+- 2026-12-07 00:52 Round 1625 is not counted in the clean streak: its report is missing from the handover. The streak stays at 1 until its gates are confirmed.
+- 2026-12-07 00:52 Prompt rewritten to state the loop/phase4 branch rule and the no state changing git rule, as the loop asked.

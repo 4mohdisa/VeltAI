@@ -1,16 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 1624)
+# Lume Loop Notes: Phase 4 (round 1626)
 Goal: every row BUILT or EXACT, soak exit met. Branch loop/phase4 only. Never run state changing git. Owner steps: OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Prompts end with DONE, CHECKED, BLOCKED, NEXT. Step cap 5, 3 screens per prompt.
+Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Prompts end with DONE, CHECKED, BLOCKED, NEXT. Step cap 5, 3 screens per prompt. Every prompt names the loop/phase4 branch rule.
 
 ## Status
 41 rows: 40 BUILT, 1 PARTIAL (31 soak). 0 EXACT, 0 DIFFERENT. Owner check pending: 20, 23, 26, 27, 32, 33. Row 23 BUILT with owner check pending (Maestro not installed).
 
 ## Row 31 soak
-Clean streak: 0. Round 1623 fixed a real bug: fibre total counted ready and failed scans (summaryCards.ts fibreTotal now uses countsInTotals; test in fibrePipeline.test.ts; mutation checked).
+Clean streak: 1 (round 1624). Round 1625 (method 2, feedback throttle property test) has no report in the handover, so it is not counted until its gates are checked.
 Last green checkpoint: 1622 (tsc 0, lint 0, Jest 633 suites, 5391 tests, 10 snapshots, Go race 50 ok, verify 0). 1620 not green, not counted.
-A clean round = all gates green and no new bug. A new bug gets a failing test first and a mutation check.
-Exit: streak 10. Method order: 1 read screen code, 2 property test of feedback throttle (fake clock), 3 review Phase 4 diff for duplication, then repeat.
-Round 1624: method 1 on src/app/(tabs)/food.tsx and its hooks. Targeted tests only.
+Method order: 1 read screen code, 2 property test of feedback throttle, 3 review recent Phase 4 changes. Repeat.
+Round 1626: method 3, targeted only.
+Open: food detail sheet (src/app/food/detail.tsx, src/lib/food/detailSubject.ts) for stale data after edit or delete (next method 1 round, 1627). Pull to refresh sets isLoading and blanks cached rows (food.tsx:357, :550): a flicker, not wrong data.
+Fixed 1623: fibre total counted ready and failed scans (summaryCards.ts, now countsInTotals; test in fibrePipeline.test.ts; mutation checked).
 Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 
 ## NEXT (Isa)
@@ -40,7 +41,7 @@ Detail sheet rescale to src/lib/food. Source-text tests to behaviour checks. Lab
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards: food sheet done flag; SwipeableRow one confirm at a time. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. Check queueSession() before toast or navigation after a waiting write. Whole-number mode: comma is thousands. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin pure design choices in tests. usePushOnce prevents double push. Background reads fail silently. Win back Back keeps home fallback. Mutation-check any test that passes first run. Pinned wording tests edited to new wording. Checkpoint rounds change no files unless a gate is red. Basis rounding drift: pinned limit 0.5 + 0.5 x (original g / new g) kcal. Shared rescale helper in src/__tests__/helpers/servingRescale.ts. Recipe edit rounds half kcal up. Barcode seed uses ingredientFrom. Pin current rounding; never widen a limit to hide a bug. Jev advisory only. Row 33: PDF built from /tmp PNGs; raw PNGs not in repo; SCREEN_PACK/ gitignored. Row 23 BUILT (owner check pending). Onboarding targets without measurements show setup prompt. Prompt step cap 5. Loop owner: verify needs a longer timeout and an exit code written to each log; Go runs need -count=1.
-Round 1623: fibre bug fixed; 1623 read nutrition.tsx (Macros screen) by mistake. Round 1624: method 1 on the real Food tab.
+Round 1626: method 3 chosen by cycle order; queued detail sheet read moves to round 1627 (method 1). Round 1625 not counted until its gates are confirmed.
 
 ## Gotchas
 Node 22.23.5, Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. reactCompiler on: mocked hooks must be stores; probes use mountHook. Module-level stores persist: reset in beforeEach. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Logs in /tmp/lume-soak/. Exclude backend/.env from checksums. zsh does not split variables: use bash -c. Targeted runs miss react-hooks/globals errors and source-text tests; checkpoint catches them. findAll on text matches each Text layer: dedupe. Quoted heredocs break inside bash -c; use the Edit tool. Never run git state changes; read .git/HEAD only. localDate.pin.test.ts and foodStore.ts can change on disk outside our edits: check before editing.
