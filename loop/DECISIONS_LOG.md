@@ -18559,3 +18559,8 @@
 - 2026-12-07 00:55 Run, not stop or ask: all gates were green and no owner step blocks this round.
 - 2026-12-07 00:55 Recorded the 1627 correction: the file is src/app/(tabs)/food.tsx, not src/app/food/food.tsx.
 - 2026-12-07 00:55 Left the Gemini shutdown (1 Dec) at the top of Isa's list. It needs his key, so it is not a loop task.
+- 2026-12-07 00:58 Chose the checkpoint: full gates were due after round 1628 and the Row 31 exit rule needs green full checkpoints.
+- 2026-12-07 00:58 Kept the method 3 review in the same round as the checkpoint, read only, so no files change unless a gate is red.
+- 2026-12-07 00:58 Round 1628 counted as a clean round (no bug, targeted gates green, mutation checks done), so the clean streak is 4.
+- 2026-12-07 00:58 Jev signals (run 63%, advisory) agree with running this task; kept the choice.
+- 2026-12-07 00:58 Trimmed the notes below 600 words; finished work and old round detail removed, open owner items kept.
