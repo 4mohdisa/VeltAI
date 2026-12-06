@@ -190,3 +190,18 @@ test('the kcal saved is the total the review shows', async () => {
   await typeAndSave({}, 1.5, label);
   expect(savedBody().calories).toBe(68);
 });
+
+// Round 1645 pin: the review's macro total is whole grams of what is saved. Per 100 g 6.6 g
+// protein, 7 g fat and 10 g fibre at a 50 g serving prefill 3.3, 3.5 and 5 g; 1.5 servings is
+// 4.95 g protein (shown 5), 45 g carbs, 5.25 g fat (shown 5) and 7.5 g fibre, saved unrounded.
+test('the macros saved are the ones the review totals, which it shows in whole grams', async () => {
+  const label = { ...OATS, serving_size_g: 50, protein_per_100g: 6.6 };
+  const tree = await openReview(label);
+  const stepper = findAll(tree, (p) => p.label === en.recipesList.servingsLabel && typeof p.onChange === 'function')[0];
+  act(() => (stepper.props.onChange as (v: number) => void)(1.5));
+  expect(findAll(tree, (p) => [p.children].flat().join('') === '5g protein · 45g carbs · 5g fat').length).toBeGreaterThan(0);
+  await typeAndSave({}, 1.5, label);
+  const { protein, carbs, fat, fibre } = savedBody();
+  expect(protein).toBeCloseTo(4.95, 9);
+  expect({ carbs, fat, fibre }).toEqual({ carbs: 45, fat: 5.25, fibre: 7.5 });
+});
