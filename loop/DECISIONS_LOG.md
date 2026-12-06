@@ -18554,3 +18554,8 @@
 - 2026-12-07 00:53 The latest report suggested method 2 next; deferred to round 1628 to keep the cycle order and stay within the per-round scope.
 - 2026-12-07 00:53 Clean streak counts 1624 and 1626 (1626 gates were targeted only); 1625 stays unconfirmed until a checkpoint runs.
 - 2026-12-07 00:53 Food tab totals filter (food.tsx ~172, ~195) recorded as open, not fixed: correct only while failed rows hold zeros.
+- 2026-12-07 00:55 Kept method order: 1627 was method 1, so 1628 is method 2 as queued.
+- 2026-12-07 00:55 Chose the behaviour test over the barcode gap pin, because the gap is a pin and the method 2 slot is for behaviour checks.
+- 2026-12-07 00:55 Run, not stop or ask: all gates were green and no owner step blocks this round.
+- 2026-12-07 00:55 Recorded the 1627 correction: the file is src/app/(tabs)/food.tsx, not src/app/food/food.tsx.
+- 2026-12-07 00:55 Left the Gemini shutdown (1 Dec) at the top of Isa's list. It needs his key, so it is not a loop task.
