@@ -18591,3 +18591,8 @@
 - 2026-12-07 01:08 1635: method 1 on meals.tsx is re-issued because the 1634 prompt was rejected before it ran (branch rule note). The prompt now states the branch rule.
 - 2026-12-07 01:08 1635: method 2 moves to 1636 and method 3 to 1637 per the method rotation in the notes.
 - 2026-12-07 01:08 1635: no full gates. Checkpoint stays at 1629 green. Next full checkpoint at the first round where a fix changes shared code, or at round 1640.
+- 2026-12-07 01:10 1636 uses method 2 as the notes plan says; the last report's NEXT suggested method 3, which stays scheduled for 1637 so each method gets one round in order.
+- 2026-12-07 01:10 Chose the midnight log behaviour test because it tests real logic and was flagged as a mismatch in the last two reports.
+- 2026-12-07 01:10 Comment-only fix in the two list headers is parked, since comment wording is polish under the time box.
+- 2026-12-07 01:10 Full checkpoint stays at round 1640; this round runs targeted gates only.
+- 2026-12-07 01:11 1636 result: no bug. A saved meal or recipe logged from My Meals is sent with the Food tab's shown day, moves a Food tab that showed today to the new day after midnight, and leaves a picked day alone (mealLogDay.render.test.tsx, 7 tests); code unchanged.
