@@ -178,3 +178,15 @@ test('the prefilled kcal per serving is the exact figure rounded once', async ()
   await typeAndSave({}, 1, label);
   expect(savedBody().calories).toBe(50);
 });
+
+// Round 1643: the review's total and the saved row carry the same kcal. 99 kcal per 100 g at a
+// 45 g serving is 44.55 kcal, prefilled as 45; 1.5 servings is 67.5, shown as 68.
+test('the kcal saved is the total the review shows', async () => {
+  const label = { ...OATS, serving_size_g: 45, calories_per_100g: 99 };
+  const tree = await openReview(label);
+  const stepper = findAll(tree, (p) => p.label === en.recipesList.servingsLabel && typeof p.onChange === 'function')[0];
+  act(() => (stepper.props.onChange as (v: number) => void)(1.5));
+  expect(findAll(tree, (p) => [p.children].flat().join('') === '68 kcal').length).toBeGreaterThan(0);
+  await typeAndSave({}, 1.5, label);
+  expect(savedBody().calories).toBe(68);
+});

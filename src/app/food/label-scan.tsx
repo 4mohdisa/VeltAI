@@ -198,7 +198,8 @@ export default function LabelScanScreen() {
       food_name: foodName.trim() || t('labelScan.defaultName'),
       quantity: serving.quantity,
       unit: serving.unit,
-      calories: cal * qty,
+      // Whole kcal, as the review's total shows it.
+      calories: Math.round(cal * qty),
       protein: p * qty,
       carbs: c * qty,
       fat: f * qty,
