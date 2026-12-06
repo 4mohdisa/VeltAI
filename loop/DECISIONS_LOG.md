@@ -18508,3 +18508,11 @@
 - 2026-12-07 00:38 Did not count 1616 as a clean soak round, because no Jest or full gate ran in it. The streak stays at 1 until the 1620 checkpoint.
 - 2026-12-07 00:38 Kept the known label scan serving-rescale gap out of the bug hunt so the round does not repeat a parked item.
 - 2026-12-07 00:38 Full suites stay on the checkpoint at round 1620; this round runs tsc and only changed tests.
+- 2026-12-07 00:40 Chose the photo-capture read: it was the recommended next step in round 1617 and shares flows already checked, so it is the most useful unread code in the soak.
+- 2026-12-07 00:40 Treated the 1617 loop flag as a false alarm: the report shows npx tsc --noEmit exit 0, 0 errors, so no follow-up was needed.
+- 2026-12-07 00:40 Did not count 1616 or 1617 toward the soak streak: both were read-only with no Jest run. The streak stays at 1.
+- 2026-12-07 00:40 Parked the label reading screen Cancel gap as a product decision, not a bug. It is listed in Parked and needs no round.
+- 2026-12-07 00:40 Next checkpoint stays at round 1620. The full gates run then, not early.
+- 2026-12-07 00:40 Chose the queued photo-capture.tsx read: the last report named it as the next soak method, and its pipeline is unread.
+- 2026-12-07 00:40 Rewrote the prompt to 5 numbered steps (the limit is now 8 under Isa's override) and added the loop/phase4-only rule that the rejected prompt lacked.
+- 2026-12-07 00:40 Kept the soak clean-round count: 1617 was read only and is not counted; the next checkpoint stays at 1620.
