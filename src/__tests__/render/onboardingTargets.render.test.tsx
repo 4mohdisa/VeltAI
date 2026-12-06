@@ -24,6 +24,7 @@ const render = () =>
 
 beforeEach(() => {
   useOnboardingStore.getState().reset();
+  useOnboardingStore.setState({ age: 30, height_cm: 175, weight_kg: 75 });
 });
 
 afterEach(async () => {

@@ -18482,3 +18482,8 @@
 - 2026-12-07 00:27 Tap tool install parked: a global install needs Isa's approval.
 - 2026-12-07 00:27 Legal placeholders and the Gmail support address parked for Isa, not fixed by the loop.
 - 2026-12-07 00:27 Row 33 marked BUILT with owner check pending, since the PDF exists and the remaining step is Isa's.
+- 2026-12-07 00:29 Chose the Targets protein bug first: it is the only open queued bug and the soak exit rule needs a clean streak restart after any fix.
+- 2026-12-07 00:29 Row count reconciliation folded into the same round as step 1, because the last report and the notes disagree (39 vs 40 BUILT; Row 23 PARTIAL vs BUILT).
+- 2026-12-07 00:29 Row 23 set to BUILT with owner check pending, since Maestro is missing and the brief allows that when the flows are written.
+- 2026-12-07 00:29 The automatic 'tests not run' flag on the last report is answered: that round changed no src files, so no tests were needed. This is the one follow-up for that task.
+- 2026-12-07 00:29 Clean streak reset to 0 by the Targets fix; checkpoint stays at 1617 as planned.
