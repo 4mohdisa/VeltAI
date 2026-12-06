@@ -18705,3 +18705,14 @@
 - 2026-12-07 01:42 Method 2 (Maestro) stays deferred because Maestro is not installed. This is Isa's step, so it is not blocked by the loop.
 - 2026-12-07 01:42 Shared helper work waits until after the checkpoint, as parked in the previous notes.
 - 2026-12-07 01:44 1650, full checkpoint (closes the flagged 1649 report): all green, no source change. npm run verify exit 0 (/tmp/lume-soak/1650-verify.log), which runs every gate: tsc pass; lint --max-warnings 0 pass, no output; Jest --ci 642/642 suites, 5433/5433 tests, 0 failed (includes localeParity); Go -race -count=1 49 packages ok plus migrations ok (50 ok, 0 failed, none cached; ai_live without LUME_TEST_LIVE_AI, no paid calls); secrets scan 1504 files, no findings; privacy manifest OK. DB lume_test_local on localhost reachable. Bugs since 1644: 0 (1645 to 1649).
+- 2026-12-07 01:44 1650 checkpoint was green with no source change, so the soak clean streak is now 5 of 10.
+- 2026-12-07 01:44 Chose method 1 on the Gym tab over the parked duplicate cleanup, because the soak exit rule needs bug finding rounds and cleanup is parked as polish.
+- 2026-12-07 01:44 Kept the round to one screen area, under the 8 step limit, and no full suite because it is not a checkpoint.
+- 2026-12-07 01:44 Jev's 'ask' signal ignored: the never ask rule applies, and Jev is advisory only.
+- 2026-12-07 01:44 Maestro is still not installed, so the method 2 round stays deferred and the rotation skips it for now.
+- 2026-12-07 01:45 Rewrote the rejected round 1651 prompt to 5 numbered steps, the loop's enforced maximum, instead of the 8 the brief allows. The loop rejected the 8 step version.
+- 2026-12-07 01:45 Kept method 1 (Gym tab month paging) as the next round, as planned in the notes, since the rejected prompt was for that task.
+- 2026-12-07 01:45 Jev suggested asking Isa. Not followed: the never ask rule applies, and the round is a small, safe read and test task.
+- 2026-12-07 01:45 Maestro stays deferred (not installed), and no simulator work this round, per override 7.
+- 2026-12-07 01:45 Next full checkpoint stays at round 1655 (5 round cycle).
+- 2026-12-07 01:46 1651, method 1 (Gym tab month paging: (tabs)/gym.tsx pageBy, addMonths in foodDays.ts, monthGrid and useGymMonth range and monthTitle in gymRange.ts): no bug, no source change. Added a second test to src/__tests__/render/gymMonthPaging.render.test.tsx: from 31 May 2028 back to April (04-01..04-30), March, leap February (02-01..02-29), January and December 2027 (title carries the year, 2027-12-01..2027-12-31), then forward to May (05-01..05-31) with Next disabled. Mutations: addMonths one month off (+1) and the range end one day short (days.length - 2) each failed both tests (exit 1); restored with Edit, cmp clean, git diff on src empty. tsc 0 errors, jest 2/2, eslint clean.

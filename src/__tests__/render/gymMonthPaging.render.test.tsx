@@ -30,7 +30,7 @@ const settle = () =>
     await jest.advanceTimersByTimeAsync(1000);
   });
 const has = (text: string) => findAll(tree, (p) => [p.children].flat().join('') === text).length > 0;
-const shown = () => MONTHS.filter(has);
+const shown = (titles = MONTHS) => titles.filter(has);
 const nextDisabled = () =>
   findAll(tree, (p) => p.accessibilityLabel === en.calendar.nextMonth)[0].props.accessibilityState.disabled as boolean;
 async function page(label: string) {
@@ -83,4 +83,45 @@ test('from 31 March, back lands on February then January, and forward stops at M
   await page(en.calendar.nextMonth);
   expect(shown()).toEqual(['March']);
   expect(reads.filter((r) => r.startsWith('/api/gym/sessions?from=2026-04'))).toEqual([]);
+});
+
+// Round 1651: from 31 May 2028 back across a 30 day April, the leap February and the year
+// boundary, then forward again. Each month reads its own first to last day; another year's
+// month carries its year in the title.
+test('from 31 May 2028, paging crosses April, the leap February and December 2027, each month read whole', async () => {
+  jest.setSystemTime(new Date(2028, 4, 31, 12, 0));
+  useFoodStore.getState().reset();
+  const titles = ['December 2027', 'January', 'February', 'March', 'April', 'May'];
+  tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <GymLogScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  expect(shown(titles)).toEqual(['May']);
+
+  const back: [string, string][] = [
+    ['April', 'from=2028-04-01&to=2028-04-30'],
+    ['March', 'from=2028-03-01&to=2028-03-31'],
+    ['February', 'from=2028-02-01&to=2028-02-29'],
+    ['January', 'from=2028-01-01&to=2028-01-31'],
+    ['December 2027', 'from=2027-12-01&to=2027-12-31'],
+  ];
+  for (const [title, range] of back) {
+    await page(en.calendar.previousMonth);
+    expect({ title: shown(titles), read: reads.includes(`/api/gym/sessions?${range}`) }).toEqual({ title: [title], read: true });
+  }
+
+  const forward: [string, string][] = [
+    ['January', 'from=2028-01-01&to=2028-01-31'],
+    ['February', 'from=2028-02-01&to=2028-02-29'],
+    ['March', 'from=2028-03-01&to=2028-03-31'],
+    ['April', 'from=2028-04-01&to=2028-04-30'],
+    ['May', 'from=2028-05-01&to=2028-05-31'],
+  ];
+  for (const [title, range] of forward) {
+    await page(en.calendar.nextMonth);
+    expect({ title: shown(titles), read: reads.includes(`/api/gym/sessions?${range}`) }).toEqual({ title: [title], read: true });
+  }
+  expect(nextDisabled()).toBe(true);
 });
