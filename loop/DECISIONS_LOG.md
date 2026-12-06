@@ -18498,3 +18498,8 @@
 - 2026-12-07 00:35 Chose the Row 33 description fix first because it is a small, concrete fix that the last report flagged and it touches only the table.
 - 2026-12-07 00:35 Kept the Row 31 checkpoint at round 1620; no full gates this round.
 - 2026-12-07 00:35 Clean streak stays at 1 because round 1614 did not finish the Row 33 fix; it is not counted as a clean round yet.
+- 2026-12-07 00:36 Row 33 description edit (1615) accepted as done: one word changed, status-word rule now holds in all 41 rows.
+- 2026-12-07 00:36 Row 31 clean streak stays at 1 (round 1613). Round 1614 is not counted (its Row 33 fix was not finished). Round 1615 is not counted either, because it ran no gates and was a doc edit only. Streak counts again from the 1620 checkpoint.
+- 2026-12-07 00:36 Rejected the report's suggestion to restart the streak after 1612: the 1613 checkpoint was green with no new bugs, so the streak is not reset.
+- 2026-12-07 00:36 Chose a bug hunt round (read barcode-scan.tsx and detail.tsx) because the next method in the Row 31 cycle is code reading and the targeted gates are cheap.
+- 2026-12-07 00:36 Did not raise the Jev risk signal (1.3 of 2) as a reason to stop: the loop is inside its bounds, no owner decision blocks it, and the last report was clean.
