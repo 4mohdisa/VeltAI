@@ -18575,3 +18575,7 @@
 - 2026-12-07 01:05 Round 1632 picks the food tab totals (method 3): a latent gap that becomes a bug if failed rows ever stop being zero. Fix only if it is a one-line swap.
 - 2026-12-07 01:05 Round 1631 counts as clean (new test only, no bug found), so the clean streak is 1 of 10.
 - 2026-12-07 01:05 Rounds 1630 and 1631 ran targeted gates only; the next checkpoint runs full gates.
+- 2026-12-07 01:07 Round 1633 runs the targeted Food tab check the round 1632 report asked for; it is the first check round for this fix, so the one follow-up rule is not exceeded.
+- 2026-12-07 01:07 Clean streak reset to 0 of 10 because round 1632 found and fixed a bug (failed scans counted in Food tab totals).
+- 2026-12-07 01:07 Round 1633 is a check round: no new bug-hunting method runs, and the bug-hunt cycle resumes at method 1 next round.
+- 2026-12-07 01:07 Saved.tsx comments and summaryCards.ts unused fields stay parked to keep this round small.
