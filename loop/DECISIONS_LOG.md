@@ -18596,3 +18596,9 @@
 - 2026-12-07 01:10 Comment-only fix in the two list headers is parked, since comment wording is polish under the time box.
 - 2026-12-07 01:10 Full checkpoint stays at round 1640; this round runs targeted gates only.
 - 2026-12-07 01:11 1636 result: no bug. A saved meal or recipe logged from My Meals is sent with the Food tab's shown day, moves a Food tab that showed today to the new day after midnight, and leaves a picked day alone (mealLogDay.render.test.tsx, 7 tests); code unchanged.
+- 2026-12-07 01:12 1637 uses method 3 per plan (review 1630 to 1636 changes); method 1 returns at 1638.
+- 2026-12-07 01:12 Clean streak is now 2 of 10: 1635 (method 1) and 1636 (method 2) found no new bug.
+- 2026-12-07 01:12 Full checkpoint kept at 1640; targeted gates only until then.
+- 2026-12-07 01:12 Comment fixes and summaryCards cleanup stay parked: they are polish, not bugs, and the time box applies.
+- 2026-12-07 01:12 Jev signals treated as advisory; no change to the plan. Next action 46 percent run is consistent with a small review task.
+- 2026-12-07 01:13 1637, method 3 (review rounds 1630 to 1636): no bug found. Duplication noted, not changed: followToday() then selectedFoodDate() repeats in quick-add, label-scan, SavedMealsList and RecipesList.
