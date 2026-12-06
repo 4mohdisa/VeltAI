@@ -18477,3 +18477,8 @@
 - 2026-12-07 00:03 Backfill of Row 31 notes and the 5,386 test baseline moved to the next checkpoint, so this round stays on Row 33.
 - 2026-12-07 00:03 Screenshots stay in /tmp/lume-soak/ and the PDF is the only new artefact in the repo, to keep the repo clean.
 - 2026-12-07 00:03 Gesture handler worklet warning (84 lines) logged as noise, not a bug: it does not fail tests.
+- 2026-12-07 00:27 Row 33 round 2 chosen: the spec still lacks SCREEN_PACK.md and the .gitignore entry, and these need no sign-in or tap tool.
+- 2026-12-07 00:27 Seeded recapture parked as owner check: needs a Clerk dev key and a sign in path, which only Isa can provide.
+- 2026-12-07 00:27 Tap tool install parked: a global install needs Isa's approval.
+- 2026-12-07 00:27 Legal placeholders and the Gmail support address parked for Isa, not fixed by the loop.
+- 2026-12-07 00:27 Row 33 marked BUILT with owner check pending, since the PDF exists and the remaining step is Isa's.

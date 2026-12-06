@@ -74,3 +74,4 @@ ds-bundle/
 
 # Cost log of the live AI contract tests (backend/tests/ai_live)
 /AI_TEST_LOG.md
+SCREEN_PACK/

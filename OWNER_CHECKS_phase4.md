@@ -243,3 +243,10 @@ Nothing new is needed: `verify:go`, `verify:migrations` and `db:reset` refuse to
 
 - Round 1576: (1) a serving edited then edited back can drift a few kcal, because basisOf rescales from the row's rounded saved values; keep a per 100 g basis on logged rows, or accept the drift? (2) backend/internal/goals/goals.go:405 uses a 1200 kcal floor when sex is unknown, the app uses 1500; align them?
 - Round 1580: a saved food or meal the server refuses with a 4xx other than 401 stays in the list with no message. Show a message and drop it, or leave it for the next refresh?
+
+## Row 33 screen pack
+
+- [ ] **Seeded data recapture.** Add a Clerk development publishable key to the local env and a sign in path for an example.test seed user, or approve a local only backend auth bypass, then re-run the screen pack capture (scripts in /tmp/lume-soak/pack/).
+- [ ] **Tap tool.** Approve a tap tool (Maestro with Java, or idb) to dismiss the reminders sheet on tab screens (2.10, 3.1, 4.1, 5.1 in SCREEN_PACK.md).
+- [ ] **Legal text.** The legal screens (9.1 Privacy Policy, 9.2 Terms of Service) show 'Pending legal review' placeholders; they need reviewed legal text before launch.
+- [ ] **Support address.** Decide whether the support address shown on 6.7 Support may be a Gmail address.
