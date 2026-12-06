@@ -18608,3 +18608,12 @@
 - 2026-12-07 01:14 Round 1638 reads only tab screens not touched by 1623 to 1637, to avoid re-reading the same code.
 - 2026-12-07 01:14 No new owner step. Rounds 1586, 1600 and 1601 still have no recorded fix, so nothing is guessed.
 - 2026-12-07 01:16 1638, method 1 (gym.tsx, index.tsx): bug fixed. Summary pushed its streak, Macros and Plan screens on every tap, so a double tap opened one twice; it now uses usePushOnce like the other tabs (summaryOpenOnce.render.test.tsx). gym.tsx had no bug.
+- 2026-12-07 01:17 Chose the planned soak method 2 (behaviour test on Gym month paging): soak needs bug finding rounds, and Gym has not had a behaviour pin yet.
+- 2026-12-07 01:17 Clean streak reset to 0 of 10: round 1638 found a real bug (Summary double push), so the streak restarts.
+- 2026-12-07 01:17 Shared foodStore.ts refactor stays parked until after the 1640 checkpoint, because it changes shared code and forces a checkpoint.
+- 2026-12-07 01:17 Jev's refactor pick ignored again (advisory only): the same reason as 1638, soak needs bug finding rounds.
+- 2026-12-07 01:18 Kept method 2 for round 1639 as planned in the notes, a targeted Gym month paging test, because the last report named it as NEXT.
+- 2026-12-07 01:18 Capped the prompt at 5 numbered steps, as the loop rule requires, and merged the earlier planned steps.
+- 2026-12-07 01:18 Left the shared foodStore helper for after the 1640 checkpoint, as the notes say.
+- 2026-12-07 01:18 Jev ranks the same top candidate with 89% run confidence, so no second look was needed.
+- 2026-12-07 01:19 1639, method 2 (gym.tsx, foodDays.ts addMonths): no bug. New gymMonthPaging.render.test.tsx pins Gym month paging from 31 March 2026: back to February (reads 02-01..02-28), back to January, forward to March, and Next is disabled there with no April read. A mutation that removed the month-end clamp in addMonths made the test fail. Restored, cmp clean.
