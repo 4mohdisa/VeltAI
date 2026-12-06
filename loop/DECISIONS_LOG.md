@@ -18540,3 +18540,6 @@
 - 2026-12-07 00:47 Did not follow Jev's 62% ask suggestion. Isa said never ask, and Jev is advisory only. The next action is a non-checkpoint round, which keeps the cost low.
 - 2026-12-07 00:47 Prompt now names loop/phase4 as the only branch and bans state changing git, fixing the rejected-prompt loop note.
 - 2026-12-07 00:47 Round 1620 stays not counted. Round 1622 is the only clean round so far (streak 1).
+- 2026-12-07 00:49 Clean streak reset to 0: round 1623 found and fixed a real bug (fibre total counted ready and failed scans), so it is not a clean round.
+- 2026-12-07 00:49 Round 1623 read the Macros detail screen (nutrition.tsx) by mistake. Round 1624 reads the real Food tab (src/app/(tabs)/food.tsx), as the 1623 report suggested.
+- 2026-12-07 00:49 Chose candidate 1 because the 1623 report named the Food tab as the next unread surface and a bug was just found in this area. Method 2 and 3 follow after this round.
