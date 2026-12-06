@@ -18550,3 +18550,7 @@
 - 2026-12-07 00:52 Method 3 chosen for round 1626 by the cycle order (1, 2, 3). The queued detail sheet read moves to the next method 1 round (1627).
 - 2026-12-07 00:52 Round 1625 is not counted in the clean streak: its report is missing from the handover. The streak stays at 1 until its gates are confirmed.
 - 2026-12-07 00:52 Prompt rewritten to state the loop/phase4 branch rule and the no state changing git rule, as the loop asked.
+- 2026-12-07 00:53 Chose method 1 for round 1627 because the cycle order is 1, 2, 3 and round 1626 was method 3; the queued detail sheet read was already set for 1627.
+- 2026-12-07 00:53 The latest report suggested method 2 next; deferred to round 1628 to keep the cycle order and stay within the per-round scope.
+- 2026-12-07 00:53 Clean streak counts 1624 and 1626 (1626 gates were targeted only); 1625 stays unconfirmed until a checkpoint runs.
+- 2026-12-07 00:53 Food tab totals filter (food.tsx ~172, ~195) recorded as open, not fixed: correct only while failed rows hold zeros.
