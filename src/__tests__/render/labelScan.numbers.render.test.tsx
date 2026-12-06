@@ -148,7 +148,8 @@ test('an entry at the bound saves as before', async () => {
 });
 
 // Round 1594 pin: a 6 g label serving read from per 100 g figures with rounding edges. kcal is
-// 0.45 exact, rounded to 0.5 and then to 1; fibre is 0.15, rounded to 0.2. The figures are per
+// 0.45 exact, rounded once to 0 (round 1642; it was rounded to 0.5 and then to 1); fibre is
+// 0.15, rounded to 0.2. The figures are per
 // serving and a typed serving size does not rescale them, so 3 g saves the same figures.
 const SMALL_SERVING = {
   ...OATS,
@@ -165,5 +166,15 @@ test.each([
   ['with the serving size edited to 3 g', { 'Serving size': '3' }, 3],
 ])('a 6 g label serving saved %s logs the rounded per serving figures', async (_name, typed, quantity) => {
   await typeAndSave(typed, 1, SMALL_SERVING);
-  expect(savedBody()).toMatchObject({ quantity, unit: 'g', calories: 1, protein: 0.8, carbs: 3.6, fat: 0.4, fibre: 0.2 });
+  expect(savedBody()).toMatchObject({ quantity, unit: 'g', calories: 0, protein: 0.8, carbs: 3.6, fat: 0.4, fibre: 0.2 });
+});
+
+// Round 1642: per serving kcal is rounded once, from the exact figure. 100.9 kcal per 100 g at
+// 50 g is 50.45 kcal, so 50; it used to be rounded to 50.5 first and prefilled as 51.
+test('the prefilled kcal per serving is the exact figure rounded once', async () => {
+  const label = { ...OATS, serving_size_g: 50, calories_per_100g: 100.9 };
+  const tree = await openReview(label);
+  expect(field(tree, 'Calories per serving').props.value).toBe('50');
+  await typeAndSave({}, 1, label);
+  expect(savedBody().calories).toBe(50);
 });

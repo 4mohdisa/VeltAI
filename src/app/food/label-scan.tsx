@@ -90,7 +90,7 @@ export default function LabelScanScreen() {
     setFoodName(r.food_name);
     setServingSize(String(round1(size)));
     setServingUnit('g');
-    setCalories(String(Math.round(per(r.calories_per_100g))));
+    setCalories(String(Math.round((r.calories_per_100g * size) / 100)));
     setProtein(String(per(r.protein_per_100g)));
     setCarbs(String(per(r.carbs_per_100g)));
     setFat(String(per(r.fat_per_100g)));

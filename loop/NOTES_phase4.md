@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 1641)
+# Lume Loop Notes: Phase 4 (round 1642)
 Goal: all rows BUILT or EXACT, soak exit met. Branch loop/phase4 only. No git state changes. Owner steps in OWNER_CHECKS_phase4.md.
-Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Max 8 numbered steps per prompt, max 3 screens. Prompts end with DONE, CHECKED, BLOCKED, NEXT.
+Rules: English only (es, fr untouched). Never ask. No prettier --write, no jest -u. One follow-up per flagged task, then park. Simulator only in row 23 and soak. Max 5 numbered steps per prompt (loop limit). Prompts end with DONE, CHECKED, BLOCKED, NEXT.
 
 ## Status
 41 rows: 40 BUILT, 1 PARTIAL (31 soak). 0 EXACT, 0 DIFFERENT. Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 31 soak
-Clean streak: 2 of 10 (1639, 1640 clean).
-Fixed: 1623 fibre counts scans (summaryCards.ts). 1630 My dishes double tap (saved.tsx). 1632 failed scans in Food totals (food.tsx). 1638 Summary double push (index.tsx).
-Last green checkpoint 1640 (tsc 0, jest 640/5408, go race 49 rerun uncached, lint 0, parity 3/3). Next checkpoint 1650.
-Method order: 1641 method 3 (property tests on food rescale), then 4 (diff review), 5 (verify), 1 (code read). Method 2 waits for Maestro.
+Clean streak: 3 of 10 (1639, 1640, 1641 clean). Round 1642 in progress.
+Fixed: 1623 fibre counts scans. 1630 My dishes double tap. 1632 failed scans in Food totals. 1638 Summary double push.
+Last green checkpoint 1640. Next checkpoint 1650.
+Method order: 1642 method 4 (diff review), then 5 (verify), 1 (code read), 3 (property tests). Method 2 waits for Maestro.
 Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 
 ## NEXT (Isa)
@@ -19,16 +19,16 @@ Round log gaps 1586, 1600, 1601: no recorded fix. Do not guess.
 4. Rounding: label scan kcal; serving drift; chip vs barcode at .x5 edges.
 5. goals.go:405 floor 1200 when sex unknown vs app 1500.
 6. Meals today (nutrition.tsx:73) lists the Food tab day; ring uses today. Waiting on Isa.
-7. Product: Food tab has no undo after delete or edit; barcode 'Photograph label' passes time-of-day slot; saved foods 4xx shows no message; win back Back goes to Home; exercise progress labels all kg.
+7. Product: no undo after Food tab delete or edit; barcode 'Photograph label' passes time-of-day slot; saved foods 4xx shows no message; win back Back goes to Home; exercise progress labels all kg.
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, blank macro as 0 g, non-ASCII digits, minus sign, unknown units, 0 g save, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens. Row 33: seeded recapture (Clerk dev key or local auth bypass), tap tool approval, legal review text, support address on 6.7 screen.
 
 ## Parked
-Share followToday() then selectedFoodDate() in foodStore.ts (after 1650 checkpoint). 'Today' comments in RecipesList, SavedMealsList, saved.tsx. Unused items and withFibre in summaryCards.ts:92-105. Detail sheet rescale to src/lib/food. Barcode first serving saves grams to 1 dp (detail.tsx:271). Per-100 g maths repeated in detailRescale and recipeIngredient. Label scan kcal rounded twice. Food tab pull to refresh blanks rows to skeletons. Macros '1g' label on empty week (cosmetic). Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; plan UTC fallback; best set window; withCalorieFloor decimal.
+Share followToday() then selectedFoodDate() in foodStore.ts, quick-add.tsx, label-scan.tsx, SavedMealsList.tsx, RecipesList.tsx (after 1650 checkpoint). 'Today' comments in RecipesList, SavedMealsList, saved.tsx. Unused items and withFibre in summaryCards.ts:92-105. Detail sheet rescale to src/lib/food. Barcode first serving saves grams to 1 dp (detail.tsx:271). Per-100 g maths repeated in detailRescale and recipeIngredient. Label scan kcal rounded twice. Food tab pull to refresh blanks rows to skeletons. Macros '1g' label on empty week. roundFigure rounds a typed 0.04 g to 0 (typing only). Data: label scan ml as quantityG; mixed-unit muscle totals; heaviest set reps; plan UTC fallback; best set window; withCalorieFloor decimal.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards: food sheet done flag; SwipeableRow one confirm at a time; usePushOnce on My dishes and Summary. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. Whole-number mode: comma is thousands. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Checkpoint rounds change no files unless a gate is red. Row 33: PDF built from /tmp PNGs; SCREEN_PACK/ gitignored. Jev advisory only.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards: food sheet done flag; SwipeableRow one confirm at a time; usePushOnce on My dishes and Summary. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. Whole-number mode: comma is thousands. Uncapped decimals pinned unset. No Idempotency-Key without Isa. seededPick, not fast-check. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Checkpoint rounds change no files unless a gate is red. Row 33: PDF built from /tmp PNGs; SCREEN_PACK/ gitignored. Jev advisory only. 1642: prompt rewritten to 5 steps because the loop enforces that limit.
 
 ## Gotchas
 Node 22.23.5, Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Module-level stores persist: reset in beforeEach. Simulator AA9F02B4-2BA9-4651-973D-8733ABA5A6AC. Logs in /tmp/lume-soak/. Use bash -c; use the Edit tool for quoted heredocs. Targeted runs miss react-hooks/globals errors; checkpoint catches them. findAll on text matches every Text layer: dedupe. allText fails on scroll screens with pull to refresh. usePushOnce needs useFocusEffect in local router mocks. grep: use grep -F -f with a pattern file. Never run git state changes. localDate.pin.test.ts and foodStore.ts can change on disk outside our edits: check before editing.
