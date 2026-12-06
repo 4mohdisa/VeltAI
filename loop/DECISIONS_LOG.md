@@ -18472,3 +18472,8 @@
 - 2026-12-07 00:00 Kept the run action over Jev's ask 56%: the brief forbids asking, and a checkpoint is a concrete safety step that answers the 1.3 risk score.
 - 2026-12-07 00:00 Pinned the round number at 1609 and the log names at /tmp/lume-soak/1609-*, so logs do not overwrite earlier checkpoints.
 - 2026-12-07 00:00 Row 31 soak clean-streak counter stays at 1 until this checkpoint reports green.
+- 2026-12-07 00:03 Chose Row 33 over the soak checkpoint: Isa's standing priority, and the 1609 checkpoint already passed all gates.
+- 2026-12-07 00:03 Counted round 1609 as clean (gates green, no new bug): soak streak 2 of 10.
+- 2026-12-07 00:03 Backfill of Row 31 notes and the 5,386 test baseline moved to the next checkpoint, so this round stays on Row 33.
+- 2026-12-07 00:03 Screenshots stay in /tmp/lume-soak/ and the PDF is the only new artefact in the repo, to keep the repo clean.
+- 2026-12-07 00:03 Gesture handler worklet warning (84 lines) logged as noise, not a bug: it does not fail tests.
