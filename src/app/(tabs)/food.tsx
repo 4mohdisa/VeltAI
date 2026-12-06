@@ -61,7 +61,7 @@ import {
   type StoredMeal,
 } from '@/lib/data';
 import { subscribeToFoodLogStatus } from '@/lib/data/realtime';
-import { useFoodStore } from '@/lib/data/foodStore';
+import { countsInTotals, useFoodStore } from '@/lib/data/foodStore';
 import type { FoodSearchHit } from '@/lib/data/mappers';
 import { useLoggedDays } from '@/lib/data/foodDays';
 import { fromIso } from '@/lib/date/localDate';
@@ -192,7 +192,8 @@ function buildSections(meals: StoredMeal[]): MealSection[] {
   return SLOTS.map((slot) => ({
     slot,
     data: bySlot[slot],
-    subtotal: bySlot[slot].reduce((s, i) => s + i.calories, 0),
+    // A failed scan stays in the list, muted, but adds to no total (countsInTotals).
+    subtotal: bySlot[slot].filter(countsInTotals).reduce((s, i) => s + i.calories, 0),
   }));
 }
 
@@ -235,14 +236,14 @@ export default function FoodLogScreen() {
   const total = sections.reduce((sum, s) => sum + s.subtotal, 0);
   const itemCount = sections.reduce((n, s) => n + s.data.length, 0);
   // Day macro totals for the calories card — summed off the SAME rows the list
-  // renders, so nothing here is a second source of truth. (A row from a source
-  // without a fibre figure adds nothing to that total. No goal ring / "left today"
-  // number — the calorie goal is not read on this screen.)
+  // renders, by the same rule as the subtotals, so nothing here is a second source
+  // of truth. (A row from a source without a fibre figure adds nothing to that
+  // total. No goal ring / "left today" number — the calorie goal is not read on this screen.)
   const macroTotals = useMemo(
     () =>
       sections.reduce(
         (a, s) =>
-          s.data.reduce(
+          s.data.filter(countsInTotals).reduce(
             (b, i) => ({
               protein: b.protein + i.protein,
               carbs: b.carbs + i.carbs,

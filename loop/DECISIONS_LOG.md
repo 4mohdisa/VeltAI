@@ -18572,3 +18572,6 @@
 - 2026-12-07 01:03 Chose the new-recipe behaviour test (method 2 in rotation) over the comment fix, because it is a test that can catch a real bug in saving recipes.
 - 2026-12-07 01:03 Kept the saved.tsx comment fix and the food.tsx totals fix in Parked, because they are cosmetic or data neutral today and the speed rule limits follow-up rounds.
 - 2026-12-07 01:03 Put the 1631 test in src/__tests__/render because tests never go in src/app.
+- 2026-12-07 01:05 Round 1632 picks the food tab totals (method 3): a latent gap that becomes a bug if failed rows ever stop being zero. Fix only if it is a one-line swap.
+- 2026-12-07 01:05 Round 1631 counts as clean (new test only, no bug found), so the clean streak is 1 of 10.
+- 2026-12-07 01:05 Rounds 1630 and 1631 ran targeted gates only; the next checkpoint runs full gates.
