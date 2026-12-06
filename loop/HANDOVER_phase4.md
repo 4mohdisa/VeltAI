@@ -1,40 +1,36 @@
-HANDOVER: Lume, branch loop/phase4, rounds 1592 to 1608
+Handover: Lume Phase 4, row 31 soak, rounds 1622 to 1638
 
-STATUS
-PHASE4_ROWS.md was not edited. As far as I know, 39 of 41 rows are BUILT, and Rows 23 (no Maestro run) and 31 (soak) are PARTIAL. Row 31 notes are missing for rounds 1582 onward. Last full gates, checkpoint 1607: tsc 0, Jest 632 suites, 5,362 tests, 10 snapshots, Go race 50 ok (cached), verify 0. Round 1608 ran only targeted checks.
+Status
+This session built no new PHASE4_ROWS.md rows. All work was row 31 (soak and bug hunt), which stays PARTIAL. It exits when 10 rounds in a row find no new bug and every gate is green, and bugs were found in 1623, 1630, 1632 and 1638. No surface is in progress. The next full checkpoint is round 1640.
 
-BUILT
-- src/lib/date/localDate.ts holds the only isoDate, fromIso and addDays. foodDays.ts keeps weekOf, monthGrid and addMonths, with no re-exports.
-- src/lib/food/detailRescale.ts holds rescaleServing, roundFigure and MACRO_PRECISION, used by detail.tsx.
-- recipeIngredient.ts: ingredientFood (recipe edit through basisOf), also used by the barcode seed.
-- Fixed: recipe edit half-kcal rounding; WeekStrip "Next week" passing today; the calendar next-month guard (compares YYYY-MM); setSelectedDate refuses future days.
-- Pins with mutation checks: label scan, barcode seed, local-date copies, MyScheduleCard, SavedMealsList "days ago", the merged servingRescale.property.test.ts.
-- Shared test helper src/__tests__/helpers/localDateCases.ts (Adelaide cases, setClock, runZone).
+Bugs fixed, each with a test and a mutation check
+- 1623: today's fibre counted scans under review or failed. src/lib/data/summaryCards.ts fibreTotal now uses countsInTotals. Test: src/__tests__/fibrePipeline.test.ts.
+- 1630: a double tap on My dishes stacked two detail sheets. src/app/food/saved.tsx uses usePushOnce. Test: savedDishOpenOnce.render.test.tsx.
+- 1632: Food tab subtotals and the calories card counted failed scans. src/app/(tabs)/food.tsx sums with countsInTotals; failed rows stay visible, muted. Test: foodTabTotalsSkipFailedScan.render.test.tsx.
+- 1638: Summary pushed its streak, Macros and Plan screens on every tap. src/app/(tabs)/index.tsx uses usePushOnce. Test: summaryOpenOnce.render.test.tsx.
 
-IN PROGRESS
-Nothing. Next: checkpoint full gates (1608 touched 44 files).
+New pins with no bug found: foodDetailServingSave.render.test.tsx (1628), newRecipeIngredientsSave.render.test.tsx (1631), mealLogDay.render.test.tsx (1636). Render tests are in src/__tests__/render/.
 
-DECISIONS
-- Pin current rounding first. Never widen a limit. Swap to a shared helper only when outputs match.
-- Every pin gets a mutation check, with the original restored from backup and confirmed by cmp.
-- Tests never go in src/app; render tests go in src/__tests__/render.
+Decisions
+- Fix totals at the sums, not the list filter, so failed scans stay visible.
+- Pin expected rounding with literal values, not the shared helper, so a mutation can't move both sides.
+- An edited recipe ingredient rescales from its stored whole kcal. This is the existing accepted behaviour, so the test was corrected and the code left alone.
+- Every round's result goes in loop/DECISIONS_LOG.md.
 
-GOTCHAS
-- Never run git; read .git/HEAD only. Use bash -c, Node 22, TZ=Australia/Adelaide, perl alarm.
-- Logs go in /tmp/lume-soak/. verify needs LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
-- Targeted runs miss tests that check source text (phase14Regression broke in 1598), so run full gates after refactors.
-- findAll on text matches each Text layer, so dedupe matches.
-- Quoted heredocs break inside bash -c; use the Edit tool.
-- localDate.pin.test.ts and foodStore.ts changed on disk outside my edits; check before editing.
+Parked, not fixed
+- followToday() then selectedFoodDate() repeats in quick-add.tsx, label-scan.tsx, SavedMealsList.tsx and RecipesList.tsx. Share it after the 1640 checkpoint.
+- Comments in saved.tsx, RecipesList.tsx and SavedMealsList.tsx say logs go to "today"; they go to the Food tab's shown day.
+- summaryCards.ts fibreTotal returns items and withFibre, which only tests read.
+- Barcode first serving scales at exact grams but saves grams rounded to 1 decimal (detail.tsx:271).
+- Pull to refresh on the Food tab blanks cached rows to skeletons.
+- Waiting on Isa: the Meals today date source at nutrition.tsx:73.
 
-FOR ISA
-- Serving chips (rescaleServing) disagree with the barcode seed at .x5 edges: 22.5 g protein per 100 g at 6 g gives 1.4 at the seed but 1.3 from a chip.
-- Label scan rounds kcal twice: 0.45 shows as 1.
-- goals.go:405 floor (1200 vs 1500), the saved-food 4xx refusal, and the serving drift (all parked).
+Gotchas
+- Use Node 22.23.5 (~/.nvm/versions/node/v22.23.5/bin) with TZ=Australia/Adelaide.
+- zsh doesn't split $VAR file lists; build them inside bash -c or from a file.
+- grep doesn't understand \x27. Use grep -F -f with a pattern file.
+- allText fails on scroll screens with pull to refresh (circular JSON). Use findAll.
+- usePushOnce needs useFocusEffect in any local expo-router mock.
+- Use perl alarm on long runs and write logs to /tmp/lume-soak/.
 
-SPOTTED, NOT FIXED
-- Label scan serving-size edit does not rescale the figures.
-- foodDates.test.ts builds today itself.
-- weekOf, monthGrid and addMonths could join localDate.ts.
-- CALORIE_TARGET_MIN is used only by a pinning test.
-- The rescale test helper only checks fibre one way.
+Suggested next: round 1639, method 2, a Gym tab month paging behaviour test.
