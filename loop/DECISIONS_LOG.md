@@ -18740,3 +18740,6 @@ Round 1654: checkpoint tsc 0 errors pass, Jest 643 suites 5443 tests pass
 - 2026-12-07 01:52 Row 31 stays PARTIAL until the verify exit code is 0; no marking before the result exists.
 - 2026-12-07 01:52 Parked the followToday() sharing task: polish, not its own round, per the time box rules.
 Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migrations, lint, secrets, manifest, i18n)
+- 2026-12-07 01:54 Stopped instead of running more soak rounds: the row 31 exit rule is met and the loop's stop condition is satisfied. Jev also favoured stop (85%).
+- 2026-12-07 01:54 Owner check pending rows (20, 23, 26, 27, 32, 33) stay BUILT with the note, as the brief requires for rows only Isa can finish.
+- 2026-12-07 01:54 Parked clean-up items stay parked as polish, not extra rounds, per the time box rule.
