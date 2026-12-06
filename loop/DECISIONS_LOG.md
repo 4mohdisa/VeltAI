@@ -18602,3 +18602,9 @@
 - 2026-12-07 01:12 Comment fixes and summaryCards cleanup stay parked: they are polish, not bugs, and the time box applies.
 - 2026-12-07 01:12 Jev signals treated as advisory; no change to the plan. Next action 46 percent run is consistent with a small review task.
 - 2026-12-07 01:13 1637, method 3 (review rounds 1630 to 1636): no bug found. Duplication noted, not changed: followToday() then selectedFoodDate() repeats in quick-add, label-scan, SavedMealsList and RecipesList.
+- 2026-12-07 01:14 Kept method 1 (read screen code) for 1638 per the soak method order, instead of Jev's followToday() refactor (94%). Reason: the soak needs bug-finding rounds to build the clean streak, and the refactor touches shared foodStore.ts, which would reset the streak and force an early checkpoint. Jev cannot see the streak count or the method plan.
+- 2026-12-07 01:14 The refactor stays on the NEXT list and runs after the 1640 checkpoint, when the gates are known green.
+- 2026-12-07 01:14 Round 1637 method 3 found nothing new, so the clean streak is 3 of 10 (1635, 1636, 1637).
+- 2026-12-07 01:14 Round 1638 reads only tab screens not touched by 1623 to 1637, to avoid re-reading the same code.
+- 2026-12-07 01:14 No new owner step. Rounds 1586, 1600 and 1601 still have no recorded fix, so nothing is guessed.
+- 2026-12-07 01:16 1638, method 1 (gym.tsx, index.tsx): bug fixed. Summary pushed its streak, Macros and Plan screens on every tap, so a double tap opened one twice; it now uses usePushOnce like the other tabs (summaryOpenOnce.render.test.tsx). gym.tsx had no bug.

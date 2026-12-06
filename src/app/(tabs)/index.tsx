@@ -9,7 +9,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Card } from '@/components/display/Card';
@@ -42,6 +41,7 @@ import { useEnergyWeek } from '@/lib/data/energy';
 import { useGymRange } from '@/lib/data/gymRange';
 import { todayRow, workoutsWeek } from '@/lib/data/summaryCards';
 import { useLocalDay } from '@/lib/data/useLocalDay';
+import { usePushOnce } from '@/lib/nav';
 
 /** Four macro rows' worth of height, so the loading block does not resize the
  *  card when the real rows arrive. */
@@ -70,6 +70,9 @@ export default function DashboardScreen() {
   // Real logged duration for today (undefined until logged — card renders without it).
   const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.day === today)?.durationMin);
   const [refreshing, setRefreshing] = useState(false);
+  // One push per visit, whichever card is tapped: a quick second tap would open its screen
+  // twice. Coming back to Summary arms it again.
+  const { pushOnce } = usePushOnce();
   const nextMeal = plan.find((p) => p.kind === 'meal');
   // V16 data: one 7-day energy window feeds Energy balance (today = its last
   // day) and This week; the last 7 days of sessions feed Workouts. A failed read
@@ -134,7 +137,7 @@ export default function DashboardScreen() {
             <LoadFailedNotice message={t('dashboard.streakLoadError')} onRetry={refetchGym} style={{ marginTop: space.xs }} />
           ) : (
             <Pressable
-              onPress={() => router.push('/gym/streak')}
+              onPress={() => pushOnce('/gym/streak')}
               haptic={false}
               minTapTarget={false}
               accessibilityLabel={t('dashboard.dayStreak', { count: streak.current })}
@@ -165,7 +168,7 @@ export default function DashboardScreen() {
 
         <Card
           variant="elevated"
-          onPress={() => router.push('/dashboard/nutrition')}
+          onPress={() => pushOnce('/dashboard/nutrition')}
           accessibilityLabel={t('dashboard.macrosCardLabel')}
         >
           <View style={{ gap: space.lg }}>
@@ -226,7 +229,7 @@ export default function DashboardScreen() {
         {plan.length > 0 ? (
           <Card
             variant="elevated"
-            onPress={() => router.push('/dashboard/plan')}
+            onPress={() => pushOnce('/dashboard/plan')}
             accessibilityLabel={t('dashboard.planCardLabel')}
           >
             <View style={{ gap: space.md }}>
