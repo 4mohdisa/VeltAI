@@ -18663,3 +18663,13 @@
 - 2026-12-07 01:33 Pinned expected values with literal numbers so a mutation cannot move both sides of the test.
 - 2026-12-07 01:33 Parked the label scan duplicates and barcode serving rounding for later rounds; they are not bugs found in this round.
 - 2026-12-07 01:34 1645, method 1 (label-scan.tsx shown vs saved macros and fibre, :189 and :202-204): no bug. The review totals protein, carbs and fat as formatNumber(typed x servings), whole grams (:341-343); save writes typed x servings unrounded (:202-204), and the Food tab rounds it again, so shown and saved agree, including the 4.95 g edge (float 4.949999999999999, shown 5). Prefill rounds per serving macros once to 0.1 g (per(), :87-97); kcal rounds once since 1642 and 1643. Fibre is saved (x servings, :189) but the review total does not show it, by its string. Pinned in labelScan.numbers.render.test.tsx with literals; mutations on the saved protein and on the shown total each failed it; restored, cmp clean. Files changed: src/__tests__/render/labelScan.numbers.render.test.tsx.
+- 2026-12-07 01:35 1645 result accepted: no bug, one pin test added, mutation checked.
+- 2026-12-07 01:35 1646 uses method 3 as set in the soak schedule, not method 2 from the 1645 report. The serving unit path stays as a candidate for 1649 or later.
+- 2026-12-07 01:35 Property test uses seededPick and literal expectations, not fast-check (existing decision).
+- 2026-12-07 01:35 Steps are kept to one file so the round stays small and reviewable.
+- 2026-12-07 01:35 Rewrote the rejected prompt to 5 numbered steps (the loop limit) and kept the single task.
+- 2026-12-07 01:35 Round 1646 uses method 3 per the schedule in the notes, not the method 2 suggestion in the 1645 report.
+- 2026-12-07 01:35 Property tests use seededPick, not fast-check, per the existing decision.
+- 2026-12-07 01:35 Serving unit path (method 2) stays scheduled for 1649, since it waits for Maestro.
+- 2026-12-07 01:35 Parked share refactor waits for the 1650 checkpoint, as the notes say.
+- 2026-12-07 01:37 Round 1646: method 3 property tests on the per 100 g scaler; result = no bug. New src/__tests__/property/scaling.property.test.ts runs rescaleServing (detailRescale.ts:14) and ingredientFrom (recipeIngredient.ts:24) through the same properties, 250 seeded cases each (seeds 1646, 1647): 100 g gives the per 100 g figures back; a then b adds up to a plus b within 0.05 g per macro and 1 kcal (kcal is whole on both, so two roundings); kcal within 0.5 of the exact share; non negative in gives non negative out; 3 literal pins. Divisor 100 to 10 failed 5 of 7 per scaler (exit 1); an offset (+1) and a sign flip killed the additivity and non negative tests. Both files restored, cmp clean, git diff on src/lib/food empty.
