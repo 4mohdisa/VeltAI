@@ -18490,3 +18490,11 @@
 - 2026-12-07 00:33 Chose the full gates checkpoint because the last onboarding change ran only targeted Jest and the report recommended it.
 - 2026-12-07 00:33 Kept the Row 33 wording fix for the next round because checkpoint rounds change no files unless a gate is red.
 - 2026-12-07 00:33 Set the clean streak at 0 because round 1612 fixed a bug. Next checkpoint moved to 1620 after this one.
+- 2026-12-07 00:35 Chose the Row 33 cell fix because it is the queued fix and is a one line table change with a clear test.
+- 2026-12-07 00:35 Round 1613 counts as a clean round (all gates green, no new bug), so the clean streak is 1.
+- 2026-12-07 00:35 Gesture worklet warnings stay parked: they are noise, not a bug, and need a wider change.
+- 2026-12-07 00:35 Checkpoint stays at 1620, as the notes set it.
+- 2026-12-07 00:35 Rewrote the prompt to 5 numbered steps after the loop rejected the 6-step version.
+- 2026-12-07 00:35 Chose the Row 33 description fix first because it is a small, concrete fix that the last report flagged and it touches only the table.
+- 2026-12-07 00:35 Kept the Row 31 checkpoint at round 1620; no full gates this round.
+- 2026-12-07 00:35 Clean streak stays at 1 because round 1614 did not finish the Row 33 fix; it is not counted as a clean round yet.
