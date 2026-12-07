@@ -18847,3 +18847,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:48 Round 24 retry rejected: the prompt had 9 numbered steps (max 5). Rewritten to 5 steps.
 - 2026-12-07 19:48 Row 40 item (1) limited to one file per prompt, in line with the one component per prompt rule.
 - 2026-12-07 19:48 Kept row 40 PARTIAL until item (1) is done. Item (3) stays done (round 23).
+- 2026-12-07 19:50 Chose row 40 close: items 1 and 3 are done per the latest report, and the notes say the next step is to close the row. This is the first closing round for this task, so override 6 is respected.
+- 2026-12-07 19:50 Row 41 stays parked: the brand files are still missing and the owner check is open.
+- 2026-12-07 19:50 Row 37 waits until row 40 is BUILT, following the order in override 13.
+- 2026-12-07 19:50 Jev signal (next action run 67%, low risk) agrees with running. Advisory only.

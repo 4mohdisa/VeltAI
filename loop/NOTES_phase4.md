@@ -3,18 +3,18 @@ NOT FINISHED. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL
 The old handover (rounds 1639 to 1653, row 31 soak, 41 rows) is superseded. Ignore it.
 
 ## FIRST NOW (override 13 order)
-1. Row 40 item (1): emoji and text glyph icons (round 25, one file per round). Item (3) freeze snowflake is done (round 23).
+1. Row 40: close (round 26 prompt: sweep, lint, tsc, jest, set BUILT). Parked: no-streak flame.
 2. Row 41: brand icons, DIFFERENT, parked. Waiting on Isa for official Strava, WHOOP and Apple Health files (OWNER_CHECKS_phase4.md). Do not redraw logos.
 3. Rows 37 (BodyFigure), 38, 39: stronger model, name the row number in the prompt.
 4. After row 39 is BUILT: 10 soak rounds on changed screens, then stop. Row 31 soak runs then.
 Every prompt: work only on loop/phase4, never switch, push, merge or commit. Never edit loop/NOTES_phase4.md. Max 5 numbered steps. One component per prompt.
 
 ## Status
-51 rows. 45 BUILT, 4 DIFFERENT (37, 38, 39, 41). Row 40 PARTIAL (item 1 open). Row 31 PARTIAL until after row 39.
+51 rows. 45 BUILT, 4 DIFFERENT (37, 38, 39, 41). Row 40 closing in round 26 (items 1 and 3 done). Row 31 PARTIAL until after row 39.
 Owner check pending: 20, 23, 26, 27, 32, 33, 41 (brand files).
 
 ## Round log
-Rounds 1 to 7: rows 42, 34, 35. Rounds 8 to 17: row 36 (BUILT). Round 18: prompt rejected. Round 19: row 40 streak flame. Round 20: row 40 follow-up, flagged again. Round 21: row 40 parked; row 41 started. Round 22: prompts rejected (more than one component), row 41 item (1) parked, brand files missing. Round 23: row 40 item (3), no change needed, test added. Round 24: rejected (9 steps), retry rejected for the same reason. Round 25: row 40 item (1), one file.
+Rounds 1 to 7: rows 42, 34, 35. Rounds 8 to 17: row 36 (BUILT). Round 18: prompt rejected. Round 19: row 40 streak flame. Round 20: row 40 follow-up, flagged again. Round 21: row 40 parked; row 41 started. Round 22: prompts rejected (more than one component), row 41 item (1) parked, brand files missing. Round 23: row 40 item (3), no change needed, test added. Round 24: rejected (9 steps), retry rejected for the same reason. Round 25: row 40 item (1), ConfidenceBadge icons via Icon, test added, mutation checked. Round 26: row 40 close prompt.
 
 ## Parked from row 40
 No-streak empty state on streak screen still uses SF Symbol flame.
@@ -41,7 +41,7 @@ lume.fit not live, so legal links point to pages not yet live (owner check).
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens. Row 33: seeded recapture, tap tool approval, legal review text, support address on 6.7 screen. Row 41: brand files.
 
 ## Parked (polish, post launch)
-followToday() then selectedFoodDate() repeats. Per 100 g maths in detailRescale.ts:14 and recipeIngredient.ts:24. Local SLOTS and round1 in label-scan.tsx:47,49. Read-again-on-day-change repeated in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in property files. Barcode first serving rounding (detail.tsx:271). Food tab pull to refresh blanks rows to skeletons. Test warnings non-failing. Prettier differences in touched files. Trimming clay image edges (no tool).
+followToday() then selectedFoodDate() repeats. Per 100 g maths in detailRescale.ts:14 and recipeIngredient.ts:24. Local SLOTS and round1 in label-scan.tsx:47,49. Read-again-on-day-change repeated in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in property files. Barcode first serving rounding (detail.tsx:271). Food tab pull to refresh blanks rows to skeletons. Test warnings non-failing. Prettier differences in touched files. Trimming clay image edges (no tool). Comment at photo-capture.tsx:163 mentions tap ✕; check button matches.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Row 36 closed round 17. Cuisine clay images on cuisine.tsx only. Prompts: max 5 steps, one component per prompt. Override 6: one follow-up per flagged task. Round 23: item 3 treated as done after one flag. Jev advisory only.
