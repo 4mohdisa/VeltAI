@@ -18827,3 +18827,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:41 Kept the prompt to one component (CardHeaderRow) and five steps, per the validator limit in the notes.
 - 2026-12-07 19:41 Item (1) emoji and text glyphs was reported as absent from src/, so it is not in this prompt. Item (3) the freeze snowflake stays for later.
 - 2026-12-07 19:41 If this task is flagged again, row 40 goes to Parked and row 41 starts, per override 6.
+- 2026-12-07 19:44 Chose row 41 over Jev's row 40 item (3) pick: override 6 allows one follow-up on row 40 and the round 20 report was flagged again, so row 40 leftovers are parked, not worked.
+- 2026-12-07 19:44 Row 40 set to BUILT in the next round with items (1) emoji and text glyph icons and (3) freeze snowflake parked. Core streak flame works on all listed screens.
+- 2026-12-07 19:44 Row 41 is the next DIFFERENT row in the order from override 13 and needs no owner step to start.
+- 2026-12-07 19:44 Brand icons use original drawn marks, never copied logo files (safety and brand rule).
+- 2026-12-07 19:44 Rewrote the rejected prompt to cover one component only, because the validator rejects prompts that touch more than one screen or component.
+- 2026-12-07 19:44 Picked row 41 over row 40 item 3 because row 40 was parked and set BUILT in round 21 (override 6), and rows 37 to 41 come before the soak.
+- 2026-12-07 19:44 Brand logos are not in the repo, so the prompt parks any logo that needs an official asset file, which keeps brand assets out of the build.
+- 2026-12-07 19:44 Jev advisory only: its 66% run score agrees with continuing, and the rewrite is the smaller task it suggests.
