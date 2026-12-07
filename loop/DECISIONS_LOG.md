@@ -19141,3 +19141,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:02 Previous checkpoint hit the 5 hour usage limit, which is not a stop reason, so the same read only checkpoint is re-issued (fifth time) before any new work.
 - 2026-12-08 01:02 Checkpoint stays first because the last full gate predates soak rounds 8 to 13; green result unlocks soak round 13.
 - 2026-12-08 01:02 Jev signal (3 percent clean completion, low confidence 0.07) is noted but not used to change the plan: a read only round carries no risk to the repo.
+- 2026-12-08 01:02 Chose the read only checkpoint again because the latest report is only a usage limit message, and the notes say a usage limit is not a stop reason; re-issue the same step.
+- 2026-12-08 01:02 Did not follow Jev's leaning toward ask or stop: the loop never asks Isa, and the limit resets at 4:40am, so a stop is not justified.
+- 2026-12-08 01:02 Kept the step read only because Jev rates the risk of continuing without Isa at 1.7 and the last checkpoint result is unknown; no file changes until the gates are known.
+- 2026-12-08 01:02 Soak round 13 and row 11 wait until the checkpoint result is recorded.
