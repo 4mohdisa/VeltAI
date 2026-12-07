@@ -19547,3 +19547,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:47 Re-issued Row 11 step 1 after the 5 hour usage limit. Usage limit is not a stop reason (Isa's rule).
 - 2026-12-08 01:47 Jev advised stop (22%) and ask (23%). Not followed for the fourth time: the step is one new types file with tsc only, so the risk is low and the change is reversible.
 - 2026-12-08 01:47 Kept the prompt to one file and a type check so it fits in what remains of the session.
+- 2026-12-08 01:48 Round 107: re-issued Row 11 step 1 as a smaller prompt (one new file, tsc only, no Jest) because the 5 hour usage limit is not a stop reason and the last attempts gave no result.
+- 2026-12-08 01:48 Jev said run 59%, stop 19%, last task clean 2%. Kept run: Isa's rule is that usage limit is never a stop reason, and this step is one new types file with no risk to existing code.
+- 2026-12-08 01:48 Jev advisory only; no ask action used, per Isa's no questions rule.
