@@ -19002,3 +19002,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:28 Prompt kept to 5 numbered steps because the loop rejected the 8 step prompt. The brief's 8 step limit still applies in principle, but the loop enforces 5.
 - 2026-12-08 00:28 Row 39 marked BUILT on the data scope only. Item 2's morphing figure is dropped per Isa's 8 Dec decision, not left parked.
 - 2026-12-08 00:28 Branch rule (loop/phase4 only, no git commands) stated first in the prompt, as the loop note asked.
+- 2026-12-08 00:31 Row 39 accepted as BUILT (data only, per Isa's 8 Dec decision); bodyProgressInputs mapping stays as reported and is flagged for Isa to confirm.
+- 2026-12-08 00:31 Row 41 is next because it is the only DIFFERENT row left in the reopened set and Isa said the loop downloads the official brand files itself.
+- 2026-12-08 00:31 Apple Health mark only if Apple's terms allow in-app use; otherwise parked as an owner check, no substitute drawing.
+- 2026-12-08 00:31 Row 11 real HealthKit provider stays parked; it is not in the reopened set and needs a device check.
+- 2026-12-08 00:32 Kept the checkpoint as the pick over Jev's Row 41 pick (91%) because the loop note for this round says the round is a checkpoint and the previous prompt was rejected for covering more than one screen. Concrete reason: the last full gate predates row 39 item 1 and five soak rounds, so a full run is needed before more row work.
+- 2026-12-08 00:32 Rewrote the rejected prompt as one task: full tsc and full Jest, no file changes, report failures only.
+- 2026-12-08 00:32 Row 41 stays next after the checkpoint, unless the checkpoint is red.
+- 2026-12-08 00:32 Rewrote the rejected checkpoint prompt to restrict all work to loop/phase4, forbid switching, pushing, merging, committing and editing loop/NOTES_phase4.md, and protect the 3D project paths.
+- 2026-12-08 00:32 Kept the checkpoint round before row 41, as the notes require after a rejected prompt; the restart rule allows a fix only to one red file.
+- 2026-12-08 00:32 Recorded row 39 as BUILT per the latest report, because the 8 Dec decision removed its drawing item and the data item is done.
+- 2026-12-08 00:32 Left row 41 to the next round so the checkpoint result comes first.
