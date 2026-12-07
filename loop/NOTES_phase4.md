@@ -1,5 +1,5 @@
 # Lume Loop Notes: Phase 4 (reopened 7 Dec 2026 by Isa)
-NOT FINISHED. Rows 36, 40, 41, 37, 38, 39 are DIFFERENT. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL. The row 31 soak handover from an earlier session does not override this.
+NOT FINISHED. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL.
 
 ## FIRST NOW: rows 36 to 41 (Isa, 7 Dec 2026)
 Order: 36, 40, 41, 37, 38, 39. Rows 37 to 39 run on a stronger model when the prompt names the row number. After row 39 is BUILT, run 10 soak rounds on the changed screens, then stop.
@@ -14,13 +14,13 @@ Row 35 built: legal links open lume.fit in the in-app browser. Deploy web/ to lu
 Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 36 state
-Done: 20 clay PNGs in assets/onboarding/ (@2x, @3x). OptionCard has an optional image prop with a render test. goal.tsx, activity.tsx and training-days.tsx done.
-Round 15: cuisine.tsx step prompted (images only, no emoji on that screen; Settings keeps emoji).
-Parked: trimming transparent edges (no tool); no automated check keeps assets/onboarding/ under 1.5 MB.
+Done: 20 clay PNGs in assets/onboarding/ (@2x, @3x). OptionCard has an optional image prop with a render test. goal.tsx, activity.tsx, training-days.tsx done. cuisine.tsx done (round 15): tiles show clay images, no emoji on that screen; it draws its own grid, not OptionCard.
+Open: remove unused emoji field from src/components/onboarding/cuisines.ts (also drops the flag); asset size check under 1.5 MB (folder about 832 KB).
+Parked: trimming transparent edges (no tool).
 Owner decision: do clay images also replace emoji in Settings > Preferences (shared cuisines.ts)?
 
 ## Round log
-Round 1: row 42 built. Round 2 to 7: rows 34 and 35 built. Round 8 to 9: row 36 rewritten to one component per round. Rounds 10 to 14: row 36 steps 1 to 5. Round 15: row 36 cuisine step prompted.
+Round 1: row 42 built. Rounds 2 to 7: rows 34 and 35 built. Rounds 8 to 9: row 36 rewritten to one component per round. Rounds 10 to 15: row 36 steps 1 to 5 (cuisine last). Round 16: checkpoint (type check and full app Jest, no changes).
 
 ## Problems from earlier rows (not fixed, see NEXT)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.
@@ -43,7 +43,7 @@ Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sig
 followToday() then selectedFoodDate() repeats (quick-add, label-scan, SavedMealsList, RecipesList). Per 100 g maths in detailRescale.ts:14 and recipeIngredient.ts:24. Local SLOTS and round1 in label-scan.tsx:47,49. Read-again-on-day-change repeated in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in property files. Barcode first serving rounding (detail.tsx:271). Food tab pull to refresh blanks rows to skeletons. Test warnings non-failing. Prettier differences in touched files (not a gate).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Row 36 done one component per round (validator). Cuisine clay images on cuisine.tsx only; Settings emoji kept until Isa decides. Jev advisory only; round 15 chose run over Jev's ask because ask is closed by brief.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Row 36 done one component per round (validator). Cuisine clay images on cuisine.tsx only; Settings emoji kept until Isa decides. Jev advisory only.
 
 ## Gotchas
 Run nvm use 22 first. Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Keep LUME_TEST_LIVE_AI unset. Use go test -count=1. Make mutations with the Edit tool, back up first, confirm with cmp. loop/NOTES_phase4.md changes outside our edits: never edit it. Work only on loop/phase4. New strings in en only (override 1). Simulator flows only in row 23 and the soak rows.

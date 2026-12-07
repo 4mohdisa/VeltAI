@@ -18805,3 +18805,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:34 Settings > Preferences keeps the flag emoji, because cuisines.ts is shared with it and Isa has not decided. The cuisine screen shows the clay image only, so the emoji is removed on the screen the row names. Isa's decision goes to OWNER_CHECKS_phase4.md.
 - 2026-12-07 19:34 Row 36 time box: about 12 rounds from round 8, so it has about 5 rounds left. After the cuisine step, park the transparent edge trim and the 1.5 MB size check, then set row 36 BUILT if the core works.
 - 2026-12-07 19:34 No es or fr files and no new strings, per override 1.
+- 2026-12-07 19:36 Round 16 is a checkpoint because the loop note asks for one: type check and full app suite, no file changes. It runs first, before row 36 close-out work.
+- 2026-12-07 19:36 Row 36 stays DIFFERENT: the cuisine step is done, but the unused emoji field in cuisines.ts and the asset size check are still open.
+- 2026-12-07 19:36 Jev ask (51 percent run) and loop note agree on running; the checkpoint follows the loop note.
