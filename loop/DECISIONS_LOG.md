@@ -19132,3 +19132,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:01 Re-issued the checkpoint because the usage limit is not a stop reason (notes rule). Read only, so no file changes and no risk.
 - 2026-12-08 01:01 Jev ranks the run action at 65%. I kept the checkpoint over ask or stop because the last report was a limit message, not a code failure. Jev's 3% clean-finish figure is for the old task, and this task is read only.
 - 2026-12-08 01:01 Kept the soak order (account.tsx, then preferences.tsx) as the next step after the checkpoint result.
+- 2026-12-08 01:01 Usage limit is not a stop reason, so the read only checkpoint is re-issued unchanged (per Isa's rule in the notes).
+- 2026-12-08 01:01 Kept soak round 13 and the row 11 work queued behind the checkpoint result, since a red gate must be fixed first.
+- 2026-12-08 01:01 Did not act on the Jev ask signal; the brief forbids asking Isa and the checkpoint is a concrete next step.
+- 2026-12-08 01:02 Re-issued the checkpoint as read only with the branch check first, because the last prompt was rejected for not saying loop/phase4 only.
+- 2026-12-08 01:02 Kept the checkpoint as the single task this round: it is cheap, read only and gates the soak rounds that follow.
+- 2026-12-08 01:02 Did not ask Isa anything: the rejection and the usage limit are both handled by re-issuing the step.
