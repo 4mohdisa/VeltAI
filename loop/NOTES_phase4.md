@@ -3,8 +3,8 @@ NOT FINISHED. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL
 The old handover (rounds 1639 to 1653, row 31 soak, 41 rows) is superseded. Ignore it.
 
 ## FIRST NOW (override 13 order)
-1. Row 39 (BodyFigure heat map on gym/muscles.tsx, Goals 'Your progress' figure): PARTIAL. Stronger model, row number named in prompt.
-2. Row 40 items 1 and 3 (emoji and text glyphs, freeze snowflake): PARTIAL. Do after 39 or when a slot frees.
+1. Row 39 (BodyFigure heat map on gym/muscles.tsx, Goals 'Your progress' figure): PARTIAL. Item 1 in progress (round 33). Stronger model, row number named in prompt.
+2. Row 40 item 3 (freeze snowflake): PARTIAL. Do after 39 or when a slot frees. Item 1 (emoji and text glyphs) is done or parked per the row.
 3. Row 41 brand icons: DIFFERENT, parked, waiting on Isa's brand files (OWNER_CHECKS_phase4.md). Do not redraw logos.
 4. After row 39 is BUILT: 10 soak rounds on changed screens, then stop. Row 31 soak runs then.
 Every prompt: work only on loop/phase4, never switch, push, merge or commit. Never edit loop/NOTES_phase4.md. Max 5 numbered steps. One screen or component per prompt.
@@ -14,11 +14,10 @@ Every prompt: work only on loop/phase4, never switch, push, merge or commit. Nev
 Owner check pending: 20, 23, 26, 27, 32, 33, 41 (brand files).
 
 ## Round log
-Rounds 1 to 7: rows 42, 34, 35. Rounds 8 to 17: row 36 BUILT. Round 18 rejected. Rounds 19 to 26: row 40 (streak BUILT in round 26). Round 22: row 41 parked. Round 24 rejected (9 steps). Round 27: row 37 BUILT (silhouettes only). Rounds 28 and 29: row 38 prompt rejected, then rewritten to one screen. Round 30: row 38 BUILT. Round 31: row 39 PARTIAL (BodyFigure front and back, highlights, per region paths, 16 render tests).
-Round 32: checkpoint (full tsc and full app Jest, no edits).
+Rounds 1 to 7: rows 42, 34, 35. Rounds 8 to 17: row 36 BUILT. Round 18 rejected. Rounds 19 to 26: row 40 (streak BUILT in round 26). Round 22: row 41 parked. Round 24 rejected (9 steps). Round 27: row 37 BUILT (silhouettes only). Rounds 28 and 29: row 38 prompt rejected, then rewritten to one screen. Round 30: row 38 BUILT. Round 31: row 39 PARTIAL (BodyFigure front and back, highlights, per region paths, 16 render tests). Round 32: checkpoint green (tsc 0 errors, 646 suites, 5,501 tests). Round 33: row 39 item 1 prompt (muscles.tsx heat map).
 
 ## Row 37 gaps (carry into 39)
-Not built: sex presets (male, female, neutral), body fat and muscle 0 to 1, debug preview route. Row 39 adds back view, highlights and per region paths (done in round 31).
+Not built: sex presets (male, female, neutral), body fat and muscle 0 to 1, debug preview route. Back view, highlights and per region paths are done (round 31).
 
 ## Parked from row 40
 No-streak empty state on streak screen still uses SF Symbol flame.
@@ -27,7 +26,7 @@ No-streak empty state on streak screen still uses SF Symbol flame.
 Sex-matched figures on body type cards (needs sex presets, row 37 gap). VoiceOver may read the figure separately: decorative flag, check on device in row 23.
 
 ## Row 39 leftovers
-Accessibility label for the back view is the same as the front ('Average body figure'); a distinct label needs a new string. onboarding.bodyType.figureLabel needs es and fr text. Row 37 note still gives the old onboarding/ path.
+Back view accessibility label is the same as the front. Being fixed in round 33 (en only). onboarding.bodyType.figureLabel: en only per override 1, no es or fr. Row 37 note still gives the old onboarding/ path.
 
 ## Problems from earlier rows (not fixed)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.

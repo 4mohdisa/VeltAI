@@ -18875,3 +18875,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:00 Did not stop: rows 39, 40, 31 are PARTIAL and row 41 is DIFFERENT.
 - 2026-12-07 20:00 Jev's 'ask 8%' was ignored: the loop has no ask action and Isa is away.
 - 2026-12-07 20:00 Condensed the notes to stay under 600 words; no status was changed.
+- 2026-12-07 20:01 Chose row 39 item 1 first because the row 39 notes list it as the next step and it is the only PARTIAL core item.
+- 2026-12-07 20:01 Row 39 leftovers follow override 1: new strings in en only, so onboarding.bodyType.figureLabel gets no es or fr text.
+- 2026-12-07 20:01 Row 40 item 3 (freeze snowflake) waits until row 39 item 1 is done, per the NOTES order.
+- 2026-12-07 20:01 Checkpoint in round 32 was green (tsc 0 errors, 646 suites and 5,501 tests passing), so no full gate this round.

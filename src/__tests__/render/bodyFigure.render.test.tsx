@@ -110,3 +110,17 @@ test.each(VIEWS)('%s view: an empty highlights map matches the base look', (view
   expect(highlightIds(empty).size).toBe(0);
   expect(empty.toJSON()).toEqual(base.toJSON());
 });
+
+test('the back view says so in its label', () => {
+  const props = figure(renderScreen(<BodyFigure bodyType="average" size={64} view="back" />)).props;
+  expect(props.accessibilityLabel).toBe(`${LABELS.average} body figure, back view`);
+});
+
+test('a decorative figure has no label and is hidden from screen readers', () => {
+  const props = figure(renderScreen(<BodyFigure bodyType="average" size={64} decorative />)).props;
+  expect(props.accessible).toBe(false);
+  expect(props.accessibilityLabel).toBeUndefined();
+  expect(props.accessibilityRole).toBeUndefined();
+  expect(props.accessibilityElementsHidden).toBe(true);
+  expect(props.importantForAccessibility).toBe('no-hide-descendants');
+});

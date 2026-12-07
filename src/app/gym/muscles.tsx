@@ -2,10 +2,14 @@
 // tab's muscle-focus card. One sorted list of every muscle group with the
 // training volume behind it, plus the total.
 //
+// Above the list, a front and a back BodyFigure shade each group by its share
+// of the busiest group's volume (PHASE4_ROWS.md row 39) — the same scale as the
+// bars, which stay as the data. The figures are decorative for that reason.
+//
 // What the design has and this does not, for cause:
 //  - The 3D body stage and its front/back segmented control. That needs
 //    three.js and per-mesh data (DECISIONS.md, NEEDS ARCHITECTURE DECISION 7),
-//    so there is no front/back split here — all groups sit in one list.
+//    so both flat views show at once and all groups sit in one list.
 //  - Per-muscle exercise lists and set counts, and the tap-to-select popover
 //    that shows them. `muscle_volume_map` carries volume per group only; the
 //    exercises behind it are not in any response this app can call, so the
@@ -19,6 +23,7 @@ import { closeOrFallback } from '@/lib/nav';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { BodyFigure } from '@/components/body/BodyFigure';
 import { Card, CardHeaderRow, EmptyState, LoadFailedNotice, Skeleton } from '@/components/display';
 import { MUSCLE_GROUPS, MuscleVolumeRow, formatVolume, muscleLabel } from '@/components/gym/MuscleChart';
 import { Icon } from '@/components/primitives/Icon';
@@ -35,6 +40,8 @@ const BACK_SIZE = 38;
 const BACK_ICON_SIZE = 15;
 /** The design's pressed fade for the back circle, deeper than the shared 0.85. */
 const BACK_PRESSED_OPACITY = 0.6;
+/** Height of each heat map figure; no token covers it. */
+const FIGURE_HEIGHT = 160;
 
 export default function MuscleFocusScreen(): JSX.Element {
   const { t } = useTranslation();
@@ -75,6 +82,8 @@ export default function MuscleFocusScreen(): JSX.Element {
       );
     }
 
+    const heat = Object.fromEntries(groups.map((g) => [g, volumeOf(g) / max]));
+
     return (
       <View style={{ gap: space.md }}>
         <Card variant="elevated">
@@ -95,6 +104,19 @@ export default function MuscleFocusScreen(): JSX.Element {
         <Card variant="elevated">
           <View style={{ gap: space.sm }}>
             <CardHeaderRow title={t('gymMuscles.allGroups')} scope={t('gymLog.celebration.volume')} />
+            <View style={{ flexDirection: 'row', justifyContent: 'center', gap: space.xl, paddingVertical: space.sm }}>
+              {(['front', 'back'] as const).map((view) => (
+                <BodyFigure
+                  key={view}
+                  bodyType="average"
+                  size={FIGURE_HEIGHT}
+                  tint={color.light2}
+                  view={view}
+                  highlights={heat}
+                  decorative
+                />
+              ))}
+            </View>
             {ordered.map((muscle) => (
               <MuscleVolumeRow key={muscle} muscle={muscle} volume={volumeOf(muscle)} max={max} showValue />
             ))}

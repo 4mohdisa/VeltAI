@@ -1429,7 +1429,8 @@
       "overweightDesc": "Higher body fat, looking to lose weight",
       "muscular": "Muscular / Athletic",
       "muscularDesc": "Good muscle, focused on performance",
-      "figureLabel": "{{type}} body figure"
+      "figureLabel": "{{type}} body figure",
+      "figureLabelBack": "{{type}} body figure, back view"
     },
     "cuisine": {
       "title": "What do you usually eat?",

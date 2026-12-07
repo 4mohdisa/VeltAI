@@ -42,8 +42,9 @@ const ENGLISH_ONLY = new Set([
   ...flatten(en.feedback.rating, 'feedback.rating').keys(),
   ...flatten(en.feedback.features, 'feedback.features').keys(),
   ...flatten(en.feedback.mine, 'feedback.mine').keys(),
-  // The BodyFigure image label (src/components/body/BodyFigure.tsx).
+  // The BodyFigure image labels (src/components/body/BodyFigure.tsx).
   'onboarding.bodyType.figureLabel',
+  'onboarding.bodyType.figureLabelBack',
   // English only for now: es and fr text waits for Isa.
   'aiQuery.consentNeeded',
   'gymSession.removeSet',

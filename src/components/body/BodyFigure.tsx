@@ -18,6 +18,13 @@ export type BodyFigureProps = {
   view?: BodyView;
   /** Muscle group (a MUSCLE_GROUPS name) → 0..1. Groups left out stay in the base tint. */
   highlights?: Readonly<Record<string, number>>;
+  /** Hide the figure from screen readers when text beside it already says what it shows. */
+  decorative?: boolean;
+};
+
+const VIEW_LABEL_KEY: Record<BodyView, string> = {
+  front: 'onboarding.bodyType.figureLabel',
+  back: 'onboarding.bodyType.figureLabelBack',
 };
 
 const LABEL_KEY: Record<BodyType, string> = {
@@ -62,7 +69,14 @@ function RegionShape({ region, fill, opacity, testID }: { region: BodyRegion; fi
   );
 }
 
-export function BodyFigure({ bodyType, size, tint = color.label, view = 'front', highlights }: BodyFigureProps) {
+export function BodyFigure({
+  bodyType,
+  size,
+  tint = color.label,
+  view = 'front',
+  highlights,
+  decorative = false,
+}: BodyFigureProps) {
   const { t } = useTranslation();
   const regions = bodyRegions(bodyType, view);
   return (
@@ -71,9 +85,11 @@ export function BodyFigure({ bodyType, size, tint = color.label, view = 'front',
       width={size / 2}
       height={size}
       viewBox="0 0 100 200"
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={t('onboarding.bodyType.figureLabel', { type: t(LABEL_KEY[bodyType]) })}
+      accessible={!decorative}
+      accessibilityRole={decorative ? undefined : 'image'}
+      accessibilityLabel={decorative ? undefined : t(VIEW_LABEL_KEY[view], { type: t(LABEL_KEY[bodyType]) })}
+      accessibilityElementsHidden={decorative}
+      importantForAccessibility={decorative ? 'no-hide-descendants' : 'yes'}
     >
       {regions.map((region) => (
         <RegionShape key={region.id} region={region} fill={tint} testID={`body-figure-${region.id}`} />
