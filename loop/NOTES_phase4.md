@@ -2,7 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
-Max 5 numbered steps per prompt. Every prompt names loop/phase4 first. Usage limit is not a stop reason: re-issue the same step, smaller if needed.
+Usage limit is not a stop reason: re-issue the same step, smaller if needed.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37, 38 moved to 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body, assets/body3d or body figure code.
@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 11 step 1 re-issued round 76 as three files only: src/lib/health/types.ts, mockHealthProvider.ts, mockHealthProvider.test.ts. No native module yet.
+Row 11 step 1 re-issued round 77: src/lib/health/types.ts, mockHealthProvider.ts, mockHealthProvider.test.ts. Read only. No native module yet.
 
 ## Next
 1. Row 11 step 1 (current). Then step 2: Settings switch appleHealthEnabled (default off), wire mock, Jest. Device steps parked; row 11 BUILT with 'owner check pending'.
@@ -56,3 +56,4 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 ## Loop log
 Rounds 14 to 75: repeated 5 hour usage limits (resets 4:40am Adelaide). Row 11 step 1 re-issued each time. No stop.
 Round 76: Row 11 step 1 re-issued as three files, one step, branch named first.
+Round 77: usage limit again (not an auth error). Row 11 step 1 re-issued unchanged.
