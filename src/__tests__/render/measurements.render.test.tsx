@@ -280,3 +280,98 @@ describe.each([
     expect(field(m.heightInchesA11y).props.error).toBeUndefined();
   });
 });
+
+// Soak round 3: parseFloat stopped at the first letter, so "70abc" was saved as
+// 70 kg and "180cm" as 180 cm, while the age box refused "30abc".
+describe('trailing text after a weight or cm height is refused, as the age box refuses it', () => {
+  const fill = (tree: ReturnType<typeof renderScreen>, label: string, text: string) =>
+    act(() => (findAll(tree, (p) => p.accessibilityLabel === label || p.label === label)[0].props.onChangeText as (t: string) => void)(text));
+  const errorOf = (tree: ReturnType<typeof renderScreen>, label: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0].props.error;
+  const complete = (tree: ReturnType<typeof renderScreen>) => {
+    fill(tree, 'Age', '30');
+    TestPress(findAll(tree, (p) => p.accessibilityLabel === 'Male')[0]);
+    fill(tree, 'Current weight in kilograms', '70');
+    fill(tree, 'Height in centimetres', '180');
+  };
+
+  test.each(['70abc', '70 kg', '7 0', '70.5.5', '1e2'])('weight "%s" shows the range message, saves no weight and blocks Continue', (typed) => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    complete(tree);
+    fill(tree, 'Current weight in kilograms', typed);
+
+    expect(errorOf(tree, 'Current weight in kilograms')).toBe('Enter a weight between 30 and 300 kg');
+    expect(useOnboardingStore.getState().weight_kg ?? null).toBeNull();
+    jest.mocked(router.push).mockClear();
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  test.each(['180cm', '180 cm', '1 80', '18o'])('cm height "%s" shows the range message, saves no height and blocks Continue', (typed) => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    complete(tree);
+    fill(tree, 'Height in centimetres', typed);
+
+    expect(errorOf(tree, 'Height in centimetres')).toBe('Enter a height between 100 and 250 cm');
+    expect(useOnboardingStore.getState().height_cm ?? null).toBeNull();
+    jest.mocked(router.push).mockClear();
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['70.5', 70.5],
+    ['70,5', 70.5],
+    ['70.', 70],
+    [' 70 ', 70],
+  ])('weight "%s" is still read as %s kg', (typed, kg) => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    fill(tree, 'Current weight in kilograms', typed);
+    expect(errorOf(tree, 'Current weight in kilograms')).toBeUndefined();
+    expect(useOnboardingStore.getState().weight_kg).toBe(kg);
+  });
+});
+
+// Soak round 3: a height stored in cm with the ft/in unit but no saved ft/in text
+// reopened as two empty boxes, and the first render then cleared the stored height.
+describe('a stored height reopened in ft/in', () => {
+  const box = (tree: ReturnType<typeof renderScreen>, label: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
+
+  test('fills the feet and inches boxes from the stored height and keeps the stored value', () => {
+    useOnboardingStore.getState().setMeasurements({ height_cm: 182, height_unit: 'ftin' });
+    const tree = renderScreen(<MeasurementsScreen />);
+
+    expect(box(tree, 'Height, feet').props.value).toBe('6');
+    expect(box(tree, 'Height, inches').props.value).toBe('0');
+    expect(box(tree, 'Height, feet').props.error).toBeUndefined();
+    // 6 ft 0 in is 183 cm; the stored 182 is not rewritten by opening the screen.
+    expect(useOnboardingStore.getState().height_cm).toBe(182);
+  });
+
+  test('keeps the stored value on a second reopen too', () => {
+    useOnboardingStore.getState().setMeasurements({ height_cm: 182, height_unit: 'ftin' });
+    renderScreen(<MeasurementsScreen />);
+    const second = renderScreen(<MeasurementsScreen />);
+
+    expect(box(second, 'Height, feet').props.value).toBe('6');
+    expect(useOnboardingStore.getState().height_cm).toBe(182);
+  });
+
+  test('an edit to a box writes the height the boxes now say', () => {
+    useOnboardingStore.getState().setMeasurements({ height_cm: 182, height_unit: 'ftin' });
+    const tree = renderScreen(<MeasurementsScreen />);
+    act(() => (box(tree, 'Height, inches').props.onChangeText as (t: string) => void)('1'));
+
+    expect(useOnboardingStore.getState().height_cm).toBe(185); // 73 in
+  });
+
+  test('switching a typed cm height to ft/in does not rewrite it either', () => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    act(() => (box(tree, 'Height in centimetres').props.onChangeText as (t: string) => void)('182'));
+    TestPress(findAll(tree, (p) => p.accessibilityLabel === 'ft / in')[0]);
+
+    expect(box(tree, 'Height, feet').props.value).toBe('6');
+    expect(useOnboardingStore.getState().height_cm).toBe(182);
+  });
+});

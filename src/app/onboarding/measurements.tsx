@@ -48,11 +48,19 @@ const wholeInRange = (text: string, min: number, max: number): boolean => {
 const kgToText = (kg: number | null | undefined, unit: WeightUnit): string =>
   kg == null ? '' : String(unit === 'lb' ? round1(kg / LB_TO_KG) : kg);
 
-// A typed weight or height in cm as a positive number, or null. A comma-decimal
-// keyboard types 2,5; parseFloat alone stops at the comma and reads 2.
+// A typed weight or height in cm as a positive number, or null: ASCII digits with
+// at most one decimal point or comma (a comma-decimal keyboard types 2,5) and
+// nothing else. parseFloat stopped at the first letter and read "70abc" as 70.
 const parseDecimal = (text: string): number | null => {
-  const n = parseFloat(text.replace(',', '.'));
+  const n = /^\d+[.,]?\d*$/.test(text.trim()) ? Number(text.trim().replace(',', '.')) : NaN;
   return Number.isFinite(n) && n > 0 ? n : null;
+};
+
+// A cm height as whole feet and inches. Whole inches first: rounding what is left
+// after the feet made 182 cm read 5 ft 12 in.
+const cmToFtIn = (cm: number): { feet: string; inches: string } => {
+  const totalIn = Math.round(cm / INCH_TO_CM);
+  return { feet: String(Math.floor(totalIn / 12)), inches: String(totalIn % 12) };
 };
 
 export default function MeasurementsScreen() {
@@ -76,10 +84,21 @@ export default function MeasurementsScreen() {
     const h = useOnboardingStore.getState().height_cm;
     return h != null ? String(h) : '';
   });
+  // The cm height the ft/in boxes were filled from: the stored one on open, or the
+  // one typed before a switch to ft/in. While the boxes still say it, it is the
+  // height, so showing 182 cm as 6 ft 0 in never rewrites it to 183.
+  const [ftInSourceCm, setFtInSourceCm] = useState(() => useOnboardingStore.getState().height_cm ?? null);
   // The raw ft/in the user typed, restored verbatim. Recomputing them from cm
-  // on remount changed the digits under the user (audit 2026-08-08).
-  const [feetText, setFeetText] = useState(() => useOnboardingStore.getState().height_ft_text ?? '');
-  const [inchesText, setInchesText] = useState(() => useOnboardingStore.getState().height_in_text ?? '');
+  // on remount changed the digits under the user (audit 2026-08-08). A height
+  // stored with no ft/in text fills the boxes from its cm rather than opening blank.
+  const [storedFtIn] = useState(() => {
+    const { height_unit, height_cm, height_ft_text, height_in_text } = useOnboardingStore.getState();
+    return height_unit === 'ftin' && height_cm != null && height_ft_text == null && height_in_text == null
+      ? cmToFtIn(height_cm)
+      : { feet: height_ft_text ?? '', inches: height_in_text ?? '' };
+  });
+  const [feetText, setFeetText] = useState(storedFtIn.feet);
+  const [inchesText, setInchesText] = useState(storedFtIn.inches);
   const [weightUnit, setWeightUnit] = useState<WeightUnit>(
     () => useOnboardingStore.getState().weight_unit ?? 'kg',
   );
@@ -99,6 +118,10 @@ export default function MeasurementsScreen() {
     }
     // A blank box is 0 (5 ft flat); feet or inches that are no whole number, or too
     // large to hold exactly, are no height rather than a number the user never typed.
+    if (ftInSourceCm != null) {
+      const shown = cmToFtIn(ftInSourceCm);
+      if (shown.feet === feetText && shown.inches === inchesText) return ftInSourceCm;
+    }
     const ft = feetText.trim() === '' ? 0 : wholeNumber(feetText);
     const inch = inchesText.trim() === '' ? 0 : wholeNumber(inchesText);
     if (ft == null || inch == null) return null;
@@ -145,11 +168,11 @@ export default function MeasurementsScreen() {
     if (next === 'ftin') {
       const cm = parseDecimal(heightCmText);
       if (cm != null) {
-        // Whole inches first: rounding what is left after the feet made 182 cm read 5 ft 12 in.
-        const totalIn = Math.round(cm / INCH_TO_CM);
-        setFeetText(String(Math.floor(totalIn / 12)));
-        setInchesText(String(totalIn % 12));
+        const shown = cmToFtIn(cm);
+        setFeetText(shown.feet);
+        setInchesText(shown.inches);
       }
+      setFtInSourceCm(cm == null ? null : Math.round(cm));
     } else {
       const cm = heightToCm();
       if (cm != null) setHeightCmText(String(cm));
