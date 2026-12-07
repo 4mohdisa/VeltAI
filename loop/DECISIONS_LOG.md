@@ -19050,3 +19050,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:44 Stated the soak screen must have no prior round, to stop the repeated no-op prompts on streak and goals screens.
 - 2026-12-08 00:44 Left the test label mismatch (streak test says 'Soak round 11', round 9 was recorded) unchanged; the notes now record round 9 as done, and numbering is not a gate.
 - 2026-12-08 00:44 Row 41 status conflict (PHASE4_ROWS.md says DIFFERENT, notes say PARTIAL) is treated as not finished; it stays open and blocks stop.
+- 2026-12-08 00:45 Chose My Meals for soak round 11: it is the next small screen with no soak round and no test label, and the other two candidates are blocked on Isa or need a product decision.
+- 2026-12-08 00:45 Prompt limited to 5 numbered steps and one screen, per the notes rule.
+- 2026-12-08 00:45 Summary sending users to a plan that only shows 'No plan yet' in release builds is logged as a product item, not fixed in a soak round, because it changes flow.
