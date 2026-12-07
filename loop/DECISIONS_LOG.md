@@ -19088,3 +19088,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:56 Jev ranked run at 51%, but its risk score is high. Kept run because this round is read-only apart from the checkpoint file, so the risk to the codebase is low.
 - 2026-12-08 00:56 Checkpoint step 5 allows one small fix only, to avoid spending the rest of the 5-hour window on a red gate.
 - 2026-12-08 00:56 Row 41 WHOOP stays an owner check (needs Isa's terms acceptance); no WHOOP files are downloaded.
+- 2026-12-08 00:56 Re-issued checkpoint round 14: the last report was a 5-hour usage limit, not a result, so nothing is recorded yet. Limit resets 4:40am Adelaide; the loop retries on its own.
+- 2026-12-08 00:56 Kept checkpoint first: it is the only gate proof for soak rounds 8 to 13 and must be recorded before more soak work.
+- 2026-12-08 00:56 Did not stop: rows 11, 31 and 41 are still DIFFERENT or PARTIAL, and a usage limit is not a stop reason.
+- 2026-12-08 00:56 Did not treat the Jev 'ask' signal as a reason to ask: the brief forbids questions.
