@@ -1,0 +1,36 @@
+{
+  "source": "Higgsfield gpt_image_2_6, high quality 2k, generated 8 Dec 2026 for Isa as the design target for the 3D body (BODY3D_PLAN.md). Reference only: do not ship these images in the app.",
+  "note": "Download each url to assets/body3d/reference/<name>.png. Keep them out of the app bundle.",
+  "files": [
+    {
+      "name": "male_turnaround",
+      "shows": "Man, average build: front, three quarter, side, back",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135743_0a640d65-3eac-439f-a900-8a8c984c9685.png"
+    },
+    {
+      "name": "female_turnaround",
+      "shows": "Woman, average build: front, three quarter, side, back",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135746_5618f39d-2699-4696-a6d4-9d15b8aaf636.png"
+    },
+    {
+      "name": "male_shapes",
+      "shows": "Men, same height: skinny, skinny fat, average, overweight, muscular",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135745_4d278217-c75d-4eba-a069-13eee4727744.png"
+    },
+    {
+      "name": "female_shapes",
+      "shows": "Women, same height: skinny, skinny fat, average, overweight, muscular",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135746_bc5781a6-8fe9-4243-a083-6da8ffb39a7a.png"
+    },
+    {
+      "name": "male_faces",
+      "shows": "Man face fullness: slim, average, full, puffy",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135911_d9fa6477-280e-4c75-8f93-ca2685094fac.png"
+    },
+    {
+      "name": "female_faces",
+      "shows": "Woman face fullness: slim, average, full, puffy",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135916_2bd2d747-3147-4a00-af3e-b179d8a6e68c.png"
+    }
+  ]
+}

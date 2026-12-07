@@ -18993,3 +18993,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:25 Chose step 4 over row 11 because row 11's real provider needs a native module and a device, and the step 3 report left those as owner steps. Step 4 is unblocked UI work with mock tests, so it moves the row forward now.
 - 2026-12-08 00:25 Row 11 real provider and Settings switch stay parked and are logged as owner device steps, not built in this round, to avoid a second partly done report on the same task.
 - 2026-12-08 00:25 Step 4 is the one remaining item for row 39 item 2, so row 39 can be set BUILT after it passes.
+- 2026-12-08 00:28 Chose run over Jev's ask (92%): Isa already answered the morphing figure question on 8 Dec (row 39 is data only, no drawing), and the brief forbids asking, so the answer is in the notes and needs no question.
+- 2026-12-08 00:28 Row 39 follow-up is the one allowed round for the flagged report; closing is data only, not the drawing.
+- 2026-12-08 00:28 Morphing BodyFigure on Goals stays out of scope (moved to body3d project), so it is not a blocker.
+- 2026-12-08 00:28 Row 41 is next after row 39, then the soak rounds, per Isa's order.
+- 2026-12-08 00:28 Prompt names row 39 explicitly, so the stronger model runs it.
+- 2026-12-08 00:28 Kept action run, not ask: the brief forbids ask, and Isa already answered the figure question on 8 Dec (row 39 is data only, do not ask again). Jev's 88% ask is rejected for this reason.
+- 2026-12-08 00:28 Prompt kept to 5 numbered steps because the loop rejected the 8 step prompt. The brief's 8 step limit still applies in principle, but the loop enforces 5.
+- 2026-12-08 00:28 Row 39 marked BUILT on the data scope only. Item 2's morphing figure is dropped per Isa's 8 Dec decision, not left parked.
+- 2026-12-08 00:28 Branch rule (loop/phase4 only, no git commands) stated first in the prompt, as the loop note asked.

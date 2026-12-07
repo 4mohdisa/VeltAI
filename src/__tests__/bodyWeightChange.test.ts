@@ -56,3 +56,15 @@ test('same day rule: a Health sample is the first point on a day with no logged 
   const points = bodyWeightPoints([logged(0, 82)], 'kg', [sample(7, 83.5, 6), sample(7, 84.5, 20)]);
   expect(bodyWeightChange(points)).toBe(-2.5);
 });
+
+test('day boundary: weigh-ins either side of midnight are two days, so there is a change', () => {
+  // 11:30 pm yesterday and 12:30 am today on the device: one UTC day in Adelaide's summer.
+  const lateYesterday = logged(1, 82.6, 'kg', 23);
+  const earlyToday = logged(0, 82, 'kg', 0);
+  expect(bodyWeightChange(bodyWeightPoints([earlyToday, lateYesterday], 'kg'))).toBe(-0.6);
+});
+
+test('day boundary: a Health sample just before midnight does not join the next day\'s logged weight', () => {
+  const points = bodyWeightPoints([logged(0, 82, 'kg', 0)], 'kg', [sample(1, 83, 23)]);
+  expect(bodyWeightChange(points)).toBe(-1);
+});
