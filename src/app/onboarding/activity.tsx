@@ -43,7 +43,8 @@ export default function ActivityScreen() {
   };
 
   return (
-    <OnbScaffold step={2} title={t('onboarding.activityTitle')}>
+    // Scrolls: with the clay images the four cards are taller than a short screen.
+    <OnbScaffold step={2} scroll title={t('onboarding.activityTitle')}>
       <View style={{ gap: space.md }}>
         {LEVELS.map((l, i) => (
           <OptionCard

@@ -18911,3 +18911,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:19 Row 41 moved from DIFFERENT to BUILT with 'owner check pending': only Isa can supply the brand files, so the brief's rule applies. The loop is still running because row 31 is PARTIAL.
 - 2026-12-07 20:19 Soak round 5 is the goal screen, the next changed screen on the row 31 list, after the goals screen and the measurements screen (soak rounds 1 to 4).
 - 2026-12-07 20:19 Override 13 order and the one follow-up rule are kept: the soak runs one screen per round until round 10, then the loop stops.
+- 2026-12-07 20:21 Row 31 is PARTIAL, so the loop may not stop. Soak round 6 continues on the screen the last report flagged (activity.tsx), one screen per round as the notes say.
+- 2026-12-07 20:21 Row 39 is set to BUILT, not PARTIAL. Its core heat map works and the time box was exceeded (override 2). Item 2 (Your progress figure) is parked until Isa picks a weigh-in source.
+- 2026-12-07 20:21 Row 41 conflict: the handover says DIFFERENT, the notes say BUILT with owner check pending (brand files). Kept as the notes say for now. Reconcile in a later round by checking PHASE4_ROWS.md. Never copy brand logos.
+- 2026-12-07 20:21 Scroll fix reuses the existing scaffold option from goal.tsx (no new component) for the same clipping risk on activity.tsx.
+- 2026-12-07 20:21 Gates limited to tsc, eslint on changed files and changed tests per round (override 6 and checkpoint rules). Full suite on the next checkpoint.

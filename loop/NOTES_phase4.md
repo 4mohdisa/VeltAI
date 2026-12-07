@@ -2,16 +2,17 @@
 NOT FINISHED until the row 31 soak exit rule is met. Never stop while any row is DIFFERENT or PARTIAL.
 
 ## FIRST NOW
-1. Row 31 soak: 10 rounds on changed screens (rows 34 to 42), one screen per round. Done: 4 (Goals; onboarding measurements x3). Round 5 running: onboarding goal screen. Stop after round 10.
+1. Row 31 soak: 10 rounds on changed screens (rows 34 to 42), one screen per round. Done: 5 (Goals; onboarding measurements x3; onboarding goal scroll). Round 6 running: src/app/onboarding/activity.tsx (likely same clipping as goal.tsx). Then round 7: training-days.tsx. Stop after round 10.
 2. Every prompt: loop/phase4 only. Never switch, push, merge or commit. Never edit loop/NOTES_phase4.md. One screen per prompt, max 5 numbered steps.
+3. Reconcile row 41: handover says DIFFERENT, notes say BUILT with owner check pending. Check PHASE4_ROWS.md and fix the status to match the brief rule.
 
 ## Status
-51 rows. BUILT 51 (41 moved to BUILT 'owner check pending', brand files only Isa can supply). PARTIAL: 31 (soak only). DIFFERENT: none.
+51 rows. BUILT 50, PARTIAL 1 (31, soak only), DIFFERENT 1 (41 status to reconcile, brand files only Isa can supply).
 Owner check pending: 20, 23, 26, 27, 32, 33, 39 (weigh-in source), 40 (snowflake device check), 41 (brand files).
 
 ## Round log
 Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40. Round 27: row 37 BUILT. Rounds 28-30: row 38 BUILT. Rounds 31-36: row 39 closed on time box. Round 32: checkpoint green (tsc 0, 646 suites, 5,501 tests).
-Soak 1: Goals. Soak 2: onboarding measurements (cm to ft/in rounding, Retry touch area 44 pt). Soak 3: strict weight and cm parsing; stored cm height reopens in ft/in without clearing. Soak 4: measurements both-blank shows 'Enter your height' once under both boxes.
+Soak 1: Goals. Soak 2: onboarding measurements (cm to ft/in rounding, Retry touch area 44 pt). Soak 3: strict weight and cm parsing; stored cm height reopens in ft/in without clearing. Soak 4: both-blank measurements shows 'Enter your height' once. Soak 5: goal screen now scrolls (four clay cards clipped on 4.7 inch, about 656 pt needed vs 647 pt).
 
 ## Row 37 gaps (carry)
 Not built: sex presets (male, female, neutral), body fat and muscle 0 to 1, debug preview route.
@@ -25,7 +26,8 @@ Figure label strings (onboarding.bodyType.figureLabel, figureLabelBack) en only 
 Row 39 item 2 'Your progress' figure: needs weigh-in source (owner decision).
 Row 40 items (1) emoji and text glyph icons and (3) freeze snowflake: parked, device check in row 23.
 Soak 3 leftovers: 4 act() warnings in other test files (not ours).
-Both-blank measurements: feet box has no black border (shared field draws border only with its own message). Owner decision.
+Both-blank measurements: feet box has no black border. Owner decision.
+Device checks for scroll on goal, activity and training-days: row 23.
 
 ## Problems from earlier rows (not fixed)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.
@@ -54,10 +56,10 @@ Image trimming parked (no tool).
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens. Row 33: seeded recapture, tap tool approval, legal review text, support address on 6.7 screen. Row 41: brand files.
 
 ## Parked (polish, post launch)
-followToday() then selectedFoodDate() repeats. Per 100 g maths in detailRescale.ts:14 and recipeIngredient.ts:24. Local SLOTS and round1 in label-scan.tsx:47,49. Read-again-on-day-change repeated in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in property files. Barcode first serving rounding (detail.tsx:271). Food tab pull to refresh blanks rows to skeletons. Test warnings non-failing. Prettier differences in touched files. On device checks for rows 36-40 wait for row 23.
+followToday() then selectedFoodDate() repeats. Per 100 g maths in detailRescale.ts:14 and recipeIngredient.ts:24. Local SLOTS and round1 in label-scan.tsx:47,49. Read-again-on-day-change repeated in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in property files. Barcode first serving rounding (detail.tsx:271). Food tab pull to refresh blanks rows to skeletons. Test warnings non-failing. Prettier differences in touched files (Prettier is not a gate). On device checks for rows 36-40 wait for row 23.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Cuisine clay images on cuisine.tsx only. Row 37 stays BUILT (core works, gaps listed). Row 41 BUILT with owner check pending (brief rule, brand files). Override 6: one follow-up per flagged task. Override 2: time box exceeded for 39 and 40, leftovers parked. Jev advisory only. Asking Isa is never used. New strings in en only (override 1). Measurements Continue stays enabled and explains what's missing inline (2026-08-08 decision; owner check open).
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Cuisine clay images on cuisine.tsx only. Row 37 stays BUILT (core works, gaps listed). Row 39 BUILT on time box (item 2 parked). Row 41 BUILT with owner check pending per brief rule until reconciled. Override 6: one follow-up per flagged task. Override 2: time box exceeded for 39 and 40, leftovers parked. Jev advisory only. Asking Isa is never used. New strings in en only (override 1). Measurements Continue stays enabled and explains what's missing inline (2026-08-08 decision; owner check open). Gates per round: tsc, eslint and changed tests only; full suite at checkpoints.
 
 ## Gotchas
-Run nvm use 22 first. Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Keep LUME_TEST_LIVE_AI unset. Use go test -count=1. Mutations with the Edit tool, back up first, confirm with cmp. Jest mocks every image to its own name (jest-expo turns images into 1). Simulator flows only in row 23 and the soak rows.
+Run nvm use 22 first. Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Keep LUME_TEST_LIVE_AI unset. Use go test -count=1. Mutations with the Edit tool, back up first, confirm with cmp. Jest mocks every image to its own name (jest-expo turns images into 1). Simulator flows only in row 23 and the soak rows. Component render tests are *.render.test.tsx. react-native-svg host nodes repeat testIDs with numeric colours.

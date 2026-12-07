@@ -8,6 +8,7 @@ import fr from '@/lib/i18n/locales/fr.json';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { router } from 'expo-router';
+import { ScrollView } from 'react-native';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
@@ -83,4 +84,17 @@ test('each activity card shows its own clay image (row 36)', () => {
     [activityModerate, ['activity_moderate']],
     [activityVeryActive, ['activity_very_active']],
   ]);
+});
+
+// Soak round 6: like the goal step, the four image cards and the header need
+// about 656 pt, more than a 4.7 inch phone has, and more again when a long
+// label wraps or at larger text sizes. The cards scroll, so the last activity
+// level can always be reached.
+test('the activity cards sit in a scroll view, so the last one is reachable on a short screen', () => {
+  const tree = renderScreen(<ActivityScreen />);
+  const scrollers = tree.root.findAllByType(ScrollView);
+  expect(scrollers).toHaveLength(1);
+  for (const label of [en.onboarding.activitySedentary, en.onboarding.activityVeryActive]) {
+    expect(scrollers[0].findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
+  }
 });
