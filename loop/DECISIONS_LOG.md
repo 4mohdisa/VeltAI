@@ -19112,3 +19112,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:59 Chose the checkpoint re-run first because the last checkpoint predates soak rounds 8 to 13 and the previous attempt was cut off by a usage limit; a usage limit is not a stop reason, so the same step is re-issued.
 - 2026-12-08 00:59 Kept the step small (verification only) because the Jev advisory confidence is low and its last-task-clean estimate is 2%.
 - 2026-12-08 00:59 Ignored the usage limit report as a stop reason per the brief and the notes.
+- 2026-12-08 00:59 The usage limit report is not a stop reason (notes rule), so the same checkpoint step is re-issued rather than skipped.
+- 2026-12-08 00:59 Chose the checkpoint first because the last full gate run predates soak rounds 8 to 13; a green result is needed before more soak or row 11 work.
+- 2026-12-08 00:59 Jev advises asking or stopping at low confidence; asking is not allowed by the brief and a checkpoint run is the smallest safe task, so it continues.
+- 2026-12-08 00:59 No simulator or Maestro this round (override 7: only row 23 and soak rows run them, and this round is a gate run).

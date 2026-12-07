@@ -20,10 +20,10 @@ Row 31 soak: rounds 1 to 13 done (round 13 on account.tsx still to confirm).
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint round 14 re-run (re-issued after 5-hour usage limit). Five gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md.
+Checkpoint round 14 re-run (re-issued after 5-hour usage limit). Five gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md. Then soak round 13 on src/app/profile/account.tsx.
 
 ## Next
-1. Record checkpoint result. If green, soak round 13 on src/app/profile/account.tsx, then soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
+1. Record checkpoint result. If green, soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
 2. Row 11: build mock-backed HealthKit interface and Settings switch (appleHealthEnabled) with tests; park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' once row 11 is done or Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet. Then check the exit rule.
