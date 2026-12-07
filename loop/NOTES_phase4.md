@@ -17,12 +17,12 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 11 step 1, re-issued round 80 with the branch rule added: src/lib/health/types.ts only (read only, no native module, no mock yet).
+Round 81 (loop checkpoint): read only. tsc and full Jest run, no file changes. Row 11 step 1 (src/lib/health/types.ts, read only) is on hold until the checkpoint is recorded.
 
 ## Next
-1. Row 11 step 1 (current). Then step 2: src/lib/health/mockHealthProvider.ts and its Jest test; then Settings switch appleHealthEnabled (default off), wire mock. Device steps parked; row 11 BUILT with 'owner check pending'.
-2. Park row 41 WHOOP as owner check; row 41 BUILT with 'owner check pending'.
-3. Read only checkpoint in parts, one step per round: tsc, Jest shard 3/3, 2/3, 1/3. Record results here.
+1. Record checkpoint results here (tsc, Jest full or shards 1/3, 2/3, 3/3).
+2. Row 11 step 1: src/lib/health/types.ts only (read only, no native module, no mock yet). Then step 2: src/lib/health/mockHealthProvider.ts and its Jest test; then Settings switch appleHealthEnabled (default off), wire mock. Device steps parked; row 11 BUILT with 'owner check pending'.
+3. Park row 41 WHOOP as owner check; row 41 BUILT with 'owner check pending'.
 4. Row 31 soak rounds on screens with no round yet. Soak round 15 (preferences.tsx notice and Try again tests) after checkpoint.
 5. Row 39 item 2: only after Isa picks a weigh-in source.
 6. Go race, parity and secrets gates at next full checkpoint.
@@ -52,7 +52,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending. Round 81 checkpoint results pending.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
@@ -60,3 +60,4 @@ Round 76: Row 11 step 1 re-issued as three files.
 Round 78: step cut to types.ts only.
 Round 79: usage limit again. Re-issued the same single file step.
 Round 80: prompt rejected by the loop because it lacked the loop/phase4 branch rule. Rewritten with the rule and the same single file step.
+Round 81: loop checkpoint requested (tsc and full Jest, read only).

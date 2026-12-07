@@ -19454,3 +19454,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:37 Added the loop/phase4 branch rule to the prompt, since the loop rejected the last prompt for omitting it.
 - 2026-12-08 01:37 Kept Jev signals out of the prompt (advisory only).
 - 2026-12-08 01:37 Chose the smallest safe step after repeated usage limits; the step was not split further because the file is one interface.
+- 2026-12-08 01:37 Followed the loop note: this round is a read only checkpoint with tsc and the full Jest suite, no file changes.
+- 2026-12-08 01:37 Ran Jest sharded if one run times out, because the notes record usage limits and long runs.
+- 2026-12-08 01:37 Kept Row 11 step 1 paused for this round so the checkpoint result is clean before any new edit.
+- 2026-12-08 01:37 Did not treat the 5 hour usage limit as a stop reason; the loop keeps going.
