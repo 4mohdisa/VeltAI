@@ -19313,3 +19313,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:21 Re-issued the same read only shard 3 of 3 step after another 5 hour usage limit, as the notes say usage limit is not a stop reason.
 - 2026-12-08 01:21 Kept the step read only because Jev risk is 1.6 and the last task completed cleanly only 2% of the time; no file edits until the checkpoint is recorded.
 - 2026-12-08 01:21 Did not stop: Row 11, Row 41 WHOOP and the row 31 exit rule are still open, and no owner decision is needed to continue.
+- 2026-12-08 01:22 Chose the type check alone because the last five checkpoint attempts hit the usage limit; a smaller read only step gives a result sooner.
+- 2026-12-08 01:22 Jev risk 1.5 and last task clean 2% noted. Jev is advisory; continuing read only does not change files, so the risk is low.
+- 2026-12-08 01:22 No stop: the row 31 exit rule and rows 11 and 41 are still open, and usage limits are not a stop reason.
+- 2026-12-08 01:22 No ask: all open items are either owner checks or work the loop can do after the checkpoint.
