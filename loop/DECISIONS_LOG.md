@@ -19611,3 +19611,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:55 Kept Row 11 step 1 queued behind the checkpoint, as the notes order says.
 - 2026-12-08 01:55 Jev signals say stop 30% and risk 1.7; advisory only. Stop is not justified: the rows are not finished, the last failure was a usage limit, and the loop rule says a usage limit is not a stop reason.
 - 2026-12-08 01:55 Did not ask Isa anything; the usage limit resets at 4:40am Adelaide and the loop continues then.
+- 2026-12-08 01:55 Kept action run, not stop: row 31 exit rule is not met and rows 11, 39 and 41 are still open. Usage limit is not a stop reason (notes rule).
+- 2026-12-08 01:55 Jev stop 23% and risk 1.6 noted. Chose the smallest step (types only, tsc only, no external calls, no file outside src/lib/health) to lower the risk of continuing without Isa.
+- 2026-12-08 01:55 Checkpoint for round 126 is not repeated this round because the usage limit cut it off; it stays open in the notes for a later round when usage allows.
