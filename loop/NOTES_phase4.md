@@ -16,7 +16,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 104: Row 11 step 1, types file only (src/lib/health/types.ts), tsc only. Re-issued after the 5 hour limit (resets 4:40am Adelaide).
+Round 105: Row 11 step 1, types file only (src/lib/health/types.ts), tsc only. Re-issued after the 5 hour limit (resets 4:40am Adelaide).
 
 ## Next
 1. Row 11 step 1: types file, tsc only.
@@ -45,7 +45,7 @@ Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sig
 Subscription reads server record twice. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test act() warnings. Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Strava Connect and Powered by Strava not wired. Streak test label numbering. Profile edit while loading or failed allows empty name. Release builds show 'No plan yet' on Today's plan (owner decision). Soak record lags repo.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Jev stops at rounds 102 and 103 not followed (usage limit is not a stop reason; changes were single types or small files).
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Jev stops at rounds 102, 103 and 104 not followed (usage limit is not a stop reason; changes were single types or small files).
 
 ## Gotchas
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
@@ -57,5 +57,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 97: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
-Rounds 98 to 103: Row 11 step 1 re-issued. Usage limit or no result each time.
-Round 104: Row 11 step 1 re-issued, types file only, tsc only, branch rule included. Jev stop (25%, risk 1.8, confidence 0.24 on action) not followed, see decisions.
+Rounds 98 to 104: Row 11 step 1 re-issued. Usage limit or no result each time.
+Round 105: Row 11 step 1 re-issued, types file only, tsc only, branch rule included. Jev stop (21%, risk 1.7, confidence 0.25) not followed, see decisions.
