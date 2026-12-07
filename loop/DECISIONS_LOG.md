@@ -19170,3 +19170,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:05 Jev signals (next action ask 32%, stop 17%, task clean 2%, risk 1.6) are advisory only. Not followed: asking Isa is forbidden and the loop is not finished, so stop is not allowed.
 - 2026-12-08 01:05 Checkpoint kept read only with no file changes, so a usage limit cannot leave a half edited tree.
 - 2026-12-08 01:05 Notes condensed to fit the 600 word limit. No owner check, blocked item or decision was dropped; finished soak detail was merged into one line.
+- 2026-12-08 01:05 Latest report is the 5-hour usage limit message, not a failure. Per the rules, usage limit is not a stop reason, so the same read only checkpoint is re-issued.
+- 2026-12-08 01:05 Jev suggested ask 38% or stop 22% at low confidence (0.10). Not followed: the rules say never ask Isa and never stop on a usage limit.
+- 2026-12-08 01:05 Checkpoint kept read only so no file state changes while the limit is hit.
