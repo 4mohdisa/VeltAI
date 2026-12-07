@@ -19288,3 +19288,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:18 Usage limit is not a stop reason (Isa's rule), so the same kind of read only step is re-issued in a smaller form.
 - 2026-12-08 01:18 Chose the smallest read only round (soak round 15 on preferences.tsx) over the shard 3/3 rerun, which has hit the limit four times. Jev ranked run at 41%, stop at 35%, with low confidence; the stop exit rule is not met (row 31 soak and PARTIAL row 41 remain), so stop is not an option.
 - 2026-12-08 01:18 Row 11 is deferred until the 5 hour limit clears, because it is a larger edit and a limit hit mid edit is more likely to leave a mess.
+- 2026-12-08 01:19 Chose the smallest read only checkpoint step. The 5 hour limit is not a stop reason, and the notes say to re-issue the smallest step.
+- 2026-12-08 01:19 Did not stop: row 31 exit rule is unmet and row 41 is still PARTIAL, so the stop rule does not apply.
+- 2026-12-08 01:19 Did not ask Isa: the no questions rule applies and the owner items are already parked.
+- 2026-12-08 01:19 Jev advisory (stop 46%, run 26%, confidence 0.19) not followed: stopping would leave PARTIAL and unfinished rows, and the reason is in the notes.
+- 2026-12-08 01:19 Kept the round read only so no unverified code changes land while the limit is in force.
