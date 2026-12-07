@@ -19235,3 +19235,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:12 Stop and ask are not chosen. Row 41 is PARTIAL and row 31 is not met, so the stop rule does not apply, and ask is never used.
 - 2026-12-08 01:12 Jev signals (stop 34%, low confidence 0.06) are advisory only. The concrete reason to keep the checkpoint first is that shards 2/3 and 3/3 are still unrecorded and gate the soak rounds.
 - 2026-12-08 01:12 Checkpoint kept read only so no code changes land while the usage limit is recovering.
+- 2026-12-08 01:12 Usage limit is not a stop reason (Isa's rule), so the same read only checkpoint step is re-issued.
+- 2026-12-08 01:12 Chose the read only re-issue over new work because Jev confidence is low (0.25) and the checkpoint is the only open gate; a smaller task is safer.
+- 2026-12-08 01:12 Did not add the Go race or parity gates in this round to keep it small; they stay on the next full checkpoint list.
+- 2026-12-08 01:12 No file edits in this round so a failed run cannot leave the branch in a half changed state.
