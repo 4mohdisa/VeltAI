@@ -19013,3 +19013,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:32 Kept the checkpoint round before row 41, as the notes require after a rejected prompt; the restart rule allows a fix only to one red file.
 - 2026-12-08 00:32 Recorded row 39 as BUILT per the latest report, because the 8 Dec decision removed its drawing item and the data item is done.
 - 2026-12-08 00:32 Left row 41 to the next round so the checkpoint result comes first.
+- 2026-12-08 00:34 Chose row 41 because the checkpoint is green and row 41 is the next open row in Isa's 8 Dec order.
+- 2026-12-08 00:34 Row 41 starts with a network and terms check; Apple Health mark is parked unless Apple's terms allow it, as the notes say.
+- 2026-12-08 00:34 Brand files are recorded in BRAND_ASSETS.md with URL, terms and date, so the loop's downloads can be audited.
+- 2026-12-08 00:34 Row 41 stays one prompt of 8 steps, within the prompt size rule.
+- 2026-12-08 00:34 Jev's advice (run, 99%) agrees with the choice; no reason to override.
+- 2026-12-08 00:34 Rewrote the rejected prompt to five numbered steps by merging the download and file-recording steps; the rejected prompt had eight.
+- 2026-12-08 00:34 Treated Row 39 as BUILT per the 8 Dec decisions (data only, item 2 removed); the handover's PARTIAL is older.
+- 2026-12-08 00:34 Apple Health mark is parked unless Apple's terms allow it, as Isa's owner check requires.
+- 2026-12-08 00:34 Chose row 41 over the soak because it is the only DIFFERENT row and the Phase 4 exit rule needs it BUILT.

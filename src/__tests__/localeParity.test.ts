@@ -60,6 +60,8 @@ const ENGLISH_ONLY = new Set([
   'gymSession.saveAnyway',
   'aiQuery.notEnoughData',
   'onboarding.measurements.targetRequired',
+  // The official brand marks' wording (src/components/display/BrandIcon.tsx), never translated.
+  'brand.compatibleWithStrava',
   // Log weight on the Goals screen (src/app/profile/goals.tsx).
   ...flatten(en.goals.logWeight, 'goals.logWeight').keys(),
   // Your progress on the Goals screen (src/app/profile/goals.tsx).

@@ -1,36 +1,36 @@
 {
-  "source": "Higgsfield gpt_image_2_6, high quality 2k, generated 8 Dec 2026 for Isa as the design target for the 3D body (BODY3D_PLAN.md). Reference only: do not ship these images in the app.",
-  "note": "Download each url to assets/body3d/reference/<name>.png. Keep them out of the app bundle.",
+  "source": "Higgsfield gpt_image_2_6, high quality 2k, generated 8 Dec 2026 for Isa. Style chosen by Isa: holographic anatomical muscle diagram in a dark navy card. Replaces the earlier clay sheets.",
+  "note": "Download each url to assets/body3d/reference/<name>.png. Reference only, never ship these images in the app.",
   "files": [
     {
       "name": "male_turnaround",
-      "shows": "Man, average build: front, three quarter, side, back",
-      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135743_0a640d65-3eac-439f-a900-8a8c984c9685.png"
+      "shows": "Hologram man, average: front, three quarter, side, back",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_140545_4c29215d-314f-4297-901a-81608fce7627.png"
     },
     {
       "name": "female_turnaround",
-      "shows": "Woman, average build: front, three quarter, side, back",
-      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135746_5618f39d-2699-4696-a6d4-9d15b8aaf636.png"
+      "shows": "Hologram woman, average: front, three quarter, side, back",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_140544_f7cbed37-b0e7-4ed1-bed6-4e452b2367e9.png"
     },
     {
       "name": "male_shapes",
-      "shows": "Men, same height: skinny, skinny fat, average, overweight, muscular",
-      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135745_4d278217-c75d-4eba-a069-13eee4727744.png"
+      "shows": "Hologram men, same height: skinny, skinny fat, average, overweight, muscular",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_140542_a12a1339-37a9-4b73-bb6f-ea9befbec696.png"
     },
     {
       "name": "female_shapes",
-      "shows": "Women, same height: skinny, skinny fat, average, overweight, muscular",
-      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135746_bc5781a6-8fe9-4243-a083-6da8ffb39a7a.png"
+      "shows": "Hologram women, same height: skinny, skinny fat, average, overweight, muscular",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_140546_d02f314c-b3f2-4a04-818c-a9045fccd20c.png"
     },
     {
-      "name": "male_faces",
-      "shows": "Man face fullness: slim, average, full, puffy",
-      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135911_d9fa6477-280e-4c75-8f93-ca2685094fac.png"
+      "name": "heat_map",
+      "shows": "Heat map: trained groups glow orange on blue, front and back",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_140645_e20bddb1-67cf-47bf-80bb-c14218a181d3.png"
     },
     {
-      "name": "female_faces",
-      "shows": "Woman face fullness: slim, average, full, puffy",
-      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_135916_2bd2d747-3147-4a00-af3e-b179d8a6e68c.png"
+      "name": "faces",
+      "shows": "Faceless heads, slim to puffy: men top row, women bottom row",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_140647_e494d48d-58a6-4ade-a6f8-8b426837b4a9.png"
     }
   ]
 }

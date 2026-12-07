@@ -15,15 +15,15 @@ Branch: loop/phase4 only. Never switch, push, merge or commit. Never edit this f
 ## Status
 BUILT: 36, 37, 38, 39, 40, 42. DIFFERENT: 41. Row 31 soak: rounds 1 to 5 done.
 Row 39 item 2 (Goals progress figure) removed by Isa's 8 Dec decision (no drawing).
+Checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) is green.
 
 ## Current step
-Checkpoint round (prompt rewritten after rejection for missing loop/phase4 rule): full tsc and full app Jest. Fix only one red file if a gate is red.
+Row 41: official Strava, WHOOP and Apple Health files (permitted only), BRAND_ASSETS.md, BrandIcon, tests. Prompt rewritten to 5 steps after rejection.
 
 ## Next
-1. Checkpoint result. If red, fix the named file first.
-2. Row 41 BUILT (official Strava, WHOOP, Apple Health files, BrandIcon, tests).
-3. Row 31 soak rounds 6 to 10: activity.tsx and training-days.tsx clipping, then the rest of the changed screens.
-4. Stop after the soak exit rule.
+1. Row 41 BUILT or PARTIAL with leftovers under Parked.
+2. Row 31 soak rounds 6 to 10: activity.tsx and training-days.tsx clipping, then the rest of the changed screens.
+3. Stop after the soak exit rule.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device checks: figure looks, Retry touch area, goal scroll, activity, training-days, body type and muscle rows, VoiceOver, grey flame on no-streak state.
@@ -44,10 +44,10 @@ Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sig
 Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. No-streak state on streak.tsx still uses the SF Symbol flame. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Nothing in the app calls bodyProgressInputs yet. Health body mass read only tested against mock provider.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind the Settings switch. Prompts carry at most 8 numbered steps. Row 39 BUILT: weightEnds and bodyProgressInputs in src/lib/body/progress.ts, mapping chosen by the loop, to be confirmed by Isa.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind the Settings switch. Prompts carry at most 5 numbered steps. Row 39 BUILT: weightEnds and bodyProgressInputs in src/lib/body/progress.ts, mapping chosen by the loop, to be confirmed by Isa.
 
 ## Gotchas
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx. react-native-svg host nodes repeat testIDs with numeric colours. BODY3D_PLAN.md and assets/body3d are untracked; do not touch.
 
 ## Last gate
-tsc 0 errors; Jest 646 suites, 5,501 tests (before row 39 item 1 and soak). Since then: Log weight, weight trend, Health read gate, Goals change figure, bodyProgressInputs and weightEnds (suites green). Checkpoint round re-runs both.
+tsc 0 errors; Jest 656 suites, 5,642 tests (green at checkpoint).

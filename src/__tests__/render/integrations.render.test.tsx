@@ -7,7 +7,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import IntegrationsScreen from '@/app/profile/integrations';
 import type { IntegrationConnection } from '@/lib/types';
-import { act, allText, buttonWithTitle, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 // The loading state's two Skeletons animate through reanimated's
 // useReducedMotion, which this render environment does not provide (same gap
@@ -70,6 +70,21 @@ test('renders the connected and not-connected providers from a successful list',
   expect(buttonWithTitle(tree, 'Sync now')).toBeDefined();
   expect(buttonWithTitle(tree, 'Disconnect')).toBeDefined();
   expect(buttonWithTitle(tree, 'Connect WHOOP')).toBeDefined();
+});
+
+test('row 41: Strava shows its official brand file, and WHOOP, which has none, keeps the drawn glyph', async () => {
+  mockList.mockResolvedValue([]);
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <IntegrationsScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+
+  const brandMarks = findAll(tree, (p) => p.accessibilityRole === 'image' && typeof p.accessibilityLabel === 'string' && p.source !== undefined);
+  expect(new Set(brandMarks.map((m) => m.props.accessibilityLabel))).toEqual(new Set(['Compatible with Strava']));
+  const drawnGlyphs = findAll(tree, (p) => typeof p.d === 'string' && p.strokeLinecap === 'round' && p.strokeWidth === 1.9);
+  expect(new Set(drawnGlyphs.map((g) => g.props.d)).size).toBe(1);
 });
 
 test('a failed list degrades every provider to Not connected', async () => {

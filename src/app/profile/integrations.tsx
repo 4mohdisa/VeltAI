@@ -14,13 +14,14 @@ import type { TFunction } from 'i18next';
 import Svg, { Path } from 'react-native-svg';
 
 import { Screen } from '@/components/navigation/Screen';
+import { BrandIcon, type Brand } from '@/components/display/BrandIcon';
 import { Card } from '@/components/display/Card';
 import { LoadFailedNotice, Skeleton } from '@/components/display';
 import { mixHex } from '@/components/domain/GymCalendar';
 import { Button } from '@/components/forms/Button';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
-import { accent, categoryAccent, color, radius, space } from '@/lib/design/tokens';
+import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { api, ApiError } from '@/lib/api';
 import { track } from '@/lib/analytics';
 import { readInSession, storeInSession } from '@/lib/data/session';
@@ -29,11 +30,11 @@ import type { IntegrationConnection } from '@/lib/types';
 import { APP_SCHEME } from '@/lib/appVersion';
 
 type OAuthProvider = {
-  key: string;
+  key: Extract<Brand, 'strava' | 'whoop'>;
   name: string;
-  /** The design's drawn glyph (Profile bundle b09a5e65 :664-670), stroked in `stroke`. */
-  glyph: string;
-  stroke: string;
+  /** The design's drawn glyph (Profile bundle b09a5e65 :664-670), stroked in `stroke`,
+   *  for a provider the app holds no official brand file for (BRAND_ASSETS.md). */
+  drawn?: { glyph: string; stroke: string };
   blurbKey: 'profile.integrations.stravaBlurb' | 'profile.integrations.whoopBlurb';
   connect: () => Promise<{ url: string }>;
   sync: () => Promise<{ imported: number; skipped: number }>;
@@ -43,8 +44,6 @@ const PROVIDERS: OAuthProvider[] = [
   {
     key: 'strava',
     name: 'Strava',
-    glyph: 'M3.6 18.4l4.6-8.6 3.4 4.6 3.2-6.6 3 5.2 3-5.8',
-    stroke: accent.orange,
     blurbKey: 'profile.integrations.stravaBlurb',
     connect: api.integrations.connectStrava,
     sync: api.integrations.syncStrava,
@@ -52,9 +51,11 @@ const PROVIDERS: OAuthProvider[] = [
   {
     key: 'whoop',
     name: 'WHOOP',
-    glyph:
-      'M8.6 4.6h6.8a3.4 3.4 0 013.4 3.4v8a3.4 3.4 0 01-3.4 3.4H8.6A3.4 3.4 0 015.2 16V8a3.4 3.4 0 013.4-3.4ZM9.4 9.4l2.6 5.2 2.6-5.2',
-    stroke: color.label,
+    drawn: {
+      glyph:
+        'M8.6 4.6h6.8a3.4 3.4 0 013.4 3.4v8a3.4 3.4 0 01-3.4 3.4H8.6A3.4 3.4 0 015.2 16V8a3.4 3.4 0 013.4-3.4ZM9.4 9.4l2.6 5.2 2.6-5.2',
+      stroke: color.label,
+    },
     blurbKey: 'profile.integrations.whoopBlurb',
     connect: api.integrations.connectWhoop,
     sync: api.integrations.syncWhoop,
@@ -234,26 +235,30 @@ function Integrations({ session }: { session: number }) {
               <Card key={p.key} variant="elevated">
                 <View style={{ gap: space.md }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: PROVIDER_ROW_GAP }}>
-                    <View
-                      style={{
-                        width: PROVIDER_CHIP_SIZE,
-                        height: PROVIDER_CHIP_SIZE,
-                        borderRadius: radius.sm,
-                        backgroundColor: mixHex(p.stroke, color.white, PROVIDER_CHIP_TINT),
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Svg width={PROVIDER_GLYPH_SIZE} height={PROVIDER_GLYPH_SIZE} viewBox="0 0 24 24" fill="none">
-                        <Path
-                          d={p.glyph}
-                          stroke={p.stroke}
-                          strokeWidth={PROVIDER_GLYPH_STROKE}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </Svg>
-                    </View>
+                    {p.drawn ? (
+                      <View
+                        style={{
+                          width: PROVIDER_CHIP_SIZE,
+                          height: PROVIDER_CHIP_SIZE,
+                          borderRadius: radius.sm,
+                          backgroundColor: mixHex(p.drawn.stroke, color.white, PROVIDER_CHIP_TINT),
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Svg width={PROVIDER_GLYPH_SIZE} height={PROVIDER_GLYPH_SIZE} viewBox="0 0 24 24" fill="none">
+                          <Path
+                            d={p.drawn.glyph}
+                            stroke={p.drawn.stroke}
+                            strokeWidth={PROVIDER_GLYPH_STROKE}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </Svg>
+                      </View>
+                    ) : (
+                      <BrandIcon brand={p.key} size={PROVIDER_CHIP_SIZE} />
+                    )}
                     <View style={{ flex: 1, gap: 1 }}>
                       <Text
                         variant="bodyBold"

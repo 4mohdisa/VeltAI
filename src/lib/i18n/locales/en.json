@@ -309,6 +309,9 @@
       "saveFailed": "Couldn't save your change. Try again."
     }
   },
+  "brand": {
+    "compatibleWithStrava": "Compatible with Strava"
+  },
   "goals": {
     "title": "Goals",
     "mode": "Targets",
