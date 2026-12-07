@@ -11,7 +11,7 @@ Row 11 in progress: step 1 (types and interface) not confirmed.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 161 read only checkpoint (5 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc. No Jest.
+1. Round 162 read only checkpoint (5 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc. No Jest.
 2. If tsc is 0: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -46,9 +46,9 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
 Rounds 140 to 158: usage limit message or no result. No file changes.
-Round 159: read only checkpoint re-issued, usage limit again.
-Round 160: read only checkpoint, 4 steps, usage limit again (no result).
-Round 161: read only checkpoint re-issued with the loop/phase4 rule added (previous prompt rejected for lacking it), 5 steps.
+Round 159 and 160: read only checkpoint, usage limit again.
+Round 161: read only checkpoint re-issued with the loop/phase4 rule, 5 steps, no result.
+Round 162: read only checkpoint re-issued again, same 5 steps, loop/phase4 rule at the top.
 
 LATEST CLAUDE CODE REPORT: 5 hour usage limit (resets 4:40am Australia/Adelaide). No file changes reported.
-JEV SIGNALS (advisory only): Run 62 percent, stop 26 percent, ask 12 percent (confidence 0.43). Last task clean 2 percent. Risk of continuing 1.8 of 2 (confidence 0.67). Run kept: the prompt is read only and the stop rules are not met.
+JEV SIGNALS (advisory only): Run 56 percent, stop 26 percent, ask 18 percent (confidence 0.34). Last task clean 2 percent. Risk of continuing 1.8 of 2 (confidence 0.64). Run kept: the prompt is read only and the stop rules are not met.
