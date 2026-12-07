@@ -2,19 +2,28 @@
 // for v1 — there is no backend that generates it, so it never shows, even in
 // dev where the timeline itself still uses mock data.
 // Row 31: a quick second tap on a meal pushes the Add sheet once per visit.
+// Row 31 soak round 10: with no plan, which is every release build until the server
+// makes one, the screen shows the empty state and nothing to tap.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import PlanDetailScreen from '@/app/dashboard/plan';
+import en from '@/lib/i18n/locales/en.json';
 import type { PlanEntry } from '@/lib/mock/data';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 const LUNCH: PlanEntry = { time: '12:30', title: 'Lunch', kind: 'meal', targetKcal: 600 };
+const GYM: PlanEntry = { time: '18:00', title: 'Gym', kind: 'gym' };
 
+let mockPlan: PlanEntry[] = [LUNCH];
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
-  usePlan: () => ({ plan: [LUNCH], reason: null }),
+  usePlan: () => ({ plan: mockPlan, reason: null }),
 }));
+
+beforeEach(() => {
+  mockPlan = [LUNCH];
+});
 
 // The last focus callback, so a test can bring the screen back into focus.
 let mockRefocus: () => void = () => undefined;
@@ -67,4 +76,28 @@ test('back on the plan screen, a meal opens the Add sheet again', () => {
   act(() => mockRefocus());
   act(() => addLunch(tree)());
   expect(router.push).toHaveBeenCalledTimes(2);
+});
+
+test('no plan: the empty state shows, with no timeline row and nothing to tap but Back', () => {
+  mockPlan = [];
+  const tree = renderPlan();
+  const text = allText(tree);
+
+  expect(text).toContain(en.plan.emptyTitle);
+  expect(text).toContain(en.plan.emptyMessage);
+  expect(text).not.toContain(en.plan.suggested);
+  const tappable = findAll(tree, (p) => typeof p.accessibilityLabel === 'string' && typeof p.onPress === 'function');
+  expect(new Set(tappable.map((n) => n.props.accessibilityLabel))).toEqual(new Set([en.common.goBack]));
+});
+
+test('a plan: the empty state is gone, a meal can be added and a gym slot is not tappable', () => {
+  mockPlan = [LUNCH, GYM];
+  const tree = renderPlan();
+  const text = allText(tree);
+
+  expect(text).not.toContain(en.plan.emptyTitle);
+  expect(text).toContain('Lunch');
+  expect(text).toContain('Gym');
+  expect(findAll(tree, (p) => p.accessibilityLabel === 'Add Lunch' && typeof p.onPress === 'function').length).toBeGreaterThan(0);
+  expect(findAll(tree, (p) => p.accessibilityLabel === 'Add Gym')).toHaveLength(0);
 });

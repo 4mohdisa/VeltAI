@@ -19045,3 +19045,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:42 Did not stop: rows 39 and 41 are PARTIAL and the soak exit rule is not met.
 - 2026-12-08 00:42 Row 39 item 2 and row 41 WHOOP stay parked, since both wait on Isa and are not spun as work for the loop.
 - 2026-12-08 00:42 Treat the grey no-streak flame as in scope for round 9 because it is a parked polish item on this exact screen.
+- 2026-12-08 00:44 Kept the soak round: rows 39 item 2 and 41 need Isa's choices, so the soak is the only item Claude can move without him.
+- 2026-12-08 00:44 Looked again at Jev's ranking as the loop note asked. Kept the pick because no other row can progress without Isa; the flagged 'verified' wording is fixed in this prompt by requiring 'built and tested'.
+- 2026-12-08 00:44 Stated the soak screen must have no prior round, to stop the repeated no-op prompts on streak and goals screens.
+- 2026-12-08 00:44 Left the test label mismatch (streak test says 'Soak round 11', round 9 was recorded) unchanged; the notes now record round 9 as done, and numbering is not a gate.
+- 2026-12-08 00:44 Row 41 status conflict (PHASE4_ROWS.md says DIFFERENT, notes say PARTIAL) is treated as not finished; it stays open and blocks stop.

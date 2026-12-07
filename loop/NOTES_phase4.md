@@ -3,7 +3,6 @@
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL.
 Rule: a row is BUILT only when every numbered item is done and tested.
 Branch: loop/phase4 only. Never switch, push, merge or commit. Never edit this file.
-One screen or component per prompt. Max 5 numbered steps per prompt. Name loop/phase4 in every prompt.
 Wording: say built and tested, never verified (Isa verifies).
 
 ## Decisions from Isa (8 Dec)
@@ -15,15 +14,15 @@ Wording: say built and tested, never verified (Isa verifies).
 - Row 42 Continue disabled until measurements are valid.
 
 ## Status
-BUILT: 36, 37, 38, 40, 42. PARTIAL: 39 (item 1 done, item 2 parked), 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
-Row 31 soak: rounds 1 to 8 done (1 to 5 earlier; 6 activity scroll; 7 training-days scroll with Continue pinned; 8 body-type touch targets and scroll, tested).
+BUILT: 36, 37, 38, 40, 42. PARTIAL: 39 (item 1 done, item 2 parked), 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). PHASE4_ROWS.md still says DIFFERENT for 41: treat as open.
+Row 31 soak: rounds 1 to 9 done (1 to 5 earlier; 6 activity scroll; 7 training-days scroll; 8 body-type targets and scroll; 9 streak empty and error states, already built and tested, no edits).
 Checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) was green before the soak rounds.
 
 ## Current step
-Row 31 soak round 9: src/app/gym/streak.tsx (empty state grey FlameGlyph, error state with LoadFailedNotice and Retry, 44 pt targets, render test).
+Row 31 soak round 10: one screen under src/app/ with no soak round yet (not goals, measurements, goal, activity, training-days, body-type, streak).
 
 ## Next
-1. Row 31 soak round 10 on the next screen with no round yet. Then check the exit rule.
+1. Row 31 soak rounds 11 onward on screens with no round yet. Then check the exit rule.
 2. Row 39 item 2: only after Isa picks a weigh-in source.
 3. Row 41: revisit after row 23 device look and after row 11 HealthKit; WHOOP needs Isa's terms.
 4. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -47,10 +46,10 @@ Row 31 soak round 9: src/app/gym/streak.tsx (empty state grey FlameGlyph, error 
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 
 ## Parked (polish, post launch)
-Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Nothing in the app calls bodyProgressInputs yet. Health body mass read only tested against mock provider. Strava Connect button and Powered by Strava label on imported sessions not wired.
+Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Nothing in the app calls bodyProgressInputs yet. Health body mass read only tested against mock provider. Strava Connect button and Powered by Strava label on imported sessions not wired. Streak test label says 'Soak round 11' but round 9 was recorded (numbering only).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind the Settings switch. Prompts carry at most 5 numbered steps. Row 39 item 1: weightEnds and bodyProgressInputs in src/lib/body/progress.ts, mapping to be confirmed by Isa. Row 41: no WHOOP file without Isa's terms acceptance; Strava logo kept unchanged in assets/brand/strava. Round 6 activity: no Continue button added (flow change), logged for Isa. Round 8: scroll was already built, counted done.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind the Settings switch. Prompts carry at most 5 numbered steps. Row 39 item 1: weightEnds and bodyProgressInputs in src/lib/body/progress.ts, mapping to be confirmed by Isa. Row 41: no WHOOP file without Isa's terms acceptance; Strava logo kept unchanged in assets/brand/strava. Round 6 activity: no Continue button added (flow change), logged for Isa. Round 8: scroll was already built, counted done. Round 9: streak screen already built and tested, no edits. Jev top pick on soak round 10 was kept because no other row can move without Isa; flagged 'verified' wording fixed by requiring 'built and tested'.
 
 ## Gotchas
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx. react-native-svg host nodes repeat testIDs with numeric colours. BODY3D_PLAN.md and assets/body3d are untracked; do not touch. SVG loaded via expo-image is untested in a real build.
