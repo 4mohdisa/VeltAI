@@ -52,6 +52,15 @@ test('a denied kind reads as null, the same as not granted, even when asked agai
   expect(notGranted).toEqual([null, null, null, null]);
 });
 
+test('body mass reads every sample in the range, ends included, and none outside it', async () => {
+  const atStart = { at: RANGE.start.toISOString(), kg: 73 };
+  const atEnd = { at: RANGE.end.toISOString(), kg: 72 };
+  const after = { at: '2026-11-28T00:00:00Z', kg: 71 };
+  __setMockHealth({ bodyMass: [after, atEnd, OLD_WEIGHT, atStart, WEIGHT] });
+  await health.requestRead(['bodyMass']);
+  expect(await health.readBodyMass(RANGE)).toEqual([atEnd, atStart, WEIGHT]);
+});
+
 test('a granted kind with no data reads as null', async () => {
   __setMockHealth();
   await health.requestRead(HEALTH_KINDS);

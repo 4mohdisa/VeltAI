@@ -18981,3 +18981,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:19 Rewrote the rejected prompt to cover one file only, because the loop rejected multi-component scope.
 - 2026-12-08 00:19 Put the 8 eslint errors first because verify fails on them and the fix is one file.
 - 2026-12-08 00:19 Row 39 step 3 moves to the next round so this round stays small.
+- 2026-12-08 00:20 Chose Row 39 item 2 step 3 because the eslint fix in src/lib/data/index.ts is done and step 3 is the next open step of a PARTIAL row, which the rules put ahead of the soak.
+- 2026-12-08 00:20 Kept to one step (not the full 8) so the round stays in one area: the Health read and its same-day rule.
+- 2026-12-08 00:20 Health read stays off by default behind the Settings switch and read only, as agreed in the 8 Dec notes.
+- 2026-12-08 00:20 Step 4 of Row 39 and the device check go to OWNER_CHECKS_phase4.md, so the row is not closed by a simulator claim.
+- 2026-12-08 00:20 Row 41 stays DIFFERENT until step 3 is verified; the brand file download is a later round because it needs a web check.
+- 2026-12-08 00:21 Rewrote the rejected prompt to 5 numbered steps (the validator maximum) and kept the same task, row 39 step 3 of 4.
+- 2026-12-08 00:21 Chose row 39 step 3 first because it is the open step in the row that is PARTIAL, and rows 37 to 39 must name their row number.
+- 2026-12-08 00:21 Kept the Apple Health read behind the existing Settings switch, off by default, as already decided on 8 Dec.
+- 2026-12-08 00:21 Kept the Apple Health device check in OWNER_CHECKS_phase4.md, since HealthKit cannot run in the Simulator.

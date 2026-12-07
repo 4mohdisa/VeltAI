@@ -61,6 +61,9 @@ type SettingsState = {
   // consolidated disclosure in src/lib/ai/consent.ts. Off → track() no-ops and
   // buffered events are discarded (src/lib/analytics).
   analyticsEnabled: boolean;
+  /** Whether Health data may be read. Off until the user turns it on, and off again
+   *  after sign-out: nothing is read from Health while it is off. */
+  appleHealthEnabled: boolean;
 
   setSystem: (system: 'metric' | 'imperial') => void;
   setUnit: (dimension: UnitDimension, value: string) => void;
@@ -78,6 +81,7 @@ type SettingsState = {
   /** Custom targets back to the recommendation AI mode shows: the server's goals row, else the local derivation. */
   resetGoalsToAi: () => void;
   setAnalyticsEnabled: (enabled: boolean) => void;
+  setAppleHealthEnabled: (enabled: boolean) => void;
   /** Sign-out: back to defaults. */
   reset: () => void;
 };
@@ -92,6 +96,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   macroSplitBy: 'grams',
   notifications: DEFAULT_NOTIFICATION_SETTINGS,
   analyticsEnabled: false,
+  appleHealthEnabled: false,
 
   setSystem: (system) => set({ units: system === 'imperial' ? IMPERIAL_PREFERENCES : METRIC_PREFERENCES }),
   setUnit: (dimension, value) =>
@@ -128,6 +133,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     // explicit '1' turns collection back on; '0' and absent both mean no.
     void setItem(STORAGE_KEYS.analyticsEnabled, analyticsEnabled ? '1' : '0');
   },
+  setAppleHealthEnabled: (appleHealthEnabled) => set({ appleHealthEnabled }),
   // Sign-out: back to defaults, analyticsEnabled INCLUDED. Under opt-out this
   // field was deliberately excluded so a sign-out could not re-enable
   // collection; under opt-in (2026-08-09) the default is false, so resetting it
@@ -148,6 +154,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       macroSplitBy: 'grams',
       notifications: DEFAULT_NOTIFICATION_SETTINGS,
       analyticsEnabled: false,
+      appleHealthEnabled: false,
     });
   },
 }));

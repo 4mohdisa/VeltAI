@@ -32,6 +32,7 @@ import { savePlan, useGoals, useUserProfile } from '@/lib/data';
 import { bodyWeightPoints } from '@/lib/data/bodyWeightPoints';
 import { dayMonth } from '@/lib/data/energyRange';
 import { useBodyWeight } from '@/lib/data/useBodyWeight';
+import { useHealthBodyMass } from '@/lib/data/useHealthBodyMass';
 import { fromIso, isoDate } from '@/lib/date/localDate';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
 import {
@@ -149,12 +150,22 @@ const TREND_STROKE = 2;
 const TREND_W = 100;
 const MS_PER_DAY = 86_400_000;
 
-// Your progress: the logged weights as a line, one point per day, spaced by date.
-// A trend needs two days; with fewer the section says how to get one.
-function WeightProgress({ read, unit }: { read: ReturnType<typeof useBodyWeight>; unit: WeightUnit }) {
+// Your progress: the logged weights, and Apple Health's when that is switched on, as
+// a line, one point per day, spaced by date. A trend needs two days; with fewer the
+// section says how to get one.
+function WeightProgress({
+  read,
+  health,
+  unit,
+}: {
+  read: ReturnType<typeof useBodyWeight>;
+  health: ReturnType<typeof useHealthBodyMass>;
+  unit: WeightUnit;
+}) {
   const { t } = useTranslation();
-  const { data: rows, isLoading, error, refetch } = read;
-  const points = useMemo(() => bodyWeightPoints(rows, unit), [rows, unit]);
+  const { data: rows, error, refetch } = read;
+  const isLoading = read.isLoading || health.isLoading;
+  const points = useMemo(() => bodyWeightPoints(rows, unit, health.samples), [rows, unit, health.samples]);
   const title = (
     <Text variant="label" color={color.secondaryLabel} accessibilityRole="header" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>
       {t('goals.progress.title')}
@@ -239,6 +250,11 @@ function WeightProgress({ read, unit }: { read: ReturnType<typeof useBodyWeight>
             {dayMonth(last.date)}
           </Text>
         </View>
+        {points.some((p) => p.source === 'health') ? (
+          <Text variant="caption" color={color.tertiaryLabel}>
+            {t('goals.progress.fromHealth')}
+          </Text>
+        ) : null}
       </Card>
     </View>
   );
@@ -296,6 +312,7 @@ function Goals({ session }: { session: number }) {
   };
   const planDisabled = isLoading || savingPlan;
   const bodyWeight = useBodyWeight();
+  const healthBodyMass = useHealthBodyMass();
 
   // Training days have no backend field and no plan input: they stay in the
   // onboarding store, so a change never touches the activity level or targets.
@@ -409,7 +426,7 @@ function Goals({ session }: { session: number }) {
         options={TRAINING_DAYS.map((value) => ({ label: t(`goals.plan.trainingDaysOptions.${value}`), value }))}
       />
       <LogWeight unit={weightUnit} session={session} onSaved={bodyWeight.refetch} />
-      <WeightProgress read={bodyWeight} unit={weightUnit} />
+      <WeightProgress read={bodyWeight} health={healthBodyMass} unit={weightUnit} />
       <SegmentedField
         variant="inset"
         compact
