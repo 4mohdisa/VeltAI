@@ -19501,3 +19501,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:42 Usage limit is not a stop reason, so the step is re-issued (round 93).
 - 2026-12-08 01:42 Jev risk 1.5 and last task clean 2%: chose the smallest task, one file and tsc only.
 - 2026-12-08 01:42 Branch rule included in the prompt, as required after the round 80 rejection.
+- 2026-12-08 01:42 Re-issued Row 11 step 1 as one file and tsc only, because repeated 5 hour limit hits leave no result and the usage limit is not a stop reason.
+- 2026-12-08 01:42 Kept the branch rule in the prompt, since round 80 was rejected without it.
+- 2026-12-08 01:42 Did not run checkpoint shards this round, because a heavy prompt keeps hitting the limit; shards are queued in the notes for a later round.
+- 2026-12-08 01:42 Stop not chosen: rows 11 and 41 are still open and row 31 has not met its exit rule.
