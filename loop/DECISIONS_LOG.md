@@ -19691,3 +19691,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:04 Round 151: no usable report from rounds 140 to 150 (usage limit), so the next run is a read only check that changes no file and confirms the branch and tsc before any build step.
 - 2026-12-08 02:04 Jev ranked run at 79 percent, which agrees with the run choice. Stop and ask do not apply: no gate is blocked on Isa and no hosted service is involved.
 - 2026-12-08 02:04 Notes trimmed to fit the 600 word limit. Finished items were merged. Owner checks and the blocked list are kept in full.
+- 2026-12-08 02:05 Chose the read only check from round 151 because rounds 140 to 150 returned usage limits and no result, so the state of the health files is unknown.
+- 2026-12-08 02:05 Jev advised running at 75 to 79 percent and stopping at 14 to 16 percent. The run choice stands; Jev is advisory only and the stop rule does not apply while rows 11 and 41 are PARTIAL.
+- 2026-12-08 02:05 Kept the prompt to one read only step so it fits in a single round after the usage limit.
