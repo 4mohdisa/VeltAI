@@ -19300,3 +19300,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:20 Kept Jev's 68% pick for read only work, since a read only round carries no risk of breaking the branch.
 - 2026-12-08 01:20 Did not ask Isa: the loop cannot ask, and the usage limit resets at 4:40am Adelaide.
 - 2026-12-08 01:20 Condensed the notes file to stay under 600 words; no open owner check, blocked item or parked item was dropped.
+- 2026-12-08 01:20 Chose shard 3 of 3 again because the 5 hour limit has blocked the checkpoint for several rounds; the smallest read only part is the cheapest way to retry.
+- 2026-12-08 01:20 Kept action run, not stop: Row 11, Row 41 WHOOP and the Row 31 exit rule are still open, so the stop rule does not apply.
+- 2026-12-08 01:20 Did not use ask: Isa does not answer questions during the week.
+- 2026-12-08 01:20 Jev risk score 1.9 noted; the prompt is read only with no file changes, so the risk of continuing is low for this round.
+- 2026-12-08 01:20 If the limit returns again after the 4:40am reset, the next rounds should keep to read only checkpoint parts, one per round.

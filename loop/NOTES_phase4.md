@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 31). tsc and shards 1/3 (green earlier) and 2/3 need re-recording.
+CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 32 after usage limits). tsc and shards 1/3 (green earlier) and 2/3 need re-recording.
 
 ## Next
 1. Record shard 3/3, then tsc and shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
@@ -58,14 +58,5 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Shard 1/3 green earlier. Shards 2/3 and 3/3 still pending.
 
 ## Loop log
-Rounds 14 to 30: usage limits. Each re-issued a read only checkpoint part or a read only soak round. No file changes.
-Round 31: 5 hour limit still reported (resets 4:40am Adelaide). Jev ranked shard 3/3 first at 68%, kept it. Read only. No stop (same reasons).
-
-LATEST CLAUDE CODE REPORT:
-You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide)
-
-LATEST HANDOVER SUMMARY:
-You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide)
-
-JEV SIGNALS (advisory only):
-Next action: run 68%, ask 25%, stop 7% (confidence 0.52). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.6 of 2 (confidence 0.48).
+Rounds 14 to 31: 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or read only soak round. No file changes.
+Round 32: re-issued shard 3/3 read only, smallest part. Jev risk 1.9 high noted; read only so accepted. No stop (Row 11, Row 41 WHOOP and the row 31 exit rule still open).
