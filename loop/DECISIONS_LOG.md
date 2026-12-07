@@ -19720,3 +19720,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:07 Kept the read only checkpoint over Jev's stop 49 percent: a usage limit is not a stop reason, and a read only check costs nothing and produces the state needed to choose the next task.
 - 2026-12-08 02:07 Kept the 5 step limit after rounds 128, 132, 155 and 156 failed on over-sized prompts.
 - 2026-12-08 02:07 Did not write any row as BUILT: Row 11 and Row 41 stay PARTIAL until their items are done and tested.
+- 2026-12-08 02:08 Run, not stop: the last report is a 5 hour usage limit, which is not a stop reason under the brief. No file is dangerous and no hosted service is touched.
+- 2026-12-08 02:08 Chose a read only checkpoint with 5 small steps, because repeated over sized prompts broke earlier rounds. It confirms state before any build work.
+- 2026-12-08 02:08 Jev risk score 1.9 of 2 (confidence 0.84) noted. Kept run because a read only prompt changes no files and cannot cause the risk Jev describes. Reason written in the notes.
+- 2026-12-08 02:08 Round counter moves to 158. No row status changes in this round.
