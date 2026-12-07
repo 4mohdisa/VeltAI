@@ -19,7 +19,8 @@ import type { Href } from 'expo-router';
 
 import { Avatar } from '@/components/display/Avatar';
 import { Card } from '@/components/display/Card';
-import { CardHeaderRow } from '@/components/display/CardHeaderRow';
+import { CardHeaderRow, GLYPH_SIZE } from '@/components/display/CardHeaderRow';
+import { FlameGlyph } from '@/components/display/FlameGlyph';
 import { SettingsList } from '@/components/display/SettingsList';
 import { NotificationSettingsList } from '@/components/domain/NotificationSettingsList';
 import { Stat } from '@/components/display/Stat';
@@ -139,7 +140,10 @@ export default function ProfileScreen() {
             {/* Streak centrepiece */}
             <Card variant="elevated">
               <View style={{ gap: space.lg }}>
-                <CardHeaderRow title={t('profile.streak')} icon="flame" tint={categoryAccent.streak} />
+                <CardHeaderRow
+                  title={t('profile.streak')}
+                  glyph={<FlameGlyph size={GLYPH_SIZE} active tint={categoryAccent.streak} />}
+                />
                 <StreakCounter days={streak.current} />
               </View>
             </Card>

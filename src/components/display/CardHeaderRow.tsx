@@ -10,16 +10,22 @@
 // Presentational only: it takes what to draw and renders it. Cards keep owning
 // their own press handling, so a header inside a tappable Card is not itself a
 // second tap target (VoiceOver would otherwise read two controls for one card).
+import type { ReactElement } from 'react';
 import { View } from 'react-native';
 
 import { Icon } from '@/components/primitives/Icon';
 import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
 
+/** The header glyph's size; a `glyph` passed in uses the same one. */
+export const GLYPH_SIZE = 17;
+
 export type CardHeaderRowProps = {
   title: string;
   /** SF Symbol (or legacy Ionicons name — see Icon's map). */
   icon?: string;
+  /** A drawn glyph in place of `icon`, e.g. the streak FlameGlyph. */
+  glyph?: ReactElement;
   /** Functional accent for the glyph only; omit to keep it monochrome. */
   tint?: string;
   /** Trailing scope word, e.g. "Today". */
@@ -28,10 +34,10 @@ export type CardHeaderRowProps = {
   chevron?: boolean;
 };
 
-export function CardHeaderRow({ title, icon, tint, scope, chevron = false }: CardHeaderRowProps) {
+export function CardHeaderRow({ title, icon, glyph, tint, scope, chevron = false }: CardHeaderRowProps) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-      {icon ? <Icon name={icon} size={17} color={tint ?? color.label} /> : null}
+      {glyph ?? (icon ? <Icon name={icon} size={GLYPH_SIZE} color={tint ?? color.label} /> : null)}
       <Text variant="bodyMedium" color={color.label} accessibilityRole="header" numberOfLines={1} style={{ flexShrink: 1 }}>
         {title}
       </Text>

@@ -18823,3 +18823,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:39 Reuse the existing icon approach and add no package, to keep the change small and avoid new dependencies.
 - 2026-12-07 19:39 Mutation check kept, as in earlier rows, so the test is shown to fail when the icon is broken.
 - 2026-12-07 19:39 Jev suggested a run with 85% confidence, which matches the smaller-task choice.
+- 2026-12-07 19:41 Chose the row 40 follow-up because the last report flagged it as partly done and its NEXT names this exact leftover. Override 6 allows one follow-up round, so this is that round.
+- 2026-12-07 19:41 Kept the prompt to one component (CardHeaderRow) and five steps, per the validator limit in the notes.
+- 2026-12-07 19:41 Item (1) emoji and text glyphs was reported as absent from src/, so it is not in this prompt. Item (3) the freeze snowflake stays for later.
+- 2026-12-07 19:41 If this task is flagged again, row 40 goes to Parked and row 41 starts, per override 6.
