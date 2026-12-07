@@ -19,7 +19,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts (full run hit the 5 hour limit 21 times). Re-issued after usage limit: tsc, then Jest shard 1/3 (read only, no file changes). Next: shard 2/3, shard 3/3.
+Checkpoint in parts (full run hit the 5 hour limit 22 times). Shard 1/3 and tsc done. Re-issued after another usage limit: Jest shard 2/3 (read only, no file changes). Next: shard 3/3.
 
 ## Next
 1. Record checkpoint shard results. If green: soak round 13 on src/app/profile/account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.
@@ -57,4 +57,4 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Prettier not a gate. Not fixed: Health read only tested against mock; wide Strava logo untested on device; purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint split: tsc and shard 1/3 re-issued this round, shards 2/3 and 3/3 next.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint split: tsc and shard 1/3 done, shard 2/3 re-issued this round, shard 3/3 next.
