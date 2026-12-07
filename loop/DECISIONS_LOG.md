@@ -19472,3 +19472,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:39 Chose the smallest Row 11 step after four re-issues hit the 5 hour limit: one new type file, type check only, no Jest or simulator, to keep the round short.
 - 2026-12-08 01:39 Usage limit is not a stop reason (Isa's rule). Row 41 WHOOP and Row 11 device steps stay parked as owner checks.
 - 2026-12-08 01:39 Checkpoint results from rounds 81 to 84 are still missing; they wait for the next round that can run Jest shards.
+- 2026-12-08 01:39 Chose the smallest step again: the last report was the 5 hour usage limit, not a failure, so the same single file step is re-issued (notes say usage limit is not a stop reason).
+- 2026-12-08 01:39 Included the loop/phase4 branch rule in the prompt, because round 80 was rejected for lacking it.
+- 2026-12-08 01:39 Checkpoint Jest runs are deferred until the usage limit clears; one file per round keeps each prompt cheap.

@@ -2,7 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge.
-Usage limit is not a stop reason: re-issue the same step, smaller if needed.
+Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule in every prompt.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37, 38 moved to 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body, assets/body3d or body figure code.
@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 85: Row 11 step 1, src/lib/health/types.ts only, then tsc. No Jest.
+Round 86: Row 11 step 1, src/lib/health/types.ts only (create or verify), then tsc only. No Jest.
 
 ## Next
 1. Record checkpoint results (tsc, Jest shard 1/3) at the next round that can run them. Then shards 2/3 and 3/3.
@@ -52,7 +52,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 84 not recorded.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 85 not recorded.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
@@ -61,4 +61,5 @@ Round 78: step cut to types.ts only.
 Round 79: usage limit again. Re-issued the same single file step.
 Round 80: prompt rejected by the loop because it lacked the loop/phase4 branch rule. Rewritten with the rule.
 Rounds 81 to 84: checkpoint requests hit the usage limit or gave no result.
-Round 85: Row 11 step 1 re-issued as one new file (types.ts), tsc only. Checkpoint deferred.
+Round 85: Row 11 step 1 re-issued as one new file (types.ts), tsc only. Usage limit reported again.
+Round 86: same step re-issued with the branch rule. Checkpoint still deferred.
