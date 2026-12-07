@@ -19586,3 +19586,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:51 Re-issued the same step rather than skipping ahead, per the standing rule that usage limits are not a stop reason.
 - 2026-12-08 01:52 Re-issued Row 11 step 1 as the smallest step (types only, tsc only), because the last report was a usage limit, not a task failure. Usage limit is not a stop reason.
 - 2026-12-08 01:52 Jev rated the last task 2% clean and risk 1.5; kept the small step as the mitigation, not a larger one. Advisory only.
+- 2026-12-08 01:52 Usage limit is not a stop reason (Isa's rule). The last report was only a 5 hour limit message, so I re-issued Row 11 step 1 as the smallest possible step (types, tsc only).
+- 2026-12-08 01:52 Jev ranked stop 28% and ask 23%. I did not follow either: the brief forbids stop while rows are PARTIAL and forbids ask. Risk is low (1.4 of 2 with confidence 0.16).
+- 2026-12-08 01:52 Kept the Row 11 order: types first, then mock provider and switch. Health read stays off by default behind appleHealthEnabled.
+- 2026-12-08 01:52 Recorded that Rounds 81 to 118 gave no usable checkpoint, so the full gates are still pending and will run when usage allows.

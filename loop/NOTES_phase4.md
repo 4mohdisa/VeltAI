@@ -16,7 +16,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 118: Row 11 step 1 re-issued (types only, src/lib/health/types.ts, tsc only). Limit hit at round 117 report.
+Round 119: Row 11 step 1 re-issued as types only (src/lib/health/types.ts, tsc only).
 
 ## Next
 1. Row 11 step 1: types, tsc only (in progress).
@@ -24,7 +24,7 @@ Round 118: Row 11 step 1 re-issued (types only, src/lib/health/types.ts, tsc onl
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (preferences.tsx notice and Try again tests).
 5. Row 39 item 2: only after Isa picks a weigh-in source.
-6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (read only, when usage allows).
+6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (when usage allows).
 7. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -57,5 +57,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 116: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
-Round 117: Row 11 step 1 re-issued, types and tsc only; usage limit again at report.
-Round 118: Row 11 step 1 re-issued again (types, tsc only). Run chosen.
+Round 117: Row 11 step 1 re-issued, usage limit again at report.
+Round 118: Row 11 step 1 re-issued again, usage limit at report (no result).
+Round 119: Row 11 step 1 re-issued smaller (types, tsc only). Run chosen.
