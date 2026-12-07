@@ -23,7 +23,7 @@ func TestDeriveGoalsMatchesApp(t *testing.T) {
 		{DeriveInput{Age: 47, Sex: "female", Height: 159.3, Weight: 45.5, ActivityLevel: "very_active", Goal: "lose"}, DerivedGoals{Calories: 1600, Protein: 82, Carbs: 219, Fat: 44, Fibre: 25}},
 	}
 	for _, tc := range cases {
-		if got := DeriveGoals(tc.in); got != tc.want {
+		if got, err := DeriveGoals(tc.in); err != nil || got != tc.want {
 			t.Errorf("DeriveGoals(%+v) = %+v, app deriveTargets gives %+v", tc.in, got, tc.want)
 		}
 	}
@@ -49,9 +49,32 @@ func TestDeriveGoalsMatchesAppTable(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := DeriveGoals(tc.in); got != tc.want {
+			if got, err := DeriveGoals(tc.in); err != nil || got != tc.want {
 				t.Errorf("DeriveGoals(%+v) = %+v, want %+v", tc.in, got, tc.want)
 			}
 		})
+	}
+}
+
+// TestDeriveGoalsMissingMeasurements: a blank age, height or weight derives no
+// targets, never 0 g protein over the calorie floor. deriveTargets.test.ts holds
+// the app's side.
+func TestDeriveGoalsMissingMeasurements(t *testing.T) {
+	full := DeriveInput{Age: 30, Sex: "male", Height: 180, Weight: 80, ActivityLevel: "moderate", Goal: "track"}
+	for name, blank := range map[string]func(*DeriveInput){
+		"age":    func(in *DeriveInput) { in.Age = 0 },
+		"height": func(in *DeriveInput) { in.Height = 0 },
+		"weight": func(in *DeriveInput) { in.Weight = 0 },
+	} {
+		t.Run(name, func(t *testing.T) {
+			in := full
+			blank(&in)
+			if got, err := DeriveGoals(in); err != ErrMissingMeasurements || got != (DerivedGoals{}) {
+				t.Errorf("DeriveGoals with blank %s = %+v, %v; want ErrMissingMeasurements", name, got, err)
+			}
+		})
+	}
+	if _, err := DeriveGoals(full); err != nil {
+		t.Errorf("DeriveGoals with every measurement: %v", err)
 	}
 }

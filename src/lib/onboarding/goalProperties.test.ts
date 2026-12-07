@@ -43,14 +43,14 @@ test('a derived target is never below the floor, is finite, rounded to 10 and re
   const rand = seeded(1278);
   for (let i = 0; i < CASES; i++) {
     const input = drawInput(rand);
-    const out = deriveTargets(input);
+    const out = deriveTargets(input)!;
     const context = JSON.stringify(input);
     expect([context, out.calories >= calorieFloor(input.sex)]).toEqual([context, true]);
     expect([context, out.calories % 10]).toEqual([context, 0]);
     for (const v of Object.values(out)) {
       expect([context, Number.isInteger(v) && v >= 0]).toEqual([context, true]);
     }
-    expect(deriveTargets({ ...input })).toEqual(out);
+    expect(deriveTargets({ ...input })!).toEqual(out);
   }
 });
 
@@ -103,7 +103,7 @@ test('an adjusted target keeps its calories, and its macros are whole, finite an
       goal: pick(GOALS),
       calorie_target: pick(span(calorieFloor(sex), CALORIE_TARGET_MAX)),
     };
-    const out = deriveTargets(input);
+    const out = deriveTargets(input)!;
     const context = JSON.stringify(input);
     expect([context, out.calories]).toEqual([context, input.calorie_target]);
     for (const v of Object.values(out)) {
@@ -113,7 +113,7 @@ test('an adjusted target keeps its calories, and its macros are whole, finite an
     // Rounding each macro to a whole gram moves the sum by at most 2 kcal; carbs at 0 were clamped.
     const kcal = out.protein * 4 + out.carbs * 4 + out.fat * 9;
     if (out.carbs > 0) expect([context, Math.abs(kcal - out.calories) <= 2]).toEqual([context, true]);
-    expect(deriveTargets({ ...input })).toEqual(out);
+    expect(deriveTargets({ ...input })!).toEqual(out);
   }
 });
 
@@ -126,7 +126,7 @@ test('an adjusted target under the floor for the sex reads as the floor', () => 
   for (let i = 0; i < CASES; i++) {
     const sex = pick(SEXES);
     const below = pick(span(0, calorieFloor(sex) - 1));
-    const out = deriveTargets({ ...drawInput(rand), sex, calorie_target: below });
+    const out = deriveTargets({ ...drawInput(rand), sex, calorie_target: below })!;
     expect([sex, below, out.calories]).toEqual([sex, below, calorieFloor(sex)]);
   }
 });

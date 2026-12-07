@@ -44,7 +44,7 @@ import { useLargeText } from '@/lib/design/dynamicType';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
 import { formatCalories, formatNumber, formatWeekdayDate } from '@/lib/formatting';
-import { useUnitPreferences } from '@/lib/settings/store';
+import { NO_GOALS, useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy, kcalToDisplay, spokenEnergy } from '@/lib/units';
 import {
   useFoodLog,
@@ -802,7 +802,7 @@ function CaloriesCard({
   onPress?: () => void;
 }) {
   const { t } = useTranslation();
-  const goals = useGoals().data;
+  const goals = useGoals().data ?? NO_GOALS;
   const columns = [
     { name: t('nutrition.protein'), tint: categoryAccent.protein, value: macros.protein, target: goals.protein },
     { name: t('nutrition.carbs'), tint: categoryAccent.carbs, value: macros.carbs, target: goals.carbs },

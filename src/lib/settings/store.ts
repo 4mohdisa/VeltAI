@@ -28,10 +28,13 @@ export type MacroGoals = { calories: number; protein: number; carbs: number; fat
  *  hydrateSubscription in @/lib/data/hooks. */
 export type ServerEntitlement = { isActive: boolean; status: string } | null;
 
+/** No measurements, no targets: every figure is 0 rather than one derived from blanks. */
+export const NO_GOALS: MacroGoals = { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
+
 /** The "AI recommendation" — derived from the user's onboarding profile (Task 2),
  *  no longer a hardcoded mock target. Stays editable via the custom override. */
 export function aiGoals(): MacroGoals {
-  return deriveGoals(useUserStore.getState().profile);
+  return deriveGoals(useUserStore.getState().profile) ?? NO_GOALS;
 }
 
 const seedUnits: UnitPreferences =
@@ -297,8 +300,9 @@ export function clampCalories(n: number, sex?: Sex): number {
  *  user's real numbers). In 'ai' mode the server's goals row wins once
  *  hydrateGoals() has landed one — that row is what PUT /api/goals and
  *  onboarding both write, so it is the one real source of truth; this local
- *  derivation is only the fallback for no server row yet. */
-export function useEffectiveGoals(): MacroGoals {
+ *  derivation is only the fallback for no server row yet. Null in 'ai' mode when
+ *  neither exists: the profile has no measurements to derive from. */
+export function useEffectiveGoals(): MacroGoals | null {
   const mode = useSettingsStore((s) => s.goalMode);
   const customGoals = useSettingsStore((s) => s.customGoals);
   const serverGoals = useSettingsStore((s) => s.serverGoals);

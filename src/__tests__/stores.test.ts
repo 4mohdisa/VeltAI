@@ -290,7 +290,7 @@ describe('settings store', () => {
   test('seeds metric units and ai goal mode', () => {
     expect(settings().units).toEqual(METRIC_PREFERENCES);
     expect(settings().goalMode).toBe('ai');
-    expect(settings().customGoals).toEqual(deriveGoals(useUserStore.getState().profile));
+    expect(settings().customGoals).toEqual(deriveGoals(useUserStore.getState().profile)!);
   });
 
   test.each([
@@ -321,7 +321,7 @@ describe('settings store', () => {
     settings().setCustomGoals({ calories: 9999 });
     useUserStore.getState().setProfile({ weightKg: 60, goal: 'muscle' });
     settings().resetGoalsToAi();
-    expect(settings().customGoals).toEqual(deriveGoals(useUserStore.getState().profile));
+    expect(settings().customGoals).toEqual(deriveGoals(useUserStore.getState().profile)!);
     expect(settings().customGoals.calories).not.toBe(9999);
   });
 
@@ -329,7 +329,7 @@ describe('settings store', () => {
   // branch logic on the same state it reads, via getState.
   const effective = () => {
     const s = settings();
-    return s.goalMode === 'custom' ? s.customGoals : deriveGoals(useUserStore.getState().profile);
+    return s.goalMode === 'custom' ? s.customGoals : deriveGoals(useUserStore.getState().profile)!;
   };
 
   test('effective goals: ai mode follows the profile', () => {

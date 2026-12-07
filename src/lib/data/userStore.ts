@@ -50,7 +50,7 @@ const seededIdentity = isDevBuild()
 // Body-metric defaults are NOT identity: they feed goal derivation, so a
 // release build must not invent them either — a target computed from a
 // fictional 82 kg 28-year-old is exactly the unsafe-target risk 1.4.1 covers.
-// Zeroes make "no body stats yet" explicit; deriveGoals already floors output.
+// Zeroes make "no body stats yet" explicit; deriveGoals gives no target from them.
 const seededBody = isDevBuild()
   ? { weightKg: 82, heightCm: 178, age: 28, targetWeightKg: 75 }
   : { weightKg: 0, heightCm: 0, age: 0, targetWeightKg: 0 };

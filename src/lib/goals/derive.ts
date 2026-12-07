@@ -21,9 +21,10 @@ import type { Goal } from '@/lib/types';
  * backend/internal/goals/derive.go implements. It used to be a second,
  * independent copy that fed on gymTargetPerWeek instead of the activity level
  * the user actually chose, so onboarding could promise 2,340 kcal and the
- * dashboard then show a different number for the same person.
+ * dashboard then show a different number for the same person. Null when the
+ * profile has no measurements yet.
  */
-export function deriveGoals(profile: UserProfile): MacroGoals {
+export function deriveGoals(profile: UserProfile): MacroGoals | null {
   return deriveTargets({
     age: profile.age,
     sex: profile.sex,

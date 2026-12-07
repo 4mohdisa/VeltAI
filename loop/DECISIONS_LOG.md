@@ -18746,3 +18746,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 18:36 Stopped at round 1655: all rows BUILT and the soak exit rule met. Matches the Jev advisory (stop 56%), which is the stronger signal here.
 - 2026-12-07 18:36 Did not re-run verify or change code: the round 1655 checkpoint is recorded as green, and the brief forbids spending rounds once the goal is reached.
 - 2026-12-07 18:36 Left the Gemini scan model switch, Maestro install and hosted migrations as Isa's owner steps, because the brief says never stop for a step that needs Isa; they are already recorded in the notes and OWNER_CHECKS_phase4.md.
+- 2026-12-07 19:03 Row 42 first, per Isa's override 13 (7 Dec) and the NOTES order 42, 34, 35, 36, 40, 41, 37, 38, 39.
+- 2026-12-07 19:03 Used Isa's choice from the notes for row 42: require measurements first, so a blank macro is never saved as 0 g.
+- 2026-12-07 19:03 Chose run, not ask: the brief forbids ask. Jev said ask at 70%, but Isa's rule is to park and carry on.
+- 2026-12-07 19:03 Row 42 needs no simulator flow (override 7). Rows 34 to 42 are DIFFERENT, so the stop rule does not apply.
+- 2026-12-07 19:03 The old 'blank macro as 0 g' entry under Blocked on Isa is superseded by row 42 and removed from the blocked list.

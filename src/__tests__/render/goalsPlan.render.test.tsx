@@ -36,7 +36,7 @@ const json = (data: unknown, status = 200) =>
   Promise.resolve({ ok: status < 300, status, json: async () => ({ data, error: status < 300 ? null : 'error' }) });
 
 let putBodies: Record<string, unknown>[];
-const mockFetch = (putStatus: number, goalsRow: Record<string, unknown> = GOALS_ROW) =>
+const mockFetch = (putStatus: number, goalsRow: Record<string, unknown> = GOALS_ROW, onboarding: Record<string, unknown> = ONBOARDING) =>
   jest.fn((url: string, init?: Init) => {
     if (url.includes('/api/goals') && init?.method === 'PUT') {
       const body = JSON.parse(init.body ?? '{}') as Record<string, unknown>;
@@ -44,7 +44,7 @@ const mockFetch = (putStatus: number, goalsRow: Record<string, unknown> = GOALS_
       return putStatus < 300 ? json({ ...goalsRow, ...body }) : json(null, putStatus);
     }
     if (url.includes('/api/goals')) return json(goalsRow);
-    if (url.includes('/api/onboarding')) return json(ONBOARDING);
+    if (url.includes('/api/onboarding')) return json(onboarding);
     if (url.includes('/api/profile')) return json(PROFILE_ROW);
     return json({});
   });
@@ -118,7 +118,7 @@ test('saved: choosing Gain saves recomputed targets and shows the saved toast', 
 
   await press(tree, en.goals.plan.goalOptions.muscle);
 
-  const expected = deriveGoals({ ...useUserStore.getState().profile, goal: 'muscle' });
+  const expected = deriveGoals({ ...useUserStore.getState().profile, goal: 'muscle' })!;
   expect(putBodies).toHaveLength(1);
   expect(putBodies[0]).toMatchObject({
     weight_goal: 'muscle',
@@ -142,6 +142,21 @@ test('saved: choosing an activity level saves it with the current goal', async (
 
   expect(putBodies[0]).toMatchObject({ weight_goal: 'lose', activity_level: 'very_active' });
   expect(useUserStore.getState().profile.activityLevel).toBe('very_active');
+});
+
+test('no measurements: a plan change saves nothing and shows the error toast (row 42)', async () => {
+  // The release-build profile: no body measurements anywhere.
+  useUserStore.getState().setProfile({ age: 0, heightCm: 0, weightKg: 0 });
+  (globalThis as unknown as { fetch: unknown }).fetch = mockFetch(200, GOALS_ROW, { ...ONBOARDING, height: null, weight: null });
+  const tree = render();
+  await settle();
+  await settle();
+
+  await press(tree, en.goals.plan.goalOptions.muscle);
+
+  expect(putBodies).toEqual([]);
+  expect(useSettingsStore.getState().serverGoals?.protein).toBe(GOALS_ROW.protein_target);
+  expect(useToastStore.getState().current?.message).toBe(en.goals.plan.saveFailed);
 });
 
 test('error: a failed save keeps the old plan and shows the error toast', async () => {

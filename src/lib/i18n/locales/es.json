@@ -205,7 +205,12 @@
     "eyebrow": "Metas diarias",
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
-    "loadFailed": "No se pudieron cargar tus metas recomendadas."
+    "loadFailed": "No se pudieron cargar tus metas recomendadas.",
+    "needsMeasurements": {
+      "title": "Añade tus medidas",
+      "message": "Tus metas se calculan con tu edad, altura y peso. Añádelos para ver tus calorías y proteínas.",
+      "action": "Añadir medidas"
+    }
   },
   "addMenu": {
     "title": "Añadir comida",

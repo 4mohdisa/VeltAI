@@ -99,10 +99,13 @@ func matchesDietary(food cuisine.Food, reqs []string) bool {
 // fakeStore's maps once every step has succeeded, mirroring the real
 // all-or-nothing commit.
 func (f *fakeStore) CompleteOnboarding(_ context.Context, in goals.OnboardingCompletion) (*goals.Onboarding, *goals.Goals, error) {
-	d := goals.DeriveGoals(goals.DeriveInput{
+	d, err := goals.DeriveGoals(goals.DeriveInput{
 		Age: in.Age, Sex: in.Sex, Height: in.Height, HeightUnit: in.HeightUnit,
 		Weight: in.Weight, WeightUnit: in.WeightUnit, ActivityLevel: in.ActivityLevel, Goal: in.Goal,
 	})
+	if err != nil {
+		return nil, nil, err
+	}
 
 	if f.failSavedFoodsStep {
 		return nil, nil, errors.New("simulated saved-foods failure")
@@ -411,8 +414,8 @@ func TestDeriveGoals(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			got := goals.DeriveGoals(tc.in)
-			if got != tc.want {
+			got, err := goals.DeriveGoals(tc.in)
+			if err != nil || got != tc.want {
 				t.Errorf("DeriveGoals(%+v) = %+v, want %+v", tc.in, got, tc.want)
 			}
 		})

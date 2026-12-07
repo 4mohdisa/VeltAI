@@ -166,16 +166,9 @@ describe('the calorie formula has exactly one definition', () => {
     expect(fromProfile).toEqual(deriveTargets(person));
   });
 
-  // REWRITTEN: this test asserted a flat floor of 1200 for every sex. That was
-  // the behaviour, and the behaviour was wrong — a flat 1200 recommends the
-  // female minimum to men, for whom the widely-cited floor is 1500 (1.4.1). The
-  // floor is now sex-aware (src/lib/onboarding/deriveTargets.ts calorieFloor,
-  // mirrored in backend/internal/goals/derive.go), so the expectation moved with
-  // it. The test's intent is unchanged: an empty profile still gets the floor
-  // and never a fabricated protein goal.
-  test('a release-build profile with no metrics yields no confident target', () => {
-    // 0 kg / 0 cm cannot produce a real recommendation. The floor still applies,
-    // but protein must not be presented as a real 0 g goal derived from nothing.
+  // REWRITTEN (row 42): an empty profile got the calorie floor and 0 g protein,
+  // shown on the Goals screen as if computed. It now derives no target at all.
+  test('a release-build profile with no metrics yields no target', () => {
     const emptyProfile = (sex: 'male' | 'female' | 'other') => ({
       name: '',
       email: '',
@@ -193,12 +186,7 @@ describe('the calorie formula has exactly one definition', () => {
       cuisines: [],
     });
 
-    expect(deriveGoals(emptyProfile('other')).protein).toBe(0);
-    // The floor binds, and it is the SEX-AWARE floor.
-    expect(deriveGoals(emptyProfile('female')).calories).toBe(1200);
-    expect(deriveGoals(emptyProfile('male')).calories).toBe(1500);
-    // 'other' floors at 1500 since 2026-08-08 (see DECISIONS.md).
-    expect(deriveGoals(emptyProfile('other')).calories).toBe(1500);
+    for (const sex of ['male', 'female', 'other'] as const) expect(deriveGoals(emptyProfile(sex))).toBeNull();
   });
 
   // The specific unsafe recommendation the flat floor allowed: a small, older,
@@ -213,7 +201,7 @@ describe('the calorie formula has exactly one definition', () => {
       activity_level: 'sedentary' as const,
       goal: 'lose' as const,
     });
-    expect(t.calories).toBe(1500);
+    expect(t?.calories).toBe(1500);
   });
 });
 

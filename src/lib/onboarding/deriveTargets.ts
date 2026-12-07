@@ -63,7 +63,14 @@ export type DeriveInput = {
   calorie_target?: number | null;
 };
 
-export function deriveTargets(input: DeriveInput): MacroTargets {
+/** A measurement the derivation can use: a positive, finite number. */
+const measured = (n: number) => Number.isFinite(n) && n > 0;
+
+/** The targets, or null when age, height or weight is missing: a blank weight made
+ *  0 g protein and a blank body made the calorie floor, shown as if computed.
+ *  Mirrored by DeriveGoals in backend/internal/goals/derive.go. */
+export function deriveTargets(input: DeriveInput): MacroTargets | null {
+  if (!measured(input.age) || !measured(input.height_cm) || !measured(input.weight_kg)) return null;
   const heightCm = input.height_cm;
   const weightKg = input.weight_kg;
 

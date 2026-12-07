@@ -36,7 +36,7 @@ import { fibreTotal } from './summaryCards';
 import { countsInTotals, useFoodStore, type StoredFoodItem, type StoredMeal } from './foodStore';
 import { countToday, useGymStore, type LoggedDay, type StoredGymSession, type Streak } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
-import { useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
+import { NO_GOALS, useEffectiveGoals, useSettingsStore, type MacroGoals, type ServerEntitlement } from '@/lib/settings/store';
 import { loadQueue, pendingCount, queueAccount, subscribe } from '@/lib/offline/queue';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { formatRelativeDate } from '@/lib/formatting';
@@ -285,7 +285,7 @@ const useTodayMeals = () => useFoodStore((s) => s.byDate[todayISO()] ?? NO_MEALS
 
 export function useDailyMacros(): MacroTotals {
   const meals = useTodayMeals();
-  const goals = useEffectiveGoals();
+  const goals = useEffectiveGoals() ?? NO_GOALS;
   return useMemo(() => {
     const c = meals.reduce(
       (a, m) => ({
@@ -480,7 +480,7 @@ export async function hydrateGoals(): Promise<void> {
   });
 }
 
-export function useGoals(): Async<MacroGoals> {
+export function useGoals(): Async<MacroGoals | null> {
   const { isLoading, error, refetch } = useHydration(hydrateGoals);
   return { data: useEffectiveGoals(), isLoading, error, refetch };
 }

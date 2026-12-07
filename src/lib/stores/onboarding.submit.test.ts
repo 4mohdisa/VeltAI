@@ -35,6 +35,6 @@ test.each([
     activity_level: 'sedentary',
     goal: 'track',
     calorie_target: state.calorie_target,
-  });
+  })!;
   expect([state.calorie_target, preview.calories, onboardingPayload(state).calorie_target]).toEqual([floor, floor, floor]);
 });

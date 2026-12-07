@@ -36,7 +36,7 @@ export default function TargetsScreen() {
   const calorieTarget = useOnboardingStore((s) => s.calorie_target);
   const setCalorieTarget = useOnboardingStore((s) => s.setCalorieTarget);
 
-  // Measurements (step 8) asks for both, but a resumed or linked session can arrive
+  // Measurements (step 8) asks for all three, but a resumed or linked session can arrive
   // without them. Then there is no target to show (protein read 0 g), so the screen
   // asks for the missing one with the same wording the final setup check uses.
   const missingMeasurement =
@@ -44,15 +44,14 @@ export default function TargetsScreen() {
       ? t('onboarding.validation.heightMissing')
       : weightKg == null || weightKg <= 0
         ? t('onboarding.validation.weightMissing')
-        : null;
+        : t('onboarding.validation.ageMissing');
 
   const macros = useMemo(
     () =>
       deriveTargets({
-        age: age ?? 30,
+        // No substitution: without age, height or weight deriveTargets gives null.
+        age: age ?? 0,
         sex: sex ?? 'other',
-        // No median substitution: with no height or weight the figures are not
-        // shown (missingMeasurement above), so these zeros never reach the screen.
         height_cm: heightCm ?? 0,
         weight_kg: weightKg ?? 0,
         activity_level: activity ?? 'sedentary',
@@ -65,6 +64,21 @@ export default function TargetsScreen() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [draftError, setDraftError] = useState<string | undefined>();
+
+  // deriveTargets gives null without the measurements: no target to show.
+  if (!macros) {
+    return (
+      <OnbScaffold
+        step={10}
+        title={t('onboarding.targets.title')}
+        footer={<Button title={t('common.goBack')} onPress={() => navigate('/onboarding/measurements')} />}
+      >
+        <Text variant="body" color={color.secondaryLabel}>
+          {missingMeasurement}
+        </Text>
+      </OnbScaffold>
+    );
+  }
 
   const openSheet = () => {
     setDraft(String(macros.calories));
@@ -96,19 +110,6 @@ export default function TargetsScreen() {
     setSheetOpen(false);
   };
 
-  if (missingMeasurement) {
-    return (
-      <OnbScaffold
-        step={10}
-        title={t('onboarding.targets.title')}
-        footer={<Button title={t('common.goBack')} onPress={() => navigate('/onboarding/measurements')} />}
-      >
-        <Text variant="body" color={color.secondaryLabel}>
-          {missingMeasurement}
-        </Text>
-      </OnbScaffold>
-    );
-  }
 
   return (
     <OnbScaffold

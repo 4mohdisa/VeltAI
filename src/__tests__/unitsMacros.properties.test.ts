@@ -109,7 +109,7 @@ describe.each(SEEDS)('seed %i', (seed) => {
     const pick = pickFrom(seed);
     for (let i = 0; i < RUNS; i++) {
       const input = body(pick);
-      const targets = deriveTargets(input);
+      const targets = deriveTargets(input)!;
       expect({ input, whole: Object.values(targets).every((n) => Number.isInteger(n) && n >= 0) }).toEqual({ input, whole: true });
       expect({ input, floor: targets.calories >= calorieFloor(input.sex) }).toEqual({ input, floor: true });
       expect({ input, off: Math.abs(macroKcal(targets) - targets.calories) <= SPLIT_BAND }).toEqual({ input, off: true });
@@ -123,7 +123,7 @@ describe.each(SEEDS)('seed %i', (seed) => {
       const proteinKcal = Math.round(input.weight_kg * (input.goal === 'muscle' ? 2 : 1.8)) * 4;
       const from = Math.max(calorieFloor(input.sex), Math.ceil(proteinKcal / 0.75) + 10);
       const calorie_target = pick(range(from, CALORIE_TARGET_MAX, 1));
-      const targets = deriveTargets({ ...input, calorie_target });
+      const targets = deriveTargets({ ...input, calorie_target })!;
       expect({ input, calorie_target, off: Math.abs(macroKcal(targets) - calorie_target) <= SPLIT_BAND }).toEqual({
         input,
         calorie_target,
@@ -145,6 +145,6 @@ test.failing('a 300 kg muscle goal on a 1500 kcal target: the macros carry the t
     activity_level: 'sedentary',
     goal: 'muscle',
     calorie_target: 1500,
-  });
+  })!;
   expect(Math.abs(macroKcal(targets) - 1500)).toBeLessThanOrEqual(SPLIT_BAND);
 });

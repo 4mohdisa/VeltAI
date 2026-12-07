@@ -205,7 +205,12 @@
     "eyebrow": "Cibles quotidiennes",
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
-    "loadFailed": "Impossible de charger vos cibles recommandées."
+    "loadFailed": "Impossible de charger vos cibles recommandées.",
+    "needsMeasurements": {
+      "title": "Ajoutez vos mensurations",
+      "message": "Vos cibles viennent de votre âge, taille et poids. Ajoutez-les pour voir vos calories et protéines.",
+      "action": "Ajouter mes mensurations"
+    }
   },
   "addMenu": {
     "title": "Ajouter un repas",

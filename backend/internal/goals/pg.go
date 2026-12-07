@@ -168,11 +168,14 @@ func (s *PGStore) CompleteOnboarding(ctx context.Context, in OnboardingCompletio
 		return nil, nil, err
 	}
 
-	d := DeriveGoals(DeriveInput{
+	d, err := DeriveGoals(DeriveInput{
 		Age: in.Age, Sex: in.Sex, Height: in.Height, HeightUnit: in.HeightUnit,
 		Weight: in.Weight, WeightUnit: in.WeightUnit, ActivityLevel: in.ActivityLevel, Goal: in.Goal,
 		CalorieTarget: in.CalorieTarget,
 	})
+	if err != nil {
+		return nil, nil, err
+	}
 	// The user's manual calorie override wins over the derived value — that is
 	// the whole point of the "Adjust manually" step, which previously changed a
 	// number on screen and then discarded it. The handler has already checked it

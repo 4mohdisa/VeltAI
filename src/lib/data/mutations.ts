@@ -1029,6 +1029,8 @@ export async function savePlan(patch: { goal?: PlanGoal; activityLevel?: Activit
     if (patch.goal) profile.goal = goalTypeOf(patch.goal) ?? profile.goal;
     if (patch.activityLevel) profile.activityLevel = patch.activityLevel;
     const targets = deriveGoals(profile);
+    // No measurements, no targets: nothing is saved from blanks.
+    if (!targets) throw new Error('missing measurements');
     const saved = await api.goals.put({
       calorie_target: targets.calories,
       protein_target: targets.protein,

@@ -250,3 +250,4 @@ Nothing new is needed: `verify:go`, `verify:migrations` and `db:reset` refuse to
 - [ ] **Tap tool.** Approve a tap tool (Maestro with Java, or idb) to dismiss the reminders sheet on tab screens (2.10, 3.1, 4.1, 5.1 in SCREEN_PACK.md).
 - [ ] **Legal text.** The legal screens (9.1 Privacy Policy, 9.2 Terms of Service) show 'Pending legal review' placeholders; they need reviewed legal text before launch.
 - [ ] **Support address.** Decide whether the support address shown on 6.7 Support may be a Gmail address.
+- [ ] **Row 42 measurements.** Continue on the onboarding measurements screen stays enabled and shows the missing field inline on press (the 2026-08-08 decision against a silent disabled button); row 42 asked for disabled. Also, Add your measurements on Goals opens the onboarding measurements screen, as no Settings screen edits measurements. Confirm both, or ask for a disabled Continue or a Settings editor.

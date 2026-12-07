@@ -1,6 +1,7 @@
 package goals
 
 import (
+	"errors"
 	"math"
 
 	"lume/backend/internal/energy"
@@ -60,13 +61,21 @@ var activityFactors = map[string]float64{
 	"very_active": 1.9,
 }
 
+// ErrMissingMeasurements is DeriveGoals' answer when age, height or weight is
+// blank: a blank weight derived 0 g protein and a blank body the calorie floor.
+var ErrMissingMeasurements = errors.New("goals: missing measurements")
+
 // DeriveGoals mirrors src/lib/onboarding/deriveTargets.ts exactly (the ONE
 // client-side formula; src/lib/goals/derive.ts is only a thin adapter over
 // it — the audit of 2026-08-06 fixed this comment, which named the adapter
 // as the mirror): Mifflin–St Jeor BMR,
 // activity factor, goal adjustment, macro split. Frozen formula — keep in sync
-// with the app.
-func DeriveGoals(in DeriveInput) DerivedGoals {
+// with the app. Blank measurements return ErrMissingMeasurements, as the app's
+// deriveTargets returns null.
+func DeriveGoals(in DeriveInput) (DerivedGoals, error) {
+	if in.Age <= 0 || in.Height <= 0 || in.Weight <= 0 {
+		return DerivedGoals{}, ErrMissingMeasurements
+	}
 	heightCm := in.Height
 	if in.HeightUnit == "in" {
 		heightCm *= energy.InchToCm
@@ -119,5 +128,5 @@ func DeriveGoals(in DeriveInput) DerivedGoals {
 		Carbs:    int(carbs),
 		Fat:      int(fat),
 		Fibre:    int(fibre),
-	}
+	}, nil
 }

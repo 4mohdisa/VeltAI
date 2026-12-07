@@ -7,11 +7,13 @@
 // unit only affects how calories are shown/entered.
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { TextInput, View } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
 import { Card } from '@/components/display/Card';
 import { Skeleton } from '@/components/display';
+import { EmptyState } from '@/components/display/EmptyState';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { Button } from '@/components/forms/Button';
 import { FieldShell } from '@/components/forms/FieldShell';
@@ -22,7 +24,7 @@ import { showToast } from '@/components/display/toastStore';
 import { HealthDisclaimer } from '@/components/display/HealthDisclaimer';
 import { color, layout, radius, space, surface, textStyle } from '@/lib/design/tokens';
 import { useLargeText } from '@/lib/design/dynamicType';
-import { CALORIE_TARGET_MAX, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
+import { CALORIE_TARGET_MAX, NO_GOALS, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
 import { calorieFloor } from '@/lib/onboarding/deriveTargets';
@@ -82,7 +84,9 @@ function Goals({ session }: { session: number }) {
   const { data: aiRecommendation, isLoading, error, refetch } = useGoals();
   // The read only feeds the AI recommendation; custom targets are the user's own and stay editable.
   const aiLoading = !isCustom && isLoading;
-  const goals = isCustom ? customGoals : aiRecommendation;
+  // No server row and no measurements: there is no recommendation to show, only the way to add them.
+  const needsMeasurements = !isCustom && aiRecommendation == null;
+  const goals = (isCustom ? customGoals : aiRecommendation) ?? NO_GOALS;
 
   // Goal and activity feed the recommended targets; savePlan recomputes and saves them.
   const profile = useUserProfile();
@@ -239,6 +243,14 @@ function Goals({ session }: { session: number }) {
           hairline, the split control and the macro rows. */}
       {aiLoading ? (
         <Skeleton height={TARGETS_CARD_H} rounded={radius.xl} />
+      ) : needsMeasurements ? (
+        <EmptyState
+          icon="ruler"
+          title={t('goals.needsMeasurements.title')}
+          message={t('goals.needsMeasurements.message')}
+          actionLabel={t('goals.needsMeasurements.action')}
+          onAction={() => router.push('/onboarding/measurements')}
+        />
       ) : (
         <Card variant="elevated" style={{ gap: space.lg }}>
           {/* The design's calorie control: a borderless stat-large figure typed into
@@ -332,13 +344,15 @@ function Goals({ session }: { session: number }) {
         </Text>
       ) : null}
 
-      <TextField
-        label={t('goals.fibre')}
-        {...draft('fibre', String(goals.fibre), onFibre)}
-        editable={isCustom}
-        disabled={!isCustom}
-        keyboardType="numeric"
-      />
+      {needsMeasurements ? null : (
+        <TextField
+          label={t('goals.fibre')}
+          {...draft('fibre', String(goals.fibre), onFibre)}
+          editable={isCustom}
+          disabled={!isCustom}
+          keyboardType="numeric"
+        />
+      )}
 
       {isCustom && !reconciled ? (
         <Text variant="footnote" color={color.secondaryLabel}>
