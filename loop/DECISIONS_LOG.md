@@ -19431,3 +19431,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:34 Kept the Jev run (72%) that was followed last round; this round follows it again.
 - 2026-12-08 01:34 Named loop/phase4 first and kept the prompt to one step, per the max-steps rule in the notes.
 - 2026-12-08 01:34 Rows 37 and 38 stay with the 3D project, so no body figure files are touched.
+- 2026-12-08 01:35 Re-issued Row 11 step 1 as a single step with three files after the 5 hour usage limit (usage limit is not a stop reason).
+- 2026-12-08 01:35 Kept Jev's run signal (67%) and chose the same run step; Jev's 3% clean-finish figure is noted but the step is small enough to retry.
+- 2026-12-08 01:35 Did not choose stop: Row 41 and Row 11 are PARTIAL and the soak is not finished.
