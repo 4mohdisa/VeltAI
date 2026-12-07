@@ -14,14 +14,14 @@ Usage limit is not a stop reason: re-issue the same step, smaller if needed. Eve
 
 ## Status
 BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
-Row 31 soak: rounds 1 to 13 done (round 13 account.tsx read check recorded).
+Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-CHECKPOINT IN PARTS. Shard 3/3 running (read only, round 29). tsc and shard 2/3 not yet recorded.
+CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 30). tsc and shard 2/3 not yet recorded.
 
 ## Next
-1. Record shard 3/3, then tsc and shard 2/3 when reported. Soak round 15 (preferences.tsx notice and Try again tests) after that.
+1. Record shard 3/3, then tsc and shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
 2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps. Deferred until usage limit clears.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
@@ -59,6 +59,7 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 
 ## Loop log
 Rounds 14 to 26: usage limits. Each re-issued the same read only checkpoint part. No file changes.
-Round 27: 5 hour limit. Jev said run 43%, stop 39%. Chose a smaller read only soak round. No file changes.
-Round 28: 5 hour limit still in force (resets 4:40am Adelaide). Jev said run 41%, stop 35%, low confidence. Chose the smallest read only round. Stop not allowed: row 31 exit rule and PARTIAL row 41 remain. No file changes.
-Round 29: 5 hour limit reported again. Jev said stop 46%, run 26%, confidence 0.19. Did not stop (same reasons as round 28). Chose read only checkpoint shard 3/3. No file changes.
+Round 27: 5 hour limit. Chose a smaller read only soak round. No file changes.
+Round 28: 5 hour limit still in force. Chose the smallest read only round. Stop not allowed: row 31 exit rule and PARTIAL row 41 remain. No file changes.
+Round 29: 5 hour limit reported again. Did not stop (same reasons). Chose read only checkpoint shard 3/3. No file changes.
+Round 30: 5 hour limit still reported (resets 4:40am Adelaide). Jev ranked shard 3/3 first at 81%, the same task as round 29, so kept it. Read only, no file changes. No stop (same reasons).

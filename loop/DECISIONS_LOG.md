@@ -19293,3 +19293,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:19 Did not ask Isa: the no questions rule applies and the owner items are already parked.
 - 2026-12-08 01:19 Jev advisory (stop 46%, run 26%, confidence 0.19) not followed: stopping would leave PARTIAL and unfinished rows, and the reason is in the notes.
 - 2026-12-08 01:19 Kept the round read only so no unverified code changes land while the limit is in force.
+- 2026-12-08 01:19 Round 30: kept the read only shard 3/3 task. Jev ranked it first at 81%. It is the same task I picked in round 29 and it changes no files, so it cannot harm the branch while the usage limit lasts.
+- 2026-12-08 01:19 Round 30: no stop. Row 41 is still PARTIAL and the row 31 exit rule is not met, so the stop rule does not apply.
+- 2026-12-08 01:19 Round 30: Claude Code is still at the 5 hour limit (resets 4:40am Australia/Adelaide). This re-issue only retries the read only step.
