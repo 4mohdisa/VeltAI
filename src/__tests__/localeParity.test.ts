@@ -62,6 +62,8 @@ const ENGLISH_ONLY = new Set([
   'onboarding.measurements.targetRequired',
   // Log weight on the Goals screen (src/app/profile/goals.tsx).
   ...flatten(en.goals.logWeight, 'goals.logWeight').keys(),
+  // Your progress on the Goals screen (src/app/profile/goals.tsx).
+  ...flatten(en.goals.progress, 'goals.progress').keys(),
   'onboarding.targets.caloriesRange',
   'onboarding.measurements.heightRangeIn',
   'labelScan.amountTooLarge',

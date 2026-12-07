@@ -335,6 +335,14 @@
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
     "loadFailed": "Couldn't load your recommended targets.",
+    "progress": {
+      "title": "Your progress",
+      "weight": "Weight",
+      "loadFailed": "Couldn't load your weight history.",
+      "emptyNone": "Log your weight on two different days to see your trend.",
+      "emptyOne": "Log another weigh-in on a different day to see your trend.",
+      "summary": "Weight from {{from}} to {{to}}: {{start}} to {{end}}"
+    },
     "logWeight": {
       "action": "Log weight",
       "saved": "Weight saved.",

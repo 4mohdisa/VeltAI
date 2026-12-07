@@ -18961,3 +18961,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:11 Chose Row 39 item 2 step 1 because Isa's 8 Dec choice makes the Goals weigh-in the source of the progress trend, and the trend needs the entry first.
 - 2026-12-08 00:11 Re-sent the prompt with the branch rule (loop/phase4 only, no switching, pushing or merging) because the loop rejected the last prompt for lacking it.
 - 2026-12-08 00:11 Kept the step count at 8 and named Row 39 in the prompt so the stronger model runs.
+- 2026-12-08 00:15 Chose the weight trend before the Apple Health read: the trend uses the Log weight data already saved, and the Apple Health read needs the HealthKit mock and can wait. The notes listed the Apple Health read as step 2; it is now step 3 of item 2.
+- 2026-12-08 00:15 Same-day entries: the latest entry of each day is the chart point, and all entries stay in the list (the Log weight report asked for this decision in step 2 of the chart).
+- 2026-12-08 00:15 Row 39 is named in the prompt so the stronger model is used, as the brief requires for rows 37 to 39.
+- 2026-12-08 00:15 Row 41 (brand files) stays after row 39, per Isa's order in the notes.
+- 2026-12-08 00:15 Rewrote the rejected prompt to 5 numbered steps covering one screen (goals.tsx) and its data helper, naming Row 39 and the loop/phase4 branch rule, because the last prompt was rejected for 8 steps.
+- 2026-12-08 00:15 Kept the same-day rule already decided on 9 Dec (latest entry per day is the chart point), because it was agreed earlier and the Log weight report flagged it.
+- 2026-12-08 00:15 Chose Row 39 item 2 over Row 41 because it is the open PARTIAL row and was the stated Current step; Row 41 needs brand files the loop must download itself.
+- 2026-12-08 00:15 Skipped the Apple Health weight read for this round; it needs the HealthKit mock and is a later step of item 2.

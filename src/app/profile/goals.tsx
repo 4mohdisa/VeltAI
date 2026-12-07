@@ -7,11 +7,13 @@
 // unit only affects how calories are shown/entered.
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { TextInput, View } from 'react-native';
+import Svg, { Polyline } from 'react-native-svg';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
 import { Card } from '@/components/display/Card';
+import { ChartHeader } from '@/components/display/DetailChart';
 import { Skeleton } from '@/components/display';
 import { EmptyState } from '@/components/display/EmptyState';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
@@ -27,7 +29,10 @@ import { useLargeText } from '@/lib/design/dynamicType';
 import { CALORIE_TARGET_MAX, NO_GOALS, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
 import { api } from '@/lib/api';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
-import { isoDate } from '@/lib/date/localDate';
+import { bodyWeightPoints } from '@/lib/data/bodyWeightPoints';
+import { dayMonth } from '@/lib/data/energyRange';
+import { useBodyWeight } from '@/lib/data/useBodyWeight';
+import { fromIso, isoDate } from '@/lib/date/localDate';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
 import {
   BODY_WEIGHT_KG_MAX,
@@ -42,7 +47,7 @@ import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { TRAINING_DAYS } from '@/components/onboarding/trainingDays';
 import type { ActivityLevel } from '@/lib/types';
-import { displayToKcal, formatEnergy, kcalToDisplay, type WeightUnit } from '@/lib/units';
+import { displayToKcal, formatDecimal, formatEnergy, kcalToDisplay, type WeightUnit } from '@/lib/units';
 
 // Atwater factors (kcal per gram).
 const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
@@ -70,7 +75,7 @@ const TARGETS_CARD_H = 360;
 
 // Log weight: one number in the user's weight unit, saved as today's body weight.
 // Closed until asked for; a failed save keeps the typed number and offers Retry.
-function LogWeight({ unit, session }: { unit: WeightUnit; session: number }) {
+function LogWeight({ unit, session, onSaved }: { unit: WeightUnit; session: number; onSaved: () => void }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
@@ -104,6 +109,7 @@ function LogWeight({ unit, session }: { unit: WeightUnit; session: number }) {
       // A save that lands after the account changed is not this account's to confirm.
       if (queueSession() !== session) return;
       close();
+      onSaved();
       showToast({ message: t('goals.logWeight.saved'), tone: 'success' });
     } catch {
       setStatus('error');
@@ -133,6 +139,108 @@ function LogWeight({ unit, session }: { unit: WeightUnit; session: number }) {
       <Button title={t('common.save')} loading={status === 'saving'} onPress={save} />
       <Button title={t('common.cancel')} variant="tertiary" disabled={status === 'saving'} onPress={close} />
     </Card>
+  );
+}
+
+/** The weight trend's plot height and line width; no token is a chart height or a stroke. */
+const TREND_H = 120;
+const TREND_STROKE = 2;
+/** The plot's own horizontal units; the line is stretched to the card's width. */
+const TREND_W = 100;
+const MS_PER_DAY = 86_400_000;
+
+// Your progress: the logged weights as a line, one point per day, spaced by date.
+// A trend needs two days; with fewer the section says how to get one.
+function WeightProgress({ read, unit }: { read: ReturnType<typeof useBodyWeight>; unit: WeightUnit }) {
+  const { t } = useTranslation();
+  const { data: rows, isLoading, error, refetch } = read;
+  const points = useMemo(() => bodyWeightPoints(rows, unit), [rows, unit]);
+  const title = (
+    <Text variant="label" color={color.secondaryLabel} accessibilityRole="header" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+      {t('goals.progress.title')}
+    </Text>
+  );
+
+  if (isLoading) {
+    return (
+      <View style={{ gap: space.md }}>
+        {title}
+        <Skeleton height={TREND_H} rounded={radius.xl} />
+      </View>
+    );
+  }
+  if (error) {
+    return (
+      <View style={{ gap: space.md }}>
+        {title}
+        <LoadFailedNotice message={t('goals.progress.loadFailed')} onRetry={refetch} />
+      </View>
+    );
+  }
+  if (points.length < 2) {
+    return (
+      <View style={{ gap: space.md }}>
+        {title}
+        <Text variant="footnote" color={color.secondaryLabel}>
+          {t(points.length === 0 ? 'goals.progress.emptyNone' : 'goals.progress.emptyOne')}
+        </Text>
+      </View>
+    );
+  }
+
+  const first = points[0];
+  const last = points[points.length - 1];
+  const shown = (weight: number) => `${formatDecimal(weight, weight % 1 ? 1 : 0)} ${unit}`;
+  const start = fromIso(first.date).getTime();
+  // Whole days, rounded: a day with a daylight saving change is 23 or 25 hours long.
+  const dayOf = (date: string) => Math.round((fromIso(date).getTime() - start) / MS_PER_DAY);
+  const days = dayOf(last.date);
+  const weights = points.map((p) => p.weight);
+  const low = Math.min(...weights);
+  const span = Math.max(...weights) - low;
+  // The line keeps half its width clear of each edge; weights that are all equal run along the middle.
+  const plotH = TREND_H - TREND_STROKE;
+  const line = points
+    .map((p) => `${(dayOf(p.date) / days) * TREND_W},${TREND_STROKE / 2 + (span === 0 ? plotH / 2 : (1 - (p.weight - low) / span) * plotH)}`)
+    .join(' ');
+
+  return (
+    <View style={{ gap: space.md }}>
+      {title}
+      <Card variant="elevated" style={{ gap: space.md }}>
+        <ChartHeader title={t('goals.progress.weight')} note={shown(last.weight)} />
+        <View
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel={t('goals.progress.summary', {
+            from: dayMonth(first.date),
+            to: dayMonth(last.date),
+            start: shown(first.weight),
+            end: shown(last.weight),
+          })}
+        >
+          <Svg width="100%" height={TREND_H} viewBox={`0 0 ${TREND_W} ${TREND_H}`} preserveAspectRatio="none">
+            <Polyline
+              points={line}
+              fill="none"
+              stroke={color.label}
+              strokeWidth={TREND_STROKE}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </Svg>
+        </View>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text variant="caption" color={color.tertiaryLabel}>
+            {dayMonth(first.date)}
+          </Text>
+          <Text variant="caption" color={color.tertiaryLabel}>
+            {dayMonth(last.date)}
+          </Text>
+        </View>
+      </Card>
+    </View>
   );
 }
 
@@ -187,6 +295,7 @@ function Goals({ session }: { session: number }) {
     }
   };
   const planDisabled = isLoading || savingPlan;
+  const bodyWeight = useBodyWeight();
 
   // Training days have no backend field and no plan input: they stay in the
   // onboarding store, so a change never touches the activity level or targets.
@@ -299,7 +408,8 @@ function Goals({ session }: { session: number }) {
         }}
         options={TRAINING_DAYS.map((value) => ({ label: t(`goals.plan.trainingDaysOptions.${value}`), value }))}
       />
-      <LogWeight unit={weightUnit} session={session} />
+      <LogWeight unit={weightUnit} session={session} onSaved={bodyWeight.refetch} />
+      <WeightProgress read={bodyWeight} unit={weightUnit} />
       <SegmentedField
         variant="inset"
         compact

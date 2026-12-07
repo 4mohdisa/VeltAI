@@ -19,7 +19,11 @@ import { act, allText, findAll, renderScreen } from './helpers';
 const mockGetGoals = jest.fn();
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
-  return { ...actual, api: { ...actual.api, goals: { get: (...args: unknown[]) => mockGetGoals(...args) } } };
+  // The weight history read answers empty, so the goals read is the only one that can fail here.
+  return {
+    ...actual,
+    api: { ...actual.api, goals: { get: (...args: unknown[]) => mockGetGoals(...args) }, bodyWeight: { list: async () => [] } },
+  };
 });
 
 jest.mock('@/components/display/LoadingSkeleton', () => ({
