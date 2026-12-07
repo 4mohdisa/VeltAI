@@ -2,6 +2,7 @@
 import TrainingDaysScreen from '@/app/onboarding/training-days';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { router } from 'expo-router';
+import { ScrollView } from 'react-native';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 // Every asset is the number 1 under jest-expo; naming each training image tells them apart.
@@ -59,4 +60,17 @@ test('each training-day card shows its own clay image (row 36)', () => {
     ['3 to 4 days', ['training_3_4']],
     ['5 or more days', ['training_5_plus']],
   ]);
+});
+
+// Soak round 7: the header, a two-line title, four image cards and the Continue
+// footer need about 764 pt, more than a 4.7 inch phone has. The cards scroll
+// above the footer, so the last option can always be reached.
+test('the training-day cards sit in a scroll view, so the last one is reachable on a short screen', () => {
+  const tree = renderScreen(<TrainingDaysScreen />);
+  const scrollers = tree.root.findAllByType(ScrollView);
+  expect(scrollers).toHaveLength(1);
+  for (const label of ['0 days', '5 or more days']) {
+    expect(scrollers[0].findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
+  }
+  expect(scrollers[0].findAll((n) => n.props.accessibilityLabel === 'Continue')).toHaveLength(0);
 });

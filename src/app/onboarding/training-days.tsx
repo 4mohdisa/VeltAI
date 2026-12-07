@@ -32,8 +32,10 @@ export default function TrainingDaysScreen() {
   };
 
   return (
+    // Scrolls: with the clay images the four cards are taller than a short screen.
     <OnbScaffold
       step={3}
+      scroll
       title={t('onboarding.trainingDays.title')}
       footer={<Button title={t('onboarding.measurements.continue')} onPress={() => navigate('/onboarding/cuisine')} />}
     >

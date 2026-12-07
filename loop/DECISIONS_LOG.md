@@ -18916,3 +18916,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:21 Row 41 conflict: the handover says DIFFERENT, the notes say BUILT with owner check pending (brand files). Kept as the notes say for now. Reconcile in a later round by checking PHASE4_ROWS.md. Never copy brand logos.
 - 2026-12-07 20:21 Scroll fix reuses the existing scaffold option from goal.tsx (no new component) for the same clipping risk on activity.tsx.
 - 2026-12-07 20:21 Gates limited to tsc, eslint on changed files and changed tests per round (override 6 and checkpoint rules). Full suite on the next checkpoint.
+- 2026-12-07 20:22 Row 41 reconciled to BUILT with the text 'owner check pending' in its notes column. Reason: the brief rule says a row only Isa can finish is BUILT with that text, and brand files can only come from Isa. The handover's DIFFERENT is superseded.
+- 2026-12-07 20:22 Soak round 7 goes to training-days.tsx next, as the notes planned. Reason: the same four-card clipping was found on goal.tsx and activity.tsx, and this screen was not measured yet.
+- 2026-12-07 20:22 Round 7 makes no change if the screen fits. Reason: measure first, avoid an unneeded scroll change.
+- 2026-12-07 20:22 Row 31 stays PARTIAL until soak round 10 is complete. Reason: the brief's soak exit rule is 10 rounds on changed screens.
+- 2026-12-07 20:22 Jev's 96% 'run' signal agrees with the plan. Used it as advisory only.
