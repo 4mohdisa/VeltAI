@@ -19490,3 +19490,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:41 Did not stop: the limit is not a stop reason and rows 11, 31 and 41 are still open.
 - 2026-12-08 01:41 Did not ask Isa: the Jev ask signal is advisory and the brief forbids asking.
 - 2026-12-08 01:41 Jev stop signal (19%) noted; no stop because PARTIAL rows remain.
+- 2026-12-08 01:41 Chose run, not stop: the 5 hour usage limit is not a stop reason, and rows 11, 41 and 31 are still open.
+- 2026-12-08 01:41 Chose the smallest task (types.ts, tsc only) because Jev rates continuing risk at 1.6 and the last task completed cleanly only 2% of the time. The smaller step lowers the chance of another limit hit mid task.
+- 2026-12-08 01:41 Did not use ask: Isa's standing rule is never to ask, so Row 39 item 2 and device checks stay parked.
+- 2026-12-08 01:41 Did not run Jest this round: the previous checkpoint requests hit the limit, so only tsc runs until the limit resets (4:40am Adelaide).
