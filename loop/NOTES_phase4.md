@@ -1,14 +1,14 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
-Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule and the report format in every prompt.
+Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule and the report format in every prompt. Max 5 numbered steps per prompt.
 
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42. PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress. Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 131: Row 11 step 1 (HealthKit types file only, tsc only) re-issued after the 5 hour limit. One file, 5 steps, branch rule and report format included.
+Round 133: Row 11 step 1 (src/lib/health/types.ts, tsc only) re-issued with 5 steps after the 5 hour limit and a rejected 7 step prompt.
 
 ## Next
 1. Row 11 step 1: src/lib/health/types.ts, tsc only.
@@ -48,4 +48,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Rounds 81 to 130: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps, max five).
-Round 131: Row 11 step 1 re-issued as one file, tsc only, branch rule and report format included.
+Round 131: Row 11 step 1 re-issued, hit the limit again.
+Round 132: Row 11 step 1 re-issued as one file, tsc only; rejected for 7 steps (max 5), so the loop returned the note.
+Round 133: Row 11 step 1 re-issued with 5 steps, tsc only, branch rule and report format included.

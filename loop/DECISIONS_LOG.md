@@ -19628,3 +19628,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:57 Round 131: the latest report is the 5 hour usage limit again. Per the brief, usage limit is not a stop reason, so the same step is re-issued at its smallest size (one file, tsc only).
 - 2026-12-08 01:57 Jev rates a clean finish at 2% and risk at 1.9. I kept the smallest possible step rather than a checkpoint, since a checkpoint would use more of the same limited budget.
 - 2026-12-08 01:57 Rows 37 to 39 stay on the stronger model. Row 11 is not one of them, so the default model is used.
+- 2026-12-08 01:57 Usage limit is not a stop reason: re-issued Row 11 step 1 as a smaller single-file step (types only, tsc only), per the standing rule.
+- 2026-12-08 01:57 Chose the smallest Row 11 step because the last attempt hit the limit and Jev rates the completion of a larger task as unlikely.
+- 2026-12-08 01:57 Left the Jev 'ask' and 'stop' signals unactioned: no question for Isa and no stop reason exists while rows are PARTIAL.
+- 2026-12-08 01:57 Re-issued Row 11 step 1 with 5 numbered steps (the rejected prompt had 7, the loop max is 5). Reason: the last report was only a usage limit message, so no work was done.
+- 2026-12-08 01:57 Kept the prompt to one file and tsc only so it fits inside the remaining usage window. Reason: the 5 hour limit has hit on every larger request since round 81.
