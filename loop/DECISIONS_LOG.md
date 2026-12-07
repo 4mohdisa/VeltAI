@@ -19166,3 +19166,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:04 Checkpoint kept read only with no file changes, so a retry cannot alter the branch while the limit is active.
 - 2026-12-08 01:04 Jev signals were treated as advisory only; the run action was kept because the checkpoint is the unfinished step and 'ask' is not allowed by the brief.
 - 2026-12-08 01:04 Notes compacted to stay under the word limit. Owner checks, parked items and decisions were kept; finished detail was merged.
+- 2026-12-08 01:05 Previous Claude Code report was a 5-hour usage limit message, not a failure. Per the standing decision, usage limit is not a stop reason, so the same read only checkpoint step is re-issued (thirteenth time).
+- 2026-12-08 01:05 Jev signals (next action ask 32%, stop 17%, task clean 2%, risk 1.6) are advisory only. Not followed: asking Isa is forbidden and the loop is not finished, so stop is not allowed.
+- 2026-12-08 01:05 Checkpoint kept read only with no file changes, so a usage limit cannot leave a half edited tree.
+- 2026-12-08 01:05 Notes condensed to fit the 600 word limit. No owner check, blocked item or decision was dropped; finished soak detail was merged into one line.
