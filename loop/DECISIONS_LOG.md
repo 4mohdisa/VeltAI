@@ -19219,3 +19219,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:10 Chose the read only checkpoint because the loop note asks for it and shard 1/3 is already green, so the 5 hour limit message is not a code failure.
 - 2026-12-08 01:10 Kept the usage limit as a retry, not a stop reason, per the rules and Isa's 8 Dec decision.
 - 2026-12-08 01:10 Did not start row 11 yet, because the checkpoint must finish first so its result is not mixed with new file changes.
+- 2026-12-08 01:11 Latest Claude Code report was the 5 hour usage limit, which is not a stop reason; re-issued the unfinished checkpoint step as read only, per the Gotchas and Decisions in the notes.
+- 2026-12-08 01:11 Chose the read only checkpoint over row 11 because the shard results are still missing from the last full gate and must be recorded before new work.
+- 2026-12-08 01:11 Jev said run 50%, ask 36%, stop 14% with confidence 0.25. Kept run because the next step is read only and cannot change files; no concrete reason to stop.
+- 2026-12-08 01:11 Re-issued the same read only checkpoint step after the 5 hour usage limit, as the notes say.
+- 2026-12-08 01:11 Added the branch rule the loop rejected: work only on loop/phase4, no switch, commit, push or merge, with a branch check first.
+- 2026-12-08 01:11 Kept this round read only so the checkpoint results are clean before any soak round changes files.
+- 2026-12-08 01:11 Chose the checkpoint over Row 11 because the gates for shards 2/3 and 3/3 are still unrecorded.
+- 2026-12-08 01:11 Jev suggested ask or stop. Not followed: asking is not allowed, and the notes show the checkpoint is incomplete, not a reason to stop.
