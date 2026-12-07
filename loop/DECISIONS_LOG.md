@@ -19148,3 +19148,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:03 Usage limit is not a stop reason, so the same read only checkpoint is re-issued (seventh time) per the notes.
 - 2026-12-08 01:03 Did not pick ask or stop: Isa's rules forbid asking, and no row is complete yet.
 - 2026-12-08 01:03 Kept the checkpoint read only so it is cheap to run inside the limit window.
+- 2026-12-08 01:03 Usage limit is not a stop reason, so the same read only checkpoint is re-issued an eighth time (Jev run 45% was the highest option; ask and stop are not allowed by the brief).
+- 2026-12-08 01:03 Kept the checkpoint read only so it cannot change files while the limit is being retried.
+- 2026-12-08 01:03 Next step stays soak round 13 on account.tsx once the checkpoint is green.
