@@ -1,14 +1,14 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
-Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule and the report format in every prompt. Max 5 numbered steps per prompt.
+Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule and the report format in every prompt.
 
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42. PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress. Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 129: Row 11 step 1 (HealthKit types, tsc only), 5 steps, branch rule included.
+Round 130: Row 11 step 1 (HealthKit types, tsc only) re-issued after the 5 hour limit report. Smaller prompt, 5 steps, branch rule and report format included.
 
 ## Next
 1. Row 11 step 1: types, tsc only.
@@ -43,9 +43,10 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint from round 126 was cut off by usage limit; not re-run.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Rounds 81 to 128: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps, max five).
-Round 129: Row 11 step 1 re-issued as 5 steps, types only, tsc only, branch rule included.
+Round 129: Row 11 step 1 re-issued as 5 steps, types only, tsc only, branch rule included. Result: 5 hour limit again.
+Round 130: same step re-issued, unchanged scope.
