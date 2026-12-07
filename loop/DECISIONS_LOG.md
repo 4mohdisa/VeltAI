@@ -19305,3 +19305,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:20 Did not use ask: Isa does not answer questions during the week.
 - 2026-12-08 01:20 Jev risk score 1.9 noted; the prompt is read only with no file changes, so the risk of continuing is low for this round.
 - 2026-12-08 01:20 If the limit returns again after the 4:40am reset, the next rounds should keep to read only checkpoint parts, one per round.
+- 2026-12-08 01:21 Chose the read only shard 3 of 3 re-run because the last Claude Code report was a 5-hour usage limit and this is the smallest step that still moves the checkpoint forward.
+- 2026-12-08 01:21 Did not choose stop: Row 41 is PARTIAL, Row 11 is open and the row 31 exit rule is not met. Jev said stop 35% but its confidence is 0.02, so it is not a reason to stop.
+- 2026-12-08 01:21 Did not start Row 11 yet: it is a file change, and usage limits make a large edit risky while the checkpoint is incomplete.

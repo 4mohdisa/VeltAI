@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 32 after usage limits). tsc and shards 1/3 (green earlier) and 2/3 need re-recording.
+CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 33 after usage limits). tsc, shard 1/3 (green earlier) and shard 2/3 need re-recording.
 
 ## Next
 1. Record shard 3/3, then tsc and shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
@@ -59,4 +59,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 
 ## Loop log
 Rounds 14 to 31: 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or read only soak round. No file changes.
-Round 32: re-issued shard 3/3 read only, smallest part. Jev risk 1.9 high noted; read only so accepted. No stop (Row 11, Row 41 WHOOP and the row 31 exit rule still open).
+Round 32: re-issued shard 3/3 read only. Jev risk 1.9 high noted; read only so accepted.
+Round 33: usage limit again. Re-issued shard 3/3 read only, smallest step. Jev risk 1.6, next action stop 35% but confidence 0.02, so run. No stop (Row 11, Row 41 WHOOP and the row 31 exit rule still open).
