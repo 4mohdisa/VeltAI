@@ -18773,3 +18773,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:16 Added the explicit loop/phase4 branch rule and no git commit or push to the prompt.
 - 2026-12-07 19:16 Legal URLs use the lume.fit paths from the existing repo if present, otherwise the stated defaults; recorded in step 2.
 - 2026-12-07 19:16 Legal page text and es/fr translations are not touched here; legal review text stays on Isa's list.
+- 2026-12-07 19:22 Row 35 counted BUILT from the latest Claude Code report (legal links open lume.fit). Notes had it as DIFFERENT, so the notes were stale.
+- 2026-12-07 19:22 Ignored the old handover summary (row 31 soak, 40 of 41 BUILT). It conflicts with the 7 Dec reopening, which says rows 35 to 39 must still be done. Followed the 7 Dec order.
+- 2026-12-07 19:22 Row 36 prompt capped at 5 steps, one screen or component each, with the branch rule, per the validator.
+- 2026-12-07 19:22 Row 36 no simulator run; the flow is in row 23.
+- 2026-12-07 19:22 Row 36 chosen over 40 and 41 because it is next in the Isa order (35, 36, 40, 41, 37, 38, 39).
+- 2026-12-07 19:23 Chose row 36 because the latest report recommends it and override order is 36, 40, 41, 37, 38, 39.
+- 2026-12-07 19:23 Split row 36 into one component per round because the validator rejected the last prompt for asking for more than one screen or component.
+- 2026-12-07 19:23 Row 36 stays PARTIAL until every onboarding step shows its image; leftovers go to Parked, not a new round.
+- 2026-12-07 19:23 No es or fr edits (override 1).
