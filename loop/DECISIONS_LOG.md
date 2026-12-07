@@ -18882,3 +18882,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:04 Used the one allowed follow-up (override 6) for the flagged row 39 item 1 report: fix the stale MuscleChart comment and the row 37 note. Both are small and were named in the report.
 - 2026-12-07 20:04 Left the onboarding body type cards using decorative prop for later. Not in this prompt to keep it to one component.
 - 2026-12-07 20:04 Row 39 item 2 is next after this follow-up. Jev ranked run highest (68%); agreed, the follow-up is cheap and clears the flag.
+- 2026-12-07 20:05 Chose row 39 item 2 because override 13 orders 39 after 40 but row 39 is PARTIAL and item 1 is done; finishing the row's core spec first keeps the soak deadline.
+- 2026-12-07 20:05 Stop is not allowed: rows 39, 40 and 31 are PARTIAL and row 41 is DIFFERENT (parked on brand files), so the loop continues.
+- 2026-12-07 20:05 Left the row 40 snowflake and the onboarding decorative prop as candidates, not done, to keep one step per round.
+- 2026-12-07 20:05 Prompt tells Claude Code to read the row 39 spec in PHASE4_ROWS.md instead of restating it, so the spec stays in one place.
+- 2026-12-07 20:05 No simulator in this round per override 7.

@@ -2,7 +2,7 @@
 NOT FINISHED. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL.
 
 ## FIRST NOW
-1. Row 39 (BodyFigure heat map): PARTIAL. Item 1 done in round 33 (muscles.tsx, front and back figures). Flagged partly done; round 34 is the one allowed follow-up (MuscleChart comment, row 37 note). Next: item 2, Goals 'Your progress' figure with mapping tests.
+1. Row 39 (BodyFigure heat map): PARTIAL. Item 1 done (muscles.tsx heat map). Item 2 in progress: Goals 'Your progress' figure with mapping tests. Round 34 follow-up done (MuscleChart comment fixed, row 37 note fixed).
 2. Row 40 item 3 (freeze snowflake): PARTIAL. After row 39 or when a slot frees.
 3. Row 41 brand icons: DIFFERENT, parked, waiting on brand files (OWNER_CHECKS_phase4.md). Do not redraw logos.
 4. After row 39 is BUILT: 10 soak rounds on changed screens, then stop. Row 31 soak runs then.
@@ -13,7 +13,7 @@ Every prompt: loop/phase4 only, never switch, push, merge or commit. Never edit 
 Owner check pending: 20, 23, 26, 27, 32, 33, 41 (brand files).
 
 ## Round log
-Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40 (streak BUILT round 26). Round 22: row 41 parked. Round 27: row 37 BUILT (silhouettes only). Rounds 28-29: row 38 prompt rejected then rewritten to one screen. Round 30: row 38 BUILT. Round 31: row 39 PARTIAL (front and back, highlights, per region paths, 16 render tests). Round 32: checkpoint green (tsc 0 errors, 646 suites, 5,501 tests). Round 33: row 39 item 1 done (muscles.tsx heat map, 5 render tests, en only label), flagged partly done.
+Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40 (streak BUILT round 26). Round 22: row 41 parked. Round 27: row 37 BUILT (silhouettes only). Rounds 28-30: row 38 BUILT. Round 31: row 39 PARTIAL (front and back, highlights, per region paths, 16 render tests). Round 32: checkpoint green (tsc 0 errors, 646 suites, 5,501 tests). Round 33: row 39 item 1 done. Round 34: follow-up done (MuscleChart comment, row 37 note). Round 35: row 39 item 2 prompt issued.
 
 ## Row 37 gaps (carry into 39)
 Not built: sex presets (male, female, neutral), body fat and muscle 0 to 1, debug preview route.
@@ -24,7 +24,6 @@ Sex-matched figures on body type cards (needs sex presets, row 37 gap).
 Onboarding body type cards could use BodyFigure decorative prop (each card has its own label).
 VoiceOver on figures: check on device in row 23.
 Figure label strings (onboarding.bodyType.figureLabel, figureLabelBack) en only per override 1.
-MuscleChart.tsx top comment says body not built: fixed in round 34.
 
 ## Problems from earlier rows (not fixed)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.
