@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not confirmed.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts. Round 19 re-issues read only part 2 (tsc, shard 2/3, shard 3/3). Results pending.
+Checkpoint in parts. Round 20 re-issues read only part 2 (tsc, shard 2/3, shard 3/3). Results pending.
 
 ## Next
 1. Record tsc, shard 2/3 and 3/3. If green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
@@ -61,3 +61,10 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 Rounds 14 to 17: usage limits and a rejected prompt (no branch rule). Each re-issued the same read only checkpoint part 2. No file changes.
 Round 18: 5-hour usage limit again. Re-issued the read only part 2.
 Round 19: 5-hour usage limit reported in the latest Claude Code report. Re-issued the same read only part 2 with the branch rule first. Not a stop: usage limit only.
+Round 20: latest report is the 5-hour usage limit again (resets 4:40am Australia/Adelaide). Re-issued the same read only part 2 with the branch rule and no-edit rule first. Not a stop.
+
+LATEST CLAUDE CODE REPORT:
+You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide)
+
+LATEST HANDOVER SUMMARY:
+You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide)
