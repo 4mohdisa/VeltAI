@@ -145,9 +145,10 @@ export default function MeasurementsScreen() {
     if (next === 'ftin') {
       const cm = parseDecimal(heightCmText);
       if (cm != null) {
-        const totalIn = cm / INCH_TO_CM;
+        // Whole inches first: rounding what is left after the feet made 182 cm read 5 ft 12 in.
+        const totalIn = Math.round(cm / INCH_TO_CM);
         setFeetText(String(Math.floor(totalIn / 12)));
-        setInchesText(String(Math.round(totalIn % 12)));
+        setInchesText(String(totalIn % 12));
       }
     } else {
       const cm = heightToCm();

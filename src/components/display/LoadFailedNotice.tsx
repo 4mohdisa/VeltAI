@@ -11,7 +11,10 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
-import { color, radius, space, surface } from '@/lib/design/tokens';
+import { color, layout, radius, space, surface, type } from '@/lib/design/tokens';
+
+/** Retry is one line of footnote text; this much above and below makes it a 44 pt touch area with no layout change. */
+const RETRY_SLOP = (layout.tapTarget - type.footnote.lineHeight) / 2;
 
 export type LoadFailedNoticeProps = {
   /** Names WHAT failed ("Couldn't load your streak."). Never a reason — the
@@ -44,7 +47,14 @@ export function LoadFailedNotice({ message, onRetry, style }: LoadFailedNoticePr
         {message}
       </Text>
       {onRetry ? (
-        <Pressable onPress={onRetry} haptic={false} minTapTarget={false} accessibilityRole="button" accessibilityLabel={t('common.tryAgain')}>
+        <Pressable
+          onPress={onRetry}
+          haptic={false}
+          minTapTarget={false}
+          hitSlop={{ top: RETRY_SLOP, bottom: RETRY_SLOP }}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.tryAgain')}
+        >
           <Text variant="footnote" color={color.label}>
             {t('common.tryAgain')}
           </Text>

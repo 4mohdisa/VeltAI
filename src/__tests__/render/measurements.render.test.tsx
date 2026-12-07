@@ -1,12 +1,22 @@
 // The "A few more details" screen — the one where Continue did nothing.
 // These EXECUTE the screen; they are not source-text greps.
 import MeasurementsScreen from '@/app/onboarding/measurements';
+import i18n from '@/lib/i18n';
+import en from '@/lib/i18n/locales/en.json';
+import es from '@/lib/i18n/locales/es.json';
+import fr from '@/lib/i18n/locales/fr.json';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { router } from 'expo-router';
 import { act, renderScreen, buttonWithTitle, allText, findAll } from './helpers';
 
 beforeEach(() => {
   useOnboardingStore.getState().reset();
+});
+
+afterEach(async () => {
+  await act(async () => {
+    await i18n.changeLanguage('en');
+  });
 });
 
 test('SYMPTOM 2: Continue is not a dead control on an empty form', () => {
@@ -240,4 +250,33 @@ test('ITEM 5: the ft/in the user typed are restored verbatim, not recomputed fro
   const inches = findAll(second, (p) => p.accessibilityLabel === 'Height, inches')[0];
   expect(feet?.props.value).toBe('5');
   expect(inches?.props.value).toBe('11');
+});
+
+// Soak round 2: 182 cm is 71.65 in. Rounding the inches left over after the feet
+// gave 5 ft 12 in and an inches error the moment the unit changed; it is 6 ft 0 in.
+describe.each([
+  ['en', en],
+  ['es', es],
+  ['fr', fr],
+])('%s: cm to ft/in never makes 12 inches', (lang, locale) => {
+  const m = locale.onboarding.measurements;
+
+  test.each([
+    ['182', '6', '0'],
+    ['152', '5', '0'],
+    ['180', '5', '11'],
+  ])('%s cm becomes %s ft %s in, with no height error', async (cm, feet, inches) => {
+    await act(async () => {
+      await i18n.changeLanguage(lang);
+    });
+    const tree = renderScreen(<MeasurementsScreen />);
+    const field = (label: string) => findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
+    act(() => (field(m.heightCmA11y).props.onChangeText as (t: string) => void)(cm));
+    act(() => (findAll(tree, (p) => p.accessibilityLabel === m.unitFtIn)[0].props.onPress as () => void)());
+
+    expect(field(m.heightFeetA11y).props.value).toBe(feet);
+    expect(field(m.heightInchesA11y).props.value).toBe(inches);
+    expect(field(m.heightFeetA11y).props.error).toBeUndefined();
+    expect(field(m.heightInchesA11y).props.error).toBeUndefined();
+  });
 });

@@ -18897,3 +18897,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:08 Rows 39 and 40 closed as BUILT with leftovers parked. Override 2 time box (15 rounds) was exceeded. Row 39 item 2 (progress figure) needs Isa's weigh-in source decision. Row 40 items (1) and (3) parked; snowflake device check waits for row 23. This resolves the conflict between the round 36 notes and the latest report, which kept 39 PARTIAL.
 - 2026-12-07 20:08 Row 40 leftovers parked, not picked next, because the time box is spent and a soak round covers the changed screens better.
 - 2026-12-07 20:08 Row 31 soak stays PARTIAL until 10 clean rounds on rows 34 to 42 changed screens.
+- 2026-12-07 20:11 Soak round 2 on the onboarding measurements screen, as the last report recommended and the notes list it (one screen per round).
+- 2026-12-07 20:11 Used the notes status (row 40 closed on the time box, row 41 BUILT with owner check) over the older handover (40 PARTIAL). Row 40 leftovers are parked, so no stop is possible until soak ends.
+- 2026-12-07 20:11 Jev asked for a question at 60 percent; kept run because this is a bounded soak step and Isa said never to ask.
+- 2026-12-07 20:11 The two Goals product decisions (zero targets in Custom, misleading save message) go to OWNER_CHECKS_phase4.md, not to a question to Isa.
+- 2026-12-07 20:11 Retry hit area fix is limited to a transparent hit area so the look does not change, and every other user of the notice is checked.
