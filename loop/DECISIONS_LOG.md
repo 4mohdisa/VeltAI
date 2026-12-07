@@ -19661,3 +19661,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:01 Round 143: the read-only checkpoint from rounds 141 and 142 returned no result, so I replaced it with the smallest open step (Row 11 step 1, types only, tsc only). A checkpoint can run after the next result comes back.
 - 2026-12-08 02:01 Kept Row 41 PARTIAL and Row 31 soak open. No row was marked BUILT this round.
 - 2026-12-08 02:01 Jev suggested running (79%). I kept run, which matches its signal and the notes.
+- 2026-12-08 02:01 Round 144 re-issues Row 11 step 1 as a single small step because rounds 140 to 142 returned only usage limit messages and round 143 gave no result.
+- 2026-12-08 02:01 Checkpoint and soak work wait until Row 11 step 1 returns a clean result, so the next step stays small.
+- 2026-12-08 02:01 Jev suggests running (74 percent), which matches this choice. Advisory only.
