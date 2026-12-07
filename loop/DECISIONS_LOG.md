@@ -19605,3 +19605,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:54 Re-issued Row 11 step 1 as the smallest task after the 5 hour usage limit report; usage limit is not a stop reason.
 - 2026-12-08 01:54 Jev ranks run at 84% but gives 2% for clean completion of the last task, so kept the smallest possible step (types only, tsc only).
 - 2026-12-08 01:54 Did not add the mock provider in this round; it stays as step 2 to keep the round small.
+- 2026-12-08 01:54 Round 125: Jev says run (50%) and the loop note asks for a checkpoint, so I chose the checkpoint over Row 11 step 1 while usage limits keep blocking step work.
+- 2026-12-08 01:54 Kept Row 11 step 1 queued after the checkpoint; no change to row status.

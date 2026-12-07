@@ -12,20 +12,21 @@ Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not
 - Row 42 Continue disabled until measurements are valid.
 
 ## Status
-BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress. Row 31 soak: rounds 1 to 13 done, round 14 done (preferences notice, Try again).
+BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress. Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 124: Row 11 step 1 re-issued (HealthProvider types, tsc only).
+Round 125: checkpoint (tsc and full Jest, no file changes). Row 11 step 1 still queued.
 
 ## Next
-1. Row 11 step 1: types, tsc only (in progress).
-2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
-3. Row 41 Apple Health part after row 11 step 2.
-4. Row 31 soak rounds on screens with no round yet (Try again paths).
-5. Row 39 item 2: only after Isa picks a weigh-in source.
-6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (when usage allows).
-7. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Checkpoint result (round 125).
+2. Row 11 step 1: types, tsc only.
+3. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
+4. Row 41 Apple Health part after row 11 step 2.
+5. Row 31 soak rounds on screens with no round yet (Try again paths).
+6. Row 39 item 2: only after Isa picks a weigh-in source.
+7. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (when usage allows).
+8. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device: figure, Retry, goal scroll, activity, training days, body type, muscle rows, VoiceOver, grey flame, Strava card width.
@@ -51,7 +52,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded. Round 125 checkpoint requested by loop note.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
@@ -59,3 +60,4 @@ Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 122: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
 Round 123: Row 11 step 1 parked. Soak round 14 run instead.
 Round 124: usage limit report again. Row 11 step 1 re-issued as types only, tsc only.
+Round 125: latest report was the 5 hour usage limit. Loop note asked for a checkpoint, so run tsc and full Jest with no file changes.
