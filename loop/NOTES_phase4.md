@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not confirmed.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts. Usage limit hit again on part 1. Re-issued read only part 2 (tsc, shard 2/3, shard 3/3) with the branch rule stated first. Results pending.
+Checkpoint in parts. Round 15 re-issues the read only part 2 (tsc, shard 2/3, shard 3/3) after the usage limit hit again. Results pending.
 
 ## Next
 1. Record tsc, shard 2/3 and 3/3. If green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
@@ -55,7 +55,8 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Not fixed: Health read only tested against mock; wide Strava logo untested on device; purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint in parts: shard 1/3 green earlier. Shards 2/3 and 3/3 re-issued read only, results pending.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Shard 1/3 green earlier. Shards 2/3 and 3/3 re-issued read only, results pending.
 
 ## Loop log
-Round 14: previous prompt rejected (no loop/phase4 branch rule). Re-issued read only checkpoint part 2 with the branch rule first. No file changes. Jev: run 45 percent, chosen.
+Round 14: previous prompt rejected (no loop/phase4 branch rule). Re-issued read only checkpoint part 2. No file changes. Jev: run 45 percent, chosen.
+Round 15: latest report was the 5 hour usage limit (resets 4:40am Australia/Adelaide). Re-issued the same read only checkpoint part 2 with the branch rule first. No file changes. Jev: run 47 percent, chosen (advisory, confidence low). Not a stop: usage limit only.
