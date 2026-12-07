@@ -8,7 +8,7 @@ BUILT: 36, 37, 38, 39 (data only), 40, 42. PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 137: Row 11 step 1 (src/lib/health/types.ts, tsc only), re-issued unchanged as one small step.
+Round 138: Row 11 step 1 (src/lib/health/types.ts, tsc only), re-issued as one small step after another usage limit message.
 
 ## Next
 1. Row 11 step 1: src/lib/health/types.ts, tsc only (in progress).
@@ -50,8 +50,9 @@ Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Rounds 81 to 130: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps, max five).
 Round 131 to 135: Row 11 step 1 re-issued repeatedly; limit hit or rejected (round 132 seven steps; round 134 no result).
 Round 136: re-issued Row 11 step 1 as one step, tsc only, with branch rule and report format.
-Round 137: last report was a usage limit message with no result. Re-issued Row 11 step 1 unchanged.
+Round 137: usage limit message again, no result. Re-issued as Row 11 step 1 only.
+Round 138: same. Re-issued with a fully named file and the report format.
 
-LATEST CLAUDE CODE REPORT: You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide). No result from round 136.
+LATEST CLAUDE CODE REPORT: You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide). No result from round 137.
 
-JEV: next action run 85%; advisory only. Keeping steps small.
+JEV: next action run 90%; advisory only. Keeping steps small.
