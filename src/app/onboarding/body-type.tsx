@@ -1,11 +1,12 @@
 // Body type — single-select onboarding step (mirrors goal/activity: pick, fire a
-// selection haptic, auto-advance after a beat). Each option carries an emoji + a
-// description sub-line, so it uses a small local card instead of OptionCard
-// (icon+label only). Reduce Motion → navigate immediately, no delay.
+// selection haptic, auto-advance after a beat). Each option carries its
+// BodyFigure + a description sub-line, so it uses a small local card instead of
+// OptionCard (icon+label only). Reduce Motion → navigate immediately, no delay.
 import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { BodyFigure } from '@/components/onboarding/BodyFigure';
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
@@ -16,37 +17,37 @@ import { navigate } from '@/lib/nav';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { BodyType } from '@/lib/types';
 
+// Fits inside the card's two text lines (46 pt), so the card keeps its height.
+const FIGURE_HEIGHT = 44;
+
 const TYPES = [
-  { value: 'skinny', emoji: '🦴', labelKey: 'onboarding.bodyType.skinny', descKey: 'onboarding.bodyType.skinnyDesc' },
+  { value: 'skinny', labelKey: 'onboarding.bodyType.skinny', descKey: 'onboarding.bodyType.skinnyDesc' },
   {
     value: 'skinny_fat',
-    emoji: '🤷',
     labelKey: 'onboarding.bodyType.skinnyFat',
     descKey: 'onboarding.bodyType.skinnyFatDesc',
   },
-  { value: 'average', emoji: '⚖️', labelKey: 'onboarding.bodyType.average', descKey: 'onboarding.bodyType.averageDesc' },
+  { value: 'average', labelKey: 'onboarding.bodyType.average', descKey: 'onboarding.bodyType.averageDesc' },
   {
     value: 'overweight',
-    emoji: '🍔',
     labelKey: 'onboarding.bodyType.overweight',
     descKey: 'onboarding.bodyType.overweightDesc',
   },
   {
     value: 'muscular',
-    emoji: '💪',
     labelKey: 'onboarding.bodyType.muscular',
     descKey: 'onboarding.bodyType.muscularDesc',
   },
-] as const satisfies readonly { value: BodyType; emoji: string; labelKey: string; descKey: string }[];
+] as const satisfies readonly { value: BodyType; labelKey: string; descKey: string }[];
 
 function BodyCard({
-  emoji,
+  bodyType,
   label,
   desc,
   selected,
   onPress,
 }: {
-  emoji: string;
+  bodyType: BodyType;
   label: string;
   desc: string;
   selected: boolean;
@@ -77,7 +78,7 @@ function BodyCard({
         backgroundColor: selected ? color.black : color.white,
       }}
     >
-      <Text style={{ fontSize: 26 }}>{emoji}</Text>
+      <BodyFigure bodyType={bodyType} size={FIGURE_HEIGHT} tint={fg} />
       <View style={{ flex: 1, gap: space.xs }}>
         <Text variant="bodyBold" color={fg}>
           {label}
@@ -123,7 +124,7 @@ export default function BodyTypeScreen() {
         {TYPES.map((type) => (
           <BodyCard
             key={type.value}
-            emoji={type.emoji}
+            bodyType={type.value}
             label={t(type.labelKey)}
             desc={t(type.descKey)}
             selected={bodyType === type.value}

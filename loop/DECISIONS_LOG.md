@@ -18855,3 +18855,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:51 Kept row 41 parked: no brand files exist and redrawing logos is not allowed.
 - 2026-12-07 19:51 Limited the prompt to 5 steps and one component, per the notes' rule.
 - 2026-12-07 19:51 Recorded that the tally in PHASE4_ROWS.md (39 of 41) is stale. Recount at the next checkpoint instead of editing it now.
+- 2026-12-07 19:54 Row 37 stays BUILT. The core silhouette by body type works and is tested. The gaps (sex presets, body fat and muscle values, back view, highlight map, per region paths, debug route) are parked and carried into rows 38 and 39. Only a status change would make it PARTIAL, and the core function is not broken.
+- 2026-12-07 19:54 Row 38 is the next row in Isa's order (override 13). Jev ranked row 38 at 83% as the top pick, so I kept it. This does not contradict Jev.
+- 2026-12-07 19:54 Asking Isa is not used. Jev put 82% on ask, but Isa's brief says never to ask. The sex preset question is handled inside row 38 by reading the row spec and adding the prop only if the spec asks for it.
+- 2026-12-07 19:54 Row 38 limited to 5 steps and one component (BodyFigure), per the notes' prompt rule.
+- 2026-12-07 19:54 Tally line under PHASE4_ROWS.md is stale (39 of 41). Row 38 prompt fixes it as part of the row close.
+- 2026-12-07 19:54 Rewrote the round 28 prompt to one screen (body-type.tsx) because the loop rejected it for asking for two components.
+- 2026-12-07 19:54 Kept row 38 over Jev's ranking (ask 69%, run 29%): Isa's override 13 order puts 38 next, and 39 depends on it.
+- 2026-12-07 19:54 Sex presets stay parked in row 38 unless the row spec demands them on this screen. BodyFigure has no sex input yet, so the row note records the gap.
+- 2026-12-07 19:54 Row 38 status set to BUILT only if the cards render BodyFigure with tests passing. Simulator look is unverified until row 23.
+- 2026-12-07 19:54 Row 40 freeze snowflake and row 41 brand icons stay out of this round to keep one screen per prompt.

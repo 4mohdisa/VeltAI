@@ -104,3 +104,32 @@ test('picking a body type navigates to the next onboarding route', () => {
     jest.useRealTimers();
   }
 });
+
+// Row 38: each card draws the BodyFigure for its own body type, in place of an emoji.
+describe('Row 38: body figures on the cards', () => {
+  const b = en.onboarding.bodyType;
+  const cardFor = (tree: ReturnType<typeof renderScreen>, key: (typeof optionKeys)[number]) =>
+    findAll(tree, (p) => p.accessibilityLabel === b[key] && typeof p.onPress === 'function')[0];
+  const figuresIn = (card: ReturnType<typeof cardFor>) => card.findAll((n) => n.props.testID === 'body-figure');
+
+  test('every card holds the figure for its own body type, and the screen has no emoji', () => {
+    const tree = renderScreen(<BodyTypeScreen />);
+    for (const key of optionKeys) {
+      const labels = new Set(figuresIn(cardFor(tree, key)).map((n) => n.props.accessibilityLabel));
+      expect(labels).toEqual(new Set([`${b[key]} body figure`]));
+    }
+    expect(allText(tree)).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+
+  test('tapping a card still selects it', () => {
+    (useReduceMotion as jest.Mock).mockReturnValue(true);
+    const tree = renderScreen(<BodyTypeScreen />);
+    expect(cardFor(tree, 'muscular').props.accessibilityState).toEqual({ selected: false });
+
+    act(() => (cardFor(tree, 'muscular').props.onPress as () => void)());
+
+    expect(useOnboardingStore.getState().body_type).toBe('muscular');
+    expect(cardFor(tree, 'muscular').props.accessibilityState).toEqual({ selected: true });
+    expect(cardFor(tree, 'skinny').props.accessibilityState).toEqual({ selected: false });
+  });
+});
