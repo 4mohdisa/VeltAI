@@ -19738,3 +19738,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:09 Re-issued the read only checkpoint for round 162 with the loop/phase4 rule at the top, because the usage limit cut off every previous attempt. Kept it to 5 short steps.
 - 2026-12-08 02:09 Kept Row 11 step 2 as the next task after the checkpoint passes, since Row 41 Apple Health waits on it.
 - 2026-12-08 02:09 Did not stop: rows 11, 41 and 31 are not BUILT and usage limit is not a stop reason.
+- 2026-12-08 02:09 Run, not stop: the 5 hour usage limit is not a stop reason, and no row is BUILT for all of rows 11 and 41 yet.
+- 2026-12-08 02:09 Kept the checkpoint read only and short: Jev rates the risk high and the last task clean at 2 percent, so a smaller task is safer after repeated usage limits.
+- 2026-12-08 02:09 Did not treat the repeated usage limit as a dangerous or destructive condition, so no stop.
