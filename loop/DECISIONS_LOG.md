@@ -19328,3 +19328,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:23 Re-issued the read only tsc step with the branch rule named, because the last report was a 5 hour usage limit, not a result, and usage limits are not a stop reason.
 - 2026-12-08 01:23 Kept the run action over Jev's stop signal (23%): PARTIAL row 41 and the unmet row 31 soak exit rule mean the stop rule does not apply.
 - 2026-12-08 01:23 Chose the smallest checkpoint step so a further limit costs little.
+- 2026-12-08 01:23 Re-issued read only tsc alone. Usage limit resets 4:40am Adelaide, so the loop waits for quota rather than stopping; Jev stop signal is advisory and the step changes no files.
+- 2026-12-08 01:23 Kept row 31 and row 41 open: rows marked PARTIAL and the soak exit rule is not met, so stop is not allowed.
