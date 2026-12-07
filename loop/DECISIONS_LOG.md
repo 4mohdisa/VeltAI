@@ -19527,3 +19527,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:45 Re-issued Row 11 step 1 as the same small task after the 5 hour usage limit, per the standing rule that usage limits are not a stop reason.
 - 2026-12-08 01:45 Jev stop signal (30%) not followed: rows 11 and 41 are still PARTIAL, so the stop rule does not apply. Jev's last-task-clean signal (2%) is noted, which is why the step is kept as small as possible.
 - 2026-12-08 01:45 Kept the branch rule in the prompt because round 80 was rejected without it.
+- 2026-12-08 01:45 Re-issued Row 11 step 1 as a types only step with tsc only. The last report was a 5 hour usage limit message, not a failed task, and the rule says a limit is not a stop reason.
+- 2026-12-08 01:45 Jev stop signal (28%) not followed: its confidence is 0.20, and the step is read only and types only, so the risk of continuing is low. Rows 11 and 41 are still PARTIAL, and the rules forbid stopping while any row is PARTIAL.
+- 2026-12-08 01:45 Row 41 WHOOP stays as an owner check (Isa's terms and logo files), so it does not block the loop.
