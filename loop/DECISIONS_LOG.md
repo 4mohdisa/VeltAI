@@ -19568,3 +19568,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:50 Stop rejected: row 31 exit rule and PARTIAL rows 11 and 41 are still open, so the header forbids stopping.
 - 2026-12-08 01:50 Checkpoint deferred to a later round: it hit the usage limit twice and is read only, so a small write task goes first.
 - 2026-12-08 01:50 Jev stop advice (28%) not followed: the current-state header and Isa's rules say never stop while a row is PARTIAL or DIFFERENT.
+- 2026-12-08 01:50 Round 113: latest Claude Code report is the 5 hour usage limit, not a task result. Re-issued Row 11 step 1 unchanged (types only, tsc only) per the rule to re-issue the same step, smaller.
+- 2026-12-08 01:50 Run chosen over stop: no row is DIFFERENT or PARTIAL-free (41 and 11 still open), and the usage limit is not a stop reason.
+- 2026-12-08 01:50 Jev stop and ask signals noted (stop 17%, ask 11%). Kept run because the step is now the smallest possible and the limit is a transient cause, not a task failure.
