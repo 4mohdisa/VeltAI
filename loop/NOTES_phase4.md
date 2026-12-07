@@ -3,7 +3,7 @@
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT only when every numbered item is done and tested.
 Branch: loop/phase4 only. Never switch, push, merge or commit. Never edit this file.
 Wording: say built and tested, never verified. Usage limit is not a stop reason; re-issue the same step.
-Every prompt must name the loop/phase4 branch rule (a prompt without it was rejected, 8 Dec).
+Every prompt must name the loop/phase4 branch rule.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -19,7 +19,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts. tsc done, shard 1/3 green. Shards 2/3 and 3/3 hit the usage limit. Re-issued as read only (no file changes).
+Checkpoint in parts. tsc done, shard 1/3 green. Shards 2/3 and 3/3 hit the 5-hour usage limit again. Re-issued as read only (no file changes).
 
 ## Next
 1. Record shard 2/3 and 3/3 results. If green: soak round 13 on src/app/profile/account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.
