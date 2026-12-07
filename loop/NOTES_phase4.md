@@ -6,13 +6,12 @@ Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress: step 1 (types and interface) not confirmed. Rounds 140 to 153 gave usage limits or no usable result.
-Row 31 soak: rounds 1 to 14 done.
-Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
+Row 11 in progress: step 1 (types and interface) not confirmed.
+Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 154 (checkpoint, read only): result pending. Confirm branch, tsc error count, full Jest result, grep appleHealthEnabled. Change no files.
-2. If tsc is 0 and Jest is green: Row 11 step 2 (mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled, default off).
+1. Round 155 checkpoint (read only, 5 steps): branch, git status, tsc, full Jest, grep appleHealthEnabled. Reissued after the loop rejected a 6 step prompt.
+2. If tsc is 0 and Jest is green: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
 5. Go race, parity and secrets gates when usage allows.
@@ -23,7 +22,7 @@ Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8
 - Row 23 device: figure, Retry, goal scroll, activity, training days, body type, muscle rows, VoiceOver, grey flame, Strava card width.
 - Row 40 snowflake device. Row 33: seeded recapture, legal text, support address on 6.7 screen.
 - Row 11 device: enable, grant Body Mass, add weight, see it on Goals.
-- Activity step Continue button?
+- Activity step Continue button.
 - figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Delete settings.accountDetails.savedOffline in en if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
 - Row 41: WHOOP terms and logo files; Apple artwork licence once HealthKit is enabled. Row 39: Isa chooses weigh-in source.
@@ -40,14 +39,13 @@ Subscription reads server record twice. Food tab pull to refresh blanks rows. Du
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, four metrics (steps, activeEnergy, bodyMass, workout).
 
 ## Gotchas
-nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to one step; over-sized prompts broke rounds 128 and 132.
+nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 5 numbered steps; over-sized prompts broke rounds 128, 132 and 155.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
-Rounds 140 to 153: usage limit message or no result.
-Round 154: read only checkpoint (branch, tsc, full Jest, grep appleHealthEnabled). Result pending.
+Rounds 140 to 154: usage limit message or no result.
+Round 155: checkpoint prompt rejected (6 steps). Reissued with 5 steps.
 
-LATEST CLAUDE CODE REPORT: 5 hour usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 153.
-
-JEV SIGNALS (advisory only): Next action: run 58 percent, ask 22 percent, stop 20 percent (confidence 0.37). Last task completed cleanly: 2 percent likely. Risk of continuing without Isa: 1.8 on a 0 to 2 scale (confidence 0.74). The run choice stands: the checkpoint is read only and changes no files.
+LATEST CLAUDE CODE REPORT: Round 155 prompt rejected by loop for 6 numbered steps (max 5). Reissued.
+JEV SIGNALS (advisory only): Run 74 percent, stop 17 percent, ask 9 percent (confidence 0.61). Risk of continuing without Isa: 1.7 of 2 (confidence 0.61). Run choice stands: the checkpoint is read only.
