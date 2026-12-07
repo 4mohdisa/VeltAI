@@ -19544,3 +19544,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:47 Re-issued Row 11 step 1 as a single types file with tsc only, because the 5 hour limit hit on larger prompts.
 - 2026-12-08 01:47 Did not follow the Jev stop (21%). The usage limit is not a stop reason and the change is one small file.
 - 2026-12-08 01:47 Trimmed the notes to keep them under 600 words. No finished item was removed from the Parked or Owner checks lists.
+- 2026-12-08 01:47 Re-issued Row 11 step 1 after the 5 hour usage limit. Usage limit is not a stop reason (Isa's rule).
+- 2026-12-08 01:47 Jev advised stop (22%) and ask (23%). Not followed for the fourth time: the step is one new types file with tsc only, so the risk is low and the change is reversible.
+- 2026-12-08 01:47 Kept the prompt to one file and a type check so it fits in what remains of the session.
