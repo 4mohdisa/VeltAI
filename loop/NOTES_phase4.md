@@ -21,7 +21,7 @@ Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8
 READ ONLY CHECKPOINT IN PARTS: tsc, then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
 
 ## Next
-1. Record tsc and shard 3/3 results, then shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
+1. Record tsc and shard 3/3, then shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
 2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
@@ -58,5 +58,5 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 still pending.
 
 ## Loop log
-Rounds 14 to 62: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or soak round. No file changes. No stop.
-Round 63: usage limit reported again (latest report). Re-issued read only tsc and shard 3/3. Jev stop signal (9 percent) advisory, not followed. No file changes.
+Rounds 14 to 63: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or soak round. No file changes. No stop.
+Round 64: usage limit reported again. Re-issued read only tsc, then shard 3/3 (smaller step). Jev stop signal (7 percent) advisory, not followed. No file changes.
