@@ -19162,3 +19162,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:04 The 5-hour usage limit is not a stop reason; the checkpoint step is re-issued unchanged as read only (eleventh attempt), per the notes.
 - 2026-12-08 01:04 Jev suggests stop or ask; kept run because the notes say never stop while rows are PARTIAL and never ask Isa; the step is read only, so it carries no risk to the repo.
 - 2026-12-08 01:04 Rows 37 and 38 stay out of scope (3D project), so the next soak targets stay on screens outside body figure code.
+- 2026-12-08 01:04 The latest report is a usage limit message, not a code failure, so it is not a stop reason; the same checkpoint step is re-issued (rule: usage limit is not a stop reason).
+- 2026-12-08 01:04 Checkpoint kept read only with no file changes, so a retry cannot alter the branch while the limit is active.
+- 2026-12-08 01:04 Jev signals were treated as advisory only; the run action was kept because the checkpoint is the unfinished step and 'ask' is not allowed by the brief.
+- 2026-12-08 01:04 Notes compacted to stay under the word limit. Owner checks, parked items and decisions were kept; finished detail was merged.
