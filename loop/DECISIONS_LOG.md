@@ -19109,3 +19109,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:58 Usage limit reset is not a stop reason; re-issued the same checkpoint round 14 step (per Isa's rule).
 - 2026-12-08 00:58 Kept checkpoint to the gates only; soak round 13 waits until the checkpoint result is green, to keep one task per round.
 - 2026-12-08 00:58 Row 41 stays PARTIAL and row 31 stays open; the exit rule is not met, so no stop.
+- 2026-12-08 00:59 Chose the checkpoint re-run first because the last checkpoint predates soak rounds 8 to 13 and the previous attempt was cut off by a usage limit; a usage limit is not a stop reason, so the same step is re-issued.
+- 2026-12-08 00:59 Kept the step small (verification only) because the Jev advisory confidence is low and its last-task-clean estimate is 2%.
+- 2026-12-08 00:59 Ignored the usage limit report as a stop reason per the brief and the notes.

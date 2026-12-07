@@ -20,7 +20,7 @@ Row 31 soak: rounds 1 to 13 done (round 13 on account.tsx still to confirm).
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint round 14 re-run (after usage limit), 5 gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md.
+Checkpoint round 14 re-run (re-issued after 5-hour usage limit). Five gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md.
 
 ## Next
 1. Record checkpoint result. If green, soak round 13 on src/app/profile/account.tsx, then soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
@@ -36,8 +36,7 @@ Checkpoint round 14 re-run (after usage limit), 5 gates: tsc, Jest, Go race, par
 - Activity step: should it get a Continue button?
 - figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Confirm and delete settings.accountDetails.savedOffline in en.json if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY.
-- Install Maestro; set E2E_EMAIL.
-- Hosted migrations and web deploy to lume.fit.
+- Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
 - Row 41: Isa accepts WHOOP terms and downloads WHOOP logo files; Apple artwork licence once HealthKit-enabled.
 - Row 39: Isa chooses weigh-in source for the progress trend.
 - Row 11 Apple Health: real HealthKit provider, Settings switch, purpose strings. Device steps: enable, grant Body Mass, add weight in Health, see it on Goals.
