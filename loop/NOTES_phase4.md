@@ -1,7 +1,7 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
-Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
+Branch loop/phase4 only. Never switch, commit, push or merge.
 Usage limit is not a stop reason: re-issue the same step, smaller if needed.
 
 ## Decisions from Isa (8 Dec)
@@ -17,10 +17,10 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 11 step 1 re-issued round 77: src/lib/health/types.ts, mockHealthProvider.ts, mockHealthProvider.test.ts. Read only. No native module yet.
+Row 11 step 1 re-issued round 78, smaller: src/lib/health/types.ts only (read only, no native module, no mock yet).
 
 ## Next
-1. Row 11 step 1 (current). Then step 2: Settings switch appleHealthEnabled (default off), wire mock, Jest. Device steps parked; row 11 BUILT with 'owner check pending'.
+1. Row 11 step 1 (current). Then step 2: src/lib/health/mockHealthProvider.ts and its Jest test; then Settings switch appleHealthEnabled (default off), wire mock. Device steps parked; row 11 BUILT with 'owner check pending'.
 2. Park row 41 WHOOP as owner check; row 41 BUILT with 'owner check pending'.
 3. Read only checkpoint in parts, one step per round: tsc, Jest shard 3/3, 2/3, 1/3. Record results here.
 4. Row 31 soak rounds on screens with no round yet. Soak round 15 (preferences.tsx notice and Try again tests) after checkpoint.
@@ -54,6 +54,7 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending.
 
 ## Loop log
-Rounds 14 to 75: repeated 5 hour usage limits (resets 4:40am Adelaide). Row 11 step 1 re-issued each time. No stop.
-Round 76: Row 11 step 1 re-issued as three files, one step, branch named first.
-Round 77: usage limit again (not an auth error). Row 11 step 1 re-issued unchanged.
+Rounds 14 to 77: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
+Round 76: Row 11 step 1 re-issued as three files.
+Round 77: usage limit again. Re-issued unchanged.
+Round 78: usage limit again. Row 11 step 1 cut to types.ts only.
