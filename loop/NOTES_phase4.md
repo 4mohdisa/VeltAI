@@ -14,25 +14,26 @@ Wording: say built and tested, never verified (Isa verifies).
 - Row 42 Continue disabled until measurements are valid.
 
 ## Status
-BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). PHASE4_ROWS.md still says DIFFERENT for 41: treat as open.
+BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). PHASE4_ROWS.md may still say DIFFERENT for 41: treat as open.
 Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint round 14 re-run (previous attempt hit Claude Code's 5-hour limit, no work done). Result to be recorded next round.
+Checkpoint round 14 re-run (the 5-hour limit stopped the last attempt; no work done). Result goes to CHECKPOINT_phase4.md. Running now.
 
 ## Next
-1. Record checkpoint round 14 result. If green, soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
-2. Row 31 soak rounds on screens with no round yet. Then check the exit rule.
-3. Row 39 item 2: only after Isa picks a weigh-in source.
-4. Row 41: revisit after row 23 device look and row 11 HealthKit status; WHOOP needs Isa's terms.
-5. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Record checkpoint result. If green, soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
+2. Park row 41 WHOOP as owner check (needs Isa's terms), set row 41 BUILT with 'owner check pending' once Strava is confirmed built.
+3. Row 31 soak rounds on screens with no round yet. Then check the exit rule.
+4. Row 39 item 2: only after Isa picks a weigh-in source.
+5. Row 41 Apple Health: revisit after row 11.
+6. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device checks: figure looks, Retry touch area, goal scroll, activity, training-days, body type and muscle rows, VoiceOver, grey flame, Strava card width.
 - Row 40: snowflake device check. Row 33: seeded recapture, legal review text, support address on 6.7 screen.
 - Activity step: should it get a Continue button?
-- figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Also confirm and delete settings.accountDetails.savedOffline in en.json if unused.
+- figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Confirm and delete settings.accountDetails.savedOffline in en.json if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY.
 - Install Maestro; set E2E_EMAIL.
 - Hosted migrations and web deploy to lume.fit.
@@ -48,10 +49,10 @@ Checkpoint round 14 re-run (previous attempt hit Claude Code's 5-hour limit, no 
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 
 ## Parked (polish, post launch)
-Subscription reads the server record twice on open. Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Health body mass read only tested against mock provider. Strava Connect button and Powered by Strava label not wired. Streak test label numbering. Profile edit while profile read is loading or failed: empty name can be typed and saved (UX only).
+Subscription reads the server record twice on open. Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Health body mass read only tested against mock provider. Strava Connect button and Powered by Strava label not wired. Streak test label numbering. Profile edit while profile read is loading or failed: empty name can be typed and saved (UX only). Release builds show 'No plan yet' on Today's plan (owner decision).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind Settings switch (appleHealthEnabled). Prompts carry at most 8 numbered steps (Isa 26 Nov). Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms acceptance; Strava logo kept unchanged in assets/brand/strava. Checkpoint round 14 re-run after Claude Code's 5-hour limit (resets 4:40am Australia/Adelaide).
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind Settings switch (appleHealthEnabled). Prompts carry at most 8 numbered steps (Isa 26 Nov). Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms acceptance; Strava logo kept unchanged in assets/brand/strava.
 
 ## Gotchas
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx in src/__tests__/render/ (a file under src/app/ would be treated as a route). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours; do not touch. Prettier is not a gate.

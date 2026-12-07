@@ -19077,3 +19077,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:55 Kept the checkpoint ahead of Jev's soak pick, as in round 14, because the last full gate predates soak rounds 8 to 13.
 - 2026-12-08 00:55 Kept row 41 PARTIAL: WHOOP needs Isa's terms and Apple Health waits on row 11.
 - 2026-12-08 00:55 Kept Isa's 8 Dec decisions (rows 37 and 38 to the 3D project, row 39 data only, weigh-ins on Goals plus Apple Health).
+- 2026-12-08 00:55 Chose the checkpoint re-run first because the last full gate predates soak rounds 8 to 13 and the 14 re-run never happened.
+- 2026-12-08 00:55 Kept row 41 PARTIAL for now; WHOOP needs Isa's terms, so it will be parked as an owner check once the checkpoint is green (per Isa's rule that owner-only items go to OWNER_CHECKS_phase4.md and the row is marked BUILT).
