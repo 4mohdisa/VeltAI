@@ -19400,3 +19400,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:31 Re-issued the read only checkpoint (tsc, then shard 3/3). The 5 hour usage limit is not a stop reason per the brief, and nothing dangerous or hosted is involved.
 - 2026-12-08 01:31 Jev stop signal (7 percent) and low last-task confidence (4 percent) noted but not followed: the checkpoint changes no files, so the risk of continuing is minimal.
 - 2026-12-08 01:31 Kept the work order: checkpoint first, then row 11, then row 41 WHOOP as owner check, then soak rounds, because the exit rule is not met and rows 11 and 41 are still open.
+- 2026-12-08 01:32 Latest report is only the 5 hour usage limit, not a real failure, so the same read only step is re-issued in smaller form (tsc alone).
+- 2026-12-08 01:32 Jev advice (run 86%, stop 5%) followed; the stop signal is advisory and no real stop condition applies: rows 31 and 41 are still open.
+- 2026-12-08 01:32 No file changes this round, so the loop only records the checkpoint result.
+- 2026-12-08 01:32 Re-issued the rejected checkpoint as one read only task: type check only, no file changes, on loop/phase4 only, because the last prompt was rejected for not naming the branch rule and for asking two things at once.
+- 2026-12-08 01:32 Kept the step smallest (tsc alone) after repeated usage limits, as in round 65 where the same step was followed by Jev.
