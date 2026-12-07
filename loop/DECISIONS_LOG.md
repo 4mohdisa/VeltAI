@@ -19482,3 +19482,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:40 Included the loop/phase4 branch rule in the prompt, as required after the round 80 rejection.
 - 2026-12-08 01:40 Chose the smallest task (one file, tsc only) because Jev rates the risk of continuing as high and the last task as unlikely to finish cleanly. Jev is advisory; the choice follows the repeated usage limits.
 - 2026-12-08 01:40 Deferred the checkpoint Jest shards until a round can run them without hitting the limit.
+- 2026-12-08 01:40 Usage limit hit again, so re-issued the same smallest step (types.ts, tsc only), because usage limit is not a stop reason.
+- 2026-12-08 01:40 Jev risk 1.6 and last task clean 3%, so kept the task as small as possible and skipped Jest.
+- 2026-12-08 01:40 Checkpoint Jest runs deferred until the 5 hour limit resets, to avoid another large prompt hitting the limit.

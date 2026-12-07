@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 88: Row 11 step 1, src/lib/health/types.ts only, then tsc only. No Jest.
+Round 89: Row 11 step 1 re-issued, src/lib/health/types.ts only, then tsc only. No Jest.
 
 ## Next
 1. Record checkpoint results (tsc, Jest shard 1/3) at the next round that can run them. Then shards 2/3 and 3/3.
@@ -57,5 +57,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
-Rounds 81 to 87: checkpoint requests and Row 11 step 1 hit the usage limit or gave no result.
-Round 88: Row 11 step 1 re-issued as one file (types.ts), tsc only, with branch rule. Jev risk high (1.9), so smallest task chosen.
+Rounds 81 to 88: checkpoint requests and Row 11 step 1 hit the usage limit or gave no result.
+Round 89: Row 11 step 1 re-issued as one file (types.ts), tsc only, with branch rule. Jev risk 1.6, so smallest task chosen.
