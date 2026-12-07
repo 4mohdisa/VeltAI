@@ -19694,3 +19694,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:05 Chose the read only check from round 151 because rounds 140 to 150 returned usage limits and no result, so the state of the health files is unknown.
 - 2026-12-08 02:05 Jev advised running at 75 to 79 percent and stopping at 14 to 16 percent. The run choice stands; Jev is advisory only and the stop rule does not apply while rows 11 and 41 are PARTIAL.
 - 2026-12-08 02:05 Kept the prompt to one read only step so it fits in a single round after the usage limit.
+- 2026-12-08 02:05 Kept the read only check as round 153 because rounds 140 to 152 gave usage limit messages or no result; a small read only prompt is the least likely to hit the limit and shows the real state.
+- 2026-12-08 02:05 Did not stop: the 5 hour usage limit is not a stop reason (Isa's rule); the window resets 4:40am Adelaide.
+- 2026-12-08 02:05 Jev advisory run-versus-stop split was weighed; run kept, because the only open risk is the usage window, which resolves by itself, and a read only prompt costs almost nothing.
+- 2026-12-08 02:05 Chose the smallest prompt (one check, no writes) to avoid over-sized prompts that broke rounds 128 and 132.
