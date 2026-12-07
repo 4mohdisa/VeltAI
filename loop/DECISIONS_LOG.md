@@ -19067,3 +19067,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:52 Parked the Subscription double server read as polish; it does not block the soak exit rule.
 - 2026-12-08 00:52 Subscription flagged as partly done: its one follow-up was not spent. Leftovers are written under Parked, so no second round is spent on it.
 - 2026-12-08 00:52 Jev ranked run at 96%. Its risk note (1.0) is about continuing without Isa; this round stays inside one screen and changes no shared body or purchase code, so it proceeds.
+- 2026-12-08 00:54 Chose the checkpoint over Jev's pick (soak round 14, 90%). Reason: the loop marks this round as a checkpoint, and the last full gate (656 suites, 5642 tests) predates soak rounds 8 to 13 and the Account change in round 13. Soak round 14 runs next round.
+- 2026-12-08 00:54 Checkpoint prompt makes no file changes and no git commands, so a red result is reported, not fixed by this round.
+- 2026-12-08 00:54 Rewrote the rejected prompt: it now says first to work only on loop/phase4, forbids branch switching, push, merge, commit and other git commands, and checks the branch before running.
+- 2026-12-08 00:54 Kept the checkpoint over Jev's soak round 14 pick (90%): the loop marks this round as a checkpoint and the last full gate predates soak rounds 8 to 13. Soak round 14 follows next round.
+- 2026-12-08 00:54 Checkpoint round makes no feature changes; a failing test may get a minimal fix in its own file.
+- 2026-12-08 00:54 Kept the 5 numbered step limit from the notes for this prompt.

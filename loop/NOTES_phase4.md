@@ -15,31 +15,33 @@ Wording: say built and tested, never verified (Isa verifies).
 
 ## Status
 BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). PHASE4_ROWS.md still says DIFFERENT for 41: treat as open.
-Row 31 soak: rounds 1 to 12 done. Round 12 subscription: failed server read now shows LoadFailedNotice.
-Last checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) was green before soak rounds 8 to 12. Round 12 ran 7 suites green.
+Row 31 soak: rounds 1 to 13 done (13: account.tsx notice and Try again, built and tested).
+Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 31 soak round 13: src/app/profile/account.tsx. Tests in src/__tests__/render/account.render.test.tsx (create if missing).
+Checkpoint round 14 (full tsc and full app Jest, the prompt may fix a failing test in its own file). Result to be recorded next round.
+Prompt was rejected once for not naming loop/phase4; rewritten to name it first.
 
 ## Next
-1. Row 31 soak rounds 14 onward on screens with no round yet. Then check the exit rule.
-2. Row 39 item 2: only after Isa picks a weigh-in source.
-3. Row 41: revisit after row 23 device look and row 11 HealthKit status; WHOOP needs Isa's terms.
-4. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Soak round 15: src/app/profile/preferences.tsx notice and Try again tests (Jev's pick from round 14).
+2. Row 31 soak rounds on screens with no round yet. Then check the exit rule.
+3. Row 39 item 2: only after Isa picks a weigh-in source.
+4. Row 41: revisit after row 23 device look and row 11 HealthKit status; WHOOP needs Isa's terms.
+5. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device checks: figure looks, Retry touch area, goal scroll, activity, training-days, body type and muscle rows, VoiceOver, grey flame, Strava card width.
 - Row 40: snowflake device check. Row 33: seeded recapture, legal review text, support address on 6.7 screen.
 - Activity step: should it get a Continue button?
-- figureLabel and figureLabelBack need es and fr (post launch).
+- figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Also confirm and delete settings.accountDetails.savedOffline in en.json if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY.
 - Install Maestro; set E2E_EMAIL.
 - Hosted migrations and web deploy to lume.fit.
 - Row 41: Isa accepts WHOOP terms and downloads WHOOP logo files; Apple artwork licence once HealthKit-enabled.
 - Row 39: Isa chooses weigh-in source for the progress trend.
 - Row 11 Apple Health: real HealthKit provider, Settings switch, purpose strings. Device steps: enable, grant Body Mass, add weight in Health, see it on Goals.
-- Decide: Summary opens Today's plan ('No plan yet' in release); Meals today date source; goals.go:405 floor 1200 vs app 1500; Food tab and Nutrition with no measurements; Custom mode with no measurements; delete cuisines.ts emoji field and legal.privacy/legal.terms strings; both-blank measurements border; My Meals reachability.
-- Decide: may purchases.ts getCustomerInfo report store failures instead of returning nothing? Today a store outage can show 'Not subscribed'.
+- Decide: Summary opens Today's plan; Meals today date source; goals.go:405 floor 1200 vs app 1500; Food tab and Nutrition with no measurements; Custom mode with no measurements; delete cuisines.ts emoji field and legal.privacy/legal.terms strings; both-blank measurements border; My Meals reachability.
+- Decide: may purchases.ts getCustomerInfo report store failures instead of 'Not subscribed'?
 - Confirm bodyProgressInputs mapping in src/lib/body/progress.ts.
 - Apple Health mark: check Apple's terms; park if not allowed.
 
@@ -47,13 +49,13 @@ Row 31 soak round 13: src/app/profile/account.tsx. Tests in src/__tests__/render
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 
 ## Parked (polish, post launch)
-Subscription reads the server record twice on open. Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Health body mass read only tested against mock provider. Strava Connect button and Powered by Strava label not wired. Streak test label numbering. src/app/gym/muscles.tsx soak-labelled test numbering.
+Subscription reads the server record twice on open. Food tab pull to refresh blanks rows to skeletons. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test warnings non-failing (act()). Prettier is not a gate. Sex-matched figures. Muscle focus header shows dash while loading. Logging a weight does not change profile weight or targets (by design). Log weight refetch flashes skeleton. Blank ft/in state has no black border. Body type cards could use BodyFigure decorative prop. Health body mass read only tested against mock provider. Strava Connect button and Powered by Strava label not wired. Streak test label numbering. Profile edit while profile read is loading or failed: empty name can be typed and saved (UX only).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind Settings switch (appleHealthEnabled). Prompts carry at most 5 numbered steps. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms acceptance; Strava logo kept unchanged in assets/brand/strava. Round 13 pick: account.tsx; purchases.ts left alone.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle focus heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry per day is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind Settings switch (appleHealthEnabled). Prompts carry at most 5 numbered steps. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms acceptance; Strava logo kept unchanged in assets/brand/strava. Checkpoint round 14 chosen over Jev's soak pick (checkpoint marked by loop; last full gate predates soak rounds 8 to 13).
 
 ## Gotchas
-nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx in src/__tests__/render/ (a file under src/app/ would be treated as a route). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. react-native-svg host nodes repeat testIDs with numeric colours. BODY3D_PLAN.md and assets/body3d are untracked; do not touch. SVG via expo-image untested in a real build. Prettier is not a gate.
+nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx in src/__tests__/render/ (a file under src/app/ would be treated as a route). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours; do not touch. Prettier is not a gate.
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (green at checkpoint). Round 12 added 5 tests.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint round 14 running.
