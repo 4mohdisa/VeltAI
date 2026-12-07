@@ -20,15 +20,16 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint round 14 re-issued after the usage limit. Five gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md. Then soak round 13 on src/app/profile/account.tsx.
+Checkpoint re-issued after the 5 hour usage limit: full tsc and full Jest, no file changes. Result is reported in the round report. If green, next is soak round 13 on src/app/profile/account.tsx.
 
 ## Next
-1. Record checkpoint result. If green, soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
+1. Record checkpoint result. If green, soak round 13 on account.tsx, then soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
 2. Row 11: build mock-backed HealthKit interface and Settings switch (appleHealthEnabled) with tests; park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' once row 11 is done or Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet. Then check the exit rule.
 5. Row 39 item 2: only after Isa picks a weigh-in source.
-6. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+6. Run Go race, parity and secrets gates at the next full checkpoint.
+7. Stop only after row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device checks: figure looks, Retry touch area, goal scroll, activity, training-days, body type and muscle rows, VoiceOver, grey flame, Strava card width.
@@ -58,4 +59,4 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx in src/__tests__/render/ (a file under src/app/ would be treated as a route). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours; do not touch. Prettier is not a gate. Not fixed: Health read only tested against the mock; wide Strava logo untested on device. Not fixed: purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint round 14 re-issued; result in CHECKPOINT_phase4.md.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint re-issued; result in the round report.

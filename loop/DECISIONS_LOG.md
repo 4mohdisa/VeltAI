@@ -19119,3 +19119,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:59 Re-issued checkpoint round 14 after the 5-hour usage limit. The usage limit is not a stop reason, per the notes.
 - 2026-12-08 00:59 Kept checkpoint first, because the last full gate run predates soak rounds 8 to 13.
 - 2026-12-08 00:59 Rows 1 to 42 remain as recorded; no row is stopped on the usage limit.
+- 2026-12-08 01:00 Chose the checkpoint run because the loop note for this round requires it and the last full checkpoint predates soak rounds 8 to 13.
+- 2026-12-08 01:00 Kept Go race and the parity and secrets gates out of this round because the loop note asks for one thing only (tsc and the full app suite); parity runs inside Jest anyway.
+- 2026-12-08 01:00 Did not write CHECKPOINT_phase4.md this round because the loop note says change no files; the numbers are reported in the round report and the notes instead.
+- 2026-12-08 01:00 Treated the 5-hour usage limit as a non-stop event and re-issued the same checkpoint step, per the rules.
