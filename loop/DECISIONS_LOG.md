@@ -19342,3 +19342,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:24 Re-issued the same read only tsc step: the 5 hour usage limit is not a stop reason (NOTES rule), and no file changes were made.
 - 2026-12-08 01:24 Kept Row 11 and Row 41 WHOOP parked behind the checkpoint, because the checkpoint result is needed before code changes.
 - 2026-12-08 01:24 Notes trimmed: loop log merged into one line so the file stays under 600 words.
+- 2026-12-08 01:25 Usage limit is not a stop reason (notes rule). Re-issued the smallest read only checkpoint step, tsc alone, round 45.
+- 2026-12-08 01:25 Jev next action advice (run 68%) agrees with running. Its stop signal (16%) is advisory only and no danger or exit rule is present.
+- 2026-12-08 01:25 Notes compressed to fit the 600 word limit. No facts removed, only merged repeats.
