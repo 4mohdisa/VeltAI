@@ -6,9 +6,10 @@ import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
 import fr from '@/lib/i18n/locales/fr.json';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
+import { layout } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { router } from 'expo-router';
-import { ScrollView } from 'react-native';
+import { ScrollView, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { act, allText, findAll, renderScreen, screenTitle } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
@@ -146,4 +147,22 @@ test('the body type cards sit in a scroll view, so the last one is reachable on 
   for (const label of [b.skinny, b.muscular]) {
     expect(scrollers[0].findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
   }
+});
+
+// Soak round 8: every card is at least 44 pt tall, and the 36 pt back circle
+// reaches 44 pt with its hit slop.
+test('every card and the back action have a touch target of at least 44 pt', () => {
+  const b = en.onboarding.bodyType;
+  const tree = renderScreen(<BodyTypeScreen />);
+  const pressable = (label: string) => findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0];
+  const flat = (style: unknown) => StyleSheet.flatten(style as StyleProp<ViewStyle>) ?? {};
+
+  for (const key of optionKeys) {
+    expect(flat(pressable(b[key]).props.style).minHeight).toBeGreaterThanOrEqual(layout.tapTarget);
+  }
+  const back = pressable(en.common.goBack);
+  const { width, height } = flat(back.props.style);
+  const slop = back.props.hitSlop as number;
+  expect((width as number) + slop * 2).toBeGreaterThanOrEqual(layout.tapTarget);
+  expect((height as number) + slop * 2).toBeGreaterThanOrEqual(layout.tapTarget);
 });

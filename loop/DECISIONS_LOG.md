@@ -19036,3 +19036,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:41 Round 6 (activity.tsx) counted as done: it already scrolls and onboardingActivity.render.test.tsx covers it. The prompt's Continue button assumption was wrong; the screen advances on tap. No button added (a flow change). Logged to OWNER_CHECKS_phase4.md for Isa to decide.
 - 2026-12-08 00:41 Round 7 goes to training-days.tsx, the next screen in the soak list, because it has the same four-option clipping risk.
 - 2026-12-08 00:41 Row 39 item 2 stays parked: no weigh-in source chosen by Isa, and the app has no weight trend yet.
+- 2026-12-08 00:41 Round 7 (training-days) counted as done: the report found it already scrolls, Continue is pinned, and a test covers it. No edits were made.
+- 2026-12-08 00:41 Round 8 picked body-type.tsx because it is the next screen with a card list and no soak round yet.
+- 2026-12-08 00:41 Row 39 item 2 stays parked until Isa picks a weigh-in source (no weight trend exists in the app).
+- 2026-12-08 00:41 Loop note about the word 'verified' accepted: the prompt tells Claude Code to say built and tested only.
