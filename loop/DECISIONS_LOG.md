@@ -19092,3 +19092,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:56 Kept checkpoint first: it is the only gate proof for soak rounds 8 to 13 and must be recorded before more soak work.
 - 2026-12-08 00:56 Did not stop: rows 11, 31 and 41 are still DIFFERENT or PARTIAL, and a usage limit is not a stop reason.
 - 2026-12-08 00:56 Did not treat the Jev 'ask' signal as a reason to ask: the brief forbids questions.
+- 2026-12-08 00:57 Chose the checkpoint re-run because the last checkpoint predates soak rounds 8 to 13 and the notes say it was pending; a full gate run is needed before more soak work.
+- 2026-12-08 00:57 Treated the 5-hour usage limit as not a stop reason (decision on record); re-issued the prompt as a normal round.
+- 2026-12-08 00:57 Kept row 41 PARTIAL until row 11 is built or Isa accepts a split; WHOOP terms stay an owner check.
+- 2026-12-08 00:57 Row 11 interface and Settings switch queued next, with device steps parked, because appleHealthEnabled currently has no way to be turned on.
