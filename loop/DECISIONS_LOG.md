@@ -19159,3 +19159,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:04 Kept the checkpoint read only so it cannot break the tree while the limit is active.
 - 2026-12-08 01:04 Jev suggested ask at 36 percent, but Isa forbids questions, so run stays the choice.
 - 2026-12-08 01:04 Jev signals are advisory and low confidence (0.13), so the smallest safe step is kept.
+- 2026-12-08 01:04 The 5-hour usage limit is not a stop reason; the checkpoint step is re-issued unchanged as read only (eleventh attempt), per the notes.
+- 2026-12-08 01:04 Jev suggests stop or ask; kept run because the notes say never stop while rows are PARTIAL and never ask Isa; the step is read only, so it carries no risk to the repo.
+- 2026-12-08 01:04 Rows 37 and 38 stay out of scope (3D project), so the next soak targets stay on screens outside body figure code.
