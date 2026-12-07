@@ -19213,3 +19213,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:10 Jev advice to ask Isa not used: the brief forbids questions, so the step is re-issued and the loop carries on.
 - 2026-12-08 01:10 Soak round 13 and row 11 wait until the checkpoint is recorded, to keep one task per round.
 - 2026-12-08 01:10 Checkpoint kept read only so a limit hit cannot leave half made file changes.
+- 2026-12-08 01:10 Re-issued the same read only checkpoint steps for shards 2/3 and 3/3, because the usage limit is not a stop reason (notes rule).
+- 2026-12-08 01:10 Did not follow the Jev 'ask' signal: the brief forbids asking Isa, and the notes say to re-issue steps after a usage limit.
+- 2026-12-08 01:10 Kept shard work read only so the gate result is recorded before any new feature work starts.
