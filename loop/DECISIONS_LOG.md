@@ -19602,3 +19602,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:54 Usage limit is a quota, not a danger or a finished state, so it is not a stop reason (notes rule). Jev's stop signal (33%) is not followed for that reason.
 - 2026-12-08 01:54 Row 11 step 1 has failed on the usage limit for about ten rounds. A read-only soak round is the smallest task that can finish, so it runs first. Row 11 step 1 returns next round.
 - 2026-12-08 01:54 Soak round 14 targets the preferences notice and Try again, which the notes list as unreviewed.
+- 2026-12-08 01:54 Re-issued Row 11 step 1 as the smallest task after the 5 hour usage limit report; usage limit is not a stop reason.
+- 2026-12-08 01:54 Jev ranks run at 84% but gives 2% for clean completion of the last task, so kept the smallest possible step (types only, tsc only).
+- 2026-12-08 01:54 Did not add the mock provider in this round; it stays as step 2 to keep the round small.

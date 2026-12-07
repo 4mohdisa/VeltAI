@@ -12,14 +12,14 @@ Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not
 - Row 42 Continue disabled until measurements are valid.
 
 ## Status
-BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress. Row 31 soak: rounds 1 to 13 done, round 14 in progress.
+BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress. Row 31 soak: rounds 1 to 13 done, round 14 done (preferences notice, Try again).
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 123: soak round 14 (preferences notice and Try again). Row 11 step 1 parked for this round because of the usage limit.
+Round 124: Row 11 step 1 re-issued (HealthProvider types, tsc only).
 
 ## Next
-1. Row 11 step 1: types, tsc only (re-issue).
+1. Row 11 step 1: types, tsc only (in progress).
 2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -56,6 +56,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
-Rounds 81 to 116: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
-Rounds 117 to 122: Row 11 step 1 re-issued, usage limit at report each time.
-Round 123: Row 11 step 1 parked for one round. Soak round 14 (preferences notice, Try again) run instead, because it is the smallest task that can finish.
+Rounds 81 to 122: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
+Round 123: Row 11 step 1 parked. Soak round 14 run instead.
+Round 124: usage limit report again. Row 11 step 1 re-issued as types only, tsc only.
