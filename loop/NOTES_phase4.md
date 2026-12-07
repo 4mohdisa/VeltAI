@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 86: Row 11 step 1, src/lib/health/types.ts only (create or verify), then tsc only. No Jest.
+Round 87: Row 11 step 1, src/lib/health/types.ts only (create or verify), then tsc only. No Jest.
 
 ## Next
 1. Record checkpoint results (tsc, Jest shard 1/3) at the next round that can run them. Then shards 2/3 and 3/3.
@@ -62,4 +62,5 @@ Round 79: usage limit again. Re-issued the same single file step.
 Round 80: prompt rejected by the loop because it lacked the loop/phase4 branch rule. Rewritten with the rule.
 Rounds 81 to 84: checkpoint requests hit the usage limit or gave no result.
 Round 85: Row 11 step 1 re-issued as one new file (types.ts), tsc only. Usage limit reported again.
-Round 86: same step re-issued with the branch rule. Checkpoint still deferred.
+Round 86: same step re-issued with the branch rule. Usage limit reported again.
+Round 87: same tiny step re-issued (tsc only). Checkpoint still deferred.
