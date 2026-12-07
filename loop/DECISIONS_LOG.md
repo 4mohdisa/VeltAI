@@ -19173,3 +19173,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:05 Latest report is the 5-hour usage limit message, not a failure. Per the rules, usage limit is not a stop reason, so the same read only checkpoint is re-issued.
 - 2026-12-08 01:05 Jev suggested ask 38% or stop 22% at low confidence (0.10). Not followed: the rules say never ask Isa and never stop on a usage limit.
 - 2026-12-08 01:05 Checkpoint kept read only so no file state changes while the limit is hit.
+- 2026-12-08 01:05 Chose the read only checkpoint again: the last report is a 5-hour usage limit, which the notes say is not a stop reason. A read only run carries no risk of harm.
+- 2026-12-08 01:05 Did not use action ask (Isa chose park and carry on). Jev's 36% ask score was not followed because the loop never asks.
+- 2026-12-08 01:05 Kept run over stop (Jev 21%): no danger, no hosted service touched, and rows 11, 31 and others are still open.
+- 2026-12-08 01:05 Jev's risk 1.6 concerns continuing without Isa. This step is read only, so the risk is judged low; no owner step is involved.
