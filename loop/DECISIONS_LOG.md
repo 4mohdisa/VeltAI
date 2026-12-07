@@ -19584,3 +19584,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:51 Chose the smallest run: the 5 hour limit reset is still pending, and Row 11 step 1 is the next unfinished work. Jev said run 50% and stop 31%; stop is not allowed while rows 11 and 41 are PARTIAL or in progress.
 - 2026-12-08 01:51 Kept the prompt to types only with tsc only, so it stays small enough for the usage budget after the reset.
 - 2026-12-08 01:51 Re-issued the same step rather than skipping ahead, per the standing rule that usage limits are not a stop reason.
+- 2026-12-08 01:52 Re-issued Row 11 step 1 as the smallest step (types only, tsc only), because the last report was a usage limit, not a task failure. Usage limit is not a stop reason.
+- 2026-12-08 01:52 Jev rated the last task 2% clean and risk 1.5; kept the small step as the mitigation, not a larger one. Advisory only.
