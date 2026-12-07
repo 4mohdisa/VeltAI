@@ -19123,3 +19123,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:00 Kept Go race and the parity and secrets gates out of this round because the loop note asks for one thing only (tsc and the full app suite); parity runs inside Jest anyway.
 - 2026-12-08 01:00 Did not write CHECKPOINT_phase4.md this round because the loop note says change no files; the numbers are reported in the round report and the notes instead.
 - 2026-12-08 01:00 Treated the 5-hour usage limit as a non-stop event and re-issued the same checkpoint step, per the rules.
+- 2026-12-08 01:00 Chose to re-issue the checkpoint because the last report was a 5 hour usage limit, not a failure; the notes say to re-issue the same step.
+- 2026-12-08 01:00 Condensed the notes to stay under 600 words; no open items were dropped.
+- 2026-12-08 01:00 Row 11 stays after the checkpoint so the gate result is recorded before new code lands.
