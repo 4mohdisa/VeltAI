@@ -2,7 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
-Usage limit is not a stop reason: re-issue the same step.
+Usage limit is not a stop reason: re-issue the same step. Every prompt must name loop/phase4 and forbid branch changes.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not confirmed.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts. Usage limit hit again on the last round. Re-issued read only checkpoint: tsc, Jest shard 2/3, Jest shard 3/3. No file changes. Results pending.
+Checkpoint in parts. Usage limit hit again on part 1. Re-issued read only part 2 (tsc, shard 2/3, shard 3/3) with the branch rule stated first. Results pending.
 
 ## Next
 1. Record tsc, shard 2/3 and 3/3. If green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
@@ -58,4 +58,4 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint in parts: shard 1/3 green earlier. Shards 2/3 and 3/3 re-issued read only, results pending.
 
 ## Loop log
-Round: usage limit hit again. Re-issued read only checkpoint (tsc, shard 2/3, shard 3/3). No file changes.
+Round 14: previous prompt rejected (no loop/phase4 branch rule). Re-issued read only checkpoint part 2 with the branch rule first. No file changes. Jev: run 45 percent, chosen.
