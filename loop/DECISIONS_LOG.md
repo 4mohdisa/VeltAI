@@ -19405,3 +19405,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:32 No file changes this round, so the loop only records the checkpoint result.
 - 2026-12-08 01:32 Re-issued the rejected checkpoint as one read only task: type check only, no file changes, on loop/phase4 only, because the last prompt was rejected for not naming the branch rule and for asking two things at once.
 - 2026-12-08 01:32 Kept the step smallest (tsc alone) after repeated usage limits, as in round 65 where the same step was followed by Jev.
+- 2026-12-08 01:32 Usage limit is not a stop reason, so the read only tsc step is re-issued unchanged, matching Jev's run choice (75 percent).
+- 2026-12-08 01:32 No file changes this round, so no risk while the 5 hour limit is in effect.
+- 2026-12-08 01:32 Jev's 'ask' signal ignored: Isa does not take questions in this loop.

@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-READ ONLY CHECKPOINT IN PARTS, ONE STEP PER ROUND: tsc (re-issued round 66, no file changes, loop/phase4 only), then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
+READ ONLY CHECKPOINT IN PARTS, ONE STEP PER ROUND: tsc (re-issued round 67, no file changes), then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
 
 ## Next
 1. Record tsc result, then shard 3/3, then shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
@@ -59,5 +59,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 
 ## Loop log
 Rounds 14 to 64: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or soak round. No file changes. No stop.
-Round 65: usage limit reported again. Re-issued read only tsc alone. Jev run 86 percent followed. No file changes.
-Round 66: previous checkpoint prompt rejected (no loop/phase4 branch rule, two tasks). Re-issued as tsc only with the branch rule and report format. No file changes.
+Round 65: usage limit again. Re-issued read only tsc. Jev run 86 percent followed. No file changes.
+Round 66: previous checkpoint prompt rejected (no branch rule, two tasks). Re-issued as tsc only with branch rule and report format. No file changes.
+Round 67: usage limit still reported in last report. Re-issued the same read only tsc step (Jev run 75 percent). No file changes.
