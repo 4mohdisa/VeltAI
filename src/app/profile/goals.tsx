@@ -1,5 +1,5 @@
 // E13 · Goals — custom calorie & macro targets
-// "Use AI recommendation" (the onboarding-derived default) vs "Set my own". When
+// "Recommended" (the onboarding-derived default) vs "Custom". When
 // custom, the user owns calories + protein/carbs/fat, editable by grams OR by
 // percentage split (the two stay in sync against the calorie target). Fibre is
 // optional. A soft reconciliation hint shows when macros don't sum to calories —
@@ -82,7 +82,7 @@ function Goals({ session }: { session: number }) {
   const isCustom = goalMode === 'custom';
   // In AI mode show the derived recommendation; in custom mode the user's values.
   const { data: aiRecommendation, isLoading, error, refetch } = useGoals();
-  // The read only feeds the AI recommendation; custom targets are the user's own and stay editable.
+  // The read only feeds the recommendation; custom targets are the user's own and stay editable.
   const aiLoading = !isCustom && isLoading;
   // No server row and no measurements: there is no recommendation to show, only the way to add them.
   const needsMeasurements = !isCustom && aiRecommendation == null;
@@ -193,6 +193,7 @@ function Goals({ session }: { session: number }) {
     <Screen variant="floating" eyebrow={t('goals.eyebrow')} title={t('goals.title')} showBack contentStyle={{ gap: space.xl }}>
       <SegmentedField
         variant="inset"
+        compact
         label={t('goals.plan.goal')}
         value={goalForDerivation(profile.goal)}
         onChange={(v) => changePlan({ goal: v })}
@@ -201,6 +202,7 @@ function Goals({ session }: { session: number }) {
       />
       <SegmentedField
         variant="inset"
+        compact
         label={t('goals.plan.activity')}
         value={profile.activityLevel}
         onChange={(v) => changePlan({ activityLevel: v })}
@@ -209,16 +211,18 @@ function Goals({ session }: { session: number }) {
       />
       <SegmentedField
         variant="inset"
+        compact
         label={t('goals.plan.trainingDays')}
         value={trainingDays}
         onChange={(v) => {
           setTrainingDays(v);
           showToast({ message: t('goals.plan.trainingDaysSaved'), tone: 'success' });
         }}
-        options={TRAINING_DAYS.map((value) => ({ label: t(`onboarding.trainingDays.options.${value}`), value }))}
+        options={TRAINING_DAYS.map((value) => ({ label: t(`goals.plan.trainingDaysOptions.${value}`), value }))}
       />
       <SegmentedField
         variant="inset"
+        compact
         label={t('goals.mode')}
         value={goalMode}
         onChange={(v) => {
@@ -227,15 +231,13 @@ function Goals({ session }: { session: number }) {
           setGoalMode(v as 'ai' | 'custom');
         }}
         options={[
-          { label: t('goals.useAi'), value: 'ai' },
-          { label: t('goals.setOwn'), value: 'custom' },
+          { label: t('goals.recommended'), value: 'ai' },
+          { label: t('goals.custom'), value: 'custom' },
         ]}
       />
-      {!isCustom ? (
-        <Text variant="footnote" color={color.secondaryLabel}>
-          {t('goals.aiHint')}
-        </Text>
-      ) : null}
+      <Text variant="footnote" color={color.secondaryLabel}>
+        {t(isCustom ? 'goals.customHint' : 'goals.recommendedHint')}
+      </Text>
 
       {!isCustom && !isLoading && error ? <LoadFailedNotice message={t('goals.loadFailed')} onRetry={refetch} /> : null}
 
@@ -293,6 +295,7 @@ function Goals({ session }: { session: number }) {
 
           <SegmentedField
             variant="inset"
+            compact
             label={t('goals.splitBy')}
             value={splitBy}
             onChange={(v) => setSplitBy(v as 'grams' | 'percent')}
@@ -337,13 +340,6 @@ function Goals({ session }: { session: number }) {
         </Card>
       )}
 
-      {/* The design puts the custom-mode help line below the card. */}
-      {isCustom ? (
-        <Text variant="footnote" color={color.secondaryLabel}>
-          {t('goals.savedAsYouType')}
-        </Text>
-      ) : null}
-
       {needsMeasurements ? null : (
         <TextField
           label={t('goals.fibre')}
@@ -364,7 +360,7 @@ function Goals({ session }: { session: number }) {
       ) : null}
 
       <Button
-        title={t('goals.resetToAi')}
+        title={t('goals.resetToRecommended')}
         variant="secondary"
         icon="sparkles"
         disabled={!isCustom}

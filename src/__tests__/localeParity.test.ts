@@ -175,9 +175,6 @@ const ENGLISH_ONLY = new Set([
   'onboarding.trainingDays.options.days_5_plus',
   'goals.plan.goal',
   'goals.plan.activity',
-  'goals.plan.goalOptions.lose',
-  'goals.plan.goalOptions.track',
-  'goals.plan.goalOptions.muscle',
   'goals.plan.activityOptions.sedentary',
   'goals.plan.activityOptions.light',
   'goals.plan.activityOptions.moderate',
@@ -185,8 +182,6 @@ const ENGLISH_ONLY = new Set([
   'goals.plan.saved',
   'goals.plan.saveFailed',
   // English only build
-  'goals.plan.goalEatHealthier',
-  'goals.plan.trainingDays',
   'goals.plan.trainingDaysSaved',
   'preferences.food.title',
   'preferences.food.dietary',

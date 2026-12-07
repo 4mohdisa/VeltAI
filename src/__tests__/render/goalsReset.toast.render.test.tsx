@@ -1,5 +1,5 @@
 // PHASE3_ROWS.md row 15, Goals screen (src/app/profile/goals.tsx) reset toast.
-// Pressing "Reset to AI recommendation" in custom mode shows the reset message
+// Pressing "Reset to recommended" in custom mode shows the reset message
 // from en.json (goals.resetDone), not a generic save confirmation.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -33,7 +33,7 @@ test('the reset control shows goals.resetDone', async () => {
     await new Promise((r) => setImmediate(r));
   });
 
-  const reset = findAll(tree, (p) => p.accessibilityLabel === en.goals.resetToAi && typeof p.onPress === 'function');
+  const reset = findAll(tree, (p) => p.accessibilityLabel === en.goals.resetToRecommended && typeof p.onPress === 'function');
   expect(reset.length).toBeGreaterThan(0);
   act(() => {
     (reset[0].props.onPress as () => void)();

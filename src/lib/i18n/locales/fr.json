@@ -183,9 +183,9 @@
   "goals": {
     "title": "Objectifs",
     "mode": "Cibles",
-    "useAi": "Utiliser la recommandation de l’IA",
-    "setOwn": "Définir les miennes",
-    "aiHint": "Vos cibles sont calculées lors de l’inscription. Changez pour définir les vôtres.",
+    "recommended": "Recommandées",
+    "custom": "Personnalisées",
+    "recommendedHint": "Selon votre objectif et votre activité",
     "dailyCalories": "Cible calorique quotidienne",
     "caloriesSpoken": "calories",
     "macros": "Cibles de macros",
@@ -197,11 +197,11 @@
     "fat": "Lipides",
     "fibre": "Fibres (facultatif)",
     "reconcileHint": "Vos macros totalisent {{total}} sur {{target}}. Pas de souci — c’est juste pour information.",
-    "resetToAi": "Rétablir la recommandation de l’IA",
+    "resetToRecommended": "Rétablir les recommandées",
     "resetDone": "Objectifs réinitialisés.",
     "setByLume": "Définie par Lume",
     "tapToEdit": "Appuyez pour modifier",
-    "savedAsYouType": "Vos chiffres, sans intervention de Lume. Enregistrés à mesure que vous tapez.",
+    "customHint": "Vos chiffres, enregistrés pendant la saisie",
     "eyebrow": "Cibles quotidiennes",
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
@@ -210,6 +210,21 @@
       "title": "Ajoutez vos mensurations",
       "message": "Vos cibles viennent de votre âge, taille et poids. Ajoutez-les pour voir vos calories et protéines.",
       "action": "Ajouter mes mensurations"
+    },
+    "plan": {
+      "goalOptions": {
+        "lose": "Perdre",
+        "track": "Maintenir",
+        "muscle": "Prendre"
+      },
+      "goalEatHealthier": "Plus sain",
+      "trainingDays": "Jours d’entraînement par semaine",
+      "trainingDaysOptions": {
+        "days_0": "0",
+        "days_1_2": "1 à 2",
+        "days_3_4": "3 à 4",
+        "days_5_plus": "5+"
+      }
     }
   },
   "addMenu": {

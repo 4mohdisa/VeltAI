@@ -142,3 +142,15 @@ Mobbin iOS search_flows for the design intent audit (DESIGN_INTENT.md). Patterns
 | [Strava](https://mobbin.com/flows/d88386b4-4334-4f55-8782-b5c478c6b8c8) | Weekly snapshot | A small set of week numbers with the change from last week, each opening its detail | The glance answers "better or worse than last week" | Summary cards keep one week rule so the detail matches the card (Fix list 20) |
 | [Strava](https://mobbin.com/flows/82d97399-07a6-44db-8b21-8ced13b7b26b) | Progress | A chart with range chips and a one-sentence plain summary under it | The sentence says what the chart means | Week detail: a tapped bar shows that day's value (Fix list 22) |
 | [Tempo](https://mobbin.com/flows/22706705-8070-4bb5-ac2a-d41f5e362385) | Progress | Activity stats with period chips (this week, last week, this month) | One screen covers several periods without new screens | Post launch: a period switch on the dashboard details |
+
+## Row 34: Goals declutter (7 Dec 2026)
+
+Mobbin iOS search_screens "nutrition app daily calorie and macro targets settings screen". Patterns only: no screens, logos or brand art copied. Lume keeps its own tokens and the existing SegmentedField.
+
+| App | Pattern | What Lume applied |
+|---|---|---|
+| [WHOOP](https://mobbin.com/screens/dbe2cf3c-5b4f-4837-bc22-2e15b5573e48) | The unit sits once in the field label ("Days per week") and each choice is a bare number | Training days per week with segments 0, 1 to 2, 3 to 4 and 5+ |
+| [Sweatcoin](https://mobbin.com/screens/0ef0d172-3abf-48ef-b33a-a2d9e8a524b1) | One short line under the goal figure says where it comes from | One footnote under Targets for the chosen mode: Based on your goal and activity, or Your numbers, saved as you type |
+| [Cal AI](https://mobbin.com/screens/55076f10-a10d-4ca0-898d-58c578bc14b4) | Own targets are plain editable numbers with no extra explanation around them | The Custom help line moved up to the toggle, and the line below the card is gone |
+
+Every segmented control on Goals uses the existing compact variant: one 13 pt label size and no shrink to fit.

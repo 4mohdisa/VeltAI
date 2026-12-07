@@ -18751,3 +18751,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:03 Chose run, not ask: the brief forbids ask. Jev said ask at 70%, but Isa's rule is to park and carry on.
 - 2026-12-07 19:03 Row 42 needs no simulator flow (override 7). Rows 34 to 42 are DIFFERENT, so the stop rule does not apply.
 - 2026-12-07 19:03 The old 'blank macro as 0 g' entry under Blocked on Isa is superseded by row 42 and removed from the blocked list.
+- 2026-12-07 19:10 Row 42 was reported BUILT by the last round, so the remaining order starts at row 34 as Isa set it (42, 34, 35, 36, 40, 41, 37, 38, 39).
+- 2026-12-07 19:10 Kept Continue enabled on the measurements screen, following the existing 2026-08-08 decision; Isa to confirm in OWNER_CHECKS_phase4.md.
+- 2026-12-07 19:10 Row 34 is limited to the Goals screen, because Isa approved UI changes for that screen only.
+- 2026-12-07 19:10 Simulator flow for row 34 deferred to row 23, per override 7.
+- 2026-12-07 19:11 Chose row 34 because the top override order is 34, 35, 36, 40, 41, 37, 38, 39 and row 42 is built.
+- 2026-12-07 19:11 Jev suggested ask at 74%. Ask is not allowed in this loop and the brief says park and carry on, so I kept run. Advisory only.
+- 2026-12-07 19:11 Ignored the old handover summary (rows 31 and soak). The current state header says rows 34 to 41 are DIFFERENT and the soak runs only after row 39.
+- 2026-12-07 19:11 Rewrote the prompt to 5 numbered steps (the validator limit) and put the branch rule in the first line, as the loop note asked.
+- 2026-12-07 19:11 Row 34 prompt says to keep other screens unchanged, as the override requires.

@@ -31,7 +31,7 @@ export type ServerEntitlement = { isActive: boolean; status: string } | null;
 /** No measurements, no targets: every figure is 0 rather than one derived from blanks. */
 export const NO_GOALS: MacroGoals = { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
 
-/** The "AI recommendation" — derived from the user's onboarding profile (Task 2),
+/** The recommendation — derived from the user's onboarding profile (Task 2),
  *  no longer a hardcoded mock target. Stays editable via the custom override. */
 export function aiGoals(): MacroGoals {
   return deriveGoals(useUserStore.getState().profile) ?? NO_GOALS;

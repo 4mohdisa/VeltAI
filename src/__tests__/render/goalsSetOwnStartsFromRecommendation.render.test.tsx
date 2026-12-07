@@ -1,6 +1,6 @@
 // PHASE4_ROWS.md row 31, Goals screen (src/app/profile/goals.tsx). Choosing "Set my own"
 // starts from the recommendation the screen was showing, the server's goals row, and
-// "Reset to AI recommendation" goes back to that same row. Before, both took targets
+// "Reset to recommended" goes back to that same row. Before, both took targets
 // derived from the store's seed profile, so the figure jumped to unrelated numbers.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -64,19 +64,19 @@ test('"Set my own" starts from the recommendation on screen', async () => {
   const tree = await render();
   expect(calorieFigure(tree).props.value).toBe('1850');
 
-  await press(tree, en.goals.setOwn);
+  await press(tree, en.goals.custom);
 
   expect(useSettingsStore.getState().goalMode).toBe('custom');
   expect(useSettingsStore.getState().customGoals).toEqual(RECOMMENDED);
   expect(calorieFigure(tree).props.value).toBe('1850');
 });
 
-test('"Reset to AI recommendation" goes back to the recommendation on screen', async () => {
+test('"Reset to recommended" goes back to the recommendation on screen', async () => {
   const tree = await render();
-  await press(tree, en.goals.setOwn);
+  await press(tree, en.goals.custom);
   act(() => useSettingsStore.getState().setCustomGoals({ calories: 2500, protein: 200 }));
 
-  await press(tree, en.goals.resetToAi);
+  await press(tree, en.goals.resetToRecommended);
 
   expect(useSettingsStore.getState().customGoals).toEqual(RECOMMENDED);
   expect(calorieFigure(tree).props.value).toBe('1850');

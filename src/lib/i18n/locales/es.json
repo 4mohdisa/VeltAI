@@ -183,9 +183,9 @@
   "goals": {
     "title": "Objetivos",
     "mode": "Metas",
-    "useAi": "Usar recomendación de IA",
-    "setOwn": "Definir las mías",
-    "aiHint": "Tus metas se calculan al registrarte. Cambia para definir las tuyas.",
+    "recommended": "Recomendadas",
+    "custom": "Personalizadas",
+    "recommendedHint": "Según tu objetivo y actividad",
     "dailyCalories": "Meta de calorías diaria",
     "caloriesSpoken": "calorías",
     "macros": "Metas de macros",
@@ -197,11 +197,11 @@
     "fat": "Grasa",
     "fibre": "Fibra (opcional)",
     "reconcileHint": "Tus macros suman {{total}} de {{target}}. Está bien, solo es un aviso.",
-    "resetToAi": "Restablecer a la recomendación de IA",
+    "resetToRecommended": "Restablecer las recomendadas",
     "resetDone": "Objetivos restablecidos.",
     "setByLume": "Definida por Lume",
     "tapToEdit": "Toca para editar",
-    "savedAsYouType": "Tus números, sin cambios de Lume. Se guardan mientras escribes.",
+    "customHint": "Tus números, se guardan mientras escribes",
     "eyebrow": "Metas diarias",
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
@@ -210,6 +210,21 @@
       "title": "Añade tus medidas",
       "message": "Tus metas se calculan con tu edad, altura y peso. Añádelos para ver tus calorías y proteínas.",
       "action": "Añadir medidas"
+    },
+    "plan": {
+      "goalOptions": {
+        "lose": "Perder",
+        "track": "Mantener",
+        "muscle": "Ganar"
+      },
+      "goalEatHealthier": "Más sano",
+      "trainingDays": "Días de entreno por semana",
+      "trainingDaysOptions": {
+        "days_0": "0",
+        "days_1_2": "1 a 2",
+        "days_3_4": "3 a 4",
+        "days_5_plus": "5+"
+      }
     }
   },
   "addMenu": {

@@ -238,7 +238,7 @@ describe('a stored eat healthier goal', () => {
 });
 
 describe('training days', () => {
-  const days = en.onboarding.trainingDays.options;
+  const days = en.goals.plan.trainingDaysOptions;
 
   test('shows the stored value', async () => {
     useOnboardingStore.getState().setTrainingDays('days_1_2');

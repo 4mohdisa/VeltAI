@@ -312,9 +312,9 @@
   "goals": {
     "title": "Goals",
     "mode": "Targets",
-    "useAi": "Use AI recommendation",
-    "setOwn": "Set my own",
-    "aiHint": "Your targets are computed from onboarding. Switch to set your own.",
+    "recommended": "Recommended",
+    "custom": "Custom",
+    "recommendedHint": "Based on your goal and activity",
     "dailyCalories": "Daily calorie target",
     "caloriesSpoken": "calories",
     "macros": "Macro targets",
@@ -326,11 +326,11 @@
     "fat": "Fat",
     "fibre": "Fibre (optional)",
     "reconcileHint": "Your macros add up to {{total}} of {{target}}. That's fine — it's just a heads-up.",
-    "resetToAi": "Reset to AI recommendation",
+    "resetToRecommended": "Reset to recommended",
     "resetDone": "Goals reset to defaults.",
     "setByLume": "Set by Lume",
     "tapToEdit": "Tap to edit",
-    "savedAsYouType": "Your numbers, untouched by Lume. Saved as you type.",
+    "customHint": "Your numbers, saved as you type",
     "eyebrow": "Daily targets",
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
@@ -343,8 +343,8 @@
         "track": "Maintain",
         "muscle": "Gain"
       },
-      "goalEatHealthier": "Eat healthier",
-      "trainingDays": "Training days a week",
+      "goalEatHealthier": "Healthier",
+      "trainingDays": "Training days per week",
       "trainingDaysSaved": "Training days saved.",
       "activityOptions": {
         "sedentary": "Sitting",
@@ -353,7 +353,13 @@
         "very_active": "Very active"
       },
       "saved": "Plan updated. Your targets have been recalculated.",
-      "saveFailed": "Couldn't save your change. Try again."
+      "saveFailed": "Couldn't save your change. Try again.",
+      "trainingDaysOptions": {
+        "days_0": "0",
+        "days_1_2": "1 to 2",
+        "days_3_4": "3 to 4",
+        "days_5_plus": "5+"
+      }
     },
     "needsMeasurements": {
       "title": "Add your measurements",
