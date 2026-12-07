@@ -5,8 +5,11 @@
 // path row 1 actually describes ("Clerk SDK (sign-in/sign-up)").
 import SignupScreen from '@/app/onboarding/signup';
 import { Pressable } from '@/components/primitives/Pressable';
-import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { LEGAL_URLS } from '@/lib/legal';
 import { allText, buttonWithTitle, renderScreen } from './render/helpers';
+
+jest.spyOn(WebBrowser, 'openBrowserAsync').mockResolvedValue({ type: WebBrowser.WebBrowserResultType.DISMISS });
 
 jest.mock('@/lib/auth/clerkEnv', () => ({
   isClerkEnabled: () => true,
@@ -31,18 +34,18 @@ test('shows both legal links in the footer', () => {
   expect(text).toContain('Privacy Policy');
 });
 
-test('pressing the Terms link routes to /legal/terms', () => {
+test('pressing the Terms link opens the Terms page', () => {
   const tree = renderScreen(<SignupScreen />);
 
   legalLinks(tree)[0].props.onPress();
-  expect(router.push).toHaveBeenCalledWith('/legal/terms');
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.terms);
 });
 
-test('pressing the Privacy Policy link routes to /legal/privacy', () => {
+test('pressing the Privacy Policy link opens the Privacy Policy page', () => {
   const tree = renderScreen(<SignupScreen />);
 
   legalLinks(tree)[1].props.onPress();
-  expect(router.push).toHaveBeenCalledWith('/legal/privacy');
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.privacy);
 });
 
 test('renders the primary submit control', () => {

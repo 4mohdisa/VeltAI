@@ -28,9 +28,13 @@ measured, and each is within the App Store Connect limit shown.
 ## Privacy policy URL
 `https://lume.fit/privacy`
 
+## Terms of use URL
+`https://lume.fit/terms`
+
 ## Marketing URL
 `https://lume.fit`
 
+The app opens the same privacy and terms URLs (`LEGAL_URLS` in `src/lib/legal.ts`).
 These come from `SITE_URL` in `web/lib/site.ts` and the pages in
 `web/app/support`, `web/app/privacy` and `web/app/terms`.
 
@@ -96,8 +100,8 @@ your diet or training, especially if you are pregnant, have a medical condition
 or have a history of disordered eating.
 
 The listing description (above) carries the same line. It agrees with the
-in-app disclaimer (`healthDisclaimer.text`) and the Terms
-(`legal.terms.healthDisclaimer`), which say "a healthcare professional".
+in-app disclaimer (`healthDisclaimer.text`) and the Terms at
+`https://lume.fit/terms`, which say "a healthcare professional".
 
 ---
 

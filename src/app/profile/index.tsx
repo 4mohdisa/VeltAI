@@ -36,6 +36,7 @@ import { useAppState } from '@/lib/auth/appState';
 import { isDevBuild } from '@/lib/env';
 import { usePushOnce } from '@/lib/nav';
 import { useExportShare } from '@/lib/exportShare';
+import { useOpenLegalPage } from '@/lib/legal';
 import { queueSession } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
@@ -69,6 +70,7 @@ async function restore(t: TFunction): Promise<void> {
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
+  const openLegalPage = useOpenLegalPage();
   const { pushOnce } = usePushOnce();
   const profile = useUserProfile();
   const insets = useSafeAreaInsets();
@@ -189,8 +191,8 @@ export default function ProfileScreen() {
               accessibilityHint: t('profile.helpAndFeedbackHint'),
               onPress: () => pushOnce('/profile/feedback' as Href),
             },
-            { icon: 'document-text-outline', label: t('profile.termsOfService'), onPress: () => pushOnce('/legal/terms' as Href) },
-            { icon: 'lock-closed-outline', label: t('profile.privacyPolicy'), onPress: () => pushOnce('/legal/privacy' as Href) },
+            { icon: 'document-text-outline', label: t('profile.termsOfService'), onPress: () => void openLegalPage('terms') },
+            { icon: 'lock-closed-outline', label: t('profile.privacyPolicy'), onPress: () => void openLegalPage('privacy') },
             { icon: 'help-circle-outline', label: t('settings.support'), onPress: () => pushOnce('/profile/support') },
             { icon: 'information-circle-outline', label: t('settings.about'), onPress: () => pushOnce('/profile/about') },
           ]}

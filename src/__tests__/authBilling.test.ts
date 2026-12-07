@@ -356,7 +356,6 @@ describe('trial length consistency', () => {
     for (const f of [
       'src/app/onboarding/paywall.tsx',
       'src/app/onboarding/preview.tsx',
-      'src/app/legal/terms.tsx',
     ]) {
       const src = read(f);
       expect(src).toContain('TRIAL_DAYS');

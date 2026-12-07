@@ -1808,6 +1808,7 @@
           ]
         }
       }
-    }
+    },
+    "openFailed": "Couldn't open the page. You can read it at {{url}}"
   }
 }

@@ -1,11 +1,15 @@
-// Row 14: the main Settings list (src/app/profile/index.tsx) links to the in-app
-// Privacy Policy. The About group's Privacy Policy row opens /legal/privacy.
+// Row 14: the main Settings list (src/app/profile/index.tsx) links to the Privacy
+// Policy. Since row 35 its row opens the website page in the in-app browser.
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
 import en from '@/lib/i18n/locales/en.json';
+import { LEGAL_URLS } from '@/lib/legal';
 import { act, findAll, renderScreen } from './helpers';
+
+jest.spyOn(WebBrowser, 'openBrowserAsync').mockResolvedValue({ type: WebBrowser.WebBrowserResultType.DISMISS });
 
 // The same mocks as settingsHelp.render.test.tsx: loaded profile and streak data
 // (so Settings renders its rows, not the skeleton), no animated streak flame, and
@@ -40,7 +44,7 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 
-test('the Privacy Policy row in Settings opens /legal/privacy', async () => {
+test('the Privacy Policy row in Settings opens the Privacy Policy page', async () => {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <ProfileScreen />
@@ -51,12 +55,11 @@ test('the Privacy Policy row in Settings opens /legal/privacy', async () => {
   });
   const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.privacyPolicy)[0];
   expect(row).toBeDefined();
-  jest.mocked(router.push).mockClear();
   await act(async () => {
     row.props.onPress();
   });
-  expect(router.push).toHaveBeenCalledTimes(1);
-  expect(router.push).toHaveBeenCalledWith('/legal/privacy');
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledTimes(1);
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.privacy);
 });
 
 test('a double tap on a Settings row opens it once, and coming back arms it again', async () => {
@@ -74,7 +77,7 @@ test('a double tap on a Settings row opens it once, and coming back arms it agai
   await act(async () => {
     await new Promise((r) => setImmediate(r));
   });
-  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.privacyPolicy)[0];
+  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.settings.support)[0];
   await act(async () => {
     row.props.onPress();
     row.props.onPress();

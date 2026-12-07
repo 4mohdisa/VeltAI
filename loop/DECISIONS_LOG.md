@@ -18760,3 +18760,16 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:11 Ignored the old handover summary (rows 31 and soak). The current state header says rows 34 to 41 are DIFFERENT and the soak runs only after row 39.
 - 2026-12-07 19:11 Rewrote the prompt to 5 numbered steps (the validator limit) and put the branch rule in the first line, as the loop note asked.
 - 2026-12-07 19:11 Row 34 prompt says to keep other screens unchanged, as the override requires.
+- 2026-12-07 19:15 Chose row 35 as the next DIFFERENT row in the Isa order (34, 35, 36, 40, 41, 37, 38, 39). Row 34 is BUILT per the latest report, so the earlier 'pending' note is stale.
+- 2026-12-07 19:15 Ignored the handover summary that says row 31 is the only open row and 40 of 41 are BUILT. It predates the rows 34 to 41 override at the top of the brief.
+- 2026-12-07 19:15 Accepted row 34's compact segment size (13 pt) on Goals as built, and kept the Isa confirmation as an open item in OWNER_CHECKS_phase4.md.
+- 2026-12-07 19:15 Override 1 applies: new strings are English only, so row 35 does not write es or fr text.
+- 2026-12-07 19:15 Chose the candidate that matches Isa's stated order, not the lowest risk option.
+- 2026-12-07 19:15 Row 35 chosen again, rewritten to 5 steps and one component. The loop validator rejected the previous 8-step prompt. This follows the newer validator rule, which overrides override 5.
+- 2026-12-07 19:15 Row 35 uses only URLs already in the repo, to avoid inventing a legal URL.
+- 2026-12-07 19:15 expo-web-browser is added only if already installed. Otherwise the step is parked, to avoid a new package without approval.
+- 2026-12-07 19:16 Chose row 35 because it is the next DIFFERENT row in the order (35, 36, 40, 41, 37, 38, 39) and is small.
+- 2026-12-07 19:16 Rewrote the prompt to 5 numbered steps with one screen or component each, after the last prompt was rejected for missing the branch rule.
+- 2026-12-07 19:16 Added the explicit loop/phase4 branch rule and no git commit or push to the prompt.
+- 2026-12-07 19:16 Legal URLs use the lume.fit paths from the existing repo if present, otherwise the stated defaults; recorded in step 2.
+- 2026-12-07 19:16 Legal page text and es/fr translations are not touched here; legal review text stays on Isa's list.

@@ -34,6 +34,7 @@ import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { resolvePostAuth } from '@/lib/onboarding/postAuth';
 import { getHasCompletedOnboarding, setHasCompletedOnboarding } from '@/lib/storage/secureStore';
 import { devWarn } from '@/lib/env';
+import { useOpenLegalPage, type LegalPage } from '@/lib/legal';
 import i18n from '@/lib/i18n';
 
 // Recommended by Clerk's Expo SSO docs: completes any pending auth session.
@@ -113,13 +114,14 @@ async function continueAfterAuth(dispatch: (event: AuthEvent) => void): Promise<
 // gives each link a ≥44pt effective target without reflowing the footer.
 const LINK_HIT_SLOP = { top: 14, bottom: 14, left: 8, right: 8 };
 
-function LegalLink({ label, href }: { label: string; href: Href }) {
+function LegalLink({ label, page }: { label: string; page: LegalPage }) {
+  const openLegalPage = useOpenLegalPage();
   return (
     <Pressable
       accessibilityRole="link"
       minTapTarget={false}
       hitSlop={LINK_HIT_SLOP}
-      onPress={() => router.push(href)}
+      onPress={() => void openLegalPage(page)}
     >
       <Text variant="footnote" color={color.label} style={{ textDecorationLine: 'underline' }}>
         {label}
@@ -150,9 +152,9 @@ function LegalFooter() {
     >
       {parts.map((part, i) =>
         part === '{{terms}}' ? (
-          <LegalLink key={part} label={t('signup.legalTerms')} href={'/legal/terms' as Href} />
+          <LegalLink key={part} label={t('signup.legalTerms')} page="terms" />
         ) : part === '{{privacy}}' ? (
-          <LegalLink key={part} label={t('signup.legalPrivacy')} href={'/legal/privacy' as Href} />
+          <LegalLink key={part} label={t('signup.legalPrivacy')} page="privacy" />
         ) : (
           <Text key={i} variant="footnote" color={color.secondaryLabel}>
             {part}

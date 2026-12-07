@@ -2,7 +2,7 @@
 // Privacy policy + terms (the in-app documents — no account or network
 // needed); product analytics opt-out; data export via the share sheet.
 import { useCallback, useState, useSyncExternalStore } from 'react';
-import { router, useFocusEffect, type Href } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -12,6 +12,7 @@ import { api } from '@/lib/api';
 import { hasAiConsent, revokeAiConsent, WithdrawalNotSavedError } from '@/lib/ai/consent';
 import { formatLongDate } from '@/lib/formatting';
 import { useExportShare } from '@/lib/exportShare';
+import { useOpenLegalPage } from '@/lib/legal';
 import { navigate } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
@@ -30,6 +31,7 @@ const readAiConsent = () => hasAiConsent().catch(() => true);
 
 export default function PrivacyScreen() {
   const { t } = useTranslation();
+  const openLegalPage = useOpenLegalPage();
   const analyticsEnabled = useSettingsStore((s) => s.analyticsEnabled);
   const setAnalyticsEnabled = useSettingsStore((s) => s.setAnalyticsEnabled);
   const { exporting, exportData } = useExportShare();
@@ -96,8 +98,8 @@ export default function PrivacyScreen() {
     <Screen variant="floating" eyebrow={t('settings.privacyEyebrow')} title={t('settings.privacy')} showBack contentStyle={{ gap: 22 }}>
       <SettingsList
         rows={[
-          { icon: 'document-text-outline', label: t('settings.privacyDetails.privacyPolicy'), onPress: () => router.push('/legal/privacy' as Href) },
-          { icon: 'reader-outline', label: t('settings.privacyDetails.termsOfUse'), onPress: () => router.push('/legal/terms' as Href) },
+          { icon: 'document-text-outline', label: t('settings.privacyDetails.privacyPolicy'), onPress: () => void openLegalPage('privacy') },
+          { icon: 'reader-outline', label: t('settings.privacyDetails.termsOfUse'), onPress: () => void openLegalPage('terms') },
         ]}
       />
       <SettingsList

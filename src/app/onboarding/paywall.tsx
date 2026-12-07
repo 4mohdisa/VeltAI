@@ -14,7 +14,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { router, useLocalSearchParams, type Href } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { Button } from '@/components/forms';
@@ -49,6 +49,7 @@ import { claimOnboardingAnswers, onboardingPayload, useOnboardingStore, validate
 import { color, space } from '@/lib/design/tokens';
 import { devWarn, isDevBuild } from '@/lib/env';
 import { useAppState } from '@/lib/auth/appState';
+import { useOpenLegalPage } from '@/lib/legal';
 import { classifyConnectivity } from '@/lib/auth/machine';
 
 // Right after a purchase the backend may not have RevenueCat's webhook yet, so
@@ -84,6 +85,7 @@ function plansFrom(offerings: Offering[]): Plans {
 }
 
 export default function PaywallScreen() {
+  const openLegalPage = useOpenLegalPage();
   const { dispatch } = useAppState();
   const { t } = useTranslation();
   const cuisines = useOnboardingStore((s) => s.cuisines);
@@ -345,7 +347,7 @@ export default function PaywallScreen() {
               accessibilityRole="link"
               minTapTarget={false}
               hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
-              onPress={() => router.push('/legal/terms' as Href)}
+              onPress={() => void openLegalPage('terms')}
             >
               <Text variant="footnote" color={color.secondaryLabel} style={{ textDecorationLine: 'underline' }}>
                 {t('signup.legalTerms')}
@@ -358,7 +360,7 @@ export default function PaywallScreen() {
               accessibilityRole="link"
               minTapTarget={false}
               hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
-              onPress={() => router.push('/legal/privacy' as Href)}
+              onPress={() => void openLegalPage('privacy')}
             >
               <Text variant="footnote" color={color.secondaryLabel} style={{ textDecorationLine: 'underline' }}>
                 {t('signup.legalPrivacy')}

@@ -1,11 +1,14 @@
 // Paywall subscription terms (PHASE4_ROWS.md row 14). EXECUTES the real screen:
 // the auto-renew and Apple ID cancel text sit next to the purchase, with links
 // to Terms and Privacy. The purchases wrapper is mocked as in paywall.render.test.tsx.
-import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 
 import PaywallScreen from '@/app/onboarding/paywall';
 import en from '@/lib/i18n/locales/en.json';
+import { LEGAL_URLS } from '@/lib/legal';
 import { act, allText, findAll, renderScreen } from './helpers';
+
+jest.spyOn(WebBrowser, 'openBrowserAsync').mockResolvedValue({ type: WebBrowser.WebBrowserResultType.DISMISS });
 
 jest.mock('@/lib/billing/purchases', () => ({
   isBillingEnabled: () => true,
@@ -42,9 +45,9 @@ test('links to Terms and Privacy', async () => {
   const links = findAll(tree, (p) => p.accessibilityRole === 'link');
   const labelled = (label: string) => links.find((n) => n.findAll((c) => c.props.children === label).length > 0);
 
-  act(() => (labelled(en.signup.legalTerms)!.props.onPress as () => void)());
-  act(() => (labelled(en.signup.legalPrivacy)!.props.onPress as () => void)());
+  await act(async () => (labelled(en.signup.legalTerms)!.props.onPress as () => void)());
+  await act(async () => (labelled(en.signup.legalPrivacy)!.props.onPress as () => void)());
 
-  expect(router.push).toHaveBeenCalledWith('/legal/terms');
-  expect(router.push).toHaveBeenCalledWith('/legal/privacy');
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.terms);
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.privacy);
 });

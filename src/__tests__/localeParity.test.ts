@@ -22,6 +22,8 @@ const others = Object.entries(LOCALES).filter(([lang]) => lang !== 'en');
 
 // English only, per Isa override 25 Nov: es and fr fall back to en for these.
 const ENGLISH_ONLY = new Set([
+  // The notice when a legal page cannot open in the browser (src/lib/legal.ts).
+  'legal.openFailed',
   // The in-app Privacy Policy (src/app/legal/privacy.tsx), English only until legal review.
   ...flatten(en.legal.privacy, 'legal.privacy').keys(),
   // The in-app Terms of Service (src/app/legal/terms.tsx), English only until legal review.

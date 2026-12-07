@@ -4,16 +4,20 @@
 // trial eligible and not, restore (idle, loading, with and without a
 // subscription, failed, cancelled), the Terms and Privacy links, and the arrival message for each paywall reason.
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 
 import PaywallScreen from '@/app/onboarding/paywall';
 import { showToast } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
+import { LEGAL_URLS } from '@/lib/legal';
 import { WINBACK_REASON } from '@/lib/nav';
 import { setQueueAccount } from '@/lib/offline/queue';
 import { getEntitlementState, getOfferings, purchasePackage, restorePurchases } from '@/lib/purchases/revenuecat';
 import type { Offering, PurchaseResult, RestoreResult } from '@/lib/purchases/types';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, allText, buttonWithTitle, findAll, renderScreen, screenTitle } from './helpers';
+
+jest.spyOn(WebBrowser, 'openBrowserAsync').mockResolvedValue({ type: WebBrowser.WebBrowserResultType.DISMISS });
 
 let mockBilling = true;
 let mockDevBuild = true;
@@ -243,13 +247,13 @@ test('restore with nothing to restore says so and saves nothing', async () => {
   expect(mockPost).not.toHaveBeenCalled();
 });
 
-test('Terms and Privacy open the existing legal screens', async () => {
+test('Terms and Privacy open the website pages', async () => {
   const tree = await render();
   await press(tree, en.signup.legalTerms);
   await press(tree, en.signup.legalPrivacy);
 
-  expect(router.push).toHaveBeenCalledWith('/legal/terms');
-  expect(router.push).toHaveBeenCalledWith('/legal/privacy');
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.terms);
+  expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.privacy);
 });
 
 describe('paywall reason', () => {
