@@ -18969,3 +18969,15 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:15 Kept the same-day rule already decided on 9 Dec (latest entry per day is the chart point), because it was agreed earlier and the Log weight report flagged it.
 - 2026-12-08 00:15 Chose Row 39 item 2 over Row 41 because it is the open PARTIAL row and was the stated Current step; Row 41 needs brand files the loop must download itself.
 - 2026-12-08 00:15 Skipped the Apple Health weight read for this round; it needs the HealthKit mock and is a later step of item 2.
+- 2026-12-08 00:18 Chose Row 39 item 2 step 3 because the 8 Dec order puts it before Row 41 and the soak.
+- 2026-12-08 00:18 Folded the src/lib/data/index.ts eslint fix in as step 1 because the latest report says it would fail npm run verify, and the fix is small and in the same data layer.
+- 2026-12-08 00:18 Health read is off by default and behind the Settings switch, matching the Isa decision that analytics and sensitive reads stay opt-in.
+- 2026-12-08 00:18 Row 39 stays PARTIAL unless its steps pass, so the loop does not mark it BUILT on a mock alone.
+- 2026-12-08 00:19 Rewrote the rejected prompt to 5 numbered steps (loop maximum), keeping Row 39 item 2 step 3 as the single feature.
+- 2026-12-08 00:19 Folded the 8 eslint import/export errors into step 1, because they would fail npm run verify and are small.
+- 2026-12-08 00:19 Kept the Health read behind the existing Settings switch, off by default, as already decided on 8 Dec.
+- 2026-12-08 00:19 Chose Row 39 over the soak because the Health weigh-in step is the open core item and Isa's 8 Dec choice requires it.
+- 2026-12-08 00:19 Jev ranked the next action as run at 83%, consistent with this choice; no reason to override.
+- 2026-12-08 00:19 Rewrote the rejected prompt to cover one file only, because the loop rejected multi-component scope.
+- 2026-12-08 00:19 Put the 8 eslint errors first because verify fails on them and the fix is one file.
+- 2026-12-08 00:19 Row 39 step 3 moves to the next round so this round stays small.
