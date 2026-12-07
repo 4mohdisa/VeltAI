@@ -19040,3 +19040,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:41 Round 8 picked body-type.tsx because it is the next screen with a card list and no soak round yet.
 - 2026-12-08 00:41 Row 39 item 2 stays parked until Isa picks a weigh-in source (no weight trend exists in the app).
 - 2026-12-08 00:41 Loop note about the word 'verified' accepted: the prompt tells Claude Code to say built and tested only.
+- 2026-12-08 00:42 Chose Row 31 soak round 9 on streak.tsx: it is the next unreviewed screen and needs no Isa input.
+- 2026-12-08 00:42 Counted soak round 8 (body-type) as done: the scroll and touch target test were already built, and the report confirmed no screen change was needed.
+- 2026-12-08 00:42 Did not stop: rows 39 and 41 are PARTIAL and the soak exit rule is not met.
+- 2026-12-08 00:42 Row 39 item 2 and row 41 WHOOP stay parked, since both wait on Isa and are not spun as work for the loop.
+- 2026-12-08 00:42 Treat the grey no-streak flame as in scope for round 9 because it is a parked polish item on this exact screen.
