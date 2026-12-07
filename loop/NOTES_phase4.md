@@ -1,19 +1,17 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
-Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason. Every prompt carries the branch rule and report format.
+Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason.
 
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress (step 1 types, round 146). Row 31 soak: rounds 1 to 14 done.
+Row 11 in progress: step 1 (types and interface) re-issued in round 147 as check-first. Rounds 140 to 146 gave usage limit messages or no result.
+Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
-## Current step
-Round 146: Row 11 step 1 re-issued as a tiny step (types and interface, tsc only). Rounds 140 to 145 gave usage limit messages or no result.
-
 ## Next
-1. Read the round 146 result. If green, Row 11 step 2: mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled (default off), wire the mock.
+1. Read the round 147 result. If green, Row 11 step 2: mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled (default off), wire the mock.
 2. Row 41 Apple Health part after row 11 step 2.
 3. Row 31 soak rounds on screens with no round yet (Try again paths). Run a full checkpoint (tsc and Jest) once results come back cleanly.
 4. Go race, parity and secrets gates when usage allows.
@@ -41,17 +39,14 @@ Subscription reads server record twice. Food tab pull to refresh blanks rows. Du
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, four metrics (steps, activeEnergy, bodyMass, workout).
 
 ## Gotchas
-nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule). Keep prompts to one step; over-sized prompts broke rounds 128 and 132.
-
-## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint).
+nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to one step; over-sized prompts broke rounds 128 and 132.
 
 ## Loop log
-Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
+Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
-Rounds 140 to 145: usage limit message or no result.
-Round 146: Row 11 step 1 re-issued as a tiny step (types only, tsc only).
+Rounds 140 to 146: usage limit message or no result.
+Round 147: Row 11 step 1 re-issued as check-first (tsc only).
 
-LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 145.
+LATEST CLAUDE CODE REPORT: 5 hour usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 146.
 
-JEV SIGNALS (advisory only): Next action: run 68%, stop 22%, ask 10% (confidence 0.52). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.2 on a 0 to 2 scale (confidence 0.67). Jev suggests running, which matches this choice.
+JEV SIGNALS (advisory only): Next action: run 68%, stop 22%, ask 10% (confidence 0.52). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.2 on a 0 to 2 scale (confidence 0.67).

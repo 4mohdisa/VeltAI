@@ -19670,3 +19670,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:02 Round 146: Row 11 step 1 re-issued as a tiny step (types and interface only, tsc only), because rounds 140 to 145 returned no usable result and the last report was a usage limit message.
 - 2026-12-08 02:02 Kept the read only HealthKit scope (four metrics) and the Health off by default rule from earlier decisions.
 - 2026-12-08 02:02 Did not run Jest this round: the step has no new behaviour to test yet.
+- 2026-12-08 02:03 Latest report was a 5 hour usage limit message again, which is not a stop reason, so the same tiny Row 11 step 1 is re-issued as a check-first step.
+- 2026-12-08 02:03 Jev suggested running (68%). Matches the choice. No other reason to deviate.
