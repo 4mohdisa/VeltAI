@@ -18782,3 +18782,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:23 Split row 36 into one component per round because the validator rejected the last prompt for asking for more than one screen or component.
 - 2026-12-07 19:23 Row 36 stays PARTIAL until every onboarding step shows its image; leftovers go to Parked, not a new round.
 - 2026-12-07 19:23 No es or fr edits (override 1).
+- 2026-12-07 19:24 Chose row 36 image download over Jev's ask: ask is not allowed by the brief, and the blocker is solvable now because sips is installed and can resize.
+- 2026-12-07 19:24 Trimming is parked, not solved with a new tool, so no install is needed and the row can move on.
+- 2026-12-07 19:24 This round also clears the flagged missing type check, as a single follow-up round under override 6.
+- 2026-12-07 19:24 Kept row 36 DIFFERENT until the component is wired in; this round only prepares assets.
+- 2026-12-07 19:24 Used the notes' newer status (rows 36 to 41 DIFFERENT) over the older handover that said row 31 was the last open row.
