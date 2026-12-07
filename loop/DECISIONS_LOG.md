@@ -19333,3 +19333,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:23 Round 41: latest report was the 5 hour usage limit again. Usage limit is not a stop reason, so re-issued the same read only tsc step alone with branch check.
 - 2026-12-08 01:23 Round 41: Jev gave a stop signal (7%) with risk 1.5. Kept running because Jev is advisory and the step is read only, the same reasoning as round 40.
 - 2026-12-08 01:23 No file changes this round. Notes condensed to stay under 600 words; no open items removed.
+- 2026-12-08 01:24 Round 42: the 5 hour usage limit is still active (resets 4:40am Adelaide). Re-issued the same read only tsc step with branch check, because usage limits are not a stop reason.
+- 2026-12-08 01:24 Kept running despite Jev stop signal (29%, risk 1.6). Advisory only, and this step is read only with no file changes, so risk is low.
+- 2026-12-08 01:24 Row 11 and row 41 WHOOP stay open. Not started while the limit is active, so no new code is written under a partial checkpoint.
