@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not confirmed.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts. Round 18 re-issues read only part 2 (tsc, shard 2/3, shard 3/3) after another 5-hour usage limit. Results pending.
+Checkpoint in parts. Round 19 re-issues read only part 2 (tsc, shard 2/3, shard 3/3). Results pending.
 
 ## Next
 1. Record tsc, shard 2/3 and 3/3. If green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
@@ -36,7 +36,7 @@ Checkpoint in parts. Round 18 re-issues read only part 2 (tsc, shard 2/3, shard 
 - figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Delete settings.accountDetails.savedOffline in en if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY.
 - Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
-- Row 41: WHOOP terms and logo files; Apple artwork licence once HealthKit is enabled. Apple Health mark: check terms, park if not allowed.
+- Row 41: WHOOP terms and logo files; Apple artwork licence once HealthKit is enabled.
 - Row 39: Isa chooses the weigh-in source.
 - Row 11 device: enable, grant Body Mass, add weight in Health, see it on Goals.
 - Decide: Summary opens Today's plan; Meals today date source; goals.go:405 floor 1200 vs app 1500; Food tab and Nutrition with no measurements; Custom mode with no measurements; delete cuisines.ts emoji field and legal.privacy/legal.terms strings; both-blank measurements border; My Meals reachability; purchases.ts getCustomerInfo report store failures.
@@ -59,4 +59,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 
 ## Loop log
 Rounds 14 to 17: usage limits and a rejected prompt (no branch rule). Each re-issued the same read only checkpoint part 2. No file changes.
-Round 18: 5-hour usage limit again. Re-issued the read only checkpoint part 2 with the branch rule first and no file edits. Not a stop: usage limit only.
+Round 18: 5-hour usage limit again. Re-issued the read only part 2.
+Round 19: 5-hour usage limit reported in the latest Claude Code report. Re-issued the same read only part 2 with the branch rule first. Not a stop: usage limit only.
