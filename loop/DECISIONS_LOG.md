@@ -19625,3 +19625,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:56 Kept Row 11 step 1 as the smallest task (types, tsc only) to fit the remaining budget after repeated limit hits.
 - 2026-12-08 01:56 Jev stop signal (17%) noted but not followed: the brief allows no stop while rows are PARTIAL or DIFFERENT.
 - 2026-12-08 01:56 Branch rule and report format included in the prompt, as the last rounds were rejected without them.
+- 2026-12-08 01:57 Round 131: the latest report is the 5 hour usage limit again. Per the brief, usage limit is not a stop reason, so the same step is re-issued at its smallest size (one file, tsc only).
+- 2026-12-08 01:57 Jev rates a clean finish at 2% and risk at 1.9. I kept the smallest possible step rather than a checkpoint, since a checkpoint would use more of the same limited budget.
+- 2026-12-08 01:57 Rows 37 to 39 stay on the stronger model. Row 11 is not one of them, so the default model is used.

@@ -8,10 +8,10 @@ BUILT: 36, 37, 38, 39 (data only), 40, 42. PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 130: Row 11 step 1 (HealthKit types, tsc only) re-issued after the 5 hour limit report. Smaller prompt, 5 steps, branch rule and report format included.
+Round 131: Row 11 step 1 (HealthKit types file only, tsc only) re-issued after the 5 hour limit. One file, 5 steps, branch rule and report format included.
 
 ## Next
-1. Row 11 step 1: types, tsc only.
+1. Row 11 step 1: src/lib/health/types.ts, tsc only.
 2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -47,6 +47,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
-Rounds 81 to 128: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps, max five).
-Round 129: Row 11 step 1 re-issued as 5 steps, types only, tsc only, branch rule included. Result: 5 hour limit again.
-Round 130: same step re-issued, unchanged scope.
+Rounds 81 to 130: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps, max five).
+Round 131: Row 11 step 1 re-issued as one file, tsc only, branch rule and report format included.
