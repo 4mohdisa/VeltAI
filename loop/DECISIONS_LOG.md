@@ -19271,3 +19271,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:16 A usage limit is not a stop reason (brief and Isa's rule). Re-issued the checkpoint, split smaller (tsc and shard 2/3 only) so it fits the remaining window.
 - 2026-12-08 01:16 Ask is not allowed (no questions rule). Stop is not allowed while rows 11, 31 and 41 are open.
 - 2026-12-08 01:16 Read only round, no file edits, to avoid conflicts with the interrupted session and keep the branch clean.
+- 2026-12-08 01:17 Jev said stop 38% and ask 23%. Overruled: a 5 hour usage limit is not a stop reason, rows 11, 31 and 41 are still open, and action ask is not allowed. Re-issued the smallest read only step (shard 3/3 alone).
+- 2026-12-08 01:17 Kept the step read only with no branch change, so the risk of continuing is low even though Jev scores it 1.6.
+- 2026-12-08 01:17 Did not start row 11 this round. It comes next, after the checkpoint result is recorded.

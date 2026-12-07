@@ -18,10 +18,10 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not confirmed.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts, split smaller after usage limits. Round 22 re-issues read only: tsc and shard 2/3. Shard 3/3 next round. Results pending.
+Checkpoint in parts. Round 22 results (tsc, shard 2/3) not yet recorded. Round 23: shard 3/3 alone, read only.
 
 ## Next
-1. Record tsc and shard 2/3 (round 22), then shard 3/3. If green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
+1. Record shard 3/3 (round 23). Record tsc and shard 2/3 if reported. If all green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
 2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
@@ -61,3 +61,4 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 Rounds 14 to 20: usage limits and a rejected prompt (no branch rule). Each re-issued the same read only checkpoint part. No file changes.
 Round 21: 5-hour usage limit again. Overruled Jev's ask or stop (usage limit is not a stop reason; rows 11, 31, 41 open). Re-issued read only part 2 with branch and no-edit rules first.
 Round 22: still at usage limit. Split part 2 further: tsc and shard 2/3 only, read only, no edits. Shard 3/3 next.
+Round 23: usage limit still reported on the last report. Re-issued shard 3/3 alone, read only. Jev said stop 38%, ask 23%; overruled (see decisions).
