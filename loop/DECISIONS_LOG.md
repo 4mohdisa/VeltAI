@@ -19096,3 +19096,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:57 Treated the 5-hour usage limit as not a stop reason (decision on record); re-issued the prompt as a normal round.
 - 2026-12-08 00:57 Kept row 41 PARTIAL until row 11 is built or Isa accepts a split; WHOOP terms stay an owner check.
 - 2026-12-08 00:57 Row 11 interface and Settings switch queued next, with device steps parked, because appleHealthEnabled currently has no way to be turned on.
+- 2026-12-08 00:57 Usage limit is not a stop reason (notes rule). Re-issued the same checkpoint round 14 step instead of moving on.
+- 2026-12-08 00:57 Kept the checkpoint ahead of soak round 15 and row 11, because the last full gate predates soak rounds 8 to 13 and the notes list it as the current step.
+- 2026-12-08 00:57 Jev suggested stop (41%). Not followed: row 11 is not BUILT, row 41 is PARTIAL, and the soak exit rule is not met, so stop is not allowed.
+- 2026-12-08 00:57 Re-issued the checkpoint as a prompt with 5 numbered steps, because the loop rejected the last prompt for having 6 steps (maximum 5).
+- 2026-12-08 00:57 Chose the checkpoint first: it was the step in progress, and the notes say the earlier attempt hit a usage limit.
+- 2026-12-08 00:57 Did not follow Jev's 'stop' or 'ask' signals: rows 11 and 41 and the soak are not done, and Isa said never to stop while a row is PARTIAL or DIFFERENT. Jev confidence is low (0.16), so I kept the smaller task.
+- 2026-12-08 00:57 The handover says 'next: soak round 13 on account.tsx' but the notes say the checkpoint is in progress. I followed the notes and kept soak round 13 queued after the checkpoint.
