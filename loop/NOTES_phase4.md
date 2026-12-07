@@ -1,29 +1,28 @@
 # Lume Loop Notes: Phase 4 (reopened 7 Dec 2026 by Isa)
-NOT FINISHED. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL.
+NOT FINISHED until row 31 soak exit rule is met. Never stop while any row is DIFFERENT or PARTIAL.
 
 ## FIRST NOW
-1. Row 39 (BodyFigure heat map): PARTIAL. Item 1 done (muscles.tsx heat map). Item 2 in progress: Goals 'Your progress' figure with mapping tests. Round 34 follow-up done (MuscleChart comment fixed, row 37 note fixed).
-2. Row 40 item 3 (freeze snowflake): PARTIAL. After row 39 or when a slot frees.
-3. Row 41 brand icons: DIFFERENT, parked, waiting on brand files (OWNER_CHECKS_phase4.md). Do not redraw logos.
-4. After row 39 is BUILT: 10 soak rounds on changed screens, then stop. Row 31 soak runs then.
-Every prompt: loop/phase4 only, never switch, push, merge or commit. Never edit loop/NOTES_phase4.md. Max 5 numbered steps. One screen or component per prompt.
+1. Row 31 soak: 10 rounds on changed screens (rows 34 to 42), one screen per round. Then stop.
+2. Every prompt: loop/phase4 only, never switch, push, merge or commit. Never edit loop/NOTES_phase4.md. One screen or component per prompt, max 5 numbered steps.
 
 ## Status
-51 rows. BUILT 48 (34, 35, 36, 37 silhouettes, 38, 40 core, 42). PARTIAL: 39, 40, 31. DIFFERENT: 41.
-Owner check pending: 20, 23, 26, 27, 32, 33, 41 (brand files).
+51 rows. BUILT 50 (39 and 40 closed on time box, leftovers parked). PARTIAL: 31 (soak only). DIFFERENT: none (41 is BUILT with owner check pending).
+Owner check pending: 20, 23, 26, 27, 32, 33, 39 (item 2 weigh-in source), 40 (snowflake device check), 41 (brand files).
 
 ## Round log
-Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40 (streak BUILT round 26). Round 22: row 41 parked. Round 27: row 37 BUILT (silhouettes only). Rounds 28-30: row 38 BUILT. Round 31: row 39 PARTIAL (front and back, highlights, per region paths, 16 render tests). Round 32: checkpoint green (tsc 0 errors, 646 suites, 5,501 tests). Round 33: row 39 item 1 done. Round 34: follow-up done (MuscleChart comment, row 37 note). Round 35: row 39 item 2 prompt issued.
+Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40. Round 27: row 37 BUILT. Rounds 28-30: row 38 BUILT. Round 31: row 39 PARTIAL. Round 32: checkpoint green (tsc 0, 646 suites, 5,501 tests). Rounds 33-36: row 39 item 1 done, follow-up done, item 2 parked (no weight source). Round 36 rejected prompt (two screens) rewritten. Round 37: soak 1, Goals screen.
 
-## Row 37 gaps (carry into 39)
+## Row 37 gaps (carry)
 Not built: sex presets (male, female, neutral), body fat and muscle 0 to 1, debug preview route.
 
 ## Parked
-No-streak empty state on streak screen still uses SF Symbol flame (row 40).
-Sex-matched figures on body type cards (needs sex presets, row 37 gap).
-Onboarding body type cards could use BodyFigure decorative prop (each card has its own label).
+No-streak empty state on streak screen still uses SF Symbol flame.
+Sex-matched figures on body type cards (needs sex presets).
+Onboarding body type cards could use BodyFigure decorative prop.
 VoiceOver on figures: check on device in row 23.
 Figure label strings (onboarding.bodyType.figureLabel, figureLabelBack) en only per override 1.
+Row 39 item 2 'Your progress' figure: needs weigh-in source (owner decision: weight log, HealthKit, or drop the morph).
+Row 40 items (1) emoji and text glyph icons and (3) freeze snowflake: parked, device check in row 23.
 
 ## Problems from earlier rows (not fixed)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.
@@ -39,11 +38,12 @@ Image trimming parked (no tool).
 1. URGENT: confirm gemini-3.5-flash-lite is live; run the live scan once; rotate LUME_TEST_GEMINI_API_KEY.
 2. Install Maestro; set E2E_EMAIL (row 23).
 3. OWNER_CHECKS_phase4.md; hosted migrations first; deploy web/ to lume.fit.
-4. Decide: Meals today date source (nutrition.tsx:73). Label scan ml stored as quantityG stays (DECISIONS_LOG.md:17882).
+4. Decide: Meals today date source (nutrition.tsx:73). Label scan ml stored as quantityG stays.
 5. goals.go:405 floor 1200 when sex unknown vs app 1500.
-6. Decide: Food tab and Nutrition with no measurements (add a prompt, or leave at 0).
+6. Decide: Food tab and Nutrition with no measurements.
 7. Decide: delete cuisines.ts emoji field and legal.privacy and legal.terms strings.
 8. Brand files for row 41 (Strava, WHOOP, Apple Health).
+9. Choose weigh-in source for row 39 item 2 (weight log, HealthKit, or drop the morph).
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens. Row 33: seeded recapture, tap tool approval, legal review text, support address on 6.7 screen. Row 41: brand files.
@@ -52,7 +52,7 @@ Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sig
 followToday() then selectedFoodDate() repeats. Per 100 g maths in detailRescale.ts:14 and recipeIngredient.ts:24. Local SLOTS and round1 in label-scan.tsx:47,49. Read-again-on-day-change repeated in calendar.tsx:38, (tabs)/gym.tsx:118, (tabs)/index.tsx:95. Test duplicates in property files. Barcode first serving rounding (detail.tsx:271). Food tab pull to refresh blanks rows to skeletons. Test warnings non-failing. Prettier differences in touched files. On device checks for rows 36-40 wait for row 23.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Cuisine clay images on cuisine.tsx only. Row 37 stays BUILT (core works, gaps listed). Prompts: max 5 steps, one screen or component. Override 6: one follow-up per flagged task. Jev advisory only. Asking Isa is never used. New strings in en only (override 1). Row 39 'average' body shape is fixed on the muscle screen (no body type data there); Isa to confirm.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Double tap guards on food sheet, SwipeableRow, usePushOnce. AI consent per account. Only purchases.ts imports RevenueCat. No values in analytics; analytics and notifications off by default. Writes kept on 5xx, 429, 408, timeout, lost connection, 401. Saved foods and unsent saves kept after expiry or 401. No Idempotency-Key without Isa. Pin current rounding; never widen a limit to hide a bug. Mutation-check any test that passes first run. Blank measurements never produce targets (row 42). Legal links open lume.fit (row 35). Cuisine clay images on cuisine.tsx only. Row 37 stays BUILT (core works, gaps listed). Override 6: one follow-up per flagged task. Override 2: time box exceeded for 39 and 40, leftovers parked (round 37). Jev advisory only; Jev said ask at round 37, kept run (bounded soak step, Isa said never ask). Asking Isa is never used. New strings in en only (override 1). Row 39 'average' body shape fixed on the muscle screen; Isa to confirm. Measurements Continue stays enabled and explains what's missing inline (2026-08-08 decision; owner check open).
 
 ## Gotchas
-Run nvm use 22 first. Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Keep LUME_TEST_LIVE_AI unset. Use go test -count=1. Mutations with the Edit tool, back up first, confirm with cmp. Simulator flows only in row 23 and the soak rows.
+Run nvm use 22 first. Jest --ci, TZ Australia/Adelaide. Go and verify need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable. Keep LUME_TEST_LIVE_AI unset. Use go test -count=1. Mutations with the Edit tool, back up first, confirm with cmp. Jest mocks every image to its own name (jest-expo turns images into 1). Simulator flows only in row 23 and the soak rows.

@@ -85,7 +85,9 @@ function Goals({ session }: { session: number }) {
   // The read only feeds the recommendation; custom targets are the user's own and stay editable.
   const aiLoading = !isCustom && isLoading;
   // No server row and no measurements: there is no recommendation to show, only the way to add them.
-  const needsMeasurements = !isCustom && aiRecommendation == null;
+  const noRecommendation = !isCustom && aiRecommendation == null;
+  // A failed read is not "no measurements": the notice above says it failed and offers Retry.
+  const needsMeasurements = noRecommendation && !error;
   const goals = (isCustom ? customGoals : aiRecommendation) ?? NO_GOALS;
 
   // Goal and activity feed the recommended targets; savePlan recomputes and saves them.
@@ -253,7 +255,7 @@ function Goals({ session }: { session: number }) {
           actionLabel={t('goals.needsMeasurements.action')}
           onAction={() => router.push('/onboarding/measurements')}
         />
-      ) : (
+      ) : noRecommendation ? null : (
         <Card variant="elevated" style={{ gap: space.lg }}>
           {/* The design's calorie control: a borderless stat-large figure typed into
               in place, with the energy unit as a suffix. Lume-set mode renders it
@@ -340,7 +342,7 @@ function Goals({ session }: { session: number }) {
         </Card>
       )}
 
-      {needsMeasurements ? null : (
+      {noRecommendation ? null : (
         <TextField
           label={t('goals.fibre')}
           {...draft('fibre', String(goals.fibre), onFibre)}

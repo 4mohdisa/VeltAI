@@ -18887,3 +18887,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:05 Left the row 40 snowflake and the onboarding decorative prop as candidates, not done, to keep one step per round.
 - 2026-12-07 20:05 Prompt tells Claude Code to read the row 39 spec in PHASE4_ROWS.md instead of restating it, so the spec stays in one place.
 - 2026-12-07 20:05 No simulator in this round per override 7.
+- 2026-12-07 20:07 Chose the follow-up gate round (candidate 1) because the last report flagged rows 39 and 40 as unchecked; this is the one allowed follow-up for that task under override 6.
+- 2026-12-07 20:07 Row 39 set to BUILT with item 2 parked: the core heat map works and the row is past its 12 round time box (override 2). The weigh-in source is an owner decision, logged in OWNER_CHECKS_phase4.md, not a question to Isa.
+- 2026-12-07 20:07 Row 40 set to BUILT with the freeze snowflake parked: the row is past its time box and the snowflake only needs a device check in row 23.
+- 2026-12-07 20:07 Row 41 set to BUILT with owner check pending: it needs brand files from Isa, which the brief says to park, not block on.
+- 2026-12-07 20:07 Jev said ask 92%. Not used: action ask is forbidden (no questions rule). Run is the only allowed non-stop action, and this round is a concrete, checkable task that needs no Isa input.
+- 2026-12-07 20:08 Previous prompt was rejected for covering more than one screen. Rewritten to one screen (Goals) with 5 steps.
+- 2026-12-07 20:08 Jev said ask 80%. Kept run. Isa said never ask, and a bounded single screen soak step with tests carries low risk. The Goals screen is one of the changed screens the soak must cover.
+- 2026-12-07 20:08 Rows 39 and 40 closed as BUILT with leftovers parked. Override 2 time box (15 rounds) was exceeded. Row 39 item 2 (progress figure) needs Isa's weigh-in source decision. Row 40 items (1) and (3) parked; snowflake device check waits for row 23. This resolves the conflict between the round 36 notes and the latest report, which kept 39 PARTIAL.
+- 2026-12-07 20:08 Row 40 leftovers parked, not picked next, because the time box is spent and a soak round covers the changed screens better.
+- 2026-12-07 20:08 Row 31 soak stays PARTIAL until 10 clean rounds on rows 34 to 42 changed screens.

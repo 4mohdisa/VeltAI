@@ -2,10 +2,13 @@
 // read states. @/lib/api is mocked at the boundary, so the real useGoals runs.
 // In en, es and fr: a read still running shows no targets card and no notice; a
 // failed read shows the load failure and its Retry reads again; a read with data
-// shows the server's targets.
+// shows the server's targets. A failed read is not "no measurements": with no
+// measurements on the device it shows the load failure alone, never Add your
+// measurements, because the read that would say so did not land.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
+import { useUserStore } from '@/lib/data/userStore';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
@@ -88,6 +91,22 @@ describe.each([
     });
     await settle();
     expect(mockGetGoals).toHaveBeenCalledTimes(2);
+  });
+
+  test('a failed read with no measurements on the device shows the failure, not Add your measurements', async () => {
+    const seeded = useUserStore.getState().profile;
+    useUserStore.getState().setProfile({ age: 0, heightCm: 0, weightKg: 0 });
+    try {
+      mockGetGoals.mockRejectedValue(new Error('Network request failed'));
+      const tree = await renderGoals();
+      const text = allText(tree);
+      expect(text).toContain(locale.goals.loadFailed);
+      expect(text).not.toContain(locale.goals.needsMeasurements.title);
+      expect(text).not.toContain(locale.goals.dailyCalories);
+      expect(findAll(tree, (p) => typeof p.value === 'string' && /^\d+$/.test(p.value))).toHaveLength(0);
+    } finally {
+      act(() => useUserStore.getState().setProfile(seeded));
+    }
   });
 
   test('a read with data shows the server targets', async () => {
