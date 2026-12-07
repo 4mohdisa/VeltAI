@@ -19560,3 +19560,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:49 Ran the checkpoint round as the loop note asks: read only, no file changes, because Jev's clean-finish estimate is 2% and the last report was a usage limit.
 - 2026-12-08 01:49 Chose the checkpoint over Row 11 step 1 this round so the gate numbers after soak rounds 8 to 13 are recorded before any new code.
 - 2026-12-08 01:49 Kept Jev advisory: the stop and ask signals were not followed because the loop note sets this round to a checkpoint and the usage limit is not a stop reason.
+- 2026-12-08 01:49 Round 111: usage limit message is not a stop reason; re-issued Row 11 step 1 as a smaller task (types file and tsc only).
+- 2026-12-08 01:49 Jev ranked run 51% and stop 35%. Kept run because the usage limit is a rate limit, not a safety stop, and the Row 11 types step is the smallest safe next action. Jev's high risk score noted: the prompt is read only, no tests, no Settings change.
+- 2026-12-08 01:49 Checkpoint from round 110 still has no recorded result; it will be recorded when a report comes back.
+- 2026-12-08 01:49 Stop rule unchanged: only when no row is DIFFERENT or PARTIAL and row 31 meets its exit rule.
