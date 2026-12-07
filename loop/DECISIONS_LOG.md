@@ -18813,3 +18813,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:37 Asset size check added as a Jest test (1,500,000 bytes), which closes the open check from the last report.
 - 2026-12-07 19:37 Trimming of transparent edges stays parked because no trim tool is installed.
 - 2026-12-07 19:37 Order stays 36, 40, 41, 37, 38, 39 from override 13, then a 10 round soak on the changed screens.
+- 2026-12-07 19:39 Chose row 40 because override 13 orders 36, 40, 41, then 37 to 39, and row 36 is now BUILT per the round 17 report.
+- 2026-12-07 19:39 Ignored the stale handover (rounds 1639 to 1653, row 31 soak, 41 rows). Current notes and the override list are the source of truth.
+- 2026-12-07 19:39 Row 40 step list written in general terms because the row text is read from PHASE4_ROWS.md by Claude Code, not copied here.
+- 2026-12-07 19:39 Cuisine emoji field left in cuisines.ts: nothing reads it, but deletion needs Isa's go-ahead (row 36 owner decision).
+- 2026-12-07 19:39 Mutation check kept in the prompt for row 40 because every new test must fail under at least one mutation (decision from earlier rounds).
+- 2026-12-07 19:39 The loop rejected the last prompt for 8 steps and for covering more than one screen. This prompt has 5 steps and covers one component (the streak flame), as the validator requires.
+- 2026-12-07 19:39 Row 40 is split by component: this round does only the streak flame. The other icons stay for later rounds, so row 40 stays PARTIAL.
+- 2026-12-07 19:39 Reuse the existing icon approach and add no package, to keep the change small and avoid new dependencies.
+- 2026-12-07 19:39 Mutation check kept, as in earlier rows, so the test is shown to fail when the icon is broken.
+- 2026-12-07 19:39 Jev suggested a run with 85% confidence, which matches the smaller-task choice.

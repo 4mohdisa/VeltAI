@@ -1,7 +1,8 @@
-// StreakFlame — the flame icon next to a streak count. Gently pulses while the
-// streak is active; static when inactive or Reduce Motion is on. The flame is
-// the ONE place the streak gets colour: orange (energy/calorie family). The
-// streak number itself stays black; the calendar grid stays monochrome.
+// StreakFlame — the flame next to a streak count, drawn by FlameGlyph (row 40).
+// Gently pulses while the streak is active; static when inactive or Reduce
+// Motion is on. The flame is the ONE place the streak gets colour: orange
+// (energy/calorie family). The streak number itself stays black; the calendar
+// grid stays monochrome.
 import { useEffect } from 'react';
 import Animated, {
   useAnimatedStyle,
@@ -12,8 +13,8 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 
-import { Icon } from '@/components/primitives/Icon';
-import { categoryAccent, color, motion } from '@/lib/design/tokens';
+import { FlameGlyph } from '@/components/display/FlameGlyph';
+import { categoryAccent, motion } from '@/lib/design/tokens';
 
 export type StreakFlameProps = {
   size?: number;
@@ -41,7 +42,7 @@ export function StreakFlame({ size = 24, active = true, tint = categoryAccent.st
 
   return (
     <Animated.View style={animatedStyle}>
-      <Icon name="flame" size={size} color={active ? tint : color.gray400} />
+      <FlameGlyph size={size} active={active} tint={tint} />
     </Animated.View>
   );
 }
