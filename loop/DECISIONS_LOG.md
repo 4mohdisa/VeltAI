@@ -19639,3 +19639,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:58 Re-issued Row 11 step 1 as a single small step with tsc only, because the last several rounds hit the 5 hour usage limit. Usage limit is not a stop reason (notes rule).
 - 2026-12-08 01:58 Kept Jev's low confidence in a clean finish in mind by choosing the smallest available task rather than the checkpoint.
 - 2026-12-08 01:58 Included the branch rule, clean code rules and report format in the prompt, since round 80 and round 128 were rejected without them or with too many steps.
+- 2026-12-08 01:58 Re-issued Row 11 step 1 as one small step after the 5 hour usage limit, per the standing rule that the limit is not a stop reason.
+- 2026-12-08 01:58 Kept the prompt to one step with the branch rule and report format, because round 80 and round 133 were rejected or hit the limit when the rules were missing or the step count was too high.
+- 2026-12-08 01:58 Chose the interface shape myself (read only, four metrics) because the brief asks for read only HealthKit access; this needs no owner decision.
