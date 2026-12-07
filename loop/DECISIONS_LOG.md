@@ -18908,3 +18908,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:17 Soak round 4 picks up the spotted feet-only message from the last report, because it is on the same screen the soak is testing and is a real flaw.
 - 2026-12-07 20:17 Row 40 item (3) stays parked; row 40 is BUILT on time box (override 2), so it is not reopened during the soak.
 - 2026-12-07 20:17 Row 41 is kept as BUILT with owner check pending (brand files), per the notes status line. The handover lists it as DIFFERENT, so the status is re-checked at the next checkpoint and recorded in the notes.
+- 2026-12-07 20:19 Row 41 moved from DIFFERENT to BUILT with 'owner check pending': only Isa can supply the brand files, so the brief's rule applies. The loop is still running because row 31 is PARTIAL.
+- 2026-12-07 20:19 Soak round 5 is the goal screen, the next changed screen on the row 31 list, after the goals screen and the measurements screen (soak rounds 1 to 4).
+- 2026-12-07 20:19 Override 13 order and the one follow-up rule are kept: the soak runs one screen per round until round 10, then the loop stops.

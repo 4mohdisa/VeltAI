@@ -44,7 +44,8 @@ export default function GoalScreen() {
   };
 
   return (
-    <OnbScaffold step={1} title={t('onboarding.goalTitle')}>
+    // Scrolls: with the clay images the four cards are taller than a short screen.
+    <OnbScaffold step={1} scroll title={t('onboarding.goalTitle')}>
       <View style={{ gap: space.md }}>
         {GOALS.map((g, i) => (
           <OptionCard
