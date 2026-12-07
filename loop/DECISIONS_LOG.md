@@ -19764,3 +19764,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:12 Kept the run action over the Jev stop signal (28%): the prompt is small, no stop rule applies, and a usage limit is not a stop reason.
 - 2026-12-08 02:12 Did not run a checkpoint this round: the usage limit resets at 4:40am Adelaide, and the next checkpoint needs a round with usage left.
 - 2026-12-08 02:12 Row 11 stays PARTIAL. Real HealthKit stays an owner device check and is not in this prompt.
+- 2026-12-08 02:12 Round 170 re-sends Row 11 step 2 as a smaller prompt (5 steps, branch check first), because rounds 168 and 169 returned only the usage limit.
+- 2026-12-08 02:12 Usage limit is not a stop reason; no question to Isa.
+- 2026-12-08 02:12 Jev run signal kept: prompt is small, no stop rule is met, and Jev's risk score is advisory.
