@@ -19079,3 +19079,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:55 Kept Isa's 8 Dec decisions (rows 37 and 38 to the 3D project, row 39 data only, weigh-ins on Goals plus Apple Health).
 - 2026-12-08 00:55 Chose the checkpoint re-run first because the last full gate predates soak rounds 8 to 13 and the 14 re-run never happened.
 - 2026-12-08 00:55 Kept row 41 PARTIAL for now; WHOOP needs Isa's terms, so it will be parked as an owner check once the checkpoint is green (per Isa's rule that owner-only items go to OWNER_CHECKS_phase4.md and the row is marked BUILT).
+- 2026-12-08 00:55 Chose the checkpoint re-run first because the last attempt was stopped by the 5-hour limit and the notes list it as pending; the soak and row 41 status come after it is recorded.
+- 2026-12-08 00:55 Row 41 stays PARTIAL this round. Strava is done, but the Apple Health part still needs the row 11 HealthKit provider, which is not built. Setting BUILT now would break the 'every item done' rule.
+- 2026-12-08 00:55 No edits to the body figure or BODY3D files: Isa moved those to the 3D project, and the checkpoint only checks that they are untouched.
+- 2026-12-08 00:55 Did not ask Isa anything. The live AI check and Maestro install stay parked in OWNER_CHECKS_phase4.md.
+- 2026-12-08 00:56 Previous prompt was rejected for having 8 numbered steps; the enforced maximum is 5, so this prompt uses 5 steps (overrides the brief's 8 step line for this round).
+- 2026-12-08 00:56 Chose the checkpoint re-run first because the last full gate predates soak rounds 8 to 13 and row 41 work; soak round 15 follows if green.
+- 2026-12-08 00:56 Jev ranked run at 51%, but its risk score is high. Kept run because this round is read-only apart from the checkpoint file, so the risk to the codebase is low.
+- 2026-12-08 00:56 Checkpoint step 5 allows one small fix only, to avoid spending the rest of the 5-hour window on a red gate.
+- 2026-12-08 00:56 Row 41 WHOOP stays an owner check (needs Isa's terms acceptance); no WHOOP files are downloaded.
