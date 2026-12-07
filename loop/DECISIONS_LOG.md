@@ -18865,3 +18865,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:54 Sex presets stay parked in row 38 unless the row spec demands them on this screen. BodyFigure has no sex input yet, so the row note records the gap.
 - 2026-12-07 19:54 Row 38 status set to BUILT only if the cards render BodyFigure with tests passing. Simulator look is unverified until row 23.
 - 2026-12-07 19:54 Row 40 freeze snowflake and row 41 brand icons stay out of this round to keep one screen per prompt.
+- 2026-12-07 19:56 Chose row 39 because row 38 is BUILT and row 39 is the next DIFFERENT row in Isa's order (override 13).
+- 2026-12-07 19:56 Kept row 39 to one component and five steps, per the prompt rules (one screen or component, max 5 steps).
+- 2026-12-07 19:56 Added a tally recount to step 5 as bookkeeping, since the last report said the tally line was stale.
+- 2026-12-07 19:56 Did not add sex presets: row 38 did not ask for them and row 37 lists them as a gap for later.
+- 2026-12-07 19:56 Left row 40 freeze snowflake and row 41 for later: row 39 comes first, and row 41 waits on Isa's brand files.

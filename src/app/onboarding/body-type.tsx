@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { BodyFigure } from '@/components/onboarding/BodyFigure';
+import { BodyFigure } from '@/components/body/BodyFigure';
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
