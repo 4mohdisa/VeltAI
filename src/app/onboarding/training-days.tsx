@@ -1,6 +1,6 @@
 // Training days — single-select with a preselected default (3 to 4 days), so
 // Continue is always enabled. Stored only: no plan input reads it yet.
-import { View } from 'react-native';
+import { View, type ImageSourcePropType } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/forms';
@@ -12,6 +12,14 @@ import { space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { TrainingDays } from '@/lib/types';
 import { TRAINING_DAYS } from '@/components/onboarding/trainingDays';
+
+// The clay graphics (PHASE4_ROWS.md row 36); Metro picks the @2x or @3x copy.
+const IMAGES: Record<TrainingDays, ImageSourcePropType> = {
+  days_0: require('../../../assets/onboarding/training_0.png'),
+  days_1_2: require('../../../assets/onboarding/training_1_2.png'),
+  days_3_4: require('../../../assets/onboarding/training_3_4.png'),
+  days_5_plus: require('../../../assets/onboarding/training_5_plus.png'),
+};
 
 export default function TrainingDaysScreen() {
   const { t } = useTranslation();
@@ -33,6 +41,7 @@ export default function TrainingDaysScreen() {
         {TRAINING_DAYS.map((value, i) => (
           <OptionCard
             key={value}
+            image={IMAGES[value]}
             label={t(`onboarding.trainingDays.options.${value}`)}
             selected={trainingDays === value}
             onPress={() => pick(value)}

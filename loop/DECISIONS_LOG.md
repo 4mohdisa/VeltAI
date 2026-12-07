@@ -18798,3 +18798,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:31 Chose activity.tsx (row 36 step 4) because the handover named it as the next screen and goal.tsx is done; one screen per round keeps the validator happy.
 - 2026-12-07 19:31 Kept the Jest mapping approach from round 12 (one test per screen that mocks each asset to its own name) so a swapped mapping fails.
 - 2026-12-07 19:31 Did not treat the row 31 soak handover as a stop: the CURRENT STATE override says Phase 4 is unfinished and rows 36 to 39 are still DIFFERENT.
+- 2026-12-07 19:32 Chose row 36 step 5 (training-days.tsx) because the notes and the last report both name it as the next step, and rows 36, 40, 41, 37, 38 and 39 are still DIFFERENT, so the override says not to stop.
+- 2026-12-07 19:32 Kept to one screen per round and at most 5 numbered steps, per the validator rule in the notes.
+- 2026-12-07 19:32 Did not start the size check or the polish items: they are not in the row 36 order and would take a round away from the open rows.

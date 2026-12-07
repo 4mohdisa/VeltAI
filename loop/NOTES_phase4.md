@@ -14,14 +14,14 @@ Row 35 built: legal links open lume.fit in the in-app browser. Deploy web/ to lu
 Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 36 state
-Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total. OptionCard has an optional image prop (layout: image above label when set; 52 pt; Isa to check in row 23) with a render test. goal.tsx done (round 12) with mapping test. Jest moduleNameMapper maps base name to @2x in tests only.
+Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total. OptionCard has an optional image prop (layout: image above label when set; 52 pt; Isa to check in row 23) with a render test. goal.tsx done (round 12). activity.tsx done (round 13, four cards, render test). Jest moduleNameMapper maps base name to @2x in tests only.
 Parked: trimming transparent edges (no tool).
-Round 13: step 4, activity.tsx.
-Next: training-days.tsx (one screen per round).
+Round 14: step 5, training-days.tsx prompted.
+Next: step 6 if any screen remains in the row (check against the row text in PHASE4_ROWS.md), one screen per round.
 Cuisine uses emoji shared with Settings > Preferences; Isa to decide if clay images go there too.
 
 ## Round log
-Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images). Round 11: row 36 step 2 (OptionCard image prop and test). Round 12: row 36 step 3 (goal.tsx). Round 13: row 36 step 4 (activity.tsx) prompted.
+Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images). Round 11: row 36 step 2 (OptionCard image prop and test). Round 12: row 36 step 3 (goal.tsx). Round 13: row 36 step 4 (activity.tsx). Round 14: row 36 step 5 (training-days.tsx) prompted.
 
 ## Problems from earlier rows (not fixed, see NEXT)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.
