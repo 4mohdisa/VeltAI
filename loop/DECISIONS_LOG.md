@@ -19203,3 +19203,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:09 Latest report was a 5 hour usage limit, not a stop reason; re-issued the same checkpoint step (shard 2/3) as the notes say.
 - 2026-12-08 01:09 Kept the checkpoint read only so a re-run cannot change files or lose work.
 - 2026-12-08 01:09 Shard 2/3 before shard 3/3 because the notes list them in that order; soak round 13 waits until the checkpoint is green.
+- 2026-12-08 01:09 Re-issued the checkpoint as read only shards 2/3 and 3/3, because the last report was a usage limit and shard 2/3 has no recorded result.
+- 2026-12-08 01:09 Kept soak and feature work out of this round so the checkpoint result is clean before more file changes.
+- 2026-12-08 01:09 Used the same step after the 5 hour limit, as the notes say a usage limit is not a stop reason.
+- 2026-12-08 01:09 Re-issued the rejected prompt with an explicit loop/phase4 branch check and a no-push, no-commit rule, because the loop rejected it for not naming the branch.
+- 2026-12-08 01:09 Kept this round read only so the checkpoint can finish without spending more of the 5 hour limit on file changes.
+- 2026-12-08 01:09 Soak round 13 and Row 11 wait until shards 2/3 and 3/3 are recorded green.
