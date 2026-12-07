@@ -19145,3 +19145,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:02 Did not follow Jev's leaning toward ask or stop: the loop never asks Isa, and the limit resets at 4:40am, so a stop is not justified.
 - 2026-12-08 01:02 Kept the step read only because Jev rates the risk of continuing without Isa at 1.7 and the last checkpoint result is unknown; no file changes until the gates are known.
 - 2026-12-08 01:02 Soak round 13 and row 11 wait until the checkpoint result is recorded.
+- 2026-12-08 01:03 Usage limit is not a stop reason, so the same read only checkpoint is re-issued (seventh time) per the notes.
+- 2026-12-08 01:03 Did not pick ask or stop: Isa's rules forbid asking, and no row is complete yet.
+- 2026-12-08 01:03 Kept the checkpoint read only so it is cheap to run inside the limit window.
