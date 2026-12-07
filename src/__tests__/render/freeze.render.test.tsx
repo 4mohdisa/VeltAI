@@ -119,3 +119,30 @@ describe('Fix 18: Done says why it is off at 0 freezes', () => {
     expect(done(tree).props.disabled).toBe(true);
   });
 });
+
+// Row 40 item (3): the freeze snowflake is the Icon primitive's SF Symbol in
+// both states, never a text or emoji glyph.
+describe('Row 40: the freeze snowflake is a vector icon', () => {
+  const snowflakes = (tree: ReturnType<typeof renderWithInsets>) =>
+    findAll(tree, (p) => p.name === 'snowflake' && p.tintColor !== undefined);
+
+  test.each([
+    ['a freeze available', false],
+    ['no freeze available', true],
+  ])('%s: the SF Symbol snowflake and no glyph', async (_label, freezeUsed) => {
+    mockStreak.mockResolvedValue({
+      current_streak: 5,
+      longest_streak: 20,
+      total_days: 20,
+      last_gym_date: null,
+      freeze_used: freezeUsed,
+      last_freeze_date: freezeUsed ? '2026-11-10' : null,
+    });
+    const tree = renderWithInsets();
+    await settle();
+    const icons = snowflakes(tree);
+    expect(icons.length).toBeGreaterThan(0);
+    expect(icons.every((n) => n.props.size === 44)).toBe(true);
+    expect(allText(tree)).not.toMatch(/[\u2744\u2745\u2746\u2603]/);
+  });
+});

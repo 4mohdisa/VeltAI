@@ -18835,3 +18835,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:44 Picked row 41 over row 40 item 3 because row 40 was parked and set BUILT in round 21 (override 6), and rows 37 to 41 come before the soak.
 - 2026-12-07 19:44 Brand logos are not in the repo, so the prompt parks any logo that needs an official asset file, which keeps brand assets out of the build.
 - 2026-12-07 19:44 Jev advisory only: its 66% run score agrees with continuing, and the rewrite is the smaller task it suggests.
+- 2026-12-07 19:46 Chose row 40 item 3 (freeze snowflake) because it is the smallest unfinished step that does not need Isa's brand files.
+- 2026-12-07 19:46 Row 41 stays DIFFERENT and parked: official Strava, WHOOP and Apple Health files are not in the repo and must not be redrawn. Owner check is already in OWNER_CHECKS_phase4.md.
+- 2026-12-07 19:46 Not asking Isa: action ask is not allowed. Jev suggested ask, but the brief says park and carry on.
+- 2026-12-07 19:46 Did not choose stop: rows 37, 38, 39, 41 and row 40 remain DIFFERENT or PARTIAL.
+- 2026-12-07 19:46 Prompt covers one component only (validator rule). Closing checks kept to tsc and the changed tests in one round (override 6).
