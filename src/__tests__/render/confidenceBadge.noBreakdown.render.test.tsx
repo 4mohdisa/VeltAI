@@ -34,3 +34,27 @@ test.each([
 
   expect(hasMessage()).toBe(true);
 });
+
+// Row 40 item (1): each factor's tick or warning is the Icon primitive's SF
+// Symbol, never a text glyph.
+test('factor rows draw a checkmark or warning Icon, not a glyph', async () => {
+  const tree = renderScreen(
+    <ConfidenceBadge
+      score={70}
+      label="Medium"
+      breakdown={[
+        { name: 'label_read', points: 10, message: 'Label read' },
+        { name: 'blurry', points: -5, message: 'Blurry photo' },
+      ]}
+    />,
+  );
+  await act(async () => {});
+  const toggle = findAll(tree, (p) => p.accessibilityLabel === en.scanCards.whyLabel && typeof p.onPress === 'function')[0];
+  act(() => {
+    (toggle.props.onPress as () => void)();
+  });
+
+  const symbols = new Set(findAll(tree, (p) => typeof p.tintColor === 'string').map((n) => n.props.name));
+  expect(symbols).toEqual(new Set(['checkmark', 'exclamationmark.triangle.fill']));
+  expect(findAll(tree, (p) => typeof p.children === 'string' && /[✓✔⚠]/.test(p.children))).toHaveLength(0);
+});

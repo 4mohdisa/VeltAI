@@ -18840,3 +18840,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:46 Not asking Isa: action ask is not allowed. Jev suggested ask, but the brief says park and carry on.
 - 2026-12-07 19:46 Did not choose stop: rows 37, 38, 39, 41 and row 40 remain DIFFERENT or PARTIAL.
 - 2026-12-07 19:46 Prompt covers one component only (validator rule). Closing checks kept to tsc and the changed tests in one round (override 6).
+- 2026-12-07 19:47 Round 24: row 40 item (3) was flagged as partly done once. The report shows it is complete (Icon with snow, test added, no change needed), so I did not spend a follow-up round on it (override 6).
+- 2026-12-07 19:47 Round 24: chose row 40 item (1) because it is the next open task in the Isa order (override 13, row 40 first).
+- 2026-12-07 19:47 Round 24: limited to 3 screens and one shared component to match the validator and override 2 rules.
+- 2026-12-07 19:47 Round 24: no new strings, so en, es and fr stay untouched (override 1).
+- 2026-12-07 19:48 Round 24 retry rejected: the prompt had 9 numbered steps (max 5). Rewritten to 5 steps.
+- 2026-12-07 19:48 Row 40 item (1) limited to one file per prompt, in line with the one component per prompt rule.
+- 2026-12-07 19:48 Kept row 40 PARTIAL until item (1) is done. Item (3) stays done (round 23).

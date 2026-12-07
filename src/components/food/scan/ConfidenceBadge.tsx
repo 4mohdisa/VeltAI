@@ -21,9 +21,10 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
+import { Icon } from '@/components/primitives/Icon';
 import { Text } from '@/components/primitives/Text';
 import { Pressable } from '@/components/primitives/Pressable';
-import { accent, color, motion, radius, space } from '@/lib/design/tokens';
+import { accent, color, motion, radius, space, type } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { displayBand, type ConfidenceBand } from '@/lib/food/confidence';
 import type { ScanConfidenceFactor } from '@/lib/api';
@@ -92,9 +93,11 @@ export function ConfidenceBadge({ score, label, breakdown }: ConfidenceBadgeProp
           ) : (
             factors.map((f, i) => (
               <View key={`${f.name}-${i}`} style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                <Text variant="footnote" color={f.points >= 0 ? accent.green : accent.yellow}>
-                  {f.points >= 0 ? '✓' : '⚠'}
-                </Text>
+                <Icon
+                  name={f.points >= 0 ? 'checkmark' : 'warning'}
+                  size={type.footnote.fontSize}
+                  color={f.points >= 0 ? accent.green : accent.yellow}
+                />
                 <Text variant="footnote" color={color.secondaryLabel} style={{ flex: 1 }}>
                   {f.message || f.name}
                 </Text>
