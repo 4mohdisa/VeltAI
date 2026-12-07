@@ -5,8 +5,8 @@
 // primitives. Self-contained via useGymPatterns(); degrades to a muted prompt
 // when there's not enough data. The header pushes the full muscle-focus screen.
 //
-// The design's 3D body is not built — it needs three.js and per-mesh data we do
-// not have (DECISIONS.md, NEEDS ARCHITECTURE DECISION 7).
+// This card shows bars only. The body figure is drawn by BodyFigure.tsx
+// (src/components/body) and appears as a heat map on the full muscle-focus screen.
 import type { JSX } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';

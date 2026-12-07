@@ -18879,3 +18879,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:01 Row 39 leftovers follow override 1: new strings in en only, so onboarding.bodyType.figureLabel gets no es or fr text.
 - 2026-12-07 20:01 Row 40 item 3 (freeze snowflake) waits until row 39 item 1 is done, per the NOTES order.
 - 2026-12-07 20:01 Checkpoint in round 32 was green (tsc 0 errors, 646 suites and 5,501 tests passing), so no full gate this round.
+- 2026-12-07 20:04 Used the one allowed follow-up (override 6) for the flagged row 39 item 1 report: fix the stale MuscleChart comment and the row 37 note. Both are small and were named in the report.
+- 2026-12-07 20:04 Left the onboarding body type cards using decorative prop for later. Not in this prompt to keep it to one component.
+- 2026-12-07 20:04 Row 39 item 2 is next after this follow-up. Jev ranked run highest (68%); agreed, the follow-up is cheap and clears the flag.
