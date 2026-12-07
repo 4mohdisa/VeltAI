@@ -1,3 +1,6 @@
+# CURRENT STATE (Isa, 7 Dec 2026). READ FIRST, THIS OVERRIDES THE NOTES.
+Phase 4 is NOT finished. Isa added rows 34 to 42 to PHASE4_ROWS.md on 7 Dec 2026 and they are DIFFERENT. Never choose stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL, even if the notes say all rows are built (the notes are older than these rows). Start with row 42, then follow override 13 for the order. After row 39 is BUILT, run 10 soak rounds on the changed screens, then stop.
+
 # Manager Brief: Phase 4 (finish the app: Apple side features, then test everything)
 
 You are the manager of an autonomous build loop for Lume, an honest AI food and gym tracker for iPhone. Phase 1 matched the design. Phase 2 wired every screen to the local backend. Phase 3 polished the app, added the bug recorder, dummy data, crash reporting, analytics and export. Phase 4 completes the app (the Apple side features) and then tests all of it hard: unit, integration, backend, security, load, end to end on the simulator, failure cases and a long bug hunt.

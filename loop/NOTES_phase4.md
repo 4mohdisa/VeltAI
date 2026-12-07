@@ -1,8 +1,11 @@
-# Lume Loop Notes: Phase 4 (final, round 1655)
-Goal reached: all 41 rows BUILT, soak exit met. Loop stopped by manager at round 1655.
+# Lume Loop Notes: Phase 4 (reopened 7 Dec 2026 by Isa)
+NOT FINISHED. Isa added 9 new rows (34 to 42) on 7 Dec. They are DIFFERENT. Do not stop until every row in PHASE4_ROWS.md is BUILT or EXACT.
+
+## FIRST NOW: rows 34 to 42 (Isa, 7 Dec 2026)
+Order: 42, 34, 35, 36, 40, 41, 37, 38, 39. Row 42 = 0 g protein fix, Isa chose require measurements first. See brief override 13 and PHASE4_ROWS.md. Onboarding graphics URLs are in assets/onboarding/MANIFEST.json. Rows 37 to 39 run on a stronger model automatically when the prompt names the row number.
 
 ## Status
-41 rows: 41 BUILT, 0 PARTIAL, 0 EXACT, 0 DIFFERENT. Owner check pending: 20, 23, 26, 27, 32, 33.
+50 rows: 41 BUILT, 9 DIFFERENT (rows 34 to 42, new on 7 Dec). Earlier soak (rounds 1644 to 1655) met its exit rule for rows 1 to 33 only. Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 31 soak
 Clean rounds 1644 to 1653. Round 1655: npm run verify exit 0 on Node 22. Row 31 BUILT.
