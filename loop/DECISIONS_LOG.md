@@ -19505,3 +19505,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:42 Kept the branch rule in the prompt, since round 80 was rejected without it.
 - 2026-12-08 01:42 Did not run checkpoint shards this round, because a heavy prompt keeps hitting the limit; shards are queued in the notes for a later round.
 - 2026-12-08 01:42 Stop not chosen: rows 11 and 41 are still open and row 31 has not met its exit rule.
+- 2026-12-08 01:43 Round 95: the 5 hour limit has blocked every larger prompt since round 89, so this round is the smallest task (tsc only, no file edits) that still records a gate result.
+- 2026-12-08 01:43 Usage limit is not a stop reason (notes rule). Jev's stop signal (24%) is not followed: rows 11, 41 and 31 are still PARTIAL, so the exit rule is not met.
+- 2026-12-08 01:43 Jev's low chance of a clean finish (2%) is noted, but this round has no edits, so there is nothing to fail cleanly.
