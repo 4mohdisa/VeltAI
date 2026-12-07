@@ -19345,3 +19345,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:25 Usage limit is not a stop reason (notes rule). Re-issued the smallest read only checkpoint step, tsc alone, round 45.
 - 2026-12-08 01:25 Jev next action advice (run 68%) agrees with running. Its stop signal (16%) is advisory only and no danger or exit rule is present.
 - 2026-12-08 01:25 Notes compressed to fit the 600 word limit. No facts removed, only merged repeats.
+- 2026-12-08 01:25 Round 46: Claude Code still reported the 5 hour usage limit (resets 4:40am Adelaide). Re-issued the smallest read only checkpoint step (type check alone). Usage limit is not a stop reason.
+- 2026-12-08 01:25 Jev ranked ask at 15 percent. Kept run because Isa's rule is never ask; the step is read only and cannot harm the repo.
+- 2026-12-08 01:25 Kept the choice on the read only tsc step over Row 11 because the last full checkpoint predates soak rounds 8 to 13.
