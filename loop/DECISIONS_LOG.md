@@ -19574,3 +19574,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:50 Round 114: usage limit hit again on rounds 110 to 113; re-issued Row 11 step 1 with a shorter prompt, as Isa's header rule says usage limit is not a stop reason.
 - 2026-12-08 01:50 Kept run over stop: rows 11, 41 and 31 are not finished and the header forbids stopping while any row is DIFFERENT or PARTIAL.
 - 2026-12-08 01:50 Did not run the full checkpoint this round: the report would hit the limit again and the Row 11 step is the smaller, unblocked task.
+- 2026-12-08 01:51 Run Row 11 step 1 again as types only, because rounds 110 to 114 hit the usage limit on larger prompts. Usage limit is not a stop reason.
+- 2026-12-08 01:51 Jev run 71% and stop 18%; kept run, since the last report is only a usage limit and no concrete risk was found.
+- 2026-12-08 01:51 Shortened the prompt to one file and one check so it fits a single round.

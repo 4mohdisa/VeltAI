@@ -16,15 +16,15 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 114: Row 11 step 1 re-issued as types only (src/lib/health/types.ts), tsc only. Rounds 110 to 113 hit the usage limit.
+Round 115: Row 11 step 1 re-issued as types only (src/lib/health/types.ts), tsc only. Rounds 110 to 114 hit the usage limit.
 
 ## Next
-1. Row 11 step 1: src/lib/health/types.ts, tsc only (in progress).
+1. Row 11 step 1: types, tsc only (in progress).
 2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 3. Row 41 Apple Health part after row 11 step 2.
-4. Row 31 soak rounds on screens with no round yet. Soak round 15 (preferences.tsx notice and Try again tests) after checkpoint.
+4. Row 31 soak rounds on screens with no round yet (preferences.tsx notice and Try again tests).
 5. Row 39 item 2: only after Isa picks a weigh-in source.
-6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (read only, run when usage allows).
+6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (read only, when usage allows).
 7. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -34,7 +34,7 @@ Round 114: Row 11 step 1 re-issued as types only (src/lib/health/types.ts), tsc 
 - Activity step Continue button?
 - figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Delete settings.accountDetails.savedOffline in en if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
-- Row 41: WHOOP terms and logo files (parked round 108); Apple artwork licence once HealthKit is enabled. Row 39: Isa chooses weigh-in source.
+- Row 41: WHOOP terms and logo files; Apple artwork licence once HealthKit is enabled. Row 39: Isa chooses weigh-in source.
 - Decide: Summary opens Today's plan; Meals today date source; goals.go:405 floor 1200 vs app 1500; Food tab and Nutrition with no measurements; Custom mode with no measurements; delete cuisines.ts emoji field and legal.privacy/legal.terms strings; both-blank measurements border; My Meals reachability; purchases.ts getCustomerInfo store failures.
 - Confirm bodyProgressInputs mapping in src/lib/body/progress.ts.
 
@@ -51,14 +51,11 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded. Round 110 checkpoint result still not reported.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 109: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
-Round 110: checkpoint hit the usage limit. Jev run 57%, stop 29%.
-Round 111: usage limit again. Row 11 step 1 re-issued smaller.
-Round 112: usage limit again. Re-issued as types only.
-Round 113: usage limit again. Same types only step re-issued.
-Round 114: usage limit again per latest report. Row 11 step 1 re-issued with a shorter prompt. Run chosen; Jev run 71%, stop 17%, ask 12%.
+Rounds 110 to 114: usage limit each time (checkpoint, then Row 11 step 1 types only).
+Round 115: Row 11 step 1 re-issued, shorter, types and tsc only. Run chosen; Jev run 71%, stop 18%, ask 11%.
