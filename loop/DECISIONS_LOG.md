@@ -19564,3 +19564,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:49 Jev ranked run 51% and stop 35%. Kept run because the usage limit is a rate limit, not a safety stop, and the Row 11 types step is the smallest safe next action. Jev's high risk score noted: the prompt is read only, no tests, no Settings change.
 - 2026-12-08 01:49 Checkpoint from round 110 still has no recorded result; it will be recorded when a report comes back.
 - 2026-12-08 01:49 Stop rule unchanged: only when no row is DIFFERENT or PARTIAL and row 31 meets its exit rule.
+- 2026-12-08 01:50 Chose the smallest open task because Jev rates last-task-clean at 2% and risk high after repeated usage-limit stalls.
+- 2026-12-08 01:50 Stop rejected: row 31 exit rule and PARTIAL rows 11 and 41 are still open, so the header forbids stopping.
+- 2026-12-08 01:50 Checkpoint deferred to a later round: it hit the usage limit twice and is read only, so a small write task goes first.
+- 2026-12-08 01:50 Jev stop advice (28%) not followed: the current-state header and Isa's rules say never stop while a row is PARTIAL or DIFFERENT.

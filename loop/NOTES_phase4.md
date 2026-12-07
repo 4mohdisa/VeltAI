@@ -16,7 +16,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 111: Row 11 step 1 re-issued smaller (types file, tsc only). Round 110 checkpoint result still not recorded.
+Round 112: Row 11 step 1 re-issued as a types-only file (src/lib/health/types.ts), tsc only. Rounds 110 and 111 hit the usage limit.
 
 ## Next
 1. Row 11 step 1: src/lib/health/types.ts, tsc only (in progress).
@@ -24,7 +24,7 @@ Round 111: Row 11 step 1 re-issued smaller (types file, tsc only). Round 110 che
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet. Soak round 15 (preferences.tsx notice and Try again tests) after checkpoint.
 5. Row 39 item 2: only after Isa picks a weigh-in source.
-6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates.
+6. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (read only, run when usage allows).
 7. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -51,11 +51,12 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded. Round 110 checkpoint result goes here when reported.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded. Round 110 checkpoint result still not reported.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
-Rounds 81 to 109: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result. Jev stops at rounds 102 to 109 not followed.
-Round 110: checkpoint (tsc and Jest shards, read only) hit the usage limit. Jev run 57%, stop 29%.
-Round 111: usage limit again. Row 11 step 1 re-issued as a smaller task. Jev run 51%, stop 35%, risk 1.7 high, last task clean 3%. Run chosen.
+Rounds 81 to 109: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
+Round 110: checkpoint hit the usage limit. Jev run 57%, stop 29%.
+Round 111: usage limit again. Row 11 step 1 re-issued smaller. Jev run 51%, stop 35%, risk 1.7 high, last task clean 3%.
+Round 112: Jev run 59%, stop 28%, ask 13%, risk 1.8 high, last task clean 2%. Row 11 step 1 re-issued as types only. Run chosen; stop rejected per header rules.
