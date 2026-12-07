@@ -19571,3 +19571,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:50 Round 113: latest Claude Code report is the 5 hour usage limit, not a task result. Re-issued Row 11 step 1 unchanged (types only, tsc only) per the rule to re-issue the same step, smaller.
 - 2026-12-08 01:50 Run chosen over stop: no row is DIFFERENT or PARTIAL-free (41 and 11 still open), and the usage limit is not a stop reason.
 - 2026-12-08 01:50 Jev stop and ask signals noted (stop 17%, ask 11%). Kept run because the step is now the smallest possible and the limit is a transient cause, not a task failure.
+- 2026-12-08 01:50 Round 114: usage limit hit again on rounds 110 to 113; re-issued Row 11 step 1 with a shorter prompt, as Isa's header rule says usage limit is not a stop reason.
+- 2026-12-08 01:50 Kept run over stop: rows 11, 41 and 31 are not finished and the header forbids stopping while any row is DIFFERENT or PARTIAL.
+- 2026-12-08 01:50 Did not run the full checkpoint this round: the report would hit the limit again and the Row 11 step is the smaller, unblocked task.

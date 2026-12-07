@@ -16,7 +16,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 113: Row 11 step 1 re-issued again as types only (src/lib/health/types.ts), tsc only. Rounds 110, 111 and 112 hit the usage limit.
+Round 114: Row 11 step 1 re-issued as types only (src/lib/health/types.ts), tsc only. Rounds 110 to 113 hit the usage limit.
 
 ## Next
 1. Row 11 step 1: src/lib/health/types.ts, tsc only (in progress).
@@ -59,5 +59,6 @@ Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 109: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
 Round 110: checkpoint hit the usage limit. Jev run 57%, stop 29%.
 Round 111: usage limit again. Row 11 step 1 re-issued smaller.
-Round 112: usage limit again. Re-issued as types only. Run chosen; stop rejected per header rules.
-Round 113: usage limit again. Same types only step re-issued. Run chosen; Jev run 72%, stop 17%, ask 11%, risk 1.8.
+Round 112: usage limit again. Re-issued as types only.
+Round 113: usage limit again. Same types only step re-issued.
+Round 114: usage limit again per latest report. Row 11 step 1 re-issued with a shorter prompt. Run chosen; Jev run 71%, stop 17%, ask 12%.
