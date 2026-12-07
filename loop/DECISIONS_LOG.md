@@ -19458,3 +19458,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:37 Ran Jest sharded if one run times out, because the notes record usage limits and long runs.
 - 2026-12-08 01:37 Kept Row 11 step 1 paused for this round so the checkpoint result is clean before any new edit.
 - 2026-12-08 01:37 Did not treat the 5 hour usage limit as a stop reason; the loop keeps going.
+- 2026-12-08 01:38 Re-issued the checkpoint as a smaller read only round (tsc plus Jest shard 1/3) because the last session hit the 5 hour usage limit. Usage limit is not a stop reason.
+- 2026-12-08 01:38 Kept the loop/phase4 branch rule in the prompt after round 80 was rejected for lacking it.
+- 2026-12-08 01:38 Jev advises a smaller task (last task clean 3%). Chose the smallest safe step: no file changes, one shard.
+- 2026-12-08 01:38 Row 11 step 1 stays on hold until the checkpoint is recorded, as the notes say.
