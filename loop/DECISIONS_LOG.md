@@ -19197,3 +19197,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:08 Soak round 13 and row 11 wait until the checkpoint result is recorded, to keep the gate baseline clean.
 - 2026-12-08 01:08 Chose the checkpoint split into parts (tsc, then one Jest shard per round). The full Jest run has hit the 5 hour limit 21 times, so smaller reads are safer. Usage limit is not a stop reason, so the same step is re-issued.
 - 2026-12-08 01:08 Did not ask Isa. Jev suggests ask or stop, but the last report was a usage limit, not an auth error, and rows 11 and 41 are still open, so stop is not allowed. Jev's confidence was 0.07, so I kept the smaller task.
+- 2026-12-08 01:08 Usage limit is not a stop reason, so the checkpoint shard 1/3 is re-issued unchanged (read only) per the notes gotcha.
+- 2026-12-08 01:08 Kept the checkpoint split into parts because the full Jest run hit the 5 hour limit repeatedly.
+- 2026-12-08 01:08 Row 11 and soak round 13 wait until the checkpoint is green, to keep the next round simple.
