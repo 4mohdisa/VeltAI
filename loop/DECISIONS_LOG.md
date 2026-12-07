@@ -18808,3 +18808,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:36 Round 16 is a checkpoint because the loop note asks for one: type check and full app suite, no file changes. It runs first, before row 36 close-out work.
 - 2026-12-07 19:36 Row 36 stays DIFFERENT: the cuisine step is done, but the unused emoji field in cuisines.ts and the asset size check are still open.
 - 2026-12-07 19:36 Jev ask (51 percent run) and loop note agree on running; the checkpoint follows the loop note.
+- 2026-12-07 19:37 Row 36 closed at round 17, past the 15 round time box: leftovers parked, not carried on.
+- 2026-12-07 19:37 Emoji field in shared cuisines.ts kept for Settings, following the earlier decision until Isa answers.
+- 2026-12-07 19:37 Asset size check added as a Jest test (1,500,000 bytes), which closes the open check from the last report.
+- 2026-12-07 19:37 Trimming of transparent edges stays parked because no trim tool is installed.
+- 2026-12-07 19:37 Order stays 36, 40, 41, 37, 38, 39 from override 13, then a 10 round soak on the changed screens.
