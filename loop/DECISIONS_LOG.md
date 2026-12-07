@@ -18990,3 +18990,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:21 Chose row 39 step 3 first because it is the open step in the row that is PARTIAL, and rows 37 to 39 must name their row number.
 - 2026-12-08 00:21 Kept the Apple Health read behind the existing Settings switch, off by default, as already decided on 8 Dec.
 - 2026-12-08 00:21 Kept the Apple Health device check in OWNER_CHECKS_phase4.md, since HealthKit cannot run in the Simulator.
+- 2026-12-08 00:25 Chose step 4 over row 11 because row 11's real provider needs a native module and a device, and the step 3 report left those as owner steps. Step 4 is unblocked UI work with mock tests, so it moves the row forward now.
+- 2026-12-08 00:25 Row 11 real provider and Settings switch stay parked and are logged as owner device steps, not built in this round, to avoid a second partly done report on the same task.
+- 2026-12-08 00:25 Step 4 is the one remaining item for row 39 item 2, so row 39 can be set BUILT after it passes.

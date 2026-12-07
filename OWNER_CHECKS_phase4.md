@@ -40,6 +40,8 @@ The backend half is built and off by default (`RETENTION_MESSAGING_ENABLED`). En
 
 ### Row 11: HealthKit device check (owner check pending)
 
+Row 39 note: the Apple Health body mass switch and the real provider are row 11 device steps, still to build; until then the Goals weight trend reads Health only through the mock provider in tests.
+
 Only the read only provider interface and the mock provider exist so far (`src/lib/health/types.ts`, `mockProvider.ts`, `index.ts`). Run this once the real provider, the Settings switch and the purpose strings land. It needs a physical iPhone: the Simulator's Health app can't produce real step or active energy samples, and the HealthKit entitlement has to be on the build.
 
 - [ ] **Entitlement.** In the Apple Developer portal, confirm the app ID has HealthKit enabled (the note in `src/lib/health/appleHealth.ts` says it was still in compliance screening), then make a development build with it.

@@ -342,7 +342,8 @@
       "emptyNone": "Log your weight on two different days to see your trend.",
       "emptyOne": "Log another weigh-in on a different day to see your trend.",
       "summary": "Weight from {{from}} to {{to}}: {{start}} to {{end}}",
-      "fromHealth": "Includes weight from Apple Health."
+      "fromHealth": "Includes weight from Apple Health.",
+      "changeSince": "Change since {{date}}"
     },
     "logWeight": {
       "action": "Log weight",

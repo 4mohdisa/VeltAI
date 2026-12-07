@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
 import { Card } from '@/components/display/Card';
-import { ChartHeader } from '@/components/display/DetailChart';
+import { ChartHeader, StatLine } from '@/components/display/DetailChart';
 import { Skeleton } from '@/components/display';
 import { EmptyState } from '@/components/display/EmptyState';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
@@ -29,6 +29,7 @@ import { useLargeText } from '@/lib/design/dynamicType';
 import { CALORIE_TARGET_MAX, NO_GOALS, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
 import { api } from '@/lib/api';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
+import { bodyWeightChange } from '@/lib/data/bodyWeightChange';
 import { bodyWeightPoints } from '@/lib/data/bodyWeightPoints';
 import { dayMonth } from '@/lib/data/energyRange';
 import { useBodyWeight } from '@/lib/data/useBodyWeight';
@@ -151,8 +152,8 @@ const TREND_W = 100;
 const MS_PER_DAY = 86_400_000;
 
 // Your progress: the logged weights, and Apple Health's when that is switched on, as
-// a line, one point per day, spaced by date. A trend needs two days; with fewer the
-// section says how to get one.
+// the change from the first day to the latest over a line, one point per day, spaced
+// by date. A trend needs two days; with fewer the section says how to get one.
 function WeightProgress({
   read,
   health,
@@ -188,7 +189,8 @@ function WeightProgress({
       </View>
     );
   }
-  if (points.length < 2) {
+  const change = bodyWeightChange(points);
+  if (change == null) {
     return (
       <View style={{ gap: space.md }}>
         {title}
@@ -201,7 +203,8 @@ function WeightProgress({
 
   const first = points[0];
   const last = points[points.length - 1];
-  const shown = (weight: number) => `${formatDecimal(weight, weight % 1 ? 1 : 0)} ${unit}`;
+  const amount = (weight: number) => formatDecimal(weight, weight % 1 ? 1 : 0);
+  const shown = (weight: number) => `${amount(weight)} ${unit}`;
   const start = fromIso(first.date).getTime();
   // Whole days, rounded: a day with a daylight saving change is 23 or 25 hours long.
   const dayOf = (date: string) => Math.round((fromIso(date).getTime() - start) / MS_PER_DAY);
@@ -220,6 +223,11 @@ function WeightProgress({
       {title}
       <Card variant="elevated" style={{ gap: space.md }}>
         <ChartHeader title={t('goals.progress.weight')} note={shown(last.weight)} />
+        <StatLine
+          value={`${change > 0 ? '+' : change < 0 ? '−' : ''}${amount(Math.abs(change))}`}
+          unit={unit}
+          sub={t('goals.progress.changeSince', { date: dayMonth(first.date) })}
+        />
         <View
           accessible
           accessibilityRole="image"
