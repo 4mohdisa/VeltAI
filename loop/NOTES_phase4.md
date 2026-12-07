@@ -16,10 +16,10 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 125: checkpoint (tsc and full Jest, no file changes). Row 11 step 1 still queued.
+Round 126: re-issued checkpoint (tsc, Jest shards 1/3 to 3/3, no file changes). Round 125 was cut off by the usage limit. Row 11 step 1 still queued.
 
 ## Next
-1. Checkpoint result (round 125).
+1. Checkpoint result (round 126).
 2. Row 11 step 1: types, tsc only.
 3. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 4. Row 41 Apple Health part after row 11 step 2.
@@ -52,7 +52,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded. Round 125 checkpoint requested by loop note.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 and 3/3 pending. Checkpoint results from rounds 81 to 97 not recorded. Round 126 checkpoint re-issued after the round 125 usage limit.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
@@ -60,4 +60,5 @@ Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 122: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
 Round 123: Row 11 step 1 parked. Soak round 14 run instead.
 Round 124: usage limit report again. Row 11 step 1 re-issued as types only, tsc only.
-Round 125: latest report was the 5 hour usage limit. Loop note asked for a checkpoint, so run tsc and full Jest with no file changes.
+Round 125: latest report was the 5 hour usage limit. Checkpoint requested again.
+Round 126: checkpoint re-issued (tsc and Jest shards, no file changes).

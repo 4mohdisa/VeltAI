@@ -19607,3 +19607,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:54 Did not add the mock provider in this round; it stays as step 2 to keep the round small.
 - 2026-12-08 01:54 Round 125: Jev says run (50%) and the loop note asks for a checkpoint, so I chose the checkpoint over Row 11 step 1 while usage limits keep blocking step work.
 - 2026-12-08 01:54 Kept Row 11 step 1 queued after the checkpoint; no change to row status.
+- 2026-12-08 01:55 Re-issued the round 125 checkpoint because the last report was only the 5 hour usage limit; checkpoint is cheap and has no file changes, so it is the safest next step.
+- 2026-12-08 01:55 Kept Row 11 step 1 queued behind the checkpoint, as the notes order says.
+- 2026-12-08 01:55 Jev signals say stop 30% and risk 1.7; advisory only. Stop is not justified: the rows are not finished, the last failure was a usage limit, and the loop rule says a usage limit is not a stop reason.
+- 2026-12-08 01:55 Did not ask Isa anything; the usage limit resets at 4:40am Adelaide and the loop continues then.
