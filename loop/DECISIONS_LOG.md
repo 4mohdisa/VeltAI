@@ -19672,3 +19672,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:02 Did not run Jest this round: the step has no new behaviour to test yet.
 - 2026-12-08 02:03 Latest report was a 5 hour usage limit message again, which is not a stop reason, so the same tiny Row 11 step 1 is re-issued as a check-first step.
 - 2026-12-08 02:03 Jev suggested running (68%). Matches the choice. No other reason to deviate.
+- 2026-12-08 02:03 Chose the check-first round for Row 11 because the round 147 result was a usage limit message and there is no usable report to build on.
+- 2026-12-08 02:03 Kept the prompt to one small step (branch, file check, tsc only) because over-sized prompts broke rounds 128 and 132.
+- 2026-12-08 02:03 Did not run Jest or Go this round to save usage; full checkpoint waits until the check comes back clean.
+- 2026-12-08 02:03 Jev advice (run 68%) agrees with run; risk 1.2 is handled by keeping the round small and read only.
