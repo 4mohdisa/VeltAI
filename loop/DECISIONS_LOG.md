@@ -19423,3 +19423,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:34 Usage limit reported again (resets 4:40am Adelaide). Not a stop reason, so re-issued Row 11 step 1 as the next step.
 - 2026-12-08 01:34 Followed Jev's run signal (72%) over its low-confidence ask and stop signals. Jev last-task-clean estimate (2%) noted; the step is kept small so a failure is cheap to repeat.
 - 2026-12-08 01:34 Prompt kept to one step with three files, within the 5-step limit, and names the loop/phase4 branch first.
+- 2026-12-08 01:34 Re-issued Row 11 step 1 as round 72 after the 5 hour usage limit reported at round 71; the usage limit is not a stop reason.
+- 2026-12-08 01:34 Kept the single step with three files and named loop/phase4 first, because round 70 was rejected for not naming the branch.
+- 2026-12-08 01:34 Followed Jev's 72% run signal; its low clean-finish estimate is noted, so the step stays small.
+- 2026-12-08 01:34 Condensed NOTES_phase4.md to fit the 600 word limit, merging repeated owner checks and parked items. No item was dropped.
