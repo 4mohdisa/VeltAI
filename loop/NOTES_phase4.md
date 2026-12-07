@@ -8,7 +8,7 @@ BUILT: 36, 37, 38, 39 (data only), 40, 42. PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 133: Row 11 step 1 (src/lib/health/types.ts, tsc only) re-issued with 5 steps after the 5 hour limit and a rejected 7 step prompt.
+Round 134: Row 11 step 1 (src/lib/health/types.ts, tsc only) re-issued as 4 steps after repeated usage limits.
 
 ## Next
 1. Row 11 step 1: src/lib/health/types.ts, tsc only.
@@ -49,5 +49,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Rounds 81 to 130: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps, max five).
 Round 131: Row 11 step 1 re-issued, hit the limit again.
-Round 132: Row 11 step 1 re-issued as one file, tsc only; rejected for 7 steps (max 5), so the loop returned the note.
-Round 133: Row 11 step 1 re-issued with 5 steps, tsc only, branch rule and report format included.
+Round 132: rejected for 7 steps (max 5).
+Round 133: re-issued with 5 steps, hit the limit again (latest report: 5 hour limit).
+Round 134: re-issued with 4 steps, tsc only, branch rule and report format included.
