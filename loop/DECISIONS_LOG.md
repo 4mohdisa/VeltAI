@@ -19756,3 +19756,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:11 Chose the read only checkpoint again because round 166 has no result yet and the last report was a 5 hour usage limit.
 - 2026-12-08 02:11 Kept the branch rule line in the prompt because a missing branch rule rejected round 80.
 - 2026-12-08 02:11 Jev stop signal at 11 percent is far below run at 83 percent; run kept. Usage limit is not a stop reason.
+- 2026-12-08 02:12 Round 168 sent as run, not stop: the usage limit is not a stop reason and no stop rule is met (rows 11 and 41 are still PARTIAL or DIFFERENT).
+- 2026-12-08 02:12 Rounds 166 and 167 results were never received, so this prompt starts with a branch check and a look at src/lib/health before adding anything, rather than assuming step 1 is done.
+- 2026-12-08 02:12 Chose Row 11 step 2 over another checkpoint because the checkpoint was already sent twice with no result, and the feature step moves the row forward.
+- 2026-12-08 02:12 Kept the prompt to 5 short numbered steps after earlier over-sized prompts broke rounds.
