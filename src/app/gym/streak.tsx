@@ -14,7 +14,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
 import { Card } from '@/components/display/Card';
-import { EmptyState } from '@/components/display/EmptyState';
+import { EMPTY_STATE_ICON_SIZE, EmptyState } from '@/components/display/EmptyState';
+import { FlameGlyph } from '@/components/display/FlameGlyph';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { Stat } from '@/components/display/Stat';
 import { StreakCounter } from '@/components/domain/StreakCounter';
@@ -40,7 +41,7 @@ export default function StreakDetailScreen() {
         <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
       ) : !hasStreak ? (
         <EmptyState
-          icon="flame"
+          icon={<FlameGlyph size={EMPTY_STATE_ICON_SIZE} active={false} tint={color.gray400} />}
           title={t('gymStreak.emptyTitle')}
           message={t('gymStreak.emptyMessage')}
           actionLabel={t('addMenu.logGymSession')}

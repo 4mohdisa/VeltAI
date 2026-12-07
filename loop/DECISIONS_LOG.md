@@ -18937,3 +18937,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:30 Chose the checkpoint over Jev's streak.tsx pick because the loop note orders this round as a full tsc and full Jest checkpoint with no file changes. Streak.tsx becomes the final soak round next, as round 11, so the soak still gets its last round.
 - 2026-12-07 20:30 Rows 39 and 41 stay open in PHASE4_ROWS.md this round because the prompt forbids file changes. They are set to BUILT in the streak round: 39 on the time box (item 2 parked), 41 with owner check pending.
 - 2026-12-07 20:30 Stop is not allowed while rows 39 or 41 are not BUILT or EXACT in PHASE4_ROWS.md.
+- 2026-12-07 20:31 Chose the streak.tsx soak round (candidate 1) because the notes order it as round 11 and it closes rows 39 and 41 on the time box. Jev ranked a checkpoint first, but a checkpoint was already run in round 10.
+- 2026-12-07 20:31 Rows 39 and 41 set to BUILT in this round, not in a later one, so the stop check in the next round can see no PARTIAL or DIFFERENT row.
+- 2026-12-07 20:31 Row 41 is BUILT with owner check pending (brand files), per the row rule that Isa-only steps are marked BUILT with that text.
+- 2026-12-07 20:31 Last report was flagged partly done (override 6). This is the one follow-up for that task, and the leftovers are parked, not worked on in another round.
+- 2026-12-07 20:31 No new strings. The streak fix reuses FlameGlyph, so the locale parity list does not change.

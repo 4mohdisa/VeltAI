@@ -8,6 +8,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import StreakDetailScreen from '@/app/gym/streak';
 import { useGymStore } from '@/lib/data/gymStore';
+import { color } from '@/lib/design/tokens';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -65,6 +66,20 @@ test('a successful read with no streak shows the empty state and one log action'
   expect(findAll(tree, (p) => p.title === en.addMenu.logGymSession).length).toBeGreaterThan(0);
   expect(hasText(tree, en.profile.streak)).toBe(true);
   expect(hasText(tree, en.gym.loadFailed)).toBe(false);
+});
+
+// Soak round 11: the empty state draws Lume's own flame (row 40), grey because
+// there is no streak, at the empty state's icon size, not the SF Symbol.
+test('the no-streak empty state draws the FlameGlyph, not the SF Symbol flame', async () => {
+  const tree = await renderStreak(() => json(NO_STREAK));
+
+  const flames = findAll(tree, (p) => p.testID === 'streak-flame' && p.viewBox !== undefined);
+  expect(flames).toHaveLength(1);
+  expect([flames[0].props.width, flames[0].props.height]).toEqual([40, 40]);
+  // react-native-svg's host nodes repeat each stop with the colour as a number.
+  const stops = flames[0].findAll((n) => typeof n.props.stopColor === 'string').map((n) => n.props.stopColor);
+  expect(new Set(stops)).toEqual(new Set([color.gray400]));
+  expect(findAll(tree, (p) => p.name === 'flame' || p.name === 'flame.fill')).toHaveLength(0);
 });
 
 test('a failed read with no streak shows the load failure and Retry runs the read again', async () => {
