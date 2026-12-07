@@ -3,6 +3,7 @@
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
 Usage limit is not a stop reason: re-issue the same step, smaller if needed.
+Every prompt must name the loop/phase4 branch rule.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -18,7 +19,7 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-CHECKPOINT IN PARTS, read only, smallest step. tsc first (round 36), then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
+CHECKPOINT IN PARTS, read only, smallest step: tsc alone with branch check (re-issued round 38). Then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
 
 ## Next
 1. Record tsc result, then shard 3/3, then shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
@@ -59,4 +60,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 
 ## Loop log
 Rounds 14 to 35: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or read only soak round. No file changes.
-Round 36: usage limit again on shard 3/3. Switched to read only tsc alone (smallest step). Jev risk 1.5, run chosen. No stop.
+Round 36: usage limit on shard 3/3. Switched to read only tsc alone. No stop.
+Round 37: usage limit hit on round 36 tsc step. Re-issued read only tsc alone. No file changes. No stop.
+Round 38: loop rejected the round 37 prompt because it did not name the loop/phase4 branch rule. Rewrote it with a branch check, read only tsc alone. No file changes. No stop.

@@ -19317,3 +19317,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:22 Jev risk 1.5 and last task clean 2% noted. Jev is advisory; continuing read only does not change files, so the risk is low.
 - 2026-12-08 01:22 No stop: the row 31 exit rule and rows 11 and 41 are still open, and usage limits are not a stop reason.
 - 2026-12-08 01:22 No ask: all open items are either owner checks or work the loop can do after the checkpoint.
+- 2026-12-08 01:22 Usage limit is not a stop reason (notes rule): re-issued the same smallest read only step, tsc alone.
+- 2026-12-08 01:22 Kept the step read only with no file changes, so a limit hit cannot leave a half edited tree.
+- 2026-12-08 01:22 Row 41 stays PARTIAL until WHOOP terms or the owner check are settled; no stop while a row is PARTIAL.
+- 2026-12-08 01:22 Jev risk 1.3 and advisory only; kept the smaller step it suggests (run 72%).
+- 2026-12-08 01:22 Re-issued the tsc only checkpoint because the last prompt was rejected by the loop for not naming the loop/phase4 branch rule; the new prompt states it and checks the branch first.
+- 2026-12-08 01:22 Kept the step read only and small because of repeated 5 hour usage limits; Jev risk 1.4 with low confidence favours the smallest step.
+- 2026-12-08 01:22 Did not stop: row 41 is PARTIAL and row 31 has not met its exit rule, so the top rules forbid stopping.
+- 2026-12-08 01:22 Left rows 37 and 38 alone per Isa's 8 Dec decision to move them to the 3D project; the prompt forbids touching body figure code.
