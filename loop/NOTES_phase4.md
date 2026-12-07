@@ -14,15 +14,20 @@ Row 35 built: legal links open lume.fit in the in-app browser. Deploy web/ to lu
 Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 36 state
-Images: 20 clay PNGs from MANIFEST.json. Round 10 downloads and resizes them (@2x 112 px, @3x 168 px). Trimming parked (no tool). Next: OptionCard image prop, passed from goal.tsx, activity.tsx, training-days.tsx. Cuisine uses emoji shared with Settings > Preferences; Isa to decide if clay images go there too.
+Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total, no failed downloads.
+Parked: trimming transparent edges (no tool).
+Round 11: OptionCard gets an optional image prop plus a render test.
+Next: pass images from goal.tsx, activity.tsx, training-days.tsx (one screen per round).
+Cuisine uses emoji shared with Settings > Preferences; Isa to decide if clay images go there too.
 
 ## Round log
-Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images), type check and tests run to clear the flagged report.
+Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images), type check and tests run. Round 11: row 36 step 2 (OptionCard image prop and test).
 
 ## Problems from earlier rows (not fixed, see NEXT)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.
 Goals: 'Very active' sits at the 11-character limit in a four-way segment. Activity control and Goal and Activity labels are English only in es and fr.
 legal.privacy and legal.terms strings are unused; removing them needs Isa's go-ahead.
+No automated check keeps assets/onboarding/ under 1.5 MB (row 36 asks for one).
 
 ## NEXT (Isa, in this order)
 1. URGENT: confirm gemini-3.5-flash-lite is live; run the live scan once; rotate LUME_TEST_GEMINI_API_KEY.

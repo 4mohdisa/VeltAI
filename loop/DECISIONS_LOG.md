@@ -18787,3 +18787,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:24 This round also clears the flagged missing type check, as a single follow-up round under override 6.
 - 2026-12-07 19:24 Kept row 36 DIFFERENT until the component is wired in; this round only prepares assets.
 - 2026-12-07 19:24 Used the notes' newer status (rows 36 to 41 DIFFERENT) over the older handover that said row 31 was the last open row.
+- 2026-12-07 19:27 Row 36 continues next. Rows 36, 40, 41, 37, 38, 39 are DIFFERENT, so the stop rule does not apply. The row 31 soak handover is stale and ignored.
+- 2026-12-07 19:27 Chose the OptionCard image prop as a single component per round, to match the validator rule in the notes.
+- 2026-12-07 19:27 Images go into OptionCard as an optional prop so screens without images stay unchanged.
+- 2026-12-07 19:27 Mutation check kept on the new test, per the 'every test must fail under one mutation' rule.
+- 2026-12-07 19:27 Jev signal (run 68%, ask 30%, stop 2%) agrees with running; no override.
