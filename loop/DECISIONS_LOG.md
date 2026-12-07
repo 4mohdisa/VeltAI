@@ -18921,3 +18921,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:22 Round 7 makes no change if the screen fits. Reason: measure first, avoid an unneeded scroll change.
 - 2026-12-07 20:22 Row 31 stays PARTIAL until soak round 10 is complete. Reason: the brief's soak exit rule is 10 rounds on changed screens.
 - 2026-12-07 20:22 Jev's 96% 'run' signal agrees with the plan. Used it as advisory only.
+- 2026-12-07 20:23 Chose soak round 8 on body-type.tsx because it is the next changed screen with image cards (row 38) and matches the height check used on goal, activity and training days.
+- 2026-12-07 20:23 Made round 8 a checkpoint round for the full Jest suite, because the last automatic flag said tests were not run and the full suite has not run since row 39 item 1.
+- 2026-12-07 20:23 Kept the one screen per prompt rule and the 5 step limit from the notes.

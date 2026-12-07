@@ -8,6 +8,7 @@ import fr from '@/lib/i18n/locales/fr.json';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { router } from 'expo-router';
+import { ScrollView } from 'react-native';
 import { act, allText, findAll, renderScreen, screenTitle } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
@@ -132,4 +133,17 @@ describe('Row 38: body figures on the cards', () => {
     expect(cardFor(tree, 'muscular').props.accessibilityState).toEqual({ selected: true });
     expect(cardFor(tree, 'skinny').props.accessibilityState).toEqual({ selected: false });
   });
+});
+
+// Soak round 8: the header, a two-line title, the subtitle and five cards need
+// about 673 pt or more, over what a 4.7 inch phone has. The cards scroll, so the
+// last body type can always be reached. This step has no footer.
+test('the body type cards sit in a scroll view, so the last one is reachable on a short screen', () => {
+  const b = en.onboarding.bodyType;
+  const tree = renderScreen(<BodyTypeScreen />);
+  const scrollers = tree.root.findAllByType(ScrollView);
+  expect(scrollers).toHaveLength(1);
+  for (const label of [b.skinny, b.muscular]) {
+    expect(scrollers[0].findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
+  }
 });
