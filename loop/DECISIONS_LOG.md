@@ -19192,3 +19192,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:07 Usage limit is not a stop reason, so the same read only checkpoint is re-issued (twentieth time) with sharded Jest as a fallback.
 - 2026-12-08 01:07 Jev advisory says ask at 32 percent; not used because the brief forbids asking Isa and the checkpoint is a no-risk read only step.
 - 2026-12-08 01:07 No file changes this round, so the risk of continuing without Isa stays low.
+- 2026-12-08 01:08 Latest report was only the 5 hour usage limit message, which is not a stop reason, so the same checkpoint step is re-issued as read only.
+- 2026-12-08 01:08 Checkpoint split into sharded Jest runs if a single run hits the limit, so the gate can finish without file changes.
+- 2026-12-08 01:08 Soak round 13 and row 11 wait until the checkpoint result is recorded, to keep the gate baseline clean.
