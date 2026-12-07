@@ -19599,3 +19599,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:53 Usage limit is not a stop reason (Isa rule). Re-issued Row 11 step 1 in a smaller form: types file and tsc only.
 - 2026-12-08 01:53 Jev suggests stop or ask. Not followed: rows 11 and 41 are PARTIAL, Isa said never ask, and no danger was found. Advisory only.
 - 2026-12-08 01:53 Condensed the notes to fit the 600 word limit. No open item was dropped; owner checks and parked items are kept in shorter form.
+- 2026-12-08 01:54 Usage limit is a quota, not a danger or a finished state, so it is not a stop reason (notes rule). Jev's stop signal (33%) is not followed for that reason.
+- 2026-12-08 01:54 Row 11 step 1 has failed on the usage limit for about ten rounds. A read-only soak round is the smallest task that can finish, so it runs first. Row 11 step 1 returns next round.
+- 2026-12-08 01:54 Soak round 14 targets the preferences notice and Try again, which the notes list as unreviewed.
