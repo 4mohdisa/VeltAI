@@ -18851,3 +18851,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:50 Row 41 stays parked: the brand files are still missing and the owner check is open.
 - 2026-12-07 19:50 Row 37 waits until row 40 is BUILT, following the order in override 13.
 - 2026-12-07 19:50 Jev signal (next action run 67%, low risk) agrees with running. Advisory only.
+- 2026-12-07 19:51 Chose row 37 because override 13 puts it next after row 40 closed. Rows 38 and 39 depend on it.
+- 2026-12-07 19:51 Kept row 41 parked: no brand files exist and redrawing logos is not allowed.
+- 2026-12-07 19:51 Limited the prompt to 5 steps and one component, per the notes' rule.
+- 2026-12-07 19:51 Recorded that the tally in PHASE4_ROWS.md (39 of 41) is stale. Recount at the next checkpoint instead of editing it now.
