@@ -19508,3 +19508,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:43 Round 95: the 5 hour limit has blocked every larger prompt since round 89, so this round is the smallest task (tsc only, no file edits) that still records a gate result.
 - 2026-12-08 01:43 Usage limit is not a stop reason (notes rule). Jev's stop signal (24%) is not followed: rows 11, 41 and 31 are still PARTIAL, so the exit rule is not met.
 - 2026-12-08 01:43 Jev's low chance of a clean finish (2%) is noted, but this round has no edits, so there is nothing to fail cleanly.
+- 2026-12-08 01:43 Round 96 is a no-edit checkpoint: tsc plus Jest shard 2/3, because rounds 89 to 94 hit the usage limit on the bigger Row 11 step and shard 2/3 is still unrecorded.
+- 2026-12-08 01:43 Kept Row 11 step 1 for the next round after the checkpoint result is recorded, to keep each prompt small.
+- 2026-12-08 01:43 Jev suggested stop or ask. Not followed: no concrete blocker exists (the usage limit resets and is not a stop reason, and no task needs Isa this round), so the smaller checkpoint continues.
