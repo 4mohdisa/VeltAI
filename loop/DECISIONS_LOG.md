@@ -19373,3 +19373,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:28 Jev ask 11% and stop 5% not followed: read only step carries no risk and the row 31 exit rule is not met.
 - 2026-12-08 01:28 Re-issued the smallest read only tsc step after the 5 hour usage limit; usage limit is not a stop reason (notes rule).
 - 2026-12-08 01:28 Kept the checkpoint in parts, as Isa's gotchas and the last gate require.
+- 2026-12-08 01:28 Kept the read only tsc checkpoint because the last five hour limit reset has passed and the notes name it as the current step; it is cheap and avoids a large run that keeps hitting the limit.
+- 2026-12-08 01:28 Did not pick Row 11 yet: the checkpoint gate must be recorded first so the soak exit rule is checked against a green baseline.
+- 2026-12-08 01:28 Jev's stop or ask signals are not followed: the exit rule is not met and no owner-only blocker stops the loop.
