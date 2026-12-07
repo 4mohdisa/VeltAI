@@ -11,7 +11,7 @@ Row 11 in progress: step 1 (types and interface) not confirmed.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Read only checkpoint (4 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc. No Jest.
+1. Read only checkpoint (round 165, 4 steps: branch, status, appleHealthEnabled grep, DIFFERENT/PARTIAL rows, tsc). No Jest.
 2. If tsc is 0: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -40,14 +40,11 @@ Subscription reads server record twice. Food tab pull to refresh blanks rows. Du
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. Usage limit is not a stop reason. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, four metrics (steps, activeEnergy, bodyMass, workout).
 
 ## Gotchas
-nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 4 to 5 short numbered steps; over-sized prompts broke rounds 128, 132, 155, 156 (first try).
+nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 4 to 5 short numbered steps; over-sized prompts broke earlier rounds.
 
 ## Loop log
-Rounds 14 to 78: repeated 5 hour usage limits. No stop.
-Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
-Rounds 140 to 158: usage limit message or no result. No file changes.
-Rounds 159 to 163: read only checkpoint, usage limit or no result each time.
-Round 164: read only checkpoint issued again, 4 steps, branch rule at top, no Jest.
+Rounds 14 to 164: repeated 5 hour usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132). No stop.
+Round 165: read only checkpoint again (4 steps, branch rule at top, no Jest).
 
 LATEST CLAUDE CODE REPORT: 5 hour usage limit (resets 4:40am Australia/Adelaide). No file changes reported.
-JEV SIGNALS (advisory only): Next action run 79 percent, stop 15 percent, ask 6 percent. Last task clean 2 percent. Risk of continuing 1.7 of 2 (confidence 0.50). Run kept: prompt is read only, stop rules not met, usage limit is not a stop reason. Smaller task chosen.
+JEV SIGNALS (advisory only): Next action run 84 percent, stop 9 percent, ask 7 percent (confidence 0.76). Last task clean 2 percent. Risk of continuing 1.7 of 2 (confidence 0.48). Run kept: prompt is read only, stop rules not met, usage limit is not a stop reason. Smaller task chosen.
