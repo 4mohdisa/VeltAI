@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint re-issued after the 5 hour usage limit (reset 4:40am Adelaide): full tsc and full Jest, read only, no file changes. If green, next is soak round 13 on src/app/profile/account.tsx.
+Checkpoint re-issued a second time after the 5 hour usage limit (reset 4:40am Adelaide): full tsc and full Jest, read only, no file changes. Result goes in the round report. If green, next is soak round 13 on src/app/profile/account.tsx.
 
 ## Next
 1. Record checkpoint result. If green: soak round 13 on account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.

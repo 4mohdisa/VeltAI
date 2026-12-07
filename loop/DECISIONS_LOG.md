@@ -19129,3 +19129,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:01 Re-issued the checkpoint after the 5 hour usage limit. Usage limit is not a stop reason, per the notes.
 - 2026-12-08 01:01 Kept the checkpoint read only so the rerun cannot change the tree.
 - 2026-12-08 01:01 Deferred Go race, parity and secrets gates to the next full checkpoint, as the notes say.
+- 2026-12-08 01:01 Re-issued the checkpoint because the usage limit is not a stop reason (notes rule). Read only, so no file changes and no risk.
+- 2026-12-08 01:01 Jev ranks the run action at 65%. I kept the checkpoint over ask or stop because the last report was a limit message, not a code failure. Jev's 3% clean-finish figure is for the old task, and this task is read only.
+- 2026-12-08 01:01 Kept the soak order (account.tsx, then preferences.tsx) as the next step after the checkpoint result.
