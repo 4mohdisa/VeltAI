@@ -18743,3 +18743,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 01:54 Stopped instead of running more soak rounds: the row 31 exit rule is met and the loop's stop condition is satisfied. Jev also favoured stop (85%).
 - 2026-12-07 01:54 Owner check pending rows (20, 23, 26, 27, 32, 33) stay BUILT with the note, as the brief requires for rows only Isa can finish.
 - 2026-12-07 01:54 Parked clean-up items stay parked as polish, not extra rounds, per the time box rule.
+- 2026-12-07 18:36 Stopped at round 1655: all rows BUILT and the soak exit rule met. Matches the Jev advisory (stop 56%), which is the stronger signal here.
+- 2026-12-07 18:36 Did not re-run verify or change code: the round 1655 checkpoint is recorded as green, and the brief forbids spending rounds once the goal is reached.
+- 2026-12-07 18:36 Left the Gemini scan model switch, Maestro install and hosted migrations as Isa's owner steps, because the brief says never stop for a step that needs Isa; they are already recorded in the notes and OWNER_CHECKS_phase4.md.
