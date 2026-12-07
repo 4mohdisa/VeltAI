@@ -25,6 +25,7 @@ export {
   usePlan,
   useSavedFoods,
   useServerEntitlement,
+  useServerEntitlementRead,
   useUserProfile,
   useWeeklyMacros,
 } from './hooks';

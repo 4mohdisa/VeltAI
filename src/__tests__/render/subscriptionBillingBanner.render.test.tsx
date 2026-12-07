@@ -15,6 +15,7 @@ let mockEntitlement: ServerEntitlement = null;
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
   useServerEntitlement: () => mockEntitlement,
+  useServerEntitlementRead: () => ({ entitlement: mockEntitlement, error: null, refetch: jest.fn() }),
   refetchSubscription: jest.fn().mockResolvedValue(undefined),
 }));
 jest.mock('@/lib/purchases/revenuecat', () => {

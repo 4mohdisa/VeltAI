@@ -13,6 +13,7 @@
 // Manage subscription is hidden. An expired plan shows one Resubscribe, which
 // opens the app's paywall; a cancelled plan still running opens win back.
 // Until the store or the server answers, the screen claims and offers nothing.
+// A failed read of the server's record shows a notice with Try again (soak round 12).
 import { Linking, Platform } from 'react-native';
 import { router } from 'expo-router';
 import { showToast } from '@/components/display/toastStore';
@@ -33,7 +34,7 @@ import { queueSession, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 import SubscriptionScreen from '@/app/profile/subscription';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
-import { act, allText, buttonWithTitle, renderScreen, screenTitle } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen, screenTitle } from './helpers';
 
 jest.mock('@/components/display/toastStore', () => ({ showToast: jest.fn() }));
 jest.mock('@/lib/purchases/revenuecat', () => {
@@ -73,7 +74,8 @@ const render = () =>
   );
 
 // No RevenueCat key in tests, so the billing seam warns once that it runs in
-// billing-disabled dev mode. Swallow only that, and fail on any other warning.
+// billing-disabled dev mode, and a failed server read warns in dev. Swallow only
+// those, and fail on any other warning.
 let warn: jest.SpyInstance;
 
 beforeEach(() => {
@@ -83,7 +85,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  for (const [message] of warn.mock.calls) expect(message).toMatch(/^RevenueCat unavailable/);
+  for (const [message] of warn.mock.calls) expect(message).toMatch(/^(RevenueCat unavailable|\[data\] API unreachable)/);
   jest.restoreAllMocks();
 });
 
@@ -480,5 +482,104 @@ describe('round 1325: See plans', () => {
     await act(async () => seePlans(tree)());
     await settle();
     expect(showToast).toHaveBeenCalledWith({ message: en.subscription.welcomePro, tone: 'success' });
+  });
+});
+
+describe('Soak round 12: subscription', () => {
+  const NONE = { ...ACTIVE, status: 'none', is_active: false };
+  const refused = () => Promise.resolve({ ok: false, status: 403, json: async () => ({ data: null, error: 'boom' }) });
+  let subscriptionReads: number;
+  let serverAnswer: () => Promise<unknown>;
+  /** Every read of the server's record gets the current answer; a test changes it between reads. */
+  const serverAnswers = (answer: () => Promise<unknown>) => {
+    subscriptionReads = 0;
+    serverAnswer = answer;
+    (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) => {
+      if (!url.includes('/api/subscription')) return json({});
+      subscriptionReads += 1;
+      return serverAnswer();
+    });
+  };
+  const notice = en.subscription.billingProblem.tryAgainFailed;
+  const tryAgain = (tree: ReturnType<typeof render>) =>
+    findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function')[0];
+
+  beforeEach(() => __setPurchasesModule(fakeStore({})));
+  afterEach(() => __setPurchasesModule(null));
+
+  test('loading: no failure notice shows while the reads are still open', async () => {
+    __setPurchasesModule(fakeStore({ getCustomerInfo: () => new Promise(() => {}) }));
+    serverAnswers(() => new Promise(() => {}));
+    const tree = render();
+    await settle();
+
+    expect(allText(tree)).toContain(en.subscription.checking);
+    expect(allText(tree)).not.toContain(notice);
+    expect(tryAgain(tree)).toBeUndefined();
+  });
+
+  test('error: a failed read of the server record says so, with a 44 pt Try again that reads both again', async () => {
+    const getCustomerInfo = jest.fn(async () => NOT_ENTITLED);
+    __setPurchasesModule(fakeStore({ getCustomerInfo }));
+    // 403, not 500: a permanent error is not retried, so the failure lands at once.
+    serverAnswers(refused);
+    const tree = render();
+    await settle();
+
+    expect(allText(tree)).toContain(notice);
+    serverAnswer = () => json(ACTIVE);
+    const retry = tryAgain(tree);
+    const slop = retry.props.hitSlop as { top: number; bottom: number };
+    expect(slop.top + slop.bottom + 18).toBeGreaterThanOrEqual(44);
+    const readsBefore = subscriptionReads;
+    const storeReadsBefore = getCustomerInfo.mock.calls.length;
+
+    await act(async () => (retry.props.onPress as () => void)());
+    await settle();
+
+    expect(subscriptionReads).toBeGreaterThan(readsBefore);
+    expect(getCustomerInfo.mock.calls.length).toBeGreaterThan(storeReadsBefore);
+    expect(allText(tree)).not.toContain(notice);
+    expect(allText(tree)).toContain(en.subscription.activeBody);
+  });
+
+  test('error: a later read that fails shows the notice, and the last record the app held stays on screen', async () => {
+    serverAnswers(() => json(ACTIVE));
+    const first = render();
+    await settle();
+    expect(allText(first)).toContain(en.subscription.activeBody);
+    expect(allText(first)).not.toContain(notice);
+
+    serverAnswer = refused;
+    const second = render();
+    await settle();
+
+    expect(allText(second)).toContain(notice);
+    expect(allText(second)).toContain(en.subscription.activeBody);
+  });
+
+  test('empty: no subscription anywhere shows Not subscribed with See plans and no notice', async () => {
+    serverAnswers(() => json(NONE));
+    const tree = render();
+    await settle();
+
+    const text = allText(tree);
+    expect(text).toContain(en.subscription.notSubscribed);
+    expect(text).toContain(en.subscription.inactiveBody);
+    expect(text).not.toContain(notice);
+    expect(buttonWithTitle(tree, en.subscription.seePlans)).toBeDefined();
+    expect(buttonWithTitle(tree, en.subscription.manage)).toBeUndefined();
+  });
+
+  test('data: an active plan shows Active with no notice and no See plans', async () => {
+    serverAnswers(() => json(ACTIVE));
+    const tree = render();
+    await settle();
+
+    const text = allText(tree);
+    expect(text).toContain(en.subscription.active);
+    expect(text).toContain(en.subscription.activeBody);
+    expect(text).not.toContain(notice);
+    expect(buttonWithTitle(tree, en.subscription.seePlans)).toBeUndefined();
   });
 });

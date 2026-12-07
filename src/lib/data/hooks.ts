@@ -508,6 +508,14 @@ export function useServerEntitlement(): ServerEntitlement {
   return useSettingsStore((s) => s.serverEntitlement);
 }
 
+/** The same record with the state of its read, for the screen that says when the
+ *  read failed and offers to run it again. A failed read still leaves the stored
+ *  record as it was. */
+export function useServerEntitlementRead(): { entitlement: ServerEntitlement; error: Error | null; refetch: () => void } {
+  const { error, refetch } = useHydration(refetchSubscription);
+  return { entitlement: useSettingsStore((s) => s.serverEntitlement), error, refetch };
+}
+
 /** Hydrate the signed-in user's identity from the server. Nothing did this
  *  before the pre-submission audit, so the Account screen showed the seeded
  *  placeholder name and email as the user's own, permanently, even with a

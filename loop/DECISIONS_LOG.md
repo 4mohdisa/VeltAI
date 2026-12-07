@@ -19053,3 +19053,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:45 Chose My Meals for soak round 11: it is the next small screen with no soak round and no test label, and the other two candidates are blocked on Isa or need a product decision.
 - 2026-12-08 00:45 Prompt limited to 5 numbered steps and one screen, per the notes rule.
 - 2026-12-08 00:45 Summary sending users to a plan that only shows 'No plan yet' in release builds is logged as a product item, not fixed in a soak round, because it changes flow.
+- 2026-12-08 00:47 Round 12 goes to subscription.tsx, as the last report recommended. It is the next screen with no soak round and it reads data.
+- 2026-12-08 00:47 Prompt limited to 5 numbered steps, as the notes require, even though the brief allows 8.
+- 2026-12-08 00:47 Round 11 counted as done (tests only, no screen edit, the screen already had all four states).
+- 2026-12-08 00:47 The My Meals reachability issue is logged under NEXT, not fixed, because fixing it would change the flow.
+- 2026-12-08 00:48 Rewrote the rejected prompt to name the loop/phase4 branch and forbid branch switches, pushes, merges, commits and edits to the notes file.
+- 2026-12-08 00:48 Kept the subscription round as the pick, instead of Jev's first choice, because it is the recorded current step, needs no Isa input, and the last report flagged a concrete gap: a paid screen with no failure notice or Retry.
+- 2026-12-08 00:48 Did not pick row 39 item 2 because Isa has not chosen a weigh-in source; it is blocked, not open work.
+- 2026-12-08 00:48 Did not pick row 41 Apple Health because it waits on row 11; WHOOP waits on Isa's terms acceptance.
+- 2026-12-08 00:48 Kept the Summary to Today's plan flow unchanged because it is logged as an owner decision.

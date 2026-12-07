@@ -5,7 +5,8 @@
 // pricing lives on the RevenueCat paywall and in App Store subscription
 // management, both reachable from here. An expired plan says what ended and
 // what stays; Apple's page cannot restart it, so its one Resubscribe opens the
-// app's paywall. A cancelled plan still running opens the win back screen.
+// app's paywall. A cancelled plan still running opens the win back screen. A
+// failed read of the server's record says so and offers to read again.
 import type { Href } from 'expo-router';
 import { View } from 'react-native';
 
@@ -13,6 +14,7 @@ import { Screen } from '@/components/navigation/Screen';
 import { BILLING_ISSUE, BillingProblemBanner } from '@/components/display/BillingProblemBanner';
 import { Card } from '@/components/display/Card';
 import { Badge } from '@/components/display/Badge';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { Button } from '@/components/forms/Button';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
@@ -22,7 +24,7 @@ import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/bil
 import { hasProEntitlement, isBillingEnabled, presentPaywall, restorePurchases } from '@/lib/billing/purchases';
 import { oneRestoreAtATime } from '@/lib/billing/restoreGuard';
 import { onePaywallAtATime } from '@/lib/billing/upgradePrompt';
-import { useServerEntitlement } from '@/lib/data';
+import { useServerEntitlementRead } from '@/lib/data';
 import { paywallHref, usePushOnce } from '@/lib/nav';
 import { isDevBuild } from '@/lib/env';
 import { queueSession } from '@/lib/offline/queue';
@@ -40,7 +42,7 @@ export default function SubscriptionScreen() {
   // The server's own record (kept current by the RevenueCat webhook) wins when
   // it has one — a refund or chargeback the on-device SDK cache hasn't heard
   // about yet still shows correctly. No server row yet → RevenueCat's own read.
-  const serverEntitlement = useServerEntitlement();
+  const { entitlement: serverEntitlement, error: serverReadFailed, refetch: refetchServer } = useServerEntitlementRead();
   const effectiveEntitled = serverEntitlement ? serverEntitlement.isActive : isEntitled;
   // The server's answer stands on its own; only without one does the store's
   // read decide, so nothing is claimed or offered until it lands.
@@ -166,6 +168,17 @@ export default function SubscriptionScreen() {
     >
       {/* Payment problem (store grace period) — renders null for every other state. */}
       <BillingProblemBanner />
+
+      {/* What shows below is then the store's read or the last record the app held. */}
+      {serverReadFailed ? (
+        <LoadFailedNotice
+          message={t('subscription.billingProblem.tryAgainFailed')}
+          onRetry={() => {
+            refetchServer();
+            refresh();
+          }}
+        />
+      ) : null}
 
       {/* Price, payment method, usage bars and billing history are in the design
           but not in the billing seam — see UI_PASS_GAPS.md. The card shows only
