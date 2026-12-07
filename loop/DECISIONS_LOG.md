@@ -19636,3 +19636,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:57 Re-issued Row 11 step 1 as a single file, tsc only, with 4 numbered steps (max 5), because the 5 hour limit and the rejected 7 step prompt blocked the last rounds.
 - 2026-12-08 01:57 Kept the branch rule and report format in the prompt, since round 80 and round 132 were rejected or failed without them.
 - 2026-12-08 01:57 Jev signal (last task clean 2%, risk 1.7) is advisory; chose the smallest task to reduce the chance of another limit hit.
+- 2026-12-08 01:58 Re-issued Row 11 step 1 as a single small step with tsc only, because the last several rounds hit the 5 hour usage limit. Usage limit is not a stop reason (notes rule).
+- 2026-12-08 01:58 Kept Jev's low confidence in a clean finish in mind by choosing the smallest available task rather than the checkpoint.
+- 2026-12-08 01:58 Included the branch rule, clean code rules and report format in the prompt, since round 80 and round 128 were rejected without them or with too many steps.
