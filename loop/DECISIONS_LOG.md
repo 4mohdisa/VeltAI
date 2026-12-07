@@ -19251,3 +19251,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:14 Usage limit is not a stop reason, so the same read only checkpoint step is re-issued (per the notes rule).
 - 2026-12-08 01:14 Kept the checkpoint read only with no file changes, to avoid breaking the branch rule again after round 14.
 - 2026-12-08 01:14 Chose the checkpoint over soak and row 11 because the last full gate predates soak rounds 8 to 13 and the notes say the gate must be recorded first.
+- 2026-12-08 01:14 Re-issued the same checkpoint part 2 after the usage limit, since a usage limit is not a stop reason.
+- 2026-12-08 01:14 Kept the prompt read only unless a shard fails, to finish the gate before new features.
+- 2026-12-08 01:14 Jev suggests ask at 28 percent, but the brief forbids asking Isa, so the run stays. Jev is advisory only.
