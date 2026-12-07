@@ -19650,3 +19650,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:59 Re-issued Row 11 step 1 as a single small step after repeated usage limit messages; usage limit is not a stop reason.
 - 2026-12-08 01:59 Kept the prompt to one step with tsc only, so it fits the current budget and the 8 step limit.
 - 2026-12-08 01:59 Named the file path in full because the last rounds failed without a result and the session may have been reset.
+- 2026-12-08 02:00 Kept the checkpoint over Jev's Row 11 step 1 pick (85%). The loop note asks for a checkpoint this round, the last full checkpoint predates soak rounds 8 to 14, and the checkpoint is read only so the risk is low. Row 11 step 1 stays next round.
+- 2026-12-08 02:00 Round 140 is read only, so no file is changed and the branch rule is restated in the prompt.

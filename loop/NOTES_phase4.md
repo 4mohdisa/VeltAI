@@ -1,24 +1,24 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
-Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason: re-issue the same step, smaller if needed. Every prompt carries the branch rule and report format.
+Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason. Every prompt carries the branch rule and report format.
 
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
-PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
+PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
 Row 11 in progress. Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 139: Row 11 step 1 (src/lib/health/types.ts, tsc only), one step, file named in full.
+Round 140: read only checkpoint. Run tsc and full Jest, change no files, report failures.
 
 ## Next
-1. Row 11 step 1: src/lib/health/types.ts, tsc only (in progress).
+1. Read the round 140 result. If green, next round is Row 11 step 1 (src/lib/health/types.ts, tsc only).
 2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
-5. Full checkpoint: tsc, Jest shards 1/3 to 3/3, Go race, parity and secrets gates (when usage allows).
-6. Row 39 item 2: only after Isa picks a weigh-in source.
+5. Go race, parity and secrets gates when usage allows.
+6. Row 39 item 2 only after Isa picks a weigh-in source.
 7. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -49,7 +49,7 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
-Rounds 81 to 138: checkpoint and Row 11 step 1 requests hit the usage limit, gave no result, or were rejected (round 80 missing branch rule; round 128 six steps; round 132 seven steps).
-Round 139: Row 11 step 1 re-issued as one step, tsc only, file named in full, with branch rule and report format.
+Rounds 81 to 139: usage limits, a missing branch rule (round 80), and over-sized prompts (rounds 128, 132). Round 139 re-issued Row 11 step 1 as one step.
+Round 140: checkpoint requested by the loop note. Jev ranked Row 11 step 1 first (85%). Kept the checkpoint because the last full checkpoint predates soak rounds 8 to 14 and the step is read only. Row 11 step 1 is next.
 
-LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No result from round 138.
+LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No result from round 139.
