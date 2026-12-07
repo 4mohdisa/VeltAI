@@ -16,11 +16,11 @@ Usage limit is not a stop reason. Re-issue the same step.
 
 ## Status
 BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
-Row 31 soak: rounds 1 to 13 done (round 13 on account.tsx still to confirm).
+Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint round 14 re-run (re-issued after 5-hour usage limit). Five gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md. Then soak round 13 on src/app/profile/account.tsx.
+Checkpoint round 14 re-issued after the usage limit. Five gates: tsc, Jest, Go race, parity, secrets scan. Result goes to CHECKPOINT_phase4.md. Then soak round 13 on src/app/profile/account.tsx.
 
 ## Next
 1. Record checkpoint result. If green, soak round 15: src/app/profile/preferences.tsx notice and Try again tests.
@@ -58,4 +58,4 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Component render tests are *.render.test.tsx in src/__tests__/render/ (a file under src/app/ would be treated as a route). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours; do not touch. Prettier is not a gate. Not fixed: Health read only tested against the mock; wide Strava logo untested on device. Not fixed: purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint round 14 re-run in progress; result in CHECKPOINT_phase4.md.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint round 14 re-issued; result in CHECKPOINT_phase4.md.
