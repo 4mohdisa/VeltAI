@@ -19285,3 +19285,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:18 Round 27: Jev said run 43%, stop 39%, ask 18%, risk 1.7 high. Chose run, not stop: rows 11 and 41 are PARTIAL and the row 31 exit rule is not met, so stop is not allowed.
 - 2026-12-08 01:18 Chose the read only account.tsx soak round, the smallest step under the usage limit. Jev's risk score is noted: this task cannot change files or touch hosted services.
 - 2026-12-08 01:18 Usage limit is not a reason to stop. Re-issue small steps after the 4:40am reset.
+- 2026-12-08 01:18 Usage limit is not a stop reason (Isa's rule), so the same kind of read only step is re-issued in a smaller form.
+- 2026-12-08 01:18 Chose the smallest read only round (soak round 15 on preferences.tsx) over the shard 3/3 rerun, which has hit the limit four times. Jev ranked run at 41%, stop at 35%, with low confidence; the stop exit rule is not met (row 31 soak and PARTIAL row 41 remain), so stop is not an option.
+- 2026-12-08 01:18 Row 11 is deferred until the 5 hour limit clears, because it is a larger edit and a limit hit mid edit is more likely to leave a mess.

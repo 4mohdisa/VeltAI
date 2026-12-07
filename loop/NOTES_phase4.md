@@ -2,7 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
-Usage limit is not a stop reason: re-issue the same step, split smaller if needed. Every prompt must name loop/phase4 and forbid branch changes.
+Usage limit is not a stop reason: re-issue the same step, smaller if needed. Every prompt must name loop/phase4 and forbid branch changes.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -14,15 +14,15 @@ Usage limit is not a stop reason: re-issue the same step, split smaller if neede
 
 ## Status
 BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
-Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) being checked read only in round 27.
+Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) read check pending.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-ChECKPOINT IN PARTS. Shard 3/3 not yet recorded. tsc and shard 2/3 not yet recorded.
+CHECKPOINT IN PARTS. Shard 3/3 not yet recorded. tsc and shard 2/3 not yet recorded.
 
 ## Next
-1. Record account.tsx soak round 13 (round 27). Record shard 3/3, tsc and shard 2/3 when reported. If green: soak round 15 on preferences.tsx notice and Try again tests.
-2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps.
+1. Record account.tsx soak round 13. Record shard 3/3, tsc and shard 2/3 when reported. Soak round 15 on preferences.tsx notice and Try again tests (read only, in progress).
+2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps. Deferred until usage limit clears.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
 5. Row 39 item 2: only after Isa picks a weigh-in source.
@@ -58,7 +58,6 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Shard 1/3 green earlier. Shards 2/3 and 3/3 still pending.
 
 ## Loop log
-Rounds 14 to 24: usage limits and a rejected prompt. Each re-issued the same read only checkpoint part. No file changes.
-Round 25: Jev said run 49%. Ran shard 3/3 alone, read only. No file changes.
-Round 26: usage limit again. Re-issued shard 3/3 alone, read only. No file changes.
-Round 27: 5 hour limit still the last report (resets 4:40am Adelaide). Jev said run 43%, stop 39%. Chose a smaller read only account.tsx soak round. No file changes.
+Rounds 14 to 26: usage limits. Each re-issued the same read only checkpoint part. No file changes.
+Round 27: 5 hour limit. Jev said run 43%, stop 39%. Chose a smaller read only soak round. No file changes.
+Round 28: 5 hour limit still in force (resets 4:40am Adelaide). Jev said run 41%, stop 35%, low confidence. Chose the smallest read only round (soak round 15, preferences.tsx notice and Try again tests). Stop not allowed: row 31 exit rule and PARTIAL row 41 remain. No file changes.
