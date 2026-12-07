@@ -19524,3 +19524,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:45 Jev stop signal (23%) not followed: Row 11, Row 41 (PARTIAL) and the Row 31 soak still have open items, and the brief says never stop while a row is DIFFERENT or PARTIAL.
 - 2026-12-08 01:45 Kept Row 11 ahead of Row 41 because Row 41 needs Isa's WHOOP terms and only its WHOOP park remains; the park is a separate short round after Row 11 step 1.
 - 2026-12-08 01:45 Forbade body figure, body3d and BODY3D_PLAN.md edits in the prompt, per Isa's 8 Dec decision.
+- 2026-12-08 01:45 Re-issued Row 11 step 1 as the same small task after the 5 hour usage limit, per the standing rule that usage limits are not a stop reason.
+- 2026-12-08 01:45 Jev stop signal (30%) not followed: rows 11 and 41 are still PARTIAL, so the stop rule does not apply. Jev's last-task-clean signal (2%) is noted, which is why the step is kept as small as possible.
+- 2026-12-08 01:45 Kept the branch rule in the prompt because round 80 was rejected without it.
