@@ -559,12 +559,15 @@ export function useFoodPreferences(): Async<{ cuisines: string[]; dietary: strin
 }
 
 export function useUserProfile(): UserProfile {
-  const profile = useUserStore((s) => s.profile);
-  // Fire-and-forget on mount: a failure leaves whatever is already there
-  // (empty in a release build) rather than throwing — same degradation
-  // contract as every other hook here.
-  useHydration(hydrateProfile);
-  return profile;
+  return useUserProfileRead().data;
+}
+
+/** The same profile with the state of its read, for the screen that says when the
+ *  read failed and offers to run it again. A failed read leaves whatever is already
+ *  there (empty in a release build). */
+export function useUserProfileRead(): Async<UserProfile> {
+  const { isLoading, error, refetch } = useHydration(hydrateProfile);
+  return { data: useUserStore((s) => s.profile), isLoading, error, refetch };
 }
 
 // --- Dashboard --------------------------------------------------------------

@@ -10,7 +10,7 @@ import { api } from '@/lib/api';
 import { useUserStore } from '@/lib/data/userStore';
 import en from '@/lib/i18n/locales/en.json';
 import { setQueueAccount } from '@/lib/offline/queue';
-import { act, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from './helpers';
 
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
@@ -111,4 +111,62 @@ test("A's typed name does not carry over to B", async () => {
   expect(nameField(tree).props.value).toBe('Bea');
   expect(buttonWithTitle(tree, en.common.save)!.props.disabled).toBe(true);
   expect(update).not.toHaveBeenCalled();
+});
+
+describe('Soak round 13: account', () => {
+  const notice = en.settings.accountDetails.loadFailed;
+  const open = async () => {
+    const tree = renderScreen(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <AccountScreen />
+      </SafeAreaProvider>,
+    );
+    await act(async () => {});
+    return tree;
+  };
+  const retry = (tree: Tree) =>
+    findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function')[0];
+
+  beforeEach(() => useUserStore.getState().resetProfile());
+
+  test('loading: no notice while the read is still out, and nothing to save', async () => {
+    get.mockReturnValue(new Promise(() => undefined));
+    const tree = await open();
+    expect(allText(tree)).not.toContain(notice);
+    expect(buttonWithTitle(tree, en.common.save)!.props.disabled).toBe(true);
+  });
+
+  test('failed read: the notice shows, and Try again reads the account again', async () => {
+    get.mockRejectedValueOnce(new Error('Network request failed'));
+    const tree = await open();
+    expect(allText(tree)).toContain(notice);
+    expect(get).toHaveBeenCalledTimes(1);
+
+    await act(async () => (retry(tree).props.onPress as () => void)());
+    expect(get).toHaveBeenCalledTimes(2);
+    expect(allText(tree)).not.toContain(notice);
+    expect(nameField(tree).props.value).toBe('Sam');
+  });
+
+  test('a retry that fails again keeps the notice', async () => {
+    get.mockRejectedValue(new Error('Network request failed'));
+    const tree = await open();
+    await act(async () => (retry(tree).props.onPress as () => void)());
+    expect(allText(tree)).toContain(notice);
+  });
+
+  test('empty: an account with no name or email shows blank fields, no notice, and nothing to save', async () => {
+    get.mockResolvedValue({ display_name: null, email: null, avatar_url: null });
+    const tree = await open();
+    expect(nameField(tree).props.value).toBe('');
+    expect(allText(tree)).not.toContain(notice);
+    expect(buttonWithTitle(tree, en.common.save)!.props.disabled).toBe(true);
+  });
+
+  test('data: the name and email from the server show, with no notice', async () => {
+    const tree = await open();
+    expect(nameField(tree).props.value).toBe('Sam');
+    expect(allText(tree)).toContain('sam@example.com');
+    expect(allText(tree)).not.toContain(notice);
+  });
 });

@@ -64,6 +64,7 @@
       "deleteAccount": "Delete Account",
       "nameUpdated": "Name updated.",
       "nameNotSaved": "Couldn't save your name. Try again.",
+      "loadFailed": "Couldn't load your account details.",
       "savedOffline": "Saved on this device — could not reach the server."
     },
     "deleteAccountDetails": {

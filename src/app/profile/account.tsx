@@ -12,13 +12,14 @@ import { useTranslation } from 'react-i18next';
 import { Screen } from '@/components/navigation/Screen';
 import { Avatar } from '@/components/display/Avatar';
 import { Card } from '@/components/display/Card';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SettingsList } from '@/components/display/SettingsList';
 import { Button } from '@/components/forms/Button';
 import { TextField } from '@/components/forms/TextField';
 import { showToast } from '@/components/display/toastStore';
 import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
-import { useUserProfile } from '@/lib/data';
+import { useUserProfileRead } from '@/lib/data';
 import { storeInSession } from '@/lib/data/session';
 import { useUserStore } from '@/lib/data/userStore';
 import { api } from '@/lib/api';
@@ -26,7 +27,7 @@ import { queueSession, subscribe } from '@/lib/offline/queue';
 
 export default function AccountScreen() {
   const { t } = useTranslation();
-  const profile = useUserProfile();
+  const { data: profile, isLoading, error, refetch } = useUserProfileRead();
   // The profile can land after mount; until the user types, the field follows it.
   const [draft, setName] = useState<string | null>(null);
   const name = draft ?? profile.name;
@@ -79,6 +80,8 @@ export default function AccountScreen() {
       showBack contentStyle={{ gap: space.xl }}
       footer={<Button title={t('common.save')} onPress={save} disabled={!dirty || saving} loading={saving} />}
     >
+      {!isLoading && error ? <LoadFailedNotice message={t('settings.accountDetails.loadFailed')} onRetry={refetch} /> : null}
+
       {/* Identity card — the design's elevated header. It shows only what the
           app actually knows: the avatar and the name being edited. Member-since
           and days-logged are in UI_PASS_GAPS.md (no source). */}

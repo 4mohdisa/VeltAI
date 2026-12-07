@@ -27,6 +27,7 @@ export {
   useServerEntitlement,
   useServerEntitlementRead,
   useUserProfile,
+  useUserProfileRead,
   useWeeklyMacros,
 } from './hooks';
 export type { Async, FoodSearchState, GymData, MacroTotals, WeeklyMacroDay } from './hooks';

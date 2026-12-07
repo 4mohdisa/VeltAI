@@ -38,6 +38,15 @@ jest.mock('@/lib/data', () => ({
     name: jest.requireActual('react').useSyncExternalStore(mockSubscribeToProfile, () => mockProfile.name),
     email: 'sam@example.test',
   }),
+  useUserProfileRead: () => ({
+    data: {
+      name: jest.requireActual('react').useSyncExternalStore(mockSubscribeToProfile, () => mockProfile.name),
+      email: 'sam@example.test',
+    },
+    isLoading: false,
+    error: null,
+    refetch: () => undefined,
+  }),
   useGym: () => ({
     data: { streak: { current: 4, longest: 9, totalGymDays: 21, freezesAvailable: 1 } },
     isLoading: mockGymLoading,

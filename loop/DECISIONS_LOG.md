@@ -19062,3 +19062,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:48 Did not pick row 39 item 2 because Isa has not chosen a weigh-in source; it is blocked, not open work.
 - 2026-12-08 00:48 Did not pick row 41 Apple Health because it waits on row 11; WHOOP waits on Isa's terms acceptance.
 - 2026-12-08 00:48 Kept the Summary to Today's plan flow unchanged because it is logged as an owner decision.
+- 2026-12-08 00:52 Chose soak round 13 on account.tsx because it is the recorded next step and needs no Isa input.
+- 2026-12-08 00:52 Parked the purchases.ts getCustomerInfo swallowed-failure issue for Isa's decision; the brief and notes forbid touching that file this round.
+- 2026-12-08 00:52 Parked the Subscription double server read as polish; it does not block the soak exit rule.
+- 2026-12-08 00:52 Subscription flagged as partly done: its one follow-up was not spent. Leftovers are written under Parked, so no second round is spent on it.
+- 2026-12-08 00:52 Jev ranked run at 96%. Its risk note (1.0) is about continuing without Isa; this round stays inside one screen and changes no shared body or purchase code, so it proceeds.
