@@ -19753,3 +19753,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:11 Round 166: read-only checkpoint first, because the last report was a usage limit with no file changes and the checkpoint confirms the branch and gate state before Row 11 step 2.
 - 2026-12-08 02:11 Kept run over Jev stop (run 81 to 83 percent): the prompt is read only, no stop rule is met, and usage limit is not a stop reason.
 - 2026-12-08 02:11 Trimmed the notes to fit the 600 word limit. Removed repeated loop log lines and the duplicate latest report entries. No rule was removed.
+- 2026-12-08 02:11 Chose the read only checkpoint again because round 166 has no result yet and the last report was a 5 hour usage limit.
+- 2026-12-08 02:11 Kept the branch rule line in the prompt because a missing branch rule rejected round 80.
+- 2026-12-08 02:11 Jev stop signal at 11 percent is far below run at 83 percent; run kept. Usage limit is not a stop reason.
