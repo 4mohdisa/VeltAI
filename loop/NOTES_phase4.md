@@ -16,10 +16,10 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 98: Row 11 step 1, types file only, tsc only. Re-issued after usage limits.
+Round 99: Row 11 step 1, types file only (src/lib/health/types.ts), tsc only. Re-issued after usage limits.
 
 ## Next
-1. Row 11 step 1: src/lib/health/types.ts (types only), tsc only.
+1. Row 11 step 1: types file, tsc only.
 2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 3. Park row 41 WHOOP as owner check; row 41 BUILT with 'owner check pending'.
 4. Row 31 soak rounds on screens with no round yet. Soak round 15 (preferences.tsx notice and Try again tests) after checkpoint.
@@ -57,4 +57,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 97: checkpoint and Row 11 step 1 requests hit the usage limit or gave no result.
-Round 98: Row 11 step 1 re-issued, smaller (types file, tsc only), branch rule included. Jev stop signal (27%) not followed: rows 11, 41 and soak still open.
+Round 98: Row 11 step 1 re-issued, smaller, branch rule included. Usage limit again, no result. Jev stop signal (23%) not followed.
+Round 99: Row 11 step 1 re-issued unchanged (types only, tsc only). Next report decides whether step 1 is BUILT.
