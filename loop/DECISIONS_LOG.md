@@ -18924,3 +18924,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:23 Chose soak round 8 on body-type.tsx because it is the next changed screen with image cards (row 38) and matches the height check used on goal, activity and training days.
 - 2026-12-07 20:23 Made round 8 a checkpoint round for the full Jest suite, because the last automatic flag said tests were not run and the full suite has not run since row 39 item 1.
 - 2026-12-07 20:23 Kept the one screen per prompt rule and the 5 step limit from the notes.
+- 2026-12-07 20:25 Chose soak round 9 on muscles.tsx: it is the next changed screen not yet soaked, and it follows the soak order in the notes.
+- 2026-12-07 20:25 Asked Claude Code to report the status words for rows 39 and 41 because the notes (39 BUILT on time box, 41 BUILT with owner check pending) conflict with the handover (39 PARTIAL, 41 DIFFERENT). The stop rule depends on this, so the evidence is needed before any stop.
+- 2026-12-07 20:25 Kept the no-simulator rule (row 23 only) and the one-screen-per-round rule for soak rounds.
+- 2026-12-07 20:25 Did not start row 39 item 2 again: it needs a weigh-in source from Isa, and the notes park it.
+- 2026-12-07 20:25 Rows 34 to 42 are on the soak list, so round 10 will cover the last changed screen and then the loop stops per the brief.

@@ -8,12 +8,14 @@ import { router } from 'expo-router';
 
 import MuscleFocusScreen from '@/app/gym/muscles';
 import { useGymPatterns } from '@/lib/data/gymSchedule';
+import { useLargeText } from '@/lib/design/dynamicType';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
 import fr from '@/lib/i18n/locales/fr.json';
 import { act, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/data/gymSchedule', () => ({ useGymPatterns: jest.fn() }));
+jest.mock('@/lib/design/dynamicType', () => ({ useLargeText: jest.fn(() => false) }));
 // Skeleton animates through reanimated's useReducedMotion, which this render
 // environment does not provide; the loading Back test only needs the header.
 jest.mock('@/components/display/LoadingSkeleton', () => ({ Skeleton: () => null, SkeletonCard: () => null, SkeletonList: () => null }));
@@ -102,5 +104,49 @@ describe('Back', () => {
 
     expect(router.back).toHaveBeenCalledTimes(1);
     expect(router.replace).not.toHaveBeenCalled();
+  });
+});
+
+// Soak round 9. A screen reader used to stop on each name, then on a bare "1.2k"
+// or a dash for an untrained group. Each row is now one element with the whole volume.
+test('each muscle row reads as one element: the name with its whole volume', () => {
+  mockPatterns({ patterns: { muscle_volume_map: { chest: 1200 } }, isError: false });
+  const tree = renderMuscles();
+
+  for (const label of ['Chest, 1,200', 'Calves, 0']) {
+    const rows = findAll(tree, (p) => p.accessibilityLabel === label);
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((row) => row.props.accessible === true)).toBe(true);
+  }
+});
+
+// Soak round 9. The fixed 84 pt name column cut "Quadriceps" off at large text.
+describe('muscle names at large text', () => {
+  afterEach(() => (useLargeText as jest.Mock).mockReturnValue(false));
+
+  const nameStyles = (tree: Tree) =>
+    findAll(tree, (p) => p.children === 'Quadriceps').map((n) => [n.props.numberOfLines, JSON.stringify(n.props.style ?? null)]);
+
+  test('at the default size the name keeps its one-line column', () => {
+    mockPatterns({ patterns: { muscle_volume_map: { quadriceps: 1200 } }, isError: false });
+    const names = nameStyles(renderMuscles());
+
+    expect(names.length).toBeGreaterThan(0);
+    for (const [lines, style] of names) {
+      expect(lines).toBe(1);
+      expect(style).toContain('"width":84');
+    }
+  });
+
+  test('at large text the name is not held to a fixed width or one line', () => {
+    (useLargeText as jest.Mock).mockReturnValue(true);
+    mockPatterns({ patterns: { muscle_volume_map: { quadriceps: 1200 } }, isError: false });
+    const names = nameStyles(renderMuscles());
+
+    expect(names.length).toBeGreaterThan(0);
+    for (const [lines, style] of names) {
+      expect(lines).toBeUndefined();
+      expect(style).not.toContain('"width":84');
+    }
   });
 });

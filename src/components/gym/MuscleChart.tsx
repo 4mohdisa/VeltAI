@@ -16,7 +16,9 @@ import { Card, CardHeaderRow, LoadFailedNotice, Skeleton } from '@/components/di
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { useGymPatterns } from '@/lib/data/gymSchedule';
+import { useLargeText } from '@/lib/design/dynamicType';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
+import { formatNumber } from '@/lib/formatting';
 import { isGymPatternsShape } from './GymPatternsCard';
 
 /** Every group the map can carry, so an untrained muscle still shows as a gap.
@@ -59,7 +61,9 @@ export function formatVolume(volume: number): string {
 
 /** One muscle row: name, a track filled to its share of the busiest group, and
  *  (on the full screen) the volume itself. Shared by the card and /gym/muscles
- *  so both read as one chart. */
+ *  so both read as one chart. A screen reader gets the row as one element, the
+ *  name with the whole volume, so it never lands on a bare number or a dash.
+ *  At large text the fixed columns are dropped, so a long name is not cut off. */
 export function MuscleVolumeRow({
   muscle,
   volume,
@@ -71,16 +75,22 @@ export function MuscleVolumeRow({
   max: number;
   showValue?: boolean;
 }): JSX.Element {
+  const large = useLargeText();
   const pct = max > 0 ? Math.round((volume / max) * 100) : 0;
+  const name = muscleLabel(muscle);
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: space['2xl'] }}>
+    <View
+      accessible
+      accessibilityLabel={showValue ? `${name}, ${formatNumber(volume)}` : name}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: space['2xl'] }}
+    >
       <Text
         variant="footnote"
         color={volume > 0 ? color.label : color.tertiaryLabel}
-        numberOfLines={1}
-        style={{ width: NAME_WIDTH }}
+        numberOfLines={large ? undefined : 1}
+        style={large ? undefined : { width: NAME_WIDTH }}
       >
-        {muscleLabel(muscle)}
+        {name}
       </Text>
       {volume > 0 ? (
         <View style={{ flex: 1, height: BAR_HEIGHT, borderRadius: radius.pill, backgroundColor: color.light2 }}>
@@ -102,8 +112,8 @@ export function MuscleVolumeRow({
         <Text
           variant="footnote"
           color={volume > 0 ? color.label : color.tertiaryLabel}
-          numberOfLines={1}
-          style={{ width: VALUE_WIDTH, textAlign: 'right' }}
+          numberOfLines={large ? undefined : 1}
+          style={large ? undefined : { width: VALUE_WIDTH, textAlign: 'right' }}
         >
           {formatVolume(volume)}
         </Text>
