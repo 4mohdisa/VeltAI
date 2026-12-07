@@ -19485,3 +19485,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:40 Usage limit hit again, so re-issued the same smallest step (types.ts, tsc only), because usage limit is not a stop reason.
 - 2026-12-08 01:40 Jev risk 1.6 and last task clean 3%, so kept the task as small as possible and skipped Jest.
 - 2026-12-08 01:40 Checkpoint Jest runs deferred until the 5 hour limit resets, to avoid another large prompt hitting the limit.
+- 2026-12-08 01:41 Chose Row 11 step 1 again because round 89 hit the 5 hour limit before it ran; it is the smallest open step.
+- 2026-12-08 01:41 Kept to one file and tsc only, since Jev risk is 1.4 and the last full checkpoint is stale.
+- 2026-12-08 01:41 Did not stop: the limit is not a stop reason and rows 11, 31 and 41 are still open.
+- 2026-12-08 01:41 Did not ask Isa: the Jev ask signal is advisory and the brief forbids asking.
+- 2026-12-08 01:41 Jev stop signal (19%) noted; no stop because PARTIAL rows remain.

@@ -1,8 +1,7 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
-Branch loop/phase4 only. Never switch, commit, push or merge.
-Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule in every prompt.
+Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason: re-issue the same step, smaller if needed. Include the branch rule in every prompt.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37, 38 moved to 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body, assets/body3d or body figure code.
@@ -17,7 +16,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 89: Row 11 step 1 re-issued, src/lib/health/types.ts only, then tsc only. No Jest.
+Round 90: Row 11 step 1 re-issued (round 89 hit the 5 hour limit). src/lib/health/types.ts only, then tsc only. No Jest.
 
 ## Next
 1. Record checkpoint results (tsc, Jest shard 1/3) at the next round that can run them. Then shards 2/3 and 3/3.
@@ -58,4 +57,5 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 80: prompt rejected for missing branch rule. Rewritten with the rule.
 Rounds 81 to 88: checkpoint requests and Row 11 step 1 hit the usage limit or gave no result.
-Round 89: Row 11 step 1 re-issued as one file (types.ts), tsc only, with branch rule. Jev risk 1.6, so smallest task chosen.
+Round 89: Row 11 step 1 hit the 5 hour limit again (no result).
+Round 90: Row 11 step 1 re-issued as one file (types.ts), tsc only, with branch rule. Jev risk 1.4, so smallest task chosen.
