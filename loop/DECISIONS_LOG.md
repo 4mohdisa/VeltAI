@@ -19282,3 +19282,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:17 Kept the branch and no-edit rules at the top of the prompt, as the notes require.
 - 2026-12-08 01:17 Round 26: usage limit still the last report, so re-issued the same read only shard 3 of 3 check alone, as the notes say. Jev said run 60%, which agrees.
 - 2026-12-08 01:17 No file changes this round. Limits are not a stop reason.
+- 2026-12-08 01:18 Round 27: Jev said run 43%, stop 39%, ask 18%, risk 1.7 high. Chose run, not stop: rows 11 and 41 are PARTIAL and the row 31 exit rule is not met, so stop is not allowed.
+- 2026-12-08 01:18 Chose the read only account.tsx soak round, the smallest step under the usage limit. Jev's risk score is noted: this task cannot change files or touch hosted services.
+- 2026-12-08 01:18 Usage limit is not a reason to stop. Re-issue small steps after the 4:40am reset.

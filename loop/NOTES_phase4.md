@@ -14,14 +14,14 @@ Usage limit is not a stop reason: re-issue the same step, split smaller if neede
 
 ## Status
 BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
-Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not confirmed.
+Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) being checked read only in round 27.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint in parts. Shard 3/3 alone, read only (rounds 25 and 26). tsc and shard 2/3 not yet recorded.
+ChECKPOINT IN PARTS. Shard 3/3 not yet recorded. tsc and shard 2/3 not yet recorded.
 
 ## Next
-1. Record shard 3/3. Record tsc and shard 2/3 if reported. If all green: soak round 13 on account.tsx, then soak round 15 on preferences.tsx notice and Try again tests.
+1. Record account.tsx soak round 13 (round 27). Record shard 3/3, tsc and shard 2/3 when reported. If green: soak round 15 on preferences.tsx notice and Try again tests.
 2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
@@ -59,5 +59,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 
 ## Loop log
 Rounds 14 to 24: usage limits and a rejected prompt. Each re-issued the same read only checkpoint part. No file changes.
-Round 25: Jev said run 49%. Ran shard 3/3 alone, read only. Stop not chosen: only a usage limit, no danger.
-Round 26: usage limit still the last report. Re-issued shard 3/3 alone, read only. Jev said run 60%. No file changes.
+Round 25: Jev said run 49%. Ran shard 3/3 alone, read only. No file changes.
+Round 26: usage limit again. Re-issued shard 3/3 alone, read only. No file changes.
+Round 27: 5 hour limit still the last report (resets 4:40am Adelaide). Jev said run 43%, stop 39%. Chose a smaller read only account.tsx soak round. No file changes.
