@@ -1,6 +1,9 @@
 # Lume Loop Notes: Phase 4 (final, round 1655)
 Goal reached: all 41 rows BUILT, soak exit met. Loop stopped.
 
+## FIRST NOW: rows 34 to 41 (Isa, 7 Dec 2026)
+New approved UI rows. Order: 42, 34, 35, 36, 40, 41, 37, 38, 39. Row 42 = 0 g protein fix, Isa chose require measurements first. See brief override 13. Onboarding graphics URLs are in assets/onboarding/MANIFEST.json.
+
 ## Status
 41 rows: 41 BUILT, 0 PARTIAL, 0 EXACT, 0 DIFFERENT. Owner check pending: 20, 23, 26, 27, 32, 33.
 

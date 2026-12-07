@@ -340,6 +340,15 @@ def limit_wait_seconds(text):
 # Claude Code must use your Claude subscription login. If ANTHROPIC_API_KEY is passed to it, it bills the API instead.
 CLAUDE_ENV = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
 
+# Body figure rows (37 to 39) can use a stronger model on the Claude subscription (Isa, 7 Dec 2026).
+# BODY_MODELS is a comma list tried in order; a model the plan does not have is dropped and the next is tried.
+BODY_MODELS = [m.strip() for m in os.environ.get("BODY_MODELS", "").split(",") if m.strip()]
+BODY_ROW_PATTERN = re.compile(r"\b[Rr]ows?\s*(37|38|39)\b|BodyFigure")
+BAD_MODEL_PATTERN = re.compile(r"model.{0,120}(not found|not available|invalid|does not exist|may not exist|not supported|unknown|no access|not have access)|(invalid|unknown) model|issue with the selected model", re.I)
+
+def body_model_for(prompt):
+    return BODY_MODELS[0] if BODY_MODELS and BODY_ROW_PATTERN.search(prompt or "") else None
+
 class Session:
     # One continuous Claude Code conversation, resumed by session id
     def __init__(self):
@@ -351,8 +360,19 @@ class Session:
         for attempt in range(LIMIT_RETRIES):
             cmd = ["claude", "-p", prompt, "--dangerously-skip-permissions"]
             cmd += ["--resume", self.id] if self.started else ["--session-id", self.id]
-            result = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=CLAUDE_TIMEOUT, env=CLAUDE_ENV)
-            text = (result.stdout + ("\n" + result.stderr if result.returncode else "")).strip()
+            model = body_model_for(prompt)
+            while True:
+                full = cmd + (["--model", model] if model else [])
+                result = subprocess.run(full, cwd=REPO, capture_output=True, text=True, timeout=CLAUDE_TIMEOUT, env=CLAUDE_ENV)
+                text = (result.stdout + ("\n" + result.stderr if result.returncode else "")).strip()
+                if model and result.returncode != 0 and BAD_MODEL_PATTERN.search(text):
+                    log(f"Model {model} is not available on this plan, trying the next one")
+                    BODY_MODELS.remove(model)
+                    model = body_model_for(prompt)
+                    continue
+                if model:
+                    log(f"Body row ran on model {model}")
+                break
             if LIMIT_PATTERN.search(text) and (result.returncode != 0 or len(text) < 400):
                 seconds = limit_wait_seconds(text)
                 log(f"Usage limit hit, sleeping {seconds // 60} minutes")

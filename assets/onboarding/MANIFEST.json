@@ -1,0 +1,106 @@
+{
+  "source": "Higgsfield, gpt_image_2_6, soft 3D clay, transparent PNG 1024px, generated 7 Dec 2026 for Isa",
+  "note": "Download each url to assets/onboarding/<name>.png, then trim and export @2x and @3x (row 36). Isa owns these generations.",
+  "files": [
+    {
+      "name": "goal_build_muscle",
+      "use": "onboarding goal: Build muscle",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_075836_53531d56-998d-4ed9-8b8c-dc138bef68c5.png"
+    },
+    {
+      "name": "goal_lose_weight",
+      "use": "onboarding goal: Lose weight",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_075951_94cec57c-fd72-4792-8b47-4c8c70949bb2.png"
+    },
+    {
+      "name": "goal_eat_healthier",
+      "use": "onboarding goal: Eat healthier",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080027_9cb35c9f-ccb0-4008-a852-18aaca11d78d.png"
+    },
+    {
+      "name": "goal_track_nutrition",
+      "use": "onboarding goal: Track my nutrition",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_075951_2dc942a8-bc96-4f67-8c38-1ce7c647cce1.png"
+    },
+    {
+      "name": "activity_sitting",
+      "use": "onboarding activity: Mostly sitting",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080027_26bcb151-0931-47a3-945c-d3ebd390e6c1.png"
+    },
+    {
+      "name": "activity_light",
+      "use": "onboarding activity: Light activity",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080027_ead8a29d-7648-4042-8dfa-2019ca100414.png"
+    },
+    {
+      "name": "activity_moderate",
+      "use": "onboarding activity: Moderately active",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080114_e8a2e994-9319-4497-9fc1-b8e8c3083307.png"
+    },
+    {
+      "name": "activity_very_active",
+      "use": "onboarding activity: Very active",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_075951_7b3c921d-5b39-491d-a06a-09cea6cf48d1.png"
+    },
+    {
+      "name": "training_0",
+      "use": "onboarding training days: 0 days",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_075950_00fb8a65-b489-432d-b756-3ea2adf5e40e.png"
+    },
+    {
+      "name": "training_1_2",
+      "use": "onboarding training days: 1 to 2 days",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080114_508936f2-2e64-49cd-99b9-f8a1216d1d8e.png"
+    },
+    {
+      "name": "training_3_4",
+      "use": "onboarding training days: 3 to 4 days",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080114_f961b9b0-dcd9-4f90-8923-1f4948a0c40f.png"
+    },
+    {
+      "name": "training_5_plus",
+      "use": "onboarding training days: 5 or more days",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080113_1888d1f9-2793-4895-8266-b23ee7c57f47.png"
+    },
+    {
+      "name": "cuisine_south_asian",
+      "use": "cuisine: South Asian",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080207_53eed495-d098-4345-b096-c7c0aa408710.png"
+    },
+    {
+      "name": "cuisine_east_asian",
+      "use": "cuisine: East Asian",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080204_15ec608f-8b9b-4c49-9020-239b64a7071d.png"
+    },
+    {
+      "name": "cuisine_southeast_asian",
+      "use": "cuisine: Southeast Asian",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080207_47e27f4b-4a89-4777-b47d-c2266e3f8b3d.png"
+    },
+    {
+      "name": "cuisine_middle_eastern",
+      "use": "cuisine: Middle Eastern",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080205_b194f38c-b3fc-46e7-8fa4-416bad529ee5.png"
+    },
+    {
+      "name": "cuisine_mediterranean",
+      "use": "cuisine: Mediterranean",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080240_d5ac7241-d2a6-4290-8227-0caae95e2c8c.png"
+    },
+    {
+      "name": "cuisine_western",
+      "use": "cuisine: Western / Australian",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080239_f7838859-5a8a-45cf-835b-1a10e9a84c7c.png"
+    },
+    {
+      "name": "cuisine_african",
+      "use": "cuisine: African",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080240_af5cc251-bb02-4b0f-9b8d-547eeff53e8f.png"
+    },
+    {
+      "name": "cuisine_latin_american",
+      "use": "cuisine: Latin American",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KagiiEMDp7K9ValBiSd1JTGJWR/hf_20261207_080240_00881652-255e-4048-8ed4-17548b91b8f8.png"
+    }
+  ]
+}
