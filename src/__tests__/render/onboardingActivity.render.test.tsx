@@ -11,6 +11,11 @@ import { router } from 'expo-router';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
+// Every asset is the number 1 under jest-expo; naming each activity image tells them apart.
+jest.mock('../../../assets/onboarding/activity_sitting.png', () => 'activity_sitting');
+jest.mock('../../../assets/onboarding/activity_light.png', () => 'activity_light');
+jest.mock('../../../assets/onboarding/activity_moderate.png', () => 'activity_moderate');
+jest.mock('../../../assets/onboarding/activity_very_active.png', () => 'activity_very_active');
 
 beforeEach(() => {
   useOnboardingStore.getState().reset();
@@ -63,4 +68,19 @@ test('picking an activity level navigates to the next onboarding route', () => {
   } finally {
     jest.useRealTimers();
   }
+});
+
+test('each activity card shows its own clay image (row 36)', () => {
+  const tree = renderScreen(<ActivityScreen />);
+  const { activitySedentary, activityLight, activityModerate, activityVeryActive } = en.onboarding;
+  const shown = (label: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0]
+      .findAll((n) => typeof n.props.source === 'string')
+      .map((n) => n.props.source as string);
+  expect([activitySedentary, activityLight, activityModerate, activityVeryActive].map((label) => [label, [...new Set(shown(label))]])).toEqual([
+    [activitySedentary, ['activity_sitting']],
+    [activityLight, ['activity_light']],
+    [activityModerate, ['activity_moderate']],
+    [activityVeryActive, ['activity_very_active']],
+  ]);
 });

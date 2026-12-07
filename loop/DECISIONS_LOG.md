@@ -18795,3 +18795,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:29 Continue row 36 with step 3 on goal.tsx alone, because the validator allows one screen per prompt and the row has a time box of about 12 rounds (round 12 now).
 - 2026-12-07 19:29 Keep the 5 numbered step limit and the mandatory branch line in the prompt, as the notes require.
 - 2026-12-07 19:29 Leave the cuisine emoji question for Isa, since it is shared with Settings and is not part of this step.
+- 2026-12-07 19:31 Chose activity.tsx (row 36 step 4) because the handover named it as the next screen and goal.tsx is done; one screen per round keeps the validator happy.
+- 2026-12-07 19:31 Kept the Jest mapping approach from round 12 (one test per screen that mocks each asset to its own name) so a swapped mapping fails.
+- 2026-12-07 19:31 Did not treat the row 31 soak handover as a stop: the CURRENT STATE override says Phase 4 is unfinished and rows 36 to 39 are still DIFFERENT.

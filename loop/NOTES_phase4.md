@@ -1,5 +1,5 @@
 # Lume Loop Notes: Phase 4 (reopened 7 Dec 2026 by Isa)
-NOT FINISHED. Rows 36, 40, 41, 37, 38, 39 are DIFFERENT. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL.
+NOT FINISHED. Rows 36, 40, 41, 37, 38, 39 are DIFFERENT. Never stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL. The row 31 soak handover from an earlier session does not override this.
 
 ## FIRST NOW: rows 36 to 41 (Isa, 7 Dec 2026)
 Order: 36, 40, 41, 37, 38, 39. Rows 37 to 39 run on a stronger model when the prompt names the row number. After row 39 is BUILT, run 10 soak rounds on the changed screens, then stop.
@@ -14,14 +14,14 @@ Row 35 built: legal links open lume.fit in the in-app browser. Deploy web/ to lu
 Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 36 state
-Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total. OptionCard has an optional image prop (layout: image above label when set; 52 pt; Isa to check in row 23) with a render test.
+Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total. OptionCard has an optional image prop (layout: image above label when set; 52 pt; Isa to check in row 23) with a render test. goal.tsx done (round 12) with mapping test. Jest moduleNameMapper maps base name to @2x in tests only.
 Parked: trimming transparent edges (no tool).
-Round 12: step 3, goal.tsx images.
-Next: activity.tsx, then training-days.tsx (one screen per round).
+Round 13: step 4, activity.tsx.
+Next: training-days.tsx (one screen per round).
 Cuisine uses emoji shared with Settings > Preferences; Isa to decide if clay images go there too.
 
 ## Round log
-Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images). Round 11: row 36 step 2 (OptionCard image prop and test). Round 12: row 36 step 3 (goal.tsx).
+Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images). Round 11: row 36 step 2 (OptionCard image prop and test). Round 12: row 36 step 3 (goal.tsx). Round 13: row 36 step 4 (activity.tsx) prompted.
 
 ## Problems from earlier rows (not fixed, see NEXT)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.

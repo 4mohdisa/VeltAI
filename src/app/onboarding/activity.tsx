@@ -1,6 +1,6 @@
 // Activity — single-select, auto-advances (mirrors the goal screen).
 import { useEffect, useRef } from 'react';
-import { View } from 'react-native';
+import { View, type ImageSourcePropType } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
@@ -12,12 +12,13 @@ import { space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { ActivityLevel } from '@/lib/types';
 
-const LEVELS = [
-  { labelKey: 'onboarding.activitySedentary', value: 'sedentary' },
-  { labelKey: 'onboarding.activityLight', value: 'light' },
-  { labelKey: 'onboarding.activityModerate', value: 'moderate' },
-  { labelKey: 'onboarding.activityVeryActive', value: 'very_active' },
-] as const satisfies readonly { labelKey: string; value: ActivityLevel }[];
+// The clay graphics (PHASE4_ROWS.md row 36); Metro picks the @2x or @3x copy.
+const LEVELS: readonly { labelKey: string; value: ActivityLevel; image: ImageSourcePropType }[] = [
+  { labelKey: 'onboarding.activitySedentary', value: 'sedentary', image: require('../../../assets/onboarding/activity_sitting.png') },
+  { labelKey: 'onboarding.activityLight', value: 'light', image: require('../../../assets/onboarding/activity_light.png') },
+  { labelKey: 'onboarding.activityModerate', value: 'moderate', image: require('../../../assets/onboarding/activity_moderate.png') },
+  { labelKey: 'onboarding.activityVeryActive', value: 'very_active', image: require('../../../assets/onboarding/activity_very_active.png') },
+];
 
 export default function ActivityScreen() {
   const { t } = useTranslation();
@@ -47,6 +48,7 @@ export default function ActivityScreen() {
         {LEVELS.map((l, i) => (
           <OptionCard
             key={l.value}
+            image={l.image}
             label={t(l.labelKey)}
             selected={activity === l.value}
             onPress={() => pick(l.value)}
