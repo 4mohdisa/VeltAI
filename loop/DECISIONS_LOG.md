@@ -19360,3 +19360,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:26 Usage limit is not a stop reason (Isa rule). Re-issued the same read only tsc step, the smallest one, instead of stopping or asking.
 - 2026-12-08 01:26 Jev suggests ask 13% and stop 11%. Advisory only. Neither applies: rows 11, 41 (partial) and the row 31 soak exit rule are still open, and no owner decision blocks the next step.
 - 2026-12-08 01:26 Did not start row 11 or the soak while the limit is active, to avoid a half finished change.
+- 2026-12-08 01:27 Re-issued read only tsc alone (smallest step) because the last report was a 5 hour usage limit, which is not a stop reason.
+- 2026-12-08 01:27 Jev signals say stop 13%, ask 15%. Not followed: row 41 is PARTIAL and the exit rule is not met, so stopping is not allowed. Asking is not allowed either.
+- 2026-12-08 01:27 Kept the checkpoint in small read only parts (tsc, then shard 3/3, then shard 2/3) to fit the usage window.
