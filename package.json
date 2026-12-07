@@ -113,6 +113,9 @@
       {
         "displayName": "render",
         "preset": "jest-expo",
+        "moduleNameMapper": {
+          "assets/onboarding/([^/@]+)\\.png$": "<rootDir>/assets/onboarding/$1@2x.png"
+        },
         "transform": {
           "^(?!.*/(?:node_modules|__tests__|__mocks__)/).*\\.[jt]sx?$": "<rootDir>/scripts/jest-transform.js"
         },

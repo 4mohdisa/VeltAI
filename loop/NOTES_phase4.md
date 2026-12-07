@@ -14,14 +14,14 @@ Row 35 built: legal links open lume.fit in the in-app browser. Deploy web/ to lu
 Owner check pending: 20, 23, 26, 27, 32, 33.
 
 ## Row 36 state
-Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total, no failed downloads.
+Done: 20 clay PNGs in assets/onboarding/ (@2x 112 px, @3x 168 px), 832 KB total. OptionCard has an optional image prop (layout: image above label when set; 52 pt; Isa to check in row 23) with a render test.
 Parked: trimming transparent edges (no tool).
-Round 11: OptionCard gets an optional image prop plus a render test.
-Next: pass images from goal.tsx, activity.tsx, training-days.tsx (one screen per round).
+Round 12: step 3, goal.tsx images.
+Next: activity.tsx, then training-days.tsx (one screen per round).
 Cuisine uses emoji shared with Settings > Preferences; Isa to decide if clay images go there too.
 
 ## Round log
-Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images), type check and tests run. Round 11: row 36 step 2 (OptionCard image prop and test).
+Round 1: row 42 built. Round 2 to 7: row 34 and 35 built (validator rejections fixed). Round 8 to 9: row 36 rewritten to one component per round. Round 10: row 36 step 1 (images). Round 11: row 36 step 2 (OptionCard image prop and test). Round 12: row 36 step 3 (goal.tsx).
 
 ## Problems from earlier rows (not fixed, see NEXT)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.

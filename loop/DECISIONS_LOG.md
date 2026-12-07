@@ -18792,3 +18792,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:27 Images go into OptionCard as an optional prop so screens without images stay unchanged.
 - 2026-12-07 19:27 Mutation check kept on the new test, per the 'every test must fail under one mutation' rule.
 - 2026-12-07 19:27 Jev signal (run 68%, ask 30%, stop 2%) agrees with running; no override.
+- 2026-12-07 19:29 Continue row 36 with step 3 on goal.tsx alone, because the validator allows one screen per prompt and the row has a time box of about 12 rounds (round 12 now).
+- 2026-12-07 19:29 Keep the 5 numbered step limit and the mandatory branch line in the prompt, as the notes require.
+- 2026-12-07 19:29 Leave the cuisine emoji question for Isa, since it is shared with Settings and is not part of this step.

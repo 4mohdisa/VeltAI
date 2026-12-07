@@ -11,6 +11,11 @@ import { router } from 'expo-router';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
+// Every asset is the number 1 under jest-expo; naming each goal image tells them apart.
+jest.mock('../../../assets/onboarding/goal_lose_weight.png', () => 'goal_lose_weight');
+jest.mock('../../../assets/onboarding/goal_build_muscle.png', () => 'goal_build_muscle');
+jest.mock('../../../assets/onboarding/goal_eat_healthier.png', () => 'goal_eat_healthier');
+jest.mock('../../../assets/onboarding/goal_track_nutrition.png', () => 'goal_track_nutrition');
 
 beforeEach(() => {
   useOnboardingStore.getState().reset();
@@ -39,6 +44,21 @@ test.each([
     expect(findAll(tree, (p) => p.accessibilityLabel === label)[0]).toBeDefined();
   }
   if (lng !== 'en') expect(allText(tree)).not.toContain(en.onboarding.goalTitle);
+});
+
+test('each goal card shows its own clay image (row 36)', () => {
+  const tree = renderScreen(<GoalScreen />);
+  const { goalLose, goalMuscle, goalEatHealthier, goalTrack } = en.onboarding;
+  const shown = (label: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0]
+      .findAll((n) => typeof n.props.source === 'string')
+      .map((n) => n.props.source as string);
+  expect([goalLose, goalMuscle, goalEatHealthier, goalTrack].map((label) => [label, [...new Set(shown(label))]])).toEqual([
+    [goalLose, ['goal_lose_weight']],
+    [goalMuscle, ['goal_build_muscle']],
+    [goalEatHealthier, ['goal_eat_healthier']],
+    [goalTrack, ['goal_track_nutrition']],
+  ]);
 });
 
 test('the headline renders', () => {
