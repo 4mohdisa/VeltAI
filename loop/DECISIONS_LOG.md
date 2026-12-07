@@ -19550,3 +19550,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:48 Round 107: re-issued Row 11 step 1 as a smaller prompt (one new file, tsc only, no Jest) because the 5 hour usage limit is not a stop reason and the last attempts gave no result.
 - 2026-12-08 01:48 Jev said run 59%, stop 19%, last task clean 2%. Kept run: Isa's rule is that usage limit is never a stop reason, and this step is one new types file with no risk to existing code.
 - 2026-12-08 01:48 Jev advisory only; no ask action used, per Isa's no questions rule.
+- 2026-12-08 01:48 Chose the docs only WHOOP park over the Row 11 types file: Row 11 step 1 has hit the usage limit for ten rounds, and the Jev signal shows a low chance of a clean finish and high risk, so the smallest step is the safest.
+- 2026-12-08 01:48 Kept Row 41 PARTIAL, not BUILT: Apple Health is still open and waits on row 11, not on Isa, so the strict BUILT rule applies.
+- 2026-12-08 01:48 Did not follow Jev's stop (30%): the 5 hour usage limit is not a stop reason in this brief, and a docs only step carries no risk to the repo.
+- 2026-12-08 01:48 Usage limit reset time (4:40am Adelaide) recorded; no stop needed.
