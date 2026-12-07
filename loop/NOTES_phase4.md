@@ -10,10 +10,10 @@ Row 11 in progress. Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 141: read only checkpoint. Run tsc and full Jest, change no files, report failures. Round 140 produced only a usage limit message, so it is re-issued.
+Round 142: read only checkpoint (tsc and full Jest, no file changes). Round 140 gave only a usage limit message; round 141 result also missing. Re-issued.
 
 ## Next
-1. Read the round 141 result. If green, next round is Row 11 step 1 (src/lib/health/types.ts, tsc only).
+1. Read the round 142 result. If green, next round is Row 11 step 1 (src/lib/health/types.ts, tsc only).
 2. Row 11 step 2: src/lib/health/mockHealthProvider.ts and Jest test; Settings switch appleHealthEnabled (default off), wire mock.
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -50,8 +50,8 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shards 2/3 an
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), and over-sized prompts (rounds 128, 132). Round 139 re-issued Row 11 step 1 as one step.
-Round 140: usage limit message only, no checkpoint result. Round 141: checkpoint re-issued as a read-only run, then Row 11 step 1.
+Round 140: usage limit message only. Round 141: checkpoint re-issued, no result returned. Round 142: checkpoint re-issued again as read only.
 
-LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No result from round 140.
+LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No result from rounds 140 or 141.
 
-JEV SIGNALS (advisory only): Next action: run 57%, stop 31%, ask 12% (confidence 0.35). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.4 on a 0 to 2 scale (confidence 0.04).
+JEV SIGNALS (advisory only): Next action: run 79%, stop 11%, ask 10% (confidence 0.68). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.3 on a 0 to 2 scale (confidence 0.28). Jev suggests running, which matches this choice.

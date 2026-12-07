@@ -19655,3 +19655,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:00 Re-issued the read-only checkpoint because the round 140 result is only a usage limit message, so the checkpoint has not run yet. The last full checkpoint predates soak rounds 8 to 14.
 - 2026-12-08 02:00 Kept the checkpoint ahead of Row 11 step 1 (Jev ranked Row 11 step 1 first at 57% run). The checkpoint is read only and confirms the gates before new feature work.
 - 2026-12-08 02:00 Kept Row 41 PARTIAL and Row 11 in progress. No stop: rows are still PARTIAL or DIFFERENT, and the usage limit is not a stop reason.
+- 2026-12-08 02:01 Round 140 returned only a usage limit message, so the read only checkpoint is re-issued as round 142 rather than assuming it passed.
+- 2026-12-08 02:01 Usage limit is not a stop reason (brief rule), so the loop continues.
+- 2026-12-08 02:01 Kept the checkpoint read only so a failure is reported without a risky edit.
