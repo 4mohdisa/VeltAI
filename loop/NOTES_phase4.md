@@ -4,6 +4,7 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT o
 Branch: loop/phase4 only. Never switch, push, merge or commit. Never edit this file.
 Every prompt must say: work only on loop/phase4, never switch branches.
 Wording: say built and tested, never verified. Usage limit is not a stop reason; re-issue the same step.
+Files are named fully in every prompt after a handover: loop/NOTES_phase4.md, PHASE4_ROWS.md, OWNER_CHECKS_phase4.md.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -19,10 +20,10 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint re-issued a sixteenth time as read only (fifteenth hit the 5-hour limit). Full tsc and full Jest, no file changes. If green, next is soak round 13 on account.tsx.
+Checkpoint re-issued a seventeenth time as read only (sixteenth hit the 5-hour limit). Full tsc and full Jest, no file changes. If green, next is soak round 13 on src/app/profile/account.tsx.
 
 ## Next
-1. Record checkpoint result. If green: soak round 13 on account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.
+1. Record checkpoint result. If green: soak round 13 on src/app/profile/account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.
 2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled) with tests; park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' once row 11 is done or Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
@@ -57,4 +58,4 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Prettier not a gate. Not fixed: Health read only tested against mock; wide Strava logo untested on device; purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint re-issued a sixteenth time (read only); result in the round report.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint re-issued a seventeenth time (read only); result in the round report.

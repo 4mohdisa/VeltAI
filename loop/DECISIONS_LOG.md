@@ -19180,3 +19180,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:06 Latest Claude Code reply was a 5-hour usage limit, not a result. Notes rule says it is not a stop reason, so the same read only checkpoint is re-issued.
 - 2026-12-08 01:06 Kept the checkpoint read only so no file changes land while usage is recovering.
 - 2026-12-08 01:06 Jev risk 1.7 and clean finish 2% noted. Advisory only. A read only round has no write risk, so the checkpoint stays the pick.
+- 2026-12-08 01:06 Usage limit is not a stop reason (Isa rule), so the read only checkpoint is re-issued a seventeenth time.
+- 2026-12-08 01:06 Chose the checkpoint over Row 11 because the last full gate predates soak rounds 8 to 13 and must be recorded first.
+- 2026-12-08 01:06 Trimmed the notes below 600 words; finished items removed, repeats merged. Decisions and owner checks kept.
