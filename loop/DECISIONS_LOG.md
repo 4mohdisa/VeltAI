@@ -19280,3 +19280,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:17 Chose run over ask and stop: the notes say usage limit is not a stop reason and asking is not allowed. Jev's ask 30% and stop 21% were noted and set aside.
 - 2026-12-08 01:17 Re-issued shard 3/3 alone, read only, because the last reports were usage limits and a smaller step is more likely to finish.
 - 2026-12-08 01:17 Kept the branch and no-edit rules at the top of the prompt, as the notes require.
+- 2026-12-08 01:17 Round 26: usage limit still the last report, so re-issued the same read only shard 3 of 3 check alone, as the notes say. Jev said run 60%, which agrees.
+- 2026-12-08 01:17 No file changes this round. Limits are not a stop reason.
