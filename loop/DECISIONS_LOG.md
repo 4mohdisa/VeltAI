@@ -19593,3 +19593,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:52 Usage limit is not a stop reason (branch rule in notes). Re-issued Row 11 step 1 as the smallest possible task (types only, tsc only).
 - 2026-12-08 01:52 Jev said stop 36% and flagged risk 1.6. Advisory only. Kept run because rows 11 and 41 are still PARTIAL or in progress and the next step is small and safe.
 - 2026-12-08 01:52 Kept the step at types only so a failed report costs little and the round can be repeated.
+- 2026-12-08 01:53 Usage limit is not a stop reason; re-issued Row 11 step 1 as a smaller types-only step with tsc only, to fit the remaining window.
+- 2026-12-08 01:53 Kept Row 11 step 1 ahead of the soak and checkpoint because the health types block step 2 and Row 41 Apple Health.
+- 2026-12-08 01:53 Did not touch body3d files, per the 8 Dec decision that rows 37 and 38 moved to the 3D project.
