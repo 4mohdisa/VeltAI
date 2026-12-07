@@ -19494,3 +19494,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:41 Chose the smallest task (types.ts, tsc only) because Jev rates continuing risk at 1.6 and the last task completed cleanly only 2% of the time. The smaller step lowers the chance of another limit hit mid task.
 - 2026-12-08 01:41 Did not use ask: Isa's standing rule is never to ask, so Row 39 item 2 and device checks stay parked.
 - 2026-12-08 01:41 Did not run Jest this round: the previous checkpoint requests hit the limit, so only tsc runs until the limit resets (4:40am Adelaide).
+- 2026-12-08 01:42 Re-issued Row 11 step 1 as the smallest task (one file, tsc only) because Jev risk is high and the last task was clean only 2% likely.
+- 2026-12-08 01:42 Usage limit is not a stop reason; the loop keeps running and retries with a smaller step.
+- 2026-12-08 01:42 Checkpoint runs are deferred until a round can finish within the 5 hour window.
+- 2026-12-08 01:42 Branch rule included in the prompt, since round 80 was rejected without it.
