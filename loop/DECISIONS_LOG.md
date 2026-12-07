@@ -19478,3 +19478,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:40 Round 87: Claude Code reported the 5 hour usage limit again. The usage limit is not a stop reason, so I re-issued the smallest step (types.ts, tsc only).
 - 2026-12-08 01:40 Jev rated clean completion of the last task at 2% and risk at 1.8/2. I chose the smallest task (one file, one type check) because the confidence is low and the usage limit makes big prompts fail.
 - 2026-12-08 01:40 Checkpoint Jest runs stay deferred until a round that can run them without the usage limit. Shards 1/3 to 3/3 are still owed.
+- 2026-12-08 01:40 Re-issued the same tiny Row 11 step 1 because the last report was a 5 hour usage limit, which is not a stop reason.
+- 2026-12-08 01:40 Included the loop/phase4 branch rule in the prompt, as required after the round 80 rejection.
+- 2026-12-08 01:40 Chose the smallest task (one file, tsc only) because Jev rates the risk of continuing as high and the last task as unlikely to finish cleanly. Jev is advisory; the choice follows the repeated usage limits.
+- 2026-12-08 01:40 Deferred the checkpoint Jest shards until a round can run them without hitting the limit.
