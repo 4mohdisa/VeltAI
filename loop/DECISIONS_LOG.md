@@ -19717,3 +19717,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:07 Kept the 5 numbered steps limit from the notes so the prompt is not rejected.
 - 2026-12-08 02:07 Did not treat repeated usage limit messages as a stop reason, per the brief and the notes.
 - 2026-12-08 02:07 Jev advisory run signal (56 to 76 percent) agrees with run, so the choice stands; the round is read only and low risk.
+- 2026-12-08 02:07 Kept the read only checkpoint over Jev's stop 49 percent: a usage limit is not a stop reason, and a read only check costs nothing and produces the state needed to choose the next task.
+- 2026-12-08 02:07 Kept the 5 step limit after rounds 128, 132, 155 and 156 failed on over-sized prompts.
+- 2026-12-08 02:07 Did not write any row as BUILT: Row 11 and Row 41 stay PARTIAL until their items are done and tested.
