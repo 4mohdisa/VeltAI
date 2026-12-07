@@ -19590,3 +19590,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:52 Jev ranked stop 28% and ask 23%. I did not follow either: the brief forbids stop while rows are PARTIAL and forbids ask. Risk is low (1.4 of 2 with confidence 0.16).
 - 2026-12-08 01:52 Kept the Row 11 order: types first, then mock provider and switch. Health read stays off by default behind appleHealthEnabled.
 - 2026-12-08 01:52 Recorded that Rounds 81 to 118 gave no usable checkpoint, so the full gates are still pending and will run when usage allows.
+- 2026-12-08 01:52 Usage limit is not a stop reason (branch rule in notes). Re-issued Row 11 step 1 as the smallest possible task (types only, tsc only).
+- 2026-12-08 01:52 Jev said stop 36% and flagged risk 1.6. Advisory only. Kept run because rows 11 and 41 are still PARTIAL or in progress and the next step is small and safe.
+- 2026-12-08 01:52 Kept the step at types only so a failed report costs little and the round can be repeated.
