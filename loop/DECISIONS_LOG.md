@@ -19498,3 +19498,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:42 Usage limit is not a stop reason; the loop keeps running and retries with a smaller step.
 - 2026-12-08 01:42 Checkpoint runs are deferred until a round can finish within the 5 hour window.
 - 2026-12-08 01:42 Branch rule included in the prompt, since round 80 was rejected without it.
+- 2026-12-08 01:42 Usage limit is not a stop reason, so the step is re-issued (round 93).
+- 2026-12-08 01:42 Jev risk 1.5 and last task clean 2%: chose the smallest task, one file and tsc only.
+- 2026-12-08 01:42 Branch rule included in the prompt, as required after the round 80 rejection.
