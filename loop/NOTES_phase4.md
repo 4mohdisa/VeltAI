@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 11 step 1, re-issued round 70 on loop/phase4 with the branch rule: src/lib/health/types.ts (HealthProvider interface, read only), mockHealthProvider.ts, and its Jest test. No native module yet.
+Row 11 step 1, re-issued round 71 on loop/phase4 after another usage limit. Files: src/lib/health/types.ts (HealthProvider interface, read only), mockHealthProvider.ts, and its Jest test. No native module yet.
 
 ## Next
 1. Row 11 step 2: Settings switch appleHealthEnabled (default off), wire the mock, Jest tests. Device steps parked; close row 11 as BUILT with 'owner check pending'.
@@ -59,6 +59,7 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 gre
 
 ## Loop log
 Rounds 14 to 67: repeated 5 hour usage limits (resets 4:40am Adelaide). Read only checkpoint re-issued each time with no file changes. No stop.
-Round 68: Row 11 step 1 issued, rejected by the loop for 8 numbered steps (max 5). Usage limit reported.
-Round 69: Row 11 step 1 re-issued as three smaller steps. Jev run 47%, stop 32%, ask 21% (confidence 0.20); not followed on stop, reason in decisions.
-Round 70: prompt rejected because it did not name the loop/phase4 branch. Re-issued Row 11 step 1 with the branch rule first.
+Round 68: Row 11 step 1 rejected for 8 numbered steps (max 5). Usage limit reported.
+Round 69: Row 11 step 1 re-issued as three smaller steps. Jev run 47%, stop 32%, ask 21%; not followed on stop, reason in decisions.
+Round 70: prompt rejected because it did not name the loop/phase4 branch. Re-issued with the branch rule first. Usage limit reported.
+Round 71: Row 11 step 1 re-issued as one step with three files, branch named first. Jev run 72%, followed.

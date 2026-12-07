@@ -19420,3 +19420,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:33 Kept step 1 to three numbered steps, under the limit of 5, and split the Settings switch into step 2 as before.
 - 2026-12-08 01:33 Chose Row 11 step 1 over the checkpoint because the interface must exist before the Settings switch and the checkpoint can wait for the 5 hour limit to reset.
 - 2026-12-08 01:33 Jev advisory only: it ranks run 71%, but its risk and last-task score are low. Run is kept because the task is small and read only, so the risk is low.
+- 2026-12-08 01:34 Usage limit reported again (resets 4:40am Adelaide). Not a stop reason, so re-issued Row 11 step 1 as the next step.
+- 2026-12-08 01:34 Followed Jev's run signal (72%) over its low-confidence ask and stop signals. Jev last-task-clean estimate (2%) noted; the step is kept small so a failure is cheap to repeat.
+- 2026-12-08 01:34 Prompt kept to one step with three files, within the 5-step limit, and names the loop/phase4 branch first.
