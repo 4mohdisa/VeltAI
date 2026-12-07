@@ -18801,3 +18801,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:32 Chose row 36 step 5 (training-days.tsx) because the notes and the last report both name it as the next step, and rows 36, 40, 41, 37, 38 and 39 are still DIFFERENT, so the override says not to stop.
 - 2026-12-07 19:32 Kept to one screen per round and at most 5 numbered steps, per the validator rule in the notes.
 - 2026-12-07 19:32 Did not start the size check or the polish items: they are not in the row 36 order and would take a round away from the open rows.
+- 2026-12-07 19:34 Jev said ask 93 percent. I chose run because the brief forbids action ask, and the next step is a concrete, bounded screen with a test and a mutation check. Jev cannot see that the ask option is closed.
+- 2026-12-07 19:34 Settings > Preferences keeps the flag emoji, because cuisines.ts is shared with it and Isa has not decided. The cuisine screen shows the clay image only, so the emoji is removed on the screen the row names. Isa's decision goes to OWNER_CHECKS_phase4.md.
+- 2026-12-07 19:34 Row 36 time box: about 12 rounds from round 8, so it has about 5 rounds left. After the cuisine step, park the transparent edge trim and the 1.5 MB size check, then set row 36 BUILT if the core works.
+- 2026-12-07 19:34 No es or fr files and no new strings, per override 1.

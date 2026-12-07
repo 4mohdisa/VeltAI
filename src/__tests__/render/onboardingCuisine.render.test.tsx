@@ -10,6 +10,16 @@ import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { router } from 'expo-router';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
+// Every asset is the number 1 under jest-expo; naming each cuisine image tells them apart.
+jest.mock('../../../assets/onboarding/cuisine_south_asian.png', () => 'cuisine_south_asian');
+jest.mock('../../../assets/onboarding/cuisine_east_asian.png', () => 'cuisine_east_asian');
+jest.mock('../../../assets/onboarding/cuisine_southeast_asian.png', () => 'cuisine_southeast_asian');
+jest.mock('../../../assets/onboarding/cuisine_middle_eastern.png', () => 'cuisine_middle_eastern');
+jest.mock('../../../assets/onboarding/cuisine_mediterranean.png', () => 'cuisine_mediterranean');
+jest.mock('../../../assets/onboarding/cuisine_western.png', () => 'cuisine_western');
+jest.mock('../../../assets/onboarding/cuisine_african.png', () => 'cuisine_african');
+jest.mock('../../../assets/onboarding/cuisine_latin_american.png', () => 'cuisine_latin_american');
+
 beforeEach(() => {
   useOnboardingStore.getState().reset();
 });
@@ -62,4 +72,20 @@ test('picking a cuisine then pressing Continue navigates to the next onboarding 
   act(() => (cont!.props.onPress as () => void)());
 
   expect(router.push).toHaveBeenCalledWith('/onboarding/dietary');
+});
+
+test('each cuisine tile shows its own clay image and no emoji (row 36)', () => {
+  const tree = renderScreen(<CuisineScreen />);
+  const options = en.onboarding.cuisine.options;
+  const shown = (label: string) => [
+    ...new Set(
+      findAll(tree, (p) => p.accessibilityLabel === label)[0]
+        .findAll((n) => typeof n.props.source === 'string')
+        .map((n) => n.props.source as string),
+    ),
+  ];
+  expect(Object.values(options).map((label) => [label, shown(label)])).toEqual(
+    Object.entries(options).map(([value, label]) => [label, [`cuisine_${value}`]]),
+  );
+  expect(allText(tree)).not.toMatch(/\p{Extended_Pictographic}|\p{Regional_Indicator}/u);
 });
