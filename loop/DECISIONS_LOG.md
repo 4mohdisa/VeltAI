@@ -19698,3 +19698,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:05 Did not stop: the 5 hour usage limit is not a stop reason (Isa's rule); the window resets 4:40am Adelaide.
 - 2026-12-08 02:05 Jev advisory run-versus-stop split was weighed; run kept, because the only open risk is the usage window, which resolves by itself, and a read only prompt costs almost nothing.
 - 2026-12-08 02:05 Chose the smallest prompt (one check, no writes) to avoid over-sized prompts that broke rounds 128 and 132.
+- 2026-12-08 02:05 Chose the checkpoint because the loop note asks for one now and rounds 140 to 153 gave no usable result, so the baseline needs to be confirmed before more code.
+- 2026-12-08 02:05 Kept the run action, since Jev's risk and low completion signals are advisory and the checkpoint is read only with no file changes.
+- 2026-12-08 02:05 Did not treat the 5 hour usage limit as a stop reason, as the brief says.
