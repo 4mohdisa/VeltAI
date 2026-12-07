@@ -19103,3 +19103,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:57 Chose the checkpoint first: it was the step in progress, and the notes say the earlier attempt hit a usage limit.
 - 2026-12-08 00:57 Did not follow Jev's 'stop' or 'ask' signals: rows 11 and 41 and the soak are not done, and Isa said never to stop while a row is PARTIAL or DIFFERENT. Jev confidence is low (0.16), so I kept the smaller task.
 - 2026-12-08 00:57 The handover says 'next: soak round 13 on account.tsx' but the notes say the checkpoint is in progress. I followed the notes and kept soak round 13 queued after the checkpoint.
+- 2026-12-08 00:58 Usage limit is not a stop reason (Isa's rule). Re-issued the same checkpoint step after the reset, instead of moving on.
+- 2026-12-08 00:58 Kept checkpoint before soak rounds because the last full gate run predates soak rounds 8 to 13 and row 41 work.
+- 2026-12-08 00:58 Chose the checkpoint over row 11 because a green baseline is needed before new feature code, and the notes queued it first.
