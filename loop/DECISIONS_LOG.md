@@ -18929,3 +18929,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:25 Kept the no-simulator rule (row 23 only) and the one-screen-per-round rule for soak rounds.
 - 2026-12-07 20:25 Did not start row 39 item 2 again: it needs a weigh-in source from Isa, and the notes park it.
 - 2026-12-07 20:25 Rows 34 to 42 are on the soak list, so round 10 will cover the last changed screen and then the loop stops per the brief.
+- 2026-12-07 20:29 Kept action run, not stop: soak round 10 is still open and the stop rule forbids stopping while any row is PARTIAL or DIFFERENT. Row 39 is PARTIAL and row 41 is DIFFERENT per the latest report.
+- 2026-12-07 20:29 Step 6 sets row 39 to BUILT on the time box (item 2 parked for the weigh-in owner decision). Override 2 allows this at round 15, and the notes already record it as closed.
+- 2026-12-07 20:29 Step 6 sets row 41 to BUILT with 'owner check pending' because only Isa can supply the brand files, as the brief requires for owner-only rows.
+- 2026-12-07 20:29 Used the file's status column as the source of truth over the older notes, since the notes and the handover disagreed.
+- 2026-12-07 20:29 Chose the streak empty-state flame as round 10 because the latest report names it as the last open changed-screen item, and it is in the soak scope (rows 34 to 42).
+- 2026-12-07 20:30 Chose the checkpoint over Jev's streak.tsx pick because the loop note orders this round as a full tsc and full Jest checkpoint with no file changes. Streak.tsx becomes the final soak round next, as round 11, so the soak still gets its last round.
+- 2026-12-07 20:30 Rows 39 and 41 stay open in PHASE4_ROWS.md this round because the prompt forbids file changes. They are set to BUILT in the streak round: 39 on the time box (item 2 parked), 41 with owner check pending.
+- 2026-12-07 20:30 Stop is not allowed while rows 39 or 41 are not BUILT or EXACT in PHASE4_ROWS.md.
