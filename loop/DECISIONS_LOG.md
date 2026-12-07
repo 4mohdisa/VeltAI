@@ -19126,3 +19126,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:00 Chose to re-issue the checkpoint because the last report was a 5 hour usage limit, not a failure; the notes say to re-issue the same step.
 - 2026-12-08 01:00 Condensed the notes to stay under 600 words; no open items were dropped.
 - 2026-12-08 01:00 Row 11 stays after the checkpoint so the gate result is recorded before new code lands.
+- 2026-12-08 01:01 Re-issued the checkpoint after the 5 hour usage limit. Usage limit is not a stop reason, per the notes.
+- 2026-12-08 01:01 Kept the checkpoint read only so the rerun cannot change the tree.
+- 2026-12-08 01:01 Deferred Go race, parity and secrets gates to the next full checkpoint, as the notes say.
