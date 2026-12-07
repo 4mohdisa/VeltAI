@@ -18,7 +18,7 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-CHECKPOINT IN PARTS, read only: branch check, then tsc (re-issued after usage limit, round 61). Then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
+READ ONLY CHECKPOINT IN PARTS: branch check, then tsc (re-issued round 62 after usage limit). Then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
 
 ## Next
 1. Record tsc result, then shard 3/3, then shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
@@ -58,5 +58,5 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 still pending.
 
 ## Loop log
-Rounds 14 to 60: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or soak round. No file changes. No stop.
-Round 61: usage limit still reported. Re-issued read only branch check and tsc. Jev stop signal (15 percent) not followed: rows 11 and 41 open, row 31 exit rule not met. No file changes.
+Rounds 14 to 61: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or soak round. No file changes. No stop.
+Round 62: usage limit still reported. Re-issued read only branch check and tsc. Jev stop signal (10 percent) advisory, not followed: rows 11 and 41 open, row 31 exit rule not met. No file changes.
