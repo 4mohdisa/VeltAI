@@ -10,7 +10,7 @@ Row 11 in progress: step 1 (types and interface) not confirmed.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 155 checkpoint (read only, 5 steps): branch, git status, tsc, full Jest, grep appleHealthEnabled. Reissued after the loop rejected a 6 step prompt.
+1. Round 156 checkpoint (read only, 5 steps): branch, git status, tsc, full Jest, grep appleHealthEnabled. Reissued again after the round 155 prompt was rejected for 6 steps.
 2. If tsc is 0 and Jest is green: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -39,13 +39,19 @@ Subscription reads server record twice. Food tab pull to refresh blanks rows. Du
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, four metrics (steps, activeEnergy, bodyMass, workout).
 
 ## Gotchas
-nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 5 numbered steps; over-sized prompts broke rounds 128, 132 and 155.
+nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 5 numbered steps; over-sized prompts broke rounds 128, 132, 155.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
 Rounds 140 to 154: usage limit message or no result.
-Round 155: checkpoint prompt rejected (6 steps). Reissued with 5 steps.
+Round 155: checkpoint prompt rejected (6 steps). Reissued.
+Round 156: checkpoint prompt reissued as 5 step read only run.
 
-LATEST CLAUDE CODE REPORT: Round 155 prompt rejected by loop for 6 numbered steps (max 5). Reissued.
-JEV SIGNALS (advisory only): Run 74 percent, stop 17 percent, ask 9 percent (confidence 0.61). Risk of continuing without Isa: 1.7 of 2 (confidence 0.61). Run choice stands: the checkpoint is read only.
+LATEST CLAUDE CODE REPORT: Round 155 prompt rejected by loop for 6 numbered steps (max 5). Reissued in round 156.
+JEV SIGNALS (advisory only): Run 74 percent, stop 17 percent, ask 9 percent (confidence 0.61). Risk of continuing without Isa: 1.7 of 2. Run choice stands: the checkpoint is read only.
+
+LATEST HANDOVER SUMMARY:
+You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide)
+
+JEV SIGNALS (advisory only): Next action run 76 percent, stop 20 percent. Last task completed cleanly 3 percent likely. Risk of continuing without Isa 1.8 of 2 (confidence 0.78). Run choice kept because the round is read only.

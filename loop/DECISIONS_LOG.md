@@ -19710,3 +19710,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:06 Reissued round 155 checkpoint with 5 numbered steps because the loop rejected the previous 6 step prompt.
 - 2026-12-08 02:06 Kept the checkpoint read only so the loop can verify tsc and Jest before Row 11 step 2.
 - 2026-12-08 02:06 Condensed notes to under 600 words; no finished work was removed from the decisions list.
+- 2026-12-08 02:07 Chose the read only checkpoint again because the last prompt was rejected for 6 steps and the last report was a usage limit message; a small read only run is the safest next step.
+- 2026-12-08 02:07 Kept the Jev run signal (74 percent) because the checkpoint changes nothing and carries no risk; Jev's high risk score refers to continuing without Isa, which this round does not do.
+- 2026-12-08 02:07 Limited the prompt to 5 numbered steps, per the gotcha that larger prompts broke rounds.
