@@ -18870,3 +18870,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 19:56 Added a tally recount to step 5 as bookkeeping, since the last report said the tally line was stale.
 - 2026-12-07 19:56 Did not add sex presets: row 38 did not ask for them and row 37 lists them as a gap for later.
 - 2026-12-07 19:56 Left row 40 freeze snowflake and row 41 for later: row 39 comes first, and row 41 waits on Isa's brand files.
+- 2026-12-07 20:00 Chose the checkpoint task because the loop note asks for it this round; row 39 follows next round.
+- 2026-12-07 20:00 Kept row 39 first in the order from override 13 and the FIRST NOW list, since the checkpoint does not change files.
+- 2026-12-07 20:00 Did not stop: rows 39, 40, 31 are PARTIAL and row 41 is DIFFERENT.
+- 2026-12-07 20:00 Jev's 'ask 8%' was ignored: the loop has no ask action and Isa is away.
+- 2026-12-07 20:00 Condensed the notes to stay under 600 words; no status was changed.
