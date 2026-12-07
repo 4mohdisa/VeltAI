@@ -19274,3 +19274,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:17 Jev said stop 38% and ask 23%. Overruled: a 5 hour usage limit is not a stop reason, rows 11, 31 and 41 are still open, and action ask is not allowed. Re-issued the smallest read only step (shard 3/3 alone).
 - 2026-12-08 01:17 Kept the step read only with no branch change, so the risk of continuing is low even though Jev scores it 1.6.
 - 2026-12-08 01:17 Did not start row 11 this round. It comes next, after the checkpoint result is recorded.
+- 2026-12-08 01:17 Usage limit is a transient external block, not a task failure. Re-issued the same read only shard 3/3 check instead of stopping, per the standing rule (usage limit is not a stop reason).
+- 2026-12-08 01:17 Jev advised stop 19% and ask 20%. Overruled: the check changes no files, rows 11, 31 and 41 are still open, and asking is not allowed. Recorded here as the reason.
+- 2026-12-08 01:17 Kept the branch and no-edit rules first in the prompt after repeated usage limits.
