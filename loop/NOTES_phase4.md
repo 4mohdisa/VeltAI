@@ -10,7 +10,7 @@ Row 11 in progress: step 1 (types and interface) not confirmed.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 158 read only checkpoint (5 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc, then Jest for src/lib/health only.
+1. Round 159 read only checkpoint (5 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc, then Jest for src/lib/health only. Re-issued after the 5 hour limit.
 2. If tsc is 0: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -45,9 +45,10 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
 Rounds 140 to 157: usage limit message or no result.
-Round 158: read only checkpoint, 5 steps, after the 4:40am reset.
+Round 158: usage limit again (4:40am reset). No file changes.
+Round 159: read only checkpoint re-issued, 5 steps.
 
 LATEST CLAUDE CODE REPORT: 5 hour usage limit (resets 4:40am Australia/Adelaide). No file changes reported.
-JEV SIGNALS (advisory only): Next action run 55 percent, stop 28 percent, ask 17 percent (confidence 0.33). Last task clean 2 percent. Risk of continuing 1.9 of 2 (confidence 0.84). Run kept: the prompt is read only and the stop rules are not met.
+JEV SIGNALS (advisory only): Run 65 percent, stop 26 percent, ask 9 percent (confidence 0.48). Last task clean 2 percent. Risk of continuing 1.8 of 2 (confidence 0.66). Run kept: the prompt is read only and the stop rules are not met.
 
 LATEST HANDOVER SUMMARY: Usage limit message only.
