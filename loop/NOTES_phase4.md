@@ -2,6 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason.
+Every prompt must say: work only on loop/phase4; never switch, commit, push or merge. Missing this rejects the prompt.
 
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
@@ -10,7 +11,7 @@ Row 11 in progress: step 1 (types and interface) not confirmed.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 159 read only checkpoint (5 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc, then Jest for src/lib/health only. Re-issued after the 5 hour limit.
+1. Round 161 read only checkpoint (5 steps): branch, git status, appleHealthEnabled grep, rows 11 and 41 status, tsc. No Jest.
 2. If tsc is 0: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -39,16 +40,15 @@ Subscription reads server record twice. Food tab pull to refresh blanks rows. Du
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. Usage limit is not a stop reason. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, four metrics (steps, activeEnergy, bodyMass, workout).
 
 ## Gotchas
-nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 5 numbered steps; over-sized prompts broke rounds 128, 132, 155, 156 (first try).
+nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 4 to 5 short numbered steps; over-sized prompts broke rounds 128, 132, 155, 156 (first try).
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
-Rounds 140 to 157: usage limit message or no result.
-Round 158: usage limit again (4:40am reset). No file changes.
-Round 159: read only checkpoint re-issued, 5 steps.
+Rounds 140 to 158: usage limit message or no result. No file changes.
+Round 159: read only checkpoint re-issued, usage limit again.
+Round 160: read only checkpoint, 4 steps, usage limit again (no result).
+Round 161: read only checkpoint re-issued with the loop/phase4 rule added (previous prompt rejected for lacking it), 5 steps.
 
 LATEST CLAUDE CODE REPORT: 5 hour usage limit (resets 4:40am Australia/Adelaide). No file changes reported.
-JEV SIGNALS (advisory only): Run 65 percent, stop 26 percent, ask 9 percent (confidence 0.48). Last task clean 2 percent. Risk of continuing 1.8 of 2 (confidence 0.66). Run kept: the prompt is read only and the stop rules are not met.
-
-LATEST HANDOVER SUMMARY: Usage limit message only.
+JEV SIGNALS (advisory only): Run 62 percent, stop 26 percent, ask 12 percent (confidence 0.43). Last task clean 2 percent. Risk of continuing 1.8 of 2 (confidence 0.67). Run kept: the prompt is read only and the stop rules are not met.

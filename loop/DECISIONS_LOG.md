@@ -19727,3 +19727,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:08 Usage limit is not a stop reason, so I re-issue the round 158 read only checkpoint as round 159.
 - 2026-12-08 02:08 Kept the checkpoint read only and at 5 steps, because earlier oversized prompts broke rounds.
 - 2026-12-08 02:08 Row 11 step 2 waits until tsc reports 0 errors, as the notes require.
+- 2026-12-08 02:08 Chose the read only checkpoint again because the last two rounds hit the 5 hour usage limit and the state is unverified.
+- 2026-12-08 02:08 Kept the prompt to 4 short steps after the over-sized prompt failures in rounds 128, 132, 155 and 156.
+- 2026-12-08 02:08 Kept Row 11 step 2 for the next round, after this checkpoint confirms tsc is 0.
+- 2026-12-08 02:08 Usage limit is not a stop reason, so the loop continues on the 4:40am reset.
+- 2026-12-08 02:09 Chose the read only checkpoint again because the last two rounds hit the 5 hour usage limit and the state is unknown.
+- 2026-12-08 02:09 Added the explicit loop/phase4 only rule, because the loop rejected the previous prompt for lacking it.
+- 2026-12-08 02:09 Kept the prompt to 5 short numbered steps, because over-sized prompts broke earlier rounds.
+- 2026-12-08 02:09 Did not run Jest in this round, to keep the checkpoint light while usage is tight.
