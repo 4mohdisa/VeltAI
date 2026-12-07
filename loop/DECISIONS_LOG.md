@@ -19514,3 +19514,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:43 Round 97: the latest Claude Code report was the 5 hour usage limit, not an auth error. Usage limit is not a stop reason, so the same step is re-issued in a smaller form (types file only, type check only).
 - 2026-12-08 01:43 Chose Row 11 step 1 over the row 41 WHOOP park because it is the open build item with the largest remaining work. The row 41 park is next once Row 11 step 1 passes.
 - 2026-12-08 01:43 Jev suggested stop or ask. Not followed: no step needs Isa (device checks are parked in OWNER_CHECKS_phase4.md), and rows 11 and 41 are still open, so stop is not allowed.
+- 2026-12-08 01:44 Re-issued Row 11 step 1 as a smaller types only task after the 5 hour usage limit (usage limit is not a stop reason).
+- 2026-12-08 01:44 Kept the branch rule and the body3d exclusion in the prompt, since the last prompt was rejected for missing the branch rule.
+- 2026-12-08 01:44 Type check only this round to keep the step small and fast.
