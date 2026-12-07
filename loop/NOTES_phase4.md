@@ -2,15 +2,16 @@
 NOT FINISHED until the row 31 soak exit rule is met. Never stop while any row is DIFFERENT or PARTIAL.
 
 ## FIRST NOW
-1. Row 31 soak: 10 rounds on changed screens (rows 34 to 42), one screen per round. Done: 2 (Goals; onboarding measurements). Round 3 running: measurements trailing garbage and stored ft/in reopen. Stop after round 10.
+1. Row 31 soak: 10 rounds on changed screens (rows 34 to 42), one screen per round. Done: 3 (Goals; onboarding measurements x2). Round 4 running: measurements feet-only 'height required' message (both blank). Stop after round 10.
 2. Every prompt: loop/phase4 only. Never switch, push, merge or commit. Never edit loop/NOTES_phase4.md. One screen per prompt, max 5 numbered steps.
 
 ## Status
-51 rows. BUILT 50. PARTIAL: 31 (soak only). DIFFERENT: none.
+51 rows. BUILT 50. PARTIAL: 31 (soak only). DIFFERENT: none in notes (check 41 at next checkpoint: handover says DIFFERENT, owner check open).
 Owner check pending: 20, 23, 26, 27, 32, 33, 39 (weigh-in source), 40 (snowflake device check), 41 (brand files).
 
 ## Round log
-Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40. Round 27: row 37 BUILT. Rounds 28-30: row 38 BUILT. Rounds 31-36: row 39 closed on time box. Round 32: checkpoint green (tsc 0, 646 suites, 5,501 tests). Round 37: soak 1, Goals. Soak 2: onboarding measurements (cm to ft/in rounding fix, Retry touch area 44 pt in LoadFailedNotice).
+Rounds 1-7: rows 42, 34, 35. Rounds 8-17: row 36. Rounds 19-26: row 40. Round 27: row 37 BUILT. Rounds 28-30: row 38 BUILT. Rounds 31-36: row 39 closed on time box. Round 32: checkpoint green (tsc 0, 646 suites, 5,501 tests).
+Soak 1: Goals. Soak 2: onboarding measurements (cm to ft/in rounding, Retry touch area 44 pt). Soak 3: strict weight and cm parsing; stored cm height reopens in ft/in without clearing.
 
 ## Row 37 gaps (carry)
 Not built: sex presets (male, female, neutral), body fat and muscle 0 to 1, debug preview route.
@@ -23,7 +24,7 @@ VoiceOver on figures and Retry touch area overlap: check on device in row 23.
 Figure label strings (onboarding.bodyType.figureLabel, figureLabelBack) en only per override 1.
 Row 39 item 2 'Your progress' figure: needs weigh-in source (owner decision).
 Row 40 items (1) emoji and text glyph icons and (3) freeze snowflake: parked, device check in row 23.
-Soak 3 findings: weight and cm height accept trailing text ('70abc'); stored ft/in height reopens blank and clears the stored height; 4 act() warnings in other test files (not ours).
+Soak 3 leftovers: 4 act() warnings in other test files (not ours).
 
 ## Problems from earlier rows (not fixed)
 Food tab and Nutrition show 0 targets with no measurements. No Settings screen edits measurements.

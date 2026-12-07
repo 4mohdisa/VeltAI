@@ -375,3 +375,65 @@ describe('a stored height reopened in ft/in', () => {
     expect(useOnboardingStore.getState().height_cm).toBe(182);
   });
 });
+
+// Soak round 4: with both ft/in boxes blank, "Enter your height" sat under the feet
+// box alone. It belongs to the pair, so it shows once under both, as it does for cm.
+describe('ft/in height messages', () => {
+  const REQUIRED = 'Enter your height';
+  const open = () => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    TestPress(findAll(tree, (p) => p.accessibilityLabel === 'ft / in')[0]);
+    return tree;
+  };
+  const box = (tree: ReturnType<typeof renderScreen>, label: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
+  const fill = (tree: ReturnType<typeof renderScreen>, label: string, text: string) =>
+    act(() => (box(tree, label).props.onChangeText as (t: string) => void)(text));
+  const shown = (tree: ReturnType<typeof renderScreen>, message: string) => allText(tree).split(JSON.stringify(message)).length - 1;
+
+  test('both boxes blank: one required message for the pair, nothing saved, Continue blocked', () => {
+    const tree = open();
+    expect(shown(tree, REQUIRED)).toBe(0);
+
+    jest.mocked(router.push).mockClear();
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+
+    expect(shown(tree, REQUIRED)).toBe(1);
+    expect(box(tree, 'Height, feet').props.error).toBeUndefined();
+    expect(box(tree, 'Height, inches').props.error).toBeUndefined();
+    expect(useOnboardingStore.getState().height_cm ?? null).toBeNull();
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  test('cm: the required message still shows once, under the cm box', () => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+
+    expect(shown(tree, REQUIRED)).toBe(1);
+    expect(box(tree, 'Height in centimetres').props.error).toBe(REQUIRED);
+  });
+
+  test('only feet filled: blank inches count as 0, so there is no message and the height is saved', () => {
+    const tree = open();
+    fill(tree, 'Height, feet', '5');
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+
+    expect(shown(tree, REQUIRED)).toBe(0);
+    expect(box(tree, 'Height, feet').props.error).toBeUndefined();
+    expect(box(tree, 'Height, inches').props.error).toBeUndefined();
+    expect(useOnboardingStore.getState().height_cm).toBe(152);
+  });
+
+  test('only inches filled: the feet box asks for feet, and no height is saved', () => {
+    const tree = open();
+    fill(tree, 'Height, inches', '6');
+
+    expect(box(tree, 'Height, feet').props.error).toBe('Enter a height between 3 and 8 ft');
+    expect(box(tree, 'Height, inches').props.error).toBeUndefined();
+    expect(shown(tree, REQUIRED)).toBe(0);
+    jest.mocked(router.push).mockClear();
+    TestPress(buttonWithTitle(tree, 'Continue')!);
+    expect(shown(tree, REQUIRED)).toBe(0);
+    expect(router.push).not.toHaveBeenCalled();
+  });
+});

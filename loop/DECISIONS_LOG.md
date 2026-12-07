@@ -18905,3 +18905,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:14 Chose the measurements bugs from the round 2 report over a new screen, because they are real confirmed bugs on a screen already in the soak list; this is still one screen for this round.
 - 2026-12-07 20:14 Kept Jev's run signal (75%) as the action; the chosen task is small and fully within this screen.
 - 2026-12-07 20:14 Left the Retry touch area and device checks to row 23, since they need a device.
+- 2026-12-07 20:17 Soak round 4 picks up the spotted feet-only message from the last report, because it is on the same screen the soak is testing and is a real flaw.
+- 2026-12-07 20:17 Row 40 item (3) stays parked; row 40 is BUILT on time box (override 2), so it is not reopened during the soak.
+- 2026-12-07 20:17 Row 41 is kept as BUILT with owner check pending (brand files), per the notes status line. The handover lists it as DIFFERENT, so the status is re-checked at the next checkpoint and recorded in the notes.

@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { router, type Href } from 'expo-router';
 
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
-import { Button, SegmentedField, TextField } from '@/components/forms';
+import { Button, FieldShell, SegmentedField, TextField } from '@/components/forms';
 import { navigate } from '@/lib/nav';
 import { space } from '@/lib/design/tokens';
 import { useSettingsStore } from '@/lib/settings/store';
@@ -368,28 +368,32 @@ export default function MeasurementsScreen() {
               error={heightError}
             />
           ) : (
-            <View style={{ flexDirection: 'row', gap: space.md }}>
-              <View style={{ flex: 1 }}>
-                <TextField
-                  value={feetText}
-                  onChangeText={setFeetText}
-                  keyboardType="number-pad"
-                  placeholder={t('onboarding.measurements.heightFeetPlaceholder')}
-                  accessibilityLabel={t('onboarding.measurements.heightFeetA11y')}
-                  error={heightError}
-                />
+            // With both boxes blank the required message is about the pair, so it
+            // shows once under both; a range message stays under its own box.
+            <FieldShell error={heightEmpty ? heightError : undefined}>
+              <View style={{ flexDirection: 'row', gap: space.md }}>
+                <View style={{ flex: 1 }}>
+                  <TextField
+                    value={feetText}
+                    onChangeText={setFeetText}
+                    keyboardType="number-pad"
+                    placeholder={t('onboarding.measurements.heightFeetPlaceholder')}
+                    accessibilityLabel={t('onboarding.measurements.heightFeetA11y')}
+                    error={heightEmpty ? undefined : heightError}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <TextField
+                    value={inchesText}
+                    onChangeText={setInchesText}
+                    keyboardType="number-pad"
+                    placeholder={t('onboarding.measurements.heightInchesPlaceholder')}
+                    accessibilityLabel={t('onboarding.measurements.heightInchesA11y')}
+                    error={inchesError}
+                  />
+                </View>
               </View>
-              <View style={{ flex: 1 }}>
-                <TextField
-                  value={inchesText}
-                  onChangeText={setInchesText}
-                  keyboardType="number-pad"
-                  placeholder={t('onboarding.measurements.heightInchesPlaceholder')}
-                  accessibilityLabel={t('onboarding.measurements.heightInchesA11y')}
-                  error={inchesError}
-                />
-              </View>
-            </View>
+            </FieldShell>
           )}
         </View>
 
