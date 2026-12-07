@@ -19022,3 +19022,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:34 Treated Row 39 as BUILT per the 8 Dec decisions (data only, item 2 removed); the handover's PARTIAL is older.
 - 2026-12-08 00:34 Apple Health mark is parked unless Apple's terms allow it, as Isa's owner check requires.
 - 2026-12-08 00:34 Chose row 41 over the soak because it is the only DIFFERENT row and the Phase 4 exit rule needs it BUILT.
+- 2026-12-08 00:39 Row 41 stays PARTIAL, not BUILT: WHOOP needs Isa to accept WHOOP's terms (owner check in OWNER_CHECKS_phase4.md), and the Apple Health mark depends on row 11 HealthKit being real. Both stay open until those are resolved; they are parked, not dropped.
+- 2026-12-08 00:39 Follow-up on the automatic 'partly done' flag for row 41 is spent on the Strava report already in hand; no further round spent on row 41 now, per the one-follow-up rule.
+- 2026-12-08 00:39 Soak round 6 chosen over row 41 because it is a concrete, testable clipping fix on screens the soak exit rule covers; the Strava look needs a simulator and is row 23 work.
+- 2026-12-08 00:39 Jev ranked ask-or-stop lower; advisory only. Run chosen because no question to Isa is needed and every remaining item is either a soak round or parked owner work.
+- 2026-12-08 00:39 Last prompt was rejected for covering more than one screen and for not naming loop/phase4. This prompt covers only activity.tsx and names the branch rule first.
+- 2026-12-08 00:39 Chose activity.tsx before training-days.tsx because the last report flagged it as the next clipping risk with four image cards and no scroll.
+- 2026-12-08 00:39 Did not pick Row 41 closure: WHOOP and Apple Health need Isa's terms acceptance or row 11, so closing it now would hide open work. Stays PARTIAL with owner checks listed.
+- 2026-12-08 00:39 Jev suggested ask at 26%. Not used: the loop never asks Isa. Run chosen because the step is small, has a clear fix and a test.
+- 2026-12-08 00:40 Re-issued the round 6 activity.tsx prompt in 5 numbered steps, because the loop rejected the last prompt for having 8 steps. The 5-step limit in the handover overrides the 8-step line in the brief for this run.
+- 2026-12-08 00:40 Kept Row 31 round 6 as the current step. Jev suggested ask at 22%, but Isa has ruled out questions, so the round runs.
+- 2026-12-08 00:40 Did not start Row 39 item 2, because Isa has not yet chosen a weigh-in source for the trend.
