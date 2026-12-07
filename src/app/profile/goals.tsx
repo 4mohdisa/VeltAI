@@ -25,15 +25,24 @@ import { HealthDisclaimer } from '@/components/display/HealthDisclaimer';
 import { color, layout, radius, space, surface, textStyle } from '@/lib/design/tokens';
 import { useLargeText } from '@/lib/design/dynamicType';
 import { CALORIE_TARGET_MAX, NO_GOALS, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
+import { api } from '@/lib/api';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
+import { isoDate } from '@/lib/date/localDate';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
+import {
+  BODY_WEIGHT_KG_MAX,
+  BODY_WEIGHT_KG_MIN,
+  BODY_WEIGHT_LB_MAX,
+  BODY_WEIGHT_LB_MIN,
+  bodyWeightEntry,
+} from '@/lib/onboarding/bodyWeight';
 import { calorieFloor } from '@/lib/onboarding/deriveTargets';
 import { formatNumber } from '@/lib/formatting';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { TRAINING_DAYS } from '@/components/onboarding/trainingDays';
 import type { ActivityLevel } from '@/lib/types';
-import { displayToKcal, formatEnergy, kcalToDisplay } from '@/lib/units';
+import { displayToKcal, formatEnergy, kcalToDisplay, type WeightUnit } from '@/lib/units';
 
 // Atwater factors (kcal per gram).
 const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
@@ -59,6 +68,74 @@ const FIGURE_WIDTH = 126;
 /** Placeholder height for the targets card while the recommendation loads; no token is a card height. */
 const TARGETS_CARD_H = 360;
 
+// Log weight: one number in the user's weight unit, saved as today's body weight.
+// Closed until asked for; a failed save keeps the typed number and offers Retry.
+function LogWeight({ unit, session }: { unit: WeightUnit; session: number }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [status, setStatus] = useState<'idle' | 'saving' | 'error'>('idle');
+  const [refusal, setRefusal] = useState<string>();
+  // `status` disables Save only on the next render; a second press in the same moment would log the weight twice.
+  const sending = useRef(false);
+
+  const close = () => {
+    setOpen(false);
+    setText('');
+    setStatus('idle');
+    setRefusal(undefined);
+  };
+
+  const save = async () => {
+    if (sending.current) return;
+    if (text.trim() === '') return setRefusal(t('onboarding.measurements.weightRequired'));
+    const weight = bodyWeightEntry(text, unit);
+    if (weight == null) {
+      return setRefusal(
+        unit === 'kg'
+          ? t('onboarding.measurements.weightRangeKg', { min: BODY_WEIGHT_KG_MIN, max: BODY_WEIGHT_KG_MAX })
+          : t('onboarding.measurements.weightRangeLb', { min: BODY_WEIGHT_LB_MIN, max: BODY_WEIGHT_LB_MAX }),
+      );
+    }
+    sending.current = true;
+    setStatus('saving');
+    try {
+      await api.bodyWeight.create({ date: isoDate(), weight, unit });
+      // A save that lands after the account changed is not this account's to confirm.
+      if (queueSession() !== session) return;
+      close();
+      showToast({ message: t('goals.logWeight.saved'), tone: 'success' });
+    } catch {
+      setStatus('error');
+    } finally {
+      sending.current = false;
+    }
+  };
+
+  if (!open) return <Button title={t('goals.logWeight.action')} variant="secondary" onPress={() => setOpen(true)} />;
+
+  return (
+    <Card variant="elevated" style={{ gap: space.md }}>
+      <TextField
+        label={t('goals.logWeight.action')}
+        value={text}
+        onChangeText={(v) => {
+          setText(v);
+          setRefusal(undefined);
+        }}
+        error={refusal}
+        editable={status !== 'saving'}
+        keyboardType="decimal-pad"
+        placeholder={t(unit === 'kg' ? 'onboarding.measurements.weightKgPlaceholder' : 'onboarding.measurements.weightLbPlaceholder')}
+        accessibilityLabel={t(unit === 'kg' ? 'onboarding.measurements.weightKgA11y' : 'onboarding.measurements.weightLbA11y')}
+      />
+      {status === 'error' ? <LoadFailedNotice message={t('goals.logWeight.failed')} onRetry={save} /> : null}
+      <Button title={t('common.save')} loading={status === 'saving'} onPress={save} />
+      <Button title={t('common.cancel')} variant="tertiary" disabled={status === 'saving'} onPress={close} />
+    </Card>
+  );
+}
+
 // What is typed belongs to the session it was typed in: a new one starts afresh, and an
 // edit that ends after it is not saved.
 export default function GoalsScreen() {
@@ -68,7 +145,7 @@ export default function GoalsScreen() {
 
 function Goals({ session }: { session: number }) {
   const { t } = useTranslation();
-  const energyUnit = useUnitPreferences().energy;
+  const { energy: energyUnit, weight: weightUnit } = useUnitPreferences();
   const large = useLargeText(); // §7.2: stack grams/% fields at large text
 
   const goalMode = useSettingsStore((s) => s.goalMode);
@@ -222,6 +299,7 @@ function Goals({ session }: { session: number }) {
         }}
         options={TRAINING_DAYS.map((value) => ({ label: t(`goals.plan.trainingDaysOptions.${value}`), value }))}
       />
+      <LogWeight unit={weightUnit} session={session} />
       <SegmentedField
         variant="inset"
         compact

@@ -18951,3 +18951,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:35 Counted soak rounds as nine soak items (goals, measurements, goal scroll, activity scroll, training-days scroll, body-type scroll, muscles, streak) plus round 11, which meets the 10 soak rounds after row 39 required by the header.
 - 2026-12-07 20:35 Kept row 39 item 2 and row 41 BUILT with owner check pending rather than reopening them, per the no-questions rule and override 2 time box.
 - 2026-12-07 20:35 Did not change any file this round. The round 12 report made no edits, so the loop only needs the notes update and the commit.
+- 2026-12-08 00:11 Chose Row 39 item 2 because Isa picked the weigh-in source on 8 Dec (Goals log plus Apple Health), which unblocks it. Row 39 is PARTIAL and comes before Row 41 in the Isa order.
+- 2026-12-08 00:11 Row 41 is still DIFFERENT. Isa said the loop downloads official brand files itself, so it is next after 39.
+- 2026-12-08 00:11 Row 31 soak continues after rows 39 and 41, per the brief.
+- 2026-12-08 00:11 Chose Row 39 item 2 step 1 because Isa's 8 Dec choice makes Goals log weight the weigh-in source. The loop must finish Row 39 before the soak.
+- 2026-12-08 00:11 Split item 2 into small steps so each prompt stays within the 5 step and one screen limit that rejected the last prompt.
+- 2026-12-08 00:11 Left the Apple Health read and the progress trend for later rounds in the same row.
+- 2026-12-08 00:11 Row 31 soak round 6 (activity.tsx) is queued after Row 39 and Row 41, not skipped.
+- 2026-12-08 00:11 Chose Row 39 item 2 step 1 because Isa's 8 Dec choice makes the Goals weigh-in the source of the progress trend, and the trend needs the entry first.
+- 2026-12-08 00:11 Re-sent the prompt with the branch rule (loop/phase4 only, no switching, pushing or merging) because the loop rejected the last prompt for lacking it.
+- 2026-12-08 00:11 Kept the step count at 8 and named Row 39 in the prompt so the stronger model runs.

@@ -335,6 +335,11 @@
     "gramsField": "{{label}} (g)",
     "percentField": "{{label}} (%)",
     "loadFailed": "Couldn't load your recommended targets.",
+    "logWeight": {
+      "action": "Log weight",
+      "saved": "Weight saved.",
+      "failed": "Couldn't save your weight."
+    },
     "plan": {
       "goal": "Goal",
       "activity": "Activity level",

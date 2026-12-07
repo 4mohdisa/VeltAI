@@ -14,6 +14,16 @@ import { navigate } from '@/lib/nav';
 import { space } from '@/lib/design/tokens';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
+import {
+  BODY_WEIGHT_KG_MAX,
+  BODY_WEIGHT_KG_MIN,
+  BODY_WEIGHT_LB_MAX,
+  BODY_WEIGHT_LB_MIN,
+  isBodyWeightKg,
+  parseDecimal,
+  round1,
+  weightTextToKg,
+} from '@/lib/onboarding/bodyWeight';
 import { INCH_TO_CM, LB_TO_KG } from '@/lib/units';
 import type { Sex } from '@/lib/types';
 
@@ -25,8 +35,6 @@ const SEX_OPTIONS = [
   { labelKey: 'onboarding.measurements.sexFemale', value: 'female' },
   { labelKey: 'onboarding.measurements.sexOther', value: 'other' },
 ] as const satisfies readonly { labelKey: string; value: Sex }[];
-
-const round1 = (n: number) => Math.round(n * 10) / 10;
 
 // ASCII digits only, as a safe integer, or null. parseInt read "30abc" as 30 and
 // Number reads "3e1" as 30; a 30 digit age would come back on remount as 1e+30.
@@ -47,14 +55,6 @@ const wholeInRange = (text: string, min: number, max: number): boolean => {
 // kg digits into an lb box restated 154 lb as 69.9 lb on every remount.
 const kgToText = (kg: number | null | undefined, unit: WeightUnit): string =>
   kg == null ? '' : String(unit === 'lb' ? round1(kg / LB_TO_KG) : kg);
-
-// A typed weight or height in cm as a positive number, or null: ASCII digits with
-// at most one decimal point or comma (a comma-decimal keyboard types 2,5) and
-// nothing else. parseFloat stopped at the first letter and read "70abc" as 70.
-const parseDecimal = (text: string): number | null => {
-  const n = /^\d+[.,]?\d*$/.test(text.trim()) ? Number(text.trim().replace(',', '.')) : NaN;
-  return Number.isFinite(n) && n > 0 ? n : null;
-};
 
 // A cm height as whole feet and inches. Whole inches first: rounding what is left
 // after the feet made 182 cm read 5 ft 12 in.
@@ -129,11 +129,7 @@ export default function MeasurementsScreen() {
     return total > 0 ? Math.round(total * INCH_TO_CM) : null;
   };
 
-  const toKg = (text: string): number | null => {
-    const n = parseDecimal(text);
-    if (n == null) return null;
-    return weightUnit === 'kg' ? round1(n) : round1(n * LB_TO_KG);
-  };
+  const toKg = (text: string): number | null => weightTextToKg(text, weightUnit);
 
   /**
    * Switching kg↔lb CONVERTS what is already typed.
@@ -269,11 +265,11 @@ export default function MeasurementsScreen() {
   // 300 kg in the unit the user picked.
   const bodyWeightError = (text: string, kg: number | null, requiredKey: string) => {
     if (text.trim() === '') return submitted ? t(requiredKey) : undefined;
-    return kg != null && kg >= 30 && kg <= 300
+    return isBodyWeightKg(kg)
       ? undefined
       : weightUnit === 'kg'
-        ? t('onboarding.measurements.weightRangeKg', { min: 30, max: 300 })
-        : t('onboarding.measurements.weightRangeLb', { min: 66, max: 661 });
+        ? t('onboarding.measurements.weightRangeKg', { min: BODY_WEIGHT_KG_MIN, max: BODY_WEIGHT_KG_MAX })
+        : t('onboarding.measurements.weightRangeLb', { min: BODY_WEIGHT_LB_MIN, max: BODY_WEIGHT_LB_MAX });
   };
   const weightError = bodyWeightError(weightText, draftWeightKg, 'onboarding.measurements.weightRequired');
   const targetEmpty = showTarget && targetText.trim() === '';

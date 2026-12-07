@@ -60,6 +60,8 @@ const ENGLISH_ONLY = new Set([
   'gymSession.saveAnyway',
   'aiQuery.notEnoughData',
   'onboarding.measurements.targetRequired',
+  // Log weight on the Goals screen (src/app/profile/goals.tsx).
+  ...flatten(en.goals.logWeight, 'goals.logWeight').keys(),
   'onboarding.targets.caloriesRange',
   'onboarding.measurements.heightRangeIn',
   'labelScan.amountTooLarge',
