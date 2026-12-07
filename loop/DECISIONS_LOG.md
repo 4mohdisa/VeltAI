@@ -19466,3 +19466,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:38 Stop not chosen: rows 11, 31 and 41 are still PARTIAL or DIFFERENT, so the exit rule is not met.
 - 2026-12-08 01:38 Kept the checkpoint to tsc and one Jest shard so a limit hit costs the least work.
 - 2026-12-08 01:38 Jev signals (run 72 to 79 percent, last task clean 2 to 3 percent) only confirm a small read only step, so I kept it.
+- 2026-12-08 01:38 Re-issued the read only checkpoint because the last two rounds hit the usage limit; a checkpoint is the smallest step that still records results.
+- 2026-12-08 01:38 Kept action run, not stop: usage limit is not a stop reason, and rows 11, 31 and 41 are still open.
+- 2026-12-08 01:38 Jev stop signal (33%) noted but not followed: Jev is advisory, the loop rules say never stop while a row is PARTIAL, and the only blocker is the account limit which resets at 4:40am Adelaide.

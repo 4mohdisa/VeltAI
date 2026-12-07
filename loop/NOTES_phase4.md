@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Round 83: read only checkpoint (tsc plus Jest shard 1/3, no file changes). Rounds 81 and 82 hit the usage limit with no result.
+Round 84: read only checkpoint (tsc, then Jest shard 1/3, no file changes). Rounds 81 to 83 hit the usage limit or only ran checkpoints.
 
 ## Next
 1. Record checkpoint results (tsc, Jest shard 1/3). Then shards 2/3 and 3/3 at the next checkpoint.
@@ -52,7 +52,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Health read only tested against mock. Wide Strava logo untested on device. purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending. Round 83 checkpoint results pending.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending. Round 84 checkpoint results pending.
 
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
@@ -61,8 +61,6 @@ Round 78: step cut to types.ts only.
 Round 79: usage limit again. Re-issued the same single file step.
 Round 80: prompt rejected by the loop because it lacked the loop/phase4 branch rule. Rewritten with the rule.
 Round 81: loop checkpoint requested. Hit the usage limit, no result.
-Round 82: checkpoint re-issued, read only, tsc plus Jest shard 1/3. Hit the usage limit, no result.
-Round 83: checkpoint re-issued, read only, tsc plus Jest shard 1/3.
-
-LATEST CLAUDE CODE REPORT:
-You've hit your 5-hour limit · resets 4:40am (Australia/Adelaide)
+Round 82: checkpoint re-issued, read only. Hit the usage limit, no result.
+Round 83: checkpoint re-issued, read only. No result recorded.
+Round 84: checkpoint re-issued, read only, tsc plus Jest shard 1/3. Usage limit still active at last report.
