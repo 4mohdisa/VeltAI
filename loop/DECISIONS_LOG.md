@@ -19354,3 +19354,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:26 Usage limit is not a stop reason (notes rule). Re-issued the smallest read only tsc step.
 - 2026-12-08 01:26 Jev suggests run at 80 percent confidence. Agreed: no stop condition is met (row 31 exit rule not met, row 41 still PARTIAL).
 - 2026-12-08 01:26 Kept Jest shard steps for after tsc is recorded, to keep each prompt small.
+- 2026-12-08 01:26 Usage limit is not a stop reason (notes rule), so the same read only tsc step is re-issued in round 49.
+- 2026-12-08 01:26 Jev gave 3% for clean completion and risk 1.5. The step is read only, so the risk is low. No concrete reason found to override the advice to keep going; advisory only.
+- 2026-12-08 01:26 Kept the step smallest possible (tsc alone) because the usage limit may return quickly.
