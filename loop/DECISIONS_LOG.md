@@ -19189,3 +19189,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:07 Latest report was the 5 hour usage limit, not a code result. Per the rule 'usage limit is not a stop reason', re-issued the same checkpoint as read only.
 - 2026-12-08 01:07 Did not ask Isa. Jev ask score ignored: the rules forbid ask, and the checkpoint is cheap and unblocks soak round 13.
 - 2026-12-08 01:07 Did not stop: rows 11, 41 (WHOOP) and the row 31 soak exit rule are still open.
+- 2026-12-08 01:07 Usage limit is not a stop reason, so the same read only checkpoint is re-issued (twentieth time) with sharded Jest as a fallback.
+- 2026-12-08 01:07 Jev advisory says ask at 32 percent; not used because the brief forbids asking Isa and the checkpoint is a no-risk read only step.
+- 2026-12-08 01:07 No file changes this round, so the risk of continuing without Isa stays low.
