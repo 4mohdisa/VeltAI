@@ -1,5 +1,6 @@
-# Lume Loop Notes: Phase 4 (stopped 7 Dec 2026, round 13)
-STOPPED: all 50 rows BUILT. Soak rounds 1-11 done. Round 12 checkpoint green (tsc 0 errors, Jest 648 suites, 5,555 tests).
+# Lume Loop Notes: Phase 4 (reopened 8 Dec 2026 by Isa)
+NOT FINISHED. Rows 36, 37, 38, 39, 41, 42 reopened on 8 Dec: they were marked BUILT with their main items parked. Order: 42, 36, 37, 38, 39, 41. Strict rule in the brief: BUILT only when every item is done; time box end means PARTIAL.
+Isa's 8 Dec choices: weigh-ins from a Log weight entry on Goals plus Apple Health; loop downloads official brand files itself; Settings cuisines use the clay images. Row 42: Continue disabled until measurements are valid (overrides the 2026-08-08 decision).
 
 ## Status
 50 of 50 rows BUILT. None DIFFERENT or PARTIAL.

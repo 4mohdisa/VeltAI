@@ -1,5 +1,6 @@
-# CURRENT STATE (Isa, 7 Dec 2026). READ FIRST, THIS OVERRIDES THE NOTES.
-Phase 4 is NOT finished. Isa added rows 34 to 42 to PHASE4_ROWS.md on 7 Dec 2026 and they are DIFFERENT. Never choose stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL, even if the notes say all rows are built (the notes are older than these rows). Start with row 42, then follow override 13 for the order. After row 39 is BUILT, run 10 soak rounds on the changed screens, then stop.
+# CURRENT STATE (Isa, 8 Dec 2026). READ FIRST, THIS OVERRIDES THE NOTES.
+Phase 4 is NOT finished. Rows 36, 37, 38, 39, 41 and 42 were REOPENED on 8 Dec because they were marked BUILT with their main items parked. Never choose stop while any row in PHASE4_ROWS.md is DIFFERENT or PARTIAL. Order: 42, 36, 37, 38, 39, 41.
+STRICT RULE FOR THESE ROWS: a row is BUILT only when every numbered item in its what to do column is done and tested. If the time box runs out, mark it PARTIAL (not BUILT), move to the next row, and come back to PARTIAL rows after the others. The only item allowed to stay open is one that needs Isa's login, account or payment; it goes to OWNER_CHECKS_phase4.md with the exact link. Older decisions in the notes never override a 7 or 8 Dec decision from Isa. Rows 37, 38 and 39 must name the row number in every prompt (that switches the builder to the stronger model). After all rows are BUILT, run 10 soak rounds on the changed screens, then stop.
 
 # Manager Brief: Phase 4 (finish the app: Apple side features, then test everything)
 
