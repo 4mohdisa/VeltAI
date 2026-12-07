@@ -19664,3 +19664,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:01 Round 144 re-issues Row 11 step 1 as a single small step because rounds 140 to 142 returned only usage limit messages and round 143 gave no result.
 - 2026-12-08 02:01 Checkpoint and soak work wait until Row 11 step 1 returns a clean result, so the next step stays small.
 - 2026-12-08 02:01 Jev suggests running (74 percent), which matches this choice. Advisory only.
+- 2026-12-08 02:02 Round 144 result was not received (latest report is the 5 hour usage limit), so Row 11 step 1 is re-issued as round 145 with the same small scope.
+- 2026-12-08 02:02 Step 1 limited to types and interface (tsc only) so one round can finish it; the mock provider waits for step 2.
+- 2026-12-08 02:02 Usage limit is not a stop reason, so the loop keeps running on Row 11 rather than switching rows.
