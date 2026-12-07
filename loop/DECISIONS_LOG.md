@@ -19239,3 +19239,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:12 Chose the read only re-issue over new work because Jev confidence is low (0.25) and the checkpoint is the only open gate; a smaller task is safer.
 - 2026-12-08 01:12 Did not add the Go race or parity gates in this round to keep it small; they stay on the next full checkpoint list.
 - 2026-12-08 01:12 No file edits in this round so a failed run cannot leave the branch in a half changed state.
+- 2026-12-08 01:13 Usage limit is not a stop reason (Isa's rule): re-issued the same read only checkpoint, no file changes.
+- 2026-12-08 01:13 Jev suggested run (44%). Kept run. Reason: the checkpoint is read only and cheap, and its result unblocks the soak exit rule. Jev's risk score is not a reason to stop, since no hosted service or destructive command is involved.
+- 2026-12-08 01:13 Did not start row 11 until the checkpoint is recorded, so the gate result is not mixed with new edits.
