@@ -19469,3 +19469,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:38 Re-issued the read only checkpoint because the last two rounds hit the usage limit; a checkpoint is the smallest step that still records results.
 - 2026-12-08 01:38 Kept action run, not stop: usage limit is not a stop reason, and rows 11, 31 and 41 are still open.
 - 2026-12-08 01:38 Jev stop signal (33%) noted but not followed: Jev is advisory, the loop rules say never stop while a row is PARTIAL, and the only blocker is the account limit which resets at 4:40am Adelaide.
+- 2026-12-08 01:39 Chose the smallest Row 11 step after four re-issues hit the 5 hour limit: one new type file, type check only, no Jest or simulator, to keep the round short.
+- 2026-12-08 01:39 Usage limit is not a stop reason (Isa's rule). Row 41 WHOOP and Row 11 device steps stay parked as owner checks.
+- 2026-12-08 01:39 Checkpoint results from rounds 81 to 84 are still missing; they wait for the next round that can run Jest shards.
