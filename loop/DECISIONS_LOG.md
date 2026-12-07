@@ -19701,3 +19701,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:05 Chose the checkpoint because the loop note asks for one now and rounds 140 to 153 gave no usable result, so the baseline needs to be confirmed before more code.
 - 2026-12-08 02:05 Kept the run action, since Jev's risk and low completion signals are advisory and the checkpoint is read only with no file changes.
 - 2026-12-08 02:05 Did not treat the 5 hour usage limit as a stop reason, as the brief says.
+- 2026-12-08 02:06 Kept round 154 as a read only checkpoint because the last report was a usage limit and no fresh tsc or Jest result exists since soak rounds 8 to 14.
+- 2026-12-08 02:06 Did not start Row 11 step 2 until this checkpoint confirms tsc is 0 and Jest is green.
+- 2026-12-08 02:06 Jev advisory signals (run 58 percent, risk 1.8 of 2) noted. The run choice stands because the round is read only and changes no files.

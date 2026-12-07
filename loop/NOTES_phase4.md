@@ -6,12 +6,12 @@ Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress: step 1 (types and interface) not confirmed. Rounds 140 to 152 gave usage limits or no usable result. Round 153 read only check result not received.
+Row 11 in progress: step 1 (types and interface) not confirmed. Rounds 140 to 153 gave usage limits or no usable result.
 Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 154 (checkpoint, read only): confirm branch loop/phase4, tsc error count, full Jest result, grep appleHealthEnabled. Change no files.
+1. Round 154 (checkpoint, read only): result pending. Confirm branch, tsc error count, full Jest result, grep appleHealthEnabled. Change no files.
 2. If tsc is 0 and Jest is green: Row 11 step 2 (mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
@@ -45,13 +45,9 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
-Rounds 140 to 152: usage limit message or no result.
-Round 153: read only check, no result received.
-Round 154: checkpoint (branch, tsc, full Jest, grep appleHealthEnabled), read only.
+Rounds 140 to 153: usage limit message or no result.
+Round 154: read only checkpoint (branch, tsc, full Jest, grep appleHealthEnabled). Result pending.
 
 LATEST CLAUDE CODE REPORT: 5 hour usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 153.
 
 JEV SIGNALS (advisory only): Next action: run 58 percent, ask 22 percent, stop 20 percent (confidence 0.37). Last task completed cleanly: 2 percent likely. Risk of continuing without Isa: 1.8 on a 0 to 2 scale (confidence 0.74). The run choice stands: the checkpoint is read only and changes no files.
-
-LOOP NOTE:
-This round is a checkpoint. Make the next task one thing only: run the full type check and the full app test suite, change no files, and report any failures.
