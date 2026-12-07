@@ -19577,3 +19577,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:51 Run Row 11 step 1 again as types only, because rounds 110 to 114 hit the usage limit on larger prompts. Usage limit is not a stop reason.
 - 2026-12-08 01:51 Jev run 71% and stop 18%; kept run, since the last report is only a usage limit and no concrete risk was found.
 - 2026-12-08 01:51 Shortened the prompt to one file and one check so it fits a single round.
+- 2026-12-08 01:51 Re-issued Row 11 step 1 as a smaller types-only step after the 5 hour usage limit reports; usage limit is not a stop reason.
+- 2026-12-08 01:51 Chose the types step over the checkpoint because the checkpoint has hit the usage limit in rounds 81 to 109 and each run is costly; a smaller step is more likely to finish cleanly.
+- 2026-12-08 01:51 Kept the read only rule from Isa's decisions; no write methods in the interface.
+- 2026-12-08 01:51 Jev run 63% is consistent with the choice; Jev stop and ask signals are not a reason to stop because no row is finished and no owner step blocks this one.
