@@ -19760,3 +19760,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:12 Rounds 166 and 167 results were never received, so this prompt starts with a branch check and a look at src/lib/health before adding anything, rather than assuming step 1 is done.
 - 2026-12-08 02:12 Chose Row 11 step 2 over another checkpoint because the checkpoint was already sent twice with no result, and the feature step moves the row forward.
 - 2026-12-08 02:12 Kept the prompt to 5 short numbered steps after earlier over-sized prompts broke rounds.
+- 2026-12-08 02:12 Re-sent Row 11 step 2 as round 169 because round 168 returned no result (usage limit). Same scope, branch check first.
+- 2026-12-08 02:12 Kept the run action over the Jev stop signal (28%): the prompt is small, no stop rule applies, and a usage limit is not a stop reason.
+- 2026-12-08 02:12 Did not run a checkpoint this round: the usage limit resets at 4:40am Adelaide, and the next checkpoint needs a round with usage left.
+- 2026-12-08 02:12 Row 11 stays PARTIAL. Real HealthKit stays an owner device check and is not in this prompt.
