@@ -19385,3 +19385,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:30 Kept the smallest read only step because the 5 hour usage limit (resets 4:40am Adelaide) is still active; usage limit is not a stop reason.
 - 2026-12-08 01:30 Did not follow Jev stop signal (11 percent): rows 11 and 41 are still open and the row 31 exit rule is not met, so stopping would break the brief's rule to never stop while a row is DIFFERENT or PARTIAL.
 - 2026-12-08 01:30 Jev 'last task completed cleanly 3 percent' noted; the current task is read only, so no file risk this round.
+- 2026-12-08 01:30 Usage limit is not a stop reason: re-issued the smallest read only step (tsc) instead of a file change.
+- 2026-12-08 01:30 Jev stop signal (13 percent) not followed: rows 11 and 41 are still open and the row 31 exit rule is not met.
+- 2026-12-08 01:30 Jev next action advice was run (65 percent), which matches the chosen read only step.
