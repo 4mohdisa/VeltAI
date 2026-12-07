@@ -19681,3 +19681,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:03 Row 11 and Row 41 stay PARTIAL and Row 31 stays PARTIAL; no stop because rows are not finished.
 - 2026-12-08 02:03 Trimmed the notes to the open items; finished detail and old loop log lines were merged to stay under 600 words.
 - 2026-12-08 02:03 Jev signals are advisory; the run choice matches the top signal and the notes' next step.
+- 2026-12-08 02:03 Chose the read only check first because row 11 step 1 is still unconfirmed after rounds 140 to 148 hit the usage limit and the notes say to confirm before writing code.
+- 2026-12-08 02:03 Kept the prompt to four read only steps so it fits in a round that has just recovered from the usage limit.
+- 2026-12-08 02:03 Jev ranks run at 49 to 68 percent and advises a smaller task; this matches the read only choice.

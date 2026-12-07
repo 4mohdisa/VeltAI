@@ -6,12 +6,12 @@ Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress: step 1 (types and interface) not confirmed. Rounds 147 and 148 gave usage limits.
+Row 11 in progress: step 1 (types and interface) not confirmed. Rounds 140 to 148 gave usage limits or no result.
 Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Round 149 is a read only check (branch, src/lib/health files, tsc). If branch is loop/phase4 and tsc is 0, Row 11 step 2: mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled (default off), wire the mock.
+1. Round 150 is a read only check (branch, src/lib/health files, appleHealthEnabled grep, tsc). If branch is loop/phase4 and tsc is 0, Row 11 step 2: mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled (default off), wire the mock.
 2. Row 41 Apple Health part after row 11 step 2.
 3. Row 31 soak rounds on screens with no round yet (Try again paths). Run a full checkpoint (tsc and Jest) once results come back cleanly.
 4. Go race, parity and secrets gates when usage allows.
@@ -45,8 +45,9 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 Rounds 14 to 78: repeated 5 hour usage limits. No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
 Rounds 140 to 148: usage limit message or no result.
-Round 149: read only check (branch, src/lib/health files, tsc).
+Round 149: no usable result recorded.
+Round 150: read only check (branch, src/lib/health files, appleHealthEnabled grep, tsc).
 
-LATEST CLAUDE CODE REPORT: 5 hour usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 148.
+LATEST CLAUDE CODE REPORT: 5 hour usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 149.
 
 JEV SIGNALS (advisory only): Next action: run 49 to 68%, stop 22 to 27%, ask 10 to 24%. Last task completed cleanly: 2 to 3% likely. Risk of continuing without Isa: 1.2 to 1.7 on a 0 to 2 scale (advisory).
