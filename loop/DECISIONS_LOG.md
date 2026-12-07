@@ -19073,3 +19073,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 00:54 Kept the checkpoint over Jev's soak round 14 pick (90%): the loop marks this round as a checkpoint and the last full gate predates soak rounds 8 to 13. Soak round 14 follows next round.
 - 2026-12-08 00:54 Checkpoint round makes no feature changes; a failing test may get a minimal fix in its own file.
 - 2026-12-08 00:54 Kept the 5 numbered step limit from the notes for this prompt.
+- 2026-12-08 00:55 Re-ran checkpoint round 14 because the last Claude Code report was a 5-hour limit error with no work done (resets 4:40am Australia/Adelaide).
+- 2026-12-08 00:55 Kept the checkpoint ahead of Jev's soak pick, as in round 14, because the last full gate predates soak rounds 8 to 13.
+- 2026-12-08 00:55 Kept row 41 PARTIAL: WHOOP needs Isa's terms and Apple Health waits on row 11.
+- 2026-12-08 00:55 Kept Isa's 8 Dec decisions (rows 37 and 38 to the 3D project, row 39 data only, weigh-ins on Goals plus Apple Health).
