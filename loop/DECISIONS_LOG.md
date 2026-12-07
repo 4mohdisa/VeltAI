@@ -19231,3 +19231,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:12 Chose the smallest safe task because Jev confidence is low (0.09). Jev's ask and stop scores were not used: ask is never allowed, and stop needs the row 31 exit rule met, which is not yet true.
 - 2026-12-08 01:12 Notes trimmed under 600 words by merging repeated owner checks and parked items. No item was dropped.
 - 2026-12-08 01:12 Row 41 stays PARTIAL until WHOOP terms come from Isa or row 11 is done.
+- 2026-12-08 01:12 Latest report is the 5 hour usage limit, not a real failure. Per the notes, usage limit is not a stop reason, so the same read only checkpoint step is re-issued.
+- 2026-12-08 01:12 Stop and ask are not chosen. Row 41 is PARTIAL and row 31 is not met, so the stop rule does not apply, and ask is never used.
+- 2026-12-08 01:12 Jev signals (stop 34%, low confidence 0.06) are advisory only. The concrete reason to keep the checkpoint first is that shards 2/3 and 3/3 are still unrecorded and gate the soak rounds.
+- 2026-12-08 01:12 Checkpoint kept read only so no code changes land while the usage limit is recovering.
