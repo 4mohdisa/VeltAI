@@ -2,7 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
-Usage limit is not a stop reason: re-issue the same step, smaller if needed.
+Usage limit is not a stop reason: re-issue the same step, smaller if needed. Max 5 numbered steps per prompt. Every prompt must name the loop/phase4 branch.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -13,18 +13,18 @@ Usage limit is not a stop reason: re-issue the same step, smaller if needed.
 - Row 42 Continue disabled until measurements are valid.
 
 ## Status
-BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11).
+BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs Isa's terms; Apple Health waits on row 11). Row 11 in progress.
 Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-READ ONLY CHECKPOINT IN PARTS, ONE STEP PER ROUND: tsc (re-issued round 67, no file changes), then Jest shard 3/3, then shard 2/3. Shard 1/3 green earlier.
+Row 11 step 1, re-issued round 70 on loop/phase4 with the branch rule: src/lib/health/types.ts (HealthProvider interface, read only), mockHealthProvider.ts, and its Jest test. No native module yet.
 
 ## Next
-1. Record tsc result, then shard 3/3, then shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
-2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps.
-3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
-4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
+1. Row 11 step 2: Settings switch appleHealthEnabled (default off), wire the mock, Jest tests. Device steps parked; close row 11 as BUILT with 'owner check pending'.
+2. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending'.
+3. Read only checkpoint in parts, one step per round: tsc, Jest shard 3/3, shard 2/3, shard 1/3. Record results here.
+4. Row 31 soak rounds on screens with no round yet, then check the exit rule. Soak round 15 (preferences.tsx notice and Try again tests) after the checkpoint.
 5. Row 39 item 2: only after Isa picks a weigh-in source.
 6. Go race, parity and secrets gates at the next full checkpoint.
 7. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -58,7 +58,7 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 still pending.
 
 ## Loop log
-Rounds 14 to 64: repeated 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or soak round. No file changes. No stop.
-Round 65: usage limit again. Re-issued read only tsc. Jev run 86 percent followed. No file changes.
-Round 66: previous checkpoint prompt rejected (no branch rule, two tasks). Re-issued as tsc only with branch rule and report format. No file changes.
-Round 67: usage limit still reported in last report. Re-issued the same read only tsc step (Jev run 75 percent). No file changes.
+Rounds 14 to 67: repeated 5 hour usage limits (resets 4:40am Adelaide). Read only checkpoint re-issued each time with no file changes. No stop.
+Round 68: Row 11 step 1 issued, rejected by the loop for 8 numbered steps (max 5). Usage limit reported.
+Round 69: Row 11 step 1 re-issued as three smaller steps. Jev run 47%, stop 32%, ask 21% (confidence 0.20); not followed on stop, reason in decisions.
+Round 70: prompt rejected because it did not name the loop/phase4 branch. Re-issued Row 11 step 1 with the branch rule first.

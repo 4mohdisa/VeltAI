@@ -19408,3 +19408,15 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:32 Usage limit is not a stop reason, so the read only tsc step is re-issued unchanged, matching Jev's run choice (75 percent).
 - 2026-12-08 01:32 No file changes this round, so no risk while the 5 hour limit is in effect.
 - 2026-12-08 01:32 Jev's 'ask' signal ignored: Isa does not take questions in this loop.
+- 2026-12-08 01:33 Chose Row 11 step 1 over another read only tsc retry: the checkpoint prompt has been re-issued about 50 times under the usage limit with no result, and Row 11 is the next listed item.
+- 2026-12-08 01:33 Did not choose ask or stop: Rows 11, 41 (PARTIAL) and 31 still open, and the notes forbid stopping while any row is DIFFERENT or PARTIAL.
+- 2026-12-08 01:33 Jev ranked run at 82 percent; followed it. Its 'ask' and 'stop' options are excluded by the brief.
+- 2026-12-08 01:33 Device steps for Row 11 parked in OWNER_CHECKS_phase4.md as owner check pending, not blocking.
+- 2026-12-08 01:33 Re-issued Row 11 step 1 as three numbered steps, because the last prompt was rejected for having 8 steps (the maximum is 5). Usage limit is not a stop reason.
+- 2026-12-08 01:33 Chose the Row 11 mock step over the checkpoint: the checkpoint has failed about 50 times under the limit, and Row 11 is the only open build step.
+- 2026-12-08 01:33 Kept the native HealthKit module out of this step: it cannot be tested in the Simulator, so it waits for the device owner check.
+- 2026-12-08 01:33 Stop not chosen: rows 11 and 41 are still open and the row 31 exit rule is not met. Jev's stop signal (32%) is outweighed by these open rows; this reason is recorded here.
+- 2026-12-08 01:33 Re-issued Row 11 step 1 because the loop rejected the last prompt for not naming the loop/phase4 branch; the prompt now states the branch rule first.
+- 2026-12-08 01:33 Kept step 1 to three numbered steps, under the limit of 5, and split the Settings switch into step 2 as before.
+- 2026-12-08 01:33 Chose Row 11 step 1 over the checkpoint because the interface must exist before the Settings switch and the checkpoint can wait for the 5 hour limit to reset.
+- 2026-12-08 01:33 Jev advisory only: it ranks run 71%, but its risk and last-task score are low. Run is kept because the task is small and read only, so the risk is low.
