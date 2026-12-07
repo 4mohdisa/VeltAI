@@ -19447,3 +19447,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:36 Row 11 step 1 re-issued round 78 as one file (types.ts only) because the 5 hour usage limit has hit on each larger attempt; usage limit is not a stop reason.
 - 2026-12-08 01:36 Jev says the last task was unlikely to finish cleanly, but its signal reflects the usage limit, not a code failure, so the step stays read only and small.
 - 2026-12-08 01:36 Stop not chosen: rows 11 and 41 and soak row 31 are still PARTIAL or in progress.
+- 2026-12-08 01:37 Usage limit is not a stop reason: re-issued Row 11 step 1 unchanged (round 79), as the brief says.
+- 2026-12-08 01:37 Kept step 1 at one file because the last two attempts hit the limit; step 2 waits until step 1 reports green.
+- 2026-12-08 01:37 No new owner check added this round; the open list in OWNER_CHECKS_phase4.md already covers Row 11 and Row 41.
+- 2026-12-08 01:37 Re-issued Row 11 step 1 as round 80 because round 79 hit the usage limit; kept it to one file.
+- 2026-12-08 01:37 Added the loop/phase4 branch rule to the prompt, since the loop rejected the last prompt for omitting it.
+- 2026-12-08 01:37 Kept Jev signals out of the prompt (advisory only).
+- 2026-12-08 01:37 Chose the smallest safe step after repeated usage limits; the step was not split further because the file is one interface.

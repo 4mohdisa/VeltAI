@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 11 step 1 re-issued round 78, smaller: src/lib/health/types.ts only (read only, no native module, no mock yet).
+Row 11 step 1, re-issued round 80 with the branch rule added: src/lib/health/types.ts only (read only, no native module, no mock yet).
 
 ## Next
 1. Row 11 step 1 (current). Then step 2: src/lib/health/mockHealthProvider.ts and its Jest test; then Settings switch appleHealthEnabled (default off), wire mock. Device steps parked; row 11 BUILT with 'owner check pending'.
@@ -31,7 +31,8 @@ Row 11 step 1 re-issued round 78, smaller: src/lib/health/types.ts only (read on
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device: figure, Retry, goal scroll, activity, training days, body type, muscle rows, VoiceOver, grey flame, Strava card width.
 - Row 40 snowflake device. Row 33: seeded recapture, legal text, support address on 6.7 screen.
-- Activity step Continue button? Row 11 device: enable, grant Body Mass, add weight, see it on Goals.
+- Row 11 device: enable, grant Body Mass, add weight, see it on Goals.
+- Activity step Continue button?
 - figureLabel, figureLabelBack, settings.accountDetails.loadFailed need es and fr (post launch). Delete settings.accountDetails.savedOffline in en if unused.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
 - Row 41: WHOOP terms and logo files; Apple artwork licence once HealthKit is enabled. Row 39: Isa chooses weigh-in source.
@@ -54,7 +55,8 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending.
 
 ## Loop log
-Rounds 14 to 77: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
+Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Round 76: Row 11 step 1 re-issued as three files.
-Round 77: usage limit again. Re-issued unchanged.
-Round 78: usage limit again. Row 11 step 1 cut to types.ts only.
+Round 78: step cut to types.ts only.
+Round 79: usage limit again. Re-issued the same single file step.
+Round 80: prompt rejected by the loop because it lacked the loop/phase4 branch rule. Rewritten with the rule and the same single file step.
