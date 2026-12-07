@@ -19427,3 +19427,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:34 Kept the single step with three files and named loop/phase4 first, because round 70 was rejected for not naming the branch.
 - 2026-12-08 01:34 Followed Jev's 72% run signal; its low clean-finish estimate is noted, so the step stays small.
 - 2026-12-08 01:34 Condensed NOTES_phase4.md to fit the 600 word limit, merging repeated owner checks and parked items. No item was dropped.
+- 2026-12-08 01:34 Re-issued Row 11 step 1 as one step with three files, because the last report was a usage limit and not a real failure.
+- 2026-12-08 01:34 Kept the Jev run (72%) that was followed last round; this round follows it again.
+- 2026-12-08 01:34 Named loop/phase4 first and kept the prompt to one step, per the max-steps rule in the notes.
+- 2026-12-08 01:34 Rows 37 and 38 stay with the 3D project, so no body figure files are touched.
