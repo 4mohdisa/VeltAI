@@ -18942,3 +18942,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-07 20:31 Row 41 is BUILT with owner check pending (brand files), per the row rule that Isa-only steps are marked BUILT with that text.
 - 2026-12-07 20:31 Last report was flagged partly done (override 6). This is the one follow-up for that task, and the leftovers are parked, not worked on in another round.
 - 2026-12-07 20:31 No new strings. The streak fix reuses FlameGlyph, so the locale parity list does not change.
+- 2026-12-07 20:33 Chose the full checkpoint because EmptyState.tsx is shared and the last full gate was before the change (round 10).
+- 2026-12-07 20:33 Treated the CURRENT STATE header ('start with row 42') as stale: the round log and the rows show rows 42 to 39 built, and rows 39 and 41 were set BUILT with owner checks pending.
+- 2026-12-07 20:33 Row 41 is BUILT with 'owner check pending' (brand files), as the brief allows for owner-only steps. Not treated as DIFFERENT.
+- 2026-12-07 20:33 The soak has run rounds 1 to 11, past the 10-round exit rule. Stop after this checkpoint if it is green and no row is PARTIAL or DIFFERENT.
+- 2026-12-07 20:33 Jev advisory only: its 55% run versus 32% stop matches the checkpoint still being owed, so I kept the run.
