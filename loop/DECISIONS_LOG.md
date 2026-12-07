@@ -19647,3 +19647,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:59 Re-issued Row 11 step 1 as one small step after the 5 hour usage limit message. Usage limit is not a stop reason, and the step is the smallest unfinished piece.
 - 2026-12-08 01:59 Kept the prompt self-contained with the branch rule and report format, because the last handover left Claude Code with only a summary.
 - 2026-12-08 01:59 Limited the prompt to tsc only to save usage; Jest and Go wait for the checkpoint.
+- 2026-12-08 01:59 Re-issued Row 11 step 1 as a single small step after repeated usage limit messages; usage limit is not a stop reason.
+- 2026-12-08 01:59 Kept the prompt to one step with tsc only, so it fits the current budget and the 8 step limit.
+- 2026-12-08 01:59 Named the file path in full because the last rounds failed without a result and the session may have been reset.
