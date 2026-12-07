@@ -19138,3 +19138,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:02 Re-issued the checkpoint as read only with the branch check first, because the last prompt was rejected for not saying loop/phase4 only.
 - 2026-12-08 01:02 Kept the checkpoint as the single task this round: it is cheap, read only and gates the soak rounds that follow.
 - 2026-12-08 01:02 Did not ask Isa anything: the rejection and the usage limit are both handled by re-issuing the step.
+- 2026-12-08 01:02 Previous checkpoint hit the 5 hour usage limit, which is not a stop reason, so the same read only checkpoint is re-issued (fifth time) before any new work.
+- 2026-12-08 01:02 Checkpoint stays first because the last full gate predates soak rounds 8 to 13; green result unlocks soak round 13.
+- 2026-12-08 01:02 Jev signal (3 percent clean completion, low confidence 0.07) is noted but not used to change the plan: a read only round carries no risk to the repo.
