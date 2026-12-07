@@ -6,19 +6,19 @@ Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress (step 1 types, round 145). Row 31 soak: rounds 1 to 14 done.
+Row 11 in progress (step 1 types, round 146). Row 31 soak: rounds 1 to 14 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Current step
-Round 145: Row 11 step 1 re-issued (types and interface, tsc only). Round 144 result not received; rounds 140 to 144 gave usage limit messages or no result.
+Round 146: Row 11 step 1 re-issued as a tiny step (types and interface, tsc only). Rounds 140 to 145 gave usage limit messages or no result.
 
 ## Next
-1. Read the round 145 result. If green, Row 11 step 2: mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled (default off), wire mock.
+1. Read the round 146 result. If green, Row 11 step 2: mock provider in src/lib/health with a Jest test; Settings switch appleHealthEnabled (default off), wire the mock.
 2. Row 41 Apple Health part after row 11 step 2.
 3. Row 31 soak rounds on screens with no round yet (Try again paths). Run a full checkpoint (tsc and Jest) once results come back cleanly.
 4. Go race, parity and secrets gates when usage allows.
 5. Row 39 item 2 only after Isa picks a weigh-in source.
-6. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+6. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device: figure, Retry, goal scroll, activity, training days, body type, muscle rows, VoiceOver, grey flame, Strava card width.
@@ -49,9 +49,9 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint).
 ## Loop log
 Rounds 14 to 78: repeated 5 hour usage limits (resets 4:40am Adelaide). No stop.
 Rounds 81 to 139: usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132).
-Rounds 140 to 144: usage limit message or no result.
-Round 145: Row 11 step 1 re-issued as one small step (types, tsc only).
+Rounds 140 to 145: usage limit message or no result.
+Round 146: Row 11 step 1 re-issued as a tiny step (types only, tsc only).
 
-LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No result from rounds 140 to 144.
+LATEST CLAUDE CODE REPORT: usage limit message (resets 4:40am Adelaide). No usable result from rounds 140 to 145.
 
-JEV SIGNALS (advisory only): Next action: run 80%, stop 13%, ask 7% (confidence 0.70). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.2 on a 0 to 2 scale (confidence 0.55). Jev suggests running, which matches this choice.
+JEV SIGNALS (advisory only): Next action: run 68%, stop 22%, ask 10% (confidence 0.52). Last task completed cleanly: 2% likely. Risk of continuing without Isa: 1.2 on a 0 to 2 scale (confidence 0.67). Jev suggests running, which matches this choice.

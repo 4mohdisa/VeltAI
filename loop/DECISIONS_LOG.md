@@ -19667,3 +19667,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:02 Round 144 result was not received (latest report is the 5 hour usage limit), so Row 11 step 1 is re-issued as round 145 with the same small scope.
 - 2026-12-08 02:02 Step 1 limited to types and interface (tsc only) so one round can finish it; the mock provider waits for step 2.
 - 2026-12-08 02:02 Usage limit is not a stop reason, so the loop keeps running on Row 11 rather than switching rows.
+- 2026-12-08 02:02 Round 146: Row 11 step 1 re-issued as a tiny step (types and interface only, tsc only), because rounds 140 to 145 returned no usable result and the last report was a usage limit message.
+- 2026-12-08 02:02 Kept the read only HealthKit scope (four metrics) and the Health off by default rule from earlier decisions.
+- 2026-12-08 02:02 Did not run Jest this round: the step has no new behaviour to test yet.
