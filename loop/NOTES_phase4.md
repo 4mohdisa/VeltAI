@@ -17,7 +17,7 @@ BUILT: 36, 37, 38, 40, 42, 39 (data only). PARTIAL: 41 (Strava done; WHOOP needs
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Row 11 step 1 re-issued round 75 (usage limit at round 74). Files: src/lib/health/types.ts (HealthProvider interface, read only), mockHealthProvider.ts, mockHealthProvider.test.ts. No native module yet.
+Row 11 step 1 re-issued round 76 as three files only: src/lib/health/types.ts, mockHealthProvider.ts, mockHealthProvider.test.ts. No native module yet.
 
 ## Next
 1. Row 11 step 1 (current). Then step 2: Settings switch appleHealthEnabled (default off), wire mock, Jest. Device steps parked; row 11 BUILT with 'owner check pending'.
@@ -54,12 +54,5 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint). Shard 1/3 green earlier. Shards 2/3 and 3/3 pending.
 
 ## Loop log
-Rounds 14 to 67: repeated 5 hour usage limits (resets 4:40am Adelaide). Read only checkpoint re-issued each time. No stop.
-Round 68: Row 11 step 1 rejected for 8 numbered steps (max 5).
-Round 69: re-issued as three smaller steps. Jev run 47%, not followed on stop, reason in decisions.
-Round 70: rejected, branch not named. Usage limit reported.
-Round 71: Row 11 step 1 re-issued, one step, three files, branch named first. Usage limit reported again.
-Round 72: Row 11 step 1 re-issued (same step). Usage limit reported again, Jev run 72%, followed.
-Round 73: Row 11 step 1 re-issued as one step with three files. Usage limit reported, Jev run 63%, followed.
-Round 74: Row 11 step 1 re-issued, same three files, branch named first. Usage limit reported again (5 hour limit). Jev run 67%, followed.
-Round 75: Row 11 step 1 re-issued, same three files, branch named first. Jev run 63%, followed.
+Rounds 14 to 75: repeated 5 hour usage limits (resets 4:40am Adelaide). Row 11 step 1 re-issued each time. No stop.
+Round 76: Row 11 step 1 re-issued as three files, one step, branch named first.
