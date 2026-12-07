@@ -20,10 +20,10 @@ Row 31 soak: rounds 1 to 12 done. Round 13 (account.tsx) not yet confirmed.
 Last full checkpoint (tsc 0 errors, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-Checkpoint re-issued a 21st time as read only (5 hour limit hit again). Full tsc, then full Jest sharded 1/3 to 3/3. No file changes. If green, next is soak round 13 on src/app/profile/account.tsx.
+Checkpoint split into parts because the full run hit the 5 hour limit (21 times). Round now: tsc, then Jest shard 1/3 (read only). Next: shard 2/3, shard 3/3. No file changes. Then soak round 13 on src/app/profile/account.tsx.
 
 ## Next
-1. Record checkpoint result. If green: soak round 13 on src/app/profile/account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.
+1. Record checkpoint shard results. If green: soak round 13 on src/app/profile/account.tsx, then soak round 15 on src/app/profile/preferences.tsx notice and Try again tests.
 2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled) with tests; park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' once row 11 is done or Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
@@ -52,10 +52,10 @@ Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sig
 Subscription reads server record twice on open. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test act() warnings (non-failing). Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Strava Connect and Powered by Strava not wired. Streak test label numbering. Profile edit while loading or failed allows empty name (UX). Release builds show 'No plan yet' on Today's plan (owner decision). Soak record lags repo.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Usage limit is not a stop reason.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is the chart point. Manual entries win over Health samples on the same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Checkpoint split into parts after repeated usage limits.
 
 ## Gotchas
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. BODY3D_PLAN.md, assets/body3d and src/components/body are not ours. Prettier not a gate. Not fixed: Health read only tested against mock; wide Strava logo untested on device; purchases.ts getCustomerInfo swallows store failures (Isa's file rule).
 
 ## Last gate
-tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint re-issued a 21st time (read only); result in the round report.
+tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak rounds 8 to 13). Checkpoint split: tsc and shard 1/3 this round, shards 2/3 and 3/3 next.
