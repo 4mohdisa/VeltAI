@@ -19462,3 +19462,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 01:38 Kept the loop/phase4 branch rule in the prompt after round 80 was rejected for lacking it.
 - 2026-12-08 01:38 Jev advises a smaller task (last task clean 3%). Chose the smallest safe step: no file changes, one shard.
 - 2026-12-08 01:38 Row 11 step 1 stays on hold until the checkpoint is recorded, as the notes say.
+- 2026-12-08 01:38 Re-issued the round 82 checkpoint as round 83, read only, because the last report was the 5 hour usage limit and usage limit is not a stop reason.
+- 2026-12-08 01:38 Stop not chosen: rows 11, 31 and 41 are still PARTIAL or DIFFERENT, so the exit rule is not met.
+- 2026-12-08 01:38 Kept the checkpoint to tsc and one Jest shard so a limit hit costs the least work.
+- 2026-12-08 01:38 Jev signals (run 72 to 79 percent, last task clean 2 to 3 percent) only confirm a small read only step, so I kept it.
