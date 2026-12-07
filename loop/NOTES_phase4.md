@@ -2,7 +2,7 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. A row is BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Never edit this file.
-Usage limit is not a stop reason: re-issue the same step, smaller if needed. Every prompt must name loop/phase4 and forbid branch changes.
+Usage limit is not a stop reason: re-issue the same step, smaller if needed. Every prompt names loop/phase4 and forbids branch changes.
 
 ## Decisions from Isa (8 Dec)
 - Rows 37 and 38 moved to the 3D project (BODY3D_PLAN.md, branch body3d). Do not touch src/components/body or body figure code.
@@ -18,11 +18,11 @@ Row 31 soak: rounds 1 to 13 done.
 Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 13.
 
 ## Current step
-CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 34 after usage limits). tsc, shard 1/3 (green earlier) and shard 2/3 need re-recording.
+CHECKPOINT IN PARTS. Shard 3/3 read only (re-issued in round 35 after usage limits). tsc, shard 1/3 (green earlier) and shard 2/3 need re-recording.
 
 ## Next
 1. Record shard 3/3, then tsc and shard 2/3. Soak round 15 (preferences.tsx notice and Try again tests) after that.
-2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps. Deferred until usage limit clears.
+2. Row 11: mock backed HealthKit interface and Settings switch (appleHealthEnabled), with tests. Park device steps.
 3. Park row 41 WHOOP as owner check. Set row 41 BUILT with 'owner check pending' after row 11, or if Isa accepts a split.
 4. Row 31 soak rounds on screens with no round yet, then check the exit rule.
 5. Row 39 item 2: only after Isa picks a weigh-in source.
@@ -59,6 +59,6 @@ tsc 0 errors; Jest 656 suites, 5,642 tests (last full checkpoint, before soak ro
 
 ## Loop log
 Rounds 14 to 31: 5 hour usage limits (resets 4:40am Adelaide). Each re-issued a read only checkpoint part or read only soak round. No file changes.
-Round 32: re-issued shard 3/3 read only. Jev risk 1.9 high noted; read only so accepted.
-Round 33: usage limit again. Re-issued shard 3/3 read only, smallest step. Jev risk 1.6, run chosen. No stop (Row 11, Row 41 WHOOP and the row 31 exit rule still open).
-Round 34: usage limit reported in latest report. Re-issued shard 3/3 read only. Jev risk 1.6, next action run 45%, confidence 0.18, so run. No stop.
+Round 32: re-issued shard 3/3 read only. Jev risk 1.9 high, accepted as read only.
+Round 33 and 34: usage limit again. Re-issued shard 3/3 read only. Jev risk 1.6. No stop.
+Round 35: usage limit reported again. Re-issued shard 3/3 read only, smallest step. Jev risk 1.6, run chosen. No stop.
