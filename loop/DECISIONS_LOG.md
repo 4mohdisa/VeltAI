@@ -19747,3 +19747,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-08 02:10 Chose the read only checkpoint again because the last several rounds ended on the 5 hour usage limit before any file change; a tiny prompt is most likely to get a result.
 - 2026-12-08 02:10 Kept the usage limit as not a stop reason, per the brief and Isa's notes.
 - 2026-12-08 02:10 Prompt names the loop/phase4 rule at the top, as the notes require.
+- 2026-12-08 02:11 Chose the checkpoint over Row 11 step 2 because the loop note asks for a type check and full app suite before new feature work, and the last full checkpoint predates soak rounds 8 to 14.
+- 2026-12-08 02:11 Kept the run to one prompt with a stop if the branch is wrong, so a usage limit costs at most one round.
+- 2026-12-08 02:11 Jev advisory (run 84 percent) agrees with running; the stop and ask options are not met (usage limit is not a stop reason).

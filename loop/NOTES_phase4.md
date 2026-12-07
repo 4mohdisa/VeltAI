@@ -11,11 +11,11 @@ Row 11 in progress: step 1 (types and interface) not confirmed.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Read only checkpoint (round 165, 4 steps: branch, status, appleHealthEnabled grep, DIFFERENT/PARTIAL rows, tsc). No Jest.
-2. If tsc is 0: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
+1. Round 166: checkpoint (branch, DIFFERENT/PARTIAL rows, appleHealthEnabled grep, tsc, full Jest if tsc is 0). No file changes.
+2. If checkpoint is clean: Row 11 step 2 (mock provider in src/lib/health with Jest test; Settings switch appleHealthEnabled, default off).
 3. Row 41 Apple Health part after row 11 step 2.
 4. Row 31 soak rounds on screens with no round yet (Try again paths).
-5. Full Jest and Go race gates on a checkpoint round, when usage allows.
+5. Full Go race gate on a checkpoint round, when usage allows.
 6. Row 39 item 2 only after Isa picks a weigh-in source.
 7. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
@@ -43,8 +43,9 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 4 to 5 short numbered steps; over-sized prompts broke earlier rounds.
 
 ## Loop log
-Rounds 14 to 164: repeated 5 hour usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132). No stop.
-Round 165: read only checkpoint again (4 steps, branch rule at top, no Jest).
+Rounds 14 to 165: repeated 5 hour usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132). No stop.
+Round 165: read only checkpoint (4 steps, branch rule at top, no Jest). Usage limit again.
+Round 166: checkpoint with tsc and full Jest if tsc is 0. Read only.
 
 LATEST CLAUDE CODE REPORT: 5 hour usage limit (resets 4:40am Australia/Adelaide). No file changes reported.
-JEV SIGNALS (advisory only): Next action run 84 percent, stop 9 percent, ask 7 percent (confidence 0.76). Last task clean 2 percent. Risk of continuing 1.7 of 2 (confidence 0.48). Run kept: prompt is read only, stop rules not met, usage limit is not a stop reason. Smaller task chosen.
+JEV SIGNALS (advisory): Next action run 81 percent, stop 13 percent, ask 6 percent (confidence 0.72). Last task clean 3 percent. Risk of continuing 1.4 of 2 (confidence 0.17). Run kept: prompt is read only, stop rules not met, usage limit is not a stop reason.
