@@ -20479,3 +20479,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:56 Removed the stale handover note about the Insights title: the title shows in both the consent check and the full screen, so it is not a bug.
 - 2026-12-09 06:56 Chose privacy.tsx next because the handover lists it as the next soak and its AI switch push is a known double-push risk (fixed on ai-query and privacy in rounds 311 and 313).
 - 2026-12-09 06:56 Kept the report wording rule: say built and tested, never verified (loop note flag).
+- 2026-12-09 06:57 Round 321 privacy.tsx soak: whitespace only, no bug, counter continues (style fix does not reset it).
+- 2026-12-09 06:57 Chose history.tsx soak next, as the notes say. It is the next open soak item and a real flow bug candidate.
+- 2026-12-09 06:57 Kept Jev's 92 percent run signal, no reason to override.

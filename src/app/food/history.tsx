@@ -26,15 +26,16 @@ import { haptics } from '@/lib/haptics';
 import { dateLocale, formatCalories } from '@/lib/formatting';
 import { api } from '@/lib/api';
 import { useFoodStore } from '@/lib/data/foodStore';
-import { isoDate } from '@/lib/date/localDate';
+import { addDays, isoDate } from '@/lib/date/localDate';
 import { GYM_SESSION_HYDRATE_LIMIT } from '@/lib/data/hooks';
 import { storeInSession } from '@/lib/data/session';
+import { useLocalDay } from '@/lib/data/useLocalDay';
 import { closeOrFallback } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 
 const DAYS = 7;
 
-type DayRow = { iso: string; offset: number; kcal: number; gym: boolean };
+type DayRow = { iso: string; kcal: number; gym: boolean };
 
 /** Local-calendar ISO date `offset` days before today (not UTC — a user logging
  *  at 9pm must not see their evening meals land on tomorrow). */
@@ -44,10 +45,10 @@ function isoDaysAgo(offset: number): string {
   return isoDate(d);
 }
 
-/** "Today" / "Yesterday", else a short date in the app language (not the device's). */
-function labelFor(offset: number, iso: string, t: TFunction, language: string): string {
-  if (offset === 0) return t('foodLog.today');
-  if (offset === 1) return t('history.yesterday');
+/** "Today" / "Yesterday" against the day now, else a short date in the app language (not the device's). */
+function labelFor(iso: string, today: string, t: TFunction, language: string): string {
+  if (iso === today) return t('foodLog.today');
+  if (iso === addDays(today, -1)) return t('history.yesterday');
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(dateLocale(language), {
     weekday: 'short',
@@ -60,7 +61,7 @@ function labelFor(offset: number, iso: string, t: TFunction, language: string): 
 const asLoadError = (e: unknown): Error => (e instanceof Error ? e : new Error('Could not load history'));
 
 async function readDays(): Promise<DayRow[]> {
-  const days = Array.from({ length: DAYS }, (_, i) => ({ offset: i, iso: isoDaysAgo(i) }));
+  const days = Array.from({ length: DAYS }, (_, i) => ({ iso: isoDaysAgo(i) }));
   // Sessions come from the API rather than the gym store: the store's mapper
   // converts date to a display label ('Today', 'Mon 14 Jul') and loses the ISO
   // day we need to match against, so the store cannot answer this question.
@@ -75,7 +76,6 @@ async function readDays(): Promise<DayRow[]> {
   const summaries = await Promise.all(days.map((d) => api.foodLogs.summary(d.iso)));
   return days.map((d, i) => ({
     iso: d.iso,
-    offset: d.offset,
     kcal: summaries[i]?.calories ?? 0,
     gym: gymDays.has(d.iso),
   }));
@@ -95,6 +95,8 @@ function MealHistory() {
   const [error, setError] = useState<Error | null>(null);
   const [rows, setRows] = useState<DayRow[]>([]);
   const setSelectedDate = useFoodStore((s) => s.setSelectedDate);
+  // Past midnight the labels move on with the day, and the new day is read.
+  const today = useLocalDay();
 
   const openDay = (iso: string) => {
     setSelectedDate(iso);
@@ -112,7 +114,7 @@ function MealHistory() {
     });
   }, []);
 
-  useEffect(() => load(() => setLoading(false)), [load]);
+  useEffect(() => load(() => setLoading(false)), [load, today]);
 
   const onRefresh = useCallback(() => {
     haptics.impactLight(); // pull-to-refresh trigger
@@ -155,7 +157,7 @@ function MealHistory() {
       ) : (
         <Card padded={false}>
           {rows.map((day, i) => {
-            const label = labelFor(day.offset, day.iso, t, i18n.language);
+            const label = labelFor(day.iso, today, t, i18n.language);
             return (
               <Pressable
                 key={day.iso}
