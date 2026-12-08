@@ -46,7 +46,7 @@ func (p *PGStore) ensureProfile(ctx context.Context, userID string) error {
 	return err
 }
 
-const sessionCols = `id::text, user_id, date::text, name, notes, duration_minutes, created_at`
+const sessionCols = `id::text, user_id, date::text, name, notes, duration_minutes, created_at, strava_activity_id IS NOT NULL`
 
 func (p *PGStore) ListSessions(ctx context.Context, userID, from, to string, limit int) ([]Session, error) {
 	rows, err := p.q.Query(ctx, `
@@ -65,7 +65,7 @@ func (p *PGStore) ListSessions(ctx context.Context, userID, from, to string, lim
 	ids := []string{}
 	for rows.Next() {
 		var s Session
-		if err := rows.Scan(&s.ID, &s.UserID, &s.Date, &s.Name, &s.Notes, &s.DurationMinutes, &s.CreatedAt); err != nil {
+		if err := rows.Scan(&s.ID, &s.UserID, &s.Date, &s.Name, &s.Notes, &s.DurationMinutes, &s.CreatedAt, &s.Strava); err != nil {
 			return nil, err
 		}
 		s.Exercises = []Exercise{}
@@ -144,7 +144,7 @@ func (p *PGStore) CreateSession(ctx context.Context, s *Session) error {
 func (p *PGStore) GetSession(ctx context.Context, id string) (*Session, error) {
 	var s Session
 	err := p.q.QueryRow(ctx, `SELECT `+sessionCols+` FROM gym_sessions WHERE id::text = $1`, id).
-		Scan(&s.ID, &s.UserID, &s.Date, &s.Name, &s.Notes, &s.DurationMinutes, &s.CreatedAt)
+		Scan(&s.ID, &s.UserID, &s.Date, &s.Name, &s.Notes, &s.DurationMinutes, &s.CreatedAt, &s.Strava)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, ErrNotFound
 	}

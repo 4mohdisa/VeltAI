@@ -19832,3 +19832,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:22 Row 41 item (c): if the official Strava button file is missing, use a plain text button label, not a drawn logo, and park the file download on owner checks (keeps the Strava guideline and the 8 Dec decision).
 - 2026-12-09 00:22 Chose Row 41 item (c) because it is the only open PARTIAL row item that Claude Code can finish now; soak and Go race gate follow.
 - 2026-12-09 00:22 Jev ranked run 73%; kept run with one task per prompt, which matches the 8 Dec rule.
+- 2026-12-09 00:24 Chose the one allowed follow-up for Row 41 item (c) because the loop flagged it as partly done. If it is flagged again, the leftover goes to Parked and Row 41 stays PARTIAL.
+- 2026-12-09 00:24 The Powered by Strava label reads a strava flag from ListSessions, which comes from the existing strava_activity_id column. No new migration.
+- 2026-12-09 00:24 The label is English only, listed in ENGLISH_ONLY, per the Isa override on new strings.
+- 2026-12-09 00:24 The official Strava button stays an owner check. The plain text 'Connect with Strava' is the interim label, as the notes already allow.
+- 2026-12-09 00:24 Run the row 31 soak and the full Go race gate after this item, not before.
+- 2026-12-09 00:24 Kept the round 188 follow-up to one task (backend flag and type), because the last rejected prompt had 8 steps and the loop maximum is 5. The label moves to its own round.
+- 2026-12-09 00:24 Used a 5 step prompt to satisfy the loop's current limit, even though the brief allows 8.
+- 2026-12-09 00:24 Stop-and-report rule added for step 1: if the change spreads beyond the handler and pg.go, it goes to BLOCKED instead of being widened.
+- 2026-12-09 00:24 Jev advised ask at 41 percent; not used, since the loop never asks Isa. Jev's run choice (53 percent) agrees with the pick.

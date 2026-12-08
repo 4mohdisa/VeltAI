@@ -216,6 +216,45 @@ func TestPG_ListSessionsDateRange(t *testing.T) {
 	}
 }
 
+func TestPG_ListSessionsMarksStravaImports(t *testing.T) {
+	pool := testPool(t)
+	store := NewPGStore(pool)
+	ctx := context.Background()
+	user := testUser(t, pool, "user_pg_session_strava")
+
+	cases := []struct {
+		name       string
+		date       string
+		activityID *string
+		want       bool
+	}{
+		{"imported from Strava", "2026-11-20", ptrTo("987654321"), true},
+		{"logged in the app", "2026-11-10", nil, false},
+	}
+	for _, tc := range cases {
+		if _, err := pool.Exec(ctx,
+			`INSERT INTO gym_sessions (user_id, date, strava_activity_id) VALUES ($1, $2::date, $3)`,
+			user, tc.date, tc.activityID); err != nil {
+			t.Fatalf("seed %s: %v", tc.name, err)
+		}
+	}
+
+	got, err := store.ListSessions(ctx, user, "", "", 0)
+	if err != nil {
+		t.Fatalf("ListSessions: %v", err)
+	}
+	if len(got) != len(cases) {
+		t.Fatalf("ListSessions = %d sessions, want %d", len(got), len(cases))
+	}
+	for i, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got[i].Date != tc.date || got[i].Strava != tc.want {
+				t.Fatalf("session %d = %s strava %v, want %s strava %v", i, got[i].Date, got[i].Strava, tc.date, tc.want)
+			}
+		})
+	}
+}
+
 func TestPG_ExerciseLifecycle(t *testing.T) {
 	pool := testPool(t)
 	store := NewPGStore(pool)

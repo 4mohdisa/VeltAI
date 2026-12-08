@@ -751,6 +751,8 @@ export type GymSession = {
   duration_minutes: number | null;
   created_at: string;
   exercises?: GymExercise[];
+  /** True for a session imported from Strava (GET /api/gym/sessions). */
+  strava?: boolean;
 };
 export type GymSessionInput = {
   date: string; // YYYY-MM-DD — required: POST /api/gym/sessions 400s without it

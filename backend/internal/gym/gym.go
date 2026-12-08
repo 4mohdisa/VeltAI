@@ -29,6 +29,9 @@ type Session struct {
 	DurationMinutes *int       `json:"duration_minutes"`
 	CreatedAt       time.Time  `json:"created_at"`
 	Exercises       []Exercise `json:"exercises"`
+	// Strava is true for a session imported from Strava (strava_activity_id set),
+	// so the app can show Strava's attribution beside it.
+	Strava bool `json:"strava"`
 	// IdempotencyKey is set from the Idempotency-Key header (offline-queue replay);
 	// a partial unique index makes a replay return the existing session.
 	IdempotencyKey string `json:"-"`
