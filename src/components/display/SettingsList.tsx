@@ -33,6 +33,8 @@ export type SettingsRowProps = {
   kind?: 'link' | 'toggle' | 'plain';
   switchValue?: boolean;
   onToggle?: (value: boolean) => void;
+  /** A toggle that cannot be changed right now, shown dimmed. */
+  disabled?: boolean;
   /** VoiceOver hint: what turning a toggle on, or pressing a link, does. */
   accessibilityHint?: string;
   onPress?: () => void;
@@ -107,11 +109,12 @@ function Row({ row, showDivider }: { row: SettingsRowProps; showDivider: boolean
           <Switch
             value={!!row.switchValue}
             onValueChange={row.onToggle}
+            disabled={row.disabled}
             trackColor={{ true: color.primary, false: color.light2 }}
             accessibilityRole="switch"
             accessibilityLabel={row.label}
             accessibilityHint={row.accessibilityHint}
-            accessibilityState={{ checked: !!row.switchValue }}
+            accessibilityState={{ checked: !!row.switchValue, disabled: !!row.disabled }}
           />
         ) : kind === 'link' ? (
           // Decorative disclosure chevron — hidden from VoiceOver (the row is labeled).

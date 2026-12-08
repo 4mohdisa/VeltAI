@@ -2,10 +2,9 @@
 // rules survive a relaunch. A missing or unreadable record reads as the initial
 // state, and one that could not be read is not written over; no call throws.
 import { readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
-import { FEATURE_KEYS, type FeatureKey } from './features';
+import { isFeatureKey } from './features';
 import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from './throttle';
 
-const isFeatureKey = (key: unknown): key is FeatureKey => (FEATURE_KEYS as readonly unknown[]).includes(key);
 
 function isPromptState(value: unknown): value is FeedbackPromptState {
   const v = value as FeedbackPromptState | null;
@@ -15,8 +14,7 @@ function isPromptState(value: unknown): value is FeedbackPromptState {
     typeof v.sessionCount === 'number' &&
     (v.lastPromptAt === null || typeof v.lastPromptAt === 'number') &&
     typeof v.lastPromptByFeature === 'object' &&
-    v.lastPromptByFeature !== null &&
-    Array.isArray(v.dontAskAgain)
+    v.lastPromptByFeature !== null
   );
 }
 
@@ -36,7 +34,6 @@ export async function loadFeedbackPromptState(): Promise<FeedbackPromptState> {
       lastPromptByFeature: Object.fromEntries(
         Object.entries(parsed.lastPromptByFeature).filter(([k, v]) => isFeatureKey(k) && typeof v === 'number'),
       ),
-      dontAskAgain: parsed.dontAskAgain.filter(isFeatureKey),
     };
   } catch {
     return INITIAL_FEEDBACK_PROMPT_STATE;

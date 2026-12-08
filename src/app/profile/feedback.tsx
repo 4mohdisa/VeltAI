@@ -22,6 +22,7 @@ import { isText, listOf, orNull, withFields } from '@/lib/data/gymShapes';
 import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
+import { FEATURE_KEYS } from '@/lib/feedback/features';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 
@@ -53,6 +54,8 @@ function FeedbackForms({ session }: { session: number }) {
   const [sending, setSending] = useState(false);
   const askForFeedback = useSettingsStore((s) => s.askForFeedback);
   const setAskForFeedback = useSettingsStore((s) => s.setAskForFeedback);
+  const dontAskAgain = useSettingsStore((s) => s.dontAskAgain);
+  const setFeatureDontAskAgain = useSettingsStore((s) => s.setFeatureDontAskAgain);
 
   const mine = useApi<FeedbackItem[]>(() => api.feedback.list(), [], [], isFeedbackItems);
 
@@ -135,6 +138,16 @@ function FeedbackForms({ session }: { session: number }) {
             onToggle: setAskForFeedback,
           },
         ]}
+      />
+      <SettingsList
+        title={t('feedback.dontAskTitle')}
+        rows={FEATURE_KEYS.map((feature) => ({
+          label: t(`feedback.features.${feature}`),
+          kind: 'toggle',
+          switchValue: dontAskAgain.includes(feature),
+          onToggle: (value: boolean) => setFeatureDontAskAgain(feature, value),
+          disabled: !askForFeedback,
+        }))}
       />
       <MyFeedback items={mine.data} loading={mine.loading} isError={mine.isError} onRetry={mine.refetch} />
     </Screen>

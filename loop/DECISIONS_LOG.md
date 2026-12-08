@@ -20051,3 +20051,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:27 Round 229 switch is built per the latest report; the checkpoint it asks for runs first because it touched launch, sign-out and the throttle.
 - 2026-12-09 02:27 The per feature 'don't ask again' control moves to round 231, one component per prompt.
 - 2026-12-09 02:27 Chosen over the per feature control because the report explicitly requests the checkpoint and it gates every later round.
+- 2026-12-09 02:28 Chose the 14a 'don't ask again' control because it is the only open PARTIAL build item and the throttle already reads dontAskAgain, so it is a small, contained change.
+- 2026-12-09 02:28 Kept the new control in one prompt with one component (the Help and feedback switch list), following the one component per prompt rule.
+- 2026-12-09 02:28 Asked for only changed-file Jest tests this round, because round 230 ran the full checkpoint and the next checkpoint is due later.
+- 2026-12-09 02:28 New strings stay en only and are listed in ENGLISH_ONLY, per Isa's English only override.

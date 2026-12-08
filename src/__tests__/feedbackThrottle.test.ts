@@ -7,6 +7,7 @@ import {
   canRateFeature,
   INITIAL_FEEDBACK_PROMPT_STATE,
   recordPrompt,
+  type FeedbackPrefs,
   type FeedbackPromptState,
 } from '@/lib/feedback/throttle';
 
@@ -21,8 +22,12 @@ const ready = (over: Partial<FeedbackPromptState> = {}): FeedbackPromptState => 
   ...over,
 });
 
-const reason = (state: FeedbackPromptState, now = T0, duringAction = false, askForFeedback = true) =>
-  canPromptFeature(state, 'barcode_scan', now, duringAction, askForFeedback);
+/** Asked for feedback, no feature excluded: the defaults in Settings. */
+const ASK: FeedbackPrefs = { askForFeedback: true, dontAskAgain: [] };
+const OFF: FeedbackPrefs = { ...ASK, askForFeedback: false };
+
+const reason = (state: FeedbackPromptState, now = T0, duringAction = false, prefs = ASK) =>
+  canPromptFeature(state, 'barcode_scan', now, duringAction, prefs);
 
 describe('feature keys', () => {
   test('the after-purchase keys are kept out of the in-use list', () => {
@@ -39,13 +44,14 @@ describe('canPromptFeature', () => {
   });
 
   test('disabled when Ask me for feedback is off, before every other rule', () => {
-    expect(reason(ready(), T0, false, false)).toEqual({ allowed: false, reason: 'disabled' });
-    expect(reason(INITIAL_FEEDBACK_PROMPT_STATE, T0, true, false).reason).toBe('disabled');
-    expect(reason(ready({ lastPromptAt: T0, lastPromptByFeature: { barcode_scan: T0 } }), T0, false, false).reason).toBe('disabled');
+    expect(reason(ready(), T0, false, OFF)).toEqual({ allowed: false, reason: 'disabled' });
+    expect(reason(INITIAL_FEEDBACK_PROMPT_STATE, T0, true, OFF).reason).toBe('disabled');
+    expect(reason(ready({ lastPromptAt: T0, lastPromptByFeature: { barcode_scan: T0 } }), T0, false, OFF).reason).toBe('disabled');
+    expect(reason(ready(), T0, false, { ...OFF, dontAskAgain: ['barcode_scan'] }).reason).toBe('disabled');
   });
 
   test('allowed when Ask me for feedback is on and no other rule holds', () => {
-    expect(reason(ready(), T0, false, true)).toEqual({ allowed: true, reason: 'allowed' });
+    expect(reason(ready(), T0, false, ASK)).toEqual({ allowed: true, reason: 'allowed' });
   });
 
   test('first_session until the second session', () => {
@@ -59,9 +65,9 @@ describe('canPromptFeature', () => {
   });
 
   test('dont_ask_again blocks only the features listed', () => {
-    const state = ready({ dontAskAgain: ['barcode_scan'] });
-    expect(reason(state)).toEqual({ allowed: false, reason: 'dont_ask_again' });
-    expect(canPromptFeature(state, 'photo_scan', T0, false, true)).toEqual({ allowed: true, reason: 'allowed' });
+    const prefs = { ...ASK, dontAskAgain: ['barcode_scan' as const] };
+    expect(reason(ready(), T0, false, prefs)).toEqual({ allowed: false, reason: 'dont_ask_again' });
+    expect(canPromptFeature(ready(), 'photo_scan', T0, false, prefs)).toEqual({ allowed: true, reason: 'allowed' });
   });
 
   test('feature_cooldown until exactly 30 days after that feature was asked', () => {
@@ -83,7 +89,7 @@ describe('canPromptFeature', () => {
 
   test('the cooldown of one feature does not block another', () => {
     const state = ready({ lastPromptByFeature: { barcode_scan: T0 - 2 * DAY } });
-    expect(canPromptFeature(state, 'gym_session', T0, false, true).allowed).toBe(true);
+    expect(canPromptFeature(state, 'gym_session', T0, false, ASK).allowed).toBe(true);
   });
 
   test('daily_limit until exactly 24 hours after any prompt', () => {
@@ -109,13 +115,13 @@ describe('canPromptFeature', () => {
     const state = recordPrompt(ready(), 'barcode_scan', lateNight);
     // The same feature is held by its 30 day cooldown first; another feature reaches the daily limit.
     expect(reason(state, afterMidnight).allowed).toBe(false);
-    expect(canPromptFeature(state, 'goals', afterMidnight, false, true)).toEqual({ allowed: false, reason: 'daily_limit' });
+    expect(canPromptFeature(state, 'goals', afterMidnight, false, ASK)).toEqual({ allowed: false, reason: 'daily_limit' });
   });
 });
 
 describe('recordPrompt', () => {
   test('returns a new state with the prompt recorded and leaves the input unchanged', () => {
-    const input = ready({ lastPromptByFeature: { goals: T0 - 40 * DAY }, dontAskAgain: ['streaks'] });
+    const input = ready({ lastPromptByFeature: { goals: T0 - 40 * DAY } });
     const snapshot = structuredClone(input);
 
     const next = recordPrompt(input, 'barcode_scan', T0);
@@ -133,8 +139,8 @@ describe('recordPrompt', () => {
   test('a recorded prompt then blocks that feature and, for a day, every other one', () => {
     const next = recordPrompt(ready(), 'barcode_scan', T0);
     expect(reason(next, T0 + HOUR).reason).toBe('feature_cooldown');
-    expect(canPromptFeature(next, 'goals', T0 + HOUR, false, true).reason).toBe('daily_limit');
-    expect(canPromptFeature(next, 'goals', T0 + DAY, false, true).allowed).toBe(true);
+    expect(canPromptFeature(next, 'goals', T0 + HOUR, false, ASK).reason).toBe('daily_limit');
+    expect(canPromptFeature(next, 'goals', T0 + DAY, false, ASK).allowed).toBe(true);
   });
 });
 
@@ -143,12 +149,11 @@ describe('rating from Settings', () => {
     expect(canRateFeature(INITIAL_FEEDBACK_PROMPT_STATE, 'barcode_scan', T0)).toBe(true);
   });
 
-  test('the 30 day, one a day and do not ask again rules do', () => {
+  test('the 30 day and one a day rules do', () => {
     const rated = recordPrompt(INITIAL_FEEDBACK_PROMPT_STATE, 'barcode_scan', T0);
     expect(canRateFeature(rated, 'goals', T0 + DAY - 1)).toBe(false);
     expect(canRateFeature(rated, 'goals', T0 + DAY)).toBe(true);
     expect(canRateFeature(rated, 'barcode_scan', T0 + 30 * DAY - 1)).toBe(false);
     expect(canRateFeature(rated, 'barcode_scan', T0 + 30 * DAY)).toBe(true);
-    expect(canRateFeature(ready({ dontAskAgain: ['goals'] }), 'goals', T0)).toBe(false);
   });
 });

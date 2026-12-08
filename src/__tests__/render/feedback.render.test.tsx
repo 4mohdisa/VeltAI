@@ -11,7 +11,7 @@ import { useToastStore } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
-import { act, findAll, renderScreen } from './helpers';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 const mockPost = jest.fn();
 
@@ -116,6 +116,47 @@ test('Ask me for feedback shows on, with its helper, and toggling it calls the s
   });
   expect(setAskForFeedback).toHaveBeenCalledWith(false);
   useSettingsStore.getState().reset();
+});
+
+describe("Don't ask about this feature", () => {
+  const featureSwitch = (tree: Tree, name: string) => byLabel(tree, name, 'switch');
+
+  afterEach(() => useSettingsStore.getState().reset());
+
+  test('lists every feature, on for those chosen and off for the rest', async () => {
+    useSettingsStore.setState({ dontAskAgain: ['goals'] });
+    const tree = await render();
+    expect(allText(tree)).toContain(en.feedback.dontAskTitle);
+    expect(featureSwitch(tree, en.feedback.features.goals).props.value).toBe(true);
+    expect(featureSwitch(tree, en.feedback.features.streaks).props.value).toBe(false);
+    for (const name of Object.values(en.feedback.features)) {
+      expect(featureSwitch(tree, name).props.disabled).toBeFalsy();
+    }
+  });
+
+  test('turning one on changes that feature only', async () => {
+    const tree = await render();
+    await act(async () => {
+      featureSwitch(tree, en.feedback.features.barcode_scan).props.onValueChange(true);
+    });
+    expect(useSettingsStore.getState().dontAskAgain).toEqual(['barcode_scan']);
+    expect(featureSwitch(tree, en.feedback.features.barcode_scan).props.value).toBe(true);
+    expect(featureSwitch(tree, en.feedback.features.photo_scan).props.value).toBe(false);
+
+    await act(async () => {
+      featureSwitch(tree, en.feedback.features.barcode_scan).props.onValueChange(false);
+    });
+    expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
+  });
+
+  test('disabled, keeping their values, while Ask me for feedback is off', async () => {
+    useSettingsStore.setState({ askForFeedback: false, dontAskAgain: ['goals'] });
+    const tree = await render();
+    const goals = featureSwitch(tree, en.feedback.features.goals);
+    expect(goals.props.disabled).toBe(true);
+    expect(goals.props.accessibilityState).toEqual({ checked: true, disabled: true });
+    expect(featureSwitch(tree, en.feedback.features.streaks).props.disabled).toBe(true);
+  });
 });
 
 test('with the switch off, the request has only category and the trimmed message', async () => {

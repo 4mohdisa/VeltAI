@@ -22,12 +22,15 @@ export const STORAGE_KEYS = {
   // The registered device push token and platform (JSON). Not in the sign-out
   // key list: removePushToken deletes it only after the server removed the token.
   pushToken: 'lume.pushToken',
-  // The feature feedback prompt state (JSON): session count, last prompt times and
-  // don't ask again. Kept across sign-outs, like the priming answer.
+  // The feature feedback prompt state (JSON): session count and last prompt times.
+  // Kept across sign-outs, like the priming answer.
   feedbackPrompt: 'lume.feedbackPrompt',
   // The "Ask me for feedback" switch ('0' = off). Cleared on sign-out, like the
   // other settings, so the next account starts with it on.
   askForFeedback: 'lume.askForFeedback',
+  // The features the user asked not to be asked about (JSON array of feature keys).
+  // Cleared on sign-out, like the switch above.
+  feedbackDontAskAgain: 'lume.feedbackDontAskAgain',
 } as const;
 
 /** Rejects when the read failed; null only when nothing is stored. For a caller that

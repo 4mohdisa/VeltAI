@@ -32,13 +32,15 @@ export function FeatureFeedbackChip({
   const prompted = useRef<{ before: FeedbackPromptState; at: number } | null>(null);
   const sendingRef = useRef(false);
   const askForFeedback = useSettingsStore((s) => s.askForFeedback);
-  if (shown && (duringAction || !askForFeedback)) setShown(false);
+  const dontAskAgain = useSettingsStore((s) => s.dontAskAgain);
+  const blockedByUser = !askForFeedback || dontAskAgain.includes(use.feature);
+  if (shown && (duringAction || blockedByUser)) setShown(false);
 
   useEffect(() => {
     let alive = true;
     void loadFeedbackPromptState().then((loaded) => {
       const now = Date.now();
-      if (!alive || !isRecentUse(use, now) || !canPromptFeature(loaded, use.feature, now, duringAction, askForFeedback).allowed) return;
+      if (!alive || !isRecentUse(use, now) || !canPromptFeature(loaded, use.feature, now, duringAction, { askForFeedback, dontAskAgain }).allowed) return;
       setShown(true);
       prompted.current = { before: loaded, at: now };
       saveFeedbackPromptState(recordPrompt(loaded, use.feature, now)).catch(() => undefined);
@@ -46,7 +48,7 @@ export function FeatureFeedbackChip({
     return () => {
       alive = false;
     };
-  }, [use, duringAction, askForFeedback]);
+  }, [use, duringAction, askForFeedback, dontAskAgain]);
 
   if (!shown) return null;
 

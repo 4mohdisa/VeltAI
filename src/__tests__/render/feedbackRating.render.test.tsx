@@ -146,7 +146,6 @@ describe('throttle', () => {
   test.each([
     ['rated within 30 days', { lastPromptByFeature: { goals: NOW - 30 * DAY + 1 }, lastPromptAt: NOW - 30 * DAY + 1 }],
     ['another feature rated within a day', { lastPromptByFeature: { export: NOW - DAY + 1 }, lastPromptAt: NOW - DAY + 1 }],
-    ["don't ask again", { dontAskAgain: ['goals' as const] }],
   ])('%s: says so and does not send', async (_name, over) => {
     const tree = await render(over);
     await pick(tree, features.goals);
@@ -155,6 +154,19 @@ describe('throttle', () => {
     await press(tree, rating.send, 'button');
     expect(mockPost).not.toHaveBeenCalled();
   });
+
+  test.each([true, false])(
+    "a feature the user asked not to be asked about can still be rated (Ask me for feedback %s)",
+    async (askForFeedback) => {
+      useSettingsStore.setState({ askForFeedback, dontAskAgain: ['goals'] });
+      const tree = await render();
+      await pick(tree, features.goals);
+      expect(allText(tree)).not.toContain(rating.recent);
+      await press(tree, rating.send, 'button');
+      expect(mockPost).toHaveBeenCalledWith(expect.objectContaining({ feature: 'goals' }));
+      useSettingsStore.getState().reset();
+    },
+  );
 
   test('a sent rating holds back that feature, not the day', async () => {
     const tree = await render();

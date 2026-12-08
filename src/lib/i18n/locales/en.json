@@ -132,6 +132,7 @@
     "includeDeviceHint": "Adds the app version and your device model to this message",
     "askForFeedback": "Ask me for feedback",
     "askForFeedbackHelper": "Lume may ask now and then whether a feature you just used was useful.",
+    "dontAskTitle": "Don't ask about this feature",
     "send": "Send",
     "sent": "Thanks, your feedback was sent.",
     "error": "Couldn't send your feedback. Check your connection and try again.",

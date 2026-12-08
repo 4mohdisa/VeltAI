@@ -13,6 +13,7 @@ import { isObject, withFields } from '@/lib/data/gymShapes';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { calorieFloor, withCalorieFloor } from '@/lib/onboarding/deriveTargets';
+import { isFeatureKey, type FeatureKey } from '@/lib/feedback/features';
 import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
 import { getItem, readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import type { Sex } from '@/lib/types';
@@ -69,6 +70,8 @@ type SettingsState = {
   appleHealthEnabled: boolean;
   /** Whether feature feedback chips may show. On until the user turns it off. */
   askForFeedback: boolean;
+  /** Features the user asked not to be asked about; their chips never show. */
+  dontAskAgain: FeatureKey[];
 
   setSystem: (system: 'metric' | 'imperial') => void;
   setUnit: (dimension: UnitDimension, value: string) => void;
@@ -89,6 +92,8 @@ type SettingsState = {
   setAppleHealthEnabled: (enabled: boolean) => void;
   /** Saved on the device at once; re-read at launch by hydrateAskForFeedback. */
   setAskForFeedback: (on: boolean) => void;
+  /** Adds or removes one feature from dontAskAgain; saved on the device at once. */
+  setFeatureDontAskAgain: (feature: FeatureKey, value: boolean) => void;
   /** Sign-out: back to defaults. */
   reset: () => void;
 };
@@ -106,6 +111,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   analyticsEnabled: false,
   appleHealthEnabled: false,
   askForFeedback: true,
+  dontAskAgain: [],
 
   setSystem: (system) => set({ units: system === 'imperial' ? IMPERIAL_PREFERENCES : METRIC_PREFERENCES }),
   setUnit: (dimension, value) =>
@@ -152,6 +158,12 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     set({ askForFeedback });
     void setItem(STORAGE_KEYS.askForFeedback, askForFeedback ? '1' : '0');
   },
+  setFeatureDontAskAgain: (feature, value) => {
+    const others = get().dontAskAgain.filter((key) => key !== feature);
+    const dontAskAgain = value ? [...others, feature] : others;
+    set({ dontAskAgain });
+    void setItem(STORAGE_KEYS.feedbackDontAskAgain, JSON.stringify(dontAskAgain));
+  },
   // Sign-out: back to defaults, analyticsEnabled INCLUDED. Under opt-out this
   // field was deliberately excluded so a sign-out could not re-enable
   // collection; under opt-in (2026-08-09) the default is false, so resetting it
@@ -175,6 +187,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       analyticsEnabled: false,
       appleHealthEnabled: false,
       askForFeedback: true,
+      dontAskAgain: [],
     });
   },
 }));
@@ -195,11 +208,21 @@ useUserStore.subscribe((user, was) => {
   }
 });
 
-/** Re-applies the saved "Ask me for feedback" switch at launch: only a saved '0' turns it
- *  off, so nothing saved or a failed read leaves it on. */
-export async function hydrateAskForFeedback(): Promise<void> {
-  const saved = await getItem(STORAGE_KEYS.askForFeedback);
-  useSettingsStore.setState({ askForFeedback: saved !== '0' });
+/** Re-applies the saved feedback settings at launch. Only a saved '0' turns "Ask me for
+ *  feedback" off; don't ask again keeps the feature keys this build knows. Nothing saved, an
+ *  unreadable value or a failed read leaves the defaults. */
+export async function hydrateFeedbackSettings(): Promise<void> {
+  const [ask, dontAsk] = await Promise.all([getItem(STORAGE_KEYS.askForFeedback), getItem(STORAGE_KEYS.feedbackDontAskAgain)]);
+  useSettingsStore.setState({ askForFeedback: ask !== '0', dontAskAgain: savedFeatureKeys(dontAsk) });
+}
+
+function savedFeatureKeys(raw: string | null): FeatureKey[] {
+  try {
+    const saved: unknown = JSON.parse(raw ?? '[]');
+    return Array.isArray(saved) ? saved.filter(isFeatureKey) : [];
+  } catch {
+    return [];
+  }
 }
 
 // --- Saved notification settings ----------------------------------------------

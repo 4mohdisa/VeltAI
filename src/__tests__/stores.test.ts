@@ -4,7 +4,8 @@ import { todayISO } from '@/lib/data/mappers';
 import { useFoodStore, type StoredFoodItem } from '@/lib/data/foodStore';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useUserStore } from '@/lib/data/userStore';
-import { aiGoals, hydrateAskForFeedback, useSettingsStore } from '@/lib/settings/store';
+import { aiGoals, hydrateFeedbackSettings, useSettingsStore } from '@/lib/settings/store';
+import { canPromptFeature, INITIAL_FEEDBACK_PROMPT_STATE } from '@/lib/feedback/throttle';
 import * as secureStoreMock from './mocks/expoSecureStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { mockGymSessions, mockMeals, mockSavedFoods, mockStreak, mockUser } from '@/lib/mock/data';
@@ -438,7 +439,7 @@ describe('Ask me for feedback', () => {
   /** The in-memory store re-seeds on launch, then the saved switch is read back. */
   const relaunch = async () => {
     useSettingsStore.setState({ askForFeedback: true });
-    await hydrateAskForFeedback();
+    await hydrateFeedbackSettings();
     return useSettingsStore.getState().askForFeedback;
   };
 
@@ -452,5 +453,52 @@ describe('Ask me for feedback', () => {
     await expect(relaunch()).resolves.toBe(false);
     useSettingsStore.getState().setAskForFeedback(true);
     await expect(relaunch()).resolves.toBe(true);
+  });
+});
+
+describe("Don't ask about this feature", () => {
+  const NOW = Date.UTC(2026, 10, 27, 9, 0, 0);
+  const SECOND_SESSION = { ...INITIAL_FEEDBACK_PROMPT_STATE, sessionCount: 2 };
+
+  beforeEach(() => {
+    secureStoreMock.__reset();
+    useSettingsStore.getState().reset();
+    jest.useFakeTimers({ now: NOW });
+  });
+  afterEach(() => jest.useRealTimers());
+
+  /** The prompt rules as the chip runs them, on the settings in the store now. */
+  const allowed = (feature: 'barcode_scan' | 'goals') => {
+    const { askForFeedback, dontAskAgain } = useSettingsStore.getState();
+    return canPromptFeature(SECOND_SESSION, feature, Date.now(), false, { askForFeedback, dontAskAgain });
+  };
+
+  test('blocks prompts for that feature only, and turning it off allows them again', () => {
+    useSettingsStore.getState().setFeatureDontAskAgain('barcode_scan', true);
+    expect(allowed('barcode_scan')).toEqual({ allowed: false, reason: 'dont_ask_again' });
+    expect(allowed('goals')).toEqual({ allowed: true, reason: 'allowed' });
+
+    useSettingsStore.getState().setFeatureDontAskAgain('barcode_scan', false);
+    expect(allowed('barcode_scan')).toEqual({ allowed: true, reason: 'allowed' });
+  });
+
+  test('survives a relaunch, and sign-out clears it', async () => {
+    useSettingsStore.getState().setFeatureDontAskAgain('goals', true);
+    useSettingsStore.getState().setFeatureDontAskAgain('streaks', true);
+    useSettingsStore.setState({ dontAskAgain: [] });
+    await hydrateFeedbackSettings();
+    expect(useSettingsStore.getState().dontAskAgain).toEqual(['goals', 'streaks']);
+
+    useSettingsStore.getState().reset();
+    expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
+  });
+
+  test('a saved value that is not a list of known features reads as none', async () => {
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals', 'retired_feature']));
+    await hydrateFeedbackSettings();
+    expect(useSettingsStore.getState().dontAskAgain).toEqual(['goals']);
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', '{not json');
+    await hydrateFeedbackSettings();
+    expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
   });
 });

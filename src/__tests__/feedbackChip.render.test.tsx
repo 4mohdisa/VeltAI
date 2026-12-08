@@ -91,9 +91,12 @@ test('hidden when the feature was prompted within 30 days', async () => {
   expect(tree.toJSON()).toBeNull();
 });
 
-test('hidden when the user chose not to be asked again', async () => {
-  const tree = await render(ready({ dontAskAgain: ['barcode_scan'] }));
+test('hidden when the user chose not to be asked again about it', async () => {
+  useSettingsStore.setState({ dontAskAgain: ['barcode_scan'] });
+  const tree = await render(ready());
   expect(tree.toJSON()).toBeNull();
+  expect(save).not.toHaveBeenCalled();
+  useSettingsStore.getState().reset();
 });
 
 test.each([

@@ -11,14 +11,16 @@ export type FeedbackPromptState = {
   sessionCount: number;
   lastPromptAt: number | null;
   lastPromptByFeature: Partial<Record<FeatureKey, number>>;
-  dontAskAgain: FeatureKey[];
 };
+
+/** The user's own choices from Settings: the "Ask me for feedback" switch and the features
+ *  they asked not to be asked about. Kept in the settings store, not in this record. */
+export type FeedbackPrefs = { askForFeedback: boolean; dontAskAgain: readonly FeatureKey[] };
 
 export const INITIAL_FEEDBACK_PROMPT_STATE: FeedbackPromptState = {
   sessionCount: 0,
   lastPromptAt: null,
   lastPromptByFeature: {},
-  dontAskAgain: [],
 };
 
 export type PromptReason =
@@ -30,19 +32,19 @@ export type PromptReason =
   | 'daily_limit'
   | 'allowed';
 
-/** The first rule that blocks the prompt, in order, or allowed. `askForFeedback` is the
- *  Settings switch, checked before every other rule. */
+/** The first rule that blocks the prompt, in order, or allowed. The "Ask me for feedback"
+ *  switch is checked before every other rule. */
 function reasonFor(
   state: FeedbackPromptState,
   feature: FeatureKey,
   now: number,
   duringAction: boolean,
-  askForFeedback: boolean,
+  prefs: FeedbackPrefs,
 ): PromptReason {
-  if (!askForFeedback) return 'disabled';
+  if (!prefs.askForFeedback) return 'disabled';
   if (state.sessionCount < 2) return 'first_session';
   if (duringAction) return 'during_action';
-  if (state.dontAskAgain.includes(feature)) return 'dont_ask_again';
+  if (prefs.dontAskAgain.includes(feature)) return 'dont_ask_again';
   const lastForFeature = state.lastPromptByFeature[feature];
   if (lastForFeature !== undefined && now - lastForFeature < FEATURE_COOLDOWN_MS) return 'feature_cooldown';
   if (state.lastPromptAt !== null && now - state.lastPromptAt < DAILY_LIMIT_MS) return 'daily_limit';
@@ -54,17 +56,17 @@ export function canPromptFeature(
   feature: FeatureKey,
   now: number,
   duringAction: boolean,
-  askForFeedback: boolean,
+  prefs: FeedbackPrefs,
 ): { allowed: boolean; reason: PromptReason } {
-  const reason = reasonFor(state, feature, now, duringAction, askForFeedback);
+  const reason = reasonFor(state, feature, now, duringAction, prefs);
   return { allowed: reason === 'allowed', reason };
 }
 
 /** Whether the user may rate `feature` from Settings. They opened the screen
  *  themselves, so the rules that only hold back an unasked prompt (first session,
- *  prompts switched off) do not apply. */
+ *  the "Ask me for feedback" switch, don't ask again) do not apply. */
 export function canRateFeature(state: FeedbackPromptState, feature: FeatureKey, now: number): boolean {
-  return canPromptFeature({ ...state, sessionCount: 2 }, feature, now, false, true).allowed;
+  return canPromptFeature({ ...state, sessionCount: 2 }, feature, now, false, { askForFeedback: true, dontAskAgain: [] }).allowed;
 }
 
 /** A new state with the prompt for `feature` recorded at `now`; the input is not changed. */
@@ -73,6 +75,5 @@ export function recordPrompt(state: FeedbackPromptState, feature: FeatureKey, no
     ...state,
     lastPromptAt: now,
     lastPromptByFeature: { ...state.lastPromptByFeature, [feature]: now },
-    dontAskAgain: [...state.dontAskAgain],
   };
 }
