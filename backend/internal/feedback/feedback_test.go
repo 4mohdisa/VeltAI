@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -180,14 +181,110 @@ func TestInvalidRequestsRejected(t *testing.T) {
 		"rating, no rating":    `{"kind":"feature_rating","feature":"goals"}`,
 		"rating, odd rating":   `{"kind":"feature_rating","feature":"goals","rating":"5"}`,
 		"rating, long note":    `{"kind":"feature_rating","feature":"goals","rating":"up","note":"` + strings.Repeat("a", 2001) + `"}`,
+		"rating, long note in multi-byte characters": `{"kind":"feature_rating","feature":"goals","rating":"up","note":"` + strings.Repeat("é", 2001) + `"}`,
+		"rating, unknown feature":                    `{"kind":"feature_rating","feature":"sleep_tracking","rating":"up"}`,
+		"rating, feature in capitals":                `{"kind":"feature_rating","feature":"GOALS","rating":"up"}`,
+		"rating, rating in capitals":                 `{"kind":"feature_rating","feature":"goals","rating":"UP"}`,
+		"rating, empty rating":                       `{"kind":"feature_rating","feature":"goals","rating":""}`,
+		"rating, kind in capitals":                   `{"kind":"FEATURE_RATING","feature":"goals","rating":"up"}`,
 	}
 	for name, body := range cases {
 		store := &memStore{}
-		if rec := post(server(store, 100), "user_a", body); rec.Code != http.StatusBadRequest {
+		rec := post(server(store, 100), "user_a", body)
+		if rec.Code != http.StatusBadRequest {
 			t.Errorf("%s: status = %d, want 400", name, rec.Code)
 		}
+		assertErrorShape(t, name, rec)
 		if len(store.rows) != 0 {
 			t.Errorf("%s: a row was stored", name)
+		}
+	}
+}
+
+// assertErrorShape checks the one shared error envelope: null data and a message.
+func assertErrorShape(t *testing.T, name string, rec *httptest.ResponseRecorder) {
+	t.Helper()
+	var body map[string]any
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Errorf("%s: body is not JSON: %s", name, rec.Body)
+		return
+	}
+	msg, ok := body["error"].(string)
+	if data, has := body["data"]; len(body) != 2 || !has || data != nil || !ok || msg == "" {
+		t.Errorf("%s: body = %s, want {\"data\":null,\"error\":\"...\"}", name, rec.Body)
+	}
+}
+
+// appFeatureKeys reads both key lists from src/lib/feedback/features.ts.
+func appFeatureKeys(t *testing.T) []string {
+	t.Helper()
+	src, err := os.ReadFile("../../../src/lib/feedback/features.ts")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var keys []string
+	for _, list := range regexp.MustCompile(`FEATURE_KEYS = \[([^\]]*)\]`).FindAllSubmatch(src, -1) {
+		for _, key := range regexp.MustCompile(`'([a-z_]+)'`).FindAllSubmatch(list[1], -1) {
+			keys = append(keys, string(key[1]))
+		}
+	}
+	if len(keys) == 0 {
+		t.Fatal("no feature keys found in features.ts")
+	}
+	return keys
+}
+
+func TestEveryAppFeatureKeyCanBeRated(t *testing.T) {
+	for _, key := range appFeatureKeys(t) {
+		for _, rating := range []string{"up", "down"} {
+			body := `{"kind":"feature_rating","feature":"` + key + `","rating":"` + rating + `"}`
+			if rec := post(server(&memStore{}, 10), "user_a", body); rec.Code != http.StatusCreated {
+				t.Errorf("%s %s: status = %d, body %s", key, rating, rec.Code, rec.Body)
+			}
+		}
+	}
+}
+
+func TestFeatureRatingNoteOf2000CharactersAccepted(t *testing.T) {
+	store := &memStore{}
+	body := `{"kind":"feature_rating","feature":"goals","rating":"down","note":"` + strings.Repeat("é", 2000) + `"}`
+	if rec := post(server(store, 10), "user_a", body); rec.Code != http.StatusCreated {
+		t.Fatalf("status = %d, body %s", rec.Code, rec.Body)
+	}
+	if got := len([]rune(store.rows[0].f.Message)); got != 2000 {
+		t.Errorf("stored note of %d characters, want 2000", got)
+	}
+}
+
+func TestFeatureRatingGuards(t *testing.T) {
+	const rating = `{"kind":"feature_rating","feature":"goals","rating":"up"}`
+	cases := []struct {
+		name  string
+		limit int
+		users []string // who sends each call; "" sends no token
+		want  []int    // the status each call must get
+	}{
+		{"no token is 401", 10, []string{""}, []int{http.StatusUnauthorized}},
+		{"past the write limit is 429", 1, []string{"user_a", "user_a"}, []int{http.StatusCreated, http.StatusTooManyRequests}},
+		{"one user's limit does not hold back another", 1, []string{"user_a", "user_a", "user_b"}, []int{http.StatusCreated, http.StatusTooManyRequests, http.StatusCreated}},
+	}
+	for _, tc := range cases {
+		store := &memStore{}
+		h := server(store, tc.limit)
+		stored := 0
+		for i, user := range tc.users {
+			rec := post(h, user, rating)
+			if rec.Code != tc.want[i] {
+				t.Errorf("%s, call %d: status = %d, want %d", tc.name, i+1, rec.Code, tc.want[i])
+			}
+			if rec.Code == http.StatusCreated {
+				stored++
+			} else {
+				assertErrorShape(t, tc.name, rec)
+			}
+		}
+		if len(store.rows) != stored {
+			t.Errorf("%s: %d rows stored, want %d", tc.name, len(store.rows), stored)
 		}
 	}
 }

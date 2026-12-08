@@ -6,7 +6,6 @@ package feedback
 
 import (
 	"errors"
-	"regexp"
 	"strings"
 	"unicode/utf8"
 )
@@ -21,9 +20,14 @@ const (
 
 var categories = map[string]bool{"bug": true, "idea": true, "account": true, "other": true}
 
-// featureKey is the shape of a feature key. The list of keys lives in the app
-// (src/lib/feedback/features.ts).
-var featureKey = regexp.MustCompile(`^[a-z][a-z_]{0,63}$`)
+// featureKeys are the features a user can rate: FEATURE_KEYS and
+// AFTER_PURCHASE_FEATURE_KEYS in src/lib/feedback/features.ts. A test checks the
+// app's keys are all accepted here.
+var featureKeys = map[string]bool{
+	"food_logging": true, "barcode_scan": true, "photo_scan": true, "ai_insights": true,
+	"gym_session": true, "workout_templates": true, "goals": true, "streaks": true,
+	"export": true, "notifications": true, "healthkit": true, "paywall": true, "trial": true,
+}
 
 // Request is the POST /api/feedback body. Kind is message (the default:
 // category and message) or feature_rating (feature, rating and an optional note).
@@ -78,8 +82,8 @@ func (r Request) content() (Feedback, error) {
 		}
 		return Feedback{Kind: kindMessage, Category: r.Category, Message: msg}, nil
 	case kindFeatureRating:
-		if !featureKey.MatchString(r.Feature) {
-			return Feedback{}, errors.New("feature must be a feature key")
+		if !featureKeys[r.Feature] {
+			return Feedback{}, errors.New("feature must be a known feature key")
 		}
 		if r.Rating != "up" && r.Rating != "down" {
 			return Feedback{}, errors.New("rating must be up or down")
