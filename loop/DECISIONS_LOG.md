@@ -20227,3 +20227,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:34 Round 265 picks paywall Restore: a confirmed-by-reading candidate in one or two files. The Goals measurements flow needs Isa's ruling, so it stays parked.
 - 2026-12-09 03:34 Jev risk is high (1.6), so the round is kept to one file. Jev's 'ask' is advisory only and is not used, because the loop never asks Isa.
 - 2026-12-09 03:34 The 402 analytics loss (pre-purchase funnel events dropped) is parked for Isa. The 26 Nov decision stands until he rules.
+- 2026-12-09 03:36 Chose the paywall reverse case from round 265's report: a small, concrete race fix that also feeds the soak exit counter.
+- 2026-12-09 03:36 Round 265 counts as not clean (bug found and fixed), so the exit counter stays at 0. Round 266 counts only if clean.
+- 2026-12-09 03:36 Kept the Profile and Subscription Restore duplicate parked, since the soak rounds are for bugs, not for refactors.
+- 2026-12-09 03:36 Jev ranked the same action at 94% run, which agrees with this choice.

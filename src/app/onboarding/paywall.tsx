@@ -324,7 +324,9 @@ export default function PaywallScreen() {
       title={t('onboarding.paywall.title')}
       footer={
         <View style={{ gap: space.sm }}>
-          {showCta ? <Button title={ctaTitle} loading={submitting} onPress={() => void handleContinue()} /> : null}
+          {showCta ? (
+            <Button title={ctaTitle} loading={submitting} disabled={restoring} onPress={() => void handleContinue()} />
+          ) : null}
           {!billing && isDevBuild() ? (
             <Text variant="footnote" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
               {t('onboarding.paywall.devBillingNote')}

@@ -16,7 +16,7 @@ import es from '@/lib/i18n/locales/es.json';
 import fr from '@/lib/i18n/locales/fr.json';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { useSettingsStore } from '@/lib/settings/store';
-import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen, tapHost } from './helpers';
 
 jest.mock('@/lib/billing/purchases', () => ({
   isBillingEnabled: () => true,
@@ -320,6 +320,13 @@ test('a signed-in user who resubscribes from win back enters the app without re-
   expect(router.replace).toHaveBeenCalledWith('/(tabs)');
 });
 
+/** The Restore control: the pressable around its label (it has no accessibility label). */
+function restoreControl(tree: ReturnType<typeof renderScreen>) {
+  let node = findAll(tree, (p) => p.children === en.onboarding.paywall.restore)[0];
+  while (!('disabled' in node.props && typeof node.props.onPress === 'function')) node = node.parent!;
+  return node;
+}
+
 // Row 31, round 265: Restore used its own guard, so tapped while a purchase was still being
 // confirmed it completed onboarding a second time (a second POST and a second Done screen).
 test('Restore is disabled while a purchase is being confirmed, and onboarding completes once', async () => {
@@ -329,8 +336,7 @@ test('Restore is disabled while a purchase is being confirmed, and onboarding co
   const tree = renderScreen(<PaywallScreen />);
   await pressContinue(en.onboarding.paywall.subscribe, tree);
 
-  let restore = findAll(tree, (p) => p.children === en.onboarding.paywall.restore)[0];
-  while (!('disabled' in restore.props && typeof restore.props.onPress === 'function')) restore = restore.parent!;
+  const restore = restoreControl(tree);
   expect(restore.props.disabled).toBe(true);
 
   await act(async () => {
@@ -346,4 +352,26 @@ test('Restore is disabled while a purchase is being confirmed, and onboarding co
   expect(mockSubscription).toHaveBeenCalledTimes(1);
   expect(mockPost).toHaveBeenCalledTimes(1);
   expect(showToast).not.toHaveBeenCalledWith(expect.objectContaining({ tone: 'error' }));
+});
+
+// Row 31, round 266: the reverse. Continue stayed tappable while a restore ran, so a
+// purchase could start under it and two store sheets could overlap.
+test('Continue is disabled while a restore runs, and pressing it starts no purchase', async () => {
+  let finishRestore: (result: { kind: 'cancelled' }) => void = () => undefined;
+  (restorePurchases as jest.Mock).mockReset().mockReturnValueOnce(new Promise((r) => (finishRestore = r)));
+  const tree = renderScreen(<PaywallScreen />);
+  await plansLoaded();
+  await act(async () => {
+    (restoreControl(tree).props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(buttonWithTitle(tree, en.onboarding.paywall.subscribe)!.props.disabled).toBe(true);
+  tapHost(tree, en.onboarding.paywall.subscribe);
+  expect(purchasePackage).not.toHaveBeenCalled();
+
+  await act(async () => {
+    finishRestore({ kind: 'cancelled' });
+    await new Promise((r) => setImmediate(r));
+  });
 });
