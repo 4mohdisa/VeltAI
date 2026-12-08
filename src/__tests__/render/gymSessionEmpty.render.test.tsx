@@ -15,6 +15,7 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({}),
   useNavigation: () => ({ addListener: jest.fn(() => jest.fn()) }),
   usePathname: () => '/gym/session',
+  useFocusEffect: () => undefined,
 }));
 jest.mock('@/lib/analytics', () => ({ ...jest.requireActual('@/lib/analytics'), track: jest.fn() }));
 jest.mock('@/lib/data/gymSchedule', () => ({

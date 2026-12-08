@@ -29,6 +29,7 @@ import { useLocalDay } from '@/lib/data/useLocalDay';
 import { color, motion, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
+import { usePushOnce } from '@/lib/nav';
 import { logGymSession } from '@/lib/data';
 import { entryNumber } from '@/lib/numberEntry';
 import { queueSession, subscribe } from '@/lib/offline/queue';
@@ -209,6 +210,7 @@ export default function GymSessionScreen(): JSX.Element {
 
 function GymSession({ session }: { session: number }): JSX.Element {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const weightUnit = useUnitPreferences().weight;
   const { today, loading, isError, refetch } = useToday();
   const { sessions: history } = useGymRange(HISTORY_DAYS, useLocalDay());
@@ -589,7 +591,7 @@ function GymSession({ session }: { session: number }): JSX.Element {
 
           <Pressable
             onPress={() =>
-              router.push(`/gym/exercise-progress?name=${encodeURIComponent(row.name)}` as Href)
+              pushOnce(`/gym/exercise-progress?name=${encodeURIComponent(row.name)}` as Href)
             }
             haptic={false}
             minTapTarget={false}

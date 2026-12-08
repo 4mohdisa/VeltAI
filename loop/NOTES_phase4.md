@@ -5,18 +5,17 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (reset at round 290: gym/streak.tsx double taps fixed).
+Row 31 exit counter: 0 of 10 (reset at round 291: profile/goals.tsx measurements button double tap fixed).
 Last full checkpoint: round 280 (tsc 0; Jest 677 suites, 5,820 tests; lint 0). Go race 50 ok at 279.
 
 ## Next
-1. Round 291: profile/goals.tsx:479 double-tap audit (keep destination).
-2. Round 292: gym/session.tsx:592 double-tap audit.
-3. Then: Privacy AI switch shows off while consent loads (spotted, not fixed; fix if small).
-4. One screen per round. Maestro when Isa installs it. Any new bug resets the counter.
-5. Full checkpoint when the counter reaches 9.
-6. Queue storage key export (src/lib round) only after the exit rule.
-7. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Connect with Strava once Isa adds the file.
-8. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 292: gym/session.tsx:592 double-tap audit (keep destination).
+2. Then: Privacy AI switch shows off while consent loads (fix if small, one screen).
+3. One screen per round. Maestro when Isa installs it. Any new bug resets the counter.
+4. Full checkpoint when the counter reaches 9.
+5. Queue storage key export (src/lib round) only after the exit rule.
+6. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Connect with Strava once Isa adds the file.
+7. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit: app ID, prebuild, new dev build, grant and deny). ios/ is stale: npx expo prebuild --clean.
@@ -32,7 +31,7 @@ Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sig
 Streak for imports: should Strava or WHOOP imports count?
 Feedback: accept round 245 test edits; approve wording; confirm paywall and trial on server allowlist; HealthKit with no chip; feedback retention; one prompt a day as rolling 24 hours; Settings ratings ignore don't-ask; sign-out clears don't-ask list. Scan accuracy check ignores the Ask for feedback switch: intended?
 Goals: kJ stored as fractional kcal; macros re-split on raise; raised notice wording; Set my own off until a recommendation; reset toast with nothing to reset to.
-Goals to Measurements: Back and Continue never return to Goals. Choose a Goals form or a return mode.
+Goals to Measurements: Back and Continue never return to Goals. Choose a Goals form or a return mode. Should Add your measurements on Goals keep opening onboarding?
 Analytics before purchase: server 402 drops onboarding and paywall funnel events. Confirm.
 Nutrition Meals today follows Food day while totals are today (test.failing).
 First-try kill gap (268): app killed during a workout's first send. Needs a design call.
@@ -59,7 +58,8 @@ Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clea
 Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.tsx unchanged. gym/session.tsx unchanged; screen stays open after a save with nothing behind it (pinned by tests).
 Round 281: addUnread test uses shared helper unreadQueue.ts. Queue export held back: src/lib is read only during the soak.
 Rounds 286 to 289: double push fixed with pushOnce at insights.tsx, energy.tsx:85, training.tsx:87, nutrition.tsx:248.
-Round 290: double push fixed with pushOnce at gym/streak.tsx:48 and :62 (test gymStreakDoubleTap). Counter reset to 0.
+Round 290: double push fixed with pushOnce at gym/streak.tsx:48 and :62. Counter reset to 0.
+Round 291: double push fixed with pushOnce at profile/goals.tsx measurements button (destination unchanged). Counter reset to 0.
 
 ## Gotchas
 nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. The Pick type from seededPick shadows TypeScript's Pick. Global expo-router mock is in render/setup.ts; spy on router.canGoBack per test. One screen per prompt.
@@ -71,4 +71,5 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 166 to 275: Rows 11, 41, Goals kJ, 14a (BUILT 251). Throttle, property tests, settings, checkpoints green. Bugs fixed: 275 history.tsx back fallback; 276 calendar.tsx back fallbacks. Pinned with test.failing: 268, 272, 273.
 277 to 283: clean rounds, counter 1 to 7 (279 and 280 full checkpoints green).
 284 to 289: double pushes fixed at account, insights, energy, training, nutrition. Counter reset each time.
-290: double pushes at gym/streak.tsx fixed with pushOnce and test. Counter reset to 0.
+290: double push at gym/streak.tsx fixed with pushOnce and test. Counter reset to 0.
+291: double push at profile/goals.tsx measurements button fixed with pushOnce and test. Counter reset to 0.

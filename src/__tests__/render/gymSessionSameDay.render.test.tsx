@@ -25,6 +25,7 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
   useNavigation: () => ({ addListener: mockAddListener, dispatch: jest.fn() }),
   usePathname: () => '/gym/session',
+  useFocusEffect: () => undefined,
 }));
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({ Skeleton: () => null, SkeletonList: () => null }));
