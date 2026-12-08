@@ -20459,3 +20459,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:51 Kept the saveScannedItem double-confirm guard parked: it is a shared helper and Isa's rule keeps shared helpers unchanged in soak rounds.
 - 2026-12-09 06:51 Kept the prompt to 5 numbered steps, as the notes require, and named the loop/phase4-only and no-git rules.
 - 2026-12-09 06:51 Jev agrees (run 87%); no override.
+- 2026-12-09 06:52 Chose ai-query.tsx over insights.tsx and privacy.tsx: both were already soaked clean (rounds 312 and 313), and ai-query is the next screen in the notes plan.
+- 2026-12-09 06:52 Round 316 (ai-consent.tsx) was clean, so the exit counter moves to 1 of 10.
+- 2026-12-09 06:52 Trimmed the notes to under 600 words: finished rounds are merged into the loop log, and open items are kept in full.
