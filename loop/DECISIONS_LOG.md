@@ -20515,3 +20515,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:06 Counted round 328 (meals.tsx, no bug, no change) as clean: exit counter now 1 of 10.
 - 2026-12-09 07:06 Kept src/app/profile/privacy.tsx as the next soak target, as the notes and last report both recommend.
 - 2026-12-09 07:06 Agreed with Jev's run signal (78%). No new owner items raised.
+- 2026-12-09 07:07 Chose the full checkpoint because the loop note requires it after a handover, and the Row 31 exit rule needs a green full gate.
+- 2026-12-09 07:07 Dropped src/app/profile/privacy.tsx from the soak list: three passes found no bug (round 329 report).
+- 2026-12-09 07:07 Row 31 exit counter moved from 1 of 10 to 2 of 10 for the clean round 329 privacy pass. It only counts if this checkpoint is green.
+- 2026-12-09 07:07 Jev advisory only: its low confidence (0.07) on the next action is why I picked the smallest safe task.
