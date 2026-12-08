@@ -118,6 +118,13 @@ test('showing the chip records the prompt once, answered or not', async () => {
   expect(save).toHaveBeenCalledTimes(1);
 });
 
+test('a prompt time a year ahead on another feature, from a clock set back, is saved as the current time', async () => {
+  const tree = await render(ready({ lastPromptByFeature: { export: NOW + 365 * DAY } }));
+  await press(tree, chip.thumbsUp);
+  expect(save).toHaveBeenCalledTimes(1);
+  expect(save).toHaveBeenCalledWith({ ...ready(), lastPromptAt: NOW, lastPromptByFeature: { export: NOW, barcode_scan: NOW } });
+});
+
 test.each([
   ['a first-session user', ready({ sessionCount: 1 })],
   ['another feature asked about within a day', ready({ lastPromptAt: NOW - DAY + 1, lastPromptByFeature: { goals: NOW - DAY + 1 } })],

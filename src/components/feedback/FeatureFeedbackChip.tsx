@@ -15,7 +15,7 @@ import { color, radius, space, surface } from '@/lib/design/tokens';
 import type { FeatureRating } from '@/lib/feedback/features';
 import { isRecentUse, type FeatureUse } from '@/lib/feedback/featureUse';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
-import { canPromptFeature, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { canPromptFeature, clampToNow, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
 import { useSettingsStore } from '@/lib/settings/store';
 
 export function FeatureFeedbackChip({
@@ -43,7 +43,7 @@ export function FeatureFeedbackChip({
       if (!alive || !isRecentUse(use, now) || !canPromptFeature(loaded, use.feature, now, duringAction, { askForFeedback, dontAskAgain }).allowed) return;
       setShown(true);
       prompted.current = { before: loaded, at: now };
-      saveFeedbackPromptState(recordPrompt(loaded, use.feature, now)).catch(() => undefined);
+      saveFeedbackPromptState(clampToNow(recordPrompt(loaded, use.feature, now), now)).catch(() => undefined);
     });
     return () => {
       alive = false;
