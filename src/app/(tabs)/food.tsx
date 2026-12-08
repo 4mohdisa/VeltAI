@@ -554,7 +554,7 @@ export default function FoodLogScreen() {
                 onOpenCalendar={openCalendar}
               />
             ) : null}
-            {!searching && !loading && !loadError && itemCount > 0 ? (
+            {!searching && !loadError && itemCount > 0 ? (
               <CaloriesCard
                 total={total}
                 macros={macroTotals}
@@ -725,7 +725,7 @@ export default function FoodLogScreen() {
                 {t('foodLog.addCustomFood')}
               </Text>
             </Pressable>
-          ) : !searching && !loadError && !loading && itemCount > 0 ? (
+          ) : !searching && !loadError && itemCount > 0 ? (
             <Pressable
               haptic={false}
               minTapTarget={false}

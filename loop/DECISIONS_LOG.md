@@ -20526,3 +20526,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:11 Automatic partly-done flag on round 331: its fix and test are complete, so I did not spend a follow-up round on it. The full checkpoint is still due.
 - 2026-12-09 07:11 Next fix is the Food tab (the report's NEXT item), the same skeleton-over-held-rows pattern, on one screen.
 - 2026-12-09 07:11 Other held-row gaps (index.tsx, profile, log-session, nutrition chart) queued in order, one screen per round.
+- 2026-12-09 07:13 Chose the Food tab follow-up over the sweep because the previous report named it as the next gap on the same screen and it is a small fix with a test.
+- 2026-12-09 07:13 The Row 31 counter stays at 0 of 10 because the held-row fix from round 332 was a new app bug; this round is a follow-up on the same bug class.
+- 2026-12-09 07:13 Jev signal read as advisory only: it agrees with running the next task; the 0.9 risk score is covered by the one-screen, test-first scope.
+- 2026-12-09 07:13 Kept the prompt to 5 numbered steps because the loop rejected the previous 8-step prompt; the 8-step override is not followed this round.
+- 2026-12-09 07:13 Chose the Food tab card and link first because they finish the in-progress Food tab fix from round 333 on the same screen.
+- 2026-12-09 07:13 Row 31 counter stays at 0 of 10; this is an app change, but it is the continuation of a fix already counted as in progress, and the counter resets after it is tested.

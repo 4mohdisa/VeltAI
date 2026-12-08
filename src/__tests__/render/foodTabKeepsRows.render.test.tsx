@@ -92,6 +92,13 @@ test('A: a read in flight over held meals keeps them on screen', async () => {
   expect(skeletons(tree)).toHaveLength(0);
 });
 
+test('A2: a read in flight over held meals keeps the calories card and the meal history link', async () => {
+  const tree = await renderFoodTab({ isLoading: true, error: null, data: [MEAL] });
+  // Was 0 for both: the card and the link left while the read ran.
+  expect(withText(tree, en.gymLog.celebration.calories).length).toBeGreaterThan(0);
+  expect(findAll(tree, (p) => p.accessibilityLabel === en.foodLog.mealHistory).length).toBeGreaterThan(0);
+});
+
 test('B: a Retry after a 400 keeps the held meals, with the notice, not the full-screen error', async () => {
   const tree = await renderFoodTab({ isLoading: true, error: new ApiError(400, 'Bad request'), data: [MEAL] });
   expect(withText(tree, 'Tuna sandwich').length).toBeGreaterThan(0);

@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 332, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 334, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 8 numbered steps, up to 3 screens of one kind, no git commands, say built and tested (never verified). Every prompt states the loop/phase4 branch rule.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps (loop rejects more), no git commands, say built and tested (never verified). Every prompt states the loop/phase4 branch rule.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (round 331 fixed a new bug). Test-only fixes do not reset it. Any new app bug does.
+Row 31 exit counter: 0 of 10. Test-only fixes do not reset it. Any new app bug does.
 
 ## Next
-1. Round 332: Food tab (tabs)/food.tsx skeleton over held meals (lines 361, 694).
+1. Round 334: Food tab calories card (food.tsx ~557) and meal history link (~728) keep showing while held meals stay on screen.
 2. Held-row sweep, one screen per round: (tabs)/index.tsx (macro rows 182, streak 128), profile/index.tsx:136, gym/log-session.tsx:174, dashboard/nutrition.tsx:160 (chart).
 3. Full checkpoint after the sweep (tsc, Jest, Go).
 4. Any new app bug resets the counter.
@@ -19,7 +19,7 @@ Row 31 exit counter: 0 of 10 (round 331 fixed a new bug). Test-only fixes do not
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
 14a device: chip steps, including keyboard over the note box.
-WeekStrip: two-month label may wrap on a narrow phone.
+WeekStrip two-month label may wrap on a narrow phone.
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMAIL and dev Clerk key. Hosted migrations and web deploy to lume.fit.
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
 Row 39: Isa picks weigh-in source; confirm bodyProgressInputs mapping.
@@ -27,7 +27,7 @@ Goals and Food: confirm decisions.
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
-Ask Lume 402 false no-answer (aiBrain.ts:220 to 223). aiBrain 403 consent push uses plain navigate (aiBrain.ts:231). Label scan 402 router.back (label-scan.tsx:150). App-wide double back (ai-consent, 310). saveScannedItem row-ready check (scan.ts:495). Privacy AI switch on failed read (294). Saved meals servings choice. Unread queue 271 to 273. Deep links 277, 278. Meal history back pill (282). Privacy Back with nothing behind goes home, not Profile.
+Ask Lume 402 false no-answer (aiBrain.ts:220-223). aiBrain 403 consent push uses plain navigate (aiBrain.ts:231). Label scan 402 router.back (label-scan.tsx:150). App-wide double back. saveScannedItem row-ready check (scan.ts:495). Privacy AI switch on failed read (294). Saved meals servings choice. Unread queue 271-273. Deep links 277, 278. Meal history back pill (282). Privacy Back with nothing behind goes home, not Profile.
 Feedback and Goals decisions: see OWNER_CHECKS_phase4.md.
 
 ## Parked (post launch)
@@ -50,5 +50,7 @@ Carbs floored at 0. Keyboard may cover feedback note box. Setting change during 
 310 to 327: soak with fixes; full checkpoint clean at 325 (698 suites, 5,855 tests, 0 type errors).
 328 to 329: meals.tsx and privacy.tsx clean.
 330: checkpoint clean (tsc 0 errors; Jest 699 suites, 5,857 tests).
-331: gym/history.tsx keeps held sessions during a re-read (new test gymHistoryKeepsRows). Counter reset to 0 of 10.
-332: Food tab held-meals fix (food.tsx), one screen.
+331: gym/history.tsx keeps held sessions during a re-read. Counter reset to 0 of 10.
+332: Food tab held-meals fix (food.tsx, foodTabKeepsRows test). Counter stays 0 of 10.
+333: Food tab held-meals fix built and tested (skeleton and empty list only when nothing held). Counter stays 0 of 10.
+334: in progress, Food tab calories card and meal history link.
