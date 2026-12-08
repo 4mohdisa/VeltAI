@@ -20384,3 +20384,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:43 Kept the queue storage key export for after the exit rule, because it needs a src/lib round and the soak is the current priority.
 - 2026-12-09 04:44 Rewrote the rejected round 299 prompt to 5 numbered steps (the loop limit), keeping the calendar soak and the branch rule.
 - 2026-12-09 04:44 Kept the exit counter at 0; a rejected prompt is not a clean soak round.
+- 2026-12-09 04:46 Round 300 is a read only soak of Meal history, the next screen named in the round 299 report, with the one screen per prompt rule.
+- 2026-12-09 04:46 Row 31 exit counter stays at 0: round 299 fixed a Calendar bug (full error screen now only when no dots are held), so the counter reset.
+- 2026-12-09 04:46 Prompt bans every git command, because round 299 used git stash against the no-git rule. The file was restored unchanged and the test was rechecked by hand.
+- 2026-12-09 04:46 Queue storage key export stays after the exit rule, since it needs a src/lib round.
+- 2026-12-09 04:46 Jev advisory: its 98% run signal agrees with the soak plan, so no override.

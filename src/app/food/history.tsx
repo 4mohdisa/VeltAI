@@ -18,6 +18,7 @@ import { Screen } from '@/components/navigation/Screen';
 import { Card } from '@/components/display/Card';
 import { EmptyState } from '@/components/display/EmptyState';
 import { ErrorState } from '@/components/display/ErrorState';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SkeletonList } from '@/components/display/LoadingSkeleton';
 import { Text } from '@/components/primitives/Text';
 import { color, layout, space } from '@/lib/design/tokens';
@@ -132,9 +133,12 @@ function MealHistory() {
       refreshing={refreshing}
       onRefresh={onRefresh}
     >
+      {error && rows.length > 0 ? (
+        <LoadFailedNotice message={t('history.loadFailed')} onRetry={onRefresh} />
+      ) : null}
       {loading ? (
         <SkeletonList rows={5} />
-      ) : error ? (
+      ) : error && rows.length === 0 ? (
         <ErrorState
           message={t('history.loadFailed')}
           onRetry={() => {

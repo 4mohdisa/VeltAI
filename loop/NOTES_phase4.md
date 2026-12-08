@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (9 Dec 2026, after round 299 rejection and rewrite)
+# Lume Loop Notes: Phase 4 (round 300, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must not allow any git command (round 299 used git stash, against the rule).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10. Round 298 fixed a Food day-switch bug (useHydration clears old error on new read).
+Row 31 exit counter: 0 of 10. Round 299 fixed Calendar (full error screen only when no dots are held). Counter reset.
 
 ## Next
-1. Round 299 (rewritten, 5 steps): soak Calendar (src/app/food/calendar.tsx), read-only first.
-2. Then one soak screen per round. Any new bug resets the counter.
+1. Round 300: soak Meal history (src/app/food/history.tsx), read only first.
+2. Then one soak screen per round: Food tab week strip next. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
 5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -46,7 +46,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.tsx and gym/session.tsx keep canGoBack branches (pinned).
 Rounds 286 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy AI row disabled with Checking while loading; failed read shows Retry.
-Round 299: prompt rejected (6 steps, max 5). Rewritten to 5 steps. Counter stays 0.
+Round 299: Calendar full error screen only when no dots held; otherwise LoadFailedNotice above the month. Test calendarFailedRefresh.render.test.tsx.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. Prompts max 5 numbered steps. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth.
@@ -56,4 +56,6 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 
 ## Loop log
 166 to 296: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, checkpoints green. Double pushes fixed 284 to 292.
-293: checkpoint green, counter 1. 294: Privacy AI disabled while loading, Retry added, counter 0. 295: counter 1. 296: checkpoint green (tsc 0; Jest 686 suites, 5,834 tests; lint 0), counter 2. 297: Food add and edit read review clean, counter 2. 298: Food day-switch bug fixed, counter 0. 299: prompt rejected for 6 steps; rewritten to 5 steps, calendar soak pending.
+293 to 298: checkpoint green at 296 (tsc 0; Jest 686 suites, 5,834 tests; lint 0). Food day-switch bug fixed at 298.
+299: Calendar bug fixed (dots kept on failed read), counter 0.
+300: Meal history soak prompt issued (read only first).
