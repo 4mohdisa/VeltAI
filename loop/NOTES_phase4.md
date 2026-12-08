@@ -1,17 +1,17 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
-NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested. Branch loop/phase4 only. Never use action ask. One screen or component per prompt (the loop rejects more).
+NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested. Branch loop/phase4 only. Never use action ask. One screen or component per prompt (max 5 numbered steps).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak).
 Moved to body3d: 37, 38. Never touch src/components/body.
-Row 31: rounds 1 to 275 done. Exit counter 0 of 10.
+Row 31: rounds 1 to 276 done. Exit counter 0 of 10 (276 found a bug).
 Last full checkpoint: round 269 (tsc 0; Jest 670 suites, 5,807 tests). Lint 0 and Go race 50 ok after round 261.
 
 ## Next
-1. Round 276: calendar.tsx only. closeOrFallback('/(tabs)/food') on the day pick and 3 sheet closes. Render test foodCalendarBackFallback. Check report.
-2. Round 277: quick-add.tsx:123 and gym/session.tsx:472 canGoBack fallbacks vs closeOrFallback. One file per round. Fix only if they differ by mistake.
+1. Round 277: quick-add.tsx only. Compare canGoBack fallback near line 123 with closeOrFallback. Switch only if it matches. Render test quickAddBackFallback if changed.
+2. Round 278: gym/session.tsx:472, same check. One file per round.
 3. Property tests: addUnread.property.test.ts uses helpers/unreadQueue.ts (remove its copy of the setup).
 4. Maestro when allowed, then diff review. Any new bug resets the counter.
 5. Full checkpoint (tsc, full app Jest, lint, Go race) when the counter reaches 9.
@@ -51,13 +51,13 @@ Refused delete removes the row, which returns on refresh with no message. Long-p
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band, stored as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default. iOS does not report read denials. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
-Round 275: history.tsx openDay uses closeOrFallback. Round 276 applies the same to calendar.tsx.
+Round 275: history.tsx openDay uses closeOrFallback. Round 276: calendar.tsx uses closeOrFallback for four back calls. Round 277 checks quick-add.tsx.
 
 ## Gotchas
-nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. Two tests regex-match useDashboard source. Loop accepts at most 5 numbered steps per prompt.
+nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. Two tests regex-match useDashboard source. Loop accepts at most 5 numbered steps and one screen per prompt.
 
 ## Not fixed
-Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. quick-add.tsx:123 and gym/session.tsx:472 hand-written canGoBack fallbacks (round 277).
+Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. gym/session.tsx:472 hand-written canGoBack fallback (round 278); quick-add.tsx:123 (round 277).
 
 ## Loop log
-166 to 275: Rows 11, 41, Goals kJ, 14a (BUILT 251). Throttle, property tests, settings, checkpoints green (269: 670 suites, 5,807 tests). Bugs: 268 first-try kill gap; 272 and 273 unread queue (test.failing); 275 history.tsx back fallback (fixed, counter 0). 276 prompt rejected for 7 steps, then for two screens; rewritten to one screen (calendar.tsx).
+166 to 275: Rows 11, 41, Goals kJ, 14a (BUILT 251). Throttle, property tests, settings, checkpoints green (269: 670 suites, 5,807 tests). Bugs: 268 first-try kill gap; 272 and 273 unread queue (test.failing); 275 history.tsx back fallback (fixed). 276 calendar.tsx back fallbacks (bug found, fixed, counter stays 0). 277 in progress: quick-add.tsx.

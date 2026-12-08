@@ -20281,3 +20281,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:01 Quick-add and gym session comparison is read-only this round, so the step count stays at 5 and the fix waits for round 277.
 - 2026-12-09 04:02 Round 276 prompt rewritten to one screen (calendar.tsx) after the loop rejected the multi-screen version; quick-add and session moved to round 277.
 - 2026-12-09 04:02 Notes trimmed under 600 words; no status words changed.
+- 2026-12-09 04:03 Round 276 found a real bug (calendar.tsx bare back calls), so the exit counter stays at 0 and it is not a clean round.
+- 2026-12-09 04:03 Round 277 covers only quick-add.tsx because the loop rejects prompts with more than one screen; gym/session.tsx moves to round 278.
+- 2026-12-09 04:03 Keep closeOrFallback as the one shared back helper; hand-written fallbacks are fixed only where they match the helper's behaviour.
+- 2026-12-09 04:03 Row 31 stays PARTIAL; no status word changes this round.
+- 2026-12-09 04:03 Jev advisory (run 99%) agrees with the next small step; chosen without override.
