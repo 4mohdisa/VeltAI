@@ -19962,3 +19962,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 01:03 Chose the full checkpoint because Next step 1 of the notes says round 215 is a full checkpoint, and round 214 changed the Goals settings store, so the full suite and race gate have not run since.
 - 2026-12-09 01:03 Kept the Goals simulator check for a later soak round, since prebuild --clean is slow and the checkpoint gives a cheaper signal first.
 - 2026-12-09 01:03 Did not reopen the parked 'reset done' toast, since Isa has not decided its wording.
+- 2026-12-09 01:04 Chose the Goals simulator check plus Food and Settings in one soak round, because the report says the Goals changes have never run on a simulator and the notes list this as the top next step (3 screens of one kind, within the 8 step limit).
+- 2026-12-09 01:04 Kept the soak going because row 31 exit rule is not met (10 clean rounds needed), so stop is not allowed.
+- 2026-12-09 01:04 Did not re-ask Isa about the Goals decisions; they stay parked in OWNER_CHECKS_phase4.md.
+- 2026-12-09 01:04 Row 39 item 2 stays blocked until Isa picks a weigh-in source.
+- 2026-12-09 01:04 Jev signals were advisory only: run 58% matched my choice, so no override needed.
+- 2026-12-09 01:04 Kept round 216 to one screen (Goals) and 5 numbered steps, because the last prompt was rejected for 8 steps and two screens.
+- 2026-12-09 01:04 Moved Food tab and Settings feedback to rounds 217 and 218 so each round covers one screen.
+- 2026-12-09 01:04 Did not touch the reset toast wording or the four unconfirmed Goals decisions: they need Isa's answer, so they stay parked.
+- 2026-12-09 01:04 Simulator check kept inside this round because soak rounds may run simulator flows (Isa's override 7).
