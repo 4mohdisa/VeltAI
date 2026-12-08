@@ -20137,3 +20137,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:58 Chose the deletion and export audit because the loop flagged the last report for a type check or tests not run; this round runs tsc and the feedback Jest and Go tests as its gate, so the flag is cleared without spending a separate round on closing checks.
 - 2026-12-09 02:58 Kept the server feedback allowlist of 13 app keys (11 features plus paywall and trial) from round 249, pending Isa's confirmation of paywall and trial in Blocked on Isa.
 - 2026-12-09 02:58 Did not add a status change to Row 14a; it stays PARTIAL until every audit item passes.
+- 2026-12-09 03:00 Chose 14a final gates over soak: 14a is PARTIAL and Row 31 cannot count clean rounds until every PARTIAL row is BUILT.
+- 2026-12-09 03:00 Kept HealthKit chip and device keyboard check as owner checks, not blockers, per Isa's rule that owner steps are parked.
+- 2026-12-09 03:00 Strava official Connect stays waiting: no file from Isa yet, so it is not a runnable task this round.
+- 2026-12-09 03:00 Round 251 prompt rewritten to 5 numbered steps, because the loop rejected the previous 8 step prompt (maximum 5 for this round).
+- 2026-12-09 03:00 Chose 14a final gates first: the audit items are done and the last report named it as NEXT.
+- 2026-12-09 03:00 Step 5 sets 14a BUILT only if all four gates pass, so a red gate cannot mark the row built.
+- 2026-12-09 03:00 Row 31 soak exit counter stays at 0 of 10 until 14a is settled.
