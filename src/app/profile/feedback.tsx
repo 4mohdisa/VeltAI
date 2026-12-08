@@ -23,6 +23,7 @@ import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { useSettingsStore } from '@/lib/settings/store';
 
 const MAX_FIELD = 64;
 const CATEGORIES: FeedbackCategory[] = ['bug', 'idea', 'account', 'other'];
@@ -50,6 +51,8 @@ function FeedbackForms({ session }: { session: number }) {
   const [message, setMessage] = useState('');
   const [includeDevice, setIncludeDevice] = useState(false);
   const [sending, setSending] = useState(false);
+  const askForFeedback = useSettingsStore((s) => s.askForFeedback);
+  const setAskForFeedback = useSettingsStore((s) => s.setAskForFeedback);
 
   const mine = useApi<FeedbackItem[]>(() => api.feedback.list(), [], [], isFeedbackItems);
 
@@ -121,6 +124,18 @@ function FeedbackForms({ session }: { session: number }) {
         onPress={() => void send()}
       />
       <FeatureRatingForm deviceFields={deviceFields} onSent={mine.refetch} />
+      <SettingsList
+        footer={t('feedback.askForFeedbackHelper')}
+        rows={[
+          {
+            icon: 'chatbubble-ellipses-outline',
+            label: t('feedback.askForFeedback'),
+            kind: 'toggle',
+            switchValue: askForFeedback,
+            onToggle: setAskForFeedback,
+          },
+        ]}
+      />
       <MyFeedback items={mine.data} loading={mine.loading} isError={mine.isError} onRetry={mine.refetch} />
     </Screen>
   );

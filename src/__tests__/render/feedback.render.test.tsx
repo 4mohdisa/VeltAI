@@ -10,6 +10,7 @@ import FeedbackScreen from '@/app/profile/feedback';
 import { useToastStore } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
+import { useSettingsStore } from '@/lib/settings/store';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockPost = jest.fn();
@@ -100,6 +101,21 @@ test('the device switch starts off and its hint is set', async () => {
   const node = deviceSwitch(await render());
   expect(node.props.value).toBe(false);
   expect(node.props.accessibilityHint).toBe(en.feedback.includeDeviceHint);
+});
+
+test('Ask me for feedback shows on, with its helper, and toggling it calls the setter', async () => {
+  const setAskForFeedback = jest.fn();
+  useSettingsStore.setState({ askForFeedback: true, setAskForFeedback });
+  const tree = await render();
+  const toggle = byLabel(tree, en.feedback.askForFeedback, 'switch');
+  expect(toggle.props.value).toBe(true);
+  expect(findAll(tree, (p) => p.children === en.feedback.askForFeedbackHelper)).not.toHaveLength(0);
+
+  await act(async () => {
+    toggle.props.onValueChange(false);
+  });
+  expect(setAskForFeedback).toHaveBeenCalledWith(false);
+  useSettingsStore.getState().reset();
 });
 
 test('with the switch off, the request has only category and the trimmed message', async () => {

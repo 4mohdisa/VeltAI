@@ -10,7 +10,6 @@ const T0 = Date.UTC(2026, 10, 1, 9, 0, 0);
 
 const SAVED: FeedbackPromptState = {
   sessionCount: 3,
-  enabled: true,
   lastPromptAt: T0,
   lastPromptByFeature: { barcode_scan: T0 },
   dontAskAgain: ['streaks'],

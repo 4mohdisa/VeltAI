@@ -6,6 +6,7 @@ import { FeatureFeedbackChip } from '@/components/feedback/FeatureFeedbackChip';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { INITIAL_FEEDBACK_PROMPT_STATE, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
 import en from '@/lib/i18n/locales/en.json';
+import { useSettingsStore } from '@/lib/settings/store';
 import { act, allText, findAll, renderScreen } from './render/helpers';
 
 jest.mock('@/lib/feedback/promptStore', () => ({
@@ -72,6 +73,17 @@ test('shows the question and labelled controls for a feature never prompted', as
   for (const label of [chip.thumbsUp, chip.thumbsDown, chip.dismiss]) {
     expect(control(tree, label)).toBeDefined();
   }
+});
+
+test('hidden and nothing recorded while Ask me for feedback is off; shown when it is back on', async () => {
+  useSettingsStore.setState({ askForFeedback: false });
+  const tree = await render(ready());
+  expect(tree.toJSON()).toBeNull();
+  expect(save).not.toHaveBeenCalled();
+
+  await act(async () => useSettingsStore.setState({ askForFeedback: true }));
+  await flush();
+  expect(allText(tree)).toContain(`${en.feedback.features.barcode_scan} · ${chip.question}`);
 });
 
 test('hidden when the feature was prompted within 30 days', async () => {

@@ -16,6 +16,7 @@ import type { FeatureRating } from '@/lib/feedback/features';
 import { isRecentUse, type FeatureUse } from '@/lib/feedback/featureUse';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { canPromptFeature, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { useSettingsStore } from '@/lib/settings/store';
 
 export function FeatureFeedbackChip({
   use,
@@ -30,13 +31,14 @@ export function FeatureFeedbackChip({
   const [shown, setShown] = useState(false);
   const prompted = useRef<{ before: FeedbackPromptState; at: number } | null>(null);
   const sendingRef = useRef(false);
-  if (shown && duringAction) setShown(false);
+  const askForFeedback = useSettingsStore((s) => s.askForFeedback);
+  if (shown && (duringAction || !askForFeedback)) setShown(false);
 
   useEffect(() => {
     let alive = true;
     void loadFeedbackPromptState().then((loaded) => {
       const now = Date.now();
-      if (!alive || !isRecentUse(use, now) || !canPromptFeature(loaded, use.feature, now, duringAction).allowed) return;
+      if (!alive || !isRecentUse(use, now) || !canPromptFeature(loaded, use.feature, now, duringAction, askForFeedback).allowed) return;
       setShown(true);
       prompted.current = { before: loaded, at: now };
       saveFeedbackPromptState(recordPrompt(loaded, use.feature, now)).catch(() => undefined);
@@ -44,7 +46,7 @@ export function FeatureFeedbackChip({
     return () => {
       alive = false;
     };
-  }, [use, duringAction]);
+  }, [use, duringAction, askForFeedback]);
 
   if (!shown) return null;
 

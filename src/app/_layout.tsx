@@ -27,6 +27,7 @@ import { flush as flushOfflineQueue, loadQueue } from '@/lib/offline/queue';
 import { flushAnalytics, initAnalytics, track } from '@/lib/analytics';
 import { startDailySchedule } from '@/lib/notifications/daily';
 import { recordLaunch } from '@/lib/feedback/promptStore';
+import { hydrateAskForFeedback } from '@/lib/settings/store';
 import '@/lib/i18n'; // initialise i18next before any screen renders
 import { initCrashReporting } from '@/lib/crashReporting';
 import { initAnalyticsSink } from '@/lib/analyticsSink';
@@ -111,12 +112,13 @@ export default function RootLayout() {
   // Reduce Motion (HIG §7.3): replace slide push transitions with a fade.
   const reduceMotion = useReduceMotion();
 
-  // One session for the feedback prompt throttle per launch. A storage failure
-  // is dropped: it must never block start-up.
+  // One session for the feedback prompt throttle per launch, and the saved "Ask me for
+  // feedback" switch. A storage failure is dropped: it must never block start-up.
   useEffect(() => {
     if (launchRecorded) return;
     launchRecorded = true;
     recordLaunch().catch(() => undefined);
+    void hydrateAskForFeedback();
   }, []);
 
   // Rehydrate + attempt to flush any offline-queued writes on launch, and

@@ -42,6 +42,9 @@ const ENGLISH_ONLY = new Set([
   ...flatten(en.feedback.rating, 'feedback.rating').keys(),
   ...flatten(en.feedback.features, 'feedback.features').keys(),
   ...flatten(en.feedback.mine, 'feedback.mine').keys(),
+  // The "Ask me for feedback" switch on Help and feedback.
+  'feedback.askForFeedback',
+  'feedback.askForFeedbackHelper',
   // The BodyFigure image labels (src/components/body/BodyFigure.tsx).
   'onboarding.bodyType.figureLabel',
   'onboarding.bodyType.figureLabelBack',

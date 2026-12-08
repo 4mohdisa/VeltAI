@@ -14,7 +14,7 @@ import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { calorieFloor, withCalorieFloor } from '@/lib/onboarding/deriveTargets';
 import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
-import { readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
+import { getItem, readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import type { Sex } from '@/lib/types';
 
 // --- Goals ------------------------------------------------------------------
@@ -67,6 +67,8 @@ type SettingsState = {
   /** Whether Health data may be read. Off until the user turns it on, and off again
    *  after sign-out: nothing is read from Health while it is off. */
   appleHealthEnabled: boolean;
+  /** Whether feature feedback chips may show. On until the user turns it off. */
+  askForFeedback: boolean;
 
   setSystem: (system: 'metric' | 'imperial') => void;
   setUnit: (dimension: UnitDimension, value: string) => void;
@@ -85,6 +87,8 @@ type SettingsState = {
   resetGoalsToAi: () => void;
   setAnalyticsEnabled: (enabled: boolean) => void;
   setAppleHealthEnabled: (enabled: boolean) => void;
+  /** Saved on the device at once; re-read at launch by hydrateAskForFeedback. */
+  setAskForFeedback: (on: boolean) => void;
   /** Sign-out: back to defaults. */
   reset: () => void;
 };
@@ -101,6 +105,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   notifications: DEFAULT_NOTIFICATION_SETTINGS,
   analyticsEnabled: false,
   appleHealthEnabled: false,
+  askForFeedback: true,
 
   setSystem: (system) => set({ units: system === 'imperial' ? IMPERIAL_PREFERENCES : METRIC_PREFERENCES }),
   setUnit: (dimension, value) =>
@@ -143,6 +148,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     void setItem(STORAGE_KEYS.analyticsEnabled, analyticsEnabled ? '1' : '0');
   },
   setAppleHealthEnabled: (appleHealthEnabled) => set({ appleHealthEnabled }),
+  setAskForFeedback: (askForFeedback) => {
+    set({ askForFeedback });
+    void setItem(STORAGE_KEYS.askForFeedback, askForFeedback ? '1' : '0');
+  },
   // Sign-out: back to defaults, analyticsEnabled INCLUDED. Under opt-out this
   // field was deliberately excluded so a sign-out could not re-enable
   // collection; under opt-in (2026-08-09) the default is false, so resetting it
@@ -165,6 +174,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       notifications: DEFAULT_NOTIFICATION_SETTINGS,
       analyticsEnabled: false,
       appleHealthEnabled: false,
+      askForFeedback: true,
     });
   },
 }));
@@ -184,6 +194,13 @@ useUserStore.subscribe((user, was) => {
     useSettingsStore.setState({ customGoals: { ...customGoals, ...macros, calories }, calorieRaised: true });
   }
 });
+
+/** Re-applies the saved "Ask me for feedback" switch at launch: only a saved '0' turns it
+ *  off, so nothing saved or a failed read leaves it on. */
+export async function hydrateAskForFeedback(): Promise<void> {
+  const saved = await getItem(STORAGE_KEYS.askForFeedback);
+  useSettingsStore.setState({ askForFeedback: saved !== '0' });
+}
 
 // --- Saved notification settings ----------------------------------------------
 

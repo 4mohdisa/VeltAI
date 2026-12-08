@@ -4,7 +4,8 @@ import { todayISO } from '@/lib/data/mappers';
 import { useFoodStore, type StoredFoodItem } from '@/lib/data/foodStore';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useUserStore } from '@/lib/data/userStore';
-import { aiGoals, useSettingsStore } from '@/lib/settings/store';
+import { aiGoals, hydrateAskForFeedback, useSettingsStore } from '@/lib/settings/store';
+import * as secureStoreMock from './mocks/expoSecureStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { mockGymSessions, mockMeals, mockSavedFoods, mockStreak, mockUser } from '@/lib/mock/data';
 import { displayToKcal, IMPERIAL_PREFERENCES, kcalToDisplay, METRIC_PREFERENCES } from '@/lib/units';
@@ -425,5 +426,31 @@ describe('settings store', () => {
     expect(calories).toBe(kept);
     if (raised) expect(Math.abs(protein * 4 + carbs * 4 + fat * 9 - kept)).toBeLessThanOrEqual(10);
     else expect({ protein, carbs, fat }).toEqual({ protein: 90, carbs: 100, fat: 40 });
+  });
+});
+
+describe('Ask me for feedback', () => {
+  beforeEach(() => {
+    secureStoreMock.__reset();
+    useSettingsStore.getState().reset();
+  });
+
+  /** The in-memory store re-seeds on launch, then the saved switch is read back. */
+  const relaunch = async () => {
+    useSettingsStore.setState({ askForFeedback: true });
+    await hydrateAskForFeedback();
+    return useSettingsStore.getState().askForFeedback;
+  };
+
+  test('is on by default, and stays on with nothing saved', async () => {
+    expect(useSettingsStore.getState().askForFeedback).toBe(true);
+    await expect(relaunch()).resolves.toBe(true);
+  });
+
+  test('off survives a relaunch, and so does turning it back on', async () => {
+    useSettingsStore.getState().setAskForFeedback(false);
+    await expect(relaunch()).resolves.toBe(false);
+    useSettingsStore.getState().setAskForFeedback(true);
+    await expect(relaunch()).resolves.toBe(true);
   });
 });

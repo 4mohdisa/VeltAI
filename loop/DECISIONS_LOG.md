@@ -20045,3 +20045,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:22 Kept action run, not ask, because the brief says never ask Isa; Jev's 74% ask weight is advisory and the owner checks are already parked.
 - 2026-12-09 02:22 Deferred the 14a Settings switch and the 'don't ask again' control to the next two rounds, one per round, so each prompt covers one component.
 - 2026-12-09 02:22 Throttle rules are unchanged; only tests are added unless a real bug appears.
+- 2026-12-09 02:23 Round 229 runs the 14a Settings switch (candidate 1): it is the next planned step on the only open PARTIAL feature row, and it gates every feature prompt, so it comes before the per feature control.
+- 2026-12-09 02:23 Jev ranked run and ask at 47% each. I chose run because the step is a planned, small, tested build with no owner input needed. Jev is advisory only.
+- 2026-12-09 02:23 Round 228 throttle boundary tests kept as done: no bug found, no production change.

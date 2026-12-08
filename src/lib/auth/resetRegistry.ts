@@ -37,6 +37,7 @@ const SECURE_KEYS = [
   STORAGE_KEYS.analyticsEnabled,
   STORAGE_KEYS.notificationSettings,
   STORAGE_KEYS.notificationDayKey,
+  STORAGE_KEYS.askForFeedback,
 ];
 
 type Purge = { keepOnboarding?: boolean; accountDeleted?: boolean };

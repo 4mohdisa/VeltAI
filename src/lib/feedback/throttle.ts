@@ -9,7 +9,6 @@ const DAILY_LIMIT_MS = DAY_MS;
 
 export type FeedbackPromptState = {
   sessionCount: number;
-  enabled: boolean;
   lastPromptAt: number | null;
   lastPromptByFeature: Partial<Record<FeatureKey, number>>;
   dontAskAgain: FeatureKey[];
@@ -17,7 +16,6 @@ export type FeedbackPromptState = {
 
 export const INITIAL_FEEDBACK_PROMPT_STATE: FeedbackPromptState = {
   sessionCount: 0,
-  enabled: true,
   lastPromptAt: null,
   lastPromptByFeature: {},
   dontAskAgain: [],
@@ -32,9 +30,16 @@ export type PromptReason =
   | 'daily_limit'
   | 'allowed';
 
-/** The first rule that blocks the prompt, in order, or allowed. */
-function reasonFor(state: FeedbackPromptState, feature: FeatureKey, now: number, duringAction: boolean): PromptReason {
-  if (!state.enabled) return 'disabled';
+/** The first rule that blocks the prompt, in order, or allowed. `askForFeedback` is the
+ *  Settings switch, checked before every other rule. */
+function reasonFor(
+  state: FeedbackPromptState,
+  feature: FeatureKey,
+  now: number,
+  duringAction: boolean,
+  askForFeedback: boolean,
+): PromptReason {
+  if (!askForFeedback) return 'disabled';
   if (state.sessionCount < 2) return 'first_session';
   if (duringAction) return 'during_action';
   if (state.dontAskAgain.includes(feature)) return 'dont_ask_again';
@@ -49,8 +54,9 @@ export function canPromptFeature(
   feature: FeatureKey,
   now: number,
   duringAction: boolean,
+  askForFeedback: boolean,
 ): { allowed: boolean; reason: PromptReason } {
-  const reason = reasonFor(state, feature, now, duringAction);
+  const reason = reasonFor(state, feature, now, duringAction, askForFeedback);
   return { allowed: reason === 'allowed', reason };
 }
 
@@ -58,7 +64,7 @@ export function canPromptFeature(
  *  themselves, so the rules that only hold back an unasked prompt (first session,
  *  prompts switched off) do not apply. */
 export function canRateFeature(state: FeedbackPromptState, feature: FeatureKey, now: number): boolean {
-  return canPromptFeature({ ...state, enabled: true, sessionCount: 2 }, feature, now, false).allowed;
+  return canPromptFeature({ ...state, sessionCount: 2 }, feature, now, false, true).allowed;
 }
 
 /** A new state with the prompt for `feature` recorded at `now`; the input is not changed. */

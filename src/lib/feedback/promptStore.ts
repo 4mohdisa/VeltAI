@@ -13,7 +13,6 @@ function isPromptState(value: unknown): value is FeedbackPromptState {
     typeof v === 'object' &&
     v !== null &&
     typeof v.sessionCount === 'number' &&
-    typeof v.enabled === 'boolean' &&
     (v.lastPromptAt === null || typeof v.lastPromptAt === 'number') &&
     typeof v.lastPromptByFeature === 'object' &&
     v.lastPromptByFeature !== null &&
