@@ -5,15 +5,14 @@
 // write waits on it. A model says what the queue should hold if every amend and discard took
 // effect. The first test holds today; the last two pin what is lost, for Isa (round 272).
 import { isDeepStrictEqual } from 'util';
-import * as SecureStore from 'expo-secure-store';
 
-import { amendQueued, beginWrite, discardQueued, keepWrite, loadQueue, queuedWrites, setQueueAccount, __resetForTests, __resetMemoryForTests, type QueuedMutation } from '@/lib/offline/queue';
+import { amendQueued, beginWrite, discardQueued, keepWrite, loadQueue, queuedWrites, __resetMemoryForTests, type QueuedMutation } from '@/lib/offline/queue';
 import { pickFrom, type Pick } from './helpers/seededPick';
+import { QUEUE_STORAGE_KEY, realRead, storeUnread } from './helpers/unreadQueue';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
 
 const SEEDS = 200;
-const STORAGE_KEY = 'lume.offline.queue';
 const PATH = '/api/food/logs/{id}';
 const COUNTS = [0, 1, 2, 3, 4] as const;
 const FIELDS = ['calories', 'protein', 'carbs'] as const;
@@ -24,33 +23,11 @@ type Write = { key: string; owner: 'a' | 'b'; body: Body; edits?: Body };
 type Outcome = { actual: Write[]; expected: Write[]; stored: Set<string>; problems: string[] };
 
 const settle = () => new Promise((r) => setImmediate(r));
-const realRead = SecureStore.getItemAsync;
 const amended = (w: Write, fields: Body): Write => ({ ...w, body: { ...w.body, ...fields }, edits: { ...w.edits, ...fields } });
+const queued = (writes: Write[]): QueuedMutation[] =>
+  writes.map((w) => ({ id: w.key, idempotencyKey: w.key, account: w.owner, path: PATH, body: w.body, createdAt: 0, ...(w.edits ? { edits: w.edits } : {}) }));
 const shown = (): Write[] =>
   queuedWrites(PATH).map((m) => ({ key: m.idempotencyKey, owner: (m.body as Body).owner as Write['owner'], body: m.body as Body, ...(m.edits ? { edits: m.edits } : {}) }));
-
-/** Makes the stored read fail, hang, or work. */
-function readControl() {
-  const control = { mode: 'fail' as 'fail' | 'hold' | 'real', release: () => undefined as void };
-  jest.spyOn(SecureStore, 'getItemAsync').mockImplementation(async (key, options) => {
-    if (control.mode === 'fail') throw new Error('keychain locked');
-    if (control.mode === 'hold') await new Promise<void>((release) => (control.release = release));
-    return realRead(key, options);
-  });
-  return control;
-}
-
-/** Stores the writes, restarts signed in as A, and leaves the read failing. */
-async function storeUnread(writes: Write[]): Promise<ReturnType<typeof readControl>> {
-  await __resetForTests();
-  await setQueueAccount('a');
-  const queued: QueuedMutation[] = writes.map((w) => ({ id: w.key, idempotencyKey: w.key, account: w.owner, path: PATH, body: w.body, createdAt: 0, ...(w.edits ? { edits: w.edits } : {}) }));
-  await SecureStore.setItemAsync(STORAGE_KEY, JSON.stringify(queued));
-  const read = readControl();
-  __resetMemoryForTests();
-  await loadQueue();
-  return read;
-}
 
 async function runSeed(seed: number): Promise<Outcome> {
   const pick: Pick = pickFrom(seed);
@@ -61,8 +38,8 @@ async function runSeed(seed: number): Promise<Outcome> {
     const owner = pick<Write['owner']>(['a', 'a', 'b']);
     stored.push({ key: `s${seed}-${owner}${stored.length}`, owner, body: { owner, ...fields() } });
   }
-  const read = await storeUnread(stored);
-  const raw = await realRead(STORAGE_KEY);
+  const read = await storeUnread(queued(stored));
+  const raw = await realRead(QUEUE_STORAGE_KEY);
   const problems: string[] = [];
 
   // What the queue should hold if nothing is lost: A's unread writes, then those made since.
@@ -97,7 +74,7 @@ async function runSeed(seed: number): Promise<Outcome> {
       unread = unread.filter((w) => w.key !== key);
     }
   }
-  if ((await realRead(STORAGE_KEY)) !== raw) problems.push('the stored writes changed while they could not be read');
+  if ((await realRead(QUEUE_STORAGE_KEY)) !== raw) problems.push('the stored writes changed while they could not be read');
 
   // The read works again; another write may be waiting on it.
   const join = (s: Write): Write => {
@@ -177,7 +154,7 @@ test.failing(`${SEEDS} seeds: a stored write's amended edits survive a newer wri
     const pick = pickFrom(seed);
     const edits = { [pick(FIELDS)]: seed };
     const key = `s${seed}-a0`;
-    const read = await storeUnread([{ key, owner: 'a', body: { owner: 'a', ...edits }, edits }]);
+    const read = await storeUnread(queued([{ key, owner: 'a', body: { owner: 'a', ...edits }, edits }]));
     await keepWrite(beginWrite(), PATH, { owner: 'a', [pick(FIELDS)]: seed + 1000 }, key);
     read.mode = 'real';
     await loadQueue();

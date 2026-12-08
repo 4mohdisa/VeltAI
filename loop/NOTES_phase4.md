@@ -5,11 +5,11 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38. Never touch src/components/body.
-Row 31: rounds 1 to 271 done. Exit counter 2 of 10 (rounds 270 and 271 clean).
+Row 31: rounds 1 to 272 done. Exit counter 0 of 10 (round 272 found bugs).
 Last full checkpoint: round 269 (tsc 0; Jest 670 suites, 5,807 tests). Lint 0 and Go race 50 ok after round 261.
 
 ## Next
-1. Round 272: property tests on amendQueued and discardQueued while the stored read fails. Both search only memory, so an edit or take-back of an unread write is a silent no-op.
+1. Round 273: property tests on rebaseQueued while unread (in progress).
 2. Then soak one method per round (read code, property tests, Maestro when allowed, diff review). Any new bug resets the counter.
 3. Full checkpoint (tsc, full app Jest, lint, Go race) when the counter reaches 9.
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: wire official Connect with Strava once Isa adds the file.
@@ -32,8 +32,9 @@ Goals: kJ stored as fractional kcal; macros re-split on raise; raised notice wor
 Goals to Measurements: Back and Continue never return to Goals. Choose a Goals form or a return mode.
 Analytics before purchase: server 402 drops onboarding and paywall funnel events. Confirm.
 Nutrition 'Meals today' follows Food day while totals are today (test.failing).
-First-try kill gap (268): app killed during a workout's first send leaves the server session, but remaining exercises and complete step are never sent. Needs a design call; queueing first risks a double send.
-Decision 9b: confirm setQueueAccount keeps only the signed-in account's writes. The round 271 test assumes it does.
+First-try kill gap (268): app killed during a workout's first send leaves the server session, but remaining exercises and complete step are never sent. Needs a design call.
+Decision 9b: confirm setQueueAccount keeps only the signed-in account's writes.
+Unread queue (271, 272): amendQueued and discardQueued search memory only, so an edit or take-back of an unread write is lost. Either call loadQueue or report 'not applied'. addUnread drops a stored write's edits when a newer write shares its key; fix is a merge like body.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
@@ -43,7 +44,6 @@ Other: food pull to refresh blanks rows; profile edit while loading allows empty
 Goals: target under 1,500 for male; switch off while targets load or fail; blank protein floor can leave carbs at 0. Food: calories card shows 0 kcal when a day has only failed scans.
 14a: open follow-up step ignores duringAction; FeatureRatingForm ignores false from saveFeedbackPromptState; chip save does not wait before duringAction changes.
 Refused delete removes the row, which returns on refresh with no message. Long-press Delete meal is hard to find (design).
-Round 272 spotted: addUnread keeps only the newer write's edits, serverId, doneSteps and steps. A stored write's edits are lost if it was amended and its first attempt landed. Fix: merge edits like body.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band, stored as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default. iOS does not report read denials. Native bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only; Jev 'ask' never used.
@@ -56,4 +56,4 @@ nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_T
 Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence.
 
 ## Loop log
-166 to 251: Rows 11, 41, Goals kJ, 14a (BUILT 251). 252 to 262: throttle, property, settings, checkpoint; green. 263 clean. 264 useDashboard fixed. 265, 266 paywall Restore and Continue fixed. 267 offline queue property tests, clean. 268 sequenced gym resume, found first-try kill gap (counter 0). 269 checkpoint green (670 suites, 5,807 tests). 270 account change during sequenced replay, clean. 271 addUnread property tests, clean (counter 2).
+166 to 251: Rows 11, 41, Goals kJ, 14a (BUILT 251). 252 to 262: throttle, property, settings, checkpoint; green. 263 clean. 264 useDashboard fixed. 265, 266 paywall Restore and Continue fixed. 267 offline queue property tests, clean. 268 sequenced gym resume, found first-try kill gap. 269 checkpoint green (670 suites, 5,807 tests). 270 account change during sequenced replay, clean. 271 addUnread property tests, clean. 272 amend and discard of unread writes, and addUnread edit loss: two bugs found, pinned test.failing (counter 0). 273 rebaseQueued unread property tests (in progress).

@@ -20260,3 +20260,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:52 Limited the prompt to 5 steps because the loop note says prompts over 5 steps are rejected.
 - 2026-12-09 03:52 Counted rounds 270 and 271 as clean, so the exit counter is 2 of 10 (the old 0 of 10 line was stale).
 - 2026-12-09 03:52 Did not run a checkpoint: the counter is far from 9.
+- 2026-12-09 03:55 Round 272 found two bugs (unread amend or discard lost; addUnread edits lost). Exit counter reset to 0.
+- 2026-12-09 03:55 Round 273 keeps to test-only work. The two bugs stay open for Isa's decision (blocked list), and the rebase case is pinned as test.failing if it fails.
+- 2026-12-09 03:55 Jev advisory 'ask' ignored: ask is never used under the loop rules.
