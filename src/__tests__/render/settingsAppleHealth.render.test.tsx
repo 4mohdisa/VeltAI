@@ -91,7 +91,9 @@ test('the switch shows the stored setting on mount, with its hint', async () => 
   expect(off.props.value).toBe(false);
   expect(off.props.accessibilityHint).toBe(en.settings.appleHealthHint);
 
-  useSettingsStore.getState().setAppleHealthEnabled(true);
+  act(() => {
+    useSettingsStore.getState().setAppleHealthEnabled(true);
+  });
   expect(healthSwitch(await render()).props.value).toBe(true);
 });
 

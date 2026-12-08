@@ -19856,3 +19856,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:29 Chose the Health permission fix because Row 11 requires nothing marked as read when it was not, and the latest report lists it as the recommended next task.
 - 2026-12-09 00:29 Row 31 soak is still open (14 rounds, exit rule needs 10 clean rounds in a row after the last bug); soak rounds resume after this fix.
 - 2026-12-09 00:29 No Isa questions: the Apple Health owner check stays in OWNER_CHECKS_phase4.md and does not block the loop.
+- 2026-12-09 00:31 Chose candidate 1 over Jev's pick (same task as Jev's top pick, 86%). Reason: the warning sits in a test changed in round 191, and clearing it keeps the soak rounds that follow free of console noise.
+- 2026-12-09 00:31 Rejected the report's recommendation to add es and fr for the Health purpose text and the two Apple Health strings. Isa's English-only override (25 Nov) and the ENGLISH_ONLY list still apply.
+- 2026-12-09 00:31 Round 191 (Row 11 permission failure fix) counted as done: type check clean, 12 of 12 tests pass, no simulator run needed.
+- 2026-12-09 00:31 Parked the stale OWNER_CHECKS_phase4.md Apple Health line and the SUBMISSION_READINESS.md section 6 ios/ warning as docs tasks for a later round.
