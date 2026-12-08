@@ -20093,3 +20093,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:44 Row 14a chip steps ('What went wrong?' and 'What do you like?') stay in the build as Isa wrote them in the brief. Isa's written brief overrides the parked note, so no further question is needed.
 - 2026-12-09 02:44 Row 14a stays PARTIAL until the round 242 checkpoint and re-audit. It is not marked BUILT yet.
 - 2026-12-09 02:44 Row 31 stays PARTIAL. Stop is not allowed while any row is DIFFERENT or PARTIAL.
+- 2026-12-09 02:45 Chose the full checkpoint first, because the notes say it is next and rounds 238 to 241 changed the feedback throttle and settings store without a full run.
+- 2026-12-09 02:45 Kept the launch race and the 14a re-audit for later rounds, so this round stays a checkpoint with no new feature work.
+- 2026-12-09 02:45 Kept Row 31 at PARTIAL and Row 14a at PARTIAL, so the loop does not stop; the exit counter stays at 0 of 10 until this checkpoint is green.
+- 2026-12-09 02:45 Rewrote the rejected round 242 prompt to 5 numbered steps (loop maximum), keeping the same checkpoint scope.
+- 2026-12-09 02:45 Kept the full checkpoint first because round 241 skipped the full Jest and Go race runs.
+- 2026-12-09 02:45 Did not start the row 14a re-audit yet, so the checkpoint result is known before any feature change.

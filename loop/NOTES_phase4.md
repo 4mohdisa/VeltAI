@@ -1,23 +1,23 @@
 # Lume Loop Notes: Phase 4 (reopened 8 Dec 2026)
 
-NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested. Branch loop/phase4 only. Never use action ask.
+NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested. Branch loop/phase4 only. Never use action ask. Prompts: max 5 numbered steps (loop rule).
 
 ## Status
 BUILT: 11 (owner check pending), 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 14a (npm run feedback built; chip steps kept as briefed), 31 (soak).
 Moved to body3d (BODY3D_PLAN.md): 37, 38. Never touch src/components/body.
-Row 31 soak: rounds 1 to 240 done. Exit counter: 0 of 10 clean rounds.
-Round 240: thumbs chip prompt save clamped to now (1 test, 11 suites green).
+Row 31 soak: rounds 1 to 241 done. Exit counter: 0 of 10 clean rounds.
+Round 241: chip release clamp and launch race guard in store.ts (tests green, 5 suites, 151 tests).
+Round 242 prompt was rejected for 6 steps; resent as 5 steps.
 Last full checkpoint: round 234 green (tsc 0; Jest 666 suites, 5,744 tests). Go race last green round 232 (50 packages ok).
 
 ## Next
-1. Round 241: releasePrompt restores the clamped record; launch race fix for feedback switches (tests).
-2. Round 242: full checkpoint (tsc, Jest, Go race, lint).
-3. Then soak rounds on changed screens, one bug hunting method per round.
-4. Row 14a: re-audit after the checkpoint; chip steps stay as briefed.
-5. Row 39 item 2 only after Isa picks a weigh-in source.
-6. Row 41: wire official Connect with Strava once Isa adds the file.
-7. Stop only when row 31 exit rule met and no row is DIFFERENT or PARTIAL.
+1. Round 242 (running): full checkpoint (tsc, full Jest, Go race, lint).
+2. If green: soak rounds on changed screens, one bug hunting method per round, counting clean rounds from 1.
+3. Row 14a: re-audit after the checkpoint; chip steps stay as briefed.
+4. Row 39 item 2 only after Isa picks a weigh-in source.
+5. Row 41: wire official Connect with Strava once Isa adds the file.
+6. Stop only when row 31 exit rule met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit on app ID, prebuild, new dev build, grant and deny). ios/ is stale: npx expo prebuild --clean.
@@ -39,13 +39,13 @@ es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, 
 Subscription reads server twice. Food pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Prettier not a gate. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Health provider does not persist requested status across relaunch. Profile edit while loading allows empty name. Release builds show No plan yet (owner decision). WHOOP sessions have no label. Gym history loads at most 200 sessions. Offline sessions sit above newer server sessions until synced. Goals: target under 1,500 for male; switch off while targets load or fail; blank protein floor can leave carbs at 0 for extreme weights. Food: calories card shows 0 kcal when a day has only failed scans. Test act() and API unreachable warnings are harmless. Oct DST: 30 day wait ends an hour later by clock (harmless).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band; stored as fractional kcal. resetGoalsToAi falls back to server row, then derived targets, then current custom targets; never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default behind appleHealthEnabled. setAppleHealth(true) throws and leaves setting off on failure. iOS does not report read denials. Native bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (needs confirming). New strings en only, listed in ENGLISH_ONLY. Jev advisory only; Jev 'ask' is never used. Feedback: per feature don't ask list in lume.feedbackDontAskAgain; rating from Settings ignores the list. npm run feedback writes FEEDBACK_SUMMARY.md (psql, localhost-only guard, UTC ISO weeks, git ignored). Future saved feedback times clamp to now (throttle, recordLaunch, Settings rating, thumbs chip).
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band; stored as fractional kcal. resetGoalsToAi falls back to server row, then derived targets, then current custom targets; never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default behind appleHealthEnabled. setAppleHealth(true) throws and leaves setting off on failure. iOS does not report read denials. Native bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (needs confirming). New strings en only, listed in ENGLISH_ONLY. Jev advisory only; Jev 'ask' is never used. Feedback: per feature don't ask list in lume.feedbackDontAskAgain; rating from Settings ignores the list. npm run feedback writes FEEDBACK_SUMMARY.md (psql, localhost-only guard, UTC ISO weeks, git ignored). Future saved feedback times clamp to now (throttle, recordLaunch, Settings rating, thumbs chip, releasePrompt). Feedback settings live only in the settings store (own secure-store keys); sign-out clears them. Setting changes made during the launch read win over the saved value.
 
 ## Gotchas
-nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/. src/lib/data/index.ts lists hooks.ts exports: add new hooks there. Prompts: one task, max 5 numbered steps. Dev builds lack native HealthKit. Never use pgrep -fl. Every prompt must say: work only on loop/phase4, never switch, commit, push or merge. Simulator server reads return 401 in local dev auth mode. In zsh, pass file lists to Jest through xargs.
+nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/. src/lib/data/index.ts lists hooks.ts exports: add new hooks there. Prompts: one task, max 5 numbered steps, up to 3 screens of one kind. Dev builds lack native HealthKit. Never use pgrep -fl. Every prompt must say: work only on loop/phase4, never switch, commit, push or merge. Simulator server reads return 401 in local dev auth mode. In zsh, pass file lists to Jest through xargs.
 
 ## Loop log
-Rounds 14 to 165: usage limits, over-sized prompts. 166 to 184: Row 11 built, Row 41 Apple Health card. 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range, sex-change raise. 205 to 218: checkpoints green. 225, 230, 234: full checkpoints green. 226, 228: feedback throttle review. 231: per feature don't ask control. 232: 14a audit, PARTIAL. 233: feedback summary script. 237: future-time review. 238 to 240: clamp to now in throttle, recordLaunch, Settings rating and thumbs chip.
+Rounds 14 to 165: usage limits, over-sized prompts. 166 to 184: Row 11 built, Row 41 Apple Health card. 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range, sex-change raise. 205 to 218: checkpoints green. 225, 230, 234: full checkpoints green. 226, 228: feedback throttle review. 231: per feature don't ask control. 232: 14a audit, PARTIAL. 233: feedback summary script. 237 to 241: future-time clamp, launch race guard, chip release clamp. 242: rejected (6 steps), resent as 5-step checkpoint.
 
 ## Not fixed
-Switch read at launch can be overwritten by the saved value (round 241). releasePrompt puts back the unclamped record when a rating is not sent (round 241). Carbs floored at 0, so with very high body weight macros can miss a raised target. Row 11 purpose strings are English only. Strava and WHOOP imports do not count toward the streak. Day with only failed scans shows 0 kcal on the calories card.
+Carbs floored at 0, so with very high body weight macros can miss a raised target. Row 11 purpose strings are English only. Strava and WHOOP imports do not count toward the streak. Day with only failed scans shows 0 kcal on the calories card. A feedback setting changed after the launch read has finished, but before the save reaches storage, can still be overwritten on the next launch.
