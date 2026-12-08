@@ -6,7 +6,6 @@
 // avatar is the v1, with no dead "coming soon" affordance.)
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -23,10 +22,12 @@ import { useUserProfileRead } from '@/lib/data';
 import { storeInSession } from '@/lib/data/session';
 import { useUserStore } from '@/lib/data/userStore';
 import { api } from '@/lib/api';
+import { usePushOnce } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 
 export default function AccountScreen() {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const { data: profile, isLoading, error, refetch } = useUserProfileRead();
   // The profile can land after mount; until the user types, the field follows it.
   const [draft, setName] = useState<string | null>(null);
@@ -106,7 +107,7 @@ export default function AccountScreen() {
               icon: 'trash-outline',
               label: t('settings.accountDetails.deleteAccount'),
               destructive: true,
-              onPress: () => router.push('/profile/delete-account'),
+              onPress: () => pushOnce('/profile/delete-account'),
             },
           ]}
         />

@@ -20313,3 +20313,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:14 Jev ranked ask 53% over run 45%. Ask is not allowed under the brief, so the choice is run. The Isa question about the scan accuracy check is parked, not asked.
 - 2026-12-09 04:14 Queue storage key export stays deferred: it is a src/lib change and would reset the counter. Row 39 item 2 stays blocked until Isa picks a weigh-in source.
 - 2026-12-09 04:14 Exit counter stays at 7 of 10 after round 283. Round 284 counts toward 8 only if clean.
+- 2026-12-09 04:16 Round 284 found a new bug (account.tsx:109 direct router.push), so the Row 31 exit counter resets from 7 to 0.
+- 2026-12-09 04:16 Chose the double push fix first because it is a real, user facing bug with a clear one file fix and a test; the same pattern is already fixed elsewhere.
+- 2026-12-09 04:16 Jev ranked ask 53% over run 45%; ask is not allowed by the brief, so run was chosen. Jev's run 99% next action signal agrees.
+- 2026-12-09 04:16 Kept the queue storage key export for after the exit rule, since src/lib stays read only during the soak.
+- 2026-12-09 04:16 Other direct router.push calls listed in the report are logged as candidates, not fixed in this round.
