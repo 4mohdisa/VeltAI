@@ -19927,3 +19927,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:52 Round 207 checkpoint accepted as clean (tsc 0, Jest 664 suites, 5,711 tests), so the clean streak is 1.
 - 2026-12-09 00:52 Chose the macro fix over the kJ rounding bug because the latest report flagged it as the immediate next item and it sits on the notice just shipped in round 206.
 - 2026-12-09 00:52 Kept the Goals macro fix to a single round, using the existing macro helper, so it does not become a new maths path.
+- 2026-12-09 00:54 Chose the full checkpoint first, because round 208 changed deriveGoals and the settings store and the clean streak is only 1. Reason: a green full run is needed before the next fix.
+- 2026-12-09 00:54 Kept the Round 208 rule (raised custom targets split macros from the new calorie target; grams kept only with no measurements) as current. Reason: it is the latest decision and Isa has not overruled it. Isa still needs to confirm it.
+- 2026-12-09 00:54 Did not run simulator or Maestro flows. Reason: owner rule 7, flows only in row 23 and soak rows.
