@@ -19930,3 +19930,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:54 Chose the full checkpoint first, because round 208 changed deriveGoals and the settings store and the clean streak is only 1. Reason: a green full run is needed before the next fix.
 - 2026-12-09 00:54 Kept the Round 208 rule (raised custom targets split macros from the new calorie target; grams kept only with no measurements) as current. Reason: it is the latest decision and Isa has not overruled it. Isa still needs to confirm it.
 - 2026-12-09 00:54 Did not run simulator or Maestro flows. Reason: owner rule 7, flows only in row 23 and soak rows.
+- 2026-12-09 00:55 Round 209 full checkpoint reported green (tsc 0, 664 suites, 5,712 tests), so it is closed; no rework needed.
+- 2026-12-09 00:55 Chose the kJ round trip over the Go race gate: it is a visible Goals save bug on a core path, and the race gate can wait for the next checkpoint.
+- 2026-12-09 00:55 Kept the 209 API unreachable warnings as noise, not a bug: they come from unmocked reads and do not fail tests.
+- 2026-12-09 00:55 Did not rename the round 207 versus 208 note; cosmetic only.

@@ -12,7 +12,7 @@ import { mockUser } from '@/lib/mock/data';
 import { isObject, withFields } from '@/lib/data/gymShapes';
 import { useUserStore } from '@/lib/data/userStore';
 import { deriveGoals } from '@/lib/goals/derive';
-import { withCalorieFloor } from '@/lib/onboarding/deriveTargets';
+import { calorieFloor, withCalorieFloor } from '@/lib/onboarding/deriveTargets';
 import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
 import { readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import type { Sex } from '@/lib/types';
@@ -111,13 +111,15 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   // Calorie safety (1.4.1): a custom target outside the safe band is clamped —
   // the app must never store a starvation-level (or absurd) goal. The floor is
   // sex-aware and read from the profile (see clampCalories); PUT /api/goals
-  // enforces the same band from the stored onboarding sex.
+  // enforces the same band from the stored onboarding sex. A target inside the band is
+  // kept unrounded, so one typed in kJ reads back as typed: 6,277 kJ is 1,500.2 kcal,
+  // and as a whole 1,500 it read back as 6,276.
   setCustomGoals: (patch) =>
     set((s) => ({
       customGoals: {
         ...s.customGoals,
         ...patch,
-        ...(patch.calories != null ? { calories: clampCalories(patch.calories) } : {}),
+        ...(patch.calories != null ? { calories: inBandCalories(patch.calories) } : {}),
       },
       ...(patch.calories != null && { calorieRaised: false }),
     })),
@@ -319,6 +321,12 @@ export const CALORIE_TARGET_MAX = 10000;
  */
 export function clampCalories(n: number, sex?: Sex): number {
   return Math.min(CALORIE_TARGET_MAX, withCalorieFloor(sex ?? useUserStore.getState().profile.sex, Math.round(n)));
+}
+
+/** `n` as given when it is inside the band for the profile's sex, else clampCalories(n). */
+function inBandCalories(n: number): number {
+  const sex = useUserStore.getState().profile.sex;
+  return n >= calorieFloor(sex) && n <= CALORIE_TARGET_MAX ? n : clampCalories(n, sex);
 }
 
 // --- Selectors --------------------------------------------------------------

@@ -375,7 +375,7 @@ function Goals({ session }: { session: number }) {
         unit: energyUnit,
       });
     }
-    setCustomGoals({ calories: Math.round(calories) });
+    setCustomGoals({ calories });
   };
 
   const onFibre = (v: string) => {

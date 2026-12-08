@@ -89,21 +89,40 @@ test('in kJ the range is quoted in kJ, and a value below the floor saves nothing
   expect(allText(tree)).not.toContain(RANGE);
 });
 
-// 1,500 kcal is 6,276 kJ; 1,200 kcal is 5,020.8 kJ, shown as 5,021.
+// 1,500 kcal is 6,276 kJ; 1,200 kcal is 5,020.8 kJ, shown as 5,021. A saved kJ figure is
+// stored as its unrounded kcal.
 test.each([
-  ['male', '6275', null],
-  ['male', '6276', 1500],
-  ['male', '6277', 1500],
-  ['female', '5020', null],
-  ['female', '5021', 1200],
-  ['female', '5022', 1200],
-] as const)('in kJ at the %s floor, %s saves %s', async (sex, typed, saved) => {
+  ['male', '6275', false],
+  ['male', '6276', true],
+  ['male', '6277', true],
+  ['female', '5020', false],
+  ['female', '5021', true],
+  ['female', '5022', true],
+] as const)('in kJ at the %s floor, %s is saved: %s', async (sex, typed, saved) => {
   useUserStore.getState().setProfile({ sex });
   useSettingsStore.getState().setUnit('energy', 'kJ');
   const { tree } = await enter(typed, `${en.goals.dailyCalories}, kJ`);
   const range = `Enter a target between ${sex === 'male' ? '6,276' : '5,021'} and 41,840 kJ`;
-  expect(useSettingsStore.getState().customGoals.calories).toBe(saved ?? TARGETS.calories);
-  expect(allText(tree).includes(range)).toBe(saved == null);
+  const stored = useSettingsStore.getState().customGoals.calories;
+  if (saved) expect(stored).toBeCloseTo(Number(typed) / 4.184, 6);
+  else expect(stored).toBe(TARGETS.calories);
+  expect(allText(tree).includes(range)).toBe(!saved);
+});
+
+test('a kJ target reads back as typed, also after the screen is opened again', async () => {
+  useSettingsStore.getState().setUnit('energy', 'kJ');
+  const label = `${en.goals.dailyCalories}, kJ`;
+  const { calories } = await enter('6277', label);
+  expect(calories().value).toBe('6277');
+  unmountAll();
+  const reopened = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <GoalsScreen />
+    </SafeAreaProvider>,
+  );
+  await settleAfter(() => undefined);
+  const field = findAll(reopened, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
+  expect(field.props.value).toBe('6277');
 });
 
 test('typing again clears the range message', async () => {
