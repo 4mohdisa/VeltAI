@@ -20340,3 +20340,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:26 Round 289: nutrition.tsx:248 double push fixed with pushOnce and test nutritionDoubleTap. Row 31 exit counter reset to 0.
 - 2026-12-09 04:26 Chose gym/streak.tsx next: it is the next listed audit item and the same bug pattern as rounds 284 to 289.
 - 2026-12-09 04:26 Kept the Jev advisory (run 98%) as agreement. No override.
+- 2026-12-09 04:27 Chose goals.tsx:479 next, as the last NOTES plan says, because it is the next unchecked push on the Row 31 soak.
+- 2026-12-09 04:27 Kept the destination at /onboarding/measurements, because the Goals to Measurements question is still open for Isa.
+- 2026-12-09 04:27 Counter stays at 0 of 10 until this round reports clean; any new bug resets it.
+- 2026-12-09 04:27 Left the Privacy AI switch and the Isa questions out of this prompt to keep it to one screen.

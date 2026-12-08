@@ -8,7 +8,6 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { TextInput, View } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -45,6 +44,7 @@ import {
 } from '@/lib/onboarding/bodyWeight';
 import { calorieFloor } from '@/lib/onboarding/deriveTargets';
 import { formatNumber } from '@/lib/formatting';
+import { usePushOnce } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { TRAINING_DAYS } from '@/components/onboarding/trainingDays';
@@ -277,6 +277,7 @@ export default function GoalsScreen() {
 
 function Goals({ session }: { session: number }) {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const { energy: energyUnit, weight: weightUnit } = useUnitPreferences();
   const large = useLargeText(); // §7.2: stack grams/% fields at large text
 
@@ -476,7 +477,7 @@ function Goals({ session }: { session: number }) {
           title={t('goals.needsMeasurements.title')}
           message={t('goals.needsMeasurements.message')}
           actionLabel={t('goals.needsMeasurements.action')}
-          onAction={() => router.push('/onboarding/measurements')}
+          onAction={() => pushOnce('/onboarding/measurements')}
         />
       ) : noRecommendation ? null : (
         <Card variant="elevated" style={{ gap: space.lg }}>
