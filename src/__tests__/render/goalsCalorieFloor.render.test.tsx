@@ -128,20 +128,41 @@ test('text that is no whole number saves nothing and the box goes back to the st
   expect(calories().value).toBe(String(TARGETS.calories));
 });
 
-// A custom target under the new floor after a change of sex is raised by the settings store;
-// the screen says so. A change that leaves the target above the floor says nothing.
+// A custom target under the new floor after a change of sex is raised by the settings store,
+// with protein, carbs and fat split from the new target, and the screen says so. A change that
+// leaves the target above the floor says nothing and keeps the user's grams.
+const HINT = en.goals.reconcileHint.split('{{')[0];
+const macroKcal = ({ protein, carbs, fat }: typeof TARGETS) => protein * 4 + carbs * 4 + fat * 9;
+
 test.each([
   ['raised to the new floor', 1300, 1500, true],
   ['left alone above it', 2000, 2000, false],
-] as const)('a change of sex with a custom target that is %s', async (_, before, after, notice) => {
-  useUserStore.getState().setProfile({ sex: 'female' });
-  useSettingsStore.getState().setCustomGoals({ calories: before });
+] as const)('a change of sex with a custom target that is %s', async (_, before, after, raised) => {
+  useUserStore.getState().setProfile({ sex: 'female', weightKg: 82, heightCm: 178, age: 28 });
+  const mine = { calories: before, protein: 100, carbs: 120, fat: 40, fibre: 30 };
+  useSettingsStore.getState().setCustomGoals(mine);
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <GoalsScreen />
     </SafeAreaProvider>,
   );
   await settleAfter(() => useUserStore.getState().setProfile({ sex: 'male' }));
-  expect(useSettingsStore.getState().customGoals.calories).toBe(after);
-  expect(allText(tree).includes(en.goals.calorieRaised)).toBe(notice);
+  const goals = useSettingsStore.getState().customGoals;
+  expect(goals.calories).toBe(after);
+  expect(allText(tree).includes(en.goals.calorieRaised)).toBe(raised);
+  if (raised) {
+    expect(Math.abs(macroKcal(goals) - after)).toBeLessThanOrEqual(10);
+    expect(goals.fibre).toBe(mine.fibre);
+    expect(allText(tree)).not.toContain(HINT);
+  } else {
+    expect(goals).toEqual({ ...mine, calories: after });
+  }
+});
+
+test('with no measurements to split from, a raised target keeps the user\'s grams', async () => {
+  useUserStore.getState().setProfile({ sex: 'female', weightKg: 0, heightCm: 0, age: 0 });
+  const mine = { calories: 1300, protein: 100, carbs: 120, fat: 40, fibre: 30 };
+  useSettingsStore.getState().setCustomGoals(mine);
+  useUserStore.getState().setProfile({ sex: 'male' });
+  expect(useSettingsStore.getState().customGoals).toEqual({ ...mine, calories: 1500 });
 });

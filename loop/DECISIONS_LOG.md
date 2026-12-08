@@ -19924,3 +19924,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:51 Macro adjustment and the kJ rounding issue stay parked for later soak rounds; both are small Goals fixes but not needed to pass the checkpoint.
 - 2026-12-09 00:51 No simulator flow this round, per override 7.
 - 2026-12-09 00:51 Round 206 Goals notice kept en only and listed in ENGLISH_ONLY; wording and persistence until edit or reset still need Isa's confirmation (owner check).
+- 2026-12-09 00:52 Round 207 checkpoint accepted as clean (tsc 0, Jest 664 suites, 5,711 tests), so the clean streak is 1.
+- 2026-12-09 00:52 Chose the macro fix over the kJ rounding bug because the latest report flagged it as the immediate next item and it sits on the notice just shipped in round 206.
+- 2026-12-09 00:52 Kept the Goals macro fix to a single round, using the existing macro helper, so it does not become a new maths path.

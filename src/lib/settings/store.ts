@@ -167,13 +167,17 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 
 // Calorie safety (1.4.1): the floor follows the profile's sex, so a custom target set
 // under one sex can sit below the floor of another. A change of sex raises it to the new
-// floor and never lowers it. Custom mode only: the recommendation is floored where it is made.
+// floor and never lowers it, with protein, carbs and fat split from it as the recommendation
+// would; with no measurements to split from, the user's grams stay. Custom mode only: the
+// recommendation is floored where it is made.
 useUserStore.subscribe((user, was) => {
   if (user.profile.sex === was.profile.sex) return;
   const { goalMode, customGoals } = useSettingsStore.getState();
   const calories = withCalorieFloor(user.profile.sex, customGoals.calories);
   if (goalMode === 'custom' && calories !== customGoals.calories) {
-    useSettingsStore.setState({ customGoals: { ...customGoals, calories }, calorieRaised: true });
+    const split = deriveGoals(user.profile, calories);
+    const macros = split && { protein: split.protein, carbs: split.carbs, fat: split.fat };
+    useSettingsStore.setState({ customGoals: { ...customGoals, ...macros, calories }, calorieRaised: true });
   }
 });
 

@@ -383,17 +383,21 @@ describe('settings store', () => {
     expect(settings().customGoals.protein).toBe(5);
   });
 
+  // A raised target gets protein, carbs and fat split from it; one left alone keeps the user's grams.
   test.each([
-    ['a target under the male floor is raised to it', 1300, 1500],
-    ['a target above the male floor is unchanged', 1800, 1800],
-  ])('female to male: %s', (_, target, kept) => {
-    useUserStore.getState().setProfile({ sex: 'female' });
+    ['a target under the male floor is raised to it, with the macros split from it', 1300, 1500, true],
+    ['a target above the male floor is unchanged, with the user\'s macros', 1800, 1800, false],
+  ])('female to male: %s', (_, target, kept, raised) => {
+    useUserStore.getState().setProfile({ sex: 'female', weightKg: 82, heightCm: 178, age: 28 });
     settings().setGoalMode('custom');
-    settings().setCustomGoals({ calories: target, protein: 90 });
+    settings().setCustomGoals({ calories: target, protein: 90, carbs: 100, fat: 40 });
     expect(settings().customGoals.calories).toBe(target);
 
     useUserStore.getState().setProfile({ sex: 'male' });
 
-    expect(settings().customGoals).toMatchObject({ calories: kept, protein: 90 });
+    const { calories, protein, carbs, fat } = settings().customGoals;
+    expect(calories).toBe(kept);
+    if (raised) expect(Math.abs(protein * 4 + carbs * 4 + fat * 9 - kept)).toBeLessThanOrEqual(10);
+    else expect({ protein, carbs, fat }).toEqual({ protein: 90, carbs: 100, fat: 40 });
   });
 });
