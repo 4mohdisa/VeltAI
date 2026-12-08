@@ -20033,3 +20033,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:19 The soak exit counter resets to 0. Round 224 found a real bug (chosen meal not cleared), so the clean streak starts again after the fix is verified.
 - 2026-12-09 02:19 The feedback throttle review moves to round 226. The next full checkpoint is round 229 (every 4th soak round after 225).
 - 2026-12-09 02:19 Row 39 item 2 and Row 41 Strava button stay blocked on Isa. No change this round.
+- 2026-12-09 02:20 Round 225 checkpoint is green (tsc 0, Jest 665 suites and 5,722 tests, Go race 50 packages ok), so it counts as one clean soak round. Soak counter set to 1.
+- 2026-12-09 02:20 Chose the Settings feedback throttle review for round 226 as planned in the notes. It is a bounded, read only check that can find a real bug in a user facing rule.
+- 2026-12-09 02:20 Kept the calories card 0 kcal issue parked (already listed under Parked) to avoid mixing a display fix into a soak round.
+- 2026-12-09 02:20 Row 31 stays PARTIAL. No stop: the exit rule (10 clean rounds in a row) is not met and the row is not BUILT.
