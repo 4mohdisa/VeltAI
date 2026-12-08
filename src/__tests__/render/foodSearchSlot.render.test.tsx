@@ -108,6 +108,13 @@ test('with no meal chosen, the food goes to the meal for the time of day', async
   expect(loggedSlot()).toBe('Breakfast');
 });
 
+test('Add custom food below the results keeps the chosen meal', async () => {
+  const { tree } = await search({ slot: 'Dinner' });
+  const addCustom = findAll(tree, (p) => p.accessibilityLabel === en.foodLog.addCustomFood && typeof p.onPress === 'function')[0];
+  act(() => (addCustom.props.onPress as () => void)());
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/food/custom-food', params: { slot: 'Dinner' } });
+});
+
 /** Press the result row: the outermost pressable holding the food's name. */
 function openResult(tree: Tree) {
   const row = findAll(tree, (p) => typeof p.onPress === 'function').find(

@@ -20004,3 +20004,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:12 No file changes this round, so the checkpoint cannot introduce new regressions.
 - 2026-12-09 02:12 Go race gate is deferred to a later checkpoint to keep this round to one task.
 - 2026-12-09 02:12 Jev suggested asking Isa; advisory only, and Row 31 has no question that needs Isa, so the loop keeps running.
+- 2026-12-09 02:13 Round 220 full checkpoint reported green (tsc 0 errors, 665 suites, 5,720 tests); no file changes, so nothing to fix.
+- 2026-12-09 02:13 Round 221 picks the Food tab soak: Jev ranks run first (45%), and the Food tab is the next screen in the soak order.
+- 2026-12-09 02:13 Full checkpoint is set for round 223, then every 4th soak round, because the Go race gate has not run since round 218.
+- 2026-12-09 02:13 No new owner step needed this round. Clerk key and seeded users stay parked in OWNER_CHECKS_phase4.md, not a blocker for the soak.
+- 2026-12-09 02:13 The Next line about a Clerk key is removed from the notes. It is an owner step and does not block the loop.

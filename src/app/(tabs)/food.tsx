@@ -428,6 +428,8 @@ export default function FoodLogScreen() {
     if (!text) dropSlot();
   };
   useEffect(() => useDetailSubject.subscribe((s, prev) => s.logs !== prev.logs && dropSlot()), [dropSlot]);
+  // Both "Add custom food" links carry the search's meal, so Save logs it there too.
+  const openCustomFood = () => pushOnce({ pathname: '/food/custom-food', params: { slot: addSlot } });
   const quickAdd = (food: FoodSearchHit) => {
     const item = {
       name: food.name,
@@ -678,7 +680,7 @@ export default function FoodLogScreen() {
               title={t('foodLog.noMatches', { query: query.trim() })}
               message={t('foodLog.noMatchesHint')}
               actionLabel={t('foodLog.addCustomFood')}
-              onAction={() => pushOnce({ pathname: '/food/custom-food', params: { slot: addSlot } })}
+              onAction={openCustomFood}
             />
           ) : loadError ? (
             <ErrorState
@@ -710,7 +712,7 @@ export default function FoodLogScreen() {
             <Pressable
               haptic={false}
               minTapTarget={false}
-              onPress={() => pushOnce('/food/custom-food')}
+              onPress={openCustomFood}
               accessibilityLabel={t('foodLog.addCustomFood')}
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.md }}
             >
