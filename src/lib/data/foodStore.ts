@@ -33,6 +33,7 @@ import type { ScanItemStatus } from '@/lib/types';
 import type { FoodLogPatch, ScanConfidenceFactor } from '@/lib/api';
 import { isoDate } from '@/lib/date/localDate';
 import { isDevBuild } from '@/lib/env';
+import { formatTime } from '@/lib/formatting';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import type { FeatureKey } from '@/lib/feedback/features';
 
@@ -153,7 +154,8 @@ function seedByDate(): Record<string, StoredMeal[]> {
 export const countsInTotals = (it: { status?: ScanItemStatus }): boolean =>
   it.status !== 'ready' && it.status !== 'failed';
 
-function recompute(meal: StoredMeal): StoredMeal {
+/** The meal with its totals summed from the rows that count (countsInTotals). */
+export function recompute(meal: StoredMeal): StoredMeal {
   const sum = meal.items.reduce(
     (a, it) =>
       !countsInTotals(it)
@@ -167,11 +169,6 @@ function recompute(meal: StoredMeal): StoredMeal {
     { calories: 0, protein: 0, carbs: 0, fat: 0 },
   );
   return { ...meal, ...sum };
-}
-
-function nowTime(): string {
-  const d = new Date();
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 export type NewFoodItem = Omit<FoodItem, 'confidence'> & { confidence?: number; queueKey?: string };
@@ -269,6 +266,16 @@ function mapDayWithItem(
   return next;
 }
 
+/** Every day with row `itemId` merged with `patch`, its meal totals recounted. */
+const patchItem = (byDate: Record<string, StoredMeal[]>, itemId: string, patch: Partial<StoredFoodItem>) =>
+  mapDayWithItem(byDate, itemId, (meals) =>
+    meals.map((m) =>
+      m.items.some((it) => it.id === itemId)
+        ? recompute({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, ...patch } : it)) })
+        : m,
+    ),
+  );
+
 /** The day without one row; an emptied meal goes away. */
 const withoutItem = (meals: StoredMeal[], itemId: string): StoredMeal[] =>
   meals
@@ -325,7 +332,7 @@ export const useFoodStore = create<FoodState>((set) => {
             recompute({
               id: nextId('m'),
               slot,
-              time: nowTime(),
+              time: formatTime(new Date()),
               method,
               calories: 0,
               protein: 0,
@@ -340,36 +347,9 @@ export const useFoodStore = create<FoodState>((set) => {
       return id;
     },
 
-    resolvePending: (itemId, item) =>
-      set((s) =>
-        commit(
-          s,
-          mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals.map((m) =>
-              m.items.some((it) => it.id === itemId)
-                ? recompute({
-                    ...m,
-                    items: m.items.map((it) => (it.id === itemId ? { ...it, ...item, pending: false } : it)),
-                  })
-                : m,
-            ),
-          ),
-        ),
-      ),
+    resolvePending: (itemId, item) => set((s) => commit(s, patchItem(s.byDate, itemId, { ...item, pending: false }))),
 
-    editFoodItem: (itemId, patch) =>
-      set((s) =>
-        commit(
-          s,
-          mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals.map((m) =>
-              m.items.some((it) => it.id === itemId)
-                ? recompute({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, ...patch } : it)) })
-                : m,
-            ),
-          ),
-        ),
-      ),
+    editFoodItem: (itemId, patch) => set((s) => commit(s, patchItem(s.byDate, itemId, patch))),
 
     moveFoodItem: (itemId, slot) =>
       set((s) =>
@@ -393,33 +373,9 @@ export const useFoodStore = create<FoodState>((set) => {
         ),
       ),
 
-    setItemStatus: (itemId, status) =>
-      set((s) =>
-        commit(
-          s,
-          mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals.map((m) =>
-              m.items.some((it) => it.id === itemId)
-                ? recompute({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, status } : it)) })
-                : m,
-            ),
-          ),
-        ),
-      ),
+    setItemStatus: (itemId, status) => set((s) => commit(s, patchItem(s.byDate, itemId, { status }))),
 
-    updateScannedItem: (itemId, patch) =>
-      set((s) =>
-        commit(
-          s,
-          mapDayWithItem(s.byDate, itemId, (meals) =>
-            meals.map((m) =>
-              m.items.some((it) => it.id === itemId)
-                ? recompute({ ...m, items: m.items.map((it) => (it.id === itemId ? { ...it, ...patch } : it)) })
-                : m,
-            ),
-          ),
-        ),
-      ),
+    updateScannedItem: (itemId, patch) => set((s) => commit(s, patchItem(s.byDate, itemId, patch))),
 
     addOwnEdit: (itemId, replaced, version) =>
       set((s) => {

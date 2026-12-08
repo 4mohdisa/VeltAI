@@ -20155,3 +20155,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:05 Did not ask Isa anything: the canRateFeature question has a clear fallback (match a recorded decision, or document it), so it is handled inside the round.
 - 2026-12-09 03:05 Jev signals were advisory only. Its run choice (83%) matches the plan, so no override was needed.
 - 2026-12-09 Round 253: canRateFeature keeps the 30 day feature cooldown and the rolling 24 hour limit, so a chip shown earlier that day blocks a Settings rating. Matches the rules built in round 533 (no recorded decision says otherwise); whether Settings ratings should share the chip's daily limit stays Isa's ruling. Only the comment in throttle.ts changed; feedbackThrottle.test.ts already pins both limits.
+- 2026-12-09 03:06 Round 254 uses the planned method order (diff review for duplicates) because Jev ranks the same candidates and the notes already put it next.
+- 2026-12-09 03:06 Round 253 was clean (comment only), so the exit counter is now 2 of 10.
+- 2026-12-09 03:06 Settings ratings sharing the chip's 24 hour limit stays an open Isa ruling. No code change until Isa answers.
+- 2026-12-09 03:06 Row 39 item 2 and Row 41 Strava Connect stay parked until Isa supplies the input they need. Neither blocks the loop.

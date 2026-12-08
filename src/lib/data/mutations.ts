@@ -10,7 +10,7 @@ import i18n from '@/lib/i18n';
 import { amendQueued, beginWrite, discardQueued, enqueue, isRetryable, keepWrite, loadQueue, newQueueKey, onCreated, onEditedLanded, onRefused, onReplay, queueAccount, queuedWrites, queueSession, rebaseQueued, runOrQueue, runOrQueueSequence, whenLanded, type WriteOwner } from '@/lib/offline/queue';
 import { goalsFromApi, isServerId, logFromQueued, logInputFromItem, logPatchFromItem, mealsFromLogs, savedFoodFromApi, savedInputFromApp, sessionFromQueued, sessionsFromApi, todayISO } from './mappers';
 import { storeInSession } from './session';
-import { countsInTotals, findFoodItem, useFoodStore, type NewFoodItem, type StoredFoodItem, type StoredMeal } from './foodStore';
+import { countsInTotals, findFoodItem, recompute, useFoodStore, type NewFoodItem, type StoredFoodItem, type StoredMeal } from './foodStore';
 import { currentStreak, markToday, newTodaySession, useGymStore } from './gymStore';
 import { useUserStore, type UserProfile } from './userStore';
 import { deriveGoals, goalForDerivation, goalTypeOf, type PlanGoal } from '@/lib/goals/derive';
@@ -497,7 +497,7 @@ const keepAcrossHydration = (it: { id: string; pending?: boolean; status?: strin
  *  double-counted the estimate. The LOCAL copy wins (the poller and the
  *  save/discard handlers are keyed on its id); the server copy is dropped.
  *
- *  Totals use foodStore's countsInTotals — the old local retotal counted
+ *  Totals use foodStore's recompute — the old local retotal counted
  *  'ready'/'failed' rows the store's own recompute excludes, so the two
  *  disagreed about the same meal.
  */
@@ -524,19 +524,11 @@ function mergeMeals(server: StoredMeal[], prev: StoredMeal[], queued: ReadonlySe
 
 /** `base` with each extra meal's items appended to its slot, totals recounted. */
 function addItems(base: StoredMeal[], extra: StoredMeal[]): StoredMeal[] {
-  const total = (items: StoredFoodItem[], key: 'calories' | 'protein' | 'carbs' | 'fat') =>
-    items.reduce((sum, it) => sum + (countsInTotals(it) ? it[key] : 0), 0);
   const added = base.map((m) => ({
     ...m,
     items: [...m.items, ...extra.filter((e) => e.slot === m.slot).flatMap((e) => e.items)],
   }));
-  return [...added, ...extra.filter((e) => !base.some((m) => m.slot === e.slot))].map((m) => ({
-    ...m,
-    calories: total(m.items, 'calories'),
-    protein: total(m.items, 'protein'),
-    carbs: total(m.items, 'carbs'),
-    fat: total(m.items, 'fat'),
-  }));
+  return [...added, ...extra.filter((e) => !base.some((m) => m.slot === e.slot))].map(recompute);
 }
 
 /** The day's queued food logs and scan confirms. Call loadQueue first. */
