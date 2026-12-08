@@ -14,7 +14,7 @@ import { hasAiConsent, revokeAiConsent, WithdrawalNotSavedError } from '@/lib/ai
 import { formatLongDate } from '@/lib/formatting';
 import { useExportShare } from '@/lib/exportShare';
 import { useOpenLegalPage } from '@/lib/legal';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 
@@ -41,6 +41,7 @@ export default function PrivacyScreen() {
   const analyticsEnabled = useSettingsStore((s) => s.analyticsEnabled);
   const setAnalyticsEnabled = useSettingsStore((s) => s.setAnalyticsEnabled);
   const { exporting, exportData } = useExportShare();
+  const { pushOnce } = usePushOnce();
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
@@ -149,7 +150,7 @@ export default function PrivacyScreen() {
             // On opens the consent screen; off withdraws on the server first. Nothing until read.
             onToggle: (on) => {
               if (aiConsent === null) return;
-              if (on) navigate('/ai-consent');
+              if (on) pushOnce('/ai-consent');
               else void withdrawAiConsent();
             },
           },

@@ -20439,3 +20439,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:46 Soak Insights next, as the last report recommended; it is the only screen that opens Ask Lume besides the parked shared 403 path.
 - 2026-12-09 06:46 Row 31 counter reset to 0 of 10 by the round 311 fix in ai-query.tsx.
 - 2026-12-09 06:46 Kept the shared aiBrain 403 push and the app-wide double back parked for Isa, because they change shared code.
+- 2026-12-09 06:47 Round 313 picks privacy.tsx soak, as the handover and last report recommend.
+- 2026-12-09 06:47 Row 31 counter stays at 1 of 10: round 311 was a bug (reset), round 312 was clean.
+- 2026-12-09 06:47 Privacy AI switch on failed read stays parked for Isa (item 294); the prompt says not to change it.
