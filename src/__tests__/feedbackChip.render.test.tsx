@@ -99,15 +99,105 @@ test('hidden when the user chose not to be asked again about it', async () => {
   useSettingsStore.getState().reset();
 });
 
-test.each([
-  ['up', chip.thumbsUp],
-  ['down', chip.thumbsDown],
-] as const)('thumb %s saves a prompt record, calls onRate and hides', async (rating, label) => {
+test('thumb up saves a prompt record, calls onRate and hides', async () => {
   const tree = await render(ready());
-  await press(tree, label);
+  await press(tree, chip.thumbsUp);
   expect(save).toHaveBeenCalledWith(savedPrompt);
-  expect(onRate).toHaveBeenCalledWith(rating);
+  expect(onRate.mock.calls).toEqual([['up']]);
   expect(tree.toJSON()).toBeNull();
+});
+
+describe('thumbs down asks what went wrong', () => {
+  const { reasons } = chip;
+
+  async function askWhy() {
+    const tree = await render(ready());
+    await press(tree, chip.thumbsDown);
+    return tree;
+  }
+
+  const reasonChip = (tree: ReturnType<typeof renderScreen>, label: string) =>
+    findAll(tree, (p) => p.accessibilityLabel === label && p.accessibilityRole === 'checkbox' && typeof p.onPress === 'function')[0];
+
+  async function pick(tree: ReturnType<typeof renderScreen>, label: string) {
+    await act(async () => {
+      (reasonChip(tree, label).props.onPress as () => void)();
+    });
+  }
+
+  async function typeNote(tree: ReturnType<typeof renderScreen>, text: string) {
+    await act(async () => {
+      findAll(tree, (p) => p.accessibilityLabel === chip.noteLabel && typeof p.onChangeText === 'function')[0].props.onChangeText(text);
+    });
+  }
+
+  test('shows the step with every reason and sends nothing yet', async () => {
+    const tree = await askWhy();
+    const text = allText(tree);
+    expect(text).toContain(chip.whatWentWrong);
+    for (const label of Object.values(reasons)) expect(text).toContain(label);
+    expect(onRate).not.toHaveBeenCalled();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  test('a reason chip can be selected and tapped again to clear', async () => {
+    const tree = await askWhy();
+    await pick(tree, reasons.slow);
+    expect(reasonChip(tree, reasons.slow).props.accessibilityState).toEqual({ checked: true });
+    await pick(tree, reasons.slow);
+    expect(reasonChip(tree, reasons.slow).props.accessibilityState).toEqual({ checked: false });
+  });
+
+  test('Send waits for a reason or a note', async () => {
+    const tree = await askWhy();
+    expect(control(tree, chip.send).props.accessibilityState.disabled).toBe(true);
+    await pick(tree, reasons.wrong);
+    expect(control(tree, chip.send).props.accessibilityState.disabled).toBe(false);
+  });
+
+  test.each([
+    ['reasons only', [reasons.slow, reasons.wrong], '', `${reasons.wrong}, ${reasons.slow}`],
+    ['a note only', [], '  The scan took ages  ', 'The scan took ages'],
+    ['reasons and a note', [reasons.confusing], 'Could not find the button', `${reasons.confusing}\nCould not find the button`],
+  ])('Send with %s sends down with that note, and hides', async (_label, picked, text, note) => {
+    const tree = await askWhy();
+    for (const label of picked) await pick(tree, label);
+    await typeNote(tree, text);
+    await press(tree, chip.send);
+    expect(onRate.mock.calls).toEqual([['down', note]]);
+    expect(tree.toJSON()).toBeNull();
+  });
+
+  test('Skip sends down with no note, even with reasons picked', async () => {
+    const tree = await askWhy();
+    await pick(tree, reasons.missing);
+    await press(tree, chip.skip);
+    expect(onRate.mock.calls).toEqual([['down']]);
+    expect(tree.toJSON()).toBeNull();
+  });
+
+  test('the keyboard for the note does not close the step', async () => {
+    const tree = await askWhy();
+    await act(async () => tree.update(chipFor(true)));
+    await flush();
+    expect(allText(tree)).toContain(chip.whatWentWrong);
+  });
+
+  test('a Send that did not go gives the prompt back', async () => {
+    onRate.mockResolvedValueOnce(false);
+    const stored = ready();
+    load.mockResolvedValue(stored);
+    save.mockImplementation(async (next) => {
+      load.mockResolvedValue(next);
+      return true;
+    });
+    const tree = renderScreen(chipFor());
+    await flush();
+    await press(tree, chip.thumbsDown);
+    await pick(tree, reasons.slow);
+    await press(tree, chip.send);
+    expect(save).toHaveBeenLastCalledWith(stored);
+  });
 });
 
 test('showing the chip records the prompt once, answered or not', async () => {

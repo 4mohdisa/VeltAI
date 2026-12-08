@@ -20099,3 +20099,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:45 Rewrote the rejected round 242 prompt to 5 numbered steps (loop maximum), keeping the same checkpoint scope.
 - 2026-12-09 02:45 Kept the full checkpoint first because round 241 skipped the full Jest and Go race runs.
 - 2026-12-09 02:45 Did not start the row 14a re-audit yet, so the checkpoint result is known before any feature change.
+- 2026-12-09 02:46 Chose Row 14a chip steps because the brief (8 Dec) requires them and PARTIAL rows block stop. Isa's earlier 'park' is overridden by his 8 Dec rule.
+- 2026-12-09 02:46 Did not use action ask; the chip steps are treated as required scope, not an open question.
+- 2026-12-09 02:46 Kept the soak exit counter at 0 of 10 since round 242 was a checkpoint with no code change and the 14a work is a feature change, so the count restarts from 1 after it.
+- 2026-12-09 02:47 Rewrote the rejected prompt to cover one component only (FeatureFeedbackChip.tsx), as the loop note requires.
+- 2026-12-09 02:47 Kept the chip steps as build work, not Isa decisions: the 8 Dec brief requires them, so they are built, not parked.
+- 2026-12-09 02:47 Kept the next step on Row 14a because it stays PARTIAL until both chip steps pass.
+- 2026-12-09 02:47 Ignored the Jev 'ask' signal: action ask is never used.

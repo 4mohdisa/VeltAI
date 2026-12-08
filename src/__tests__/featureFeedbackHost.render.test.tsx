@@ -158,6 +158,7 @@ test.each([
   recordFeatureUse('photo_scan');
   const tree = await render();
   await press(tree, chip.thumbsDown);
+  await press(tree, chip.skip);
   expect(post.mock.calls).toEqual([[{ kind: 'feature_rating', feature: 'photo_scan', rating: 'down' }]]);
   expect(useToastStore.getState().current?.message).toBe(message);
   expect(asks(tree)).toBe(false);
@@ -305,6 +306,24 @@ describe('feature_rated', () => {
     expect(events).toEqual([expect.objectContaining({ name: 'feature_rated' })]);
     const { app_version: _v, build: _b, git_sha: _g, ...own } = events[0].properties ?? {};
     expect(own).toEqual({ feature: 'photo_scan', rating: 'up' });
+  });
+
+  test('a thumbs down with a note posts the note, and the event carries only the feature and rating', async () => {
+    useSettingsStore.getState().setAnalyticsEnabled(true);
+    const post = jest.spyOn(api.feedback, 'post').mockResolvedValue({ id: 'f1' } as Awaited<ReturnType<typeof api.feedback.post>>);
+    const track = jest.spyOn(analytics, 'track');
+    recordFeatureUse('photo_scan');
+    const tree = await render();
+    await press(tree, chip.thumbsDown);
+    await press(tree, chip.reasons.slow);
+    await act(async () => {
+      findAll(tree, (p) => p.accessibilityLabel === chip.noteLabel && typeof p.onChangeText === 'function')[0].props.onChangeText(NOTE);
+    });
+    await press(tree, chip.send);
+    expect(post.mock.calls).toEqual([
+      [{ kind: 'feature_rating', feature: 'photo_scan', rating: 'down', note: `${chip.reasons.slow}\n${NOTE}` }],
+    ]);
+    expect(track.mock.calls).toEqual([['feature_rated', { feature: 'photo_scan', rating: 'down' }]]);
   });
 
   test('nothing is sent with analytics off', async () => {

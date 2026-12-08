@@ -140,7 +140,17 @@
       "question": "Was this useful?",
       "thumbsUp": "Yes, this was useful",
       "thumbsDown": "No, this was not useful",
-      "dismiss": "Dismiss"
+      "dismiss": "Dismiss",
+      "whatWentWrong": "What went wrong?",
+      "reasons": {
+        "wrong": "Wrong result",
+        "slow": "Too slow",
+        "confusing": "Hard to use",
+        "missing": "Something missing"
+      },
+      "noteLabel": "Anything else? (optional)",
+      "send": "Send",
+      "skip": "Skip"
     },
     "rating": {
       "featureLabel": "Rate a feature",

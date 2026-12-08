@@ -38,9 +38,9 @@ export function FeatureFeedbackHost({ bottom, menuOpen }: { bottom: number; menu
   if (!use) return null;
 
   // False only when the send failed: a reply dropped after a sign out or account switch is not a failure.
-  const rate = async (feature: FeatureKey, rating: FeatureRating): Promise<boolean> => {
+  const rate = async (feature: FeatureKey, rating: FeatureRating, note?: string): Promise<boolean> => {
     try {
-      const request = api.feedback.post({ kind: 'feature_rating', feature, rating });
+      const request = api.feedback.post({ kind: 'feature_rating', feature, rating, ...(note ? { note } : {}) });
       await storeInSession(readInSession(request, isSaved), () => {
         track('feature_rated', { feature, rating });
         showToast({ message: t('feedback.rating.sent'), tone: 'success' });
@@ -69,7 +69,7 @@ export function FeatureFeedbackHost({ bottom, menuOpen }: { bottom: number; menu
           key={`${use.feature}:${use.at}`}
           use={use}
           duringAction={menuOpen || keyboardVisible || toastShowing || !TAB_PATHS.includes(pathname)}
-          onRate={(rating) => rate(use.feature, rating)}
+          onRate={(rating, note) => rate(use.feature, rating, note)}
         />
       </View>
     </View>

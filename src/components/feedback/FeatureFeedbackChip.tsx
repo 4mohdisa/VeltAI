@@ -3,20 +3,28 @@
 // it is the prompt, so that is when it is recorded, answered or not. An answer,
 // the close control or a new action hides it. A failed save is dropped: it
 // never blocks the answer. A rating that failed to send gives its prompt back,
-// so the user can try again.
+// so the user can try again. Thumbs down first asks what went wrong: reason chips
+// and an optional note, sent with the rating; Skip sends the rating alone.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
+import { Button } from '@/components/forms/Button';
+import { MultiSelectField } from '@/components/forms/MultiSelectField';
+import { TextField } from '@/components/forms/TextField';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { color, radius, space, surface } from '@/lib/design/tokens';
+import { MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 import type { FeatureRating } from '@/lib/feedback/features';
 import { isRecentUse, type FeatureUse } from '@/lib/feedback/featureUse';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
 import { canPromptFeature, clampToNow, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
 import { useSettingsStore } from '@/lib/settings/store';
+
+/** Quick reasons after a thumbs down; labels under feedback.chip.reasons. */
+export const DOWN_REASONS = ['wrong', 'slow', 'confusing', 'missing'] as const;
 
 export function FeatureFeedbackChip({
   use,
@@ -25,16 +33,18 @@ export function FeatureFeedbackChip({
 }: {
   use: FeatureUse;
   duringAction: boolean;
-  onRate: (rating: FeatureRating) => Promise<boolean>;
+  onRate: (rating: FeatureRating, note?: string) => Promise<boolean>;
 }) {
   const { t } = useTranslation();
   const [shown, setShown] = useState(false);
+  const [askingWhy, setAskingWhy] = useState(false);
   const prompted = useRef<{ before: FeedbackPromptState; at: number } | null>(null);
   const sendingRef = useRef(false);
   const askForFeedback = useSettingsStore((s) => s.askForFeedback);
   const dontAskAgain = useSettingsStore((s) => s.dontAskAgain);
   const blockedByUser = !askForFeedback || dontAskAgain.includes(use.feature);
-  if (shown && (duringAction || blockedByUser)) setShown(false);
+  // The keyboard for the note counts as an action, so it must not close the step.
+  if (shown && ((duringAction && !askingWhy) || blockedByUser)) setShown(false);
 
   useEffect(() => {
     let alive = true;
@@ -63,17 +73,19 @@ export function FeatureFeedbackChip({
 
   // `shown` hides the chip on the next render only, so a second thumb tap in the same
   // frame would post the rating again and show a second toast.
-  const rate = async (rating: FeatureRating) => {
+  const rate = async (...answer: [rating: FeatureRating, note?: string]) => {
     if (sendingRef.current) return;
     sendingRef.current = true;
     setShown(false);
     try {
-      const isSent = await onRate(rating).catch(() => true);
+      const isSent = await onRate(...answer).catch(() => true);
       if (!isSent) await releasePrompt().catch(() => undefined);
     } finally {
       sendingRef.current = false;
     }
   };
+
+  if (askingWhy) return <WhatWentWrong onSend={(note) => void rate('down', note)} onSkip={() => void rate('down')} />;
 
   return (
     <View
@@ -93,12 +105,45 @@ export function FeatureFeedbackChip({
       <Pressable accessibilityLabel={t('feedback.chip.thumbsUp')} onPress={() => void rate('up')} style={{ alignItems: 'center' }}>
         <Icon name="hand.thumbsup" size={18} color={color.label} />
       </Pressable>
-      <Pressable accessibilityLabel={t('feedback.chip.thumbsDown')} onPress={() => void rate('down')} style={{ alignItems: 'center' }}>
+      <Pressable accessibilityLabel={t('feedback.chip.thumbsDown')} onPress={() => setAskingWhy(true)} style={{ alignItems: 'center' }}>
         <Icon name="hand.thumbsdown" size={18} color={color.label} />
       </Pressable>
       <Pressable accessibilityLabel={t('feedback.chip.dismiss')} onPress={() => setShown(false)} haptic={false} style={{ alignItems: 'center' }}>
         <Icon name="close" size={16} color={color.tertiaryLabel} />
       </Pressable>
+    </View>
+  );
+}
+
+function WhatWentWrong({ onSend, onSkip }: { onSend: (note: string) => void; onSkip: () => void }) {
+  const { t } = useTranslation();
+  const { width } = useWindowDimensions();
+  const [reasons, setReasons] = useState<string[]>([]);
+  const [text, setText] = useState('');
+  const labels = DOWN_REASONS.filter((key) => reasons.includes(key)).map((key) => t(`feedback.chip.reasons.${key}`));
+  const note = [labels.join(', '), text.trim()].filter(Boolean).join('\n').slice(0, MAX_FEEDBACK_TEXT);
+
+  return (
+    <View style={{ width: width - 2 * space.lg, gap: space.md, backgroundColor: surface.card, borderRadius: radius.lg, padding: space.lg }}>
+      <Text variant="title3" color={color.label} accessibilityRole="header">
+        {t('feedback.chip.whatWentWrong')}
+      </Text>
+      <MultiSelectField
+        options={DOWN_REASONS.map((value) => ({ value, label: t(`feedback.chip.reasons.${value}`) }))}
+        selected={reasons}
+        onChange={setReasons}
+      />
+      <TextField
+        label={t('feedback.chip.noteLabel')}
+        value={text}
+        onChangeText={setText}
+        maxLength={MAX_FEEDBACK_TEXT}
+        multiline
+      />
+      <View style={{ flexDirection: 'row', gap: space.sm }}>
+        <Button title={t('feedback.chip.skip')} variant="tertiary" onPress={onSkip} style={{ flex: 1 }} />
+        <Button title={t('feedback.chip.send')} disabled={!note} onPress={() => onSend(note)} style={{ flex: 1 }} />
+      </View>
     </View>
   );
 }
