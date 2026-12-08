@@ -2,15 +2,15 @@
 
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason.
-One task per prompt. Max 5 numbered steps per prompt. Every prompt must say to work only on loop/phase4.
 
 ## Status
-BUILT: 11 (owner check pending), 36, 37, 38, 39 (data only), 40, 41 (owner check pending), 42.
+BUILT: 11 (owner check pending), 36, 39 (data only), 40, 41 (owner check pending), 42.
+Moved out to body3d project (BODY3D_PLAN.md): 37, 38. Never touch src/components/body.
 PARTIAL: none.
-Row 31 soak: rounds 1 to 209 done. Exit rule not met. Round 209 full checkpoint green (tsc 0, 664 suites, 5,712 tests).
+Row 31 soak: rounds 1 to 210 done. Exit rule not met. Round 209 checkpoint green (tsc 0, 664 suites, 5,712 tests). Round 210 kJ round trip fixed and tested.
 
 ## Next
-1. Round 210: fix Goals kJ round trip (6,277 kJ saves as 1,500 kcal and shows 6,276). Keep kJ floor check on unrounded kcal.
+1. Round 211: full checkpoint (tsc and full Jest) after the round 210 settings store change.
 2. Row 31 soak rounds on Goals save path, Food tab and Settings (feedback throttle).
 3. Full Go race gate on a checkpoint round.
 4. Row 39 item 2 only after Isa picks a weigh-in source.
@@ -20,32 +20,31 @@ Row 31 soak: rounds 1 to 209 done. Exit rule not met. Round 209 full checkpoint 
 ## Owner checks (OWNER_CHECKS_phase4.md, do not copy here)
 - Device checks: row 23 list, row 40 snowflake, row 33 recapture, row 11 Health (HealthKit on app ID, prebuild clean, new dev build, grant and deny).
 - SUBMISSION_READINESS.md section 6: ios/ is stale; fix is npx expo prebuild --clean.
-- es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text (post launch).
-- Row 11 purpose strings are en only. Review NSHealthShareUsageDescription en text.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
-- Row 41: Connect with Strava button zip into assets/brand/strava; WHOOP terms and logo files; Apple artwork licence.
-- Row 39: Isa chooses weigh-in source. Confirm bodyProgressInputs mapping in src/lib/body/progress.ts.
-- Goals: Isa to confirm Set my own is blocked until measurements exist; confirm raised notice wording, that it stays until edit or reset, and that macros are split on a raise.
+- Row 41: Strava button zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
+- Row 39: Isa chooses weigh-in source; confirm bodyProgressInputs mapping in src/lib/body/progress.ts.
+- Goals: confirm Set my own is blocked until measurements exist; raised notice wording; stays until edit or reset; macros split on a raise.
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
-Streak for imports: should Strava or WHOOP imports count toward the streak? Isa decides.
+Streak for imports: should Strava or WHOOP imports count? Isa decides.
 Official Connect with Strava button file: Isa must add it. Use the plain text label.
 
 ## Parked (post launch)
-Subscription reads server record twice. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test act() warnings in other files (209 'API unreachable' warnings come from unmocked reads, harmless). Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Health provider does not persist requested status across relaunch. Streak test label numbering. Profile edit while loading or failed allows empty name. Release builds show 'No plan yet' on Today's plan (owner decision). Soak record lags repo. Switch moves only after iOS permission sheet closes. Any new Health screen must call getHealthProvider again on setting change. Health purpose text in es and fr. WHOOP sessions have no strava style flag or label. gymHistory.poweredByStrava has no es or fr. Gym history loads at most 200 sessions. Offline sessions from earlier days sit above newer server sessions until synced. Kilojoule users: check Goals error wording in es and fr. Goals: target under 1,500 for a male profile; the switch is off while targets are loading or failed. Goals: a blank protein floor can leave carbs at 0 for extreme weights (formula mirrored in backend, left as is). Row 11 says 'purpose strings in all languages' but they are en only.
+es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings are en only.
+Subscription reads server record twice. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Health provider does not persist requested status across relaunch. Profile edit while loading or failed allows empty name. Release builds show 'No plan yet' on Today's plan (owner decision). Switch moves only after iOS permission sheet closes. Any new Health screen must call getHealthProvider again on setting change. WHOOP sessions have no label. Gym history loads at most 200 sessions. Offline sessions from earlier days sit above newer server sessions until synced. Goals: target under 1,500 for a male profile; switch off while targets load or fail. Goals: blank protein floor can leave carbs at 0 for extreme weights (backend formula mirrored, left as is). Test act() warnings and about 209 'API unreachable' warnings from unmocked reads (harmless).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode (recommended targets are floored where calculated). A raised custom target re-splits protein, carbs and fat via deriveTargets; grams kept only when there are no measurements (Isa to confirm). Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. Usage limit is not a stop reason. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. Strava official button not drawn as substitute: plain text label if file missing. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d). Row 39 is data only. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, five read types. Native read errors return empty data. getHealthProvider selects real provider only when appleHealthEnabled and module available. setAppleHealth(true) throws and leaves setting off on failure. iOS does not report read denials. Native bridge is @kingstinct/react-native-healthkit 16.2.0. Set my own goal mode is off while there is no recommendation. kJ range message uses goals.caloriesRange (en only). kJ floor check compares unrounded kcal. Calorie raised notice in Set my own mode only (goals.calorieRaised, en only), cleared on calorie edit, reset or sign out.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode. Raised custom target re-splits macros via deriveTargets; grams kept only when no measurements (Isa to confirm). kJ target kept unrounded in band (6,277 kJ round trips as 6,277). Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Custom with no measurements stores zero targets (logged). Set my own off while no recommendation. Same-day: latest entry is chart point. Manual entries win over Health samples. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. setAppleHealth(true) throws and leaves setting off on failure. iOS does not report read denials. Native bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only; 5 hour limit resets 4:40am Adelaide. Settings cuisines use clay images. Row 42 Continue disabled until measurements valid. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping (Deurenberg, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 
 ## Gotchas
-nvm use 22 (default shell is Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to one task, max 5 steps. Existing dev builds lack the native HealthKit module: prebuild and new build needed. ios/ is stale: npx expo prebuild --clean before any local build.
+nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/. src/lib/data/index.ts lists hooks.ts exports: add new hooks there. Prompts: one task, max 5 steps. Dev builds lack native HealthKit: prebuild and new build needed. ios/ stale: npx expo prebuild --clean before any local build.
 
 ## Loop log
 Rounds 14 to 165: repeated usage limits, over-sized prompts. No stop.
 Rounds 166 to 184: Row 11 built, Row 41 Apple Health card.
-Rounds 187 to 201: Row 41 Strava button and label, Row 11 permission fix, Goals kJ range, sex-change raise, kJ floor.
-Rounds 205, 207, 209: full checkpoints green (tsc 0, 664 suites, 5,712 tests).
-Round 206: Goals raised-target notice.
-Round 208: macros follow sex-change raise.
-Round 210: kJ round trip fix (in progress).
+Rounds 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range, sex-change raise, kJ floor.
+Rounds 205, 207, 209: full checkpoints green.
+Round 206: Goals raised-target notice. Round 208: macros follow sex-change raise.
+Round 210: kJ round trip fixed and tested (3 suites, 83 tests).
+Round 211: full checkpoint (this prompt).

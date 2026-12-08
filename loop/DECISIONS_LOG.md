@@ -19934,3 +19934,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:55 Chose the kJ round trip over the Go race gate: it is a visible Goals save bug on a core path, and the race gate can wait for the next checkpoint.
 - 2026-12-09 00:55 Kept the 209 API unreachable warnings as noise, not a bug: they come from unmocked reads and do not fail tests.
 - 2026-12-09 00:55 Did not rename the round 207 versus 208 note; cosmetic only.
+- 2026-12-09 00:57 Chose the full checkpoint first because the settings store changed in round 210 and the notes ask for it.
+- 2026-12-09 00:57 Marked round 210 (kJ round trip) as done, since the latest report shows the fix and the three suites passing.
+- 2026-12-09 00:57 Kept the prompt to 4 numbered steps plus the clean code rule, within the 5 step limit.
