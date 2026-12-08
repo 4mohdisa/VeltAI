@@ -2,6 +2,7 @@
 // no measurements and no goals row. It showed the calorie floor and 0 g protein as
 // if computed; it now shows Add your measurements with a link to the measurements
 // screen, in en, es and fr. A user with measurements still sees the targets card.
+// Row 31: with nothing to start from, Set my own is off, so no zero target is stored.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
@@ -51,6 +52,17 @@ afterAll(async () => {
   await act(async () => {
     await i18n.changeLanguage('en');
   });
+});
+
+test('no measurements: Set my own is off until there is a recommendation to start from', async () => {
+  const setMyOwn = (tree: Awaited<ReturnType<typeof renderGoals>>) =>
+    findAll(tree, (p) => p.accessibilityLabel === en.goals.custom && typeof p.onPress === 'function')[0];
+
+  useUserStore.getState().setProfile({ age: 0, heightCm: 0, weightKg: 0 });
+  expect(setMyOwn(await renderGoals()).props.disabled).toBe(true);
+
+  useUserStore.getState().setProfile({ age: 30, sex: 'male', heightCm: 180, weightKg: 80, goal: 'consistency' });
+  expect(setMyOwn(await renderGoals()).props.disabled).toBe(false);
 });
 
 describe.each([

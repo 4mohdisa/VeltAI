@@ -19882,3 +19882,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:37 Kept Row 31 PARTIAL; the exit rule (10 clean rounds in a row) is not met, so no stop.
 - 2026-12-09 00:37 Kept the Goals soak and the full checkpoint for later rounds, as the NEXT list says.
 - 2026-12-09 00:37 Did not touch owner checks; they are parked in OWNER_CHECKS_phase4.md and do not block the loop.
+- 2026-12-09 00:39 Chose the Goals soak because Next item 2 lists Goals as a surface with no soak round yet, and it does not depend on a blocked item.
+- 2026-12-09 00:39 Streak rule for Strava and WHOOP imports: parked as Blocked on Isa (product call). Until Isa decides, imported sessions show in history but do not count toward the streak. Current behaviour kept, no code change, because the latest report found no bug in the code itself.
+- 2026-12-09 00:39 Recorded the same-day logging fix from round 197 as done, since the report shows the type check and 42 of 42 tests passed.
+- 2026-12-09 00:39 Jev said ask 75%. Not used: Isa's rule is never ask, and this is a product call that is parked, not asked.

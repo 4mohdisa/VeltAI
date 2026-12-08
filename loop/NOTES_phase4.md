@@ -7,11 +7,11 @@ One task per prompt. Max 5 numbered steps per prompt. Every prompt must say to w
 ## Status
 BUILT: 11 (owner check pending), 36, 37, 38, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: none.
-Row 31 soak: rounds 1 to 196 done (round 196 found no bug in gym history). Exit rule (10 clean rounds in a row) not met.
+Row 31 soak: rounds 1 to 198 done. Round 197 fixed same-day logging in gymStore.ts (today's server rows kept beside a new log). Round 198 scheduled: Goals screen. Exit rule (10 clean rounds in a row) not met.
 
 ## Next
-1. Round 197: Row 31 soak, gymStore.ts same-day logging removes server sessions (method 1). Fix if real.
-2. Row 31 soak rounds on screens with no round yet (Goals, Food tab, Settings).
+1. Round 198: Row 31 soak on Goals (useGoals and goal save code).
+2. Row 31 soak rounds on Food tab and Settings (feedback throttle).
 3. Full Go race gate and full Jest run on a checkpoint round.
 4. Row 39 item 2 only after Isa picks a weigh-in source.
 5. Row 41: wire the official Connect with Strava button once Isa adds the file; record source and SHA-256 in BRAND_ASSETS.md.
@@ -29,6 +29,7 @@ Row 31 soak: rounds 1 to 196 done (round 196 found no bug in gym history). Exit 
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
+Streak for imports: should a Strava or WHOOP import count toward the streak? Today it shows in history but the day stays 'not logged'. Isa decides; do not retry.
 
 ## Parked (post launch)
 Subscription reads server record twice. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test act() warnings in other files. Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Health provider does not persist requested status across relaunch. Streak test label numbering. Profile edit while loading or failed allows empty name. Release builds show 'No plan yet' on Today's plan (owner decision). Soak record lags repo. Switch moves only after iOS permission sheet closes; second tap not blocked during sheet. Any new Health screen must call getHealthProvider again on setting change. Health purpose text in es and fr (ENGLISH_ONLY). WHOOP sessions have no strava style flag or label (database uses whoop_workout_id). gymHistory.poweredByStrava has no es or fr. Gym history loads at most 200 sessions with no older paging. Offline sessions from earlier days sit above newer server sessions until synced.
@@ -45,5 +46,6 @@ Rounds 166 to 184: Row 11 built, Row 41 Apple Health card.
 Round 186: checkpoint passed. tsc 0 errors, Jest 664 of 664 suites and 5693 of 5693 tests.
 Rounds 187 to 191: Row 41 Strava button and label, backend strava field, Row 11 permission failure fix.
 Rounds 192 to 195: act() fix, docs fixes, Row 11 and Row 41 status confirmed.
-Round 196: Row 31 soak on gym history and Strava label. No bug found, no code changed.
-Round 197: scheduled, Row 31 soak on gymStore.ts same-day logging.
+Round 196: Row 31 soak on gym history and Strava label. No bug found.
+Round 197: Row 31 soak on gymStore.ts same-day logging. Bug fixed: logGymSession keeps today's rows; test rewritten. tsc 0, 42 of 42 tests, 7 related suites pass.
+Round 198: scheduled, Row 31 soak on Goals.

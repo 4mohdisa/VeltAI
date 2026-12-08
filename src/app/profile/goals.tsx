@@ -440,6 +440,8 @@ function Goals({ session }: { session: number }) {
         compact
         label={t('goals.mode')}
         value={goalMode}
+        // Nothing to start from: your own targets would begin as zeros, a target made from blanks.
+        disabled={noRecommendation}
         onChange={(v) => {
           // Your own targets start from the recommendation on screen, not a default profile's.
           if (v === 'custom' && !isCustom) resetGoalsToAi();
