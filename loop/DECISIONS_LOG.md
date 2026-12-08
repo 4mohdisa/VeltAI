@@ -20058,3 +20058,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:32 Round 231: per feature don't ask list kept in the settings store (key lume.feedbackDontAskAgain), not in the prompt record, because the rating form would overwrite it. Reason: the rating form saves back a stale copy of the prompt record.
 - 2026-12-09 02:32 Round 231: rating from Settings ignores the don't ask list, as it already ignores the global switch (14a step 3 required it). Reason: the prompt required rating to keep working. Isa to confirm, as it reverses an earlier rule.
 - 2026-12-09 02:32 Round 232: 14a is marked BUILT only if the checklist audit finds every item present and the checkpoint is green. Reason: BUILT requires every numbered item done and tested.
+- 2026-12-09 02:34 Round 232: 14a audit reported four missing items and the row is PARTIAL. Round 233 builds the smallest leftover, the feedback summary script, because it needs no new user-facing strings and the report recommended it.
+- 2026-12-09 02:34 Rule 6 applied: the flagged task gets this one follow-up round. The remaining 14a items go to Parked unless the next report is also flagged.
+- 2026-12-09 02:34 The 'What went wrong' and 'What do you like' steps wait for Isa's decision (already in BLOCKED) and are not built in this round.
+- 2026-12-09 02:34 Feedback summary reads the database only through the local host check, so it cannot touch hosted data.

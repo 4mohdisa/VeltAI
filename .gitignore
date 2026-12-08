@@ -75,3 +75,6 @@ ds-bundle/
 # Cost log of the live AI contract tests (backend/tests/ai_live)
 /AI_TEST_LOG.md
 SCREEN_PACK/
+
+# Local feedback summary written by npm run feedback (holds user notes)
+/FEEDBACK_SUMMARY.md
