@@ -12,7 +12,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useTranslation } from 'react-i18next';
 import { track } from '@/lib/analytics';
 import { hasAiConsent } from '@/lib/ai/consent';
-import { navigate } from '@/lib/nav';
+import { closeOrFallback, navigate } from '@/lib/nav';
 
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
@@ -368,7 +368,7 @@ export default function LabelScanScreen() {
             // user tapping it. Send them to Settings instead.
             <Button title={t('camera.openSettings')} onPress={() => void Linking.openSettings()} fullWidth={false} />
           )}
-          <Button title={t('camera.notNow')} variant="tertiary" fullWidth={false} onPress={() => router.back()} />
+          <Button title={t('camera.notNow')} variant="tertiary" fullWidth={false} onPress={() => closeOrFallback('/(tabs)/food')} />
         </View>
       </SafeAreaView>
     );
@@ -389,7 +389,7 @@ export default function LabelScanScreen() {
       {/* Header: close (left) + title/subheader, above the overlay chrome. */}
       <SafeAreaView style={{ position: 'absolute', top: 0, left: 0, right: 0 }} edges={['top']}>
         <View style={{ paddingHorizontal: space.md, paddingTop: space.sm }}>
-          <Pressable onPress={() => router.back()} haptic={false} accessibilityLabel={t('common.close')}>
+          <Pressable onPress={() => closeOrFallback('/(tabs)/food')} haptic={false} accessibilityLabel={t('common.close')}>
             <Icon name="close" size={30} color={color.white} />
           </Pressable>
         </View>

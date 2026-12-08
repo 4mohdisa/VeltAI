@@ -20423,3 +20423,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:58 Chose the Add menu sheet soak because the latest report recommends it and it is the entry point to several flows.
 - 2026-12-09 04:58 Saved meals having no servings choice is a product question, not a bug; parked for Isa, not changed.
 - 2026-12-09 04:58 Read only round first, following the rule that a soak round changes files only when a bug is shown.
+- 2026-12-09 06:42 Round 308 Add menu soak found photo-capture and barcode-scan Close and Not now calling router.back() directly. Fixed with closeOrFallback and a four case render test. Row 31 counter reset to 0, because the bug was new.
+- 2026-12-09 06:42 Followed the report's NEXT (label-scan soak) because the barcode scanner hands off to it with replace, so the same stuck-screen risk applies.
+- 2026-12-09 06:42 Jev signals were advisory: run 96% agrees with the report's recommended next step, so no override.
+- 2026-12-09 06:42 Kept Row 31 PARTIAL until the exit rule is met; the saved meals servings question stays on Blocked on Isa as a product question.
