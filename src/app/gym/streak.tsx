@@ -9,7 +9,6 @@
 // opens the freeze sheet; at 0 it says why, and stays tappable so the sheet can
 // show the rule.
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -23,9 +22,11 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { useGym } from '@/lib/data';
 import { color, space } from '@/lib/design/tokens';
+import { usePushOnce } from '@/lib/nav';
 
 export default function StreakDetailScreen() {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const {
     data: { streak },
     isLoading,
@@ -45,7 +46,7 @@ export default function StreakDetailScreen() {
           title={t('gymStreak.emptyTitle')}
           message={t('gymStreak.emptyMessage')}
           actionLabel={t('addMenu.logGymSession')}
-          onAction={() => router.push('/gym/log-session')}
+          onAction={() => pushOnce('/gym/log-session')}
         />
       ) : (
         <>
@@ -59,7 +60,7 @@ export default function StreakDetailScreen() {
                 <Stat value={streak.longest} label={t('profile.longest')} size="small" align="center" />
                 <Stat value={streak.totalGymDays} label={t('gymStreak.sessions')} size="small" align="center" />
                 <Pressable
-                  onPress={() => router.push('/gym/freeze')}
+                  onPress={() => pushOnce('/gym/freeze')}
                   accessibilityLabel={`${t('profile.freezes')}, ${streak.freezesAvailable}${noFreezes ? `. ${t('gymStreak.noFreezes')}` : ''}`}
                 >
                   <Stat value={streak.freezesAvailable} label={t('profile.freezes')} size="small" align="center" />

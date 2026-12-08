@@ -20337,3 +20337,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:24 Next screen is nutrition.tsx:248 per the NEXT list; one screen per round kept.
 - 2026-12-09 04:24 Queue storage key export stays held back: src/lib is read only during the soak.
 - 2026-12-09 04:24 Jev risk 1.0 noted, but this is a one-screen test-only audit with a clear revert path, so proceeding.
+- 2026-12-09 04:26 Round 289: nutrition.tsx:248 double push fixed with pushOnce and test nutritionDoubleTap. Row 31 exit counter reset to 0.
+- 2026-12-09 04:26 Chose gym/streak.tsx next: it is the next listed audit item and the same bug pattern as rounds 284 to 289.
+- 2026-12-09 04:26 Kept the Jev advisory (run 98%) as agreement. No override.

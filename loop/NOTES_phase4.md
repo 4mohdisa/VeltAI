@@ -5,12 +5,12 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (reset at round 288, training.tsx double push fixed).
+Row 31 exit counter: 0 of 10 (reset at round 289, nutrition.tsx double push fixed).
 Last full checkpoint: round 280 (tsc 0; Jest 677 suites, 5,820 tests; lint 0). Go race 50 ok at 279.
 
 ## Next
-1. Round 289: dashboard/nutrition.tsx:248 (pushes /(tabs)/food).
-2. Then one screen per round: profile/goals.tsx:479, gym/session.tsx:592, gym/streak.tsx:48 and :62.
+1. Round 290: gym/streak.tsx:48 and :62 double-tap audit.
+2. Then one screen per round: profile/goals.tsx:479, gym/session.tsx:592.
 3. Maestro when Isa installs it. Any new bug resets the counter.
 4. Full checkpoint when the counter reaches 9.
 5. Queue storage key export (src/lib round) only after the exit rule.
@@ -40,6 +40,7 @@ Unread queue (271 to 273): amendQueued, discardQueued and rebaseQueued search me
 Quick add and gym session after a save from a deep link: go to the tab or stay (277, 278). Kept as is, pinned by tests.
 Meal history header back pill (labelled Food) falls back to Home, not Food tab (282). Choice for Isa.
 feedback.tsx:82, leaving.tsx:120 and delete-account.tsx:101 call back directly (safe today). Confirm they stay.
+Should the Ask me for feedback switch also hide the scan accuracy check?
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
@@ -54,11 +55,9 @@ Spotted, not fixed: Privacy AI switch shows off while consent is read.
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band, stored as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default. iOS does not report read denials. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
-Round 275: history.tsx uses closeOrFallback. Round 276: calendar.tsx uses closeOrFallback. Round 277: quick-add.tsx unchanged. Round 278: gym/session.tsx unchanged; screen stays open after a save with nothing behind it (pinned by tests).
+Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.tsx unchanged. gym/session.tsx unchanged; screen stays open after a save with nothing behind it (pinned by tests).
 Round 281: addUnread test uses shared helper unreadQueue.ts. Queue export held back: src/lib is read only during the soak.
-Round 286: double push on insights.tsx fixed with pushOnce.
-Round 287: double push at energy.tsx:85 fixed with pushOnce.
-Round 288: double push at dashboard/training.tsx:87 fixed with pushOnce (trainingDoubleTap test). Counter reset to 0.
+Rounds 286 to 289: double push fixed with pushOnce at insights.tsx, energy.tsx:85, training.tsx:87, nutrition.tsx:248.
 
 ## Gotchas
 nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. The Pick type from seededPick shadows TypeScript's Pick. Global expo-router mock is in render/setup.ts; spy on router.canGoBack per test. One screen per prompt, at most 5 numbered steps.
@@ -69,8 +68,5 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 ## Loop log
 166 to 275: Rows 11, 41, Goals kJ, 14a (BUILT 251). Throttle, property tests, settings, checkpoints green. Bugs fixed: 275 history.tsx back fallback; 276 calendar.tsx back fallbacks. Pinned with test.failing: 268 first-try kill gap; 272 and 273 unread queue.
 277 to 283: clean rounds, counter 1 to 7 (279 and 280 full checkpoints green).
-284: double push at account.tsx:109, fixed with usePushOnce (285). Counter reset.
-286: double push at insights.tsx, fixed. Counter reset.
-287: double push at energy.tsx:85, fixed. Counter reset.
-288: double push at training.tsx:87, fixed with pushOnce and trainingDoubleTap test. Counter reset to 0.
-289: pending (nutrition.tsx:248 audit).
+284 to 288: double pushes fixed at account.tsx, insights.tsx, energy.tsx, training.tsx. Counter reset each time.
+289: double push at nutrition.tsx:248 fixed with pushOnce and test nutritionDoubleTap. Counter reset to 0.
