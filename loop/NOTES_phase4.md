@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 301, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 302, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must not allow any git command.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10. Round 300 fixed Meal history (full error only when nothing is held). Counter reset.
+Row 31 exit counter: 0 of 10. Round 301 fixed the week strip dots (logs and deletes made while the Food tab was open). Counter reset.
 
 ## Next
-1. Round 301: soak Food tab week strip (src/components/food/WeekStrip.tsx). Read only first.
+1. Round 302: soak Food tab search results (search, one-tap add, Add custom food). Read only first.
 2. Then one soak screen per round: Food tab day list and calorie card. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -35,7 +35,7 @@ es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHeal
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; 0.453592 vs 0.45359237; three Gemini clients; saved dish edit from stale id (mutations.ts:897); queue key typed out in 8 test files; isSessionExpired unused; expo-router mocks per file; privacy.tsx double blank line.
 Quick add saves 'Quick add' in English (quick-add.tsx:70). English only at launch.
 Candidates: Goals Recommended to Custom overwrites custom targets (goals.tsx:450); WeekEnergyCard i18n not reactive; launch waits 15 s on network.
-Other: food pull to refresh blanks rows; profile edit allows empty name while loading; release shows No plan yet; WHOOP sessions have no label; gym history loads at most 200 sessions; offline sessions sit above newer server sessions until synced; history day labels fixed at read time (stale past midnight).
+Other: food pull to refresh blanks rows; profile edit allows empty name while loading; release shows No plan yet; WHOOP sessions have no label; gym history loads at most 200 sessions; offline sessions sit above newer server sessions until synced; history day labels fixed at read time (stale past midnight). Week strip month label comes from the selected day, so a week spanning two months shows one name (design question).
 Goals: target under 1,500 for male; switch off while targets load or fail; blank protein can leave carbs 0. Food: calories card shows 0 kcal when a day has only failed scans.
 14a: follow-up step ignores duringAction; FeatureRatingForm ignores false from saveFeedbackPromptState; chip save does not wait before duringAction changes.
 Refused delete removes the row with no message. Long-press Delete meal is hard to find.
@@ -48,6 +48,7 @@ Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.t
 Rounds 286 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy AI row disabled with Checking while loading; failed read shows Retry.
 Round 299: Calendar full error screen only when no dots held. Test calendarFailedRefresh.render.test.tsx.
 Round 300: Meal history full error only when no rows held; otherwise LoadFailedNotice above the list. Test foodHistoryFailedRefresh.render.test.tsx.
+Round 301: useLoggedDays merges the store's held days with the server's, so the store decides dots for days it holds. Test foodWeekStripLogDot.render.test.tsx.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. Prompts max 5 numbered steps. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth.
@@ -60,4 +61,5 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 293 to 298: checkpoint green at 296 (tsc 0; Jest 686 suites, 5,834 tests; lint 0). Food day-switch bug fixed at 298.
 299: Calendar bug fixed, counter 0.
 300: Meal history bug fixed (failed refresh kept rows), counter 0.
-301: Food tab week strip soak prompt issued (read only first).
+301: Week strip dots bug fixed (store decides held days), counter 0. 65 suites and 600 tests passing.
+302: Food search results soak prompt issued (read only first).

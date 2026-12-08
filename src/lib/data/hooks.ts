@@ -206,6 +206,9 @@ export function useFoodSearch(query: string): FoodSearchState {
   const [error, setError] = useState<Error | null>(null);
   const [nonce, setNonce] = useState(0);
   const refetch = useCallback(() => setNonce((n) => n + 1), []);
+  // The query the results answer. Until a typed one has its own answer (the debounce, then
+  // the round trip), it is loading: no results yet is not "no matches".
+  const [answered, setAnswered] = useState('');
 
   useEffect(() => {
     const q = query.trim();
@@ -228,9 +231,11 @@ export function useFoodSearch(query: string): FoodSearchState {
           if (!alive) return;
           setResults(rows.map(foodResultFromApi));
           setError(null);
+          setAnswered(q);
         })
         .catch((e: unknown) => {
           if (!alive) return;
+          setAnswered(q);
           if (isDevBuild()) {
             setResults(catalogMatches(q.toLowerCase()));
             setError(null);
@@ -275,7 +280,8 @@ export function useFoodSearch(query: string): FoodSearchState {
     return out;
   }, [meals]);
 
-  return { results, recents, isLoading, error, refetch };
+  const typed = query.trim();
+  return { results, recents, isLoading: isLoading || (typed !== '' && typed !== answered), error, refetch };
 }
 
 // --- Macro totals (consumed derived from logged meals; targets from goals) ---

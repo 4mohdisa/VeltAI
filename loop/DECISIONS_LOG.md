@@ -20393,3 +20393,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:49 Kept the prompt read only first and reset-aware, so a new bug resets the exit counter.
 - 2026-12-09 04:49 Banned all git commands in the prompt after round 299 broke the rule with git stash.
 - 2026-12-09 04:49 Did not pick the queue key export yet, because the exit rule comes first.
+- 2026-12-09 04:51 Round 301 bug (week strip dots not following logs or deletes) fixed; exit counter stays at 0 of 10.
+- 2026-12-09 04:51 Round 302 follows the notes order: Food search results next, read only first.
+- 2026-12-09 04:51 Week strip month label from the selected day is a design question, not a bug; parked.
+- 2026-12-09 04:51 Add custom food logs to the chosen meal and clears it: kept as an owner confirm item.
