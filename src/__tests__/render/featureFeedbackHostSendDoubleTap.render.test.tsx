@@ -60,8 +60,9 @@ test('two thumb taps in the same frame post the rating once, with one toast', as
   const stop = useToastStore.subscribe((s, prev) => {
     if (s.current && s.current !== prev.current) toasts.push(s.current.message);
   });
-  const thumbsUp = findAll(tree, (p) => p.accessibilityLabel === en.feedback.chip.thumbsUp && typeof p.onPress === 'function')[0];
-  const press = thumbsUp.props.onPress as () => void;
+  act(() => (findAll(tree, (p) => p.accessibilityLabel === en.feedback.chip.thumbsUp && typeof p.onPress === 'function')[0].props.onPress as () => void)());
+  const skip = findAll(tree, (p) => p.accessibilityLabel === en.feedback.chip.skip && typeof p.onPress === 'function')[0];
+  const press = skip.props.onPress as () => void;
   act(() => {
     press();
     press();

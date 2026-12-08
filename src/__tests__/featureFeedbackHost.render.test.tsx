@@ -170,7 +170,9 @@ describe('the reply to a thumb', () => {
     jest.spyOn(api.feedback, 'post').mockReturnValue(new Promise((r) => (land = r as typeof land)));
     const track = jest.spyOn(analytics, 'track');
     recordFeatureUse('photo_scan');
-    await press(await render(), chip.thumbsUp);
+    const tree = await render();
+    await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     return async (reply: unknown) => {
       land(reply);
       await flush();
@@ -220,6 +222,7 @@ describe('after a malformed reply to a thumb', () => {
     recordFeatureUse('photo_scan');
     const tree = await render();
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     await act(async () => {
       await beforeReply();
     });
@@ -237,6 +240,7 @@ describe('after a malformed reply to a thumb', () => {
     expect(toast).toBe(en.feedback.rating.error);
     post.mockResolvedValueOnce({ id: 'f1' });
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(post).toHaveBeenCalledTimes(2);
     expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
     expect(useToastStore.getState().current?.message).toBe(en.feedback.rating.sent);
@@ -293,7 +297,9 @@ describe('feature_rated', () => {
     else post.mockResolvedValue({ id: 'f1', note: NOTE } as Awaited<ReturnType<typeof api.feedback.post>>);
     const sent = jest.spyOn(api.analytics, 'events').mockResolvedValue({ accepted: 1 });
     recordFeatureUse('photo_scan');
-    await press(await render(), chip.thumbsUp);
+    const tree = await render();
+    await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     await analytics.flushAnalytics();
     return sent.mock.calls.flatMap(([events]) => events);
   }

@@ -20114,3 +20114,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:50 Host file FeatureFeedbackHost.tsx is left alone; the chip relies on its existing optional note support, and a BLOCKED report is requested if that is not enough.
 - 2026-12-09 02:50 Thumbs up step follows the 8 Dec brief and the existing decision: Send needs text, Skip sends no note, no like reason chips.
 - 2026-12-09 02:50 Jev 'ask' signal not used; Jev advisory only. Run chosen because the next task is small and clear.
+- 2026-12-09 02:51 Round 245 runs the thumbs up step with one Skip tap added to each of the five tests in featureFeedbackHost.render.test.tsx and featureFeedbackHostSendDoubleTap.render.test.tsx. Assertions unchanged. Reason: the 8 Dec brief requires the thumbs up step, which supersedes the immediate-send behaviour those tests pinned.
+- 2026-12-09 02:51 Previous round's 'tests not run' flag is handled by requiring the type check and changed Jest files to run in this round.
+- 2026-12-09 02:51 Keyboard overlap check stays on the soak list (simulator), not in this round, per the speed rule.

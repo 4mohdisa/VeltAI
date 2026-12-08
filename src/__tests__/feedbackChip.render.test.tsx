@@ -102,9 +102,65 @@ test('hidden when the user chose not to be asked again about it', async () => {
 test('thumb up saves a prompt record, calls onRate and hides', async () => {
   const tree = await render(ready());
   await press(tree, chip.thumbsUp);
+  await press(tree, chip.skip);
   expect(save).toHaveBeenCalledWith(savedPrompt);
   expect(onRate.mock.calls).toEqual([['up']]);
   expect(tree.toJSON()).toBeNull();
+});
+
+async function typeNote(tree: ReturnType<typeof renderScreen>, text: string) {
+  await act(async () => {
+    findAll(tree, (p) => p.accessibilityLabel === chip.noteLabel && typeof p.onChangeText === 'function')[0].props.onChangeText(text);
+  });
+}
+
+describe('thumbs up asks what the user likes', () => {
+  async function askWhat() {
+    const tree = await render(ready());
+    await press(tree, chip.thumbsUp);
+    return tree;
+  }
+
+  test('opens the step with a note and no reason chips, and sends nothing yet', async () => {
+    const tree = await askWhat();
+    expect(allText(tree)).toContain(chip.whatDoYouLike);
+    expect(allText(tree)).not.toContain(chip.whatWentWrong);
+    expect(findAll(tree, (p) => p.accessibilityRole === 'checkbox')).toHaveLength(0);
+    expect(control(tree, chip.skip)).toBeDefined();
+    expect(onRate).not.toHaveBeenCalled();
+  });
+
+  test('Send is disabled while the note is empty or blank', async () => {
+    const tree = await askWhat();
+    expect(control(tree, chip.send).props.accessibilityState.disabled).toBe(true);
+    await typeNote(tree, '   ');
+    expect(control(tree, chip.send).props.accessibilityState.disabled).toBe(true);
+    await typeNote(tree, 'Fast');
+    expect(control(tree, chip.send).props.accessibilityState.disabled).toBe(false);
+  });
+
+  test('Send passes up and the trimmed note, and closes the step', async () => {
+    const tree = await askWhat();
+    await typeNote(tree, '  Scanning is quick  ');
+    await press(tree, chip.send);
+    expect(onRate.mock.calls).toEqual([['up', 'Scanning is quick']]);
+    expect(tree.toJSON()).toBeNull();
+  });
+
+  test('Skip passes up with no note, even with a note typed, and closes the step', async () => {
+    const tree = await askWhat();
+    await typeNote(tree, 'Not sending this');
+    await press(tree, chip.skip);
+    expect(onRate.mock.calls).toEqual([['up']]);
+    expect(tree.toJSON()).toBeNull();
+  });
+
+  test('the keyboard for the note does not close the step', async () => {
+    const tree = await askWhat();
+    await act(async () => tree.update(chipFor(true)));
+    await flush();
+    expect(allText(tree)).toContain(chip.whatDoYouLike);
+  });
 });
 
 describe('thumbs down asks what went wrong', () => {
@@ -122,12 +178,6 @@ describe('thumbs down asks what went wrong', () => {
   async function pick(tree: ReturnType<typeof renderScreen>, label: string) {
     await act(async () => {
       (reasonChip(tree, label).props.onPress as () => void)();
-    });
-  }
-
-  async function typeNote(tree: ReturnType<typeof renderScreen>, text: string) {
-    await act(async () => {
-      findAll(tree, (p) => p.accessibilityLabel === chip.noteLabel && typeof p.onChangeText === 'function')[0].props.onChangeText(text);
     });
   }
 
@@ -205,12 +255,14 @@ test('showing the chip records the prompt once, answered or not', async () => {
   expect(save).toHaveBeenCalledTimes(1);
   expect(save).toHaveBeenCalledWith(savedPrompt);
   await press(tree, chip.thumbsUp);
+  await press(tree, chip.skip);
   expect(save).toHaveBeenCalledTimes(1);
 });
 
 test('a prompt time a year ahead on another feature, from a clock set back, is saved as the current time', async () => {
   const tree = await render(ready({ lastPromptByFeature: { export: NOW + 365 * DAY } }));
   await press(tree, chip.thumbsUp);
+  await press(tree, chip.skip);
   expect(save).toHaveBeenCalledTimes(1);
   expect(save).toHaveBeenCalledWith({ ...ready(), lastPromptAt: NOW, lastPromptByFeature: { export: NOW, barcode_scan: NOW } });
 });
@@ -226,6 +278,7 @@ test('a rating not sent puts back a prompt time a year ahead as the current time
   const tree = renderScreen(chipFor());
   await flush();
   await press(tree, chip.thumbsUp);
+  await press(tree, chip.skip);
   expect(save).toHaveBeenCalledTimes(2);
   expect(save).toHaveBeenLastCalledWith({ ...stored, lastPromptByFeature: { export: NOW } });
 });
@@ -279,6 +332,7 @@ test('a rejected save still calls onRate', async () => {
   save.mockRejectedValue(new Error('storage unavailable'));
   const tree = await render(ready());
   await press(tree, chip.thumbsUp);
+  await press(tree, chip.skip);
   expect(onRate).toHaveBeenCalledWith('up');
 });
 
@@ -315,6 +369,7 @@ describe('the prompt record after a rating', () => {
   test('sent: kept, and the chip does not ask again', async () => {
     const tree = await renderStored();
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
     expect(await asksAgain(tree)).toBe(false);
   });
@@ -323,11 +378,13 @@ describe('the prompt record after a rating', () => {
     onRate.mockResolvedValueOnce(false);
     const tree = await renderStored();
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(tree.toJSON()).toBeNull();
     expect(stored).toEqual(EARLIER);
 
     expect(await asksAgain(tree)).toBe(true);
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(onRate.mock.calls).toEqual([['up'], ['up']]);
     expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
     expect(await asksAgain(tree)).toBe(false);
@@ -340,6 +397,7 @@ describe('the prompt record after a rating', () => {
     });
     const tree = await renderStored();
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(stored).toEqual({ ...EARLIER, sessionCount: 6 });
   });
 
@@ -354,6 +412,7 @@ describe('the prompt record after a rating', () => {
     });
     const tree = await renderStored();
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(stored).toBe(newer);
     expect(await asksAgain(tree)).toBe(false);
   });
@@ -362,6 +421,7 @@ describe('the prompt record after a rating', () => {
     onRate.mockRejectedValueOnce(new Error('unexpected'));
     const tree = await renderStored();
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
     expect(await asksAgain(tree)).toBe(false);
   });
@@ -371,6 +431,7 @@ describe('the prompt record after a rating', () => {
     const tree = await renderStored();
     save.mockRejectedValueOnce(new Error('storage unavailable'));
     await press(tree, chip.thumbsUp);
+    await press(tree, chip.skip);
     expect(tree.toJSON()).toBeNull();
     expect(stored).toEqual(recordPrompt(EARLIER, 'barcode_scan', NOW));
   });

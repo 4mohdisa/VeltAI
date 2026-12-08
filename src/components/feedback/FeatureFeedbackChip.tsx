@@ -3,8 +3,9 @@
 // it is the prompt, so that is when it is recorded, answered or not. An answer,
 // the close control or a new action hides it. A failed save is dropped: it
 // never blocks the answer. A rating that failed to send gives its prompt back,
-// so the user can try again. Thumbs down first asks what went wrong: reason chips
-// and an optional note, sent with the rating; Skip sends the rating alone.
+// so the user can try again. A thumb first asks a follow-up: thumbs up what the user
+// likes, thumbs down what went wrong with reason chips. The note is sent with the
+// rating; Skip sends the rating alone.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
@@ -37,14 +38,14 @@ export function FeatureFeedbackChip({
 }) {
   const { t } = useTranslation();
   const [shown, setShown] = useState(false);
-  const [askingWhy, setAskingWhy] = useState(false);
+  const [asking, setAsking] = useState<FeatureRating | null>(null);
   const prompted = useRef<{ before: FeedbackPromptState; at: number } | null>(null);
   const sendingRef = useRef(false);
   const askForFeedback = useSettingsStore((s) => s.askForFeedback);
   const dontAskAgain = useSettingsStore((s) => s.dontAskAgain);
   const blockedByUser = !askForFeedback || dontAskAgain.includes(use.feature);
   // The keyboard for the note counts as an action, so it must not close the step.
-  if (shown && ((duringAction && !askingWhy) || blockedByUser)) setShown(false);
+  if (shown && ((duringAction && !asking) || blockedByUser)) setShown(false);
 
   useEffect(() => {
     let alive = true;
@@ -77,6 +78,7 @@ export function FeatureFeedbackChip({
     if (sendingRef.current) return;
     sendingRef.current = true;
     setShown(false);
+    setAsking(null);
     try {
       const isSent = await onRate(...answer).catch(() => true);
       if (!isSent) await releasePrompt().catch(() => undefined);
@@ -85,7 +87,7 @@ export function FeatureFeedbackChip({
     }
   };
 
-  if (askingWhy) return <WhatWentWrong onSend={(note) => void rate('down', note)} onSkip={() => void rate('down')} />;
+  if (asking) return <FollowUpStep rating={asking} onSend={(note) => void rate(asking, note)} onSkip={() => void rate(asking)} />;
 
   return (
     <View
@@ -102,10 +104,10 @@ export function FeatureFeedbackChip({
       <Text variant="footnote" color={color.label} style={{ flexShrink: 1 }}>
         {`${t(`feedback.features.${use.feature}`)} · ${t('feedback.chip.question')}`}
       </Text>
-      <Pressable accessibilityLabel={t('feedback.chip.thumbsUp')} onPress={() => void rate('up')} style={{ alignItems: 'center' }}>
+      <Pressable accessibilityLabel={t('feedback.chip.thumbsUp')} onPress={() => setAsking('up')} style={{ alignItems: 'center' }}>
         <Icon name="hand.thumbsup" size={18} color={color.label} />
       </Pressable>
-      <Pressable accessibilityLabel={t('feedback.chip.thumbsDown')} onPress={() => setAskingWhy(true)} style={{ alignItems: 'center' }}>
+      <Pressable accessibilityLabel={t('feedback.chip.thumbsDown')} onPress={() => setAsking('down')} style={{ alignItems: 'center' }}>
         <Icon name="hand.thumbsdown" size={18} color={color.label} />
       </Pressable>
       <Pressable accessibilityLabel={t('feedback.chip.dismiss')} onPress={() => setShown(false)} haptic={false} style={{ alignItems: 'center' }}>
@@ -115,7 +117,15 @@ export function FeatureFeedbackChip({
   );
 }
 
-function WhatWentWrong({ onSend, onSkip }: { onSend: (note: string) => void; onSkip: () => void }) {
+function FollowUpStep({
+  rating,
+  onSend,
+  onSkip,
+}: {
+  rating: FeatureRating;
+  onSend: (note: string) => void;
+  onSkip: () => void;
+}) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const [reasons, setReasons] = useState<string[]>([]);
@@ -126,13 +136,15 @@ function WhatWentWrong({ onSend, onSkip }: { onSend: (note: string) => void; onS
   return (
     <View style={{ width: width - 2 * space.lg, gap: space.md, backgroundColor: surface.card, borderRadius: radius.lg, padding: space.lg }}>
       <Text variant="title3" color={color.label} accessibilityRole="header">
-        {t('feedback.chip.whatWentWrong')}
+        {t(rating === 'up' ? 'feedback.chip.whatDoYouLike' : 'feedback.chip.whatWentWrong')}
       </Text>
-      <MultiSelectField
-        options={DOWN_REASONS.map((value) => ({ value, label: t(`feedback.chip.reasons.${value}`) }))}
-        selected={reasons}
-        onChange={setReasons}
-      />
+      {rating === 'down' ? (
+        <MultiSelectField
+          options={DOWN_REASONS.map((value) => ({ value, label: t(`feedback.chip.reasons.${value}`) }))}
+          selected={reasons}
+          onChange={setReasons}
+        />
+      ) : null}
       <TextField
         label={t('feedback.chip.noteLabel')}
         value={text}
