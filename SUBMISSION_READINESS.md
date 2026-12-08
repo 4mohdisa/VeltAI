@@ -191,19 +191,19 @@ generic release notes for a build that adds features.
 | **1.4.1 Health** | ⚠️ | Calorie targets are floored at 1,200 client- and server-side, and the new manual override is validated against the same band. A health disclaimer component exists (`src/components/display/HealthDisclaimer.tsx`). Its placement on every screen that gives advice is not verified by execution |
 | **HealthKit** | ⚠️ owner steps | Read access is in place through `@kingstinct/react-native-healthkit` (HEALTH_BRIDGE.md): five read types (steps, active energy, body mass, workouts, walking and running distance), no write type, no background delivery. Health data is only shown in the app; none goes to analytics or ads. The new development build and the device check are owner steps in OWNER_CHECKS_phase4.md, Row 11 |
 
-### ⚠️ A stale `ios/` directory is a live 5.1.1 hazard
+### ⚠️ A stale `ios/` directory is a live 5.1.1 and HealthKit hazard
 
 An `ios/` prebuild exists **on disk**, from before the `app.json` permission
-cleanup. It is gitignored, so a clean CI/EAS build regenerates correctly. But
-any local `expo run:ios`, Xcode archive, or `expo prebuild` **without
-`--clean`** reuses it — and its `Info.plist` declares **six** usage
-descriptions including `NSHealthShareUsageDescription`,
-`NSHealthUpdateUsageDescription`, `NSMicrophoneUsageDescription`,
-`NSPhotoLibraryUsageDescription` and `NSFaceIDUsageDescription`, for features
-that do not ship. `NSHealthUpdateUsageDescription` literally reads "Reserved for
-future use" — a written admission of an unused permission.
+cleanup and the HealthKit plugin. It is gitignored (`/ios` in `.gitignore`), so
+a clean CI/EAS build regenerates correctly. But any local `expo run:ios`, Xcode
+archive, or `expo prebuild` **without `--clean`** reuses it. Its `Info.plist`
+declares `NSCameraUsageDescription` with older wording, plus
+`NSFaceIDUsageDescription` and `NSMotionUsageDescription`, which `app.json` turns
+off because the app uses neither. It has no `NSHealthShareUsageDescription`, and
+its entitlements file is empty, so a build from it has no HealthKit and the
+Apple Health switch never shows.
 
-**Before building: `rm -rf ios`** (or `npx expo prebuild --clean`).
+**Before building: `npx expo prebuild --clean`.**
 
 ---
 

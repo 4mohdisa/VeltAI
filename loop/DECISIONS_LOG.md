@@ -19860,3 +19860,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:31 Rejected the report's recommendation to add es and fr for the Health purpose text and the two Apple Health strings. Isa's English-only override (25 Nov) and the ENGLISH_ONLY list still apply.
 - 2026-12-09 00:31 Round 191 (Row 11 permission failure fix) counted as done: type check clean, 12 of 12 tests pass, no simulator run needed.
 - 2026-12-09 00:31 Parked the stale OWNER_CHECKS_phase4.md Apple Health line and the SUBMISSION_READINESS.md section 6 ios/ warning as docs tasks for a later round.
+- 2026-12-09 00:32 Round 192 act() fix confirmed done (6 of 6 tests pass, no warning) and marked complete in the notes.
+- 2026-12-09 00:32 Did not take the report's first recommendation (add es and fr for the Health purpose text). Isa's 25 Nov override and the Health decision keep new strings English only.
+- 2026-12-09 00:32 Picked the two stale doc lines before the soak: they are small, they mislead the owner, and they are cheap to close.
+- 2026-12-09 00:32 The handover's gotcha that setAppleHealth(true) still turns the setting on after a failed request is out of date. Round 191 fixed it. Recorded here; the handover file will be rewritten at the next handover.
+- 2026-12-09 00:32 Row 39 item 2 stays blocked until Isa picks a weigh-in source. Row 41 follow-up (WHOOP label) stays post launch.
