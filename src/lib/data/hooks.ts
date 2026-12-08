@@ -71,12 +71,14 @@ function useHydration(hydrate: () => Promise<void>): { isLoading: boolean; error
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   // A new hydrate (the Food tab switching day) is a new read: report loading
-  // again, or the screen shows "no meals" for a day it has not fetched yet.
+  // again, or the screen shows "no meals" for a day it has not fetched yet, and
+  // drop the last read's error, which belongs to the day it was for.
   // Adjusted during render, React's pattern for state that follows a prop.
   const [readFor, setReadFor] = useState(() => hydrate);
   if (readFor !== hydrate) {
     setReadFor(() => hydrate);
     setIsLoading(true);
+    setError(null);
   }
   // Another account is a new read too, and the last one's error goes. By account, not
   // session: the sign-out purge changes the session while the token still works, and a

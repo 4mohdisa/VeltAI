@@ -85,3 +85,27 @@ test('a day with nothing logged settles as not loading and empty', async () => {
   await release();
   expect(last(seen)).toEqual({ isLoading: false, meals: 0 });
 });
+
+test("a day switch drops the last day's read error until the new day answers", async () => {
+  const failing = (globalThis as unknown as { fetch: jest.Mock }).fetch;
+  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) =>
+    url.includes('2026-11-21')
+      ? Promise.resolve({ ok: false, status: 400, json: async () => ({ data: null, error: { message: 'bad' } }) })
+      : failing(url),
+  );
+  const seen: { error: boolean }[] = [];
+  function Probe() {
+    seen.push({ error: useFoodLog().error !== null });
+    return null;
+  }
+  act(() => useFoodStore.getState().setSelectedDate('2026-11-21'));
+  renderScreen(<Probe />);
+  await flush();
+  expect(seen[seen.length - 1].error).toBe(true);
+
+  act(() => useFoodStore.getState().setSelectedDate('2026-11-20'));
+  await flush();
+  // Was true: the Food tab said the new day failed to load while its read was still on its way.
+  expect(seen[seen.length - 1].error).toBe(false);
+  await release();
+});

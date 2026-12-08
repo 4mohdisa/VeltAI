@@ -20366,3 +20366,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:38 Kept the bug fix bounded to 20 lines in one file with a failing test first, so a soak round cannot turn into a feature change.
 - 2026-12-09 04:38 Did not use action ask. Jev suggested ask at 28 percent; Isa's standing rule is park and carry on, and no owner question is blocking this round.
 - 2026-12-09 04:38 Round 296 full checkpoint was green (tsc 0, Jest 686 suites and 5,834 tests, lint 0), so the exit counter moves from 0 to 1.
+- 2026-12-09 04:40 Round 297 read-only review counted as clean (counter 2 of 10), but flagged by the automatic check because tsc and tests were not run; this round runs the gates before the counter moves on.
+- 2026-12-09 04:40 Quick add English name 'Quick add' is parked, not fixed: the app is English only at launch (override 1).
+- 2026-12-09 04:40 Kept the soak order on one screen per round; the queue key export waits until after the exit rule.
+- 2026-12-09 04:40 Jev advisory: chose the next soak screen over the src/lib refactor because it is the smaller, safer task while the counter is open.
+- 2026-12-09 04:41 Chose the Food day view review because round 297 ran no gates and the soak needs a gated clean round before the counter can rise.
+- 2026-12-09 04:41 Split the rejected prompt into 5 numbered steps, as the loop note requires.
+- 2026-12-09 04:41 Kept Quick add English name and the stale dish id as parked, not fixed in a soak round, per the parked list.
+- 2026-12-09 04:41 Condensed the notes to under 600 words by merging repeated owner and blocked items; no status changed.
