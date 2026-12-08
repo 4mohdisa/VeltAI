@@ -19870,3 +19870,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:33 Stale Row 11 'Row 39 note' line removed and header of appleHealth.ts corrected (comment only), per the report's NEXT section.
 - 2026-12-09 00:33 Did not merge the Apple Health steps into the Row 11 section yet; left for a later round so this follow-up stays one small change.
 - 2026-12-09 00:33 Row 31 soak and the full Go race gate are kept for later rounds.
+- 2026-12-09 00:34 Round 195: chose the Row 11 cleanup (stale comments and owner check merge) because the last follow-up left these open and the report named them as recommended next.
+- 2026-12-09 00:34 Round 195: added a Row 41 status check because the handover says PARTIAL while the notes say BUILT. The strict rule needs one status that matches the open items.
+- 2026-12-09 00:34 Round 195: ran instead of ask (ask is not allowed). Jev ranked run 65%.
+- 2026-12-09 00:34 Round 195: no simulator flow, because the change is comments and docs only, and simulator flows run only in row 23 and the soak rows.

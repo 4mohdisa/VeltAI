@@ -11,7 +11,7 @@
 
 import type { BodyMassSample, HealthWorkout } from './types';
 
-// --- Native surface (what a real react-native-health adapter must provide) ----
+// --- Native surface (what the adapter in healthKitModule.ts provides) ---------
 
 export type NativeWorkout = {
   uuid: string;
@@ -31,8 +31,8 @@ export type NativeHealthModule = {
   getWorkouts(start: Date, end: Date): Promise<NativeWorkout[]>;
 };
 
-// Set when the native module lands (or by tests). Null today → everything is a
-// clean no-op.
+// Set at app start by connectHealthKit in healthKitModule.ts, or by tests. While
+// it is null, every call returns its empty/false result.
 let nativeModule: NativeHealthModule | null = null;
 
 /** Wire the native HealthKit module (or a mock in tests). */
