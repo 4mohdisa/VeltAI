@@ -15,12 +15,14 @@ test('the permission request asks only for read types, with no write list', asyn
       asked.push(args);
       return true;
     },
+    getSteps: async () => 0,
     getActiveEnergy: async () => 0,
+    getBodyMass: async () => [],
     getWorkouts: async () => [],
   };
   __setNativeModule(native);
   await requestPermissions();
-  expect(asked).toEqual([[['ActiveEnergyBurned', 'Workout', 'DistanceWalkingRunning']]]);
+  expect(asked).toEqual([[['StepCount', 'ActiveEnergyBurned', 'BodyMass', 'Workout', 'DistanceWalkingRunning']]]);
 });
 
 test('the types module has no import from appleHealth', () => {

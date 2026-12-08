@@ -9,7 +9,7 @@
 // native-module seam, so wiring the real module later is a one-line change
 // (`__setNativeModule`). See DECISIONS.md.
 
-import type { HealthWorkout } from './types';
+import type { BodyMassSample, HealthWorkout } from './types';
 
 // --- Native surface (what a real react-native-health adapter must provide) ----
 
@@ -25,7 +25,9 @@ export type NativeWorkout = {
 export type NativeHealthModule = {
   isAvailable(): boolean;
   requestPermissions(read: string[]): Promise<boolean>;
+  getSteps(start: Date, end: Date): Promise<number>;
   getActiveEnergy(start: Date, end: Date): Promise<number>;
+  getBodyMass(start: Date, end: Date): Promise<BodyMassSample[]>;
   getWorkouts(start: Date, end: Date): Promise<NativeWorkout[]>;
 };
 
@@ -38,7 +40,7 @@ export function __setNativeModule(m: NativeHealthModule | null): void {
   nativeModule = m;
 }
 
-const READ_TYPES = ['ActiveEnergyBurned', 'Workout', 'DistanceWalkingRunning'];
+const READ_TYPES = ['StepCount', 'ActiveEnergyBurned', 'BodyMass', 'Workout', 'DistanceWalkingRunning'];
 
 // --- Public API (guarded by isAvailable) --------------------------------------
 
@@ -53,10 +55,22 @@ export async function requestPermissions(): Promise<boolean> {
   return nativeModule.requestPermissions(READ_TYPES);
 }
 
+/** Sum of steps in [start, end]. 0 when unavailable. */
+export async function readSteps(start: Date, end: Date): Promise<number> {
+  if (!nativeModule) return 0;
+  return nativeModule.getSteps(start, end);
+}
+
 /** Sum of active energy (kcal) burned in [start, end]. 0 when unavailable. */
 export async function readActiveEnergy(start: Date, end: Date): Promise<number> {
   if (!nativeModule) return 0;
   return nativeModule.getActiveEnergy(start, end);
+}
+
+/** Weight samples in [start, end]. Empty when unavailable. */
+export async function readBodyMass(start: Date, end: Date): Promise<BodyMassSample[]> {
+  if (!nativeModule) return [];
+  return nativeModule.getBodyMass(start, end);
 }
 
 /** Workouts in [start, end], mapped to library exercises + parameters. Empty when unavailable. */

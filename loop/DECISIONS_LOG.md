@@ -19777,3 +19777,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:01 Chose the cleanup first because appleHealth.ts still has a write permission that breaks the read only rule, and it must be fixed before the real provider is wired in (the previous report flagged this).
 - 2026-12-09 00:01 Kept the row 11 real provider for a later round so this round stays small after repeated usage limits.
 - 2026-12-09 00:01 Kept the Jev advisory: its next action run signal (85 to 92 percent) agrees with running. Its risk signal was noted but does not stop the loop because no stop rule is met.
+- 2026-12-09 00:02 Chose Row 11 step 3 because round 173 (read-only cleanup) reported clean and it is the next listed step in NOTES.
+- 2026-12-09 00:02 Deferred the full checkpoint until the provider work is in, to keep the prompt small after the recent usage-limit history.
+- 2026-12-09 00:02 Kept Jev's 'run' signal (90%); no reason to override.
+- 2026-12-09 00:02 HealthKit device check stays an owner check, not a block, per the no-questions rule.
+- 2026-12-09 00:03 Round 174 prompt was rejected for covering more than one component, so Row 11 step 3 is split: this round only builds the real provider module and its read list; the getHealthProvider switch moves to the next round.
+- 2026-12-09 00:03 Native read errors return empty data instead of throwing, so the UI never breaks when Health is unavailable. Reason: the app must still work with Health off.
+- 2026-12-09 00:03 Adding steps and bodyMass to the read list is allowed now because the provider needs them; write access stays removed.
+- 2026-12-09 00:03 Jev ranked run at 86 percent; the choice matches it.

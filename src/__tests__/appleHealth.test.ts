@@ -19,7 +19,9 @@ function mockModule(workouts: NativeWorkout[] = []): NativeHealthModule {
   return {
     isAvailable: () => true,
     requestPermissions: async () => true,
+    getSteps: async () => 0,
     getActiveEnergy: async () => 420,
+    getBodyMass: async () => [],
     getWorkouts: async () => workouts,
   };
 }
