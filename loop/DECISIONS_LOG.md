@@ -20206,3 +20206,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:20 Kept the round 261 scope to property tests, so the clean counter is judged on one task.
 - 2026-12-09 03:20 Full checkpoint deferred until after round 261 result, because checkpoints do not count as clean rounds and the last one (258) passed.
 - 2026-12-09 03:20 Fibre question stays parked as a confirm item, not fixed, since meal cards show four macros.
+- 2026-12-09 03:23 Round 262 is a full checkpoint, as the notes ask after the round 256 to 261 changes. It is not counted as a clean round.
+- 2026-12-09 03:23 Added the missing round 257 line to the Row 31 notes, as the round 261 report flagged.
+- 2026-12-09 03:23 Kept the 5 step limit, because the loop rejected an 8 step prompt in round 261.
+- 2026-12-09 03:23 Jev ranks run at 85%. I follow it. Its advice matches the notes.
