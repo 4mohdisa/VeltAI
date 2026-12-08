@@ -19886,3 +19886,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:39 Streak rule for Strava and WHOOP imports: parked as Blocked on Isa (product call). Until Isa decides, imported sessions show in history but do not count toward the streak. Current behaviour kept, no code change, because the latest report found no bug in the code itself.
 - 2026-12-09 00:39 Recorded the same-day logging fix from round 197 as done, since the report shows the type check and 42 of 42 tests passed.
 - 2026-12-09 00:39 Jev said ask 75%. Not used: Isa's rule is never ask, and this is a product call that is parked, not asked.
+- 2026-12-09 00:41 Chose the checkpoint task because the loop note for this round requires a full type check and full Jest run with no file changes.
+- 2026-12-09 00:41 Did not follow the Jev ask signal (57%) because the brief forbids asking Isa; the Goals behaviour question is recorded in notes for his review instead.
+- 2026-12-09 00:41 Kept the round 198 Goals fix (Set my own disabled with no measurements) as made; it is reported to Isa, not reverted, because it blocks a zero calorie target.
