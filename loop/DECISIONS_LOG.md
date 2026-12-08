@@ -19899,3 +19899,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:43 Round 201: full checkpoint first, because the only change since round 199 is a one line test title fix and the 664 suite count has not been confirmed since.
 - 2026-12-09 00:43 Goals follow-ups stay in Next; they are behaviour changes and wait until the checkpoint is green.
 - 2026-12-09 00:43 Simulator and Maestro skipped this round per Isa's rule (only row 23 and soak rows run them).
+- 2026-12-09 00:44 Round 201 checkpoint accepted as green (tsc 0 errors, 664 suites, 5,700 tests). Test total corrected from 5,693 to 5,700 in notes.
+- 2026-12-09 00:44 Picked the kJ range message fix: the report recommends it and it is user facing, and it is a small change in one file set. Jev run 89% agrees.
+- 2026-12-09 00:44 Strava or WHOOP streak question stays under Blocked on Isa, not retried.

@@ -1,7 +1,7 @@
 // Row 31: the Goals calorie figure (src/app/profile/goals.tsx) below the calorie floor. It
 // used to be raised to the floor and saved; now it is refused with the range message, the
-// typed text stays and nothing is saved, as on the onboarding Adjust sheet. The floor itself
-// and values above it save. Real screen, settings and user stores; the goals read is mocked.
+// typed text stays and nothing is saved, as on the onboarding Adjust sheet. The range is in
+// the unit being typed, kcal or kJ. The floor itself and values above it save. Real screen, settings and user stores; the goals read is mocked.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
@@ -31,6 +31,8 @@ const TARGETS = { calories: 2100, protein: 150, carbs: 210, fat: 70, fibre: 30 }
 const CALORIES = `${en.goals.dailyCalories}, ${en.goals.caloriesSpoken}`;
 // A male profile takes the 1,500 kcal floor.
 const RANGE = 'Enter a target between 1,500 and 10,000 kcal';
+// The same band in kJ (x 4.184).
+const RANGE_KJ = 'Enter a target between 6,276 and 41,840 kJ';
 
 const settleAfter = (step: () => unknown) =>
   act(async () => {
@@ -38,7 +40,7 @@ const settleAfter = (step: () => unknown) =>
     await new Promise((r) => setImmediate(r));
   });
 
-async function enter(typed: string) {
+async function enter(typed: string, label = CALORIES) {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <GoalsScreen />
@@ -46,7 +48,7 @@ async function enter(typed: string) {
   );
   await settleAfter(() => undefined);
   const calories = () =>
-    findAll(tree, (p) => p.accessibilityLabel === CALORIES && typeof p.onChangeText === 'function')[0].props as {
+    findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0].props as {
       value: string;
       onChangeText: (text: string) => void;
       onEndEditing: (e: { nativeEvent: { text: string } }) => void;
@@ -75,6 +77,15 @@ test('a value below the floor is refused with the range, keeps the typed text an
   expect(useSettingsStore.getState().customGoals.calories).toBe(TARGETS.calories);
   expect(calories().value).toBe('800');
   expect(allText(tree)).toContain(RANGE);
+});
+
+test('in kJ the range is quoted in kJ, and a value below the floor saves nothing', async () => {
+  useSettingsStore.getState().setUnit('energy', 'kJ');
+  const { tree, calories } = await enter('5000', `${en.goals.dailyCalories}, kJ`);
+  expect(useSettingsStore.getState().customGoals.calories).toBe(TARGETS.calories);
+  expect(calories().value).toBe('5000');
+  expect(allText(tree)).toContain(RANGE_KJ);
+  expect(allText(tree)).not.toContain(RANGE);
 });
 
 test('typing again clears the range message', async () => {

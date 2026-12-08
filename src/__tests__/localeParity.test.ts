@@ -72,6 +72,7 @@ const ENGLISH_ONLY = new Set([
   // Your progress on the Goals screen (src/app/profile/goals.tsx).
   ...flatten(en.goals.progress, 'goals.progress').keys(),
   'onboarding.targets.caloriesRange',
+  'goals.caloriesRange',
   'onboarding.measurements.heightRangeIn',
   'labelScan.amountTooLarge',
   'labelScan.amountNegative',

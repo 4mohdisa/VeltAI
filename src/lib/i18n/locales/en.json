@@ -325,6 +325,7 @@
     "recommendedHint": "Based on your goal and activity",
     "dailyCalories": "Daily calorie target",
     "caloriesSpoken": "calories",
+    "caloriesRange": "Enter a target between {{min}} and {{max}} {{unit}}",
     "macros": "Macro targets",
     "splitBy": "Set by",
     "grams": "Grams",

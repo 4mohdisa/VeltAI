@@ -361,15 +361,16 @@ function Goals({ session }: { session: number }) {
   });
 
   // Calorie safety (1.4.1): a target outside the store's band is refused with the
-  // range, as on the onboarding Adjust sheet, never silently moved to the floor.
+  // range, in the unit being typed, never silently moved to the floor.
   const onCalories = (v: string) => {
     const typed = wholeNumber(v);
     if (typed == null) return;
     const calories = Math.round(displayToKcal(typed, energyUnit));
     if (clampCalories(calories, profile.sex) !== calories) {
-      return t('onboarding.targets.caloriesRange', {
-        min: formatNumber(calorieFloor(profile.sex)),
-        max: formatNumber(CALORIE_TARGET_MAX),
+      return t('goals.caloriesRange', {
+        min: formatNumber(kcalToDisplay(calorieFloor(profile.sex), energyUnit)),
+        max: formatNumber(kcalToDisplay(CALORIE_TARGET_MAX, energyUnit)),
+        unit: energyUnit,
       });
     }
     setCustomGoals({ calories });
