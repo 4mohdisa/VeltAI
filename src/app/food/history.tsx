@@ -9,7 +9,6 @@
 // /api/food/summary and the real sessions from the gym store.
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -29,6 +28,7 @@ import { useFoodStore } from '@/lib/data/foodStore';
 import { isoDate } from '@/lib/date/localDate';
 import { GYM_SESSION_HYDRATE_LIMIT } from '@/lib/data/hooks';
 import { storeInSession } from '@/lib/data/session';
+import { closeOrFallback } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 
 const DAYS = 7;
@@ -97,7 +97,7 @@ function MealHistory() {
 
   const openDay = (iso: string) => {
     setSelectedDate(iso);
-    router.back();
+    closeOrFallback('/(tabs)/food');
   };
 
   const load = useCallback((finish: () => void) => {

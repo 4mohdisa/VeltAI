@@ -20267,3 +20267,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:57 Kept the rebaseQueued, amendQueued and discardQueued gaps pinned as test.failing and out of scope, because they need Isa's decision (Blocked on Isa).
 - 2026-12-09 03:57 Jev said ask 74%. Not used: action ask is never allowed. Jev is advisory and the notes give no reason to stop; the row 31 exit counter is 0 of 10 and no row is BUILT yet for 31.
 - 2026-12-09 03:57 Round 273 found a bug (rebase of an unread write is lost), so the exit counter stays at 0.
+- 2026-12-09 03:59 Kept my pick over Jev's (property tests on unread queue helper). Reason: the notes set the soak order as read code, property tests, Maestro, diff review, and round 274 was the diff review, so read code is the next method. Jev cannot see this cycle order. The property test cleanup stays queued for the round after.
+- 2026-12-09 03:59 Soak counter moves to 1 of 10 after round 274 found no bugs.
+- 2026-12-09 03:59 Round 275 stays on the read-code pick (history.tsx back handling), as NOTES says, because the cycle puts read code after the round 274 diff review.
+- 2026-12-09 03:59 Prompt kept to 5 numbered steps, fixing the rejection of the previous 6-step prompt.
+- 2026-12-09 03:59 No simulator flow this round (row 23 and soak rounds only, per Isa's override 7). Simulator is not needed for a back-call fix covered by a render test.
