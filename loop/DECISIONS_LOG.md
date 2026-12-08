@@ -20062,3 +20062,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:34 Rule 6 applied: the flagged task gets this one follow-up round. The remaining 14a items go to Parked unless the next report is also flagged.
 - 2026-12-09 02:34 The 'What went wrong' and 'What do you like' steps wait for Isa's decision (already in BLOCKED) and are not built in this round.
 - 2026-12-09 02:34 Feedback summary reads the database only through the local host check, so it cannot touch hosted data.
+- 2026-12-09 02:36 Round 234 is the full checkpoint the loop note asks for: tsc and the full Jest suite only, no file changes, because round 233 added the feedback summary script and the gates need to be confirmed green before more work.
+- 2026-12-09 02:36 Go race and lint are left for the next checkpoint so this round stays one task, as the loop note requires.
+- 2026-12-09 02:36 The 14a row update for npm run feedback (round 235) waits until the checkpoint is green.
+- 2026-12-09 02:36 Round 233 is marked done: npm run feedback and FEEDBACK_SUMMARY.md are built and tested on fixtures. Writing free-text notes to the git-ignored local summary file is accepted pending Isa's confirmation.
