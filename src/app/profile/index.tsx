@@ -41,7 +41,7 @@ import { useOpenLegalPage } from '@/lib/legal';
 import { queueSession } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
-import { setAppleHealth } from '@/lib/health';
+import { isAppleHealthAvailable, setAppleHealth } from '@/lib/health';
 import { useSettingsStore } from '@/lib/settings/store';
 
 // Restore Purchases (Apple requires this for any app with IAP). Result via toast. The row
@@ -179,14 +179,19 @@ export default function ProfileScreen() {
           rows={[
             { icon: 'options-outline', label: t('settings.preferences'), onPress: () => pushOnce('/profile/preferences') },
             { icon: 'link-outline', tint: accent.turquoise, label: t('profile.connectedApps'), onPress: () => pushOnce('/profile/integrations' as Href) },
-            {
-              icon: 'heart.text.square',
-              label: t('settings.appleHealth'),
-              accessibilityHint: t('settings.appleHealthHint'),
-              kind: 'toggle',
-              switchValue: appleHealthEnabled,
-              onToggle: (on) => void setAppleHealth(on),
-            },
+            // Only in a build that can read Apple Health; without the native module the switch would do nothing.
+            ...(isAppleHealthAvailable()
+              ? [
+                  {
+                    icon: 'heart.text.square',
+                    label: t('settings.appleHealth'),
+                    accessibilityHint: t('settings.appleHealthHint'),
+                    kind: 'toggle' as const,
+                    switchValue: appleHealthEnabled,
+                    onToggle: (on: boolean) => void setAppleHealth(on),
+                  },
+                ]
+              : []),
           ]}
         />
         <NotificationSettingsList />

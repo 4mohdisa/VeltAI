@@ -19802,3 +19802,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:09 Chose Row 11 step 5 because it is the next unfinished HealthKit step in the notes and round 179 is reported clean.
 - 2026-12-09 00:09 Kept NSHealthUpdateUsageDescription in Info.plist because Isa has not decided on it (owner check).
 - 2026-12-09 00:09 Limited the prompt to five numbered steps and one component, per the notes rule after rounds 128 and 132 were rejected for size.
+- 2026-12-09 00:10 Round 181: the native bridge choice is mine, not Isa's, because the brief says never ask and park only login, account or payment steps. Route: use a maintained HealthKit library, not our own Swift module. Add it in a later round with its entitlement, and mark the device check as an owner check. Row 11 stays PARTIAL until then.
+- 2026-12-09 00:10 Round 181: first fix the live-but-dead Apple Health switch (the bug in Claude Code's report), because it is a user-facing flaw that needs no native code.
+- 2026-12-09 00:10 Round 181: NSHealthShareUsageDescription is not added yet. Adding a Health text before the bridge exists would declare a permission in builds that cannot read Health. It goes in with the bridge, en text only, listed in ENGLISH_ONLY.
+- 2026-12-09 00:10 Round 181: the report's point that steps 2 and 4 were already built is accepted. Steps 1 and 3 are re-scoped to the native bridge and the Info.plist text, which wait for the bridge.
+- 2026-12-09 00:10 Round 181: the usage limit (resets 4:40am Adelaide) is not a stop reason. Jev said ask 57%; I did not follow that because asking is not allowed. Jev said risk 1.7 of 2; the bug fix is small and reversible, so I continue.

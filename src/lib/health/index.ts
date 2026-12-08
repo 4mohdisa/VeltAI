@@ -13,8 +13,14 @@ export function getHealthProvider(): HealthProvider {
   return providerFor(useSettingsStore.getState().appleHealthEnabled);
 }
 
+/** Whether this build can read Apple Health: the native HealthKit module is present.
+ *  The Apple Health switch is shown only then. */
+export function isAppleHealthAvailable(): boolean {
+  return appleHealthProvider.isAvailable();
+}
+
 function providerFor(enabled: boolean): HealthProvider {
-  return enabled && appleHealthProvider.isAvailable() ? appleHealthProvider : mockHealthProvider;
+  return enabled && isAppleHealthAvailable() ? appleHealthProvider : mockHealthProvider;
 }
 
 /** The Settings switch. On asks to read every kind first and only then turns the
