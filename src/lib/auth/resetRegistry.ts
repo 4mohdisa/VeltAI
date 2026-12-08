@@ -7,6 +7,7 @@ import { resetScans } from '@/lib/data/scan';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useUserStore } from '@/lib/data/userStore';
 import { useSettingsStore } from '@/lib/settings/store';
+import { appleHealthProvider } from '@/lib/health/appleHealthProvider';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { useToastStore } from '@/components/display/toastStore';
 import { useFeatureUse } from '@/lib/feedback/featureUse';
@@ -57,6 +58,7 @@ export async function resetAllStores({ keepOnboarding = false, accountDeleted = 
   useGymStore.getState().reset();
   useUserStore.getState().resetProfile();
   useSettingsStore.getState().reset();
+  appleHealthProvider.resetRequested(); // the Health switch goes off; what this account was asked goes with it
   if (!keepOnboarding) useOnboardingStore.getState().reset();
   useToastStore.getState().dismiss();
   useFeatureUse.getState().reset();

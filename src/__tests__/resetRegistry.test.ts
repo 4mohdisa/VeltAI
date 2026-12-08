@@ -12,6 +12,7 @@ import { track, pendingCount as analyticsPending, initAnalytics } from '@/lib/an
 import { getItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import * as Notifications from 'expo-notifications';
 import { REMINDER_PREFIX } from '@/lib/notifications/device';
+import { appleHealthProvider } from '@/lib/health/appleHealthProvider';
 
 const reminder = (identifier: string) =>
   Notifications.scheduleNotificationAsync({ identifier, content: {}, trigger: null });
@@ -87,6 +88,16 @@ test('sign-out clears the analytics consent so the next account is asked again',
   expect(useSettingsStore.getState().analyticsEnabled).toBe(false);
   track('food_logged');
   expect(analyticsPending()).toBe(0);
+});
+
+test('sign-out forgets which Health kinds this account was asked for', async () => {
+  const resetRequested = jest.spyOn(appleHealthProvider, 'resetRequested');
+  try {
+    await resetAllStores();
+    expect(resetRequested).toHaveBeenCalledTimes(1);
+  } finally {
+    resetRequested.mockRestore();
+  }
 });
 
 test('every store exposes a reset path (regression guard)', () => {

@@ -19793,3 +19793,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:05 Kept running despite Jev risk 0.9 (advisory), per the standing decision that runs are kept over Jev stop. No question to Isa.
 - 2026-12-09 00:05 Kept the step to one component (Settings switch) and 5 short steps, per the one component rule.
 - 2026-12-09 00:05 Row 11 device check, Info.plist cleanup and the NSHealthUpdateUsageDescription decision stay in OWNER_CHECKS_phase4.md; not blocking this step.
+- 2026-12-09 00:07 Round 178 picks the sign out reset first: it is the open item from the round 177 report and it stops a requested status leaking into the next account.
+- 2026-12-09 00:07 Kept one component per prompt, per the notes rule, instead of combining the Info.plist and native module steps.
+- 2026-12-09 00:07 Step 5 items stay queued for the next rounds; no change to Settings screens this round.
+- 2026-12-09 00:08 Chose the smallest open Row 11 item, since round 178 was rejected for 6 steps and Jev rated the last task only 39% clean. Smaller task is the safer pick.
+- 2026-12-09 00:08 Rewrote the rejected round 178 prompt as 5 numbered steps, one component, to match the 5 step limit in NOTES.
+- 2026-12-09 00:08 Kept the stop rule: no row is BUILT yet for Row 11 or Row 41, so no stop. The 5 hour usage limit is not a stop reason.
