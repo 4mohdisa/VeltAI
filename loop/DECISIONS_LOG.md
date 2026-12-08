@@ -19985,3 +19985,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:07 Kept the Goals re-tap guards in place until a SegmentedField test shows they are redundant (reason: the shared fix is not yet proven).
 - 2026-12-09 02:07 Chose the SegmentedField root-cause fix first because it removes the re-tap bug on all 13 screens that use it, not only Goals.
 - 2026-12-09 02:07 Kept Jev's advisory run signal as a second opinion: the candidate is the smallest safe task, which matches its low-risk reading.
+- 2026-12-09 02:08 Round 218 is a full checkpoint, not the planned Food tab soak. SegmentedField is shared by many screens and only two test files ran against it, so a wider check first is the safer step. This follows the round 217 report's NEXT advice. Jev also ranks running highest.
+- 2026-12-09 02:08 Goals re-tap guards stay until a SegmentedField test shows they are redundant (Isa's rule from round 217).
+- 2026-12-09 02:08 No simulator or Maestro this round (Isa's override: simulator runs only in row 23 and soak rows, and only in a dedicated round).
