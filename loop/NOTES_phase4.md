@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 327, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 328, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps (loop rejected 8), one screen per prompt, no git commands, say built and tested (never verified).
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps, one screen per prompt, no git commands, say built and tested (never verified). Every prompt must state the loop/phase4 branch rule.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 2 (round 325 full checkpoint clean, 326 calendar.tsx clean). Needs 10 clean rounds in a row. Test-only fixes do not reset it; any new app bug does.
+Row 31 exit counter: 0. Needs 10 clean rounds in a row. Test-only fixes do not reset it; any new app bug does.
 
 ## Next
-1. Round 327: soak src/app/food/saved.tsx (re-issued as 5 steps).
-2. Then soak src/app/profile/privacy.tsx (AI switch pushes ai-consent with navigate; see Parked).
+1. Round 328: soak src/app/food/meals.tsx (loading over held saved meal rows during retry). Prompt rewritten after rejection (missing branch rule).
+2. Then soak src/app/profile/privacy.tsx (AI switch pushes ai-consent with navigate).
 3. Any new app bug resets the counter.
 4. Queue storage key export after the exit rule.
 5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -54,7 +54,8 @@ Calendar: failed read with no dots drops the subtitle the other states show (des
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept unrounded as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 Use closeOrFallback for any close or back on a screen that can open with nothing behind it. Use pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. One-tap + logs 100 g per tap, by design.
-Round 327 prompt rejected for 8 steps; re-issued as 5 steps.
+Held rows must stay visible during a retry: skeleton only when loading and nothing held (saved.tsx, round 327). Same rule applies to meals.tsx (round 328).
+Every prompt states: work only on loop/phase4, no git commands, no push, merge or branch switch.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. BSD sed has no \b; use perl. allText fails on history.tsx; use findAll. Network failures retried with real delays: use a 400 in tests. No git commands at all. Food tab is src/app/(tabs)/food.tsx. WeekStrip render test clock pinned to 9 Dec 2026.
@@ -64,6 +65,5 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 
 ## Loop log
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
-310, 312, 316, 317, 320, 321: soak clean. 311, 313, 315: double push and save fixes. 314: prompt rejected for 8 steps. 318: stale phase14Regression test (no app bug). 319: test-only fix. 322: history.tsx day labels fixed (counter reset). 323: week strip bug found; prompt rejected for 8 steps. 324: WeekStrip two-month label fixed (counter reset). 325: full checkpoint clean (698 suites, 5,855 tests, 0 type errors); WeekStrip test clock pinned. Counter 1.
-326: soak calendar.tsx clean, no change. Counter 2.
-327: soak saved.tsx (prompt rejected for 8 steps, re-issued at 5).
+310, 312, 316, 317, 320, 321: soak clean. 311, 313, 315: double push and save fixes. 314, 323, 327 (first try): prompt rejected for 8 steps. 318: stale phase14Regression test (no app bug). 319: test-only fix. 322: history.tsx day labels fixed. 324: WeekStrip two-month label fixed. 325: full checkpoint clean (698 suites, 5,855 tests, 0 type errors). 326: calendar.tsx clean. 327: saved.tsx retry bug fixed (held rows vanished mid-retry), counter reset to 0.
+328: first prompt rejected (no loop/phase4 branch rule). Rewritten; soak meals.tsx in progress.

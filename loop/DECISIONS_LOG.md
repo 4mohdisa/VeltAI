@@ -20503,3 +20503,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:03 Rewrote the round 327 prompt to 5 numbered steps after the loop rejected the 8 step version.
 - 2026-12-09 07:03 Kept saved.tsx as the next soak target, as in the notes, because the loop rejection was about prompt size, not the task.
 - 2026-12-09 07:03 Left the counter at 2 because no new bug was found in the last round; this round can move it to 3 if clean.
+- 2026-12-09 07:05 Chose meals.tsx over the earlier privacy.tsx pick: the round 327 report names it as the likeliest screen with the same retry gap, and Jev ranked it first at 81%.
+- 2026-12-09 07:05 Row 31 exit counter reset to 0: round 327 fixed a real app bug in saved.tsx (retry replaced held rows with the skeleton).
+- 2026-12-09 07:05 No simulator flow: row 23 and soak rows only, per Isa's speed override. Render tests cover the change.
+- 2026-12-09 07:05 Jev advisory only; its top pick matched the report recommendation, so followed it.
+- 2026-12-09 07:05 Rewrote the rejected round 328 prompt to state the loop/phase4 only rule, no git commands, and the push ban, as the loop note requires.
+- 2026-12-09 07:05 Kept the meals.tsx soak as the next task because saved.tsx had the same retry gap and meals.tsx is the likeliest match.
+- 2026-12-09 07:05 Limited the prompt to one screen and five steps to stay within the speed rules.
+- 2026-12-09 07:05 Required a render test that fails on the old condition, following the round 327 pattern.
+- 2026-12-09 07:05 Kept shared helpers and parked items out of scope so the change stays on the screen.
