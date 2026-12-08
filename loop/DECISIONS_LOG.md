@@ -20546,3 +20546,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:20 Round 338 picks the log-session skeleton fix: it is the next held-row item in the notes and is a single screen, which matches the one-screen-per-round sweep.
 - 2026-12-09 07:20 Allow the screen to choose the settle flag or the held-row check, since the notes give both as the rule and the choice depends on the screen's existing state.
 - 2026-12-09 07:20 Counter stays 0 of 10: no new bug is confirmed yet. If the fix finds a new app bug, the counter stays at 0 and the bug is logged.
+- 2026-12-09 07:21 Accepted the gym/log-session.tsx no-change decision from round 338: the screen shows only the error notice when it has no data, the notice is not held content, and the skeleton is the safety gate that stops saves before a gym read lands. No test added.
+- 2026-12-09 07:21 Chose nutrition.tsx first because it is a confirmed held-row bug with a clear fix. The type check and changed-file Jest run are folded into this round to clear the flagged report.
+- 2026-12-09 07:21 Left the Gym streak and midnight Today items queued, one per round, so the counter stays honest.

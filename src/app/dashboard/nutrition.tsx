@@ -12,7 +12,7 @@
 //
 // The layout chrome (kicker, stat line, plot, axis, Breakdown row) is shared
 // with the other three detail routes: src/components/display/DetailChart.tsx.
-import { useEffect, useRef, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -73,6 +73,9 @@ export default function NutritionDetailScreen(): JSX.Element {
   const macros = useDailyMacros();
   const { data: meals, isLoading: loading, error: loadError, refetch } = useFoodLog();
   const week = useWeeklyMacros();
+  // The week always holds seven days, zeros until read: a read again over a settled week keeps it on screen.
+  const [weekSettled, setWeekSettled] = useState(false);
+  if (!weekSettled && !week.isLoading) setWeekSettled(true);
   // The week ends on today, so a new day is a new week to read.
   const { refetch: refetchWeek } = week;
   const weekReadOn = useRef(today);
@@ -157,7 +160,7 @@ export default function NutritionDetailScreen(): JSX.Element {
       <Card variant="elevated">
         <View style={{ gap: space.lg }}>
           <ChartHeader title={t('nutrition.weekGramsTitle')} note={t('dashboard.lastDays', { count: week.data.length })} />
-          {loading || week.isLoading ? (
+          {week.isLoading && !weekSettled ? (
             <Skeleton height={SEC_H} rounded={radius.xl} />
           ) : (
             <>
