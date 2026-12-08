@@ -19937,3 +19937,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:57 Chose the full checkpoint first because the settings store changed in round 210 and the notes ask for it.
 - 2026-12-09 00:57 Marked round 210 (kJ round trip) as done, since the latest report shows the fix and the three suites passing.
 - 2026-12-09 00:57 Kept the prompt to 4 numbered steps plus the clean code rule, within the 5 step limit.
+- 2026-12-09 00:59 Round 212 is a Row 31 soak round on the Goals save path, because the round 211 checkpoint is green and the Goals path has the most recent changes.
+- 2026-12-09 00:59 Chose a code read with targeted Jest over a simulator run, because ios/ is stale and prebuild --clean rewrites a tracked folder. The simulator check waits until prebuild is done by Isa or in a later round.
+- 2026-12-09 00:59 Jev suggested ask (49%). Ask is not allowed under the no-questions rule, so I kept run. Jev's 35% run and 1.3 risk are noted; the task is one small read and fix, not a broad change.
+- 2026-12-09 00:59 No Row 39 or Row 41 work this round. Both wait on Isa's choices (weigh-in source; Strava button file).
+- 2026-12-09 00:59 Chose the full checkpoint because the last prompt was rejected by the loop; it is the smallest valid task and must change no files.
+- 2026-12-09 00:59 Deferred the unfinished round 212 Goals save path read to a later round so this checkpoint stays one thing only.
+- 2026-12-09 00:59 Did not use the Jev 'ask' or 'stop' signals: no owner decision is needed to run a read-only checkpoint, and the row 31 exit rule is not yet met.
+- 2026-12-09 00:59 Kept the loop/phase4 branch rule and the no-push, no-merge rule at the top of the prompt because the rejected prompt omitted it.
