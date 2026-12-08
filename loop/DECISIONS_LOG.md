@@ -19821,3 +19821,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:18 Row 41 may be set BUILT with owner check pending once the Apple Health items pass, per the brief's rule for owner-only items.
 - 2026-12-09 00:18 Row 31 soak and full Go race gate left for later rounds; Row 31 is not reached in this order yet.
 - 2026-12-09 00:18 Jev signal (run 77%) agrees with this choice.
+- 2026-12-09 00:21 Row 41 item (c) is the next step, because the last report says it is the only open build item besides owner items.
+- 2026-12-09 00:21 If the official Strava button file is not in the repo, the button stays as it is and the download goes to OWNER_CHECKS, since I cannot fetch Strava's guideline files.
+- 2026-12-09 00:21 The Powered by Strava label is shown only on imported Strava sessions, not manual ones.
+- 2026-12-09 00:21 The HealthKit permission-failure bug (setting turns on with no data) is left for a later round, not mixed into the Strava change.
+- 2026-12-09 00:21 Rewrote the rejected prompt as one task (checkpoint only, no file changes), as the loop note requires.
+- 2026-12-09 00:21 Kept Row 41 PARTIAL; the next real build step stays item (c) after this checkpoint.
+- 2026-12-09 00:21 Did not add a Go or lint step to this round, to keep it to one task and save usage.
