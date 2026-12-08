@@ -15,7 +15,6 @@
 // with the other three detail routes: src/components/display/DetailChart.tsx.
 import type { JSX } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -42,6 +41,7 @@ import { mean, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { weekOf } from '@/lib/data/foodDays';
 import { minutesByDate, sessionsOn, useGymRange } from '@/lib/data/gymRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
+import { usePushOnce } from '@/lib/nav';
 import type { EnergyBalance } from '@/lib/types';
 import type { GymSession } from '@/lib/api';
 
@@ -64,6 +64,7 @@ function sessionSummary(sessions: GymSession[]): string {
 
 export default function TrainingDetailScreen(): JSX.Element {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const today = useLocalDay();
   const { sessions, dates, loading, error, refetch } = useGymRange(RANGE_DAYS, today);
   const energy = useEnergyRange(today);
@@ -84,7 +85,7 @@ export default function TrainingDetailScreen(): JSX.Element {
           title={t('dashboard.trainingNoSessionsTitle')}
           message={t('dashboard.trainingNoSessionsMessage')}
           actionLabel={t('addMenu.logGymSession')}
-          onAction={() => router.push('/gym/log-session')}
+          onAction={() => pushOnce('/gym/log-session')}
         />
       ) : (
         <Body
