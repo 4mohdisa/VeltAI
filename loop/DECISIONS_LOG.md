@@ -20469,3 +20469,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:54 The soak counter does not move for this round: it is a test-only fix for a checkpoint failure, not a new app bug, and checkpoints do not move the counter.
 - 2026-12-09 06:54 Used the NOTES order (insights.tsx next) over the older handover (privacy.tsx next), because the notes are from round 318 and the handover is from round 312.
 - 2026-12-09 06:54 Prompt is 5 steps, and the report format is included as required.
+- 2026-12-09 06:54 Round 320 picks the insights.tsx soak as the next step in the row 31 queue, after the round 319 test-only fix to phase14Regression.
+- 2026-12-09 06:54 Kept the Ask Lume 402 hook issue and the other Isa-blocked items out of this prompt, because they need Isa's go-ahead.
+- 2026-12-09 06:54 Did not reset or advance the exit counter in the notes; the loop script records it. Only a new app bug resets it.
+- 2026-12-09 06:54 Asked Claude Code to say built and tested, not verified, per the loop rules.
+- 2026-12-09 06:55 Rewrote the round 320 prompt to 4 numbered steps because the loop rejected the 8-step prompt (maximum 5 per the loop note).
+- 2026-12-09 06:55 Kept the insights.tsx soak as the next round, agreeing with Jev (run, 93%).

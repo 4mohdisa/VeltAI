@@ -1,23 +1,23 @@
-# Lume Loop Notes: Phase 4 (round 319, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 320, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: no git, max 8 numbered steps, say built and tested (never verified). Prompts must say work only on loop/phase4.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps (the loop rejects more), no git commands, say built and tested (never verified), work only on loop/phase4.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 1 of 10 (316 ai-consent.tsx clean). Counter resets on any new app bug. Test-only fixes do not reset it.
+Row 31 exit counter: 1 of 10 after round 316. Round 317 clean. Round 320 is the insights.tsx soak (the first 8-step prompt was rejected). The counter resets on any new app bug. Test-only fixes do not reset it. The loop script is the source of truth.
 
 ## Next
-1. Round 319: fix stale phase14Regression assertion (navigate to pushOnce for ai-query consent). Test-only. Then tsc and the two render tests.
-2. Then soak src/app/insights.tsx (consent replace; title shows only during consent check).
-3. Then soak src/app/profile/privacy.tsx (AI switch pushes ai-consent with navigate).
-4. Any new app bug resets the counter.
+1. Round 320: soak src/app/insights.tsx (consent replace; title only during the consent check).
+2. Soak src/app/profile/privacy.tsx (AI switch pushes ai-consent with navigate).
+3. Any new app bug resets the counter.
+4. Checkpoint (tsc and full Jest) after the soak set.
 5. Queue storage key export after the exit rule.
 6. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
 7. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
-Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ stale: npx expo prebuild --clean.
+Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
 14a device: chip steps, including keyboard over the note box.
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMAIL and dev Clerk key. Hosted migrations and web deploy to lume.fit.
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
@@ -32,7 +32,7 @@ Goals to Measurements: Back and Continue; return mode; Add your measurements ope
 Saved meals: servings choice when logging.
 Analytics before purchase (402). Meals today on Macros (test.failing). First-try kill gap (268). Decision 9b. Unread queue 271 to 273. Quick add and gym session after deep link (277, 278). Meal history back pill (282).
 feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 go back directly. Privacy AI switch on failed read: on (294).
-Label scan 402 path (label-scan.tsx:150): router.back runs with the paywall. Keep or close to Food tab?
+Label scan 402 path (label-scan.tsx:150): router.back runs with the paywall. Keep, or close to Food tab?
 App-wide double back (ai-consent Q, 310): one guard in closeOrFallback? Isa decides.
 Shared aiBrain 403 path (aiBrain.ts:231) pushes AI consent with unguarded navigate.
 AI query 402 (aiBrain.ts:220 to 223): hook returns '' so Ask Lume shows a false no-answer message and clears the question. Fix needs useAIQuery to return null on 402 plus a small screen change. Needs Isa's go-ahead.
@@ -43,7 +43,7 @@ es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHeal
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; 0.453592 vs 0.45359237; three Gemini clients; saved dish edit from stale id (mutations.ts:897); queue key typed out in 8 test files; isSessionExpired unused; expo-router mocks per file; privacy.tsx double blank line.
 Privacy Back with nothing behind lands on home. Quick add saves 'Quick add' in English (quick-add.tsx:70).
 Candidates: Goals Recommended to Custom overwrites custom targets (goals.tsx:450); WeekEnergyCard i18n not reactive; launch waits 15 s on network.
-Other: food pull to refresh blanks rows; profile edit allows empty name while loading; release shows No plan yet; WHOOP sessions have no label; gym history loads at most 200 sessions; offline sessions sit above newer server sessions until synced; history day labels fixed at read time. Week strip month label from selected day and one month for a week across two months.
+Other: food pull to refresh blanks rows; profile edit allows empty name while loading; release shows No plan yet; WHOOP sessions have no label; gym history loads at most 200 sessions; offline sessions sit above newer server sessions until synced; history day labels fixed at read time; week strip month label from selected day, and one month for a week across two months.
 Goals: target under 1,500 for male; switch off while targets load or fail; blank protein can leave carbs 0. Food: calories card shows 0 kcal when a day has only failed scans.
 14a: follow-up step ignores duringAction; FeatureRatingForm ignores false from saveFeedbackPromptState; chip save does not wait before duringAction changes.
 Refused delete removes the row with no message. Long-press Delete meal is hard to find. Saved dish edit from stale id: unsaveFood(item.id) in detail.tsx:338. New recipe: Retry keeps the error for the 250 ms debounce.
@@ -63,4 +63,4 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 
 ## Loop log
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
-310, 312: soak clean. 311: ai-query double consent push fixed. 313: privacy.tsx double consent push fixed. 314: prompt rejected for 8 steps. 315: Food tab Save all double save fixed; counter reset. 316: ai-consent.tsx soak clean (counter 1 of 10). 317: ai-query.tsx soak clean; 402 hook issue found, parked for Isa. 318: checkpoint found 1 stale test failure (phase14Regression, navigate vs pushOnce); no app bug. 319: test fix round.
+310, 312: soak clean. 311: ai-query double consent push fixed. 313: privacy.tsx double consent push fixed. 314: prompt rejected for 8 steps. 315: Food tab Save all double save fixed; counter reset. 316: ai-consent.tsx soak clean. 317: ai-query.tsx soak clean; 402 hook issue parked for Isa. 318: checkpoint found 1 stale test failure (phase14Regression, navigate vs pushOnce); no app bug. 319: test fix round. 320: 8-step prompt rejected by loop; rewritten to 4 steps for insights.tsx soak.
