@@ -20351,3 +20351,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:31 Kept the checkpoint task over Jev's privacy switch pick (Jev 98%). Reason: the loop note for this round explicitly requires a full type check and full app suite with no file changes, and the counter is at 0 after round 291, so the next clean full gate is needed before the exit count can resume. The privacy switch is next round.
 - 2026-12-09 04:31 Gym session row double-tap (old line 592) was already fixed in round 292 by the latest report; the 'Next' item in the old notes is closed.
 - 2026-12-09 04:31 Notes rewritten under 600 words; finished work merged or deleted, open Isa questions and parked items kept.
+- 2026-12-09 04:32 Round 293 checkpoint was green with no changes, so the row 31 exit counter moves to 1 of 10.
+- 2026-12-09 04:32 Chose the Privacy AI switch fix because it is a visible, one screen bug and the queue export needs a src/lib round, which is held back during the soak.
+- 2026-12-09 04:32 Kept the Blocked on Isa and open design questions unchanged, since Isa has not answered them and the loop must not retry them.
+- 2026-12-09 04:32 Notes rewritten under 600 words; finished work and repeats merged.

@@ -96,6 +96,8 @@
       "aiTitle": "AI processing",
       "aiFooter": "Withdraws your consent for Google Gemini (meal photos, insights and Ask Lume). Scanning and AI features stop working until you accept the disclosure again.",
       "aiTurningOff": "Turning off…",
+      "aiChecking": "Checking…",
+      "aiLoadFailed": "Couldn't load your AI processing choice.",
       "aiTurnedOff": "AI processing turned off. Scans and insights are disabled until you turn it back on.",
       "aiTurnOffFailed": "Couldn't reach the server to withdraw consent — try again.",
       "aiTurnOffNotSaved": "Couldn't save that change. Try again.",

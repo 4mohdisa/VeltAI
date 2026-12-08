@@ -6,6 +6,7 @@ import { useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SettingsList } from '@/components/display/SettingsList';
 import { showToast } from '@/components/display/toastStore';
 import { api } from '@/lib/api';
@@ -26,8 +27,13 @@ async function readConsentedAt(): Promise<string | null> {
   }
 }
 
-/** The device's answer. A failed read keeps the withdraw control reachable rather than hiding it. */
-const readAiConsent = () => hasAiConsent().catch(() => true);
+/** The device's answer. A failed read keeps the withdraw control reachable rather than hiding it,
+ *  and says it failed. */
+const readAiConsent = () =>
+  hasAiConsent().then(
+    (given) => ({ given, failed: false }),
+    () => ({ given: true, failed: true }),
+  );
 
 export default function PrivacyScreen() {
   const { t } = useTranslation();
@@ -38,6 +44,7 @@ export default function PrivacyScreen() {
   const [aiConsent, setAiConsent] = useState<boolean | null>(null);
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
+  const [consentFailed, setConsentFailed] = useState(false);
 
   const [isSignedOut, setIsSignedOut] = useState(false);
   const account = useSyncExternalStore(subscribe, queueAccount);
@@ -47,28 +54,30 @@ export default function PrivacyScreen() {
     setAiConsent(null);
     setConsentedAt(null);
     setRevoking(false);
+    setConsentFailed(false);
     setIsSignedOut(account === undefined);
   }
 
-  // Read again on focus, so the switch is current after the consent screen, and when the
-  // account changes. Nothing is read once signed out.
-  useFocusEffect(
-    useCallback(() => {
-      if (isSignedOut) return;
-      let active = true;
-      // Read here so the React Compiler makes a new effect, and a new read, per account.
-      const isCurrent = () => active && queueAccount() === account;
-      void readAiConsent().then((ok) => {
-        if (isCurrent()) setAiConsent(ok);
-      });
-      void readConsentedAt().then((at) => {
-        if (isCurrent()) setConsentedAt(at);
-      });
-      return () => {
-        active = false;
-      };
-    }, [account, isSignedOut]),
-  );
+  // Read again on focus, so the switch is current after the consent screen, when the
+  // account changes, and on Retry. Nothing is read once signed out.
+  const readConsent = useCallback(() => {
+    if (isSignedOut) return;
+    let active = true;
+    // Read here so the React Compiler makes a new effect, and a new read, per account.
+    const isCurrent = () => active && queueAccount() === account;
+    void readAiConsent().then(({ given, failed }) => {
+      if (!isCurrent()) return;
+      setAiConsent(given);
+      setConsentFailed(failed);
+    });
+    void readConsentedAt().then((at) => {
+      if (isCurrent()) setConsentedAt(at);
+    });
+    return () => {
+      active = false;
+    };
+  }, [account, isSignedOut]);
+  useFocusEffect(readConsent);
 
   // 5.1.2(i): the disclosure copy has always pointed here for withdrawal —
   // pre-audit no such control existed anywhere in the app (audit 2026-08-06).
@@ -85,8 +94,8 @@ export default function PrivacyScreen() {
       const isNotSaved = e instanceof WithdrawalNotSavedError;
       showToast({ message: t(isNotSaved ? 'settings.privacyDetails.aiTurnOffNotSaved' : 'settings.privacyDetails.aiTurnOffFailed'), tone: 'error' });
       // Off for this run when the server withdrew and only the device record was not saved.
-      const isStillGiven = await readAiConsent();
-      if (queueAccount() === account) setAiConsent(isStillGiven);
+      const { given } = await readAiConsent();
+      if (queueAccount() === account) setAiConsent(given);
     } finally {
       // Another account's own withdrawal may be running by now.
       if (queueAccount() === account) setRevoking(false);
@@ -116,6 +125,9 @@ export default function PrivacyScreen() {
           },
         ]}
       />
+      {consentFailed ? (
+        <LoadFailedNotice message={t('settings.privacyDetails.aiLoadFailed')} onRetry={readConsent} />
+      ) : null}
       <SettingsList
         title={t('settings.privacyDetails.aiTitle')}
         footer={t('settings.privacyDetails.aiFooter')}
@@ -125,13 +137,21 @@ export default function PrivacyScreen() {
             label: t('settings.privacyDetails.aiAllow'),
             kind: 'toggle',
             switchValue: aiConsent === true,
+            // Until the answer is read the switch would read as off, so it waits instead.
+            disabled: aiConsent === null,
             value: revoking
               ? t('settings.privacyDetails.aiTurningOff')
-              : aiConsent && consentedAt
-                ? t('settings.privacyDetails.aiConsentedOn', { date: formatLongDate(new Date(consentedAt)) })
-                : undefined,
-            // On opens the consent screen; off withdraws on the server first.
-            onToggle: (on) => (on ? navigate('/ai-consent') : void withdrawAiConsent()),
+              : aiConsent === null && !isSignedOut
+                ? t('settings.privacyDetails.aiChecking')
+                : aiConsent && consentedAt
+                  ? t('settings.privacyDetails.aiConsentedOn', { date: formatLongDate(new Date(consentedAt)) })
+                  : undefined,
+            // On opens the consent screen; off withdraws on the server first. Nothing until read.
+            onToggle: (on) => {
+              if (aiConsent === null) return;
+              if (on) navigate('/ai-consent');
+              else void withdrawAiConsent();
+            },
           },
         ]}
       />

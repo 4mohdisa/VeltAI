@@ -153,6 +153,8 @@ const ENGLISH_ONLY = new Set([
   'subscription.leaving.sendFailed',
   'subscription.leaving.keepPlan',
   'settings.privacyDetails.aiAllow',
+  'settings.privacyDetails.aiChecking',
+  'settings.privacyDetails.aiLoadFailed',
   'settings.privacyDetails.aiConsentedOn',
   'settings.privacyDetails.dataTitle',
   'aiConsent.screen.eyebrow',
