@@ -412,8 +412,7 @@ function Goals({ session }: { session: number }) {
         compact
         label={t('goals.plan.goal')}
         value={goalForDerivation(profile.goal)}
-        // A tap on the selected option changes nothing: no save and no "saved" toast.
-        onChange={(v) => v !== goalForDerivation(profile.goal) && changePlan({ goal: v })}
+        onChange={(v) => changePlan({ goal: v })}
         disabled={planDisabled}
         options={PLAN_GOALS.map((g) => ({ label: t(g.labelKey), value: g.value }))}
       />
@@ -422,7 +421,7 @@ function Goals({ session }: { session: number }) {
         compact
         label={t('goals.plan.activity')}
         value={profile.activityLevel}
-        onChange={(v) => v !== profile.activityLevel && changePlan({ activityLevel: v })}
+        onChange={(v) => changePlan({ activityLevel: v })}
         disabled={planDisabled}
         options={ACTIVITY_LEVELS.map((value) => ({ label: t(`goals.plan.activityOptions.${value}`), value }))}
       />
@@ -432,7 +431,6 @@ function Goals({ session }: { session: number }) {
         label={t('goals.plan.trainingDays')}
         value={trainingDays}
         onChange={(v) => {
-          if (v === trainingDays) return;
           setTrainingDays(v);
           showToast({ message: t('goals.plan.trainingDaysSaved'), tone: 'success' });
         }}
