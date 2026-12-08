@@ -20029,3 +20029,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:17 Kept the prompt to 5 numbered steps, because the notes say the loop rejects 6 steps.
 - 2026-12-09 02:17 Kept the round 221 meal link behaviour, since Isa has not yet confirmed it and the fix must not change it silently.
 - 2026-12-09 02:17 Did not run a simulator flow, because the soak simulator round is a separate dedicated round after expo prebuild --clean.
+- 2026-12-09 02:19 Round 225 is a full checkpoint, not the feedback throttle review, because round 224 changed app behaviour and the Claude report recommended a full check.
+- 2026-12-09 02:19 The soak exit counter resets to 0. Round 224 found a real bug (chosen meal not cleared), so the clean streak starts again after the fix is verified.
+- 2026-12-09 02:19 The feedback throttle review moves to round 226. The next full checkpoint is round 229 (every 4th soak round after 225).
+- 2026-12-09 02:19 Row 39 item 2 and Row 41 Strava button stay blocked on Isa. No change this round.
