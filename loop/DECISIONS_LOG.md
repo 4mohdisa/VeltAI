@@ -20069,3 +20069,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:38 Round 235: docs-only line update for 14a, as planned in the notes. No code change, so no Jest or Go run is needed; the round 234 checkpoint is green.
 - 2026-12-09 02:38 Kept Row 14a PARTIAL: the 'What went wrong?' and 'What do you like?' steps and the HealthKit chip are still open.
 - 2026-12-09 02:38 es and fr for feedback strings are not required, because the English only override applies. The row keeps this as a parked item.
+- 2026-12-09 02:38 Chose the flagged follow-up first: the rule allows one follow-up round per flagged task, and the round 235 change was docs only, so the check is one type check plus the 14a tests, with no closing-check loop.
+- 2026-12-09 02:38 Did not use action ask even though the advisory signal leaned toward asking, because the brief forbids questions; the 14a chip decision stays parked in the Blocked on Isa list.
+- 2026-12-09 02:38 Kept the row 14a status PARTIAL: the two chip steps and the HealthKit chip are not built, and Isa has not decided on them.
+- 2026-12-09 02:38 Combined the soak bug hunt into this round as step 4, so the round does one unit of work and a bug-hunt method; it is not a second closing-check round.
