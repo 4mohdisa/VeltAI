@@ -1,19 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 304, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 305, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must say: work only on loop/phase4, no git commands. Max 5 numbered steps per prompt.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10. Round 302 search flash fixed, counter reset.
+Row 31 exit counter: 1 of 10 (checkpoint 304 green).
 
 ## Next
-1. Round 304: checkpoint (full tsc and full Jest, no file changes). Green means counter 1 of 10.
-2. Then read only soak of New recipe (src/app/food/new-recipe.tsx), which shares useFoodSearch.
-3. Then one soak screen per round: Food tab day list and calorie card. Any new bug resets the counter.
-4. Queue storage key export after the exit rule (needs a src/lib round).
-5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-6. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 305: read only soak of New recipe (src/app/food/new-recipe.tsx), which shares useFoodSearch. Clean makes counter 2 of 10.
+2. Then one soak screen per round: Food tab day list and calorie card. Any new bug resets the counter.
+3. Queue storage key export after the exit rule (needs a src/lib round).
+4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit: app ID, prebuild, new dev build, grant and deny). ios/ stale: npx expo prebuild --clean.
@@ -55,7 +54,8 @@ nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://
 Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box. DB allows any feature name; only server checks the list. Saved sessionCount negative or fractional accepted. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining.
 
 ## Loop log
-166 to 301: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history and week strip fixes. Checkpoint green at 296 (tsc 0; Jest 686 suites, 5,834 tests; lint 0).
+166 to 301: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history and week strip fixes. Checkpoint green at 296.
 302: Search flash fixed (useFoodSearch answered state), counter 0.
-303: New recipe soak prompt rejected for 8 steps (max 5). Reissued as checkpoint.
-304: checkpoint round (tsc and full Jest, no file changes). Result to be recorded next round.
+303: New recipe soak prompt rejected for 8 steps. Reissued as checkpoint.
+304: Checkpoint green (tsc 0; Jest 690 suites, 5,842 tests, 10 snapshots). No files changed. Counter 1 of 10.
+305: New recipe read only soak issued (5 steps). Result to be recorded next round.

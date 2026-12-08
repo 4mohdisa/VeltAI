@@ -20408,3 +20408,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:53 Kept the Row 31 exit counter at 0 of 10 until this checkpoint reports; a green checkpoint with no new bug counts as the first clean round after it.
 - 2026-12-09 04:53 Kept the brief's action rule: no ask, Row 31 stays PARTIAL, so the loop continues.
 - 2026-12-09 04:53 Trimmed the notes to fit the 600 word limit; all open owner checks and Isa questions are kept.
+- 2026-12-09 04:55 Round 305 is the New recipe soak, as set in the Next list. It is read only unless a bug is found, so it keeps the exit counter moving.
+- 2026-12-09 04:55 Checkpoint 304 was green (tsc 0, Jest 690 suites and 5,842 tests), so the counter is 1 of 10 and this clean round should make it 2 of 10.
+- 2026-12-09 04:55 Queue key export stays after the exit rule because it changes src/lib and would reset the counter if it found a bug.
+- 2026-12-09 04:55 Row 31 stays PARTIAL. No stop: the row is not met and other rows remain open.

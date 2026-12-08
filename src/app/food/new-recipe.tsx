@@ -81,8 +81,10 @@ export default function NewRecipeScreen() {
     setStage({ kind: 'qty', food: ingredientFood(ing), grams: String(ing.quantity_g), editIndex: i });
   };
   const setGrams = (text: string) => setStage((s) => (s && s.kind === 'qty' ? { ...s, grams: text } : s));
+  // The step already added: a second tap before the next render still reads it, and would add it again.
+  const committed = useRef<Stage | null>(null);
   const commitQty = () => {
-    if (stage?.kind !== 'qty') return;
+    if (stage?.kind !== 'qty' || committed.current === stage) return;
     const grams = Number(stage.grams);
     if (!grams || grams <= 0) return;
     const ing = ingredientFrom(stage.food, grams);
@@ -92,6 +94,7 @@ export default function NewRecipeScreen() {
       showToast({ message: t(refused), tone: 'error' });
       return;
     }
+    committed.current = stage;
     const editIndex = stage.editIndex;
     setIngredients((prev) => (editIndex === undefined ? [...prev, ing] : prev.map((x, i) => (i === editIndex ? ing : x))));
     setStage(null);
