@@ -40,6 +40,10 @@ type OAuthProvider = {
    *  for a provider the app holds no official brand file for (BRAND_ASSETS.md). */
   drawn?: { glyph: string; stroke: string };
   blurbKey: 'profile.integrations.stravaBlurb' | 'profile.integrations.whoopBlurb';
+  /** The connect button's own wording where the brand's guidelines name one, in place of
+   *  "Connect {name}". Strava's is "Connect with Strava"; its official button file is not
+   *  in the repo yet (OWNER_CHECKS_phase4.md), so the app's own Button carries the words. */
+  connectKey?: 'profile.integrations.connectWithStrava';
   connect: () => Promise<{ url: string }>;
   sync: () => Promise<{ imported: number; skipped: number }>;
 };
@@ -49,6 +53,7 @@ const PROVIDERS: OAuthProvider[] = [
     key: 'strava',
     name: 'Strava',
     blurbKey: 'profile.integrations.stravaBlurb',
+    connectKey: 'profile.integrations.connectWithStrava',
     connect: api.integrations.connectStrava,
     sync: api.integrations.syncStrava,
   },
@@ -329,7 +334,12 @@ function Integrations({ session }: { session: number }) {
                       </View>
                     </View>
                   ) : (
-                    <Button title={t('profile.integrations.connect', { name: p.name })} variant="primary" loading={working} onPress={() => onConnect(p)} />
+                    <Button
+                      title={p.connectKey ? t(p.connectKey) : t('profile.integrations.connect', { name: p.name })}
+                      variant="primary"
+                      loading={working}
+                      onPress={() => onConnect(p)}
+                    />
                   )}
                 </View>
               </Card>

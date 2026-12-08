@@ -100,6 +100,30 @@ test('a failed list degrades every provider to Not connected', async () => {
   const text = allText(tree);
   expect(text).toContain('Nothing connected');
   expect(text).toContain('Import your runs, rides and swims as gym sessions.');
-  expect(buttonWithTitle(tree, 'Connect Strava')).toBeDefined();
+  expect(buttonWithTitle(tree, 'Connect with Strava')).toBeDefined();
   expect(buttonWithTitle(tree, 'Connect WHOOP')).toBeDefined();
+});
+
+test('row 41 (c): the Strava card offers Connect with Strava until connected, then Sync now and Disconnect', async () => {
+  mockList.mockResolvedValue([]);
+  const notConnected = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <IntegrationsScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  expect(buttonWithTitle(notConnected, 'Connect with Strava')).toBeDefined();
+  expect(buttonWithTitle(notConnected, 'Connect WHOOP')).toBeDefined();
+  expect(buttonWithTitle(notConnected, 'Sync now')).toBeUndefined();
+
+  mockList.mockResolvedValue([{ provider: 'strava', connected: true, last_sync_at: null }]);
+  const connected = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <IntegrationsScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+  expect(buttonWithTitle(connected, 'Connect with Strava')).toBeUndefined();
+  expect(buttonWithTitle(connected, 'Sync now')).toBeDefined();
+  expect(buttonWithTitle(connected, 'Disconnect')).toBeDefined();
 });

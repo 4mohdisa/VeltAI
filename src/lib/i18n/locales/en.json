@@ -208,6 +208,7 @@
       "syncNow": "Sync now",
       "disconnect": "Disconnect",
       "connect": "Connect {{name}}",
+      "connectWithStrava": "Connect with Strava",
       "unavailable": "{{name}} isn't available yet — coming soon.",
       "connectFailed": "Couldn't connect {{name}}.",
       "syncDone": "{{name}}: imported {{imported}}, skipped {{skipped}}.",

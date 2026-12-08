@@ -19828,3 +19828,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:21 Rewrote the rejected prompt as one task (checkpoint only, no file changes), as the loop note requires.
 - 2026-12-09 00:21 Kept Row 41 PARTIAL; the next real build step stays item (c) after this checkpoint.
 - 2026-12-09 00:21 Did not add a Go or lint step to this round, to keep it to one task and save usage.
+- 2026-12-09 00:22 Round 186 checkpoint passed (tsc 0 errors, Jest 664 suites and 5693 tests), so the next-step checkpoint is closed.
+- 2026-12-09 00:22 Row 41 item (c): if the official Strava button file is missing, use a plain text button label, not a drawn logo, and park the file download on owner checks (keeps the Strava guideline and the 8 Dec decision).
+- 2026-12-09 00:22 Chose Row 41 item (c) because it is the only open PARTIAL row item that Claude Code can finish now; soak and Go race gate follow.
+- 2026-12-09 00:22 Jev ranked run 73%; kept run with one task per prompt, which matches the 8 Dec rule.

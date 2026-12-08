@@ -128,7 +128,9 @@ test.each(LOCALES)('%s: the not-connected body copy reads from the locale file',
   const text = allText(tree);
   expect(text).toContain(c.stravaBlurb);
   expect(text).toContain(c.whoopBlurb);
-  expect(buttonWithTitle(tree, fill(c.connect, { name: 'Strava' }))).toBeDefined();
+  // Strava's connect wording is its brand's own and English only, so every locale shows it.
+  expect(buttonWithTitle(tree, E.connectWithStrava)).toBeDefined();
+  expect(buttonWithTitle(tree, fill(c.connect, { name: 'WHOOP' }))).toBeDefined();
   if (lng !== 'en') {
     for (const s of [E.stravaBlurb, E.whoopBlurb, 'Connect Strava', 'Connect WHOOP']) {
       expect(text).not.toContain(s);
