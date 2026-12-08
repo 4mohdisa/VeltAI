@@ -20144,3 +20144,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:00 Chose 14a final gates first: the audit items are done and the last report named it as NEXT.
 - 2026-12-09 03:00 Step 5 sets 14a BUILT only if all four gates pass, so a red gate cannot mark the row built.
 - 2026-12-09 03:00 Row 31 soak exit counter stays at 0 of 10 until 14a is settled.
+- 2026-12-09 03:02 Chose the throttle property test: it is a small, safe task that fits the 14a risk score (1.3 of 2) and keeps the soak moving.
+- 2026-12-09 03:02 Row 14a stays BUILT. The HealthKit chip stays an owner check, because the Blocked on Isa list already asks whether HealthKit should have a chip. Not built without his answer.
+- 2026-12-09 03:02 Soak counter stays at 0 of 10 clean rounds. Round 252 counts as clean only if it finds no bug.
+- 2026-12-09 03:02 Method cycle for the soak: throttle properties (252), read screen code (253), review the Phase 4 diff (254), property tests on data logic (255), then repeat. Random Maestro runs wait for a simulator login.
+- 2026-12-09 03:02 No new npm dependency. The property test uses a seeded generator in the test file.
