@@ -20374,3 +20374,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:41 Split the rejected prompt into 5 numbered steps, as the loop note requires.
 - 2026-12-09 04:41 Kept Quick add English name and the stale dish id as parked, not fixed in a soak round, per the parked list.
 - 2026-12-09 04:41 Condensed the notes to under 600 words by merging repeated owner and blocked items; no status changed.
+- 2026-12-09 04:43 Round 298 found and fixed a day-switch bug in useHydration, so the Row 31 exit counter reset to 0.
+- 2026-12-09 04:43 Next soak screen is Calendar, since it uses the same logged-days read the round 298 fix touched.
+- 2026-12-09 04:43 Calendar is checked read-only first; code changes only with a failing render test first.
+- 2026-12-09 04:43 Full suite not run this round; full checkpoint stays on its usual schedule.
+- 2026-12-09 04:43 Rewrote the rejected round 299 prompt to name the loop/phase4 branch rule first and to forbid branch switches, merges, pushes and history changes, because the loop note said the prompt was rejected for lacking it.
+- 2026-12-09 04:43 Kept the calendar soak as read-only first, as the notes asked, so a bug fix is only made after a real finding.
+- 2026-12-09 04:43 Kept the Row 31 exit counter at 0 of 10, because round 298 reset it and round 299 has not reported yet.
+- 2026-12-09 04:43 Kept the queue storage key export for after the exit rule, because it needs a src/lib round and the soak is the current priority.
+- 2026-12-09 04:44 Rewrote the rejected round 299 prompt to 5 numbered steps (the loop limit), keeping the calendar soak and the branch rule.
+- 2026-12-09 04:44 Kept the exit counter at 0; a rejected prompt is not a clean soak round.

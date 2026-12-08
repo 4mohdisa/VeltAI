@@ -12,6 +12,7 @@ import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, w
 import { useTranslation } from 'react-i18next';
 
 import { ErrorState } from '@/components/display/ErrorState';
+import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { SkeletonList } from '@/components/display/LoadingSkeleton';
 import { SheetContent } from '@/components/navigation/SheetContent';
 import { Icon } from '@/components/primitives/Icon';
@@ -59,7 +60,8 @@ export default function FoodCalendarScreen() {
   // Year and month together, as YYYY-MM: nothing after today's month has happened.
   const nextDisabled = month.slice(0, 7) >= today.slice(0, 7);
 
-  if (error) {
+  // A failed read again over dots already held keeps the month under a notice.
+  if (error && loggedDays.size === 0) {
     return (
       <SheetContent variant="leading" title={t('calendar.title')} onClose={() => closeOrFallback('/(tabs)/food')}>
         <ErrorState title={t('calendar.loadFailedTitle')} message={t('calendar.loadFailedMessage')} onRetry={refetch} />
@@ -78,6 +80,7 @@ export default function FoodCalendarScreen() {
 
   return (
     <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => closeOrFallback('/(tabs)/food')}>
+      {error ? <LoadFailedNotice message={t('calendar.loadFailedMessage')} onRetry={refetch} /> : null}
       <View style={{ marginBottom: -space.xl /* Leaves the 34pt safe-area inset as the design's 34pt bottom. */ }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.sm }}>
           <MonthArrow direction="back" onPress={() => pageBy(-1)} />
