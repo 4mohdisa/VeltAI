@@ -8,7 +8,7 @@
 import PaywallScreen from '@/app/onboarding/paywall';
 import { showToast } from '@/components/display/toastStore';
 import { router } from 'expo-router';
-import { purchasePackage } from '@/lib/purchases/revenuecat';
+import { purchasePackage, restorePurchases } from '@/lib/purchases/revenuecat';
 import i18n from '@/lib/i18n';
 import { WINBACK_REASON } from '@/lib/nav';
 import en from '@/lib/i18n/locales/en.json';
@@ -16,7 +16,7 @@ import es from '@/lib/i18n/locales/es.json';
 import fr from '@/lib/i18n/locales/fr.json';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { useSettingsStore } from '@/lib/settings/store';
-import { act, allText, buttonWithTitle, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/billing/purchases', () => ({
   isBillingEnabled: () => true,
@@ -318,4 +318,32 @@ test('a signed-in user who resubscribes from win back enters the app without re-
   expect(mockPost).not.toHaveBeenCalled();
   expect(router.push).not.toHaveBeenCalledWith('/onboarding/done');
   expect(router.replace).toHaveBeenCalledWith('/(tabs)');
+});
+
+// Row 31, round 265: Restore used its own guard, so tapped while a purchase was still being
+// confirmed it completed onboarding a second time (a second POST and a second Done screen).
+test('Restore is disabled while a purchase is being confirmed, and onboarding completes once', async () => {
+  let confirm: (sub: typeof activeSubscription) => void = () => undefined;
+  mockSubscription.mockReset().mockReturnValueOnce(new Promise((r) => (confirm = r))).mockResolvedValue(activeSubscription);
+  (restorePurchases as jest.Mock).mockReset().mockResolvedValue({ kind: 'ok', state: 'active' });
+  const tree = renderScreen(<PaywallScreen />);
+  await pressContinue(en.onboarding.paywall.subscribe, tree);
+
+  let restore = findAll(tree, (p) => p.children === en.onboarding.paywall.restore)[0];
+  while (!('disabled' in restore.props && typeof restore.props.onPress === 'function')) restore = restore.parent!;
+  expect(restore.props.disabled).toBe(true);
+
+  await act(async () => {
+    (restore.props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+  await act(async () => {
+    confirm(activeSubscription);
+    await new Promise((r) => setImmediate(r));
+  });
+  // One confirmation and one save: a second completion would check the subscription
+  // again and then fail on the record the first one wrote.
+  expect(mockSubscription).toHaveBeenCalledTimes(1);
+  expect(mockPost).toHaveBeenCalledTimes(1);
+  expect(showToast).not.toHaveBeenCalledWith(expect.objectContaining({ tone: 'error' }));
 });

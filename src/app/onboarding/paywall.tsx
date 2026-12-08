@@ -99,6 +99,8 @@ export default function PaywallScreen() {
   // a sign-out or account change says nothing to the next account. Restore shares
   // oneRestoreAtATime with Profile and Subscription.
   const [oncePerPurchase] = useState(() => ownerGuard(queueSession));
+  // A purchase and a restore can both reach the save, which runs once at a time.
+  const [oncePerCompletion] = useState(() => ownerGuard(queueSession));
   const billing = isBillingEnabled();
   const [plans, setPlans] = useState<Plans>({ status: 'loading' });
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -228,30 +230,31 @@ export default function PaywallScreen() {
 
   // Save only once the backend confirms a trial or an active plan; until then
   // the answers stay on the device.
-  const completeIfSubscribed = async () => {
-    let stored: boolean;
-    let confirmed = false;
-    try {
-      stored = await storeInSession(activeSubscription(), (sub) => {
-        confirmed = sub !== null;
-        if (sub) useSettingsStore.getState().setServerEntitlement(entitlementFromApi(sub));
-      });
-    } catch {
-      // activeSubscription only throws on a 401.
-      endExpiredSession();
-      return;
-    }
-    if (!stored) {
-      setSubmitting(false);
-      return;
-    }
-    if (!confirmed) {
-      showToast({ message: t('onboarding.paywall.notConfirmed'), tone: 'info' });
-      setSubmitting(false);
-      return;
-    }
-    await completeOnboarding();
-  };
+  const completeIfSubscribed = () =>
+    oncePerCompletion(queueSession(), async () => {
+      let stored: boolean;
+      let confirmed = false;
+      try {
+        stored = await storeInSession(activeSubscription(), (sub) => {
+          confirmed = sub !== null;
+          if (sub) useSettingsStore.getState().setServerEntitlement(entitlementFromApi(sub));
+        });
+      } catch {
+        // activeSubscription only throws on a 401.
+        endExpiredSession();
+        return;
+      }
+      if (!stored) {
+        setSubmitting(false);
+        return;
+      }
+      if (!confirmed) {
+        showToast({ message: t('onboarding.paywall.notConfirmed'), tone: 'info' });
+        setSubmitting(false);
+        return;
+      }
+      await completeOnboarding();
+    });
 
   // Buy the selected package; only a purchase goes on to save. Cancelling is a
   // choice, not a fault: the screen stays as it was, with no message.
@@ -329,7 +332,7 @@ export default function PaywallScreen() {
           ) : null}
           <Pressable
             accessibilityRole="button"
-            disabled={restoring}
+            disabled={restoring || submitting}
             onPress={() => void restore()}
           >
             <Text variant="footnote" color={color.label} style={{ textAlign: 'center' }}>

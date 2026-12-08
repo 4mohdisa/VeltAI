@@ -20222,3 +20222,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:26 Kept the prompt to 5 numbered steps. The loop note rejected a 6-step prompt, so this overrides the brief's 8-step allowance for this round.
 - 2026-12-09 03:26 Duplicates are named in the report and not refactored, to keep the soak round small and avoid new risk.
 - 2026-12-09 03:26 Jest runs only on tests for changed files, per the testing rules. Full suite waits for a checkpoint.
+- 2026-12-09 03:34 Round 264 fixed useDashboard to hydrate today's food log instead of the Food tab's selected day (real bug), so the row 31 exit counter resets to 0.
+- 2026-12-09 03:34 Round 264 updated two source-text regex tests (function name only: hydrateFoodLog to hydrateTodayFoodLog). What they guard is unchanged.
+- 2026-12-09 03:34 Round 265 picks paywall Restore: a confirmed-by-reading candidate in one or two files. The Goals measurements flow needs Isa's ruling, so it stays parked.
+- 2026-12-09 03:34 Jev risk is high (1.6), so the round is kept to one file. Jev's 'ask' is advisory only and is not used, because the loop never asks Isa.
+- 2026-12-09 03:34 The 402 analytics loss (pre-purchase funnel events dropped) is parked for Isa. The 26 Nov decision stands until he rules.
