@@ -30,9 +30,11 @@ import { recordLaunch } from '@/lib/feedback/promptStore';
 import '@/lib/i18n'; // initialise i18next before any screen renders
 import { initCrashReporting } from '@/lib/crashReporting';
 import { initAnalyticsSink } from '@/lib/analyticsSink';
+import { connectHealthKit } from '@/lib/health/healthKitModule';
 
 initCrashReporting();
 initAnalyticsSink();
+connectHealthKit();
 
 // Module level, so a remount or a re-render never counts the launch twice.
 let launchRecorded = false;

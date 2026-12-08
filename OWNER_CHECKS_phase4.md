@@ -42,7 +42,7 @@ The backend half is built and off by default (`RETENTION_MESSAGING_ENABLED`). En
 
 Row 39 note: the Apple Health body mass switch and the real provider are row 11 device steps, still to build; until then the Goals weight trend reads Health only through the mock provider in tests.
 
-Only the read only provider interface and the mock provider exist so far (`src/lib/health/types.ts`, `mockProvider.ts`, `index.ts`). Run this once the real provider, the Settings switch and the purpose strings land. It needs a physical iPhone: the Simulator's Health app can't produce real step or active energy samples, and the HealthKit entitlement has to be on the build.
+The HealthKit bridge has landed (`@kingstinct/react-native-healthkit`, see HEALTH_BRIDGE.md; adapter `src/lib/health/healthKitModule.ts`, connected at app start), with the Settings switch and the read purpose text. It has only run against Jest mocks; no device has been checked. Everything below needs a new development build (the library is native) and a physical iPhone: the Simulator's Health app can't produce real step or active energy samples, and the HealthKit entitlement has to be on the build.
 
 - [ ] **Entitlement.** In the Apple Developer portal, confirm the app ID has HealthKit enabled (the note in `src/lib/health/appleHealth.ts` says it was still in compliance screening), then make a development build with it.
 - [ ] **Seed data.** On the iPhone, open Health > Browse > Activity > Steps > Add Data and add 5,000 steps for today. Do the same for Active Energy (300 kcal today) and Body Measurements > Weight (one entry this week). Record one workout in the Workout app or add one under Browse > Activity > Workouts.
@@ -52,6 +52,7 @@ Only the read only provider interface and the mock provider exist so far (`src/l
 - [ ] **Deny all at first ask.** Delete the app, reinstall, sign in, turn the switch on and tap Don't Allow. Nothing from Health may show anywhere, and the app must not ask again on its own.
 - [ ] **No writes.** After using the app for a day, open Health > Browse for each kind > Data Sources & Access > Lume: Lume must appear under reading only, with no samples written by Lume.
 - [ ] **Sign out.** Sign out and sign in as a different test account: no Health values from the first account may show until the switch is turned on again.
+- [ ] **Weight on Goals.** With the switch off, open Settings: the Apple Health switch must show (it is hidden in builds without HealthKit). Turn it on and allow Weight (Body Mass) on the sheet. In the Health app, open Browse > Body Measurements > Weight > Add Data and add a weight for today. Back in Lume, open Goals: the weight trend must include today's Health weight, and the Your progress change must count it.
 
 ### App and simulator
 

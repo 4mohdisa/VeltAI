@@ -19807,3 +19807,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:10 Round 181: NSHealthShareUsageDescription is not added yet. Adding a Health text before the bridge exists would declare a permission in builds that cannot read Health. It goes in with the bridge, en text only, listed in ENGLISH_ONLY.
 - 2026-12-09 00:10 Round 181: the report's point that steps 2 and 4 were already built is accepted. Steps 1 and 3 are re-scoped to the native bridge and the Info.plist text, which wait for the bridge.
 - 2026-12-09 00:10 Round 181: the usage limit (resets 4:40am Adelaide) is not a stop reason. Jev said ask 57%; I did not follow that because asking is not allowed. Jev said risk 1.7 of 2; the bug fix is small and reversible, so I continue.
+- 2026-12-09 00:11 Chose Row 11 native bridge now because round 181 already decided a maintained library; the report's wait for Isa is answered by that decision.
+- 2026-12-09 00:11 Library choice is left to Claude Code against the installed Expo SDK (compatibility first), recorded in HEALTH_BRIDGE.md.
+- 2026-12-09 00:11 Jev signal said ask (78%); action ask is not allowed by the brief, and the step is owner-free, so run was chosen.
+- 2026-12-09 00:11 Device checks and NSHealthShareUsageDescription review stay as owner checks, not blockers.
