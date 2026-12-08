@@ -20181,3 +20181,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:14 Chose the checkpoint task because the loop note rejected the previous prompt for having 8 steps and asked for one checkpoint task only.
 - 2026-12-09 03:14 Kept the round 257 fix as the next task so the open bug is not lost.
 - 2026-12-09 03:14 Did not count this checkpoint as a clean soak round; it only runs gates, so the counter stays at 0 of 10.
+- 2026-12-09 03:15 Chose round 257 fix first because the checkpoint at round 258 passed and the notes order it next.
+- 2026-12-09 03:15 Kept the prompt to 5 numbered steps, which the notes set as the limit after round 257 was rejected.
+- 2026-12-09 03:15 Did not treat the 258 report's 'Round 257' NEXT line as a new task; it is the same fix already queued.
+- 2026-12-09 03:15 Soak exit counter stays at 0 of 10 until this fix and the round 259 property tests are clean.
+- 2026-12-09 03:15 Rows 39 item 2 and 41 Strava wait on Isa and owner files; not retried this round.

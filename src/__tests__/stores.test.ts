@@ -515,6 +515,42 @@ describe("Don't ask about this feature", () => {
     expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
   });
 
+  test('after a failed launch read, a change to one feature keeps the other saved features', async () => {
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals', 'streaks']));
+    const read = jest.spyOn(secureStoreMock, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+    await hydrateFeedbackSettings();
+    read.mockRestore();
+    expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
+
+    useSettingsStore.getState().setFeatureDontAskAgain('barcode_scan', true);
+    await jest.runAllTimersAsync();
+    expect(useSettingsStore.getState().dontAskAgain).toEqual(['goals', 'streaks', 'barcode_scan']);
+    await expect(secureStoreMock.getItemAsync('lume.feedbackDontAskAgain')).resolves.toBe(
+      JSON.stringify(['goals', 'streaks', 'barcode_scan']),
+    );
+  });
+
+  test('a change made while the launch read is running is kept after the read finishes', async () => {
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals', 'streaks']));
+    const reading = hydrateFeedbackSettings();
+    useSettingsStore.getState().setFeatureDontAskAgain('goals', false);
+    useSettingsStore.getState().setFeatureDontAskAgain('barcode_scan', true);
+    await reading;
+    expect(useSettingsStore.getState().dontAskAgain).toEqual(['streaks', 'barcode_scan']);
+    await expect(secureStoreMock.getItemAsync('lume.feedbackDontAskAgain')).resolves.toBe(JSON.stringify(['streaks', 'barcode_scan']));
+  });
+
+  test('sign-out still clears the list and turns the switch back on, with a change waiting on the read', async () => {
+    await secureStoreMock.setItemAsync('lume.askForFeedback', '0');
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals']));
+    const reading = hydrateFeedbackSettings();
+    useSettingsStore.getState().setFeatureDontAskAgain('streaks', true);
+    useSettingsStore.getState().reset();
+    await reading;
+    expect(useSettingsStore.getState().askForFeedback).toBe(true);
+    expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
+  });
+
   test('a saved value that is not a list of known features reads as none', async () => {
     await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals', 'retired_feature']));
     await hydrateFeedbackSettings();
@@ -637,7 +673,7 @@ describe('feedback settings properties', () => {
     });
   });
 
-  test('a setting changed while the launch read runs keeps the new value; the other one is read', async () => {
+  test('a setting changed while the launch read runs keeps the new value, merged with what was read', async () => {
     await forEachRun(async (pick) => {
       const ask = pick([true, false]);
       const list = anyList(pick);
@@ -655,10 +691,12 @@ describe('feedback settings properties', () => {
         const feature = pick(FEATURE_KEYS);
         settings().setFeatureDontAskAgain(feature, true);
         await reading;
+        const merged = [...list.filter((key) => key !== feature), feature];
         expect({ askForFeedback: settings().askForFeedback, dontAskAgain: settings().dontAskAgain }).toEqual({
           askForFeedback: ask,
-          dontAskAgain: [feature],
+          dontAskAgain: merged,
         });
+        await expect(secureStoreMock.getItemAsync(LIST_KEY)).resolves.toBe(JSON.stringify(merged));
       }
     });
   });

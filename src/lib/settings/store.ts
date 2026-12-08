@@ -92,7 +92,8 @@ type SettingsState = {
   setAppleHealthEnabled: (enabled: boolean) => void;
   /** Saved on the device at once; re-read at launch by hydrateAskForFeedback. */
   setAskForFeedback: (on: boolean) => void;
-  /** Adds or removes one feature from dontAskAgain; saved on the device at once. */
+  /** Adds or removes one feature from dontAskAgain. Saved on the device at once, or after
+   *  the saved list is read if it is not known, so the other saved features are kept. */
   setFeatureDontAskAgain: (feature: FeatureKey, value: boolean) => void;
   /** Sign-out: back to defaults. */
   reset: () => void;
@@ -160,11 +161,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     void setItem(STORAGE_KEYS.askForFeedback, askForFeedback ? '1' : '0');
   },
   setFeatureDontAskAgain: (feature, value) => {
-    const others = get().dontAskAgain.filter((key) => key !== feature);
-    const dontAskAgain = value ? [...others, feature] : others;
-    feedbackEdits.dontAskAgain += 1;
-    set({ dontAskAgain });
-    void setItem(STORAGE_KEYS.feedbackDontAskAgain, JSON.stringify(dontAskAgain));
+    dontAskChanges = { ...dontAskChanges, [feature]: value };
+    set({ dontAskAgain: withDontAsk(get().dontAskAgain, { [feature]: value }) });
+    void (dontAskUnread || dontAskReading ? hydrateDontAskAgain() : writeDontAskAgain());
   },
   // Sign-out: back to defaults, analyticsEnabled INCLUDED. Under opt-out this
   // field was deliberately excluded so a sign-out could not re-enable
@@ -177,7 +176,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     unsaved = {};
     reading = null;
     feedbackEdits.askForFeedback += 1;
-    feedbackEdits.dontAskAgain += 1;
+    dontAskUnread = false;
+    dontAskChanges = {};
+    dontAskReading = null;
     set({
       units: seedUnits,
       languageOverride: null,
@@ -212,21 +213,57 @@ useUserStore.subscribe((user, was) => {
   }
 });
 
-// Counts the user's changes to each feedback setting, and sign-outs, so a launch read that
+// Counts the user's changes to "Ask me for feedback", and sign-outs, so a launch read that
 // was already running when one happened does not put the older saved value back.
-const feedbackEdits = { askForFeedback: 0, dontAskAgain: 0 };
+const feedbackEdits = { askForFeedback: 0 };
 
 /** Re-applies the saved feedback settings at launch. Only a saved '0' turns "Ask me for
- *  feedback" off; don't ask again keeps the feature keys this build knows. Nothing saved, an
- *  unreadable value or a failed read leaves the defaults. A setting the user changed while
- *  the read was running keeps the user's value. */
+ *  feedback" off; nothing saved, an unreadable value or a failed read leaves it on, and a
+ *  change made while the read was running keeps the user's value. Don't ask again is read by
+ *  hydrateDontAskAgain. */
 export async function hydrateFeedbackSettings(): Promise<void> {
-  const before = { ...feedbackEdits };
-  const [ask, dontAsk] = await Promise.all([getItem(STORAGE_KEYS.askForFeedback), getItem(STORAGE_KEYS.feedbackDontAskAgain)]);
-  useSettingsStore.setState({
-    ...(feedbackEdits.askForFeedback === before.askForFeedback ? { askForFeedback: ask !== '0' } : {}),
-    ...(feedbackEdits.dontAskAgain === before.dontAskAgain ? { dontAskAgain: savedFeatureKeys(dontAsk) } : {}),
-  });
+  const before = feedbackEdits.askForFeedback;
+  const [ask] = await Promise.all([getItem(STORAGE_KEYS.askForFeedback), hydrateDontAskAgain()]);
+  if (feedbackEdits.askForFeedback === before) useSettingsStore.setState({ askForFeedback: ask !== '0' });
+}
+
+// The saved don't-ask list is not known (the last read failed, or none has finished), so it
+// must not be written over.
+let dontAskUnread = true;
+// Per feature changes the Keychain may not hold yet.
+let dontAskChanges: Partial<Record<FeatureKey, boolean>> = {};
+let dontAskReading: Promise<void> | null = null;
+
+/** `list` with each changed feature added (true, at the end) or removed (false). */
+const withDontAsk = (list: FeatureKey[], changes: Partial<Record<FeatureKey, boolean>>): FeatureKey[] =>
+  (Object.entries(changes) as [FeatureKey, boolean][]).reduce(
+    (next, [feature, on]) => [...next.filter((key) => key !== feature), ...(on ? [feature] : [])],
+    list,
+  );
+
+async function writeDontAskAgain(): Promise<void> {
+  const writing = dontAskChanges;
+  const landed = await setItem(STORAGE_KEYS.feedbackDontAskAgain, JSON.stringify(useSettingsStore.getState().dontAskAgain));
+  if (landed && dontAskChanges === writing) dontAskChanges = {};
+}
+
+/** Reads the saved don't-ask list (the feature keys this build knows; anything unreadable is
+ *  none) under any change not saved yet, which it then saves. A failed read keeps the list on
+ *  screen and writes nothing. Overlapping calls share one read; a sign-out drops it. */
+function hydrateDontAskAgain(): Promise<void> {
+  if (dontAskReading) return dontAskReading;
+  const run: Promise<void> = readItem(STORAGE_KEYS.feedbackDontAskAgain)
+    .catch(() => undefined)
+    .then(async (raw) => {
+      if (dontAskReading !== run) return;
+      dontAskReading = null;
+      dontAskUnread = raw === undefined;
+      if (raw === undefined) return;
+      useSettingsStore.setState({ dontAskAgain: withDontAsk(savedFeatureKeys(raw), dontAskChanges) });
+      if (Object.keys(dontAskChanges).length > 0) await writeDontAskAgain();
+    });
+  dontAskReading = run;
+  return run;
 }
 
 function savedFeatureKeys(raw: string | null): FeatureKey[] {

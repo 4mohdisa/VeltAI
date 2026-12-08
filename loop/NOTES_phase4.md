@@ -3,15 +3,15 @@
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested. Branch loop/phase4 only. Never use action ask.
 
 ## Status
-BUILT: 11 (owner check pending), 14a, 36, 39 (data only, see Next 2), 40, 41 (owner check pending), 42.
+BUILT: 11 (owner check pending), 14a, 36, 39 (data only, see Next 3), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak).
 Moved to body3d: 37, 38. Never touch src/components/body.
-Row 31 soak: rounds 1 to 256 done. Exit counter: 0 of 10 clean rounds.
-Last full checkpoint (round 251): tsc 0; Jest 666 suites, 5,767 tests. Go race ok (50 packages). Lint 0.
+Row 31 soak: rounds 1 to 258 done. Exit counter: 0 of 10 clean rounds.
+Last full checkpoint (round 258): tsc 0; Jest 667 suites, 5,788 tests pass. Go race ok (50 packages) at 251. Lint 0 at 251.
 
 ## Next
-1. Round 258 (now): checkpoint only. Run tsc and full app Jest, change no files, report failures. Does not count as a clean soak round.
-2. Round 257: fix feedback don't-ask list overwritten after a failed launch read (settings store). Merge the saved list before writing, as the notification settings do with their unread flag. Then 259: property tests on foodStore patchItem, recompute and meal totals. Then a full checkpoint (Jest, Go race, lint). Reset the counter to 0 on any new bug.
+1. Round 257 (now): fix feedback don't-ask list overwritten after a failed launch read (settings store). Merge the saved list before writing, as the notification settings do with their unread flag. Tests: failed read then change keeps other features; change during in-flight read kept; sign-out still clears. Does not count as a clean soak round.
+2. Round 259: property tests on foodStore patchItem, recompute and meal totals. Then a full checkpoint (tsc, Jest, Go race, lint). Reset the counter to 0 on any new bug. Checkpoints do not count as clean rounds.
 3. Row 39 item 2 only after Isa picks a weigh-in source. Row 41: wire official Connect with Strava once Isa adds the file.
 4. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
@@ -45,7 +45,7 @@ Feedback: per feature don't-ask list in lume.feedbackDontAskAgain; Settings rati
 nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Feedback host test is src/__tests__/featureFeedbackHost.render.test.tsx. src/lib/data/index.ts lists hooks.ts exports: add new hooks there. Every prompt must say: work only on loop/phase4, never switch, commit, push or merge. Simulator server reads return 401 in local dev auth mode. In zsh, pass file lists to Jest through xargs. Never use pgrep -fl. No new dependencies for property tests (use pickFrom).
 
 ## Loop log
-166 to 184: Row 11 built, Row 41 Apple Health card. 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range. 205 to 251: checkpoints and 14a feedback work (14a BUILT at 251). 252: throttle property tests, clean. 253: read screen code, clean. 254: food data duplicates merged, no bug. 255: promptStore property tests found unknown entries written back on save; fixed; not clean. 256: settings store property tests found sign-out undone by the launch read; fixed; not clean. 257: rejected before it ran (prompt had 8 numbered steps; max is 5). 258 (now): checkpoint, tsc and full Jest, no file changes.
+166 to 184: Row 11 built, Row 41 Apple Health card. 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range. 205 to 251: checkpoints and 14a feedback work (14a BUILT at 251). 252: throttle property tests, clean. 253: read screen code, clean. 254: food data duplicates merged, no bug. 255: promptStore property tests found unknown entries written back on save; fixed; not clean. 256: settings store property tests found sign-out undone by the launch read; fixed; not clean. 257: rejected before it ran (prompt had 8 numbered steps; max is 5). 258: checkpoint passed, no file changes. 257 (retry, now): settings store don't-ask list fix with tests.
 
 ## Not fixed
 Carbs floored at 0, so with very high body weight macros can miss a raised target. Row 11 purpose strings English only. Strava and WHOOP imports do not count toward the streak. Day with only failed scans shows 0 kcal. Keyboard may cover either feedback step's note box (not seen on simulator). Database allows any feature name of 1 to 64 characters; only the server check enforces the list. feature_rated in PRIVACY_DATA.md does not list paywall and trial. Saved feature time 1e400 reads as Infinity (clamped on every current save path). Saved sessionCount negative or fractional is accepted (only delays the first prompt). Feedback don't-ask list overwritten after a failed launch read (round 257 fixes it).
