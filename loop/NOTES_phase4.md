@@ -4,21 +4,19 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 
 ## Status
 BUILT: 11 (owner check pending), 36, 39 (data only), 40, 41 (owner check pending), 42.
-PARTIAL: 14a (missing Settings switch 'Ask me for feedback' and per feature 'don't ask again').
+PARTIAL: 14a (Ask me for feedback switch built round 229; per feature 'don't ask again' still open).
 Moved to body3d (BODY3D_PLAN.md): 37, 38. Never touch src/components/body.
-Row 31 soak: rounds 1 to 228 done. Soak exit counter: 1 of 10 clean rounds. PARTIAL.
-Round 228: throttle boundary tests added (day 29 and 31, Adelaide 23:30 to 00:30). Green, no bug.
-Last full checkpoint: round 225 green (tsc 0; Jest 665 suites, 5,722 tests; Go race 50 packages ok).
+Row 31 soak: rounds 1 to 229 done. Exit counter: 1 of 10 clean rounds. PARTIAL.
+Last full checkpoint: round 230 green (tsc 0; Jest 665 suites, 5,728 tests; Go race uncached 50 packages ok, 10 no test files).
 
 ## Next
-1. Round 229: 14a Settings switch 'Ask me for feedback' only.
-2. Round 230: 14a per feature 'don't ask again' control only.
-3. Round 231: full checkpoint (tsc, Jest, Go race).
-4. Rounds 232 on: soak rounds on changed screens, one bug hunting method per round.
-5. Row 39 item 2 only after Isa picks a weigh-in source.
-6. Row 41: wire the official Connect with Strava button once Isa adds the file.
-7. Simulator soak only in a dedicated round, after npx expo prebuild --clean.
-8. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 230: full checkpoint (tsc, Jest, Go race) after round 229 touched launch, sign-out and throttle.
+2. Round 231: 14a per feature 'don't ask again' control only.
+3. Rounds 232 on: soak rounds on changed screens, one bug hunting method per round.
+4. Row 39 item 2 only after Isa picks a weigh-in source.
+5. Row 41: wire the official Connect with Strava button once Isa adds the file.
+6. Simulator soak only in a dedicated round, after npx expo prebuild --clean.
+7. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit on app ID, prebuild, new dev build, grant and deny). ios/ is stale: npx expo prebuild --clean.
@@ -31,22 +29,22 @@ Goals: confirm decisions below. Food: confirm 'Add custom food' logs to the chos
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 Streak for imports: should Strava or WHOOP imports count?
-Official Connect with Strava button file: Isa must add it.
-Feedback: confirm 'one prompt a day' is a rolling 24 hours, not a calendar day.
-Goals unconfirmed: kJ stored as fractional kcal; macros re-split on raise; raised notice wording; Set my own off until a recommendation; reset done toast with nothing to reset to (wording or disabled state).
+Feedback: confirm 'one prompt a day' is a rolling 24 hours. Confirm helper sentence, sign-out resetting the switch to on, and rating still working with the switch off.
+Goals unconfirmed: kJ stored as fractional kcal; macros re-split on raise; raised notice wording; Set my own off until a recommendation; reset done toast with nothing to reset to.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings are en only.
+Switch read at launch: a flip in the first moment before the saved value loads is overwritten by the saved value.
 Subscription reads server twice. Food pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Prettier not a gate. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Health provider does not persist requested status across relaunch. Profile edit while loading allows empty name. Release builds show No plan yet (owner decision). WHOOP sessions have no label. Gym history loads at most 200 sessions. Offline sessions sit above newer server sessions until synced. Goals: target under 1,500 for male; switch off while targets load or fail; blank protein floor can leave carbs at 0 for extreme weights. Food: calories card shows 0 kcal when a day has only failed scans. Test act() and API unreachable warnings are harmless. Oct DST: 30 day wait ends an hour later by clock (harmless).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; raised custom target re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band; stored as fractional kcal. resetGoalsToAi falls back to server row, then derived targets, then current custom targets; never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Set my own off while no recommendation (Isa to confirm). Same-day: latest entry is chart point. Manual entries win over Health samples. Health read off by default behind appleHealthEnabled. setAppleHealth(true) throws and leaves setting off on failure. iOS does not report read denials. Native bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (needs confirming). New strings en only, listed in ENGLISH_ONLY. Jev advisory only. Round 217: SegmentedField root-cause fix. Round 219: Goals guards removed, covered by SegmentedField re-tap test. Round 221: Food custom-food link passes the meal. Round 224: chosen meal cleared after custom food is logged. Round 225: full checkpoint green. Round 227: 14a controls requested; rejected as two components in one prompt. Round 228: throttle boundary tests chosen per Jev. Round 229: 14a switch chosen (candidate 1) over the per feature control, since it gates every feature prompt.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; raised custom target re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded in band; stored as fractional kcal. resetGoalsToAi falls back to server row, then derived targets, then current custom targets; never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Set my own off while no recommendation (Isa to confirm). Same-day: latest entry is chart point. Manual entries win over Health samples. Health read off by default behind appleHealthEnabled. setAppleHealth(true) throws and leaves setting off on failure. iOS does not report read denials. Native bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (needs confirming). New strings en only, listed in ENGLISH_ONLY. Jev advisory only. Round 217: SegmentedField root-cause fix. Round 219: Goals guards removed, covered by SegmentedField re-tap test. Round 221: Food custom-food link passes the meal. Round 224: chosen meal cleared after custom food is logged. Round 225: full checkpoint green. Round 227: 14a controls requested; rejected as two components in one prompt. Round 228: throttle boundary tests. Round 229: 14a 'Ask me for feedback' switch built (settings store is the only home; old enabled flag removed from prompt record). Round 230: checkpoint chosen first because round 229 touched launch, sign-out and throttle.
 
 ## Gotchas
 nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (SegmentedField test sits in src/components/forms/). src/lib/data/index.ts lists hooks.ts exports: add new hooks there. Prompts: one task, max 5 numbered steps, one component per prompt. Dev builds lack native HealthKit: prebuild and new build needed. Never use pgrep -fl. Every prompt must say: work only on loop/phase4, never switch, commit, push or merge. The app runs in local dev auth mode, so server reads return 401 in the simulator.
 
 ## Loop log
-Rounds 14 to 165: usage limits, over-sized prompts. Rounds 166 to 184: Row 11 built, Row 41 Apple Health card. Rounds 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range, sex-change raise. Rounds 205 to 218: checkpoints green. Round 224: Food chosen-meal fix. Round 225: full checkpoint green. Round 226: feedback throttle review, no bug. Round 227: prompt rejected (two controls). Round 228: throttle boundary tests.
+Rounds 14 to 165: usage limits, over-sized prompts. Rounds 166 to 184: Row 11 built, Row 41 Apple Health card. Rounds 187 to 201: Row 41 Strava, Row 11 permission fix, Goals kJ range, sex-change raise. Rounds 205 to 218: checkpoints green. Round 224: Food chosen-meal fix. Round 225: full checkpoint green. Round 226: feedback throttle review, no bug. Round 227: prompt rejected (two controls). Round 228: throttle boundary tests. Round 229: 'Ask me for feedback' switch built.
 
 ## Not fixed
 Carbs floored at 0, so with very high body weight the macros can miss a raised target. Row 11 says purpose strings are in all languages, but they are English only. Strava and WHOOP imports do not count toward the streak. Day with only failed scans shows 0 kcal on the calories card.

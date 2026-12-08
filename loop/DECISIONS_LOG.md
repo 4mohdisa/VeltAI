@@ -20048,3 +20048,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:23 Round 229 runs the 14a Settings switch (candidate 1): it is the next planned step on the only open PARTIAL feature row, and it gates every feature prompt, so it comes before the per feature control.
 - 2026-12-09 02:23 Jev ranked run and ask at 47% each. I chose run because the step is a planned, small, tested build with no owner input needed. Jev is advisory only.
 - 2026-12-09 02:23 Round 228 throttle boundary tests kept as done: no bug found, no production change.
+- 2026-12-09 02:27 Round 229 switch is built per the latest report; the checkpoint it asks for runs first because it touched launch, sign-out and the throttle.
+- 2026-12-09 02:27 The per feature 'don't ask again' control moves to round 231, one component per prompt.
+- 2026-12-09 02:27 Chosen over the per feature control because the report explicitly requests the checkpoint and it gates every later round.
