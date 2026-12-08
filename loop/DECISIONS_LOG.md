@@ -19974,3 +19974,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:05 Round 216 rerun as Goals only after the one hour timeout, with targeted Jest only and no prebuild or simulator (timeout risk; soak exit rule still needs green checkpoints later).
 - 2026-12-09 02:05 Jev advisory says ask 44%, run 42%. Chose run: Isa's rules say never ask, and the timeout is a runtime problem, not a reason to stop. Kept the work small.
 - 2026-12-09 02:05 No Isa question raised: the open items (Goals wording, weigh-in source, Strava button file) are already parked on OWNER_CHECKS_phase4.md.
+- 2026-12-09 02:07 Chose the SegmentedField root-cause fix over the planned Food tab soak: the last report found the same re-tap bug may affect 12 other screens, and a shared fix covers them all at once.
+- 2026-12-09 02:07 Limited the round to targeted Jest on SegmentedField and the screens that import it, per the rule that full suites run only at checkpoints; the shared change is covered by the screen render tests.
+- 2026-12-09 02:07 Kept the Goals guards in place unless the shared fix makes them redundant, so the Goals behaviour does not change silently.
+- 2026-12-09 02:07 Rewrote round 217 after the loop rejected the prompt for covering more than one screen: it now changes only SegmentedField and its test, and leaves goals.tsx alone.
+- 2026-12-09 02:07 Goals re-tap guards stay in place this round, because removing them is a second screen change; they may be removed later only if shown redundant.
+- 2026-12-09 02:07 Targeted Jest only this round (SegmentedField plus goalsPlan), because one component change in one round is small; the full suite runs at checkpoint round 219 since the change is shared.
+- 2026-12-09 02:07 Round 218 stays the Food tab soak and round 219 is the Settings feedback throttle plus a full checkpoint.
+- 2026-12-09 02:07 Rewrote the rejected round 217 prompt to 5 numbered steps, the maximum in the loop note, and kept it to one component (SegmentedField only).
+- 2026-12-09 02:07 Kept the Goals re-tap guards in place until a SegmentedField test shows they are redundant (reason: the shared fix is not yet proven).
+- 2026-12-09 02:07 Chose the SegmentedField root-cause fix first because it removes the re-tap bug on all 13 screens that use it, not only Goals.
+- 2026-12-09 02:07 Kept Jev's advisory run signal as a second opinion: the candidate is the smallest safe task, which matches its low-risk reading.

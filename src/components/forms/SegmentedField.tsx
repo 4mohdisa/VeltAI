@@ -74,7 +74,9 @@ export function SegmentedField<T extends string>({
               minTapTarget={false}
               haptic={false}
               onPress={() => {
-                if (!selected) haptics.selection(); // selection tick (HIG §9)
+                // A tap on the option already selected changes nothing, so callers never act on it.
+                if (selected) return;
+                haptics.selection(); // selection tick (HIG §9)
                 onChange(opt.value);
               }}
               accessibilityRole="button"
