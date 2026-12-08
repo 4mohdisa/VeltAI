@@ -34,7 +34,8 @@ export function WeekStrip({ selected, today, onSelect, loggedDays, onOpenCalenda
   const { t } = useTranslation();
   const letters = t('calendar.weekdayLetters').split('');
   const days = weekOf(selected);
-  const monthLabel = formatMonthYear(fromIso(selected));
+  // The month of the week shown, first day to last: both when it runs across two.
+  const monthLabel = [...new Set([days[0], days[6]].map((iso) => formatMonthYear(fromIso(iso))))].join(' – ');
 
   return (
     <View style={{ gap: space.sm }}>

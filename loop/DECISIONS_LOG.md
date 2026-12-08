@@ -20482,3 +20482,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:57 Round 321 privacy.tsx soak: whitespace only, no bug, counter continues (style fix does not reset it).
 - 2026-12-09 06:57 Chose history.tsx soak next, as the notes say. It is the next open soak item and a real flow bug candidate.
 - 2026-12-09 06:57 Kept Jev's 92 percent run signal, no reason to override.
+- 2026-12-09 06:58 Round 323 soaks WeekStrip.tsx, the bug the 322 report recommended. If confirmed it is a new app bug and resets the row 31 counter.
+- 2026-12-09 06:58 Row 31 exit counter is 0 after round 322 (history.tsx day labels fix). It needs 10 clean rounds, then a checkpoint.
+- 2026-12-09 06:58 Fix on the component only; shared helpers in src/lib stay unchanged, per the standing rule.
+- 2026-12-09 06:59 Rewrote the rejected round 323 prompt as 5 numbered steps (loop limit is 5; the brief's 8 is superseded by the loop rejection).
+- 2026-12-09 06:59 Week strip label: month names of the week's first and last day, joined with an en dash when they differ, reusing existing helpers and adding no strings (reason: fix the bug without a visual change).
+- 2026-12-09 06:59 Round 323 bug is a new app bug, so the row 31 exit counter stays at 0.
