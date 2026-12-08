@@ -267,6 +267,7 @@ export const sessionsFromApi = (rows: ApiGymSession[]): StoredGymSession[] =>
     // It used to read 0, which the history list rendered as "effort 0/10".
     effort: null,
     notes: r.notes ?? undefined,
+    strava: r.strava,
   }));
 
 /** A queued gym session create as the row it will become, so sessionsFromApi can

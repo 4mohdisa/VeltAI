@@ -228,6 +228,8 @@ export type GymSession = {
   /** Perceived effort 1–10, or null when the log never asked (a one-tap log). */
   effort: number | null;
   notes?: string;
+  /** Imported from Strava: the row shows Strava's attribution. */
+  strava?: boolean;
 };
 
 export const mockGymSessions: GymSession[] = [

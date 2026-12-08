@@ -1,5 +1,6 @@
 // D6 · Gym session history
-// Reverse-chronological list of past sessions: date, duration, effort, notes.
+// Reverse-chronological list of past sessions: date, duration, effort, notes, and
+// Strava's "Powered by Strava" attribution on a session imported from Strava.
 // No XP, no verification, no photo — gym logging is a single tap. Each day is named
 // against today as the screen draws, so a list left open past midnight stays right.
 import { View } from 'react-native';
@@ -65,6 +66,11 @@ export default function GymHistoryScreen() {
             {session.notes ? (
               <Text variant="footnote" color={color.label}>
                 {session.notes}
+              </Text>
+            ) : null}
+            {session.strava ? (
+              <Text variant="caption" color={color.gray500}>
+                {t('gymHistory.poweredByStrava')}
               </Text>
             ) : null}
           </View>

@@ -19841,3 +19841,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:24 Used a 5 step prompt to satisfy the loop's current limit, even though the brief allows 8.
 - 2026-12-09 00:24 Stop-and-report rule added for step 1: if the change spreads beyond the handler and pg.go, it goes to BLOCKED instead of being widened.
 - 2026-12-09 00:24 Jev advised ask at 41 percent; not used, since the loop never asks Isa. Jev's run choice (53 percent) agrees with the pick.
+- 2026-12-09 00:25 Chose round 189 label work because Row 41 item (c) is the only open item on the Strava card and the backend flag from round 188 is done.
+- 2026-12-09 00:25 Label kept English only (ENGLISH_ONLY), plain text, per the Strava rule that a substitute button is not drawn.
+- 2026-12-09 00:25 Kept Row 41 PARTIAL until the label and its render test pass; if flagged again for the same task, park the leftover and move on.
+- 2026-12-09 00:25 Usage limit reset is not a stop reason; loop continues on the next run.
+- 2026-12-09 00:26 Chose the Powered by Strava label because the backend strava flag from round 188 is done and it is the only open item of Row 41 item (c).
+- 2026-12-09 00:26 Rewrote the round 189 prompt to include the loop/phase4 branch rule, which the loop rejected for missing it, and kept it to five steps.
+- 2026-12-09 00:26 Row 41 stays PARTIAL this round; BUILT with owner check pending comes after the label test passes.
+- 2026-12-09 00:26 Label text is English only and listed in ENGLISH_ONLY; no Strava logo used, per the existing decision.

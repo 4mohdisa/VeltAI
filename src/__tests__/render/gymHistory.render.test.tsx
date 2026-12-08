@@ -82,6 +82,20 @@ test("renders each fixture session's date, duration and notes", async () => {
   expect(text).toContain('Felt strong');
 });
 
+test.each([
+  [true, 'shows'],
+  [false, 'leaves out'],
+])('row 41 (c): a session with strava %s %s Powered by Strava', async (strava) => {
+  mockListSessions.mockResolvedValue([
+    { id: 's1', user_id: 'u1', date: '2026-11-20', name: 'Run', notes: null, duration_minutes: 30, created_at: '2026-11-20T09:00:00Z', strava },
+  ]);
+
+  const tree = renderWithInsets();
+  await settle();
+
+  expect(allText(tree).includes('Powered by Strava')).toBe(strava);
+});
+
 test('renders the empty state when there are no sessions', async () => {
   mockListSessions.mockResolvedValue([]);
 

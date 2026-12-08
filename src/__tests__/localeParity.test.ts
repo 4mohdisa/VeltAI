@@ -50,6 +50,7 @@ const ENGLISH_ONLY = new Set([
   'profile.integrations.appleHealthBlurb',
   'profile.integrations.appleHealthUnavailable',
   'profile.integrations.connectWithStrava',
+  'gymHistory.poweredByStrava',
   'aiQuery.consentNeeded',
   'gymSession.removeSet',
   'gymSession.noSets',

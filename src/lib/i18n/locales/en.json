@@ -641,7 +641,8 @@
   "gymHistory": {
     "emptyMessage": "Log a gym session to start building your history and streak.",
     "durationNotRecorded": "Duration not recorded",
-    "effort": "effort {{value}}/10"
+    "effort": "effort {{value}}/10",
+    "poweredByStrava": "Powered by Strava"
   },
   "gymTemplates": {
     "newWorkoutLabel": "New workout",
