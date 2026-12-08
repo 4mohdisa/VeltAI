@@ -200,11 +200,15 @@ describe('gymStore', () => {
       return gym().sessions.map((x) => x.id);
     };
 
-    test("today's row is replaced by the new log", () => {
-      const ids = idsAfterLogging('mine', '2026-11-30');
-      expect(ids).toHaveLength(1);
-      expect(ids).not.toContain('mine');
-      expect(gym().sessions[0].day).toBe('2026-11-30');
+    // A Strava import does not count the day, so today can hold a server row before the first log.
+    test("today's row from the server is kept beside the new log", () => {
+      const imported = { ...row('strava-import', '2026-11-30'), strava: true };
+      useGymStore.setState({ sessions: [imported] });
+      gym().logGymSession({ durationMin: 45 });
+      const { sessions } = gym();
+      expect(sessions).toHaveLength(2);
+      expect(sessions[0]).toMatchObject({ day: '2026-11-30', durationMin: 45 });
+      expect(sessions[1]).toEqual(imported);
     });
 
     test("a row labelled 'Today' but dated yesterday is kept", () => {

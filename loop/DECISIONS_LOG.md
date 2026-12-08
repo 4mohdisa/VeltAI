@@ -19878,3 +19878,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:35 Chose gym history for the next soak round because the Strava label and backend strava field were the newest changes and have had no bug round yet.
 - 2026-12-09 00:35 Kept the Strava button wire-in as a next step, not a current task, because the official file has not arrived from Isa.
 - 2026-12-09 00:35 Health purpose text stays English only under Isa's 25 Nov override, so the Row 11 'purpose strings in all languages' wording is treated as superseded.
+- 2026-12-09 00:37 Chose the gymStore same-day removal because the last report flagged it as a concrete data bug with a clear file and test target, and fixing it is small.
+- 2026-12-09 00:37 Kept Row 31 PARTIAL; the exit rule (10 clean rounds in a row) is not met, so no stop.
+- 2026-12-09 00:37 Kept the Goals soak and the full checkpoint for later rounds, as the NEXT list says.
+- 2026-12-09 00:37 Did not touch owner checks; they are parked in OWNER_CHECKS_phase4.md and do not block the loop.

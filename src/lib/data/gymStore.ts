@@ -151,7 +151,7 @@ export const useGymStore = create<GymState>((set) => ({
       return {
         streak: countToday(s.streak),
         loggedDays: [...s.loggedDays.filter((d) => d.date !== today), { date: today, minutes: session?.durationMin ?? null }],
-        sessions: [newTodaySession(session), ...s.sessions.filter((x) => x.day !== today)],
+        sessions: [newTodaySession(session), ...s.sessions],
       };
     }),
 
