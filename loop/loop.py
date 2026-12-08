@@ -39,7 +39,7 @@ INIT_PROMPT = (
     "end every task with a report in the format DONE, CHECKED, BLOCKED, NEXT. "
     "Keep it under 150 lines. Do not change any other files."
 )
-LIMIT_PATTERN = re.compile(r"usage limit|limit reached|rate limit", re.I)
+LIMIT_PATTERN = re.compile(r"usage limit|limit reached|rate limit|hit your .{0,40}limit|5-hour limit|weekly limit", re.I)
 JEV_KEY = os.environ.get("TYPESAFE_API_KEY")  # optional: without it the Jev checks are skipped
 JEV_URL = "https://api.typesafe.ai/v1/systemone"
 JEV_MODEL = os.environ.get("JEV_MODEL", "jev-latest")
@@ -335,6 +335,16 @@ def limit_wait_seconds(text):
     m = re.search(r"\|(\d{10})", text)
     if m:
         return max(60, min(int(m.group(1)) - int(time.time()) + 60, 6 * 3600))
+    # Newer messages say "resets 4:40am (Australia/Adelaide)": wait until the next time the Mac's clock shows that time.
+    m = re.search(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)", text, re.I)
+    if m:
+        hour = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+        minute = int(m.group(2) or 0)
+        now = time.localtime()
+        target = time.mktime((now.tm_year, now.tm_mon, now.tm_mday, hour, minute, 0, 0, 0, -1))
+        if target <= time.time():
+            target += 24 * 3600
+        return max(60, min(int(target - time.time()) + 120, 8 * 3600))
     return 20 * 60
 
 # Claude Code must use your Claude subscription login. If ANTHROPIC_API_KEY is passed to it, it bills the API instead.
