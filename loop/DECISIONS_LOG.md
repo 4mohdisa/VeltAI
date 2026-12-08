@@ -20024,3 +20024,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:16 Food tab meal-clear fix moved to round 224, after the gate is proven fresh.
 - 2026-12-09 02:16 Soak exit counter stays at 1 clean round (round 222 full checkpoint green, Go gate pending -count=1 proof). Needs 10 in a row.
 - 2026-12-09 02:16 Jev advice (run, 94%) agrees with running the next gate round; the choice follows the open gate, not Jev.
+- 2026-12-09 02:17 Chose the Food tab chosen-meal fix as round 224, because the notes list it as the next step and it is a small, testable change.
+- 2026-12-09 02:17 Counted round 223 as a clean soak round (fresh Go race -count=1 passed, no new bug), so the soak counter is now 2 of 10.
+- 2026-12-09 02:17 Kept the prompt to 5 numbered steps, because the notes say the loop rejects 6 steps.
+- 2026-12-09 02:17 Kept the round 221 meal link behaviour, since Isa has not yet confirmed it and the fix must not change it silently.
+- 2026-12-09 02:17 Did not run a simulator flow, because the soak simulator round is a separate dedicated round after expo prebuild --clean.

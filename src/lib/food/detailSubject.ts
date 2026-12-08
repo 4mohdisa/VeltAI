@@ -90,7 +90,7 @@ export const presetsFor = (grams: number): number[] =>
 
 type DetailSubjectState = {
   subject: DetailSubject | null;
-  /** Meals logged from the sheet; the Food tab watches it to drop its `?slot`. */
+  /** Meals logged from the sheet or the custom food form; the Food tab watches it to drop its `?slot`. */
   logs: number;
   openDetail: (subject: DetailSubject) => void;
   clearDetail: () => void;

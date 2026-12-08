@@ -7,6 +7,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import FoodLogScreen from '@/app/(tabs)/food';
+import CustomFoodScreen from '@/app/food/custom-food';
 import FoodDetailScreen from '@/app/food/detail';
 import { logMeal } from '@/lib/data';
 import { useFoodStore } from '@/lib/data/foodStore';
@@ -16,7 +17,7 @@ import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import { mealSlotName } from '@/lib/mealSlotName';
 import type { MealSlot } from '@/lib/mock/data';
-import { act, allText, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), setParams: jest.fn(), canGoBack: () => true },
@@ -113,6 +114,32 @@ test('Add custom food below the results keeps the chosen meal', async () => {
   const addCustom = findAll(tree, (p) => p.accessibilityLabel === en.foodLog.addCustomFood && typeof p.onPress === 'function')[0];
   act(() => (addCustom.props.onPress as () => void)());
   expect(router.push).toHaveBeenCalledWith({ pathname: '/food/custom-food', params: { slot: 'Dinner' } });
+});
+
+test('a custom food logged to the chosen meal clears it, so the next add goes to the meal for now', async () => {
+  // Dropping the meal is the only setParams here; the params follow it, as expo-router's do.
+  jest.mocked(router.setParams).mockImplementationOnce(() => jest.mocked(useLocalSearchParams).mockReturnValue({}));
+  const { tree } = await search({ slot: 'Dinner' });
+
+  const form = renderScreen(<CustomFoodScreen />);
+  const field = (label: string) => findAll(form, (p) => p.label === label)[0];
+  act(() => {
+    (field(en.food.nameField).props.onChangeText as (v: string) => void)('Rice Bowl');
+    (field(en.customFood.caloriesLabel).props.onChangeText as (v: string) => void)('500');
+  });
+  act(() => (buttonWithTitle(form, en.customFood.saveButton)!.props.onPress as () => void)());
+  expect(loggedSlot()).toBe('Dinner');
+  expect(router.setParams).toHaveBeenCalledWith({ slot: undefined });
+
+  act(() =>
+    tree.update(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <FoodLogScreen />
+      </SafeAreaProvider>,
+    ),
+  );
+  act(() => (addTo(tree, 'Breakfast').props.onPress as () => void)());
+  expect(jest.mocked(logMeal).mock.calls[1][0]).toBe('Breakfast');
 });
 
 /** Press the result row: the outermost pressable holding the food's name. */

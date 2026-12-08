@@ -18,6 +18,7 @@ import { mealSlotName } from '@/lib/mealSlotName';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
+import { useDetailSubject } from '@/lib/food/detailSubject';
 import { customFoodValues, typedNumber, type CustomFoodFields } from '@/lib/food/customFoodValues';
 import { closeOrFallback } from '@/lib/nav';
 
@@ -56,6 +57,8 @@ export default function CustomFoodScreen() {
     if (slot) {
       const meal = slotFromParam(slot);
       logMeal(meal, { ...food, quantityG: 100 }, 'manual');
+      // Counted like a log from the detail sheet, so the Food tab drops the chosen meal.
+      useDetailSubject.getState().finishDetail();
       showToast({
         message: t('foodLog.addedToMeal', {
           energy: formatEnergy(food.calories, energyUnit),
