@@ -20488,3 +20488,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:59 Rewrote the rejected round 323 prompt as 5 numbered steps (loop limit is 5; the brief's 8 is superseded by the loop rejection).
 - 2026-12-09 06:59 Week strip label: month names of the week's first and last day, joined with an en dash when they differ, reusing existing helpers and adding no strings (reason: fix the bug without a visual change).
 - 2026-12-09 06:59 Round 323 bug is a new app bug, so the row 31 exit counter stays at 0.
+- 2026-12-09 07:00 Chose the full checkpoint (tsc and full Jest) because the last full run was before four rounds of changes and the latest report recommends it.
+- 2026-12-09 07:00 Folded in the WeekStrip render test clock pin from the report's spotted list; it is test-only and does not reset the exit counter.
+- 2026-12-09 07:00 Jev ranks run at 72 percent for the next action; agreed, no concrete reason to override.
+- 2026-12-09 07:00 Kept the 5 step limit from the notes instead of the brief's 8 steps, because round 314 and 323 prompts with 8 steps were rejected.

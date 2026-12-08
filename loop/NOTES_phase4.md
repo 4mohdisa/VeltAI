@@ -1,23 +1,23 @@
-# Lume Loop Notes: Phase 4 (round 324, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 325, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps (loop limit), no git commands, say built and tested (never verified).
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps, no git commands, say built and tested (never verified).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0. Round 322 fixed history.tsx day labels. Round 323 found the week strip bug; fix is in round 324. Needs 10 clean rounds in a row. Test-only fixes do not reset it; any new app bug does.
+Row 31 exit counter: 0. Round 324 fixed WeekStrip month label (week across two months). Round 325 is a full checkpoint. Needs 10 clean rounds in a row. Test-only fixes do not reset it; any new app bug does.
 
 ## Next
-1. Round 324: fix WeekStrip month label (week across two months).
+1. Round 325: full checkpoint (tsc and full Jest). Pin WeekStrip render test clock to 9 Dec 2026 (test only). If clean, counter goes to 1.
 2. Any new app bug resets the counter.
-3. Checkpoint (tsc and full Jest) after the soak set.
-4. Queue storage key export after the exit rule.
-5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-6. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+3. Queue storage key export after the exit rule.
+4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
 14a device: chip steps, including keyboard over the note box.
+WeekStrip: two-month label may wrap on a narrow phone.
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMAIL and dev Clerk key. Hosted migrations and web deploy to lume.fit.
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
 Row 39: Isa picks weigh-in source; confirm bodyProgressInputs mapping.
@@ -61,4 +61,5 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 
 ## Loop log
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
-310, 312, 316, 317, 320, 321: soak clean. 311, 313, 315: double push and save fixes. 314: prompt rejected for 8 steps. 318: stale phase14Regression test (no app bug). 319: test-only fix. 322: history.tsx day labels fixed (counter reset). 323: week strip bug found; prompt rejected for 8 steps, rewritten to 5 for round 324.
+310, 312, 316, 317, 320, 321: soak clean. 311, 313, 315: double push and save fixes. 314: prompt rejected for 8 steps. 318: stale phase14Regression test (no app bug). 319: test-only fix. 322: history.tsx day labels fixed (counter reset). 323: week strip bug found; prompt rejected for 8 steps. 324: WeekStrip two-month label fixed (counter reset to 0, new test added).
+325: full checkpoint plus WeekStrip test clock pin.
