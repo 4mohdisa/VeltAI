@@ -20539,3 +20539,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:17 Chose the Today gym card first: it is the smallest open gap in the screen already being fixed, and it reuses streakPending so no new flag is needed.
 - 2026-12-09 07:17 Kept the Row 31 exit counter at 0 of 10: the card fix is a new app bug fix in progress, so it resets the counter once it is built and tested.
 - 2026-12-09 07:17 Midnight re-read on the Today tab and the Gym tab dev seed streak stay parked (noted in Not fixed) because they need a wider change than one card.
+- 2026-12-09 07:18 Chose the profile gym skeleton (candidate 1) because it is the next item in the held-row sweep the notes already order, and it is a one-condition change with a clear old-code proof.
+- 2026-12-09 07:18 Told Claude Code to park, not build, any shared helper or hook change, because the notes say fixes stay on the screen and shared helpers stay unchanged.
+- 2026-12-09 07:18 Kept the Row 31 exit counter at 0 of 10. This round is an app change, so the counter resets only if it finds a new bug; the counter is already at 0.
+- 2026-12-09 07:18 Jev ranked the next action as run with 1.00 confidence and the risk score high. Kept the run choice: the sweep is small and screen scoped, so the risk stays low for this one step.

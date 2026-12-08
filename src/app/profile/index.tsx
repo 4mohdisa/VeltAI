@@ -11,6 +11,7 @@
 // it onto the root stack unchanged. Same three parts as the scaffold: grey page,
 // blurred header strip, floating glass back button. Streak-only (no XP, no
 // ranks, no points).
+import { useState } from 'react';
 import { Alert, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -84,6 +85,9 @@ export default function ProfileScreen() {
     error: gymError,
     refetch: refetchGym,
   } = useGym();
+  // A read again over stats a read already settled keeps them on screen.
+  const [gymSettled, setGymSettled] = useState(false);
+  if (!gymSettled && !gymLoading) setGymSettled(true);
   const { exporting, exportData } = useExportShare();
   const appleHealthEnabled = useSettingsStore((s) => s.appleHealthEnabled);
 
@@ -133,7 +137,7 @@ export default function ProfileScreen() {
 
         {/* Until the streak read settles the store holds zeros, not the user's
             numbers, so both streak cards wait behind skeletons. */}
-        {gymLoading ? (
+        {gymLoading && !gymSettled ? (
           <>
             <Skeleton height={140} rounded={radius.xl} />
             <Skeleton height={88} rounded={radius.xl} />
