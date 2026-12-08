@@ -14,7 +14,6 @@
 // with the other three detail routes: src/components/display/DetailChart.tsx.
 import { useEffect, useRef, type JSX } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -43,6 +42,7 @@ import { dayMonth, weekdayLetter } from '@/lib/data/energyRange';
 import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { useLocalDay } from '@/lib/data/useLocalDay';
+import { usePushOnce } from '@/lib/nav';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy, kcalToDisplay } from '@/lib/units';
 import { useDailyMacros, useFibreConsumed, useFoodLog, useWeeklyMacros } from '@/lib/data';
@@ -65,6 +65,7 @@ const MACRO_AXIS_LINE_HEIGHT = 15;
 
 export default function NutritionDetailScreen(): JSX.Element {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const energyUnit = useUnitPreferences().energy;
   const today = useLocalDay();
   const followToday = useFoodStore((s) => s.followToday);
@@ -245,7 +246,7 @@ export default function NutritionDetailScreen(): JSX.Element {
             accessibilityLabel={`${mealSlotName(t, meal.slot)}, ${formatEnergy(meal.calories, energyUnit)}`}
             // The per-meal detail route is gone (architecture item 4): a meal's
             // rows live on the food tab, and each one opens the shared detail sheet.
-            onPress={() => router.push('/(tabs)/food')}
+            onPress={() => pushOnce('/(tabs)/food')}
             style={{
               flexDirection: 'row',
               alignItems: 'center',

@@ -20333,3 +20333,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:23 Round 288 audits dashboard/training.tsx:87 next, as the latest report and notes direct, because it is the same empty-state push pattern as the energy fix.
 - 2026-12-09 04:23 Row 31 exit counter stays at 0 after the energy.tsx fix in round 287, per the rule that any new bug resets the counter.
 - 2026-12-09 04:23 Kept the one-screen-per-prompt rule and the existing gate scope (changed tests and tsc only); no full checkpoint this round because the counter is far from 9.
+- 2026-12-09 04:24 Round 288 training.tsx fix accepted and counter reset to 0 per the report (one bug, pushOnce, test added).
+- 2026-12-09 04:24 Next screen is nutrition.tsx:248 per the NEXT list; one screen per round kept.
+- 2026-12-09 04:24 Queue storage key export stays held back: src/lib is read only during the soak.
+- 2026-12-09 04:24 Jev risk 1.0 noted, but this is a one-screen test-only audit with a clear revert path, so proceeding.
