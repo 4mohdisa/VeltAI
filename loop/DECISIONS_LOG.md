@@ -20454,3 +20454,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:49 Kept the step count at 5 per the notes rule, one screen only.
 - 2026-12-09 06:49 Chose food/index.tsx as the next soak screen per the notes' Next step 1, since the rejected round 314 prompt was not run.
 - 2026-12-09 06:49 Kept Row 31 exit counter at 0 of 10; no new bug found yet.
+- 2026-12-09 06:51 Corrected the soak path: the Food screen is src/app/(tabs)/food.tsx, not src/app/food/index.tsx. The round 315 fix was made there and tested by Claude Code.
+- 2026-12-09 06:51 Row 31 exit counter reset to 0 of 10: the 315 double save fix on the Food tab is a new bug.
+- 2026-12-09 06:51 Kept the saveScannedItem double-confirm guard parked: it is a shared helper and Isa's rule keeps shared helpers unchanged in soak rounds.
+- 2026-12-09 06:51 Kept the prompt to 5 numbered steps, as the notes require, and named the loop/phase4-only and no-git rules.
+- 2026-12-09 06:51 Jev agrees (run 87%); no override.

@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 315, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 316, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: no git, max 5 numbered steps, say built and tested (never verified). Prompts must say work only on loop/phase4.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (313 privacy double consent push fixed, counter reset).
+Row 31 exit counter: 0 of 10 (315 Food tab Save all double save fixed, counter reset).
 
 ## Next
-1. Round 315: soak src/app/food/index.tsx. Fix only a shown bug, failing render test first.
-2. Then one soak screen per round: ai-consent.tsx, then ai-query.tsx. Any new bug resets the counter.
+1. Round 316: soak src/app/ai-consent.tsx. Fix only a shown bug, failing render test first.
+2. Then src/app/ai-query.tsx. Any new bug resets the counter.
 3. Queue storage key export after the exit rule.
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
 5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -33,6 +33,7 @@ feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 go back directly. Priva
 Label scan 402 path (label-scan.tsx:150): router.back runs with the paywall. Keep or close to Food tab?
 App-wide double back (ai-consent Q, 310): one guard in closeOrFallback? Isa decides.
 Shared aiBrain 403 path (aiBrain.ts:231) pushes AI consent with unguarded navigate. Parked for Isa.
+saveScannedItem (scan.ts:495) does not check a row is still ready; double confirm possible from any caller. Shared helper, Isa decides.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
@@ -55,14 +56,14 @@ Rounds 286 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy A
 Rounds 299 to 302: Calendar and Meal history full error only when no rows or dots held. useFoodSearch tracks an answered state. One-tap + logs 100 g per tap, by design.
 Rounds 305 to 313: pushOnce or ref guards on new-recipe, ai-query, privacy. 310 and 312 soak clean.
 Don't change the shared closeOrFallback for the app-wide double back: parked for Isa.
-Round 315: prompt rewritten after rejection; loop/phase4-only and no-git rules added.
+Round 315: Food tab (src/app/(tabs)/food.tsx) Save all double tap fixed; onSaveAll saves only rows still ready. Render test foodTabSaveAllDoubleTap added.
 
 ## Gotchas
-nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. Use pushOnce for router.push. Tests mocking expo-router need useFocusEffect. One screen per prompt. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth. Use closeOrFallback for Close and back on any screen that can open with nothing behind it. allText fails on history.tsx; use findAll. Network failures retried with real delays: use a 400 in tests. No git commands at all.
+nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. Use pushOnce for router.push. Tests mocking expo-router need useFocusEffect. One screen per prompt. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth. Use closeOrFallback for Close and back on any screen that can open with nothing behind it. allText fails on history.tsx; use findAll. Network failures retried with real delays: use a 400 in tests. No git commands at all. Food tab is src/app/(tabs)/food.tsx.
 
 ## Not fixed
 Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box. DB allows any feature name; only server checks the list. Saved sessionCount negative or fractional accepted. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining.
 
 ## Loop log
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
-310: ai-consent soak clean. 311: ai-query double consent push fixed. 312: insights.tsx soak clean. 313: privacy.tsx double consent push fixed; counter reset to 0 of 10. 314: prompt rejected for 8 steps. 315: rejected for missing loop/phase4 branch rule; reissued as food/index.tsx soak.
+310: ai-consent soak clean. 311: ai-query double consent push fixed. 312: insights.tsx soak clean. 313: privacy.tsx double consent push fixed. 314: prompt rejected for 8 steps. 315: Food tab Save all double save fixed (path corrected from food/index.tsx); counter reset to 0 of 10. 316: soak ai-consent.tsx.
