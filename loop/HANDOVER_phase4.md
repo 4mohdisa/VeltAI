@@ -1,55 +1,49 @@
-HANDOVER: loop/phase4, rounds 252 to 266 (Row 31 soak)
+HANDOVER: loop/phase4, Row 31 soak, rounds 267 to 281
 
 Rows
-- No status word changed this session. Row 14a stays BUILT. Rounds 252 to 266 were added to the Row 31 notes (row line 43 of PHASE4_ROWS.md).
-- Clean rounds: 252, 253, 260, 261 and 263. Bugs were fixed in 255, 256, 257, 264, 265 and 266, so the exit counter (10 clean rounds in a row) is at 0.
+No status word changed in PHASE4_ROWS.md. Row 31 stays in soak. The Row 31 log (line 43) has lines for rounds 267, 268, 270, 271, 273, 274, 275, 276, 277 and 278. There is no line for 272 or 281, and none for the checkpoints. Nothing is in progress.
 
-Fixed this session
-- promptStore.ts: unknown top-level keys are dropped on load.
-- settings/store.ts:
-  - Sign-out now cancels an in-flight feedback launch read.
-  - The don't-ask list merges with the saved list after a failed or in-flight read (unread flag, per-feature changes, one shared read).
-- hooks.ts: Summary loads today's food log, not the Food tab's chosen day (hydrateTodayFoodLog).
-- onboarding/paywall.tsx: Restore is disabled while submitting, completion runs once under oncePerCompletion, and Continue is disabled while restoring.
-- Added property tests: throttle.property.test.ts, feedbackPromptStore.test.ts, stores.test.ts, foodStore.property.test.ts and foodStore.moves.property.test.ts. The last two share src/__tests__/helpers/foodStoreGen.ts.
-- mutations.ts and foodStore.ts: duplicates merged (patchItem, recompute, formatTime).
+Built
+- Property tests on the offline queue (src/lib/offline/queue.ts) in src/__tests__:
+  - queueReplayDiscard.property.test.ts
+  - queueSequenceResume.property.test.ts
+  - queueAccountSwitch.property.test.ts
+  - addUnread.property.test.ts
+  - amendDiscardUnread.property.test.ts
+  - rebaseUnread.property.test.ts
+- Shared test helpers in src/__tests__/helpers:
+  - unreadQueue.ts (storeUnread, read control), used by the last three files above.
+  - faultyServer.ts now passes the request path to the fault picker.
+- Back fallback fixed with closeOrFallback('/(tabs)/food') from src/lib/nav.ts:
+  - src/app/food/history.tsx (day row), tested in render/foodHistoryBackFallback.
+  - src/app/food/calendar.tsx (day pick and 3 Close buttons), tested in render/foodCalendarBackFallback.
 
-Last full gate (checkpoint after round 261)
-- tsc 0 errors, Jest 669 suites and 5,803 tests passing, lint 0 findings, Go race 50 packages ok.
-- Rounds 263 to 266 ran only targeted tests.
+Last full gate (round 279)
+tsc 0, Jest 677 suites and 5,820 tests, lint 0, Go race 50 packages ok. Round 280 confirmed the same app numbers.
 
 Decisions
-- canRateFeature keeps both the 30-day and 24-hour limits. Whether Settings ratings share the chip's daily limit is Isa's call.
-- Nutrition's "Meals today" follows the Food tab's day; this is pinned as test.failing for Isa.
-- The don't-ask list lost its edit count, because the merge replaces it. The switch keeps its count.
-- Seeded tests use pickFrom from src/__tests__/helpers/seededPick.ts. fast-check is not used.
+- Queue bugs are pinned with test.failing for Isa, not fixed:
+  - amendQueued, discardQueued and rebaseQueued look up writes in memory only, so a change to an unread write is lost (rounds 272 and 273).
+  - addUnread drops the stored write's edits when it joins two writes under one key.
+- quick-add.tsx:123 and gym/session.tsx:472 keep their own canGoBack branches on purpose. With nothing behind, the screen stays open after a save. Tests pin this.
+- Kill-mid-send tests only cover replays. The first-try kill gap in runOrQueueSequence (queue.ts around lines 254 to 323) is parked.
 
 Waiting on Isa
-- Goals "Add measurements" opens onboarding Measurements. Its Back goes to onboarding Preview and its Continue runs the whole onboarding flow.
-- Analytics from users without a subscription get a 402, and the app deletes the batch. The funnel events are lost.
-- The four items from the earlier handover: round 245 test edits, reason wording, paywall and trial allowlist, feedback retention.
+- How to fix the unread amend, discard and rebase loss and the edits merge.
+- The first-try kill gap.
+- Confirm decision 9b (it isn't written down in the repo): a different account signing in drops the other account's queued writes.
+- After a save from a deep link, stay on the screen or go to the tab?
+- Earlier items: Goals "Add measurements" opens onboarding; analytics 402 loses funnel events.
 
 Gotchas
-- Use Node 22, TZ=Australia/Adelaide, xargs for Jest lists in zsh, and never pgrep -fl.
-- Never run Prettier on whole files; it rewrites files in a style the repo doesn't use.
-- Two tests regex-match the useDashboard source text (summaryNoFabrication, hydrationErrorScreens).
-- The loop script edits the loop/ files. The simulator can't sign in.
+- Use Node 22 (the shell defaults to 24) and TZ=Australia/Adelaide. Pass Jest file lists through xargs in zsh. Never use pgrep -fl. Never run Prettier on whole files.
+- The Pick type from seededPick shadows TypeScript's Pick.
+- The global expo-router mock is in render/setup.ts. Spy on router.canGoBack per test.
 
 Spotted, not fixed
-- Goals: switching back to Custom resets the custom targets (goals.tsx:450).
-- Launch: the launch screen waits on the network for users already onboarded.
-- History: history.tsx:100 uses back() with no fallback.
-- Saved dishes: an edit from a stale id is dropped (mutations.ts:897).
-- WeekEnergyCard ignores a language change.
-- Delete: a refused delete comes back with no message.
-- Settings: a failed don't-ask write has no retry.
-- Duplicates:
-  - wholeNumber in three files
-  - the new-day effect in five screens
-  - RecipesList and SavedMealsList
-  - Restore logic in three screens
-  - pound-to-kilogram factor (0.453592 vs 0.45359237)
-  - three Gemini clients
+- The storage key 'lume.offline.queue' is typed out in 8 test files; queue.ts keeps it private. Exporting it needs a round that allows src/lib changes.
+- When addUnread joins, it replaces the newer write's version with the older stored one.
+- Earlier list unchanged: duplicated helpers, WeekEnergyCard ignores a language change, a refused delete comes back with no message.
 
 Next
-- Round 267: property tests on the offline queue's replay and discard paths.
+Export the queue storage key, or add it to STORAGE_KEYS, and use it in place of the hand-typed copies.
