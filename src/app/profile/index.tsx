@@ -41,6 +41,8 @@ import { useOpenLegalPage } from '@/lib/legal';
 import { queueSession } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
+import { setAppleHealth } from '@/lib/health';
+import { useSettingsStore } from '@/lib/settings/store';
 
 // Restore Purchases (Apple requires this for any app with IAP). Result via toast. The row
 // has no busy state; oneRestoreAtATime refuses a second restore while one runs.
@@ -83,6 +85,7 @@ export default function ProfileScreen() {
     refetch: refetchGym,
   } = useGym();
   const { exporting, exportData } = useExportShare();
+  const appleHealthEnabled = useSettingsStore((s) => s.appleHealthEnabled);
 
   // SIGN_OUT → machine purges every store (unsent writes wait), ends the Clerk
   // session (signOutSeam), RevenueCat identity resets via the bridge.
@@ -176,6 +179,14 @@ export default function ProfileScreen() {
           rows={[
             { icon: 'options-outline', label: t('settings.preferences'), onPress: () => pushOnce('/profile/preferences') },
             { icon: 'link-outline', tint: accent.turquoise, label: t('profile.connectedApps'), onPress: () => pushOnce('/profile/integrations' as Href) },
+            {
+              icon: 'heart.text.square',
+              label: t('settings.appleHealth'),
+              accessibilityHint: t('settings.appleHealthHint'),
+              kind: 'toggle',
+              switchValue: appleHealthEnabled,
+              onToggle: (on) => void setAppleHealth(on),
+            },
           ]}
         />
         <NotificationSettingsList />

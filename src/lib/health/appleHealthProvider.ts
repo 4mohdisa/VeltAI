@@ -30,8 +30,12 @@ function localDay(day: Date): [Date, Date] {
   return [fromIso(iso), fromIso(addDays(iso, 1))];
 }
 
-export const appleHealthProvider: HealthProvider & { isAvailable(): boolean } = {
+export const appleHealthProvider: HealthProvider & { isAvailable(): boolean; resetRequested(): void } = {
   isAvailable: appleHealth.isAvailable,
+  /** Forgets which kinds were asked, so every kind reads not_determined again. */
+  resetRequested() {
+    asked.clear();
+  },
   async getAuthorization(kind) {
     return asked.has(kind) ? 'requested' : 'not_determined';
   },

@@ -47,6 +47,7 @@
     "preferences": "Preferences",
     "notifications": "Notifications",
     "appleHealth": "Apple Health",
+    "appleHealthHint": "Reads steps, active energy, weight and workouts. Never writes to Apple Health",
     "privacy": "Privacy",
     "privacyEyebrow": "Your data",
     "analyticsTitle": "Analytics",

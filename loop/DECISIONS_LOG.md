@@ -19789,3 +19789,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:04 Treated the automatic 'partly done' flag as the one allowed follow-up. The step 3a report lists no gaps in its own items, so this round moves on to 3b rather than repeating closing checks.
 - 2026-12-09 00:04 Kept to one component per prompt (getHealthProvider) because prompts with two or more components were rejected before (rounds 128, 132, 174).
 - 2026-12-09 00:04 Ignored the Jev stop-risk signal (risk 0.9, confidence 0.40) because the next action is run at 98% and the remaining work is small and fully specified, as in rounds 166 to 172.
+- 2026-12-09 00:05 Round 177: chose Row 11 step 4 (Settings switch) because step 3b is reported DONE and the switch is the next open step in Row 11; agrees with Jev's run signal.
+- 2026-12-09 00:05 Kept running despite Jev risk 0.9 (advisory), per the standing decision that runs are kept over Jev stop. No question to Isa.
+- 2026-12-09 00:05 Kept the step to one component (Settings switch) and 5 short steps, per the one component rule.
+- 2026-12-09 00:05 Row 11 device check, Info.plist cleanup and the NSHealthUpdateUsageDescription decision stay in OWNER_CHECKS_phase4.md; not blocking this step.
