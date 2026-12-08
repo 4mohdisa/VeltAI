@@ -127,3 +127,21 @@ test('text that is no whole number saves nothing and the box goes back to the st
   expect(useSettingsStore.getState().customGoals.calories).toBe(TARGETS.calories);
   expect(calories().value).toBe(String(TARGETS.calories));
 });
+
+// A custom target under the new floor after a change of sex is raised by the settings store;
+// the screen says so. A change that leaves the target above the floor says nothing.
+test.each([
+  ['raised to the new floor', 1300, 1500, true],
+  ['left alone above it', 2000, 2000, false],
+] as const)('a change of sex with a custom target that is %s', async (_, before, after, notice) => {
+  useUserStore.getState().setProfile({ sex: 'female' });
+  useSettingsStore.getState().setCustomGoals({ calories: before });
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <GoalsScreen />
+    </SafeAreaProvider>,
+  );
+  await settleAfter(() => useUserStore.getState().setProfile({ sex: 'male' }));
+  expect(useSettingsStore.getState().customGoals.calories).toBe(after);
+  expect(allText(tree).includes(en.goals.calorieRaised)).toBe(notice);
+});

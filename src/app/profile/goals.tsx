@@ -283,6 +283,7 @@ function Goals({ session }: { session: number }) {
   const goalMode = useSettingsStore((s) => s.goalMode);
   const setGoalMode = useSettingsStore((s) => s.setGoalMode);
   const customGoals = useSettingsStore((s) => s.customGoals);
+  const calorieRaised = useSettingsStore((s) => s.calorieRaised);
   const setCustomGoals = useSettingsStore((s) => s.setCustomGoals);
   const resetGoalsToAi = useSettingsStore((s) => s.resetGoalsToAi);
   const splitBy = useSettingsStore((s) => s.macroSplitBy);
@@ -457,6 +458,11 @@ function Goals({ session }: { session: number }) {
       <Text variant="footnote" color={color.secondaryLabel}>
         {t(isCustom ? 'goals.customHint' : 'goals.recommendedHint')}
       </Text>
+      {isCustom && calorieRaised ? (
+        <Text variant="footnote" color={color.secondaryLabel}>
+          {t('goals.calorieRaised')}
+        </Text>
+      ) : null}
 
       {!isCustom && !isLoading && error ? <LoadFailedNotice message={t('goals.loadFailed')} onRetry={refetch} /> : null}
 

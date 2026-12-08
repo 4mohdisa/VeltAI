@@ -73,6 +73,7 @@ const ENGLISH_ONLY = new Set([
   ...flatten(en.goals.progress, 'goals.progress').keys(),
   'onboarding.targets.caloriesRange',
   'goals.caloriesRange',
+  'goals.calorieRaised',
   'onboarding.measurements.heightRangeIn',
   'labelScan.amountTooLarge',
   'labelScan.amountNegative',

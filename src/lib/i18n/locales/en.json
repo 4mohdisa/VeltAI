@@ -326,6 +326,7 @@
     "dailyCalories": "Daily calorie target",
     "caloriesSpoken": "calories",
     "caloriesRange": "Enter a target between {{min}} and {{max}} {{unit}}",
+    "calorieRaised": "Your calorie target was raised to the minimum for your profile.",
     "macros": "Macro targets",
     "splitBy": "Set by",
     "grams": "Grams",

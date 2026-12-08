@@ -19916,3 +19916,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:48 Jev signals (run 93%, last task clean 89%) agree with the choice; no override.
 - 2026-12-09 00:48 Kept the 6,277 kJ display issue and the silent custom target raise in Parked and Next, because they are not fixed yet and the checkpoint does not change them.
 - 2026-12-09 00:48 Stop rule unchanged: no row is BUILT-to-stop until the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+- 2026-12-09 00:50 Round 205 checkpoint accepted as green from the report (tsc 0, 664 suites, 5,709 tests); no rerun needed before round 206.
+- 2026-12-09 00:50 Round 206 kept as the next task because it is the open item in Next and is a small en only change with a test.
+- 2026-12-09 00:50 Row 39 item 2 and Row 41 Strava button stay parked: both need Isa's input or file, per the notes.
+- 2026-12-09 00:50 Not asking Isa anything: the notice is a wording change within an existing decision (custom target raised only in custom mode).

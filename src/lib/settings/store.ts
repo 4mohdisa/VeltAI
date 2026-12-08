@@ -46,6 +46,9 @@ type SettingsState = {
   languageOverride: string | null;
   goalMode: GoalMode;
   customGoals: MacroGoals;
+  /** The custom calorie target was raised to the floor by a change of sex; cleared once
+   *  the user sets calories or goes back to the recommendation. */
+  calorieRaised: boolean;
   /** The signed-in user's goals row from GET /api/goals, mapped by
    *  goalsFromApi; null before hydration lands or when no row exists yet.
    *  Read by useEffectiveGoals() ahead of the local derivation. */
@@ -91,6 +94,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   languageOverride: null,
   goalMode: 'ai',
   customGoals: aiGoals(), // seeds custom fields with the derived recommendation
+  calorieRaised: false,
   serverGoals: null,
   serverEntitlement: null,
   macroSplitBy: 'grams',
@@ -115,6 +119,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         ...patch,
         ...(patch.calories != null ? { calories: clampCalories(patch.calories) } : {}),
       },
+      ...(patch.calories != null && { calorieRaised: false }),
     })),
   setServerGoals: (serverGoals) => set({ serverGoals }),
   setServerEntitlement: (serverEntitlement) => set({ serverEntitlement }),
@@ -125,7 +130,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     unsaved = withPatch(unsaved, patch, notifications);
     return saveNotificationSettings().then(() => Object.keys(unsaved).length === 0);
   },
-  resetGoalsToAi: () => set((s) => ({ customGoals: s.serverGoals ?? aiGoals() })),
+  resetGoalsToAi: () => set((s) => ({ customGoals: s.serverGoals ?? aiGoals(), calorieRaised: false })),
   setAnalyticsEnabled: (analyticsEnabled) => {
     set({ analyticsEnabled });
     // The privacy choice must survive restarts — persisted immediately,
@@ -149,6 +154,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       languageOverride: null,
       goalMode: 'ai',
       customGoals: aiGoals(),
+      calorieRaised: false,
       serverGoals: null,
       serverEntitlement: null,
       macroSplitBy: 'grams',
@@ -167,7 +173,7 @@ useUserStore.subscribe((user, was) => {
   const { goalMode, customGoals } = useSettingsStore.getState();
   const calories = withCalorieFloor(user.profile.sex, customGoals.calories);
   if (goalMode === 'custom' && calories !== customGoals.calories) {
-    useSettingsStore.setState({ customGoals: { ...customGoals, calories } });
+    useSettingsStore.setState({ customGoals: { ...customGoals, calories }, calorieRaised: true });
   }
 });
 
