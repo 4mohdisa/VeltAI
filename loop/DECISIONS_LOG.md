@@ -20397,3 +20397,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:51 Round 302 follows the notes order: Food search results next, read only first.
 - 2026-12-09 04:51 Week strip month label from the selected day is a design question, not a bug; parked.
 - 2026-12-09 04:51 Add custom food logs to the chosen meal and clears it: kept as an owner confirm item.
+- 2026-12-09 04:53 Round 302 bug (search flashed No matches during debounce) fixed by Claude Code; Row 31 counter reset to 0.
+- 2026-12-09 04:53 Soak order continues with New recipe because it shares the changed useFoodSearch hook.
+- 2026-12-09 04:53 One-tap + logging 100 g per tap is treated as by design, matching My dishes. Isa to confirm.
+- 2026-12-09 04:53 Trimmed the notes to keep them under 600 words. No open item was removed.
+- 2026-12-09 04:53 Reissued round 303 because the previous prompt was rejected for not saying to work only on loop/phase4. The new prompt states the branch rule and bans every git command.
+- 2026-12-09 04:53 Round 303 is read only with no file edits, so a bug can be reported without a risky change in the same round.
+- 2026-12-09 04:53 Kept the soak order from NOTES: New recipe first because it shares useFoodSearch with the Food tab fix from round 302.
+- 2026-12-09 04:53 Chose the checkpoint because the search hook changed in round 302 and the last full run was round 296; the loop note asks for a checkpoint this round.
+- 2026-12-09 04:53 Kept the Row 31 exit counter at 0 of 10 until this checkpoint reports; a green checkpoint with no new bug counts as the first clean round after it.
+- 2026-12-09 04:53 Kept the brief's action rule: no ask, Row 31 stays PARTIAL, so the loop continues.
+- 2026-12-09 04:53 Trimmed the notes to fit the 600 word limit; all open owner checks and Isa questions are kept.
