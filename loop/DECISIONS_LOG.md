@@ -20106,3 +20106,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:47 Kept the chip steps as build work, not Isa decisions: the 8 Dec brief requires them, so they are built, not parked.
 - 2026-12-09 02:47 Kept the next step on Row 14a because it stays PARTIAL until both chip steps pass.
 - 2026-12-09 02:47 Ignored the Jev 'ask' signal: action ask is never used.
+- 2026-12-09 02:50 Chose the thumbs up step next because Row 14a is PARTIAL and the brief requires the 'What do you like?' step; it is a single component, so it fits one prompt.
+- 2026-12-09 02:50 Thumbs up Send needs non-blank text and Skip sends with no note, mirroring thumbs down so both steps behave the same.
+- 2026-12-09 02:50 No like reason chips: the brief asks for free text only for thumbs up, so chips are not added.
+- 2026-12-09 02:50 The keyboard overlap check is a simulator check, so it waits for a soak round (row 31) rather than a separate step now.
+- 2026-12-09 02:50 Round 244 prompt rewritten to cover one component only (FeatureFeedbackChip.tsx), because the loop rejected the previous multi-component prompt.
+- 2026-12-09 02:50 Host file FeatureFeedbackHost.tsx is left alone; the chip relies on its existing optional note support, and a BLOCKED report is requested if that is not enough.
+- 2026-12-09 02:50 Thumbs up step follows the 8 Dec brief and the existing decision: Send needs text, Skip sends no note, no like reason chips.
+- 2026-12-09 02:50 Jev 'ask' signal not used; Jev advisory only. Run chosen because the next task is small and clear.
