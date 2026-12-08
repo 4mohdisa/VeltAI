@@ -1,11 +1,12 @@
 // PHASE4_ROWS.md row 11 step 4: the Apple Health switch on the main Settings list
 // (src/app/profile/index.tsx). It is there only when the native HealthKit module is,
 // it shows the stored setting, turning it on asks to
-// read once before the setting turns on, and turning it off asks nothing and
-// forgets what was asked. Runs against a fake native module, no network.
+// read once before the setting turns on (a failed or denied request leaves it off
+// with the connect error), and turning it off asks nothing and forgets what was asked. Runs against a fake native module, no network.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import ProfileScreen from '@/app/profile/index';
+import { useToastStore } from '@/components/display/toastStore';
 import { __setNativeModule, type NativeHealthModule } from '@/lib/health/appleHealth';
 import { appleHealthProvider } from '@/lib/health/appleHealthProvider';
 import en from '@/lib/i18n/locales/en.json';
@@ -42,7 +43,7 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 
-const requestPermissions = jest.fn(async () => true);
+const requestPermissions = jest.fn(async (): Promise<boolean> => true);
 const fakeNative: NativeHealthModule = {
   isAvailable: () => true,
   requestPermissions,
@@ -53,7 +54,8 @@ const fakeNative: NativeHealthModule = {
 };
 
 beforeEach(() => {
-  requestPermissions.mockClear();
+  requestPermissions.mockReset().mockImplementation(async () => true);
+  useToastStore.getState().dismiss();
   __setNativeModule(fakeNative);
   appleHealthProvider.resetRequested();
   useSettingsStore.getState().reset();
@@ -102,6 +104,26 @@ test('turning the switch on asks to read once, then turns the setting on', async
   expect(useSettingsStore.getState().appleHealthEnabled).toBe(true);
   expect(await appleHealthProvider.getAuthorization('bodyMass')).toBe('requested');
   expect(healthSwitch(tree).props.value).toBe(true);
+});
+
+test.each([
+  ['fails', () => requestPermissions.mockImplementation(async () => {
+    throw new Error('HealthKit');
+  })],
+  ['is denied', () => requestPermissions.mockImplementation(async () => false)],
+])('when the permission request %s, the switch stays off and the connect error shows', async (_case, arrange) => {
+  arrange();
+  const tree = await render();
+  await act(async () => {
+    healthSwitch(tree).props.onValueChange(true);
+  });
+  expect(requestPermissions).toHaveBeenCalledTimes(1);
+  expect(useSettingsStore.getState().appleHealthEnabled).toBe(false);
+  expect(healthSwitch(tree).props.value).toBe(false);
+  expect(useToastStore.getState().current).toMatchObject({
+    message: en.profile.integrations.connectFailed.replace('{{name}}', en.settings.appleHealth),
+    tone: 'error',
+  });
 });
 
 test('turning the switch off asks nothing and clears the requested status', async () => {

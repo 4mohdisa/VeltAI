@@ -19853,3 +19853,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:28 This is the one allowed follow-up for the flagged task (round 189), so it is not a second closing round on the same task; the prompt is capped at five steps and names every file.
 - 2026-12-09 00:28 WHOOP Strava style label parked as post launch: it needs WHOOP terms and logo files first, which are owner checks.
 - 2026-12-09 00:28 Jev's advice was ask 77%. Not followed: the owner check goes to OWNER_CHECKS_phase4.md, and Isa said never to ask questions. Jev's risk score of 1.1 was noted; the change is small and reversible.
+- 2026-12-09 00:29 Chose the Health permission fix because Row 11 requires nothing marked as read when it was not, and the latest report lists it as the recommended next task.
+- 2026-12-09 00:29 Row 31 soak is still open (14 rounds, exit rule needs 10 clean rounds in a row after the last bug); soak rounds resume after this fix.
+- 2026-12-09 00:29 No Isa questions: the Apple Health owner check stays in OWNER_CHECKS_phase4.md and does not block the loop.

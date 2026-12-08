@@ -1,11 +1,13 @@
 // PHASE4_ROWS.md row 41, Apple Health part: the Apple Health card on Connected apps
 // (src/app/profile/integrations.tsx). Unavailable without HealthKit, Not connected
 // with a Connect button that asks to read before the setting turns on, Connected
-// with a Disconnect button that turns it off and forgets what was asked. A denied
-// read and a failed read both show no data. A fake native module, no network.
+// with a Disconnect button that turns it off and forgets what was asked. A failed or
+// denied permission request leaves it off with the connect error; a failed read shows
+// no data. A fake native module, no network.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import IntegrationsScreen from '@/app/profile/integrations';
+import { useToastStore } from '@/components/display/toastStore';
 import { getHealthProvider } from '@/lib/health';
 import { __setNativeModule, type NativeHealthModule } from '@/lib/health/appleHealth';
 import { appleHealthProvider } from '@/lib/health/appleHealthProvider';
@@ -40,7 +42,7 @@ const RANGE = { start: new Date('2026-11-20T00:00:00Z'), end: new Date('2026-11-
 const WEIGHT = { at: '2026-11-25T07:00:00Z', kg: 72.4 };
 const STRINGS = en.profile.integrations;
 
-const requestPermissions = jest.fn(async () => true);
+const requestPermissions = jest.fn(async (): Promise<boolean> => true);
 const getBodyMass = jest.fn(async (): Promise<(typeof WEIGHT)[]> => [WEIGHT]);
 const fakeNative: NativeHealthModule = {
   isAvailable: () => true,
@@ -52,7 +54,8 @@ const fakeNative: NativeHealthModule = {
 };
 
 beforeEach(() => {
-  requestPermissions.mockClear();
+  requestPermissions.mockReset().mockImplementation(async () => true);
+  useToastStore.getState().dismiss();
   getBodyMass.mockReset().mockImplementation(async () => [WEIGHT]);
   appleHealthProvider.resetRequested();
   useSettingsStore.getState().reset();
@@ -119,12 +122,24 @@ test('connected: Disconnect asks nothing, turns the setting off and forgets what
   expect(buttonWithTitle(tree, 'Connect Apple Health')).toBeDefined();
 });
 
-test('permission denied: iOS hides the answer, so the card reads Connected and no weight is shown', async () => {
-  getBodyMass.mockImplementation(async () => []);
+test.each([
+  ['fails', () => requestPermissions.mockImplementation(async () => {
+    throw new Error('HealthKit');
+  })],
+  ['is denied', () => requestPermissions.mockImplementation(async () => false)],
+])('when the permission request %s, the setting stays off and the connect error shows', async (_case, arrange) => {
+  arrange();
   const tree = await render();
   await press(buttonWithTitle(tree, 'Connect Apple Health'));
-  expect(allText(tree)).toContain('1 of 3 connected');
-  expect(await getHealthProvider().readBodyMass(RANGE)).toBeNull();
+
+  expect(requestPermissions).toHaveBeenCalledTimes(1);
+  expect(useSettingsStore.getState().appleHealthEnabled).toBe(false);
+  expect(useToastStore.getState().current).toMatchObject({
+    message: STRINGS.connectFailed.replace('{{name}}', en.settings.appleHealth),
+    tone: 'error',
+  });
+  expect(allText(tree)).not.toContain('1 of 3 connected');
+  expect(buttonWithTitle(tree, 'Connect Apple Health')).toBeDefined();
 });
 
 test('a read error gives no data instead of an error', async () => {

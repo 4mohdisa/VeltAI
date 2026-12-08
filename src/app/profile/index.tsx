@@ -188,7 +188,10 @@ export default function ProfileScreen() {
                     accessibilityHint: t('settings.appleHealthHint'),
                     kind: 'toggle' as const,
                     switchValue: appleHealthEnabled,
-                    onToggle: (on: boolean) => void setAppleHealth(on),
+                    onToggle: (on: boolean) =>
+                      void setAppleHealth(on).catch(() =>
+                        showToast({ message: t('profile.integrations.connectFailed', { name: t('settings.appleHealth') }), tone: 'error' }),
+                      ),
                   },
                 ]
               : []),
