@@ -20000,3 +20000,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:11 The prompt has 5 numbered steps because the loop rejected the last prompt for having 6.
 - 2026-12-09 02:11 The Food tab soak moves to round 221 and the Settings feedback throttle to round 222.
 - 2026-12-09 02:11 Simulator and Maestro are not run this round: the Goals checks need a dev Clerk key and Maestro, which are owner steps.
+- 2026-12-09 02:12 Round 220 is the full type check and full Jest run only, as the loop note asks, because the Goals guard removal has only had targeted tests.
+- 2026-12-09 02:12 No file changes this round, so the checkpoint cannot introduce new regressions.
+- 2026-12-09 02:12 Go race gate is deferred to a later checkpoint to keep this round to one task.
+- 2026-12-09 02:12 Jev suggested asking Isa; advisory only, and Row 31 has no question that needs Isa, so the loop keeps running.
