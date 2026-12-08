@@ -20431,3 +20431,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:44 Label scan 402 path (label-scan.tsx:150) keeps router.back alongside the paywall: changing it alters paywall navigation, so it is parked under Blocked on Isa as a product question rather than asked.
 - 2026-12-09 06:44 Next soak target is ai-consent.tsx, as the last handover asked, before the Food tab day list.
 - 2026-12-09 06:44 No Jev advice taken against the next-screen plan: Jev ranked ask and run; ask is never used, so run stays.
+- 2026-12-09 06:45 Chose the Ask Lume soak: the last report named it as the next soak screen and it is the other AI consent entry point.
+- 2026-12-09 06:45 Did not change the shared closeOrFallback, Button or Pressable for the app-wide double back: it is a cross app change, so it stays parked for Isa.
+- 2026-12-09 06:45 Counted round 310 (ai-consent.tsx, clean, no code changed) as the first clean round: counter 1 of 10.
+- 2026-12-09 06:45 Treated the flagged report wording as fine: the report says built and tested, Isa verifies. The prompt repeats this rule so no report says verified.
+- 2026-12-09 06:45 Jev signal (run 82%) agrees with the choice; no reason to override.

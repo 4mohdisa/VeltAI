@@ -15,7 +15,7 @@ import { Text } from '@/components/primitives/Text';
 import { TypingIndicator } from '@/components/ai';
 import { useAIQuery } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
-import { closeOrFallback, navigate } from '@/lib/nav';
+import { closeOrFallback, usePushOnce } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useMounted } from '@/lib/useMounted';
 import { color, space, radius, layout, surface, categoryAccent } from '@/lib/design/tokens';
@@ -50,6 +50,8 @@ function AskLume({ session }: { session: number }) {
   // not send the question again.
   const sending = useRef(false);
   const mounted = useMounted();
+  // Once per visit: a second tap before the consent screen covers this one would open it again.
+  const { pushOnce } = usePushOnce();
   // A reply for a screen that has closed, or for an earlier session, counts for nothing.
   const isCurrent = () => mounted.current && queueSession() === session;
 
@@ -64,7 +66,7 @@ function AskLume({ session }: { session: number }) {
       // the consent screen comes before the first send. The typed question stays
       // in the field, so after accepting the user sends it again.
       if (!(await hasAiConsent())) {
-        if (isCurrent()) navigate('/ai-consent');
+        if (isCurrent()) pushOnce('/ai-consent');
         return;
       }
       if (!isCurrent()) return;
