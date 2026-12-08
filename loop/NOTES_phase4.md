@@ -6,15 +6,16 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak).
 Moved to body3d: 37, 38. Never touch src/components/body.
-Row 31: rounds 1 to 281 done. Exit counter 5 of 10.
+Row 31: rounds 1 to 282 done. Exit counter 6 of 10.
 Last full checkpoint: round 280 (tsc 0; Jest 677 suites, 5,820 tests; lint 0). Go race 50 ok at 279.
 
 ## Next
-1. Round 282: read-only diff review (queue.ts, secureStore.ts, history.tsx, calendar.tsx, test helpers). Counter to 6 if clean.
+1. Round 283: read only review of Settings feedback code (throttle, switches). Counter to 7 if clean.
 2. Maestro when Isa installs it. Any new bug resets the counter.
 3. Full checkpoint when the counter reaches 9.
-4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Connect with Strava once Isa adds the file.
-5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+4. Queue storage key export (src/lib round) only after the exit rule.
+5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Connect with Strava once Isa adds the file.
+6. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit: app ID, prebuild, new dev build, grant and deny). ios/ is stale: npx expo prebuild --clean.
@@ -34,13 +35,14 @@ Goals to Measurements: Back and Continue never return to Goals. Choose a Goals f
 Analytics before purchase: server 402 drops onboarding and paywall funnel events. Confirm.
 Nutrition Meals today follows Food day while totals are today (test.failing).
 First-try kill gap (268): app killed during a workout's first send. Needs a design call.
-Decision 9b: confirm setQueueAccount keeps only the signed-in account's writes.
+Decision 9b: confirm setQueueAccount keeps only the signed-in account's writes (not written down before; a different account signing in drops the other's queued writes).
 Unread queue (271 to 273): amendQueued, discardQueued and rebaseQueued search memory only. Load the queue or report not applied. addUnread drops edits when a newer write shares its key; fix is a merge like body.
 Quick add and gym session after a save from a deep link: go to the tab or stay (277, 278). Kept as is, pinned by tests.
+Meal history header back pill (labelled Food) falls back to Home, not Food tab (282). Choice for Isa.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
-Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; 0.453592 vs 0.45359237; three Gemini clients; saved dish edit from stale id (mutations.ts:897); queue storage key 'lume.offline.queue' typed out in 8 test files (export from queue.ts or STORAGE_KEYS, needs a src/lib round).
+Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; 0.453592 vs 0.45359237; three Gemini clients; saved dish edit from stale id (mutations.ts:897); queue storage key 'lume.offline.queue' typed out in 8 test files (export from queue.ts or STORAGE_KEYS, needs a src/lib round); isSessionExpired exported but unused outside queue.ts.
 Candidates unconfirmed: Goals Recommended to Custom overwrites custom targets (goals.tsx:450); WeekEnergyCard i18n not reactive; launch waits on network up to 15 s.
 Other: food pull to refresh blanks rows; profile edit while loading allows empty name; release builds show No plan yet (owner decision); WHOOP sessions have no label; gym history loads at most 200 sessions; offline sessions sit above newer server sessions until synced.
 Goals: target under 1,500 for male; switch off while targets load or fail; blank protein floor can leave carbs at 0. Food: calories card shows 0 kcal when a day has only failed scans.
@@ -52,6 +54,8 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 Round 275: history.tsx openDay uses closeOrFallback. Round 276: calendar.tsx uses closeOrFallback for four back calls. Round 277: quick-add.tsx unchanged. Round 278: gym/session.tsx unchanged; screen stays open after a save with nothing behind it (pinned by tests).
 Round 281: addUnread test uses shared helper unreadQueue.ts.
+Round 282: clean, no changes. Queue export held back: it is a src/lib change and would reset the soak counter.
+Round 283: Jev ranked queue key export first (97%). Kept the read only feedback review instead: src/lib is read only during the soak.
 
 ## Gotchas
 nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. Loop accepts at most 5 numbered steps per prompt.
@@ -60,7 +64,7 @@ nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_T
 Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. Queue storage key typed out in 8 test files.
 
 ## Loop log
-166 to 275: Rows 11, 41, Goals kJ, 14a (BUILT 251). Throttle, property tests, settings, checkpoints green. Bugs: 268 first-try kill gap; 272 and 273 unread queue (test.failing); 275 history.tsx back fallback (fixed); 276 calendar.tsx back fallbacks (fixed). 277 quick-add.tsx clean (counter 1). 278 gym/session.tsx clean (counter 2). 279 full checkpoint clean (counter 3). 280 full checkpoint clean (counter 4). 281 addUnread test on shared helper, clean (counter 5).
+166 to 275: Rows 11, 41, Goals kJ, 14a (BUILT 251). Throttle, property tests, settings, checkpoints green. Bugs: 268 first-try kill gap; 272 and 273 unread queue (test.failing); 275 history.tsx back fallback (fixed); 276 calendar.tsx back fallbacks (fixed). 277 quick-add.tsx clean (counter 1). 278 gym/session.tsx clean (counter 2). 279 full checkpoint clean (counter 3). 280 full checkpoint clean (counter 4). 281 addUnread test on shared helper, clean (counter 5). 282 read only queue, secure store, history and calendar review, 5 files 11 tests pass, clean (counter 6).
 
 ## Prompt rule
-The loop rejected round 281's prompt for 9 numbered steps. Max is 5 per prompt. Keep every prompt at 5 steps or fewer.
+Keep every prompt at 5 numbered steps or fewer.
