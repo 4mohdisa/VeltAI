@@ -19971,3 +19971,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 01:04 Moved Food tab and Settings feedback to rounds 217 and 218 so each round covers one screen.
 - 2026-12-09 01:04 Did not touch the reset toast wording or the four unconfirmed Goals decisions: they need Isa's answer, so they stay parked.
 - 2026-12-09 01:04 Simulator check kept inside this round because soak rounds may run simulator flows (Isa's override 7).
+- 2026-12-09 02:05 Round 216 rerun as Goals only after the one hour timeout, with targeted Jest only and no prebuild or simulator (timeout risk; soak exit rule still needs green checkpoints later).
+- 2026-12-09 02:05 Jev advisory says ask 44%, run 42%. Chose run: Isa's rules say never ask, and the timeout is a runtime problem, not a reason to stop. Kept the work small.
+- 2026-12-09 02:05 No Isa question raised: the open items (Goals wording, weigh-in source, Strava button file) are already parked on OWNER_CHECKS_phase4.md.

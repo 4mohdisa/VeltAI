@@ -144,6 +144,21 @@ test('saved: choosing an activity level saves it with the current goal', async (
   expect(useUserStore.getState().profile.activityLevel).toBe('very_active');
 });
 
+// SegmentedField reports a tap on the option already selected; on Goals it must not save or confirm a change.
+test('a tap on the selected goal, activity level or training days saves nothing and shows no toast', async () => {
+  (globalThis as unknown as { fetch: unknown }).fetch = mockFetch(200);
+  const tree = render();
+  await settle();
+  await settle();
+
+  await press(tree, en.goals.plan.goalOptions.lose);
+  await press(tree, en.goals.plan.activityOptions.moderate);
+  await press(tree, en.goals.plan.trainingDaysOptions[useOnboardingStore.getState().training_days]);
+
+  expect(putBodies).toHaveLength(0);
+  expect(useToastStore.getState().current).toBeNull();
+});
+
 test('no measurements: a plan change saves nothing and shows the error toast (row 42)', async () => {
   // The release-build profile: no body measurements anywhere.
   useUserStore.getState().setProfile({ age: 0, heightCm: 0, weightKg: 0 });
