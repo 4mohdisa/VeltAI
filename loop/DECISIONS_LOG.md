@@ -20164,3 +20164,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:09 Parked the repeated ApiError 404 check and the repeated ai_daily_limit_reached check for a later round. Reason: a shared helper needs a decision on where it lives, and micro refactors are parked by the brief.
 - 2026-12-09 03:09 Parked saveFoodPreferences vs storeInSession merge and the hhmm vs formatTime duplicate. Reason: the first changes a rare error case, the second is outside the changed files.
 - 2026-12-09 03:09 Row 39 and Row 41 stay PARTIAL in the notes until Isa's inputs arrive. Reason: the brief allows BUILT only when every item is done; owner inputs are parked on OWNER_CHECKS_phase4.md.
+- 2026-12-09 03:11 Chose the feedback settings store (candidate 1) over the planned foodStore round, because the latest report recommends it and it has the same read and write-back path where round 255 found a bug. Reason: concrete bug pattern, same code path.
+- 2026-12-09 03:11 Round 255 bug (unknown top-level keys written back) is fixed and recorded. The round does not count as clean, so the exit counter stays at 0.
+- 2026-12-09 03:11 Round 256 includes checking the two spotted-not-fixed items (1e400 time, negative sessionCount) inside the property tests, not as separate work.
+- 2026-12-09 03:11 No fast-check dependency added; reuse the existing seeded pickFrom helper.
+- 2026-12-09 03:11 Jev advisory only, not mentioned in the prompt.
+- 2026-12-09 03:11 Chose round 256 as the notes and latest report recommend: the settings store reads and writes saved keys by the same path as the prompt store bug in round 255.
+- 2026-12-09 03:11 Kept the prompt at 5 numbered steps because the loop rejected a 6 step prompt last round.
+- 2026-12-09 03:11 Did not use fast-check: the notes forbid new dependencies and the repo already has pickFrom.
+- 2026-12-09 03:11 Kept Jev out of the prompt; its advisory signal was run at 96%, which agrees with running this row.

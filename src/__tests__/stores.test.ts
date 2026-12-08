@@ -5,7 +5,9 @@ import { useFoodStore, type StoredFoodItem } from '@/lib/data/foodStore';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useUserStore } from '@/lib/data/userStore';
 import { aiGoals, hydrateFeedbackSettings, useSettingsStore } from '@/lib/settings/store';
+import { FEATURE_KEYS, type FeatureKey } from '@/lib/feedback/features';
 import { canPromptFeature, INITIAL_FEEDBACK_PROMPT_STATE } from '@/lib/feedback/throttle';
+import { pickFrom, type Pick } from './helpers/seededPick';
 import * as secureStoreMock from './mocks/expoSecureStore';
 import { deriveGoals } from '@/lib/goals/derive';
 import { mockGymSessions, mockMeals, mockSavedFoods, mockStreak, mockUser } from '@/lib/mock/data';
@@ -464,6 +466,16 @@ describe('Ask me for feedback', () => {
     expect(useSettingsStore.getState().askForFeedback).toBe(false);
     expect(useSettingsStore.getState().dontAskAgain).toEqual(['goals']);
   });
+
+  test('a sign-out while the launch read is running is not undone by the saved values', async () => {
+    await secureStoreMock.setItemAsync('lume.askForFeedback', '0');
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals']));
+    const reading = hydrateFeedbackSettings();
+    useSettingsStore.getState().reset();
+    await reading;
+    expect(useSettingsStore.getState().askForFeedback).toBe(true);
+    expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
+  });
 });
 
 describe("Don't ask about this feature", () => {
@@ -510,5 +522,159 @@ describe("Don't ask about this feature", () => {
     await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', '{not json');
     await hydrateFeedbackSettings();
     expect(useSettingsStore.getState().dontAskAgain).toEqual([]);
+  });
+});
+
+// Row 31, round 256: property tests on the saved feedback settings. Seeded, so a failure replays.
+describe('feedback settings properties', () => {
+  const RUNS = 300;
+  const ASK_KEY = 'lume.askForFeedback';
+  const LIST_KEY = 'lume.feedbackDontAskAgain';
+  const OTHER_ENTRIES: unknown[] = ['retired_feature', 'paywall', 'trial', '', 'GOALS', 1, null, true, {}, []];
+  const MISFITS = ['{not json', '', 'null', '"goals"', '{"goals":true}', '1', 'true', '[', 'undefined'];
+  const settings = () => useSettingsStore.getState();
+
+  const forEachRun = async (check: (pick: Pick) => Promise<void>) => {
+    for (let run = 0; run < RUNS; run++) {
+      secureStoreMock.__reset();
+      settings().reset();
+      await check(pickFrom(256_000 + run));
+    }
+  };
+
+  /** Known features, each at most once, in a random order. */
+  const anyList = (pick: Pick): FeatureKey[] => {
+    const left = FEATURE_KEYS.filter(() => pick([true, false]));
+    const list: FeatureKey[] = [];
+    while (left.length > 0) list.push(...left.splice(pick(left.map((_, i) => i)), 1));
+    return list;
+  };
+
+  /** The saved values as the setters write them. */
+  const save = (ask: boolean, list: readonly FeatureKey[]) => {
+    settings().setAskForFeedback(ask);
+    for (const feature of list) settings().setFeatureDontAskAgain(feature, true);
+  };
+
+  /** A fresh copy of the store module after a relaunch, on the same storage. */
+  const relaunch = async () => {
+    const secureStore = jest.requireActual('@/lib/storage/secureStore');
+    let mod!: typeof import('@/lib/settings/store');
+    jest.isolateModules(() => {
+      jest.doMock('@/lib/storage/secureStore', () => secureStore);
+      mod = jest.requireActual('@/lib/settings/store');
+    });
+    await mod.hydrateFeedbackSettings();
+    const { askForFeedback, dontAskAgain } = mod.useSettingsStore.getState();
+    return { askForFeedback, dontAskAgain };
+  };
+
+  test('valid saved values round trip unchanged, through a relaunch', async () => {
+    await forEachRun(async (pick) => {
+      const ask = pick([true, false]);
+      const list = anyList(pick);
+      save(ask, list);
+      await expect(relaunch()).resolves.toEqual({ askForFeedback: ask, dontAskAgain: list });
+    });
+  });
+
+  test('unknown entries in the saved list are dropped on read and not written back on the next save', async () => {
+    await forEachRun(async (pick) => {
+      const list = anyList(pick);
+      const mixed = list.flatMap((feature) => (pick([true, false]) ? [pick(OTHER_ENTRIES), feature] : [feature]));
+      await secureStoreMock.setItemAsync(LIST_KEY, JSON.stringify(mixed));
+      await hydrateFeedbackSettings();
+      expect(settings().dontAskAgain).toEqual(list);
+      const feature = pick(FEATURE_KEYS);
+      settings().setFeatureDontAskAgain(feature, true);
+      const written: unknown[] = JSON.parse((await secureStoreMock.getItemAsync(LIST_KEY)) ?? 'null');
+      expect(written).toEqual([...list.filter((key) => key !== feature), feature]);
+    });
+  });
+
+  test('wrong-type saved values read as the defaults', async () => {
+    await forEachRun(async (pick) => {
+      await secureStoreMock.setItemAsync(ASK_KEY, pick(['1', '', 'false', 'off', '00', ' 0', 'null', '{}']));
+      await secureStoreMock.setItemAsync(LIST_KEY, pick(MISFITS));
+      await hydrateFeedbackSettings();
+      expect({ askForFeedback: settings().askForFeedback, dontAskAgain: settings().dontAskAgain }).toEqual({
+        askForFeedback: true,
+        dontAskAgain: [],
+      });
+    });
+  });
+
+  test('a failed read gives the defaults and leaves the saved values as they were', async () => {
+    await forEachRun(async (pick) => {
+      const list = anyList(pick);
+      await secureStoreMock.setItemAsync(ASK_KEY, '0');
+      await secureStoreMock.setItemAsync(LIST_KEY, JSON.stringify(list));
+      const read = jest.spyOn(secureStoreMock, 'getItemAsync').mockRejectedValue(new Error('keychain'));
+      await hydrateFeedbackSettings();
+      read.mockRestore();
+      expect({ askForFeedback: settings().askForFeedback, dontAskAgain: settings().dontAskAgain }).toEqual({
+        askForFeedback: true,
+        dontAskAgain: [],
+      });
+      await expect(secureStoreMock.getItemAsync(ASK_KEY)).resolves.toBe('0');
+      await expect(secureStoreMock.getItemAsync(LIST_KEY)).resolves.toBe(JSON.stringify(list));
+    });
+  });
+
+  test('a failed write does not throw and keeps the value saved before it', async () => {
+    await forEachRun(async (pick) => {
+      const ask = pick([true, false]);
+      const list = anyList(pick);
+      save(ask, list);
+      const write = jest.spyOn(secureStoreMock, 'setItemAsync').mockRejectedValue(new Error('keychain locked'));
+      expect(() => {
+        settings().setAskForFeedback(!ask);
+        settings().setFeatureDontAskAgain(pick(FEATURE_KEYS), pick([true, false]));
+      }).not.toThrow();
+      await Promise.resolve();
+      write.mockRestore();
+      await expect(relaunch()).resolves.toEqual({ askForFeedback: ask, dontAskAgain: list });
+    });
+  });
+
+  test('a setting changed while the launch read runs keeps the new value; the other one is read', async () => {
+    await forEachRun(async (pick) => {
+      const ask = pick([true, false]);
+      const list = anyList(pick);
+      await secureStoreMock.setItemAsync(ASK_KEY, ask ? '1' : '0');
+      await secureStoreMock.setItemAsync(LIST_KEY, JSON.stringify(list));
+      const reading = hydrateFeedbackSettings();
+      if (pick([true, false])) {
+        settings().setAskForFeedback(!ask);
+        await reading;
+        expect({ askForFeedback: settings().askForFeedback, dontAskAgain: settings().dontAskAgain }).toEqual({
+          askForFeedback: !ask,
+          dontAskAgain: list,
+        });
+      } else {
+        const feature = pick(FEATURE_KEYS);
+        settings().setFeatureDontAskAgain(feature, true);
+        await reading;
+        expect({ askForFeedback: settings().askForFeedback, dontAskAgain: settings().dontAskAgain }).toEqual({
+          askForFeedback: ask,
+          dontAskAgain: [feature],
+        });
+      }
+    });
+  });
+
+  test('sign-out resets the switch to on and clears the list, even with the launch read still running', async () => {
+    await forEachRun(async (pick) => {
+      const list = anyList(pick);
+      save(false, list);
+      settings().setFeatureDontAskAgain(pick(FEATURE_KEYS), true);
+      const reading = pick([true, false]) ? hydrateFeedbackSettings() : null;
+      settings().reset();
+      await reading;
+      expect({ askForFeedback: settings().askForFeedback, dontAskAgain: settings().dontAskAgain }).toEqual({
+        askForFeedback: true,
+        dontAskAgain: [],
+      });
+    });
   });
 });

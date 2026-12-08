@@ -176,6 +176,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     unread = false;
     unsaved = {};
     reading = null;
+    feedbackEdits.askForFeedback += 1;
+    feedbackEdits.dontAskAgain += 1;
     set({
       units: seedUnits,
       languageOverride: null,
@@ -210,8 +212,8 @@ useUserStore.subscribe((user, was) => {
   }
 });
 
-// Counts the user's changes to each feedback setting, so a launch read that was already
-// running when the user changed one does not put the older saved value back.
+// Counts the user's changes to each feedback setting, and sign-outs, so a launch read that
+// was already running when one happened does not put the older saved value back.
 const feedbackEdits = { askForFeedback: 0, dontAskAgain: 0 };
 
 /** Re-applies the saved feedback settings at launch. Only a saved '0' turns "Ask me for
