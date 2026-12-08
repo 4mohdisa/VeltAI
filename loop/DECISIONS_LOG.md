@@ -20436,3 +20436,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:45 Counted round 310 (ai-consent.tsx, clean, no code changed) as the first clean round: counter 1 of 10.
 - 2026-12-09 06:45 Treated the flagged report wording as fine: the report says built and tested, Isa verifies. The prompt repeats this rule so no report says verified.
 - 2026-12-09 06:45 Jev signal (run 82%) agrees with the choice; no reason to override.
+- 2026-12-09 06:46 Soak Insights next, as the last report recommended; it is the only screen that opens Ask Lume besides the parked shared 403 path.
+- 2026-12-09 06:46 Row 31 counter reset to 0 of 10 by the round 311 fix in ai-query.tsx.
+- 2026-12-09 06:46 Kept the shared aiBrain 403 push and the app-wide double back parked for Isa, because they change shared code.
