@@ -20,6 +20,7 @@ import { haptics } from '@/lib/haptics';
 import { isDevBuild } from '@/lib/env';
 import { lookupBarcodeResult, slotFromParam, type BarcodeLookup } from '@/lib/data';
 import { openFoodDetail } from '@/lib/food/detailSubject';
+import { closeOrFallback } from '@/lib/nav';
 import { queueSession } from '@/lib/offline/queue';
 import { useMounted } from '@/lib/useMounted';
 
@@ -95,7 +96,7 @@ export default function BarcodeScanScreen() {
             // user tapping it. Send them to Settings instead.
             <Button title={t('camera.openSettings')} onPress={() => void Linking.openSettings()} fullWidth={false} />
           )}
-          <Button title={t('camera.notNow')} variant="tertiary" fullWidth={false} onPress={() => router.back()} />
+          <Button title={t('camera.notNow')} variant="tertiary" fullWidth={false} onPress={() => closeOrFallback('/(tabs)/food')} />
         </View>
       </SafeAreaView>
     );
@@ -128,7 +129,7 @@ export default function BarcodeScanScreen() {
 
       <SafeAreaView style={{ position: 'absolute', top: 0, left: 0, right: 0 }} edges={['top']}>
         <View style={{ paddingHorizontal: space.md, paddingTop: space.sm }}>
-          <Pressable onPress={() => router.back()} haptic={false} accessibilityLabel={t('barcodeScan.close')}>
+          <Pressable onPress={() => closeOrFallback('/(tabs)/food')} haptic={false} accessibilityLabel={t('barcodeScan.close')}>
             <Icon name="close" size={30} color={color.white} />
           </Pressable>
         </View>

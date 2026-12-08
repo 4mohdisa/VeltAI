@@ -20419,3 +20419,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:57 Round 306 (RecipesList) was clean, so the exit counter moves to 1 of 10. Chose the next queued soak screen, Saved meals list, because the notes queue it directly after RecipesList.
 - 2026-12-09 04:57 Kept the prompt to 5 numbered steps and read-only first, per the notes rule. A fix is allowed only if a real bug is found.
 - 2026-12-09 04:57 Jev advises running the next soak round (95%). Agreed. The Saved meals list is the same kind of screen as RecipesList, so the task is small and safe.
+- 2026-12-09 04:58 Round 307 (Saved meals list) was clean, so the exit counter moves from 1 to 2 of 10.
+- 2026-12-09 04:58 Chose the Add menu sheet soak because the latest report recommends it and it is the entry point to several flows.
+- 2026-12-09 04:58 Saved meals having no servings choice is a product question, not a bug; parked for Isa, not changed.
+- 2026-12-09 04:58 Read only round first, following the rule that a soak round changes files only when a bug is shown.

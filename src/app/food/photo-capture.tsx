@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { router, useLocalSearchParams } from 'expo-router';
 import { hasAiConsent } from '@/lib/ai/consent';
-import { navigate } from '@/lib/nav';
+import { closeOrFallback, navigate } from '@/lib/nav';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
@@ -139,7 +139,7 @@ export default function PhotoCaptureScreen() {
             // user to Settings instead of a silent no-op.
             <Button title={t('camera.openSettings')} onPress={() => void Linking.openSettings()} fullWidth={false} />
           )}
-          <Button title={t('camera.notNow')} variant="tertiary" fullWidth={false} onPress={() => router.back()} />
+          <Button title={t('camera.notNow')} variant="tertiary" fullWidth={false} onPress={() => closeOrFallback('/(tabs)/food')} />
         </View>
       </SafeAreaView>
     );
@@ -152,7 +152,7 @@ export default function PhotoCaptureScreen() {
       <CaptureGuidanceOverlay />
       <SafeAreaView style={{ position: 'absolute', top: 0, left: 0, right: 0 }} edges={['top']}>
         <View style={{ flexDirection: 'row', justifyContent: 'flex-start', paddingHorizontal: space.md, paddingTop: space.sm }}>
-          <Pressable onPress={() => router.back()} haptic={false} accessibilityLabel={t('photoCapture.close')}>
+          <Pressable onPress={() => closeOrFallback('/(tabs)/food')} haptic={false} accessibilityLabel={t('photoCapture.close')}>
             <Icon name="close" size={30} color={color.white} />
           </Pressable>
         </View>
