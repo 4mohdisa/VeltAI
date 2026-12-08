@@ -1,53 +1,60 @@
-HANDOVER: loop/phase4, Row 31 soak (rounds 205 to 219)
+HANDOVER: loop/phase4, rounds 219 to 233 (Row 31 soak and Row 14a)
 
 Rows
-- Row 31 (soak) is still in progress; its status is unchanged. No row became built this session.
+- No row became BUILT this session.
+- Row 14a went from BUILT to PARTIAL after the round 232 audit.
+- Row 31 (soak) is still in progress.
 - Rows 11 and 41 stay BUILT, with owner checks pending.
 
-Built this session (Row 31)
-- Goals: a custom target raised by a sex change shows an English-only notice (goals.calorieRaised, listed in ENGLISH_ONLY). With measurements, protein, carbs and fat are split again from the new target.
-- Goals: the kJ round trip is fixed. A target inside the safe band is stored as unrounded kcal, so 6,277 kJ reads back as 6,277.
-- Goals: Reset to recommended with no server row and no measurements now keeps the custom targets instead of storing zeros.
-- SegmentedField: a tap on the selected option is ignored. The Goals guards for this were then removed.
-- Last full checkpoint (round 218, before the guard removal): tsc 0 errors, Jest 665 suites and 5,720 tests, Go race gate 50 packages ok and 10 with no test files.
-- After the guard removal only tsc, the SegmentedField test and goalsPlan were run. A full checkpoint is the next step.
+Built this session
+- Food tab: "Add custom food" below the search results now passes the chosen meal. After a custom food is logged, that meal is cleared, so the next add goes to the meal for the time of day.
+- Feedback throttle: added boundary tests (day 29, day 31, Adelaide midnight).
+- Settings, Help and feedback: an "Ask me for feedback" switch and per-feature "Don't ask about this feature" switches. The per-feature switches are disabled while the main switch is off.
+- npm run feedback (scripts/feedback-summary.js): writes FEEDBACK_SUMMARY.md, which is git ignored. It refuses any database not on localhost.
 
 In progress
-- Nothing half-built.
+- Nothing is half-built.
+- Row 14a notes still list npm run feedback as a leftover. Update the notes and re-audit the row.
 
 Key files
-- src/app/profile/goals.tsx
-- src/lib/settings/store.ts (setCustomGoals, inBandCalories, resetGoalsToAi, calorieRaised, the sex-change subscription)
-- src/lib/goals/derive.ts (deriveGoals takes an optional calorieTarget)
-- src/lib/onboarding/deriveTargets.ts (the only floor values: 1500 male, 1200 female, 1500 other)
-- src/components/forms/SegmentedField.tsx and SegmentedField.render.test.tsx (the test sits next to the component)
-- Tests: src/__tests__/stores.test.ts; src/__tests__/render/goalsCalorieFloor, goalsNeedsMeasurements and goalsPlan; ENGLISH_ONLY in localeParity.test.ts
-- Doc: PHASE4_ROWS.md, Row 31 notes (line 43, one long table row)
+- src/app/(tabs)/food.tsx, src/app/food/custom-food.tsx
+- src/lib/settings/store.ts: askForFeedback, dontAskAgain, setFeatureDontAskAgain, hydrateFeedbackSettings
+- src/lib/feedback/throttle.ts (FeedbackPrefs), promptStore.ts, features.ts (isFeatureKey)
+- src/components/feedback/FeatureFeedbackChip.tsx
+- src/components/display/SettingsList.tsx (new disabled prop)
+- src/app/profile/feedback.tsx
+- scripts/feedback-summary.js, scripts/require-local-test-db.js (localHostProblem)
+- Tests: feedbackThrottle, feedbackPromptStore, feedbackChip, stores, render/feedback, render/feedbackRating, feedbackSummary, foodSearchSlot
 
 Decisions and why
-- Targets typed in kJ are kept as fractional kcal so they read back as typed. Every display rounds, and custom targets never leave the device.
-- The macro split reuses deriveTargets' calorie_target path, so there is no second formula.
-- clampCalories stays whole-number, because onboarding and its property test rely on that.
+- Both feedback settings live only in the settings store, each under its own secure-store key. They were removed from the saved prompt record, because the chip and the rating form save back stale copies of that record and would overwrite them.
+- Sign-out clears both settings.
+- Rating from Settings ignores both settings. The task required it, which reverses the earlier rule.
+- The summary script calls psql with PG* environment variables, so no new dependency is needed and the URL never appears on a command line.
+- New strings are en only and listed in ENGLISH_ONLY.
 
-Parked for Isa (unconfirmed)
-- Fractional kcal storage for kJ targets.
-- Re-splitting macros on a raise.
-- The raised notice wording.
-- Set my own staying off until there is a recommendation.
-- The "reset done" toast still shows when there was nothing to reset to.
+Parked for Isa
+- Are notes in FEEDBACK_SUMMARY.md acceptable?
+- Should the chip get "What went wrong?" and "What do you like?" steps?
+- es and fr for the feedback strings.
+- The Settings wording.
+- The Goals decisions from the earlier handover.
+
+Last checkpoint (round 233)
+- tsc 0 errors.
+- Jest 666 suites and 5,744 tests, all passing.
+- Go race (round 232, uncached): 50 packages ok, 10 with no test files.
 
 Gotchas
-- Use Node 22 via nvm and TZ=Australia/Adelaide for Jest. The Go race gate needs LUME_TEST_DATABASE_URL pointing at local lume_test_local. Never use pgrep -fl, because it can print secrets.
+- Use Node 22 and TZ=Australia/Adelaide.
+- In zsh, pass file lists to Jest through xargs.
+- Never use pgrep -fl.
 - The loop script edits loop/NOTES_phase4.md and loop/DECISIONS_LOG.md.
-- The simulator can't run the Goals checks:
-  - No EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY is set, so the app runs in local dev auth mode, server reads return 401, and seed users can't sign in.
-  - Maestro is not installed and computer use is unavailable.
-  - Sex can only change by finishing onboarding.
-- ios/ was rebuilt in round 216 and now includes HealthKit. The build follows the Xcode 27 recipe in memory.
-- I stopped the old Metro server. My replacement has also stopped, so none is running.
-- Jest prints about 209 harmless "API unreachable" warnings.
+- The simulator can't sign in (no Clerk key).
 
 Not fixed
-- Carbs are floored at 0, so with a very high body weight the macros can still miss a raised target.
-- Row 11 says "purpose strings in all languages", but they are in English only.
+- A feedback setting changed right after launch, before the saved values are read, is overwritten by the saved value.
+- A day with only failed scans shows 0 kcal on the calories card.
+- Carbs are floored at 0.
 - Strava and WHOOP imports don't count toward the streak.
+- The HealthKit chip waits on Row 11 screens.
