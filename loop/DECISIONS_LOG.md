@@ -19906,3 +19906,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:45 Round 202 kJ calorie range message was reported DONE with tsc 0 and 9 passing tests; marked complete in notes.
 - 2026-12-09 00:45 Kept the Strava and WHOOP streak question out of the prompt: Isa must decide, so it stays blocked.
 - 2026-12-09 00:45 Row 39 item 2 and Row 41 Strava button stay waiting on Isa's files; no retry this round.
+- 2026-12-09 00:47 Round 203 (custom target raised to new floor after sex change) is green: tsc 0, 44 of 44 tests. Accepted.
+- 2026-12-09 00:47 Round 203 was a bug fix, so the Row 31 exit streak restarts at 0 clean rounds.
+- 2026-12-09 00:47 The Strava official Connect button file is recorded under Blocked on Isa. It is the blocker that came back twice. Not retried; the Strava card keeps the plain text label until Isa adds the zip to assets/brand/strava.
+- 2026-12-09 00:47 Chose the kJ rounding fix over the Goals notice: it is a correctness bug and needs no new string. The notice is queued next.
+- 2026-12-09 00:47 Jev ranks run at 73% and ask at 22%. Agreed with run. Ask is not used: the loop must not ask Isa.

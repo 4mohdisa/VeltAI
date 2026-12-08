@@ -26,7 +26,7 @@ import { showToast } from '@/components/display/toastStore';
 import { HealthDisclaimer } from '@/components/display/HealthDisclaimer';
 import { color, layout, radius, space, surface, textStyle } from '@/lib/design/tokens';
 import { useLargeText } from '@/lib/design/dynamicType';
-import { CALORIE_TARGET_MAX, NO_GOALS, clampCalories, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
+import { CALORIE_TARGET_MAX, NO_GOALS, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
 import { api } from '@/lib/api';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
 import { bodyWeightChange } from '@/lib/data/bodyWeightChange';
@@ -361,19 +361,20 @@ function Goals({ session }: { session: number }) {
   });
 
   // Calorie safety (1.4.1): a target outside the store's band is refused with the
-  // range, in the unit being typed, never silently moved to the floor.
+  // range, in the unit being typed, never silently moved to the floor. The band is
+  // checked before rounding: a kJ figure just under the floor rounds up to it in kcal.
   const onCalories = (v: string) => {
     const typed = wholeNumber(v);
     if (typed == null) return;
-    const calories = Math.round(displayToKcal(typed, energyUnit));
-    if (clampCalories(calories, profile.sex) !== calories) {
+    const calories = displayToKcal(typed, energyUnit);
+    if (calories < calorieFloor(profile.sex) || calories > CALORIE_TARGET_MAX) {
       return t('goals.caloriesRange', {
         min: formatNumber(kcalToDisplay(calorieFloor(profile.sex), energyUnit)),
         max: formatNumber(kcalToDisplay(CALORIE_TARGET_MAX, energyUnit)),
         unit: energyUnit,
       });
     }
-    setCustomGoals({ calories });
+    setCustomGoals({ calories: Math.round(calories) });
   };
 
   const onFibre = (v: string) => {

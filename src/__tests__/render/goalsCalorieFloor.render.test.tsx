@@ -1,7 +1,8 @@
 // Row 31: the Goals calorie figure (src/app/profile/goals.tsx) below the calorie floor. It
 // used to be raised to the floor and saved; now it is refused with the range message, the
 // typed text stays and nothing is saved, as on the onboarding Adjust sheet. The range is in
-// the unit being typed, kcal or kJ. The floor itself and values above it save. Real screen, settings and user stores; the goals read is mocked.
+// the unit being typed, kcal or kJ, and a kJ figure is checked before it is rounded to kcal.
+// The floor itself and values above it save. Real screen, settings and user stores; the goals read is mocked.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
@@ -86,6 +87,23 @@ test('in kJ the range is quoted in kJ, and a value below the floor saves nothing
   expect(calories().value).toBe('5000');
   expect(allText(tree)).toContain(RANGE_KJ);
   expect(allText(tree)).not.toContain(RANGE);
+});
+
+// 1,500 kcal is 6,276 kJ; 1,200 kcal is 5,020.8 kJ, shown as 5,021.
+test.each([
+  ['male', '6275', null],
+  ['male', '6276', 1500],
+  ['male', '6277', 1500],
+  ['female', '5020', null],
+  ['female', '5021', 1200],
+  ['female', '5022', 1200],
+] as const)('in kJ at the %s floor, %s saves %s', async (sex, typed, saved) => {
+  useUserStore.getState().setProfile({ sex });
+  useSettingsStore.getState().setUnit('energy', 'kJ');
+  const { tree } = await enter(typed, `${en.goals.dailyCalories}, kJ`);
+  const range = `Enter a target between ${sex === 'male' ? '6,276' : '5,021'} and 41,840 kJ`;
+  expect(useSettingsStore.getState().customGoals.calories).toBe(saved ?? TARGETS.calories);
+  expect(allText(tree).includes(range)).toBe(saved == null);
 });
 
 test('typing again clears the range message', async () => {
