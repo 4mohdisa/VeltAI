@@ -20263,3 +20263,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:55 Round 272 found two bugs (unread amend or discard lost; addUnread edits lost). Exit counter reset to 0.
 - 2026-12-09 03:55 Round 273 keeps to test-only work. The two bugs stay open for Isa's decision (blocked list), and the rebase case is pinned as test.failing if it fails.
 - 2026-12-09 03:55 Jev advisory 'ask' ignored: ask is never used under the loop rules.
+- 2026-12-09 03:57 Chose the diff review method for round 274 because rounds 270 to 273 were all property tests on the offline queue, and the cycle calls for a diff review next. Reason: catches regressions across several recent changes at once.
+- 2026-12-09 03:57 Kept the rebaseQueued, amendQueued and discardQueued gaps pinned as test.failing and out of scope, because they need Isa's decision (Blocked on Isa).
+- 2026-12-09 03:57 Jev said ask 74%. Not used: action ask is never allowed. Jev is advisory and the notes give no reason to stop; the row 31 exit counter is 0 of 10 and no row is BUILT yet for 31.
+- 2026-12-09 03:57 Round 273 found a bug (rebase of an unread write is lost), so the exit counter stays at 0.

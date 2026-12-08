@@ -9,7 +9,7 @@ export const realRead = SecureStore.getItemAsync;
 
 export type ReadControl = { mode: 'fail' | 'hold' | 'real'; release: () => void };
 
-export function readControl(): ReadControl {
+function readControl(): ReadControl {
   const control: ReadControl = { mode: 'fail', release: () => undefined };
   jest.spyOn(SecureStore, 'getItemAsync').mockImplementation(async (key, options) => {
     if (control.mode === 'fail') throw new Error('keychain locked');

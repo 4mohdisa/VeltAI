@@ -5,12 +5,12 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38. Never touch src/components/body.
-Row 31: rounds 1 to 272 done. Exit counter 0 of 10 (round 272 found bugs).
+Row 31: rounds 1 to 273 done. Exit counter 0 of 10 (rounds 272 and 273 found bugs).
 Last full checkpoint: round 269 (tsc 0; Jest 670 suites, 5,807 tests). Lint 0 and Go race 50 ok after round 261.
 
 ## Next
-1. Round 273: property tests on rebaseQueued while unread (in progress).
-2. Then soak one method per round (read code, property tests, Maestro when allowed, diff review). Any new bug resets the counter.
+1. Round 274: diff review of files changed since round 269 (in progress).
+2. Then soak one method per round in this order: read code, property tests, Maestro when allowed, diff review. Any new bug resets the counter.
 3. Full checkpoint (tsc, full app Jest, lint, Go race) when the counter reaches 9.
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: wire official Connect with Strava once Isa adds the file.
 5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -34,7 +34,7 @@ Analytics before purchase: server 402 drops onboarding and paywall funnel events
 Nutrition 'Meals today' follows Food day while totals are today (test.failing).
 First-try kill gap (268): app killed during a workout's first send leaves the server session, but remaining exercises and complete step are never sent. Needs a design call.
 Decision 9b: confirm setQueueAccount keeps only the signed-in account's writes.
-Unread queue (271, 272): amendQueued and discardQueued search memory only, so an edit or take-back of an unread write is lost. Either call loadQueue or report 'not applied'. addUnread drops a stored write's edits when a newer write shares its key; fix is a merge like body.
+Unread queue (271, 272, 273): amendQueued, discardQueued and rebaseQueued search memory only, so an edit, take-back or rebase of an unread write is lost. Either call loadQueue or report 'not applied'. addUnread drops a stored write's edits when a newer write shares its key; fix is a merge like body.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
@@ -50,10 +50,10 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 
 ## Gotchas
-nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts. No Prettier on whole files. Two tests regex-match useDashboard source. Loop rejects prompts over 5 steps.
+nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue setup: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. Two tests regex-match useDashboard source. Loop rejects prompts over 5 steps.
 
 ## Not fixed
 Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence.
 
 ## Loop log
-166 to 251: Rows 11, 41, Goals kJ, 14a (BUILT 251). 252 to 262: throttle, property, settings, checkpoint; green. 263 clean. 264 useDashboard fixed. 265, 266 paywall Restore and Continue fixed. 267 offline queue property tests, clean. 268 sequenced gym resume, found first-try kill gap. 269 checkpoint green (670 suites, 5,807 tests). 270 account change during sequenced replay, clean. 271 addUnread property tests, clean. 272 amend and discard of unread writes, and addUnread edit loss: two bugs found, pinned test.failing (counter 0). 273 rebaseQueued unread property tests (in progress).
+166 to 251: Rows 11, 41, Goals kJ, 14a (BUILT 251). 252 to 262: throttle, property, settings, checkpoint; green. 263 clean. 264 useDashboard fixed. 265, 266 paywall Restore and Continue fixed. 267 offline queue property tests, clean. 268 sequenced gym resume, found first-try kill gap. 269 checkpoint green (670 suites, 5,807 tests). 270 account change during sequenced replay, clean. 271 addUnread property tests, clean. 272 amend and discard of unread writes, and addUnread edit loss: two bugs found, pinned test.failing. 273 rebaseQueued of unread writes: bug found, pinned test.failing (seed 2), helper unreadQueue.ts added (counter 0). 274 diff review since round 269 (in progress).
