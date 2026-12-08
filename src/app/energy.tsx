@@ -13,7 +13,6 @@
 // with the other three detail routes: src/components/display/DetailChart.tsx.
 import type { JSX } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -38,6 +37,7 @@ import { accent, categoryAccent, color, layout, radius, space } from '@/lib/desi
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
 import { burnOf, mean, netOf, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
+import { usePushOnce } from '@/lib/nav';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy, kcalToDisplay } from '@/lib/units';
 import type { EnergyBalance } from '@/lib/types';
@@ -63,6 +63,7 @@ const signed = (n: number) => `${n < 0 ? '-' : '+'}${formatNumber(Math.abs(n))}`
 
 export default function EnergyScreen(): JSX.Element {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const { days, loading, isError, refetch } = useEnergyRange(useLocalDay());
   const latest = days.length > 0 ? days[days.length - 1] : null;
 
@@ -82,7 +83,7 @@ export default function EnergyScreen(): JSX.Element {
           title={t('dashboard.energyNoDataTitle')}
           message={t('dashboard.energyNoDataMessage')}
           actionLabel={t('addMenu.logGymSession')}
-          onAction={() => router.push('/gym/log-session')}
+          onAction={() => pushOnce('/gym/log-session')}
         />
       ) : (
         <Body days={days} latest={latest} />

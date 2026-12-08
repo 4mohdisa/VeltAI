@@ -20325,3 +20325,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:18 Chose the insights.tsx audit because the last rejected prompt covered several screens; one screen per prompt keeps it within the rule.
 - 2026-12-09 04:18 Kept the round 286 audit as the next step from the notes; clean sites count toward the exit counter.
 - 2026-12-09 04:18 Allowed a fix in the same round only for insights.tsx, following the account.tsx fix in round 285, with a render test.
+- 2026-12-09 04:21 Chose the round 286 follow up: the report asked for the five insights tests before any new screen, and a failing test there would be a regression from the round 286 fix.
+- 2026-12-09 04:21 Kept one screen per round (energy.tsx) because the notes and Jev both favour a smaller task after a non clean round.
+- 2026-12-09 04:21 Exit counter stays 0 because round 286 was a bug round; it resets only after a clean round.
+- 2026-12-09 04:21 Did not touch src/lib, so the queue storage key export waits until after the exit rule, as the notes say.
+- 2026-12-09 04:21 Open Isa questions (feedback.tsx, leaving.tsx, delete-account.tsx back calls, scan accuracy switch) stay on Blocked on Isa; nothing approved on his behalf.
