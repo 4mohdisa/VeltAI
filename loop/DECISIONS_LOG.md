@@ -20553,3 +20553,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:22 Used the screen's existing pending rule (loading && meals.length === 0) instead of a new helper, per the shared-helpers-stay-unchanged decision.
 - 2026-12-09 07:22 Kept the Row 31 exit counter at 0 of 10: this is a new app bug, so the counter stays reset until the next clean checkpoint.
 - 2026-12-09 07:22 Gym streak (gym.tsx:63) and midnight Today macros stay open as the next two soak items; no change this round.
+- 2026-12-09 07:24 341: chose the full checkpoint because the last handover and report both name it as NEXT and several screens changed since round 325 without a full run.
+- 2026-12-09 07:24 341: Jev run 92% agrees with the next action; no reason to override.
+- 2026-12-09 07:24 341: the checkpoint prompt does not write the notes file or row status; the loop script keeps the counter.

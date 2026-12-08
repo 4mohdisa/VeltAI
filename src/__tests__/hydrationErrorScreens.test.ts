@@ -48,7 +48,7 @@ test('a failed food read no longer hides rows the device already has', () => {
   // local rows — including queued offline writes — behind an error screen.
   const s = code(src('app/(tabs)/food.tsx'));
   expect(s).not.toMatch(/if \(loadError \|\| loading \|\| itemCount === 0\) return \[\]/);
-  expect(s).toMatch(/if \(loading \|\| itemCount === 0\) return \[\]/);
+  expect(s).toMatch(/if \(itemCount === 0\) return \[\]/);
 });
 
 test('no screen invents a reason for the failure', () => {

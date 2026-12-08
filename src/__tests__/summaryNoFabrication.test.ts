@@ -75,11 +75,14 @@ test("the design's order: Energy balance → This week → Workouts → Macros, 
 test('a seeded value is never shown as current while the read is in flight', () => {
   // Summary reads stores the Gym and Food tabs own. Until its own read lands the
   // store still holds the seed (13 days in dev, 0 in release), so the streak and
-  // the macro rows must show a loading state rather than that seed.
+  // the macro rows must show a loading state rather than that seed. A read again
+  // after one has landed keeps what that read put on screen.
   const s = code(src(SUMMARY));
-  expect(s).toMatch(/gymLoading \? \(/);
-  expect(s).toMatch(/foodLoading \? \(/);
-  expect(s).toMatch(/gymLoading \? null/);
+  expect(s).toMatch(/streakPending = gymLoading && !gymRead/);
+  expect(s).toMatch(/macrosPending = foodLoading && !foodRead/);
+  expect(s).toMatch(/streakPending \? \(/);
+  expect(s).toMatch(/macrosPending \? \(/);
+  expect(s).toMatch(/streakPending \? null/);
   expect(s).toContain('MACRO_ROWS_H');
 
   // And the loading state must be backed by a real fetch, not the old cosmetic

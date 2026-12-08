@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 340, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 341, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 5 numbered steps, say built and tested (never verified). Every prompt states the loop/phase4 branch rule.
 
@@ -8,14 +8,13 @@ PARTIAL: 31 (soak). Moved to body3d: 37, 38.
 Row 31 exit counter: 0 of 10. Test-only fixes do not reset it. Any new app bug does.
 
 ## Next
-1. Round 340: nutrition.tsx calorie card (line ~144) uses `loading ?`, swaps ring for skeleton on food re-read. Switch to `loading && meals.length === 0`, render test nutritionCaloriesKeepsRing, old-code failure proof, tsc and changed Jest run. In progress.
-2. Gym tab streak (gym.tsx:63) treats dev seed as held. Check and fix in the sweep.
+1. Round 341: full checkpoint (tsc, full Jest, Go race). In progress.
+2. Gym tab streak (gym.tsx:63) treats dev seed as held. Fix in the sweep.
 3. Midnight: Today tab macro rows show new day's store during re-read. Open.
-4. Full checkpoint after the sweep (tsc, Jest, Go).
-5. Any new app bug resets the counter.
-6. Queue storage key export after the exit rule.
-7. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-8. Stop only when the Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+4. Any new app bug resets the counter.
+5. Queue storage key export after the exit rule.
+6. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+7. Stop only when the Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -37,7 +36,7 @@ Candidates: Goals Recommended to Custom overwrites custom targets; WeekEnergyCar
 Other: Refused delete removes row with no message. Long-press Delete meal hard to find. New recipe Retry keeps error for 250 ms debounce. Calendar failed read drops subtitle (design). Insights has no skeleton during consent check (design).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. One-tap + logs 100 g per tap, by design. closeOrFallback for any close or back on a screen that can open with nothing behind it. pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. Held rows stay visible during a retry: skeleton only when loading and nothing held. Week chart uses weekSettled (first week read finished), not data length, since the week hook always holds seven zero days. Log session (338): no held-content change. Jev advisory only.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. One-tap + logs 100 g per tap, by design. closeOrFallback for any close or back on a screen that can open with nothing behind it. pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. Held rows stay visible during a retry: skeleton only when loading and nothing held. Week chart uses weekSettled, not data length. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. allText fails on history.tsx; use findAll and assert length > 0. Network failures retried with real delays: use a 400 in tests. No git commands. Food tab is src/app/(tabs)/food.tsx. To prove a test fails on old code, swap the old condition back temporarily, then restore. Re-render with a fresh element, or React skips the update.
@@ -51,4 +50,5 @@ Carbs floored at 0. Keyboard may cover feedback note box. Setting change during 
 331 to 337: held rows kept on gym history, Food, Today tab, Profile gym skeleton.
 338: log-session no change, accepted.
 339: nutrition week chart keeps on food and week re-read (weekSettled). Tested, old-code failure proven.
-340: in progress, nutrition calorie card pending rule.
+340: nutrition calorie card uses pending (loading and no meals held). Test nutritionCaloriesKeepsRing, old-code failure proven. tsc 0 errors.
+341: full checkpoint requested (tsc, full Jest, Go race). Result to be recorded next round.
