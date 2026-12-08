@@ -20246,3 +20246,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:42 Limited the prompt to 4 steps after the loop rejected round 268 for having 8 steps (max 5).
 - 2026-12-09 03:42 Kept the Goals and saved dish bugs as candidates only. Both are small product changes that need a separate round and are not needed before the soak counter moves.
 - 2026-12-09 03:42 Round 268 is not counted as clean until it runs and passes. The counter stays at 1 until then.
+- 2026-12-09 03:45 Jev said ask 80%. Ask is not allowed in this loop, so it was discarded. Reconsidered the other options: run stays the best choice because the planned soak method is still open and nothing needs Isa to proceed.
+- 2026-12-09 03:45 Jev ranks run at 17%, so it was not overruled. The reason to keep run: the soak exit counter needs clean rounds, and this round can produce one without Isa.
+- 2026-12-09 03:45 The first-try kill gap found in round 268 counts as a new finding, so the exit counter resets to 0. It is parked, not fixed: a fix needs a design call (queue before send risks a double send during a concurrent flush).
+- 2026-12-09 03:45 Round 268 redo was clean (counter 2). Round 269 was a checkpoint with no bug (counter 3). After the reset, the counter is 0.
+- 2026-12-09 03:45 Notes rewritten under 600 words, with finished work removed and repeats merged.
