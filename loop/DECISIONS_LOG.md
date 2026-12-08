@@ -20190,3 +20190,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:18 This round does not count as a clean soak round (closing check).
 - 2026-12-09 03:18 Round 259 property tests and the full checkpoint wait until the render tests pass.
 - 2026-12-09 03:18 Prompt kept to 4 numbered steps, under the 8 step limit.
+- 2026-12-09 03:18 Round 257 flagged follow-up is done (override 6 satisfied: one follow-up round, render tests pass with no fixes needed), so the loop moves on to the next soak method.
+- 2026-12-09 03:18 Chose the foodStore property tests from the Next list over a checkpoint, because checkpoints do not count as clean rounds and the soak needs real bug hunting.
+- 2026-12-09 03:18 Kept the exit counter at 0 of 10: rounds 257 and 258 were not clean, and this round counts as clean only if no new bug is found.
+- 2026-12-09 03:18 Jev ranked the full checkpoint as a near second option; kept the property test because the soak needs a clean bug hunting round and the checkpoint was run at round 258.
+- 2026-12-09 03:19 Re-issued the rejected round 259 foodStore prompt as round 260 with 5 numbered steps, because the loop rejected it for having 8 steps (max 5).
+- 2026-12-09 03:19 Kept the foodStore property test as the next soak step; a checkpoint follows only after it, since the last checkpoint is recent (round 258).
+- 2026-12-09 03:19 Compressed the notes to fit the 600 word limit. No open item, owner check or decision was dropped.
