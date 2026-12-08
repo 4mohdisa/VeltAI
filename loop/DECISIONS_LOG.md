@@ -20014,3 +20014,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:15 Jev ranked running the next action first (91%). Kept the run action; chose a candidate by reason above.
 - 2026-12-09 02:15 Go race gate is included in this checkpoint because it was last run at round 218.
 - 2026-12-09 02:15 Next full checkpoint set every 4th soak round after this one (round 226).
+- 2026-12-09 02:16 Chose the full checkpoint because round 221 was checked only with targeted suites, and the last Go race result is from round 218.
+- 2026-12-09 02:16 Required -count=1 for the Go race because the last report said all 50 packages came from the test cache, which hides real results.
+- 2026-12-09 02:16 Kept the Settings throttle review and the Food meal fix for rounds 223 and 224, in the order already set in the notes.
+- 2026-12-09 02:16 Did not treat the open Goals decisions and owner checks as blockers; they stay parked for Isa.
+- 2026-12-09 02:16 Jev suggested run at 85%, which matches my choice. No change of action.
+- 2026-12-09 02:16 Round 223 reruns the Go race gate with -count=1, because the round 222 report said all 50 results came from the test cache and the gate was not proven fresh.
+- 2026-12-09 02:16 Prompt kept to 5 numbered steps because the loop rejected the last prompt for having 6 steps.
+- 2026-12-09 02:16 Food tab meal-clear fix moved to round 224, after the gate is proven fresh.
+- 2026-12-09 02:16 Soak exit counter stays at 1 clean round (round 222 full checkpoint green, Go gate pending -count=1 proof). Needs 10 in a row.
+- 2026-12-09 02:16 Jev advice (run, 94%) agrees with running the next gate round; the choice follows the open gate, not Jev.
