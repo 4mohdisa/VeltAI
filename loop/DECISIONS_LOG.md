@@ -20296,3 +20296,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:07 Kept the full checkpoint over Jev's pick (addUnread cleanup at 97%). Reason: the loop note for this round marks it as a required checkpoint, and the exit counter needs a green full gate run on the current tree. The cleanup moves to the next round.
 - 2026-12-09 04:07 Exit counter: rounds 277, 278 and the 279 checkpoint are clean (tsc 0, Jest 677 suites and 5,820 tests, lint 0, Go race 50 ok). Counter is now 3. Round 280 is a checkpoint with no file changes, so it does not reset the counter if green.
 - 2026-12-09 04:07 Row status unchanged. Row 31 stays PARTIAL until the exit rule is met.
+- 2026-12-09 04:08 Round 280 full checkpoint counted clean (tsc 0, Jest 677 suites and 5,820 tests, lint 0), so the exit counter moves to 4 of 10.
+- 2026-12-09 04:08 Round 281 is the addUnread test cleanup, as Jev ranked it first (97%) and the loop note already planned it.
+- 2026-12-09 04:08 No status word changed. Row 31 stays PARTIAL until its exit rule is met.

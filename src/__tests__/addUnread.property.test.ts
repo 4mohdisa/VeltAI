@@ -6,15 +6,13 @@
 // and after a restart: no write is lost or doubled, a stored write and one made since under
 // its key become one write with the newer fields, an account sees only its own, and the
 // stored writes come first, in order.
-import * as SecureStore from 'expo-secure-store';
-
-import { beginWrite, closeQueueSession, keepWrite, loadQueue, queuedWrites, setQueueAccount, __resetForTests, __resetMemoryForTests, type QueuedMutation } from '@/lib/offline/queue';
+import { beginWrite, closeQueueSession, keepWrite, loadQueue, queuedWrites, setQueueAccount, __resetMemoryForTests, type QueuedMutation } from '@/lib/offline/queue';
 import { pickFrom, type Pick } from './helpers/seededPick';
+import { storeUnread, type ReadControl } from './helpers/unreadQueue';
 
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
 
 const SEEDS = 200;
-const STORAGE_KEY = 'lume.offline.queue';
 const PATH = '/api/food/logs/{id}';
 const COUNTS = [0, 1, 2, 3, 4] as const;
 const FIELDS = ['calories', 'protein', 'carbs'] as const;
@@ -27,7 +25,6 @@ type Body = Record<string, unknown>;
 type Write = { key: string; owner: Account; body: Body };
 
 const settle = () => new Promise((r) => setImmediate(r));
-const realRead = SecureStore.getItemAsync;
 
 class Run {
   private readonly stored: Write[] = [];
@@ -37,21 +34,14 @@ class Run {
   private readIn: Write[] | null = null;
   private account: Account | null = 'a';
   private values = 0;
-  private read: 'fail' | 'hold' | 'real' = 'fail';
-  private release: () => void = () => undefined;
+  private read!: ReadControl;
   problems: string[] = [];
 
   constructor(
     private readonly seed: number,
     private readonly pick: Pick,
     private readonly change: Switch,
-  ) {
-    jest.spyOn(SecureStore, 'getItemAsync').mockImplementation(async (key, options) => {
-      if (this.read === 'fail') throw new Error('keychain locked');
-      if (this.read === 'hold') await new Promise<void>((release) => (this.release = release));
-      return realRead(key, options);
-    });
-  }
+  ) {}
 
   private fields(): Body {
     const body: Body = {};
@@ -68,9 +58,7 @@ class Run {
       this.stored.push(write);
       queued.push({ id: write.key, idempotencyKey: write.key, account: owner, path: PATH, body: write.body, createdAt: 0 });
     }
-    await SecureStore.setItemAsync(STORAGE_KEY, JSON.stringify(queued));
-    __resetMemoryForTests();
-    await loadQueue();
+    this.read = await storeUnread(queued);
   }
 
   /** An edit of a stored row, or of a new one, as whoever is signed in. */
@@ -109,16 +97,16 @@ class Run {
   /** The read works again, and may come back only after another write is waiting on it. */
   async retry(): Promise<void> {
     if (this.pick([true, false])) {
-      this.read = 'real';
+      this.read.mode = 'real';
       await loadQueue();
     } else {
-      this.read = 'hold';
+      this.read.mode = 'hold';
       const retried = loadQueue();
       await settle();
-      this.read = 'real';
+      this.read.mode = 'real';
       this.readIn = this.expected();
       const waiting = this.write();
-      this.release();
+      this.read.release();
       await Promise.all([retried, waiting]);
     }
     if (this.change === 'retrySignedOut') await this.signIn('a');
@@ -169,8 +157,6 @@ test(`${SEEDS} seeds: writes read late join those made since, once each, in orde
   const failures: string[] = [];
   for (let seed = 1; seed <= SEEDS && failures.length === 0; seed++) {
     jest.restoreAllMocks();
-    await __resetForTests();
-    await setQueueAccount('a');
     const pick = pickFrom(seed);
     const change = pick(SWITCHES);
     const run = new Run(seed, pick, change);
