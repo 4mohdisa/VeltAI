@@ -5,6 +5,7 @@ import { AFTER_PURCHASE_FEATURE_KEYS, FEATURE_KEYS } from '@/lib/feedback/featur
 import {
   canPromptFeature,
   canRateFeature,
+  clampToNow,
   INITIAL_FEEDBACK_PROMPT_STATE,
   recordPrompt,
   type FeedbackPrefs,
@@ -116,6 +117,36 @@ describe('canPromptFeature', () => {
     // The same feature is held by its 30 day cooldown first; another feature reaches the daily limit.
     expect(reason(state, afterMidnight).allowed).toBe(false);
     expect(canPromptFeature(state, 'goals', afterMidnight, false, ASK)).toEqual({ allowed: false, reason: 'daily_limit' });
+  });
+});
+
+describe('a device clock set backwards', () => {
+  test('a prompt saved an hour ahead blocks for one cooldown from the current clock, then not', () => {
+    const ahead = ready({ lastPromptByFeature: { barcode_scan: T0 + HOUR } });
+    expect(reason(ahead, T0)).toEqual({ allowed: false, reason: 'feature_cooldown' });
+    // recordLaunch saves the clamped state, so later checks count from the current clock.
+    const relaunched = clampToNow(ahead, T0);
+    expect(reason(relaunched, T0 + 30 * DAY - 1)).toEqual({ allowed: false, reason: 'feature_cooldown' });
+    expect(reason(relaunched, T0 + 30 * DAY)).toEqual({ allowed: true, reason: 'allowed' });
+  });
+
+  test('a prompt saved a year ahead does not block for a year', () => {
+    const relaunched = clampToNow(ready({ lastPromptByFeature: { barcode_scan: T0 + 365 * DAY } }), T0);
+    expect(reason(relaunched, T0 + 30 * DAY).allowed).toBe(true);
+  });
+
+  test('the once a day limit still holds after the clock goes back', () => {
+    const ahead = ready({ lastPromptAt: T0 + 5 * DAY });
+    expect(canPromptFeature(ahead, 'goals', T0, false, ASK)).toEqual({ allowed: false, reason: 'daily_limit' });
+    const relaunched = clampToNow(ahead, T0);
+    expect(canPromptFeature(relaunched, 'goals', T0 + DAY - 1, false, ASK).reason).toBe('daily_limit');
+    expect(canPromptFeature(relaunched, 'goals', T0 + DAY, false, ASK)).toEqual({ allowed: true, reason: 'allowed' });
+  });
+
+  test('past times are left exactly as they are', () => {
+    const past = ready({ lastPromptAt: T0 - DAY, lastPromptByFeature: { barcode_scan: T0 - 29 * DAY, goals: T0 - 31 * DAY } });
+    expect(clampToNow(past, T0)).toEqual(past);
+    expect(clampToNow(ready(), T0)).toEqual(ready());
   });
 });
 

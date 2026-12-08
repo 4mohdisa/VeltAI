@@ -32,15 +32,30 @@ export type PromptReason =
   | 'daily_limit'
   | 'allowed';
 
+/** The state with every saved prompt time later than `now` moved back to `now`, so a device
+ *  clock set backwards blocks for at most one normal cooldown. The input is not changed. */
+export function clampToNow(state: FeedbackPromptState, now: number): FeedbackPromptState {
+  const byFeature: Partial<Record<FeatureKey, number>> = {};
+  for (const [feature, at] of Object.entries(state.lastPromptByFeature) as [FeatureKey, number][]) {
+    byFeature[feature] = Math.min(at, now);
+  }
+  return {
+    ...state,
+    lastPromptAt: state.lastPromptAt === null ? null : Math.min(state.lastPromptAt, now),
+    lastPromptByFeature: byFeature,
+  };
+}
+
 /** The first rule that blocks the prompt, in order, or allowed. The "Ask me for feedback"
  *  switch is checked before every other rule. */
 function reasonFor(
-  state: FeedbackPromptState,
+  saved: FeedbackPromptState,
   feature: FeatureKey,
   now: number,
   duringAction: boolean,
   prefs: FeedbackPrefs,
 ): PromptReason {
+  const state = clampToNow(saved, now);
   if (!prefs.askForFeedback) return 'disabled';
   if (state.sessionCount < 2) return 'first_session';
   if (duringAction) return 'during_action';

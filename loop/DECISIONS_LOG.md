@@ -20073,3 +20073,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:38 Did not use action ask even though the advisory signal leaned toward asking, because the brief forbids questions; the 14a chip decision stays parked in the Blocked on Isa list.
 - 2026-12-09 02:38 Kept the row 14a status PARTIAL: the two chip steps and the HealthKit chip are not built, and Isa has not decided on them.
 - 2026-12-09 02:38 Combined the soak bug hunt into this round as step 4, so the round does one unit of work and a bug-hunt method; it is not a second closing-check round.
+- 2026-12-09 02:39 Round 237: 14a chip steps (What went wrong, What do you like) are the same blocker as round 236; recorded under Blocked on Isa and not retried.
+- 2026-12-09 02:39 Round 237: picked the clock-backwards bug from round 236 as the next soak task because it is a real defect with a small fix in files that do not depend on Isa.
+- 2026-12-09 02:39 Round 237: used action run, not ask, because the brief forbids ask. Jev's ask signal (75 percent) was noted but not used for that reason.
+- 2026-12-09 02:39 Round 237: the future-time fix is in the throttle comparison only; stored data is not rewritten.
+- 2026-12-09 02:40 Round 238: the loop rejected the last prompt for having 8 numbered steps (limit 5). Rewritten with 5 steps. This overrides the brief's 8 step limit because the loop enforces 5.
+- 2026-12-09 02:40 Round 238: picked the throttle clock fix because it was the open item from round 237 and is small, testable and has no owner dependency.
+- 2026-12-09 02:40 Round 238: a saved time in the future is clamped to now, so a backwards clock blocks prompts for at most the normal cooldown. Reason: the old behaviour could block a feature until the clock caught up.
+- 2026-12-09 02:40 Round 238: Jev said ask (63%). Not used, because the brief forbids action ask. Jev is advisory only.

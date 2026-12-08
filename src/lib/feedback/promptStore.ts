@@ -3,8 +3,7 @@
 // state, and one that could not be read is not written over; no call throws.
 import { readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import { isFeatureKey } from './features';
-import { INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from './throttle';
-
+import { clampToNow, INITIAL_FEEDBACK_PROMPT_STATE, type FeedbackPromptState } from './throttle';
 
 function isPromptState(value: unknown): value is FeedbackPromptState {
   const v = value as FeedbackPromptState | null;
@@ -45,9 +44,10 @@ export async function saveFeedbackPromptState(state: FeedbackPromptState): Promi
   return !unread && setItem(STORAGE_KEYS.feedbackPrompt, JSON.stringify(state));
 }
 
-/** Counts one app launch: call once at start-up. Returns the new state, saved or not. */
+/** Counts one app launch: call once at start-up. Saves any prompt time later than now as now,
+ *  so a backwards clock change stops blocking after one cooldown. Returns the new state, saved or not. */
 export async function recordLaunch(): Promise<FeedbackPromptState> {
-  const state = await loadFeedbackPromptState();
+  const state = clampToNow(await loadFeedbackPromptState(), Date.now());
   const next = { ...state, sessionCount: state.sessionCount + 1 };
   await saveFeedbackPromptState(next);
   return next;

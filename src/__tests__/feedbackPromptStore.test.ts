@@ -79,6 +79,14 @@ test('recordLaunch adds one session per call and saves it', async () => {
   await expect(loadFeedbackPromptState()).resolves.toEqual({ ...INITIAL_FEEDBACK_PROMPT_STATE, sessionCount: 2 });
 });
 
+test('recordLaunch saves a prompt time later than now as now', async () => {
+  const now = jest.spyOn(Date, 'now').mockReturnValue(T0);
+  await saveFeedbackPromptState({ ...SAVED, lastPromptAt: T0 + 400 * 24 * 60 * 60 * 1000, lastPromptByFeature: { barcode_scan: T0 + 1 } });
+  await recordLaunch();
+  await expect(loadFeedbackPromptState()).resolves.toEqual({ ...SAVED, sessionCount: 4 });
+  now.mockRestore();
+});
+
 test('a record that could not be read is not written over', async () => {
   await saveFeedbackPromptState(SAVED);
   const read = jest.spyOn(secureStoreMock, 'getItemAsync').mockRejectedValue(new Error('keychain'));
