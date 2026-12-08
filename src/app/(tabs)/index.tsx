@@ -213,7 +213,7 @@ export default function DashboardScreen() {
             Same rule as the streak: until the first read lands, the gym store
             still holds its seed, so the card is not shown. A failed read cannot
             say whether today is logged, so it never offers a second log. */}
-        {gymLoading ? null : gymError ? (
+        {streakPending ? null : gymError ? (
           <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetchGym} />
         ) : (
           <GymStatusCard

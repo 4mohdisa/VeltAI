@@ -20536,3 +20536,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:14 Row 31 counter stays 0 of 10: this round fixes an app bug, so the counter is not advanced.
 - 2026-12-09 07:14 Food tab Retry question (calories card and link while an error notice shows): decided to keep the card and link visible whenever meals are held, with the error notice beside them, matching the held-rows rule. Not in this prompt; left for the next Food tab round.
 - 2026-12-09 07:14 Prompt limited to 5 numbered steps and one screen, per the notes' prompt limit.
+- 2026-12-09 07:17 Chose the Today gym card first: it is the smallest open gap in the screen already being fixed, and it reuses streakPending so no new flag is needed.
+- 2026-12-09 07:17 Kept the Row 31 exit counter at 0 of 10: the card fix is a new app bug fix in progress, so it resets the counter once it is built and tested.
+- 2026-12-09 07:17 Midnight re-read on the Today tab and the Gym tab dev seed streak stay parked (noted in Not fixed) because they need a wider change than one card.

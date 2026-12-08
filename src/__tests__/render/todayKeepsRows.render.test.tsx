@@ -67,6 +67,7 @@ const refreshWith = (tree: ReactTestRenderer, hangs: string) => {
   act(() => (scroll.props.onRefresh as () => void)());
 };
 
+const gymCard = (tree: ReactTestRenderer) => findAll(tree, (p) => typeof p.onLog === 'function');
 const macroRows = (tree: ReactTestRenderer) => findAll(tree, (p) => Array.isArray(p.rows));
 const streakLine = (tree: ReactTestRenderer) =>
   findAll(tree, (p) => p.children === en.dashboard.dayStreak_other.replace('{{count}}', '11'));
@@ -94,4 +95,19 @@ test('a gym read again keeps the streak already on screen', async () => {
   refreshWith(tree, '/api/gym/streak');
   // Was 0: the skeleton stood in for the streak until the read ended.
   expect(streakLine(tree).length).toBeGreaterThan(0);
+});
+
+test('a gym read again keeps the gym card already on screen', async () => {
+  const tree = await renderSummary();
+  expect(gymCard(tree).length).toBeGreaterThan(0);
+  refreshWith(tree, '/api/gym/streak');
+  // Was 0: the card left until the read ended.
+  expect(gymCard(tree).length).toBeGreaterThan(0);
+});
+
+test('a first gym read still holds back the streak and the gym card', async () => {
+  fetchMock.mockImplementation((url: string) => (url.includes('/api/gym/streak') ? new Promise(() => undefined) : online(url)));
+  const tree = await renderSummary();
+  expect(findAll(tree, (p) => p.accessibilityLabel === en.dashboard.streakLoading).length).toBeGreaterThan(0);
+  expect(gymCard(tree)).toHaveLength(0);
 });
