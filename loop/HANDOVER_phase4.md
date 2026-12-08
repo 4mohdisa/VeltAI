@@ -1,58 +1,55 @@
-HANDOVER: loop/phase4, rounds 234 to 251 (Row 14a feedback, Row 31 soak)
+HANDOVER: loop/phase4, rounds 252 to 266 (Row 31 soak)
 
 Rows
-- Row 14a went from PARTIAL to BUILT in round 251, after all final gates passed. Its notes still list two open items: the HealthKit chip, which waits on Row 11 screens, and a device check of both chip steps.
-- Row 31 (soak) is still in progress.
-- Rows 11 and 41 are unchanged.
+- No status word changed this session. Row 14a stays BUILT. Rounds 252 to 266 were added to the Row 31 notes (row line 43 of PHASE4_ROWS.md).
+- Clean rounds: 252, 253, 260, 261 and 263. Bugs were fixed in 255, 256, 257, 264, 265 and 266, so the exit counter (10 clean rounds in a row) is at 0.
 
-Built
-- Clock set backwards: clampToNow in throttle.ts moves future prompt times to now. It runs in every throttle check, in recordLaunch, in the Settings rating form, and in the chip's save and release.
-- Launch race: a feedback setting changed while hydrateFeedbackSettings is reading is no longer overwritten (store.ts, per-setting edit counts).
-- Chip: thumbs down opens "What went wrong?" (reason chips and an optional note). Thumbs up opens "What do you like?" (note only). Each step has Send and Skip. The chip now clears an open step when it sends, which fixes a reopen bug.
-- Backend: feature_rating accepts only the app's 13 feature keys. A Go test reads features.ts to check the app's keys are accepted. New tests cover the 401, the per-user 429 and the error shape.
-- Deletion and export tests now seed a rating with a note. PRIVACY_DATA.md now covers ratings and notes.
+Fixed this session
+- promptStore.ts: unknown top-level keys are dropped on load.
+- settings/store.ts:
+  - Sign-out now cancels an in-flight feedback launch read.
+  - The don't-ask list merges with the saved list after a failed or in-flight read (unread flag, per-feature changes, one shared read).
+- hooks.ts: Summary loads today's food log, not the Food tab's chosen day (hydrateTodayFoodLog).
+- onboarding/paywall.tsx: Restore is disabled while submitting, completion runs once under oncePerCompletion, and Continue is disabled while restoring.
+- Added property tests: throttle.property.test.ts, feedbackPromptStore.test.ts, stores.test.ts, foodStore.property.test.ts and foodStore.moves.property.test.ts. The last two share src/__tests__/helpers/foodStoreGen.ts.
+- mutations.ts and foodStore.ts: duplicates merged (patchItem, recompute, formatTime).
 
-Key files
-- src/components/feedback/FeatureFeedbackChip.tsx (FollowUpStep, DOWN_REASONS)
-- src/components/feedback/FeatureFeedbackHost.tsx (onRate forwards the note)
-- src/lib/feedback/throttle.ts, src/lib/feedback/promptStore.ts
-- src/lib/settings/store.ts
-- backend/internal/feedback/validate.go and feedback_test.go
-- backend/internal/auth/profile_delete_test.go and export_test.go
-- src/lib/i18n/locales/en.json (feedback.chip)
+Last full gate (checkpoint after round 261)
+- tsc 0 errors, Jest 669 suites and 5,803 tests passing, lint 0 findings, Go race 50 packages ok.
+- Rounds 263 to 266 ran only targeted tests.
 
-Decisions and why
-- The note holds the chosen reasons as English words, then the typed text, because the payload has no reason field.
-- An open step ignores the duringAction signal, because the host treats an open keyboard as an action.
-- In round 245, test edits went beyond one added line, with no assertion changed. The double-tap test now taps Skip twice.
-- The daily limit stays a rolling 24 hours, not a calendar day.
+Decisions
+- canRateFeature keeps both the 30-day and 24-hour limits. Whether Settings ratings share the chip's daily limit is Isa's call.
+- Nutrition's "Meals today" follows the Food tab's day; this is pinned as test.failing for Isa.
+- The don't-ask list lost its edit count, because the merge replaces it. The switch keeps its count.
+- Seeded tests use pickFrom from src/__tests__/helpers/seededPick.ts. fast-check is not used.
 
 Waiting on Isa
-- Accept the round 245 test edits.
-- Approve the reason and "What do you like?" wording.
-- Confirm paywall and trial stay on the server allowlist.
-- Decide how long feedback is kept.
-
-Last checkpoint (round 251)
-- tsc 0 errors.
-- Jest 666 suites and 5,767 tests, all passing.
-- Lint 0 findings.
-- Go race: 50 packages ok, 10 with no test files.
+- Goals "Add measurements" opens onboarding Measurements. Its Back goes to onboarding Preview and its Continue runs the whole onboarding flow.
+- Analytics from users without a subscription get a 402, and the app deletes the batch. The funnel events are lost.
+- The four items from the earlier handover: round 245 test edits, reason wording, paywall and trial allowlist, feedback retention.
 
 Gotchas
-- Use Node 22 and TZ=Australia/Adelaide.
-- In zsh, pass file lists to Jest through xargs.
-- Never use pgrep -fl.
-- Go tests need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
-- The host test is src/__tests__/featureFeedbackHost.render.test.tsx, not under render/.
-- The loop script edits the loop/ files.
-- The simulator can't sign in (no Clerk key).
+- Use Node 22, TZ=Australia/Adelaide, xargs for Jest lists in zsh, and never pgrep -fl.
+- Never run Prettier on whole files; it rewrites files in a style the repo doesn't use.
+- Two tests regex-match the useDashboard source text (summaryNoFabrication, hydrationErrorScreens).
+- The loop script edits the loop/ files. The simulator can't sign in.
 
-Not fixed
-- Nobody has checked on a device whether the keyboard covers either step's note box.
-- A setting change saved during the launch read can lose to that read, so the next launch may load the older value.
-- The database allows any feature name.
-- The feature_rated row in PRIVACY_DATA.md doesn't list paywall and trial.
-- A day with only failed scans shows 0 kcal on the calories card.
-- Carbs are floored at 0.
-- Strava and WHOOP imports don't count toward the streak.
+Spotted, not fixed
+- Goals: switching back to Custom resets the custom targets (goals.tsx:450).
+- Launch: the launch screen waits on the network for users already onboarded.
+- History: history.tsx:100 uses back() with no fallback.
+- Saved dishes: an edit from a stale id is dropped (mutations.ts:897).
+- WeekEnergyCard ignores a language change.
+- Delete: a refused delete comes back with no message.
+- Settings: a failed don't-ask write has no retry.
+- Duplicates:
+  - wholeNumber in three files
+  - the new-day effect in five screens
+  - RecipesList and SavedMealsList
+  - Restore logic in three screens
+  - pound-to-kilogram factor (0.453592 vs 0.45359237)
+  - three Gemini clients
+
+Next
+- Round 267: property tests on the offline queue's replay and discard paths.
