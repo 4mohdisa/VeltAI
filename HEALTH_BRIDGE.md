@@ -25,3 +25,7 @@ Lume reads Apple Health through **`@kingstinct/react-native-healthkit` 16.2.0**,
 - The purpose text is English only. It lives in `app.json`, not in the i18n JSON, so the ENGLISH_ONLY list in `localeParity.test.ts` (i18n keys) does not apply. `src/lib/i18n/infoPlist/es.json` and `fr.json` have no Health entry, so iOS shows the English text in Spanish and French until Isa adds translations.
 - The library is native: any existing development build must be rebuilt (`npx expo prebuild --clean`, then a new build) before Health works or the app starts with this change.
 - Device checks are in OWNER_CHECKS_phase4.md, Row 11. None have been run.
+
+## Node 22 install check (9 Dec 2026)
+
+`npm ci` under Node v22.23.5 (npm 10.9.9) installed from the lock file with no change to `package-lock.json`: no dependency moved. Installed versions match the lock file: `@kingstinct/react-native-healthkit` 16.2.0 and `react-native-nitro-modules` 0.37.2. The packages were first added under Node 24.16.0; the lock file is the same under Node 22.

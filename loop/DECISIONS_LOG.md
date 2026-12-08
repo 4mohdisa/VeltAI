@@ -19811,3 +19811,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:11 Library choice is left to Claude Code against the installed Expo SDK (compatibility first), recorded in HEALTH_BRIDGE.md.
 - 2026-12-09 00:11 Jev signal said ask (78%); action ask is not allowed by the brief, and the step is owner-free, so run was chosen.
 - 2026-12-09 00:11 Device checks and NSHealthShareUsageDescription review stay as owner checks, not blockers.
+- 2026-12-09 00:16 Round 183: the Jev ask signal is overridden because ask is not allowed and this step needs no Isa input.
+- 2026-12-09 00:16 Round 183: Row 11 set to BUILT with 'owner check pending'. Device checks (Health enable, Body Mass grant, weight added and seen on Goals) are in OWNER_CHECKS_phase4.md, per the rule that device steps are parked.
+- 2026-12-09 00:16 Round 183: the report's suggestion to add es and fr Health purpose text is not taken. ENGLISH_ONLY applies, so the text stays English.
+- 2026-12-09 00:16 Round 183: the report's Node 24 install issue is handled by an npm ci check under Node 22. The lock file is kept unless the Node 22 install proves it wrong.
+- 2026-12-09 00:16 Round 183: Row 41 Apple Health part is now unblocked by the bridge and is next after the checkpoint.
