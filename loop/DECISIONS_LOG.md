@@ -20362,3 +20362,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:37 Chose the full checkpoint: the round 295 report recommends it, and the last full gate was round 293, so rounds 292 to 295 have not been covered by a full run.
 - 2026-12-09 04:37 Counter stays at 0 until this checkpoint is green; a green full run counts as clean round 1 of 10.
 - 2026-12-09 04:37 Kept the rule of no two closing checks in a row for the same task: round 295 was the privacy test check, round 296 is a full suite on the whole app.
+- 2026-12-09 04:38 Chose the Food tab add and edit review as round 297: the handover names it as the next task and the soak has not covered it this cycle.
+- 2026-12-09 04:38 Kept the bug fix bounded to 20 lines in one file with a failing test first, so a soak round cannot turn into a feature change.
+- 2026-12-09 04:38 Did not use action ask. Jev suggested ask at 28 percent; Isa's standing rule is park and carry on, and no owner question is blocking this round.
+- 2026-12-09 04:38 Round 296 full checkpoint was green (tsc 0, Jest 686 suites and 5,834 tests, lint 0), so the exit counter moves from 0 to 1.

@@ -1,15 +1,14 @@
-# Lume Loop Notes: Phase 4 (9 Dec 2026)
+# Lume Loop Notes: Phase 4 (9 Dec 2026, after round 296)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (reset by round 294 Privacy AI change). Round 295 privacy tests green, no change.
-Last full checkpoint: 293 (tsc 0; Jest 685 suites, 5,830 tests; lint 0).
+Row 31 exit counter: 1 of 10 (round 296 full checkpoint green: tsc 0; Jest 686 suites, 5,834 tests; lint 0).
 
 ## Next
-1. Round 296: full checkpoint (tsc, full Jest, lint). Green = counter 1.
+1. Round 297: Food tab add and edit flows read review (Quick add, meal detail sheet, saved meals). Green or a fixed bug is handled per the soak rule; a new bug resets the counter.
 2. Then one soak screen per round. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -38,11 +37,11 @@ Unread queue (271 to 273): amendQueued, discardQueued and rebaseQueued search me
 Quick add and gym session after a deep link save: go to tab or stay (277, 278). Kept as is, pinned.
 Meal history back pill falls back to Home, not Food (282). Choice for Isa.
 feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 call back directly. Confirm they stay.
-Privacy AI switch on failed consent read: keep on (withdraw reachable) or disable until Retry works (294).
+Privacy AI switch on failed consent read: keep on (withdraw reachable) or disable until Retry works (294). Current: on.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
-Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; 0.453592 vs 0.45359237; three Gemini clients; saved dish edit from stale id (mutations.ts:897); queue key 'lume.offline.queue' typed out in 8 test files; isSessionExpired exported but unused; test files keep their own expo-router mock.
+Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; 0.453592 vs 0.45359237; three Gemini clients; saved dish edit from stale id (mutations.ts:897); queue key 'lume.offline.queue' typed out in 8 test files; isSessionExpired exported but unused; test files keep their own expo-router mock; privacy.tsx double blank line before return.
 Candidates unconfirmed: Goals Recommended to Custom overwrites custom targets (goals.tsx:450); WeekEnergyCard i18n not reactive; launch waits on network up to 15 s.
 Other: food pull to refresh blanks rows; profile edit while loading allows empty name; release builds show No plan yet (owner decision); WHOOP sessions have no label; gym history loads at most 200 sessions; offline sessions sit above newer server sessions until synced.
 Goals: target under 1,500 for male; switch off while targets load or fail; blank protein floor can leave carbs at 0. Food: calories card shows 0 kcal when a day has only failed scans.
@@ -53,16 +52,18 @@ Refused delete removes the row, which returns on refresh with no message. Long-p
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded, stored as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default. iOS does not report read denials. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.tsx and gym/session.tsx keep canGoBack branches; screen stays open after a save with nothing behind it (pinned).
-Rounds 286 to 292: double pushes fixed with pushOnce.
+Rounds 286 to 292 and 294 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy AI row disabled with Checking while loading; failed read shows Retry.
 
 ## Gotchas
-nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. The Pick type from seededPick shadows TypeScript's Pick. Global expo-router mock is in render/setup.ts; spy on router.canGoBack per test. One screen per prompt.
+nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. The Pick type from seededPick shadows TypeScript's Pick. Global expo-router mock is in render/setup.ts; spy on router.canGoBack per test. Many tests mock expo-router locally: a new hook must be added to each copy. One screen per prompt. BSD sed has no \b; use perl. jest.mock factories may only reference mock-prefixed variables.
 
 ## Not fixed
-Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. addUnread replaces the newer write's version with the older stored one when joining.
+Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. addUnread replaces the newer write's version with the older stored one when joining. isSessionExpired exported but unused.
 
 ## Loop log
 166 to 292: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings and checkpoints green. Bugs fixed: 275, 276 back fallbacks; 284 to 292 double pushes. Pinned with test.failing: 268, 272, 273.
 293: full checkpoint green, counter 1.
-294: Privacy AI row disabled with Checking while loading; failed read shows Retry; 4-case render test. Counter reset to 0.
-295: privacy render tests (10 suites, 48 tests) green, tsc 0, lint 0 on changed files. No changes. Counter still 0.
+294: Privacy AI row disabled with Checking while loading; failed read shows Retry; counter reset to 0.
+295: privacy render tests green, no change.
+296: full checkpoint green (tsc 0; Jest 686 suites, 5,834 tests; lint 0). Counter 1.
+297: Food add and edit flows read review (in progress).
