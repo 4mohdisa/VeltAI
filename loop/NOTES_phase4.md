@@ -1,18 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 317, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 318, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: no git, max 5 numbered steps, say built and tested (never verified). Prompts must say work only on loop/phase4.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 1 of 10 (316 ai-consent.tsx clean).
+Row 31 exit counter: 1 of 10 (316 ai-consent.tsx clean). Counter resets on any new bug.
 
 ## Next
-1. Round 317: soak src/app/ai-query.tsx. Fix only a shown bug, failing render test first.
-2. Then the next soak target. Any new bug resets the counter.
-3. Queue storage key export after the exit rule.
-4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 318: checkpoint (full tsc and full app Jest, no changes). Does not move the counter.
+2. Then soak src/app/insights.tsx (consent replace; title shows only during consent check).
+3. Any new bug resets the counter.
+4. Queue storage key export after the exit rule.
+5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+6. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ stale: npx expo prebuild --clean.
@@ -33,6 +34,7 @@ feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 go back directly. Priva
 Label scan 402 path (label-scan.tsx:150): router.back runs with the paywall. Keep or close to Food tab?
 App-wide double back (ai-consent Q, 310): one guard in closeOrFallback? Isa decides.
 Shared aiBrain 403 path (aiBrain.ts:231) pushes AI consent with unguarded navigate.
+AI query 402 (aiBrain.ts:220 to 223): hook returns '' so Ask Lume shows a false no-answer message and clears the question. Fix needs useAIQuery to return null on 402 plus a small screen change. Needs Isa's go-ahead.
 saveScannedItem (scan.ts:495) does not check a row is still ready; shared helper, Isa decides.
 
 ## Parked (post launch)
@@ -59,4 +61,4 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 
 ## Loop log
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
-310 and 312: soak clean. 311: ai-query double consent push fixed. 313: privacy.tsx double consent push fixed. 314: prompt rejected for 8 steps. 315: Food tab Save all double save fixed; counter reset. 316: ai-consent.tsx soak clean (counter 1 of 10). 317: soak ai-query.tsx.
+310, 312: soak clean. 311: ai-query double consent push fixed. 313: privacy.tsx double consent push fixed. 314: prompt rejected for 8 steps. 315: Food tab Save all double save fixed; counter reset. 316: ai-consent.tsx soak clean (counter 1 of 10). 317: ai-query.tsx soak clean; 402 hook issue found, parked for Isa. 318: checkpoint round (tsc and full Jest).

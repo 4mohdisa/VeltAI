@@ -20462,3 +20462,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:52 Chose ai-query.tsx over insights.tsx and privacy.tsx: both were already soaked clean (rounds 312 and 313), and ai-query is the next screen in the notes plan.
 - 2026-12-09 06:52 Round 316 (ai-consent.tsx) was clean, so the exit counter moves to 1 of 10.
 - 2026-12-09 06:52 Trimmed the notes to under 600 words: finished rounds are merged into the loop log, and open items are kept in full.
+- 2026-12-09 06:53 Round 318 is the checkpoint the loop note asked for: full tsc and full app Jest, no file changes.
+- 2026-12-09 06:53 The 402 fix in aiBrain.ts (useAIQuery returns null on 402) stays parked for Isa. It is a shared helper, and shared helpers stay unchanged without his go-ahead.
+- 2026-12-09 06:53 Exit counter is unchanged by a checkpoint round. The counter moves only on soak rounds.
