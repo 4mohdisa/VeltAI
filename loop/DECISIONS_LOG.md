@@ -19911,3 +19911,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:47 The Strava official Connect button file is recorded under Blocked on Isa. It is the blocker that came back twice. Not retried; the Strava card keeps the plain text label until Isa adds the zip to assets/brand/strava.
 - 2026-12-09 00:47 Chose the kJ rounding fix over the Goals notice: it is a correctness bug and needs no new string. The notice is queued next.
 - 2026-12-09 00:47 Jev ranks run at 73% and ask at 22%. Agreed with run. Ask is not used: the loop must not ask Isa.
+- 2026-12-09 00:48 Chose the full checkpoint over round 205 because five rounds changed shared stores and the report recommends it; the notes list it as the next item after round 204.
+- 2026-12-09 00:48 Round 204 (kJ floor on unrounded kcal) is marked done: tsc 0, 18 Goals render suites and 147 tests pass, lint clean.
+- 2026-12-09 00:48 Jev signals (run 93%, last task clean 89%) agree with the choice; no override.
+- 2026-12-09 00:48 Kept the 6,277 kJ display issue and the silent custom target raise in Parked and Next, because they are not fixed yet and the checkpoint does not change them.
+- 2026-12-09 00:48 Stop rule unchanged: no row is BUILT-to-stop until the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
