@@ -19959,3 +19959,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 01:02 Parked the 'reset done' toast with nothing to reset to, instead of asking Isa. The success message stays for now; the reason is that the fix is small and Isa can pick the wording later.
 - 2026-12-09 01:02 Ran the Go race gate with the full checkpoint, as the notes ask for it on a checkpoint round.
 - 2026-12-09 01:02 Did not reopen the Goals save path; round 214 fixed the one real gap (zero target through reset to recommended).
+- 2026-12-09 01:03 Chose the full checkpoint because Next step 1 of the notes says round 215 is a full checkpoint, and round 214 changed the Goals settings store, so the full suite and race gate have not run since.
+- 2026-12-09 01:03 Kept the Goals simulator check for a later soak round, since prebuild --clean is slow and the checkpoint gives a cheaper signal first.
+- 2026-12-09 01:03 Did not reopen the parked 'reset done' toast, since Isa has not decided its wording.
