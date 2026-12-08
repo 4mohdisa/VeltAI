@@ -19785,3 +19785,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:03 Native read errors return empty data instead of throwing, so the UI never breaks when Health is unavailable. Reason: the app must still work with Health off.
 - 2026-12-09 00:03 Adding steps and bodyMass to the read list is allowed now because the provider needs them; write access stays removed.
 - 2026-12-09 00:03 Jev ranked run at 86 percent; the choice matches it.
+- 2026-12-09 00:04 Chose Row 11 step 3b as the next task because the last report named it as NEXT and steps 1 to 3a are done.
+- 2026-12-09 00:04 Treated the automatic 'partly done' flag as the one allowed follow-up. The step 3a report lists no gaps in its own items, so this round moves on to 3b rather than repeating closing checks.
+- 2026-12-09 00:04 Kept to one component per prompt (getHealthProvider) because prompts with two or more components were rejected before (rounds 128, 132, 174).
+- 2026-12-09 00:04 Ignored the Jev stop-risk signal (risk 0.9, confidence 0.40) because the next action is run at 98% and the remaining work is small and fully specified, as in rounds 166 to 172.

@@ -8,19 +8,18 @@ One component per prompt. Prompts with two or more components get rejected.
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress: steps 1 and 2 done. Health is read only (write removed, readOnly.test.ts added).
+Row 11 in progress: steps 1, 2 and 3a done (real provider appleHealthProvider.ts, read only, tests pass). Step 3b in progress (round 176).
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 5642 tests) predates soak rounds 8 to 14.
 
 ## Next
-1. Row 11 step 3a (round 175): real provider module appleHealthProvider.ts, steps and bodyMass in the native read list, tests.
-2. Row 11 step 3b: getHealthProvider picks the real provider only when appleHealthEnabled and isAvailable(); tests.
-3. Row 11 step 4: Settings switch and permission text check (en only), one component per round.
-4. Checkpoint (tsc, full Jest) when usage allows.
-5. Row 41 Apple Health part after row 11.
-6. Row 31 soak rounds on screens with no round yet (Try again paths).
-7. Full Go race gate on a checkpoint round.
-8. Row 39 item 2 only after Isa picks a weigh-in source.
-9. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Row 11 step 3b (round 176): getHealthProvider returns appleHealthProvider only when appleHealthEnabled and isAvailable(); tests.
+2. Row 11 step 4: Settings switch and permission text check (en only), one component per round.
+3. Checkpoint (tsc, full Jest) when usage allows.
+4. Row 41 Apple Health part after row 11.
+5. Row 31 soak rounds on screens with no round yet (Try again paths).
+6. Full Go race gate on a checkpoint round.
+7. Row 39 item 2 only after Isa picks a weigh-in source.
+8. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 - Row 23 device: figure, Retry, goal scroll, activity, training days, body type, muscle rows, VoiceOver, grey flame, Strava card width.
@@ -38,10 +37,10 @@ Row 31 soak: rounds 1 to 14 done. Last full checkpoint (tsc 0, Jest 656 suites, 
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Owner: Clerk, SDK 57, npm audit, nested screens.
 
 ## Parked (post launch)
-Subscription reads server record twice. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test act() warnings. Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Strava Connect and Powered by Strava not wired. Streak test label numbering. Profile edit while loading or failed allows empty name. Release builds show 'No plan yet' on Today's plan (owner decision). Soak record lags repo.
+Subscription reads server record twice. Food tab pull to refresh blanks rows. Duplicated followToday and selectedFoodDate. Per 100 g maths repeated in detailRescale.ts and recipeIngredient.ts. Local SLOTS and round1 in label-scan.tsx. Test act() warnings. Prettier not a gate. Sex-matched figures. Muscle focus header dash while loading. Logging weight does not change profile weight (by design). Log weight refetch flashes skeleton. Blank ft/in has no black border. Body type cards could use BodyFigure decorative prop. Health body mass tested only against mock. Health provider does not persist requested status across relaunch (ponytail comment). Strava Connect and Powered by Strava not wired. Streak test label numbering. Profile edit while loading or failed allows empty name. Release builds show 'No plan yet' on Today's plan (owner decision). Soak record lags repo.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. Usage limit is not a stop reason. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, four metrics (steps, activeEnergy, bodyMass, workouts). Rounds 166 to 172: runs kept over Jev stop. Round 175: Row 11 step 3 split; this round builds only the provider module (rejected prompt covered two components). Native read errors return empty data.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Muscle heat map uses volume share, decorative for screen readers. Custom with no measurements stores zero targets (logged). Jev advisory only. Usage limit is not a stop reason. New strings en only, listed in ENGLISH_ONLY. Same-day: latest entry is chart point. Manual entries win over Health samples on same day. Health read off by default behind appleHealthEnabled. Weight sent in unit typed; failed save not queued offline. Row 41: no WHOOP file without Isa's terms. Strava logo kept in assets/brand/strava. bodyProgressInputs mapping (Deurenberg estimate, body type offsets, training volume 0 to 1 share) is my choice, needs confirming. Steps read only; 5 hour limit resets 4:40am Adelaide. Rows 37 and 38 moved to 3D project (BODY3D_PLAN.md, branch body3d): do not touch src/components/body, assets/body3d or body figure code. Row 39 is data only, no drawing. Settings cuisines use clay images. Row 42 Continue disabled until measurements are valid. HealthKit interface is read only, five read types (steps, activeEnergy, bodyMass, workouts, distanceWalkingRunning), no write type. Rounds 166 to 172: runs kept over Jev stop. Round 175: Row 11 step 3 split; step 3a built the provider module alone. Native read errors return empty data.
 
 ## Gotchas
 nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. LUME_TEST_LIVE_AI unset. Render tests are *.render.test.tsx in src/__tests__/render/ (never under src/app/). src/lib/data/index.ts lists hooks.ts exports by name: add new hooks there. Keep prompts to 4 to 5 short numbered steps and one component; over-sized prompts broke earlier rounds.
@@ -50,5 +49,6 @@ nvm use 22. Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://
 Rounds 14 to 165: repeated 5 hour usage limits, a missing branch rule (round 80), over-sized prompts (rounds 128, 132). No stop.
 Rounds 166 to 172: checkpoints and Row 11 steps 1 and 2.
 Round 173: read-only cleanup of appleHealth.ts, tsc clean.
-Round 174: Row 11 step 3 prompt rejected (asked for more than one component). Rewritten as round 175.
-Round 175: Row 11 step 3a, real provider module.
+Round 174: Row 11 step 3 prompt rejected (asked for more than one component).
+Round 175: Row 11 step 3a, real provider module appleHealthProvider.ts, tests pass. Auto flag 'partly done' received; no gaps named in its own items, so no repeat round.
+Round 176: Row 11 step 3b, getHealthProvider selection.

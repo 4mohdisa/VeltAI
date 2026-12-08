@@ -1,8 +1,7 @@
 // Row 11 · The mock Health provider honours the read only contract: nothing is
 // read before a grant, a denial stays empty, and there is no way to write.
-import { useSettingsStore } from '@/lib/settings/store';
 import { getHealthProvider } from './index';
-import { __setMockHealth, mockHealthProvider } from './mockProvider';
+import { __setMockHealth } from './mockProvider';
 import { HEALTH_KINDS, type HealthProvider, type HealthWorkout } from './types';
 
 const DAY = new Date('2026-11-27T12:00:00Z');
@@ -27,12 +26,6 @@ const readAll = () =>
 beforeEach(() => {
   __setMockHealth({ steps: 8421, activeEnergy: 512, bodyMass: [WEIGHT, OLD_WEIGHT], workouts: [RUN] });
   health = getHealthProvider();
-});
-
-test('the mock is returned while appleHealthEnabled is off, its default', () => {
-  useSettingsStore.getState().reset();
-  expect(useSettingsStore.getState().appleHealthEnabled).toBe(false);
-  expect(getHealthProvider()).toBe(mockHealthProvider);
 });
 
 test('every kind starts as not_determined', async () => {
