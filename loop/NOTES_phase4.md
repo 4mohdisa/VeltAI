@@ -1,18 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 325, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 326, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps, no git commands, say built and tested (never verified).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0. Round 324 fixed WeekStrip month label (week across two months). Round 325 is a full checkpoint. Needs 10 clean rounds in a row. Test-only fixes do not reset it; any new app bug does.
+Row 31 exit counter: 1 (round 325 full checkpoint clean). Needs 10 clean rounds in a row. Test-only fixes do not reset it; any new app bug does.
 
 ## Next
-1. Round 325: full checkpoint (tsc and full Jest). Pin WeekStrip render test clock to 9 Dec 2026 (test only). If clean, counter goes to 1.
-2. Any new app bug resets the counter.
-3. Queue storage key export after the exit rule.
-4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 326: soak src/app/food/calendar.tsx (month picker the week strip opens).
+2. Then soak src/app/profile/privacy.tsx (AI switch pushes ai-consent with navigate; see Parked).
+3. Any new app bug resets the counter.
+4. Queue storage key export after the exit rule.
+5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+6. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -54,12 +55,12 @@ Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it
 Use closeOrFallback for any close or back on a screen that can open with nothing behind it. Use pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. One-tap + logs 100 g per tap, by design.
 
 ## Gotchas
-nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. BSD sed has no \b; use perl. allText fails on history.tsx; use findAll. Network failures retried with real delays: use a 400 in tests. No git commands at all. Food tab is src/app/(tabs)/food.tsx.
+nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. BSD sed has no \b; use perl. allText fails on history.tsx; use findAll. Network failures retried with real delays: use a 400 in tests. No git commands at all. Food tab is src/app/(tabs)/food.tsx. WeekStrip render test clock pinned to 9 Dec 2026.
 
 ## Not fixed
-Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box. DB allows any feature name; only server checks the list. Saved sessionCount negative or fractional accepted. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining.
+Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box. DB allows any feature name; only server checks the list. Saved sessionCount negative or fractional accepted. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip shows one month name for a week spanning two months (fix shipped, wrap on narrow phones unverified). history.tsx day labels go stale past midnight.
 
 ## Loop log
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
-310, 312, 316, 317, 320, 321: soak clean. 311, 313, 315: double push and save fixes. 314: prompt rejected for 8 steps. 318: stale phase14Regression test (no app bug). 319: test-only fix. 322: history.tsx day labels fixed (counter reset). 323: week strip bug found; prompt rejected for 8 steps. 324: WeekStrip two-month label fixed (counter reset to 0, new test added).
-325: full checkpoint plus WeekStrip test clock pin.
+310, 312, 316, 317, 320, 321: soak clean. 311, 313, 315: double push and save fixes. 314: prompt rejected for 8 steps. 318: stale phase14Regression test (no app bug). 319: test-only fix. 322: history.tsx day labels fixed (counter reset). 323: week strip bug found; prompt rejected for 8 steps. 324: WeekStrip two-month label fixed (counter reset). 325: full checkpoint clean (698 suites, 5,855 tests, 0 type errors); WeekStrip test clock pinned. Counter 1.
+326: soak calendar.tsx.

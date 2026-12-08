@@ -20492,3 +20492,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:00 Folded in the WeekStrip render test clock pin from the report's spotted list; it is test-only and does not reset the exit counter.
 - 2026-12-09 07:00 Jev ranks run at 72 percent for the next action; agreed, no concrete reason to override.
 - 2026-12-09 07:00 Kept the 5 step limit from the notes instead of the brief's 8 steps, because round 314 and 323 prompts with 8 steps were rejected.
+- 2026-12-09 07:01 Round 325 checkpoint was clean (0 type errors, 698 suites and 5,855 tests pass), so the row 31 exit counter moves to 1.
+- 2026-12-09 07:01 Chose the calendar.tsx soak first because the last report recommends it and it is tied to this week's day and month changes; privacy.tsx goes next.
+- 2026-12-09 07:01 Kept the prompt to 5 numbered steps, per the standing notes rule.
+- 2026-12-09 07:01 Dropped the outdated Insights title note from Spotted; the title shows during and after the consent check.
+- 2026-12-09 07:01 No simulator flow this round: simulator and Maestro runs are only in row 23 and the soak rows, and this is a soak round on code and render tests.
