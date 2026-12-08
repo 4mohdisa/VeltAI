@@ -20231,3 +20231,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:36 Round 265 counts as not clean (bug found and fixed), so the exit counter stays at 0. Round 266 counts only if clean.
 - 2026-12-09 03:36 Kept the Profile and Subscription Restore duplicate parked, since the soak rounds are for bugs, not for refactors.
 - 2026-12-09 03:36 Jev ranked the same action at 94% run, which agrees with this choice.
+- 2026-12-09 03:38 Round 266 counted as a bug fix (Continue during restore), so the exit counter stays at 0.
+- 2026-12-09 03:38 Chose the offline queue property tests because the paywall paths are now covered both ways and the queue is an untested invariant area.
+- 2026-12-09 03:38 Kept the Restore duplication parked: a refactor is not a soak bug hunt round and the two Restore paths cannot race each other.
+- 2026-12-09 03:38 Did not run a simulator flow: the soak uses simulator flows only in row 23 and soak rows, and the simulator cannot sign in.
+- 2026-12-09 03:38 Row 39 item 2 and Row 41 Strava stay with Isa (owner checks); the rows keep their current status.
