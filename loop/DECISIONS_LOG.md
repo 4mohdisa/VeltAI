@@ -20465,3 +20465,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:53 Round 318 is the checkpoint the loop note asked for: full tsc and full app Jest, no file changes.
 - 2026-12-09 06:53 The 402 fix in aiBrain.ts (useAIQuery returns null on 402) stays parked for Isa. It is a shared helper, and shared helpers stay unchanged without his go-ahead.
 - 2026-12-09 06:53 Exit counter is unchanged by a checkpoint round. The counter moves only on soak rounds.
+- 2026-12-09 06:54 Chose the stale test fix first: the checkpoint red gate must be fixed, not left open (a red test gate is never a reason to stop). It is a two-string change to a test that pins old code, which Isa allows.
+- 2026-12-09 06:54 The soak counter does not move for this round: it is a test-only fix for a checkpoint failure, not a new app bug, and checkpoints do not move the counter.
+- 2026-12-09 06:54 Used the NOTES order (insights.tsx next) over the older handover (privacy.tsx next), because the notes are from round 318 and the handover is from round 312.
+- 2026-12-09 06:54 Prompt is 5 steps, and the report format is included as required.
