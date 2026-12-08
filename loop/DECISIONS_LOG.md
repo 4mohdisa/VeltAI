@@ -20186,3 +20186,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:15 Did not treat the 258 report's 'Round 257' NEXT line as a new task; it is the same fix already queued.
 - 2026-12-09 03:15 Soak exit counter stays at 0 of 10 until this fix and the round 259 property tests are clean.
 - 2026-12-09 03:15 Rows 39 item 2 and 41 Strava wait on Isa and owner files; not retried this round.
+- 2026-12-09 03:18 Chose the flagged follow-up first, because the last report was flagged for tests not run and the brief allows one follow-up round.
+- 2026-12-09 03:18 This round does not count as a clean soak round (closing check).
+- 2026-12-09 03:18 Round 259 property tests and the full checkpoint wait until the render tests pass.
+- 2026-12-09 03:18 Prompt kept to 4 numbered steps, under the 8 step limit.
