@@ -13,6 +13,8 @@
 import { useDashboard } from '@/lib/data';
 import { useGymStore } from '@/lib/data/gymStore';
 import { useFoodStore } from '@/lib/data/foodStore';
+import { addDays } from '@/lib/date/localDate';
+import { todayISO } from '@/lib/data/mappers';
 import { act, renderScreen } from './helpers';
 
 const STREAK = {
@@ -61,6 +63,17 @@ test('mounting Summary alone fetches the streak and the food log', async () => {
   expect(hit('/api/gym/streak')).toBe(true);
   expect(hit('/api/gym/sessions')).toBe(true);
   expect(hit('/api/food/logs')).toBe(true);
+});
+
+// Row 31, round 264: Summary shows today's food (useDailyMacros reads today), so it must
+// read today even when the Food tab is showing another day.
+test('Summary reads today’s food log while the Food tab shows a past day', async () => {
+  const today = todayISO();
+  useFoodStore.getState().setSelectedDate(addDays(today, -3));
+  renderScreen(<Probe />);
+  await settle();
+
+  expect(urls().filter((u) => u.startsWith('/api/food/logs'))).toEqual([`/api/food/logs?date=${today}`]);
 });
 
 test("the store takes the server's streak, so Summary stops showing its seed", async () => {

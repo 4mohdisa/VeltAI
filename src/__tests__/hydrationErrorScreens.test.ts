@@ -39,7 +39,7 @@ test("Summary's reads each report an outage instead of resolving regardless", ()
   // Without its own error each, Summary would call an outage a success and go
   // back to showing its seed as current.
   const hooks = code(src('lib/data/hooks.ts'));
-  expect(hooks).toMatch(/error: foodError, refetch: refetchFood \} = useHydration\(hydrateFoodLog\)/);
+  expect(hooks).toMatch(/error: foodError, refetch: refetchFood \} = useHydration\(hydrateTodayFoodLog\)/);
   expect(hooks).toMatch(/error: gymError, refetch: refetchGym \} = useHydration\(hydrateGym\)/);
 });
 

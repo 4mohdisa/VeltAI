@@ -20214,3 +20214,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:25 Chose the food log screens as the next soak target because the store logic under them is already covered by property tests and the screens were not yet read.
 - 2026-12-09 03:25 Kept the open follow-ups (move back gets a new id, withoutItem recomputes every meal, failed don't-ask write not retried) in Not fixed, since none is a fresh bug in this round.
 - 2026-12-09 03:25 Kept the soak to one method per round and a 5-step prompt, because the loop rejected an 8-step prompt before.
+- 2026-12-09 03:26 Counter set to 3 of 10 after clean round 263 (round 262 was a green checkpoint, not counted).
+- 2026-12-09 03:26 Chose the diff review for round 264: it is the next method in the rotation, read only except for real bugs, and needs no owner step.
+- 2026-12-09 03:26 Jev risk 1.0 noted as advisory. Continuing because the round is read-only apart from bug fixes with tests, all gates are green, and nothing points at a hosted service.
+- 2026-12-09 03:26 Duplicates found in the review go to Parked, not fixed, per the time box rule for polish and micro refactors.
+- 2026-12-09 03:26 Chose the diff review because it is the next method in the rotation and the notes list it as Next item 1.
+- 2026-12-09 03:26 Kept the prompt to 5 numbered steps. The loop note rejected a 6-step prompt, so this overrides the brief's 8-step allowance for this round.
+- 2026-12-09 03:26 Duplicates are named in the report and not refactored, to keep the soak round small and avoid new risk.
+- 2026-12-09 03:26 Jest runs only on tests for changed files, per the testing rules. Full suite waits for a checkpoint.

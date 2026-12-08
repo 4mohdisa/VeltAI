@@ -600,11 +600,15 @@ const planReasonForBuild = () => (isDevBuild() ? mockPlanReason : null);
  * any other screen either, so visiting Gym or Food after this still refetches
  * exactly as it did before. Add one in useHydration for everyone if it matters.
  */
+/** Today's food log, read on the day it runs, not the Food tab's chosen day: every food
+ *  number on Summary is today's. Summary reads again when the day changes. */
+const hydrateTodayFoodLog = () => hydrateFoodLog(todayISO());
+
 export function useDashboard() {
   const profile = useUserStore((s) => s.profile);
   const streak = useGymStore((s) => s.streak);
   const macros = useDailyMacros();
-  const { isLoading: foodLoading, error: foodError, refetch: refetchFood } = useHydration(hydrateFoodLog);
+  const { isLoading: foodLoading, error: foodError, refetch: refetchFood } = useHydration(hydrateTodayFoodLog);
   const { isLoading: gymLoading, error: gymError, refetch: refetchGym } = useHydration(hydrateGym);
   const { refetch: refetchProfile } = useHydration(hydrateProfile);
   const refetch = useCallback(() => {
