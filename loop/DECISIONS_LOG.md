@@ -20299,3 +20299,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:08 Round 280 full checkpoint counted clean (tsc 0, Jest 677 suites and 5,820 tests, lint 0), so the exit counter moves to 4 of 10.
 - 2026-12-09 04:08 Round 281 is the addUnread test cleanup, as Jev ranked it first (97%) and the loop note already planned it.
 - 2026-12-09 04:08 No status word changed. Row 31 stays PARTIAL until its exit rule is met.
+- 2026-12-09 04:09 Chose the diff review: Maestro install is an owner step, and the storage key export is parked as a duplicate that needs a src/lib round.
+- 2026-12-09 04:09 Round 281 counted as clean (addUnread test uses the shared helper, tsc 0, lint 0, breakage check passed), so the soak counter moves to 5 of 10.
+- 2026-12-09 04:09 Round 282 is read only and makes no source change, so any finding is logged and does not change code.
+- 2026-12-09 04:10 Rewrote the rejected prompt to 5 numbered steps (the loop limit) and kept the same round 282 task from the notes.
+- 2026-12-09 04:10 Chose the read-only review over the storage key export: the export touches src/lib and the notes put the review first.
+- 2026-12-09 04:10 Kept the full checkpoint for when the exit counter reaches 9, as the notes say.
+- 2026-12-09 04:10 Kept Row 31 PARTIAL and Row 39 item 2 and Row 41 waiting on Isa's input, per the notes.
