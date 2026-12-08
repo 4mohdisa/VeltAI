@@ -6,15 +6,15 @@ One task per prompt. Max 5 numbered steps per prompt. Every prompt must say to w
 
 ## Status
 BUILT: 11 (owner check pending), 36, 37, 38, 39 (data only), 40, 41 (owner check pending), 42.
-PARTIAL: none (row 41 status to be confirmed in round 195).
-Row 31 soak: rounds 1 to 14 done. Exit rule (10 clean rounds in a row) not met.
+PARTIAL: none. Row 41 confirmed BUILT in round 195 (handover PARTIAL is stale).
+Row 31 soak: rounds 1 to 15 done. Exit rule (10 clean rounds in a row) not met.
 
 ## Next
-1. Round 195: Row 11 stale appleHealth.ts comments fixed, Apple Health owner steps merged into one Row 11 list, row 41 status confirmed.
-2. Row 31 soak rounds on screens with no round yet.
-3. Full Go race gate on a checkpoint round.
+1. Round 196: Row 31 soak, gym history and Strava label read (method 1).
+2. Row 31 soak rounds on screens with no round yet (Goals, Food tab, Settings).
+3. Full Go race gate and full Jest run on a checkpoint round.
 4. Row 39 item 2 only after Isa picks a weigh-in source.
-5. Row 41 follow-up (post launch): WHOOP Powered by Strava style label, after WHOOP terms and logos.
+5. Row 41: wire the official Connect with Strava button once Isa adds the file; record source and SHA-256 in BRAND_ASSETS.md.
 6. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md, do not copy here)
@@ -47,5 +47,6 @@ Rounds 187 to 190: Row 41 Strava button, backend strava field, Powered by Strava
 Round 191: Row 11 permission failure fix done.
 Round 192: act() warning fixed in settingsAppleHealth stored-setting test.
 Round 193: docs fixes for OWNER_CHECKS and SUBMISSION_READINESS. Flagged (tests not run).
-Round 194: follow-up for 193. tsc and localeParity run, stale lines fixed in OWNER_CHECKS and appleHealth.ts header.
-Round 195: Row 11 stale comments and owner check merge; Row 41 status check (handover says PARTIAL, notes say BUILT).
+Round 194: follow-up for 193. tsc and localeParity run, stale lines fixed.
+Round 195: Row 11 stale comments and owner check merged into one 11-step list; Row 41 confirmed BUILT.
+Round 196: scheduled, Row 31 soak on gym history and Strava label.

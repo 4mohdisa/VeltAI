@@ -19874,3 +19874,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:34 Round 195: added a Row 41 status check because the handover says PARTIAL while the notes say BUILT. The strict rule needs one status that matches the open items.
 - 2026-12-09 00:34 Round 195: ran instead of ask (ask is not allowed). Jev ranked run 65%.
 - 2026-12-09 00:34 Round 195: no simulator flow, because the change is comments and docs only, and simulator flows run only in row 23 and the soak rows.
+- 2026-12-09 00:35 Row 41 confirmed BUILT (owner check pending) because the Round 195 report found no open build item; the handover's PARTIAL is stale.
+- 2026-12-09 00:35 Chose gym history for the next soak round because the Strava label and backend strava field were the newest changes and have had no bug round yet.
+- 2026-12-09 00:35 Kept the Strava button wire-in as a next step, not a current task, because the official file has not arrived from Isa.
+- 2026-12-09 00:35 Health purpose text stays English only under Isa's 25 Nov override, so the Row 11 'purpose strings in all languages' wording is treated as superseded.
