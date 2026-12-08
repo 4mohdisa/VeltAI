@@ -1,49 +1,53 @@
-HANDOVER: loop/phase4, Row 31 soak, rounds 267 to 281
+HANDOVER: loop/phase4, Row 31 soak, rounds 282 to 296
 
 Rows
-No status word changed in PHASE4_ROWS.md. Row 31 stays in soak. The Row 31 log (line 43) has lines for rounds 267, 268, 270, 271, 273, 274, 275, 276, 277 and 278. There is no line for 272 or 281, and none for the checkpoints. Nothing is in progress.
+No status word changed in PHASE4_ROWS.md this session. Row 31 is still in soak, and no new Row 31 log lines were written. Rounds 282 and 283 were clean. Rounds 284 and 286 to 292 found double-push bugs, and round 294 fixed the Privacy AI switch, so the exit counter reset. Rounds 293, 295 and 296 were clean (296 was a full checkpoint). Nothing is in progress.
 
 Built
-- Property tests on the offline queue (src/lib/offline/queue.ts) in src/__tests__:
-  - queueReplayDiscard.property.test.ts
-  - queueSequenceResume.property.test.ts
-  - queueAccountSwitch.property.test.ts
-  - addUnread.property.test.ts
-  - amendDiscardUnread.property.test.ts
-  - rebaseUnread.property.test.ts
-- Shared test helpers in src/__tests__/helpers:
-  - unreadQueue.ts (storeUnread, read control), used by the last three files above.
-  - faultyServer.ts now passes the request path to the fault picker.
-- Back fallback fixed with closeOrFallback('/(tabs)/food') from src/lib/nav.ts:
-  - src/app/food/history.tsx (day row), tested in render/foodHistoryBackFallback.
-  - src/app/food/calendar.tsx (day pick and 3 Close buttons), tested in render/foodCalendarBackFallback.
+- Double-tap guard: direct router.push calls now go through pushOnce from usePushOnce (src/lib/nav.ts). Each has a render test that fails on the old code:
+  - profile/account.tsx (Delete account row)
+  - insights.tsx (both Ask Lume entries share one guard)
+  - energy.tsx
+  - dashboard/training.tsx
+  - dashboard/nutrition.tsx (meal row)
+  - gym/streak.tsx (Log a gym session, freezes)
+  - profile/goals.tsx (Add your measurements, destination unchanged)
+  - gym/session.tsx (exercise progress)
+- Tests are in src/__tests__/render/*DoubleTap*.render.test.tsx.
+- 16 gym session test files got `useFocusEffect: () => undefined` in their local expo-router mocks, because usePushOnce calls it.
+- src/app/profile/privacy.tsx:
+  - The AI row is disabled with "Checking…" while consent loads.
+  - A failed read shows LoadFailedNotice with Retry.
+  - One readConsent useCallback serves both useFocusEffect and Retry.
+  - New en-only keys settings.privacyDetails.aiChecking and aiLoadFailed, both added to ENGLISH_ONLY in localeParity.test.ts.
+  - Test: privacyAiSwitch.render.test.tsx.
 
-Last full gate (round 279)
-tsc 0, Jest 677 suites and 5,820 tests, lint 0, Go race 50 packages ok. Round 280 confirmed the same app numbers.
+Last checkpoint (round 296)
+tsc 0 errors, Jest 686 suites and 5,834 tests passing, lint 0 errors and 0 warnings.
 
 Decisions
-- Queue bugs are pinned with test.failing for Isa, not fixed:
-  - amendQueued, discardQueued and rebaseQueued look up writes in memory only, so a change to an unread write is lost (rounds 272 and 273).
-  - addUnread drops the stored write's edits when it joins two writes under one key.
-- quick-add.tsx:123 and gym/session.tsx:472 keep their own canGoBack branches on purpose. With nothing behind, the screen stays open after a save. Tests pin this.
-- Kill-mid-send tests only cover replays. The first-try kill gap in runOrQueueSequence (queue.ts around lines 254 to 323) is parked.
+- On a failed consent read the AI switch stays on and enabled, so withdraw stays reachable. This keeps the earlier deliberate fallback. Isa to confirm.
+- Scan accuracy check: the "Ask me for feedback" switch only covers feature chips (store.ts:71), so this is treated as a product question, not a bug.
+- quick-add.tsx and gym/session.tsx:472 keep their canGoBack stay-open branch on purpose.
 
 Waiting on Isa
-- How to fix the unread amend, discard and rebase loss and the edits merge.
-- The first-try kill gap.
-- Confirm decision 9b (it isn't written down in the repo): a different account signing in drops the other account's queued writes.
-- After a save from a deep link, stay on the screen or go to the tab?
-- Earlier items: Goals "Add measurements" opens onboarding; analytics 402 loses funnel events.
+- Privacy AI switch behaviour on a failed read.
+- feedback.tsx:82, leaving.tsx:120 and delete-account.tsx:101 go back directly.
+- Should Add your measurements keep opening onboarding?
+- Scan accuracy check versus the switch.
+- Meals today on Macros (test.failing).
+- Earlier: unread queue amend, discard and rebase; the first-try kill gap; decision 9b; the Meal history back pill falling back to Home.
 
 Gotchas
-- Use Node 22 (the shell defaults to 24) and TZ=Australia/Adelaide. Pass Jest file lists through xargs in zsh. Never use pgrep -fl. Never run Prettier on whole files.
-- The Pick type from seededPick shadows TypeScript's Pick.
-- The global expo-router mock is in render/setup.ts. Spy on router.canGoBack per test.
+- Use Node 22 (nvm use 22) and TZ=Australia/Adelaide. Run Jest with --ci and pass file lists through xargs.
+- BSD sed has no \b; use perl.
+- jest.mock factories may only reference mock-prefixed variables.
+- Many tests mock expo-router locally, so a new hook must be added to every copy.
 
 Spotted, not fixed
-- The storage key 'lume.offline.queue' is typed out in 8 test files; queue.ts keeps it private. Exporting it needs a round that allows src/lib changes.
-- When addUnread joins, it replaces the newer write's version with the older stored one.
-- Earlier list unchanged: duplicated helpers, WeekEnergyCard ignores a language change, a refused delete comes back with no message.
+- The queue storage key is typed out in 8 test files.
+- isSessionExpired is exported but unused outside queue.ts.
+- privacy.tsx has a double blank line before return.
 
 Next
-Export the queue storage key, or add it to STORAGE_KEYS, and use it in place of the hand-typed copies.
+A read-only bug hunt of the Food tab add and edit flows (Quick add, meal detail sheet, saved meals).
