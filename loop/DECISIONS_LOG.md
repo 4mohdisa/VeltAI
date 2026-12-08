@@ -20549,3 +20549,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:21 Accepted the gym/log-session.tsx no-change decision from round 338: the screen shows only the error notice when it has no data, the notice is not held content, and the skeleton is the safety gate that stops saves before a gym read lands. No test added.
 - 2026-12-09 07:21 Chose nutrition.tsx first because it is a confirmed held-row bug with a clear fix. The type check and changed-file Jest run are folded into this round to clear the flagged report.
 - 2026-12-09 07:21 Left the Gym streak and midnight Today items queued, one per round, so the counter stays honest.
+- 2026-12-09 07:22 Chose the calorie card skeleton fix first: it is the open NEXT item from the latest report and matches the same re-read bug already fixed on the week chart.
+- 2026-12-09 07:22 Used the screen's existing pending rule (loading && meals.length === 0) instead of a new helper, per the shared-helpers-stay-unchanged decision.
+- 2026-12-09 07:22 Kept the Row 31 exit counter at 0 of 10: this is a new app bug, so the counter stays reset until the next clean checkpoint.
+- 2026-12-09 07:22 Gym streak (gym.tsx:63) and midnight Today macros stay open as the next two soak items; no change this round.

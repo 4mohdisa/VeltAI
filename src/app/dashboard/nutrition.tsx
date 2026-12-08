@@ -141,7 +141,7 @@ export default function NutritionDetailScreen(): JSX.Element {
           />
           <View style={{ gap: space.sm }}>
             <ChartHeader title={t('nutrition.caloriesToday')} note={formatRelativeDate(fromIso(today))} hero />
-            {loading ? (
+            {pending ? (
               <Skeleton height={SEC_H} rounded={radius.xl} />
             ) : (
               <View
