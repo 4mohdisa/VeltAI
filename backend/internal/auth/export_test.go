@@ -208,6 +208,9 @@ func TestPG_ExportHasOnlyCallerRowsAndNoTokens(t *testing.T) {
 	if !strings.Contains(body, `"platform":"android"`) {
 		t.Errorf("export is missing the caller's push token row")
 	}
+	if !strings.Contains(body, `"kind":"feature_rating"`) || !strings.Contains(body, `"rating":"down"`) || !strings.Contains(body, a+"_rating_note") {
+		t.Errorf("export is missing the caller's feature rating or its note")
+	}
 	for _, secret := range []string{"access_token", "refresh_token", "_access_secret", "_refresh_secret", a + "_state", a + "_push_secret", a + "_device"} {
 		if strings.Contains(body, secret) {
 			t.Errorf("export contains token material %q", secret)

@@ -131,7 +131,8 @@ func seedOAuthState(t *testing.T, pool *pgxpool.Pool, id string) {
 }
 
 // seedRestOfUserTables gives a seeded user one row in each UserTables table
-// that seedUser and seedOAuthState do not reach. Every row hangs off profiles,
+// that seedUser and seedOAuthState do not reach, and a feature rating with a
+// note beside the feedback message. Every row hangs off profiles,
 // so seedUser's cleanup removes them.
 func seedRestOfUserTables(t *testing.T, pool *pgxpool.Pool, id string) {
 	t.Helper()
@@ -161,6 +162,7 @@ func seedRestOfUserTables(t *testing.T, pool *pgxpool.Pool, id string) {
 		`INSERT INTO debug_reports (user_id, client_id, captured_at, title, severity, kind, area, trigger)
 		  VALUES ($1, $1 || '_report', now(), 'title', 'low', 'bug', 'food', 'button')`,
 		`INSERT INTO feedback (user_id, category, message) VALUES ($1, 'idea', 'message')`,
+		`INSERT INTO feedback (user_id, kind, feature, rating, message) VALUES ($1, 'feature_rating', 'goals', 'down', $1 || '_rating_note')`,
 		`INSERT INTO ai_daily_usage (user_id, day, count) VALUES ($1, '2026-01-01', 1)`,
 		`INSERT INTO push_tokens (user_id, token, platform) VALUES ($1, $1 || '_device', 'ios')`,
 	} {

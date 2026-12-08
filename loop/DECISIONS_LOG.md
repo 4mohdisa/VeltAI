@@ -20134,3 +20134,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:56 Chose the backend route audit: it is the next unchecked item in the 14a audit list, and the throttle audit in round 248 passed with no change.
 - 2026-12-09 02:56 Kept the prompt to one route and five steps, per the one component per prompt rule.
 - 2026-12-09 02:56 Row 14a stays PARTIAL until all audit items pass; HealthKit chip and keyboard check stay as owner checks.
+- 2026-12-09 02:58 Chose the deletion and export audit because the loop flagged the last report for a type check or tests not run; this round runs tsc and the feedback Jest and Go tests as its gate, so the flag is cleared without spending a separate round on closing checks.
+- 2026-12-09 02:58 Kept the server feedback allowlist of 13 app keys (11 features plus paywall and trial) from round 249, pending Isa's confirmation of paywall and trial in Blocked on Isa.
+- 2026-12-09 02:58 Did not add a status change to Row 14a; it stays PARTIAL until every audit item passes.

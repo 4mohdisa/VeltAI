@@ -90,7 +90,11 @@ Extra fields beyond the table:
   `supabase/migrations/20261123000001_feedback.sql` and
   `supabase/migrations/20261130000001_feedback_feature_rating.sql`.
 - **Sent only when** the user taps Send or Send rating on Settings → Help and
-  feedback. A rating carries the feature key, up or down, and an optional note.
+  feedback, or answers the chip shown after using a feature (thumbs up or down,
+  then Send or Skip). A rating carries the feature key, up or down, and an
+  optional note; Skip sends no note.
+- **Stored for a rating**: the feature key, up or down and the optional note, in
+  the same `feedback` table as messages.
 - **Read back** by the same user only, in My feedback (`GET /api/feedback`).
 - **Switch**: "include app version and device model" is off by default. Only
   the app version and the device model name are behind it; the app does not
@@ -102,6 +106,10 @@ Extra fields beyond the table:
 | --- | --- | --- | --- | --- | --- |
 | `category` (name: bug, idea, account, other) | Yes | Yes | `feedback.category` | Lume backend and its own database | Sort messages by kind. |
 | `message` (free text, 1 to 2000 characters after trimming) | Yes | Yes | `feedback.message` | Lume backend and its own database | The user's message. |
+| `kind` (name: message, feature_rating) | No, message when absent | Yes for a rating | `feedback.kind` | Lume backend and its own database | Tell messages and ratings apart. |
+| `feature` (name: a feature key from `src/lib/feedback/features.ts`), rating only | Yes for a rating | Yes for a rating | `feedback.feature` | Lume backend and its own database | Which feature was rated. |
+| `rating` (name: up, down), rating only | Yes for a rating | Yes for a rating | `feedback.rating` | Lume backend and its own database | Whether the feature was useful. |
+| `note` (free text, at most 2000 characters after trimming; after thumbs down it starts with the chosen reasons), rating only | No | Only when typed or reasons are chosen, then Send | `feedback.message` | Lume backend and its own database | Why the user rated it that way. |
 | `app_version` (version label with the build number, for example "1.4.0 (12)", at most 64 characters) | No | No, only when the switch is on | `feedback.app_version` | Lume backend and its own database | Tie a report to the build it came from. |
 | `device_model` (device model name from `expo-device`, at most 64 characters) | No | No, only when the switch is on | `feedback.device_model` | Lume backend and its own database | Reproduce device-specific problems. |
 | user id | Yes | Yes, taken from the sign-in token, not sent in the body | `feedback.user_id` | Lume backend and its own database | Attribute the message to its author. |
@@ -109,6 +117,7 @@ Extra fields beyond the table:
 
 - **Access and deletion**: feedback rows are included in Export my data
   (`GET /api/export`) and are deleted with the profile (`on delete cascade`).
+  This covers feature ratings and their notes.
 - **Retention**: not defined in code, owner to decide.
 
 ## Account data
