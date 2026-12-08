@@ -27,9 +27,11 @@ export async function loadFeedbackPromptState(): Promise<FeedbackPromptState> {
     unread = false;
     const parsed: unknown = JSON.parse(raw ?? 'null');
     if (!isPromptState(parsed)) return INITIAL_FEEDBACK_PROMPT_STATE;
-    // A key from an older or newer build is dropped, so only known features are throttled.
+    // A key from an older or newer build is dropped, so only known fields are kept and
+    // only known features are throttled; a dropped key is not written back.
     return {
-      ...parsed,
+      sessionCount: parsed.sessionCount,
+      lastPromptAt: parsed.lastPromptAt,
       lastPromptByFeature: Object.fromEntries(
         Object.entries(parsed.lastPromptByFeature).filter(([k, v]) => isFeatureKey(k) && typeof v === 'number'),
       ),

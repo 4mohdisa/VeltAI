@@ -20159,3 +20159,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:06 Round 253 was clean (comment only), so the exit counter is now 2 of 10.
 - 2026-12-09 03:06 Settings ratings sharing the chip's 24 hour limit stays an open Isa ruling. No code change until Isa answers.
 - 2026-12-09 03:06 Row 39 item 2 and Row 41 Strava Connect stay parked until Isa supplies the input they need. Neither blocks the loop.
+- 2026-12-09 03:09 Round 254 found duplicated logic only, no bug, so the exit counter moves from 2 to 3 of 10. Reason: the counter resets only on a new bug.
+- 2026-12-09 03:09 Kept the method order: round 255 is property tests on promptStore, as the notes planned. Reason: it is the next method in the order and a well-defined target.
+- 2026-12-09 03:09 Parked the repeated ApiError 404 check and the repeated ai_daily_limit_reached check for a later round. Reason: a shared helper needs a decision on where it lives, and micro refactors are parked by the brief.
+- 2026-12-09 03:09 Parked saveFoodPreferences vs storeInSession merge and the hhmm vs formatTime duplicate. Reason: the first changes a rare error case, the second is outside the changed files.
+- 2026-12-09 03:09 Row 39 and Row 41 stay PARTIAL in the notes until Isa's inputs arrive. Reason: the brief allows BUILT only when every item is done; owner inputs are parked on OWNER_CHECKS_phase4.md.
