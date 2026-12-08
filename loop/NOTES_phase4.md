@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 305, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 306, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must say: work only on loop/phase4, no git commands. Max 5 numbered steps per prompt.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must say: work only on loop/phase4, no git commands. Max 5 numbered steps per prompt. Say built and tested, never verified (Isa verifies).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 1 of 10 (checkpoint 304 green).
+Row 31 exit counter: 0 of 10 (reset at round 305, New recipe double tap fix).
 
 ## Next
-1. Round 305: read only soak of New recipe (src/app/food/new-recipe.tsx), which shares useFoodSearch. Clean makes counter 2 of 10.
+1. Round 306: read only soak of My Meals Recipes list (src/components/food/RecipesList.tsx and its screen).
 2. Then one soak screen per round: Food tab day list and calorie card. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -38,14 +38,15 @@ Other: food pull to refresh blanks rows; profile edit allows empty name while lo
 Goals: target under 1,500 for male; switch off while targets load or fail; blank protein can leave carbs 0. Food: calories card shows 0 kcal when a day has only failed scans.
 14a: follow-up step ignores duringAction; FeatureRatingForm ignores false from saveFeedbackPromptState; chip save does not wait before duringAction changes.
 Refused delete removes the row with no message. Long-press Delete meal is hard to find. Saved dish edit from stale id: unsaveFood(item.id) in detail.tsx:338.
+New recipe: Retry keeps the error on screen for the 250 ms debounce before the skeleton (minor).
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept unrounded as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; iOS does not report read denials. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.tsx and gym/session.tsx keep canGoBack branches (pinned).
 Rounds 286 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy AI row disabled with Checking while loading; failed read shows Retry.
-Round 299 to 301: Calendar and Meal history full error only when no rows or dots held; useLoggedDays merges held days with server days.
-Round 302: useFoodSearch tracks an answered state; typed query with no answer counts as loading. Test foodSearchDebounceNoMatches.render.test.tsx. One-tap + logs 100 g per tap, by design.
+Rounds 299 to 302: Calendar and Meal history full error only when no rows or dots held; useLoggedDays merges held days with server days. useFoodSearch tracks an answered state. One-tap + logs 100 g per tap, by design.
+Round 305: New recipe Add to recipe double tap fixed with a ref guard in commitQty; test newRecipeAddDoubleTap.render.test.tsx.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth.
@@ -54,8 +55,8 @@ nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://
 Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box. DB allows any feature name; only server checks the list. Saved sessionCount negative or fractional accepted. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining.
 
 ## Loop log
-166 to 301: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history and week strip fixes. Checkpoint green at 296.
-302: Search flash fixed (useFoodSearch answered state), counter 0.
-303: New recipe soak prompt rejected for 8 steps. Reissued as checkpoint.
-304: Checkpoint green (tsc 0; Jest 690 suites, 5,842 tests, 10 snapshots). No files changed. Counter 1 of 10.
-305: New recipe read only soak issued (5 steps). Result to be recorded next round.
+166 to 301: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history and week strip fixes.
+302: Search flash fixed (useFoodSearch answered state).
+304: Checkpoint green (tsc 0; Jest 690 suites, 5,842 tests, 10 snapshots). Counter 1 of 10.
+305: New recipe read only soak found a double tap bug (duplicate Oats row). Fixed with a ref guard, render test added. Counter reset to 0.
+306: RecipesList soak issued (read first, fix only if a bug is found).

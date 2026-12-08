@@ -20412,3 +20412,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:55 Checkpoint 304 was green (tsc 0, Jest 690 suites and 5,842 tests), so the counter is 1 of 10 and this clean round should make it 2 of 10.
 - 2026-12-09 04:55 Queue key export stays after the exit rule because it changes src/lib and would reset the counter if it found a bug.
 - 2026-12-09 04:55 Row 31 stays PARTIAL. No stop: the row is not met and other rows remain open.
+- 2026-12-09 04:56 Round 305 double tap bug in New recipe fixed with a ref guard; Row 31 exit counter reset to 0 of 10 (rule: any new bug resets the counter).
+- 2026-12-09 04:56 Chose RecipesList soak next, as the report suggests: new recipes land there after save, so it is the next risk after the New recipe fix.
+- 2026-12-09 04:56 Prompt says 'built and tested', never 'verified', because the loop check flagged 'verified' wording and Isa verifies.
+- 2026-12-09 04:56 New recipe Retry keeps the error on screen for the 250 ms debounce before the skeleton: minor, parked, Retry still works.
