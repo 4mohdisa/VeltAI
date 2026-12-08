@@ -11,11 +11,12 @@
 // A failed call reports `error` and keeps whatever dots it already had, so the
 // caller can say "couldn't load" instead of passing an outage off as an empty
 // log (the same contract as useHydration's callers in ./hooks).
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 import { api } from '@/lib/api';
 import { addDays, fromIso, isoDate } from '@/lib/date/localDate';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { useFoodStore } from './foodStore';
 import type { Async } from './hooks';
 
 /** `data` and `isLoading` follow Async like useGoals; `days` and `loading` are
@@ -72,7 +73,19 @@ export function useLoggedDays(): LoggedDays {
     setNonce((n) => n + 1);
   }, []);
 
-  return { data: days, days, isLoading: loading, loading, error, refetch };
+  // A day this device holds is told by its own rows: the first meal logged puts its dot on,
+  // and the last one deleted takes it off, before the next read.
+  const byDate = useFoodStore((s) => s.byDate);
+  const shown = useMemo(() => {
+    const out = new Set(days);
+    for (const [day, meals] of Object.entries(byDate)) {
+      if (meals.some((m) => m.items.length > 0)) out.add(day);
+      else out.delete(day);
+    }
+    return out;
+  }, [days, byDate]);
+
+  return { data: shown, days: shown, isLoading: loading, loading, error, refetch };
 }
 
 // --- pure calendar helpers, exported so the node suite can test them directly ---

@@ -5,6 +5,7 @@
 import TestRenderer from 'react-test-renderer';
 
 import { useLoggedDays } from '@/lib/data/foodDays';
+import { useFoodStore } from '@/lib/data/foodStore';
 import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 
 import { mountHook } from './helpers/useApiHarness';
@@ -28,7 +29,11 @@ const refetch = async (state: ReturnType<typeof useLoggedDays> | undefined) => {
   await settle();
 };
 
-beforeEach(() => mockDays.mockReset());
+// The dev build seeds today's meals; these tests read the server's days alone.
+beforeEach(() => {
+  mockDays.mockReset();
+  useFoodStore.setState({ byDate: {} });
+});
 
 test('success: the logged dates come back with no error', async () => {
   mockDays.mockResolvedValueOnce(['2026-11-24', '2026-11-25']);

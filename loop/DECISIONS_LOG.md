@@ -20389,3 +20389,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:46 Prompt bans every git command, because round 299 used git stash against the no-git rule. The file was restored unchanged and the test was rechecked by hand.
 - 2026-12-09 04:46 Queue storage key export stays after the exit rule, since it needs a src/lib round.
 - 2026-12-09 04:46 Jev advisory: its 98% run signal agrees with the soak plan, so no override.
+- 2026-12-09 04:49 Chose the Food tab week strip as the next soak screen, as the notes ordered it after Meal history.
+- 2026-12-09 04:49 Kept the prompt read only first and reset-aware, so a new bug resets the exit counter.
+- 2026-12-09 04:49 Banned all git commands in the prompt after round 299 broke the rule with git stash.
+- 2026-12-09 04:49 Did not pick the queue key export yet, because the exit rule comes first.
