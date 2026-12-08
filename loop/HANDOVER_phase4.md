@@ -1,42 +1,40 @@
-HANDOVER: loop/phase4, Rows 11 and 41
+HANDOVER: loop/phase4, Rows 11, 41 and 31 (soak rounds 196 to 204)
 
 Built
-- Row 11 (HealthKit) is BUILT, owner check pending.
-  - Read only: steps, active energy, body mass, workouts, walking and running distance. No write type, no background delivery.
-  - Bridge: @kingstinct/react-native-healthkit 16.2.0 plus react-native-nitro-modules 0.37.2, connected at app start in src/app/_layout.tsx.
-  - Settings switch (src/app/profile/index.tsx) shows only when HealthKit is available. On asks permission first; off calls resetRequested. Sign-out also clears the requested status (src/lib/auth/resetRegistry.ts).
-- Row 41 (brand assets) stays PARTIAL.
-  - Done: Strava logo; Apple Health card on Connected apps (unavailable, not connected, connected); plain "Connect with Strava" button; "Powered by Strava" label in gym history.
-  - Backend: GET /api/gym/sessions now returns strava (true when strava_activity_id is set).
-- Latest full run: tsc 0 errors; Jest 664 suites and 5693 tests passing.
+- Row 41 (brand assets): BUILT. Only owner checks remain: Strava button zip, WHOOP terms and logo files, Apple artwork licence.
+- Row 11 (HealthKit): BUILT, owner device check pending. A failed or refused permission request now leaves the setting off and shows "Couldn't connect Apple Health."
+- Row 31 (soak): status unchanged. Fixes this session:
+  - Gym: logging today no longer drops other sessions dated today (for example a Strava import).
+  - Goals: Set my own is off until a recommendation exists, so no zero target is stored.
+  - Goals: the calorie range message is in the typed unit (new en-only string goals.caloriesRange).
+  - Goals: a custom target under the floor is raised when the profile's sex changes.
+  - Goals: kJ targets are checked against the band before rounding.
+- Last full run (round 201): tsc 0 errors; Jest 664 suites, 5700 tests passing. Later rounds ran targeted suites only.
 
 In progress
-- Nothing half-built. Next task: put the official Connect with Strava button file on the Strava card, once Isa downloads it.
+- Nothing half-built. Next: a full checkpoint (tsc and full Jest).
 
 Key files
-- Health: src/lib/health/ (types.ts, appleHealth.ts, appleHealthProvider.ts, healthKitModule.ts, mockProvider.ts, index.ts).
-- Root Jest stand-in for HealthKit: __mocks__/@kingstinct/react-native-healthkit.js.
-- Screens: src/app/profile/integrations.tsx, src/app/gym/history.tsx.
-- Backend: backend/internal/gym/gym.go, backend/internal/gym/pg.go.
-- Docs: HEALTH_BRIDGE.md, BRAND_ASSETS.md, OWNER_CHECKS_phase4.md, PHASE4_ROWS.md.
-- English-only list: ENGLISH_ONLY in src/__tests__/localeParity.test.ts.
+- Health: src/lib/health/index.ts (setAppleHealth), appleHealth.ts, src/app/profile/index.tsx, integrations.tsx.
+- Gym: src/lib/data/gymStore.ts, src/app/gym/history.tsx.
+- Goals: src/app/profile/goals.tsx, src/lib/settings/store.ts, src/lib/onboarding/deriveTargets.ts (the only floor values).
+- Tests: src/__tests__/stores.test.ts; src/__tests__/render/goalsCalorieFloor, goalsNeedsMeasurements, integrationsAppleHealth, settingsAppleHealth, integrationsAccountSwitch; ENGLISH_ONLY in src/__tests__/localeParity.test.ts.
+- Docs: OWNER_CHECKS_phase4.md (Row 11 is one 11-step checklist), SUBMISSION_READINESS.md section 6, PHASE4_ROWS.md.
 
 Decisions and why
-- Maintained library, not our own Swift module: Isa's call. react-native-health was rejected as stale (last published 2024).
-- Plugin set to NSHealthUpdateUsageDescription false and background false, to stay read only.
-- Read errors become null in appleHealthProvider, not in the adapter, so errors are not caught twice.
-- iOS never reports a denied read, so a denial shows as connected with no data.
-- No redrawn brand marks: missing official files are owner checks.
-- The Health purpose text lives in app.json, so it is not an ENGLISH_ONLY entry; it is English only for now.
+- setAppleHealth throws on failure, so both screens show their existing error.
+- A tap on Don't Allow still shows Connected with no data: iOS never reports a denied read. The owner check says so.
+- The sex-change rule is a userStore subscription in settings/store.ts, custom mode only, using withCalorieFloor. Recommended targets are already floored.
+- Blocking Set my own with no measurements avoids inventing a target. Isa has not confirmed this.
+- New strings stay en only (Isa's 25 Nov override).
 
 Gotchas and open problems
-- Use Node 22 via nvm; the default shell is Node 24.
-- Go Postgres tests need LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable.
-- Existing dev builds lack the native module. Run npx expo prebuild --clean and make a new build; HealthKit must be enabled on the app ID first.
-- No device check has been done for Health.
-- If the permission request fails, setAppleHealth(true) still turns the setting on.
-- WHOOP sessions have no flag or label yet (whoop_workout_id exists in the database).
-- Owner checks pending: WHOOP and Apple Health brand files (terms or licence), and the Strava button zip.
-- SUBMISSION_READINESS.md section 6 has a stale ios/ warning.
-- Purpose text and new strings have no es or fr yet.
-- The settingsAppleHealth render test sometimes prints a console block on first run.
+- Use Node 22 via nvm; Jest needs TZ=Australia/Adelaide. Go tests need LUME_TEST_DATABASE_URL.
+- The loop script edits loop/NOTES_phase4.md and loop/DECISIONS_LOG.md.
+- ios/ on disk is stale (no HealthKit): run npx expo prebuild --clean before any local build.
+- Strava and WHOOP imports do not count toward the streak. WHOOP sessions have no label (post launch).
+- Sessions queued offline can sit above newer ones until synced. History loads at most 200 sessions.
+- A raised custom target changes without notice and the macros are not adjusted.
+- 6,277 kJ saves as 1,500 kcal and shows as 6,276.
+- PHASE4_ROWS.md Row 11 says "purpose strings in all languages"; they are en only.
+- Set my own is also off while the goals read is loading or failed for a user with no measurements.
