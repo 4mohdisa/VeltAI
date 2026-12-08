@@ -1,19 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 330, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 331, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps, one screen per prompt, no git commands, say built and tested (never verified). Every prompt states the loop/phase4 branch rule.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 2 of 10 (round 329, privacy.tsx clean). Round 330 is a checkpoint: counts only if tsc and full Jest are green. Test-only fixes do not reset it. Any new app bug does.
+Row 31 exit counter: 3 of 10 (round 330 checkpoint clean). Test-only fixes do not reset it. Any new app bug does.
 
 ## Next
-1. Round 330: checkpoint, tsc and full app Jest, no file changes.
-2. If green: pick the next soak screen from the soak list (privacy removed).
-3. Any new app bug resets the counter.
-4. Queue storage key export after the exit rule.
-5. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-6. Stop only when the Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 331: useHydration skeleton gap sweep, one screen.
+2. Any new app bug resets the counter.
+3. Queue storage key export after the exit rule.
+4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+5. Stop only when the Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -48,5 +47,6 @@ Carbs floored at 0. Keyboard may cover feedback note box. Setting change during 
 166 to 309: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history, week strip, label and photo scanner Close fixes.
 310 to 327: soak with fixes (double push, save, history day labels, WeekStrip label, saved.tsx retry; full checkpoint clean at 325: 698 suites, 5,855 tests, 0 type errors).
 328: meals.tsx clean, no change. Counter 1 of 10.
-329: privacy.tsx clean, no change (third pass, dropped from soak). Counter 2 of 10.
-330: checkpoint requested (tsc and full Jest, no changes).
+329: privacy.tsx clean, no change. Counter 2 of 10.
+330: checkpoint clean (tsc 0 errors; Jest 699 suites, 5,857 tests). Counter 3 of 10.
+331: useHydration skeleton gap sweep, one screen.

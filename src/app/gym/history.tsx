@@ -31,7 +31,8 @@ export default function GymHistoryScreen() {
 
   return (
     <Screen variant="floating" title={t('gym.sessionHistory')} showBack backLabel={t('gym.title')} contentStyle={{ gap: space.xl }}>
-      {loading ? (
+      {/* A read again over sessions already held keeps them on screen. */}
+      {loading && sessions.length === 0 ? (
         <SkeletonList rows={4} />
       ) : error && sessions.length === 0 ? (
         <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />

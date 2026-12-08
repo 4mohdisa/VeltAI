@@ -20519,3 +20519,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:07 Dropped src/app/profile/privacy.tsx from the soak list: three passes found no bug (round 329 report).
 - 2026-12-09 07:07 Row 31 exit counter moved from 1 of 10 to 2 of 10 for the clean round 329 privacy pass. It only counts if this checkpoint is green.
 - 2026-12-09 07:07 Jev advisory only: its low confidence (0.07) on the next action is why I picked the smallest safe task.
+- 2026-12-09 07:09 Round 330 checkpoint was clean (tsc 0 errors, Jest 699 suites and 5,857 tests passing), so the Row 31 exit counter moves from 2 to 3 of 10.
+- 2026-12-09 07:09 Chose the useHydration skeleton gap from the handover NEXT list because it is a concrete app bug candidate and a soak round can test it. Ask Lume and the Isa-blocked items stay parked.
+- 2026-12-09 07:09 Kept the round to one screen, per the 3-screen rule and the time box.
