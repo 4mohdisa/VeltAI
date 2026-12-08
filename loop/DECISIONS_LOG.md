@@ -20210,3 +20210,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:23 Added the missing round 257 line to the Row 31 notes, as the round 261 report flagged.
 - 2026-12-09 03:23 Kept the 5 step limit, because the loop rejected an 8 step prompt in round 261.
 - 2026-12-09 03:23 Jev ranks run at 85%. I follow it. Its advice matches the notes.
+- 2026-12-09 03:25 Treated the round 262 report as the checkpoint (all gates green, notes only), so it does not count toward the 10 clean rounds; the counter stays at 2.
+- 2026-12-09 03:25 Chose the food log screens as the next soak target because the store logic under them is already covered by property tests and the screens were not yet read.
+- 2026-12-09 03:25 Kept the open follow-ups (move back gets a new id, withoutItem recomputes every meal, failed don't-ask write not retried) in Not fixed, since none is a fresh bug in this round.
+- 2026-12-09 03:25 Kept the soak to one method per round and a 5-step prompt, because the loop rejected an 8-step prompt before.
