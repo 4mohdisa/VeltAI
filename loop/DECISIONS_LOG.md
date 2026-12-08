@@ -20120,3 +20120,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:53 Round 246 is a checkpoint, as the loop note asks: tsc and full Jest, no file changes. Reason: the thumbs up step (round 245) changed shared chip code and five host tests, so a full gate run is needed before the re-audit.
 - 2026-12-09 02:53 Jev 'ask' signal ignored: the brief forbids action ask. Jev's advisory stop score is not followed, because Row 14a and Row 31 are still open.
 - 2026-12-09 02:53 Row 14a stays PARTIAL until the re-audit passes. The thumbs up step is built, but the HealthKit chip waits on Row 11 screens and the keyboard check is not done.
+- 2026-12-09 02:54 Round 246 checkpoint accepted as green (tsc 0, Jest 666 suites, 5,767 tests), so no checkpoint round is repeated.
+- 2026-12-09 02:54 Chose the Row 14a re-audit because the notes list it as the next step after the checkpoint.
+- 2026-12-09 02:54 Jev suggested ask or stop. Ask is never used, and stop is blocked because Rows 14a and 31 are still PARTIAL. Ran the re-audit instead.
+- 2026-12-09 02:54 HealthKit chip and keyboard check stay open as owner checks, since they need Row 11 screens and a device.
+- 2026-12-09 02:55 Rewrote the rejected prompt with 5 numbered steps, the loop's maximum (this overrides the 8 step limit in the brief).
+- 2026-12-09 02:55 Kept action run. No questions to Isa, per standing instruction.
+- 2026-12-09 02:55 Row 14a stays PARTIAL until the re-audit passes; it becomes BUILT only when all five steps are green.
+- 2026-12-09 02:55 Round 248 prompt rewritten to one component (FeatureFeedbackChip and throttle.ts) after the loop rejected the 5 step prompt that covered several components.
+- 2026-12-09 02:55 Row 14a re-audit now runs one component per round, so each prompt stays inside the one component rule.
+- 2026-12-09 02:55 Row 14a stays PARTIAL until every audit item passes, so no status change this round.
+- 2026-12-09 02:55 Chose the chip and throttle first because it holds the most rules that Isa set on 8 Dec.
