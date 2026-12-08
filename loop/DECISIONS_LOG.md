@@ -20309,3 +20309,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:12 Kept the feedback review over the queue key export: the export touches src/lib, which the soak keeps read only, and a refactor here would reset the counter and risk behaviour change. The notes park it for a src/lib round after the exit rule. Jev's 97% ranking did not account for this.
 - 2026-12-09 04:12 Counter stays at 6 after round 282. Round 283 is a clean read only review until proven otherwise; the full checkpoint waits until the counter reaches 9.
 - 2026-12-09 04:12 The Meal history back pill fallback (Home tab, not Food) stays a choice for Isa; no change made.
+- 2026-12-09 04:14 Round 284: read-only review of Profile, Account and Privacy, the area not yet reviewed. Keeps the soak read only for src/lib and adds to the exit counter if clean.
+- 2026-12-09 04:14 Jev ranked ask 53% over run 45%. Ask is not allowed under the brief, so the choice is run. The Isa question about the scan accuracy check is parked, not asked.
+- 2026-12-09 04:14 Queue storage key export stays deferred: it is a src/lib change and would reset the counter. Row 39 item 2 stays blocked until Isa picks a weigh-in source.
+- 2026-12-09 04:14 Exit counter stays at 7 of 10 after round 283. Round 284 counts toward 8 only if clean.
