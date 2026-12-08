@@ -6,7 +6,7 @@
 // no-insights state.
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
-import { router, useFocusEffect, type Href } from 'expo-router';
+import { useFocusEffect, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
@@ -17,7 +17,7 @@ import { Text } from '@/components/primitives/Text';
 import { BrainProfileCard, InsightCard, AnomalyCard } from '@/components/ai';
 import { useInsights, useBrainProfile } from '@/lib/data/aiBrain';
 import { hasAiConsent } from '@/lib/ai/consent';
-import { aiConsentHref, replace } from '@/lib/nav';
+import { aiConsentHref, replace, usePushOnce } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
 import { color, space, radius, categoryAccent } from '@/lib/design/tokens';
 import type { AIAnomaly, AIInsight } from '@/lib/types';
@@ -71,6 +71,9 @@ export default function InsightsScreen() {
 
 function InsightsInner() {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
+  // Both Ask Lume entries open one screen, so a quick second tap on either opens nothing more.
+  const askLume = () => pushOnce('/ai-query' as Href);
   const { insights, anomalies, loading, isError, dismiss, refetch } = useInsights();
   const brain = useBrainProfile();
   const isBrainFailed = brain.isError && !brain.loading;
@@ -95,11 +98,11 @@ function InsightsInner() {
   return (
     <Screen variant="floating" eyebrow={t('insights.eyebrow')} title={t('insights.title')} showBack scroll contentStyle={{ gap: space.xl }}>
       {isAllFailed ? null : (
-        <BrainProfileCard brain={brain} onAskLume={() => router.push('/ai-query' as Href)} />
+        <BrainProfileCard brain={brain} onAskLume={askLume} />
       )}
 
       {/* Standalone Ask Lume entry — always visible above the feed. */}
-      <Card variant="elevated" onPress={() => router.push('/ai-query' as Href)} accessibilityLabel={t('insights.askLume')}>
+      <Card variant="elevated" onPress={askLume} accessibilityLabel={t('insights.askLume')}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
           <Icon name="sparkles" size={24} color={categoryAccent.ai} />
           <View style={{ flex: 1 }}>

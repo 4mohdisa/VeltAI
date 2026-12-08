@@ -20318,3 +20318,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:16 Jev ranked ask 53% over run 45%; ask is not allowed by the brief, so run was chosen. Jev's run 99% next action signal agrees.
 - 2026-12-09 04:16 Kept the queue storage key export for after the exit rule, since src/lib stays read only during the soak.
 - 2026-12-09 04:16 Other direct router.push calls listed in the report are logged as candidates, not fixed in this round.
+- 2026-12-09 04:18 Chose the read-only audit of the listed router.push sites because round 285 ended the double push fix and the exit counter needs a clean read-only round.
+- 2026-12-09 04:18 Kept the counter at 0; a clean audit round moves it to 1. Any new bug resets it.
+- 2026-12-09 04:18 Did not run the queue storage export (src/lib is read only during the soak).
+- 2026-12-09 04:18 Jev ranked run 99%, and the choice agrees. No ask.
+- 2026-12-09 04:18 Chose the insights.tsx audit because the last rejected prompt covered several screens; one screen per prompt keeps it within the rule.
+- 2026-12-09 04:18 Kept the round 286 audit as the next step from the notes; clean sites count toward the exit counter.
+- 2026-12-09 04:18 Allowed a fix in the same round only for insights.tsx, following the account.tsx fix in round 285, with a render test.
