@@ -40,7 +40,7 @@ export class FaultyServer {
 
   constructor(
     private readonly day: string,
-    private readonly faultFor: (method: string) => Fault | undefined,
+    private readonly faultFor: (method: string, path: string) => Fault | undefined,
   ) {
     (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string, init: RequestInit) => this.fetch(url, init));
   }
@@ -68,7 +68,7 @@ export class FaultyServer {
 
     const body: unknown = JSON.parse(String(init.body ?? '{}'));
     const key = String(headers.get('Idempotency-Key'));
-    const fault = this.faultFor(method);
+    const fault = this.faultFor(method, path);
     const write: Write = { method, path, name: this.nameOf(path, body), sender, fault, status: 0 };
     this.writes.push(write);
     if (fault === 'lostBefore') throw new TypeError('Network request failed');

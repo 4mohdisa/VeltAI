@@ -5,13 +5,13 @@ NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38. Never touch src/components/body.
-Row 31 soak: rounds 1 to 267 done. Exit counter: 1 of 10 clean.
-Last full checkpoint: round 262 (tsc 0; Jest 669 suites, 5,803 tests; Go race ok; lint 0).
+Row 31 soak: rounds 1 to 269 done. Exit counter: 1 of 10 clean (round 267).
+Last full checkpoint: round 269 (tsc 0; Jest 670 suites, 5,807 tests pass; 22.6 s). Lint and Go race not run this checkpoint.
 
 ## Next
-1. Round 269: full checkpoint (tsc and full app Jest, no file changes). Round 268 (gym write resume property tests) was rejected before it ran (too many steps). Redo it after the checkpoint; count it only if clean.
+1. Round 268 redo (now): property tests on sequenced gym writes resuming after restart (serverId and doneSteps in runUnit, src/lib/offline/queue.ts). Clean means counter 2.
 2. Soak rounds, one method each (read code, property tests, Maestro when allowed, diff review). Any new bug resets the counter to 0.
-3. Full checkpoint when the counter reaches 9 clean rounds.
+3. Full checkpoint (tsc, full app Jest, lint, Go race) when the counter reaches 9 clean rounds.
 4. Row 39 item 2 only after Isa picks a weigh-in source. Row 41: wire official Connect with Strava once Isa adds the file.
 5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
@@ -47,13 +47,13 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future feedback times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. Deletion and export cover feedback rows and notes. canRate keeps both the 30-day and 24-hour limits.
 Round 264: useDashboard hydrates today's food log, not the Food tab's day. Round 265: Restore disabled while purchase or restore in flight. Round 266: Continue disabled while restoring.
 Round 267 method: property tests on the offline queue replay and discard paths (src/lib/offline/queue.ts). Clean, no product change.
-Round 268 method: property tests on sequenced gym writes resuming after restart (to redo).
+Round 268 method: property tests on sequenced gym writes resuming after restart (redo now as round 268). Chosen over Goals and saved dish candidates because it is the planned next step and Jev also ranks it first (80%).
 
 ## Gotchas
-nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Feedback host test: src/__tests__/featureFeedbackHost.render.test.tsx. Add new hooks to src/lib/data/index.ts. Every prompt must say: work only on loop/phase4, never switch, commit, push or merge. Simulator server reads return 401 in local dev auth mode. In zsh, pass file lists to Jest through xargs. Never use pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts. Do not run Prettier on whole files. Two tests regex-match useDashboard source text (summaryNoFabrication, hydrationErrorScreens).
+nvm use 22 (default shell Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Feedback host test: src/__tests__/featureFeedbackHost.render.test.tsx. Add new hooks to src/lib/data/index.ts. Every prompt must say: work only on loop/phase4, never switch, commit, push or merge. Simulator server reads return 401 in local dev auth mode. In zsh, pass file lists to Jest through xargs. Never use pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts. Do not run Prettier on whole files. Two tests regex-match useDashboard source text (summaryNoFabrication, hydrationErrorScreens). Loop rejects prompts with more than 5 steps.
 
 ## Not fixed
-Carbs floored at 0. Strava and WHOOP imports do not count toward the streak. Day with only failed scans shows 0 kcal. Keyboard may cover either feedback step's note box (not seen on simulator). Database allows any feature name of 1 to 64 characters; only the server check enforces the list. feature_rated in PRIVACY_DATA.md does not list paywall and trial. Saved feature time 1e400 reads as Infinity (clamped on current save paths). Saved sessionCount negative or fractional is accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design, ponytail note on discardQueued).
+Carbs floored at 0. Strava and WHOOP imports do not count toward the streak. Day with only failed scans shows 0 kcal. Keyboard may cover either feedback step's note box (not seen on simulator). Database allows any feature name of 1 to 64 characters; only the server check enforces the list. feature_rated in PRIVACY_DATA.md does not list paywall and trial. Saved feature time 1e400 reads as Infinity (clamped on current save paths). Saved sessionCount negative or fractional is accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design, ponytail note on discardQueued). A refused delete comes back with no message on next refresh.
 
 ## Loop log
-166 to 251: Rows 11, 41, Goals kJ, 14a feedback (BUILT at 251). 252 to 262: throttle, property, settings and checkpoint work; 262 green. 263: food log move and delete read, clean. 264: useDashboard fixed, counter reset. 265: paywall Restore during purchase; fixed. 266: paywall Continue during restore; fixed. 267: offline queue property tests, clean (counter 1). 268: rejected by loop (8 steps, max 5); redo after checkpoint 269.
+166 to 251: Rows 11, 41, Goals kJ, 14a feedback (BUILT at 251). 252 to 262: throttle, property, settings and checkpoint work; 262 green. 263: food log move and delete read, clean. 264: useDashboard fixed, counter reset. 265: paywall Restore during purchase; fixed. 266: paywall Continue during restore; fixed. 267: offline queue property tests, clean (counter 1). 268: rejected by loop (8 steps, max 5); redo now. 269: checkpoint green (670 suites, 5,807 tests, tsc 0).

@@ -20242,3 +20242,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:41 Rewrote the rejected prompt to 4 numbered steps (limit is 5) and made it a checkpoint with no file changes, as the loop note asked.
 - 2026-12-09 03:41 Round 268 (gym write resume property tests) is not counted; it is redone after this checkpoint, because the prompt was rejected before it ran.
 - 2026-12-09 03:41 Chose the checkpoint over a soak round because the loop note requires it this round and the exit counter needs a green full gate.
+- 2026-12-09 03:42 Chose Round 268 redo because it is the planned next step in the notes and the latest report, and Jev also puts 80% on it.
+- 2026-12-09 03:42 Limited the prompt to 4 steps after the loop rejected round 268 for having 8 steps (max 5).
+- 2026-12-09 03:42 Kept the Goals and saved dish bugs as candidates only. Both are small product changes that need a separate round and are not needed before the soak counter moves.
+- 2026-12-09 03:42 Round 268 is not counted as clean until it runs and passes. The counter stays at 1 until then.
