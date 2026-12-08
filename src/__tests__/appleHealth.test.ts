@@ -6,15 +6,14 @@ import {
   requestPermissions,
   readActiveEnergy,
   readWorkouts,
-  writeDietaryEnergy,
   mapHealthKitType,
   mapWorkout,
   dedupeWorkouts,
   healthSync,
   type NativeHealthModule,
   type NativeWorkout,
-  type HealthWorkout,
 } from '@/lib/health/appleHealth';
+import type { HealthWorkout } from '@/lib/health/types';
 
 function mockModule(workouts: NativeWorkout[] = []): NativeHealthModule {
   return {
@@ -22,7 +21,6 @@ function mockModule(workouts: NativeWorkout[] = []): NativeHealthModule {
     requestPermissions: async () => true,
     getActiveEnergy: async () => 420,
     getWorkouts: async () => workouts,
-    saveDietaryEnergy: async () => undefined,
   };
 }
 
@@ -34,7 +32,6 @@ describe('availability guard (no native module today)', () => {
     expect(await requestPermissions()).toBe(false);
     expect(await readActiveEnergy(new Date(), new Date())).toBe(0);
     expect(await readWorkouts(new Date(), new Date())).toEqual([]);
-    expect(await writeDietaryEnergy(new Date(), 500)).toBe(false);
   });
 
   test('activates when the native module is wired', async () => {
@@ -42,7 +39,6 @@ describe('availability guard (no native module today)', () => {
     expect(isAvailable()).toBe(true);
     expect(await requestPermissions()).toBe(true);
     expect(await readActiveEnergy(new Date(), new Date())).toBe(420);
-    expect(await writeDietaryEnergy(new Date(), 500)).toBe(true);
   });
 });
 

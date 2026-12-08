@@ -1,12 +1,15 @@
-// Apple Health (HealthKit) service layer.
+// Apple Health (HealthKit) service layer, read only: it asks for read access and
+// never writes to Health.
 //
 // STATUS: the native module (`react-native-health`) is NOT installed and the
 // HealthKit entitlement is still in compliance screening, so `isAvailable()` is
 // false and every call returns its empty/false result. But ALL of the logic —
-// permission flow, workout → exercise mapping, parameter mapping, and import
+// read permission flow, workout → exercise mapping, parameter mapping, and import
 // dedupe by HealthKit UUID — is implemented and unit-tested behind an injectable
 // native-module seam, so wiring the real module later is a one-line change
 // (`__setNativeModule`). See DECISIONS.md.
+
+import type { HealthWorkout } from './types';
 
 // --- Native surface (what a real react-native-health adapter must provide) ----
 
@@ -21,10 +24,9 @@ export type NativeWorkout = {
 
 export type NativeHealthModule = {
   isAvailable(): boolean;
-  requestPermissions(read: string[], write: string[]): Promise<boolean>;
+  requestPermissions(read: string[]): Promise<boolean>;
   getActiveEnergy(start: Date, end: Date): Promise<number>;
   getWorkouts(start: Date, end: Date): Promise<NativeWorkout[]>;
-  saveDietaryEnergy(date: Date, calories: number): Promise<void>;
 };
 
 // Set when the native module lands (or by tests). Null today → everything is a
@@ -37,21 +39,6 @@ export function __setNativeModule(m: NativeHealthModule | null): void {
 }
 
 const READ_TYPES = ['ActiveEnergyBurned', 'Workout', 'DistanceWalkingRunning'];
-const WRITE_TYPES = ['DietaryEnergyConsumed'];
-
-// --- App-facing types ---------------------------------------------------------
-
-/** A workout read from HealthKit, mapped onto a library exercise + parameters. */
-export type HealthWorkout = {
-  uuid: string;
-  type: string; //          mapped library exercise name, e.g. 'Running'
-  sessionType: 'cardio' | 'strength';
-  start: string;
-  end: string;
-  durationMinutes: number;
-  calories: number; //      active energy burned (kcal), 0 when unknown
-  parameters: Record<string, number>; // mapped onto the Phase 12 parameter system
-};
 
 // --- Public API (guarded by isAvailable) --------------------------------------
 
@@ -60,10 +47,10 @@ export function isAvailable(): boolean {
   return nativeModule?.isAvailable() ?? false;
 }
 
-/** Ask for HealthKit read/write permission. Resolves false when unavailable. */
+/** Ask for HealthKit read permission. Resolves false when unavailable. */
 export async function requestPermissions(): Promise<boolean> {
   if (!nativeModule) return false;
-  return nativeModule.requestPermissions(READ_TYPES, WRITE_TYPES);
+  return nativeModule.requestPermissions(READ_TYPES);
 }
 
 /** Sum of active energy (kcal) burned in [start, end]. 0 when unavailable. */
@@ -77,13 +64,6 @@ export async function readWorkouts(start: Date, end: Date): Promise<HealthWorkou
   if (!nativeModule) return [];
   const raw = await nativeModule.getWorkouts(start, end);
   return raw.map(mapWorkout);
-}
-
-/** Write a day's dietary energy (kcal) to HealthKit. Returns false when unavailable. */
-export async function writeDietaryEnergy(date: Date, calories: number): Promise<boolean> {
-  if (!nativeModule) return false;
-  await nativeModule.saveDietaryEnergy(date, calories);
-  return true;
 }
 
 // --- Mapping (pure, tested) ---------------------------------------------------

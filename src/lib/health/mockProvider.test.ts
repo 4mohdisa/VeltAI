@@ -3,8 +3,7 @@
 import { useSettingsStore } from '@/lib/settings/store';
 import { getHealthProvider } from './index';
 import { __setMockHealth, mockHealthProvider } from './mockProvider';
-import { HEALTH_KINDS, type HealthProvider } from './types';
-import type { HealthWorkout } from './appleHealth';
+import { HEALTH_KINDS, type HealthProvider, type HealthWorkout } from './types';
 
 const DAY = new Date('2026-11-27T12:00:00Z');
 const RANGE = { start: new Date('2026-11-20T00:00:00Z'), end: new Date('2026-11-27T23:59:59Z') };

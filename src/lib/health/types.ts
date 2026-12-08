@@ -2,8 +2,6 @@
 // tells an app that a read was denied, so reads have no denied state: a read
 // returns null when its kind is not granted or has no data, and nothing is ever
 // shown as read from Health when it was not. There are no write methods.
-import type { HealthWorkout } from './appleHealth';
-
 export type HealthKind = 'steps' | 'activeEnergy' | 'bodyMass' | 'workouts';
 
 export const HEALTH_KINDS: readonly HealthKind[] = ['steps', 'activeEnergy', 'bodyMass', 'workouts'];
@@ -14,6 +12,18 @@ export type HealthAuthorization = 'requested' | 'not_determined';
 export type HealthRange = { start: Date; end: Date };
 
 export type BodyMassSample = { at: string; kg: number }; // at: ISO 8601
+
+/** A workout read from HealthKit, mapped onto a library exercise + parameters. */
+export type HealthWorkout = {
+  uuid: string;
+  type: string; //          mapped library exercise name, e.g. 'Running'
+  sessionType: 'cardio' | 'strength';
+  start: string;
+  end: string;
+  durationMinutes: number;
+  calories: number; //      active energy burned (kcal), 0 when unknown
+  parameters: Record<string, number>; // mapped onto the Phase 12 parameter system
+};
 
 export interface HealthProvider {
   getAuthorization(kind: HealthKind): Promise<HealthAuthorization>;

@@ -19774,3 +19774,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:00 Kept the run over the Jev stop signal: stop rules are not met, usage limit is not a stop reason, and the prompt is small.
 - 2026-12-09 00:00 Added a branch check as step 1 after the earlier branch slip in round 80.
 - 2026-12-09 00:00 Row 11 step 1 is unconfirmed, so the prompt checks and creates the interface only if missing.
+- 2026-12-09 00:01 Chose the cleanup first because appleHealth.ts still has a write permission that breaks the read only rule, and it must be fixed before the real provider is wired in (the previous report flagged this).
+- 2026-12-09 00:01 Kept the row 11 real provider for a later round so this round stays small after repeated usage limits.
+- 2026-12-09 00:01 Kept the Jev advisory: its next action run signal (85 to 92 percent) agrees with running. Its risk signal was noted but does not stop the loop because no stop rule is met.

@@ -2,8 +2,7 @@
 // one lands. Like iOS, a kind is asked once and later requests keep the first
 // answer, and the answer is never reported: a denied kind reads as null, the same
 // as one never granted. Tests set the fixtures and the answers through __setMockHealth.
-import type { HealthWorkout } from './appleHealth';
-import type { BodyMassSample, HealthAuthorization, HealthKind, HealthProvider, HealthRange } from './types';
+import type { BodyMassSample, HealthAuthorization, HealthKind, HealthProvider, HealthRange, HealthWorkout } from './types';
 
 /** What the user picks on the sheet. Only the mock knows it; reads just see data or null. */
 export type MockHealthAnswer = 'granted' | 'denied';
