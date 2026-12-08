@@ -20066,3 +20066,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:36 Go race and lint are left for the next checkpoint so this round stays one task, as the loop note requires.
 - 2026-12-09 02:36 The 14a row update for npm run feedback (round 235) waits until the checkpoint is green.
 - 2026-12-09 02:36 Round 233 is marked done: npm run feedback and FEEDBACK_SUMMARY.md are built and tested on fixtures. Writing free-text notes to the git-ignored local summary file is accepted pending Isa's confirmation.
+- 2026-12-09 02:38 Round 235: docs-only line update for 14a, as planned in the notes. No code change, so no Jest or Go run is needed; the round 234 checkpoint is green.
+- 2026-12-09 02:38 Kept Row 14a PARTIAL: the 'What went wrong?' and 'What do you like?' steps and the HealthKit chip are still open.
+- 2026-12-09 02:38 es and fr for feedback strings are not required, because the English only override applies. The row keeps this as a parked item.
