@@ -69,6 +69,17 @@ describe('canPromptFeature', () => {
     expect(reason(state, T0 + 30 * DAY)).toEqual({ allowed: true, reason: 'allowed' });
   });
 
+  test('a feature asked 29 days ago is still blocked, and one asked 31 days ago is allowed', () => {
+    expect(reason(ready({ lastPromptByFeature: { barcode_scan: T0 - 29 * DAY } }))).toEqual({
+      allowed: false,
+      reason: 'feature_cooldown',
+    });
+    expect(reason(ready({ lastPromptByFeature: { barcode_scan: T0 - 31 * DAY } }))).toEqual({
+      allowed: true,
+      reason: 'allowed',
+    });
+  });
+
   test('the cooldown of one feature does not block another', () => {
     const state = ready({ lastPromptByFeature: { barcode_scan: T0 - 2 * DAY } });
     expect(canPromptFeature(state, 'gym_session', T0, false).allowed).toBe(true);
@@ -78,6 +89,26 @@ describe('canPromptFeature', () => {
     const state = ready({ lastPromptAt: T0 });
     expect(reason(state, T0 + DAY - 1)).toEqual({ allowed: false, reason: 'daily_limit' });
     expect(reason(state, T0 + DAY)).toEqual({ allowed: true, reason: 'allowed' });
+  });
+
+  test('a new day at midnight in Adelaide does not reset the limit: it is a rolling 24 hours', () => {
+    // 23:30 and 00:30 Adelaide summer time (UTC+10:30), on 1 and 2 November.
+    const lateNight = Date.UTC(2026, 10, 1, 13, 0, 0);
+    const afterMidnight = Date.UTC(2026, 10, 1, 14, 0, 0);
+    const adelaide = new Intl.DateTimeFormat('en-AU', {
+      timeZone: 'Australia/Adelaide',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+    expect(adelaide.format(lateNight)).toBe('1, 23:30');
+    expect(adelaide.format(afterMidnight)).toBe('2, 00:30');
+
+    const state = recordPrompt(ready(), 'barcode_scan', lateNight);
+    // The same feature is held by its 30 day cooldown first; another feature reaches the daily limit.
+    expect(reason(state, afterMidnight).allowed).toBe(false);
+    expect(canPromptFeature(state, 'goals', afterMidnight, false)).toEqual({ allowed: false, reason: 'daily_limit' });
   });
 });
 

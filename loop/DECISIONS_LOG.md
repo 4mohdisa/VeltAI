@@ -20037,3 +20037,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:20 Chose the Settings feedback throttle review for round 226 as planned in the notes. It is a bounded, read only check that can find a real bug in a user facing rule.
 - 2026-12-09 02:20 Kept the calories card 0 kcal issue parked (already listed under Parked) to avoid mixing a display fix into a soak round.
 - 2026-12-09 02:20 Row 31 stays PARTIAL. No stop: the exit rule (10 clean rounds in a row) is not met and the row is not BUILT.
+- 2026-12-09 02:21 Chose the Row 14a controls over the boundary tests alone: the brief requires the Ask me for feedback switch and per feature don't ask again, and the last report confirmed they are missing, so Row 14a cannot be BUILT yet. Isa asked for no questions, so I build them rather than wait.
+- 2026-12-09 02:21 Kept the throttle rules as they are (rolling 24 hours, 30 days per feature). Isa still needs to confirm the 24 hour reading; it is listed under Blocked on Isa.
+- 2026-12-09 02:21 Row 14a is now PARTIAL in these notes until the round 227 report confirms it is BUILT.
+- 2026-12-09 02:21 The boundary tests are folded into this round because the last report named them as the next step, and they test the same module.
+- 2026-12-09 02:22 Chose the throttle boundary tests because Jev ranked them first at 87% and they are one file with no UI change, which fits the one-task rule after round 227 was rejected for asking for two controls.
+- 2026-12-09 02:22 Kept action run, not ask, because the brief says never ask Isa; Jev's 74% ask weight is advisory and the owner checks are already parked.
+- 2026-12-09 02:22 Deferred the 14a Settings switch and the 'don't ask again' control to the next two rounds, one per round, so each prompt covers one component.
+- 2026-12-09 02:22 Throttle rules are unchanged; only tests are added unless a real bug appears.
