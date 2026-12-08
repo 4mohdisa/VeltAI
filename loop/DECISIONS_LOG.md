@@ -20055,3 +20055,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:28 Kept the new control in one prompt with one component (the Help and feedback switch list), following the one component per prompt rule.
 - 2026-12-09 02:28 Asked for only changed-file Jest tests this round, because round 230 ran the full checkpoint and the next checkpoint is due later.
 - 2026-12-09 02:28 New strings stay en only and are listed in ENGLISH_ONLY, per Isa's English only override.
+- 2026-12-09 02:32 Round 231: per feature don't ask list kept in the settings store (key lume.feedbackDontAskAgain), not in the prompt record, because the rating form would overwrite it. Reason: the rating form saves back a stale copy of the prompt record.
+- 2026-12-09 02:32 Round 231: rating from Settings ignores the don't ask list, as it already ignores the global switch (14a step 3 required it). Reason: the prompt required rating to keep working. Isa to confirm, as it reverses an earlier rule.
+- 2026-12-09 02:32 Round 232: 14a is marked BUILT only if the checklist audit finds every item present and the checkpoint is green. Reason: BUILT requires every numbered item done and tested.
