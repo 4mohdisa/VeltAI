@@ -358,9 +358,10 @@ export default function FoodLogScreen() {
     if (searching) {
       return results.length > 0 ? [{ kind: 'result', data: results }] : [];
     }
-    if (loading || itemCount === 0) return [];
+    // A read again over meals already held keeps them on screen.
+    if (itemCount === 0) return [];
     return sections.map((s) => ({ kind: 'meal', ...s }));
-  }, [searching, results, loading, itemCount, sections]);
+  }, [searching, results, itemCount, sections]);
 
   // Every Retry and pull-to-refresh reloads both reads, whichever one failed.
   const reloadBoth = useCallback(() => {
@@ -691,7 +692,7 @@ export default function FoodLogScreen() {
               onRetry={reloadBoth}
               retryLabel={t('common.tryAgain')}
             />
-          ) : loading ? (
+          ) : loading && itemCount === 0 ? (
             <View style={{ paddingTop: space.lg }}>
               <SkeletonList rows={5} />
             </View>

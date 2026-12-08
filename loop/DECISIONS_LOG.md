@@ -20522,3 +20522,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:09 Round 330 checkpoint was clean (tsc 0 errors, Jest 699 suites and 5,857 tests passing), so the Row 31 exit counter moves from 2 to 3 of 10.
 - 2026-12-09 07:09 Chose the useHydration skeleton gap from the handover NEXT list because it is a concrete app bug candidate and a soak round can test it. Ask Lume and the Isa-blocked items stay parked.
 - 2026-12-09 07:09 Kept the round to one screen, per the 3-screen rule and the time box.
+- 2026-12-09 07:11 Row 31 counter reset to 0 of 10: the gym history skeleton gap (round 331) is a new app bug, per the exit rule.
+- 2026-12-09 07:11 Automatic partly-done flag on round 331: its fix and test are complete, so I did not spend a follow-up round on it. The full checkpoint is still due.
+- 2026-12-09 07:11 Next fix is the Food tab (the report's NEXT item), the same skeleton-over-held-rows pattern, on one screen.
+- 2026-12-09 07:11 Other held-row gaps (index.tsx, profile, log-session, nutrition chart) queued in order, one screen per round.
