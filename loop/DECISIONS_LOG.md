@@ -20416,3 +20416,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:56 Chose RecipesList soak next, as the report suggests: new recipes land there after save, so it is the next risk after the New recipe fix.
 - 2026-12-09 04:56 Prompt says 'built and tested', never 'verified', because the loop check flagged 'verified' wording and Isa verifies.
 - 2026-12-09 04:56 New recipe Retry keeps the error on screen for the 250 ms debounce before the skeleton: minor, parked, Retry still works.
+- 2026-12-09 04:57 Round 306 (RecipesList) was clean, so the exit counter moves to 1 of 10. Chose the next queued soak screen, Saved meals list, because the notes queue it directly after RecipesList.
+- 2026-12-09 04:57 Kept the prompt to 5 numbered steps and read-only first, per the notes rule. A fix is allowed only if a real bug is found.
+- 2026-12-09 04:57 Jev advises running the next soak round (95%). Agreed. The Saved meals list is the same kind of screen as RecipesList, so the task is small and safe.

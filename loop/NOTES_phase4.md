@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 306, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 307, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must say: work only on loop/phase4, no git commands. Max 5 numbered steps per prompt. Say built and tested, never verified (Isa verifies).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (reset at round 305, New recipe double tap fix).
+Row 31 exit counter: 1 of 10 (round 306 RecipesList clean). Any new bug resets to 0.
 
 ## Next
-1. Round 306: read only soak of My Meals Recipes list (src/components/food/RecipesList.tsx and its screen).
+1. Round 307: read only soak of Saved meals list (src/components/food/SavedMealsList.tsx and src/app/food/meals.tsx).
 2. Then one soak screen per round: Food tab day list and calorie card. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -47,6 +47,7 @@ Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.t
 Rounds 286 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy AI row disabled with Checking while loading; failed read shows Retry.
 Rounds 299 to 302: Calendar and Meal history full error only when no rows or dots held; useLoggedDays merges held days with server days. useFoodSearch tracks an answered state. One-tap + logs 100 g per tap, by design.
 Round 305: New recipe Add to recipe double tap fixed with a ref guard in commitQty; test newRecipeAddDoubleTap.render.test.tsx.
+Round 306: RecipesList soak clean, no files changed.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth.
@@ -58,5 +59,6 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 166 to 301: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history and week strip fixes.
 302: Search flash fixed (useFoodSearch answered state).
 304: Checkpoint green (tsc 0; Jest 690 suites, 5,842 tests, 10 snapshots). Counter 1 of 10.
-305: New recipe read only soak found a double tap bug (duplicate Oats row). Fixed with a ref guard, render test added. Counter reset to 0.
-306: RecipesList soak issued (read first, fix only if a bug is found).
+305: New recipe read only soak found a double tap bug. Fixed with a ref guard, render test added. Counter reset to 0.
+306: RecipesList soak clean, no bug. Counter 1 of 10.
+307: Saved meals list soak issued (read first, fix only if a bug is found).
