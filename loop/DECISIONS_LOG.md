@@ -20197,3 +20197,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:19 Re-issued the rejected round 259 foodStore prompt as round 260 with 5 numbered steps, because the loop rejected it for having 8 steps (max 5).
 - 2026-12-09 03:19 Kept the foodStore property test as the next soak step; a checkpoint follows only after it, since the last checkpoint is recent (round 258).
 - 2026-12-09 03:19 Compressed the notes to fit the 600 word limit. No open item, owner check or decision was dropped.
+- 2026-12-09 03:20 Round 260 counted as clean (report: 7 passing properties, no source change), so the exit counter moves to 1 of 10.
+- 2026-12-09 03:20 Chose the moveFoodItem, resolvePending and delete property tests because the latest report named them as the next gap in meal total coverage.
+- 2026-12-09 03:20 Kept Row 31 PARTIAL. Stop is not allowed while Row 31 is open.
+- 2026-12-09 03:20 Fibre in recompute left as is; parked as a question, since meal cards show only four macros (no change without a bug).
+- 2026-12-09 03:20 Round 261 asks for one line in PHASE4_ROWS.md for rounds 257 and 260, per the report's recommendation.
+- 2026-12-09 03:20 Rewrote the round 261 prompt to 5 numbered steps, because the loop rejected the previous 8 step prompt (maximum 5 per loop note).
+- 2026-12-09 03:20 Kept the round 261 scope to property tests, so the clean counter is judged on one task.
+- 2026-12-09 03:20 Full checkpoint deferred until after round 261 result, because checkpoints do not count as clean rounds and the last one (258) passed.
+- 2026-12-09 03:20 Fibre question stays parked as a confirm item, not fixed, since meal cards show four macros.
