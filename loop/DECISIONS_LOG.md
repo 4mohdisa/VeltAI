@@ -20497,3 +20497,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:01 Kept the prompt to 5 numbered steps, per the standing notes rule.
 - 2026-12-09 07:01 Dropped the outdated Insights title note from Spotted; the title shows during and after the consent check.
 - 2026-12-09 07:01 No simulator flow this round: simulator and Maestro runs are only in row 23 and the soak rows, and this is a soak round on code and render tests.
+- 2026-12-09 07:02 Chose saved.tsx over privacy.tsx because the latest report recommends it and the privacy AI switch on a failed read is already blocked for Isa (294), so soaking privacy would repeat known items.
+- 2026-12-09 07:02 Row 31 exit counter moves from 1 to 2 because round 326 (calendar.tsx) was clean with no app bug.
+- 2026-12-09 07:02 Prompt limited to 8 steps and one screen, per the speed rule in the brief and the 'one screen per prompt' gotcha.
+- 2026-12-09 07:03 Rewrote the round 327 prompt to 5 numbered steps after the loop rejected the 8 step version.
+- 2026-12-09 07:03 Kept saved.tsx as the next soak target, as in the notes, because the loop rejection was about prompt size, not the task.
+- 2026-12-09 07:03 Left the counter at 2 because no new bug was found in the last round; this round can move it to 3 if clean.

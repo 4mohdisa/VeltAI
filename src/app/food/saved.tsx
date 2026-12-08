@@ -89,7 +89,8 @@ export default function SavedFoodsScreen() {
         loadFailedEmpty ? null : <LoadFailedNotice message={t('food.savedLoadFailed')} onRetry={refetch} />
       ) : null}
 
-      {loading ? (
+      {/* A read again over dishes already held keeps them on screen. */}
+      {loading && foods.length === 0 ? (
         <SkeletonList rows={4} />
       ) : loadFailedEmpty ? (
         <ErrorState onRetry={refetch} />
