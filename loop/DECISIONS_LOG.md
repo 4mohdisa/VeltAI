@@ -20556,3 +20556,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:24 341: chose the full checkpoint because the last handover and report both name it as NEXT and several screens changed since round 325 without a full run.
 - 2026-12-09 07:24 341: Jev run 92% agrees with the next action; no reason to override.
 - 2026-12-09 07:24 341: the checkpoint prompt does not write the notes file or row status; the loop script keeps the counter.
+- 2026-12-09 07:26 Chose the Gym streak fix: it is the open item from the round 341 handover and is a small, testable app bug that resets the Row 31 counter.
+- 2026-12-09 07:26 Round 341 checkpoint accepted as green (0 type errors, 705 of 705 suites, 5,874 of 5,874 tests, Go 50 ok). The two source-text suites updated by Claude Code only pin old lines replaced on purpose; the assertions were kept, not removed.
+- 2026-12-09 07:26 Added a gotcha: run node suites that name a changed screen file, not only render suites, because source-text suites slipped through in round 341.
+- 2026-12-09 07:26 Food Retry keeping the calories card hidden is a product choice, so it is parked for Isa, not built.
+- 2026-12-09 07:26 Jev signal (run 95%) agrees with the choice to run.

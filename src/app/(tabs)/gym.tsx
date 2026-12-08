@@ -59,8 +59,11 @@ export default function GymLogScreen() {
     error: gymError,
     refetch,
   } = useGym();
-  // Nothing stored yet and the first read still running: a 0 here would read as a real streak.
-  const streakPending = gymLoading && streak.longest === 0 && streak.totalGymDays === 0;
+  // Until a read lands the store holds its seed (13 days in dev), not this user's streak.
+  // A read again after one has landed keeps that streak on screen.
+  const [gymRead, setGymRead] = useState(false);
+  if (!gymRead && !gymLoading && !gymError) setGymRead(true);
+  const streakPending = gymLoading && !gymRead;
   const insets = useSafeAreaInsets();
   // Native pull-to-refresh: re-run the gym hydration; spinner clears on a short
   // trailing delay since refetch is fire-and-forget by design.
