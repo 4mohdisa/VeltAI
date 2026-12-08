@@ -61,7 +61,7 @@ import {
   type StoredMeal,
 } from '@/lib/data';
 import { subscribeToFoodLogStatus } from '@/lib/data/realtime';
-import { countsInTotals, useFoodStore } from '@/lib/data/foodStore';
+import { countsInTotals, findFoodItem, useFoodStore } from '@/lib/data/foodStore';
 import type { FoodSearchHit } from '@/lib/data/mappers';
 import { useLoggedDays } from '@/lib/data/foodDays';
 import { fromIso } from '@/lib/date/localDate';
@@ -317,14 +317,17 @@ export default function FoodLogScreen() {
   // Plain handlers — the React Compiler memoizes them; manual useCallback here
   // trips the preserve-manual-memoization rule (setters aren't listed as deps).
   const onSaveAll = () => {
+    // Read at the tap: a quick second tap still holds the last render's rows, saved by now.
+    const toSave = readyItems.filter((i) => findFoodItem(i.id)?.item.status === 'ready');
+    if (toSave.length === 0) return;
     // One over the server's per-entry bound would be refused; nothing is saved until its weight is lowered.
-    const refused = readyItems.map((i) => scanEntryLimitMessage(i.id)).find(Boolean);
+    const refused = toSave.map((i) => scanEntryLimitMessage(i.id)).find(Boolean);
     if (refused) {
       showToast({ message: t(refused), tone: 'error' });
       return;
     }
-    const session = readyItems.find((i) => i.scanSessionId)?.scanSessionId ?? '';
-    readyItems.forEach((i) => saveScannedItem(i.id));
+    const session = toSave.find((i) => i.scanSessionId)?.scanSessionId ?? '';
+    toSave.forEach((i) => saveScannedItem(i.id));
     haptics.success();
     setFeedbackSession(session || null); // only prompt when there's a session to rate
   };

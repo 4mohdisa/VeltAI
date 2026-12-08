@@ -20442,3 +20442,15 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:47 Round 313 picks privacy.tsx soak, as the handover and last report recommend.
 - 2026-12-09 06:47 Row 31 counter stays at 1 of 10: round 311 was a bug (reset), round 312 was clean.
 - 2026-12-09 06:47 Privacy AI switch on failed read stays parked for Isa (item 294); the prompt says not to change it.
+- 2026-12-09 06:48 Chose the Food tab soak as the next item in the notes queue; privacy.tsx was soaked in round 313.
+- 2026-12-09 06:48 Round 313 found and fixed a double consent push on Privacy, so the Row 31 exit counter resets to 0 of 10.
+- 2026-12-09 06:48 Did not repeat ai-consent.tsx: it was already soak-clean in round 310.
+- 2026-12-09 06:48 Privacy Back landing on home instead of Profile comes from the shared GlassBackButton default; parked, shared helper left unchanged.
+- 2026-12-09 06:48 Jev ranked run at 84%; kept run, which matches its top pick.
+- 2026-12-09 06:49 Round 315 soaks food/index.tsx, the prompt rejected for 8 steps in round 314, rewritten to 5 steps.
+- 2026-12-09 06:49 Kept food/index.tsx as the next soak screen, then ai-consent.tsx, as the notes plan says.
+- 2026-12-09 06:49 Notes trimmed to fit the 600 word limit; no rule, owner check, blocked item or decision removed.
+- 2026-12-09 06:49 Rewrote round 315 prompt: added the loop/phase4-only rule and a ban on all git commands, as the loop note required.
+- 2026-12-09 06:49 Kept the step count at 5 per the notes rule, one screen only.
+- 2026-12-09 06:49 Chose food/index.tsx as the next soak screen per the notes' Next step 1, since the rejected round 314 prompt was not run.
+- 2026-12-09 06:49 Kept Row 31 exit counter at 0 of 10; no new bug found yet.
