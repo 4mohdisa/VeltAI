@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 309, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 310, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts must say: work only on loop/phase4, no git commands. Max 5 numbered steps per prompt. Say built and tested, never verified (Isa verifies).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (round 308 found a new bug in the Add menu scanners and reset it).
+Row 31 exit counter: 0 of 10 (round 309 found a bug in label-scan.tsx and reset it).
 
 ## Next
-1. Round 309: read only soak of label-scan.tsx (src/app/food/label-scan.tsx). Fix only if a bug is shown, with a failing render test first.
+1. Round 310: read-only soak of src/app/ai-consent.tsx. Fix only if a bug is shown, with a failing render test first.
 2. Then one soak screen per round: Food tab day list and calorie card. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -29,6 +29,7 @@ Goals: kJ as fractional kcal; macros re-split on raise; raised notice wording; S
 Goals to Measurements: Back and Continue; return mode; Add your measurements opens onboarding?
 Saved meals: servings choice when logging (product question).
 Analytics before purchase (402). Meals today on Macros (test.failing). First-try kill gap (268). Decision 9b. Unread queue 271 to 273. Quick add and gym session after deep link (277, 278). Meal history back pill (282). feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 go back directly. Privacy AI switch on failed read: on (294).
+Label scan 402 path (label-scan.tsx:150): router.back runs with the paywall; with nothing behind it does nothing. Keep or close to Food tab before paywall?
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
@@ -41,7 +42,6 @@ Goals: target under 1,500 for male; switch off while targets load or fail; blank
 Refused delete removes the row with no message. Long-press Delete meal is hard to find. Saved dish edit from stale id: unsaveFood(item.id) in detail.tsx:338.
 New recipe: Retry keeps the error on screen for the 250 ms debounce before the skeleton (minor).
 Saved meals: no servings choice when logging (product question, see Blocked).
-Photo and barcode scanner Close/Not now: fixed round 308 (see Decisions).
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept unrounded as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; iOS does not report read denials. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
@@ -51,7 +51,8 @@ Rounds 286 to 296: double pushes fixed with pushOnce (src/lib/nav.ts). Privacy A
 Rounds 299 to 302: Calendar and Meal history full error only when no rows or dots held; useLoggedDays merges held days with server days. useFoodSearch tracks an answered state. One-tap + logs 100 g per tap, by design.
 Round 305: New recipe Add to recipe double tap fixed with a ref guard in commitQty.
 Round 306: RecipesList soak clean. Round 307: Saved meals list and My Meals soak clean.
-Round 308: Add menu soak found photo-capture.tsx and barcode-scan.tsx Close and Not now calling router.back() directly, which does nothing with nothing behind (the Add menu uses replace). Fixed with closeOrFallback('/(tabs)/food'); render test addMenuScannerClose.render.test.tsx (4 cases). Counter reset to 0.
+Round 308: Add menu soak found photo-capture.tsx and barcode-scan.tsx Close and Not now calling router.back() directly. Fixed with closeOrFallback('/(tabs)/food'); render test addMenuScannerClose.render.test.tsx. Counter reset.
+Round 309: label-scan.tsx Not now and Close used router.back() directly (replace-opened, nothing behind). Fixed with closeOrFallback('/(tabs)/food'); render test labelScanClose.render.test.tsx (2 cases). Counter reset to 0.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. One screen per prompt. BSD sed has no \b; use perl. jest.mock factories may only use mock-prefixed variables. Property tests use pickFrom, not fast-check. Simulator reads return 401 in local dev auth. Any screen opened with replace can have nothing behind it: use closeOrFallback for Close and back.
@@ -63,8 +64,9 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 166 to 301: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings, double push fixes, Food, Calendar, Meal history and week strip fixes.
 302: Search flash fixed (useFoodSearch answered state).
 304: Checkpoint green (tsc 0; Jest 690 suites, 5,842 tests, 10 snapshots).
-305: New recipe soak found a double tap bug. Fixed with a ref guard. Counter reset.
+305: New recipe soak found a double tap bug. Fixed. Counter reset.
 306: RecipesList soak clean. Counter 1 of 10.
 307: Saved meals list and My Meals soak clean. Counter 2 of 10.
-308: Add menu soak found direct router.back() in photo and barcode scanners. Fixed with closeOrFallback and a render test. Counter reset to 0.
-309: label-scan.tsx soak issued (read first, fix only if a bug is shown).
+308: Add menu soak found direct router.back() in photo and barcode scanners. Fixed, render test. Counter reset to 0.
+309: label-scan.tsx soak found Not now and Close router.back() bug. Fixed, render test. Counter reset to 0.
+310: ai-consent.tsx soak issued (read first, fix only if a bug is shown).

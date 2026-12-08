@@ -20427,3 +20427,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:42 Followed the report's NEXT (label-scan soak) because the barcode scanner hands off to it with replace, so the same stuck-screen risk applies.
 - 2026-12-09 06:42 Jev signals were advisory: run 96% agrees with the report's recommended next step, so no override.
 - 2026-12-09 06:42 Kept Row 31 PARTIAL until the exit rule is met; the saved meals servings question stays on Blocked on Isa as a product question.
+- 2026-12-09 06:44 Round 309 bug (label-scan Not now and Close used router.back with nothing behind) was fixed and tested by the round; Row 31 exit counter stays at 0 of 10.
+- 2026-12-09 06:44 Label scan 402 path (label-scan.tsx:150) keeps router.back alongside the paywall: changing it alters paywall navigation, so it is parked under Blocked on Isa as a product question rather than asked.
+- 2026-12-09 06:44 Next soak target is ai-consent.tsx, as the last handover asked, before the Food tab day list.
+- 2026-12-09 06:44 No Jev advice taken against the next-screen plan: Jev ranked ask and run; ask is never used, so run stays.
