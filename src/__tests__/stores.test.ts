@@ -7,7 +7,7 @@ import { useUserStore } from '@/lib/data/userStore';
 import { aiGoals, useSettingsStore } from '@/lib/settings/store';
 import { deriveGoals } from '@/lib/goals/derive';
 import { mockGymSessions, mockMeals, mockSavedFoods, mockStreak, mockUser } from '@/lib/mock/data';
-import { IMPERIAL_PREFERENCES, METRIC_PREFERENCES } from '@/lib/units';
+import { displayToKcal, IMPERIAL_PREFERENCES, kcalToDisplay, METRIC_PREFERENCES } from '@/lib/units';
 
 const item = (over: Partial<StoredFoodItem> = {}) => ({
   name: 'Test food',
@@ -327,6 +327,32 @@ describe('settings store', () => {
     settings().resetGoalsToAi();
     expect(settings().customGoals).toEqual(deriveGoals(useUserStore.getState().profile)!);
     expect(settings().customGoals.calories).not.toBe(9999);
+  });
+
+  // Round 214, the Goals save path: no route stores a zero target or one made from blank measurements.
+  test('a kJ target is stored as fractional kcal and reads back as typed', () => {
+    settings().setCustomGoals({ calories: displayToKcal(6277, 'kJ') });
+    expect(kcalToDisplay(settings().customGoals.calories, 'kJ')).toBe(6277);
+  });
+
+  test.each([['male', 1500], ['female', 1200]] as const)('a %s target of 0 is stored as the floor, %s', (sex, floor) => {
+    useUserStore.getState().setProfile({ sex });
+    settings().setCustomGoals({ calories: 0 });
+    expect(settings().customGoals.calories).toBe(floor);
+  });
+
+  test('blank measurements derive no target', () => {
+    useUserStore.getState().setProfile({ weightKg: 0, heightCm: 0, age: 0 });
+    expect(deriveGoals(useUserStore.getState().profile)).toBeNull();
+  });
+
+  test('reset to recommended with no server row and no measurements keeps the custom targets, never zeros', () => {
+    settings().setGoalMode('custom');
+    settings().setCustomGoals({ calories: 1800, protein: 120 });
+    const mine = settings().customGoals;
+    useUserStore.getState().setProfile({ weightKg: 0, heightCm: 0, age: 0 });
+    settings().resetGoalsToAi();
+    expect(settings().customGoals).toEqual(mine);
   });
 
   // useEffectiveGoals is a React hook (subscribes via selectors) so we assert its

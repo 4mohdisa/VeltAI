@@ -81,7 +81,7 @@ type SettingsState = {
    *  known; re-read by hydrateNotificationSettings. Resolves whether the device then holds
    *  every change made. */
   setNotifications: (patch: Partial<NotificationSettings>) => Promise<boolean>;
-  /** Custom targets back to the recommendation AI mode shows: the server's goals row, else the local derivation. */
+  /** Custom targets back to the recommendation AI mode shows: the server's goals row, else the local derivation, else unchanged. */
   resetGoalsToAi: () => void;
   setAnalyticsEnabled: (enabled: boolean) => void;
   setAppleHealthEnabled: (enabled: boolean) => void;
@@ -132,7 +132,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     unsaved = withPatch(unsaved, patch, notifications);
     return saveNotificationSettings().then(() => Object.keys(unsaved).length === 0);
   },
-  resetGoalsToAi: () => set((s) => ({ customGoals: s.serverGoals ?? aiGoals(), calorieRaised: false })),
+  // With no server row and no measurements there is no recommendation: the custom targets stay, never zeros.
+  resetGoalsToAi: () =>
+    set((s) => ({ customGoals: s.serverGoals ?? deriveGoals(useUserStore.getState().profile) ?? s.customGoals, calorieRaised: false })),
   setAnalyticsEnabled: (analyticsEnabled) => {
     set({ analyticsEnabled });
     // The privacy choice must survive restarts — persisted immediately,

@@ -19945,3 +19945,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:59 Deferred the unfinished round 212 Goals save path read to a later round so this checkpoint stays one thing only.
 - 2026-12-09 00:59 Did not use the Jev 'ask' or 'stop' signals: no owner decision is needed to run a read-only checkpoint, and the row 31 exit rule is not yet met.
 - 2026-12-09 00:59 Kept the loop/phase4 branch rule and the no-push, no-merge rule at the top of the prompt because the rejected prompt omitted it.
+- 2026-12-09 01:00 Round 214 takes the deferred Goals save path read: it is a code only, targeted test round, which fits the one task per round rule and avoids a simulator run that needs prebuild first.
+- 2026-12-09 01:00 Simulator Goals check is left for a later soak round after a prebuild, since prebuild is a local step that needs its own round.
+- 2026-12-09 01:00 Jev asked (51%) in its signal; the loop never asks, so this round runs. Jev is advisory only and its suggestion to ask is not used.
+- 2026-12-09 01:00 Unconfirmed Goals decisions stay as they are; only clear defects get fixed.
+- 2026-12-09 01:00 Rewrote the rejected round 214 prompt to 5 numbered steps (loop maximum), keeping the same task and the branch rule.
+- 2026-12-09 01:00 Chose the Goals save path read and tests over the Food tab soak: Goals has four unconfirmed decisions and the save path is the one not yet tested.
+- 2026-12-09 01:00 Kept the run action despite Jev's ask lean: the task is concrete, bounded and reversible, and it needs no Isa input.
+- 2026-12-09 01:00 Simulator Goals check deferred until a prebuild round, because ios/ is stale and a prebuild is a larger change.
+- 2026-12-09 01:00 Added en-only strings rule to match the Isa 25 Nov English-only override.
