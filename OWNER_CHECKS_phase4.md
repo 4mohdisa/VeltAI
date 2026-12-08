@@ -40,8 +40,6 @@ The backend half is built and off by default (`RETENTION_MESSAGING_ENABLED`). En
 
 ### Row 11: HealthKit device check (owner check pending)
 
-Row 39 note: the Apple Health body mass switch and the real provider are row 11 device steps, still to build; until then the Goals weight trend reads Health only through the mock provider in tests.
-
 The HealthKit bridge has landed (`@kingstinct/react-native-healthkit`, see HEALTH_BRIDGE.md; adapter `src/lib/health/healthKitModule.ts`, connected at app start), with the Settings switch and the read purpose text. It has only run against Jest mocks; no device has been checked. Everything below needs a new development build (the library is native) and a physical iPhone: the Simulator's Health app can't produce real step or active energy samples, and the HealthKit entitlement has to be on the build.
 
 - [ ] **Entitlement.** In the Apple Developer portal, confirm the app ID has HealthKit enabled (the note in `src/lib/health/appleHealth.ts` says it was still in compliance screening), then make a development build with it.

@@ -19865,3 +19865,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:32 Picked the two stale doc lines before the soak: they are small, they mislead the owner, and they are cheap to close.
 - 2026-12-09 00:32 The handover's gotcha that setAppleHealth(true) still turns the setting on after a failed request is out of date. Round 191 fixed it. Recorded here; the handover file will be rewritten at the next handover.
 - 2026-12-09 00:32 Row 39 item 2 stays blocked until Isa picks a weigh-in source. Row 41 follow-up (WHOOP label) stays post launch.
+- 2026-12-09 00:33 Chose the follow-up for the flagged round 193 report: it is the one allowed follow-up, and it needs a real tsc and test run because the flag said they were not run.
+- 2026-12-09 00:33 Did not choose ask: Isa said never to ask, and Jev's ask score is advisory only.
+- 2026-12-09 00:33 Stale Row 11 'Row 39 note' line removed and header of appleHealth.ts corrected (comment only), per the report's NEXT section.
+- 2026-12-09 00:33 Did not merge the Apple Health steps into the Row 11 section yet; left for a later round so this follow-up stays one small change.
+- 2026-12-09 00:33 Row 31 soak and the full Go race gate are kept for later rounds.

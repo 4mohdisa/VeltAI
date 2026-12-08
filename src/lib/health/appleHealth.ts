@@ -1,13 +1,13 @@
 // Apple Health (HealthKit) service layer, read only: it asks for read access and
 // never writes to Health.
 //
-// STATUS: the native module (`react-native-health`) is NOT installed and the
-// HealthKit entitlement is still in compliance screening, so `isAvailable()` is
-// false and every call returns its empty/false result. But ALL of the logic —
-// read permission flow, workout → exercise mapping, parameter mapping, and import
-// dedupe by HealthKit UUID — is implemented and unit-tested behind an injectable
-// native-module seam, so wiring the real module later is a one-line change
-// (`__setNativeModule`). See DECISIONS.md.
+// STATUS: the native bridge is `@kingstinct/react-native-healthkit` 16.2.0
+// (HEALTH_BRIDGE.md). Its adapter, `healthKitModule.ts`, is plugged in at app
+// start through `__setNativeModule`. Until then, and in a build or on a device
+// without HealthKit, `isAvailable()` is false and every call returns its
+// empty/false result. The read permission flow, workout → exercise mapping,
+// parameter mapping and import dedupe by HealthKit UUID are unit-tested behind
+// that same seam.
 
 import type { BodyMassSample, HealthWorkout } from './types';
 
