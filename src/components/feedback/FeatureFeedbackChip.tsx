@@ -57,7 +57,7 @@ export function FeatureFeedbackChip({
     const { before, at } = prompted.current;
     const stored = await loadFeedbackPromptState();
     if (stored.lastPromptAt !== at || stored.lastPromptByFeature[use.feature] !== at) return;
-    const { lastPromptAt, lastPromptByFeature } = before;
+    const { lastPromptAt, lastPromptByFeature } = clampToNow(before, at);
     await saveFeedbackPromptState({ ...stored, lastPromptAt, lastPromptByFeature });
   };
 

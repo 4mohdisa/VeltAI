@@ -454,6 +454,16 @@ describe('Ask me for feedback', () => {
     useSettingsStore.getState().setAskForFeedback(true);
     await expect(relaunch()).resolves.toBe(true);
   });
+
+  test('a change made while the launch read is running is not overwritten by the saved value', async () => {
+    await secureStoreMock.setItemAsync('lume.askForFeedback', '1');
+    await secureStoreMock.setItemAsync('lume.feedbackDontAskAgain', JSON.stringify(['goals']));
+    const reading = hydrateFeedbackSettings();
+    useSettingsStore.getState().setAskForFeedback(false);
+    await reading;
+    expect(useSettingsStore.getState().askForFeedback).toBe(false);
+    expect(useSettingsStore.getState().dontAskAgain).toEqual(['goals']);
+  });
 });
 
 describe("Don't ask about this feature", () => {

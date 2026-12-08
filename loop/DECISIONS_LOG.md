@@ -20088,3 +20088,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:43 Chose the Jev candidate (chip clamp) over the notes' order (checkpoint first): the round 239 report names this chip save as the only remaining unclamped save path that keeps a future time until next launch. It is one line plus one test, and the report's own spotted note is a concrete reason Jev may not have seen.
 - 2026-12-09 02:43 Test puts the future time on export and rates goals, because the daily limit check would block a same-feature rating (seen in round 239).
 - 2026-12-09 02:43 Full checkpoint moves to round 241 so it covers both clamp changes.
+- 2026-12-09 02:44 Accepted round 240 as done: the chip save is clamped to now, one test, 11 suites green (matches the latest report).
+- 2026-12-09 02:44 Chose the launch race and releasePrompt fix next, because both are open in Not fixed and touch the same feedback code. The full checkpoint moves to round 242.
+- 2026-12-09 02:44 Row 14a chip steps ('What went wrong?' and 'What do you like?') stay in the build as Isa wrote them in the brief. Isa's written brief overrides the parked note, so no further question is needed.
+- 2026-12-09 02:44 Row 14a stays PARTIAL until the round 242 checkpoint and re-audit. It is not marked BUILT yet.
+- 2026-12-09 02:44 Row 31 stays PARTIAL. Stop is not allowed while any row is DIFFERENT or PARTIAL.

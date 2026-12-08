@@ -125,6 +125,21 @@ test('a prompt time a year ahead on another feature, from a clock set back, is s
   expect(save).toHaveBeenCalledWith({ ...ready(), lastPromptAt: NOW, lastPromptByFeature: { export: NOW, barcode_scan: NOW } });
 });
 
+test('a rating not sent puts back a prompt time a year ahead as the current time', async () => {
+  onRate.mockResolvedValueOnce(false);
+  const stored = ready({ lastPromptByFeature: { export: NOW + 365 * DAY } });
+  load.mockResolvedValue(stored);
+  save.mockImplementation(async (next) => {
+    load.mockResolvedValue(next);
+    return true;
+  });
+  const tree = renderScreen(chipFor());
+  await flush();
+  await press(tree, chip.thumbsUp);
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(save).toHaveBeenLastCalledWith({ ...stored, lastPromptByFeature: { export: NOW } });
+});
+
 test.each([
   ['a first-session user', ready({ sessionCount: 1 })],
   ['another feature asked about within a day', ready({ lastPromptAt: NOW - DAY + 1, lastPromptByFeature: { goals: NOW - DAY + 1 } })],

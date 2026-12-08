@@ -155,12 +155,14 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
   setAppleHealthEnabled: (appleHealthEnabled) => set({ appleHealthEnabled }),
   setAskForFeedback: (askForFeedback) => {
+    feedbackEdits.askForFeedback += 1;
     set({ askForFeedback });
     void setItem(STORAGE_KEYS.askForFeedback, askForFeedback ? '1' : '0');
   },
   setFeatureDontAskAgain: (feature, value) => {
     const others = get().dontAskAgain.filter((key) => key !== feature);
     const dontAskAgain = value ? [...others, feature] : others;
+    feedbackEdits.dontAskAgain += 1;
     set({ dontAskAgain });
     void setItem(STORAGE_KEYS.feedbackDontAskAgain, JSON.stringify(dontAskAgain));
   },
@@ -208,12 +210,21 @@ useUserStore.subscribe((user, was) => {
   }
 });
 
+// Counts the user's changes to each feedback setting, so a launch read that was already
+// running when the user changed one does not put the older saved value back.
+const feedbackEdits = { askForFeedback: 0, dontAskAgain: 0 };
+
 /** Re-applies the saved feedback settings at launch. Only a saved '0' turns "Ask me for
  *  feedback" off; don't ask again keeps the feature keys this build knows. Nothing saved, an
- *  unreadable value or a failed read leaves the defaults. */
+ *  unreadable value or a failed read leaves the defaults. A setting the user changed while
+ *  the read was running keeps the user's value. */
 export async function hydrateFeedbackSettings(): Promise<void> {
+  const before = { ...feedbackEdits };
   const [ask, dontAsk] = await Promise.all([getItem(STORAGE_KEYS.askForFeedback), getItem(STORAGE_KEYS.feedbackDontAskAgain)]);
-  useSettingsStore.setState({ askForFeedback: ask !== '0', dontAskAgain: savedFeatureKeys(dontAsk) });
+  useSettingsStore.setState({
+    ...(feedbackEdits.askForFeedback === before.askForFeedback ? { askForFeedback: ask !== '0' } : {}),
+    ...(feedbackEdits.dontAskAgain === before.dontAskAgain ? { dontAskAgain: savedFeatureKeys(dontAsk) } : {}),
+  });
 }
 
 function savedFeatureKeys(raw: string | null): FeatureKey[] {
