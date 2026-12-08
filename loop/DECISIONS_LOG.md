@@ -20355,3 +20355,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:32 Chose the Privacy AI switch fix because it is a visible, one screen bug and the queue export needs a src/lib round, which is held back during the soak.
 - 2026-12-09 04:32 Kept the Blocked on Isa and open design questions unchanged, since Isa has not answered them and the loop must not retry them.
 - 2026-12-09 04:32 Notes rewritten under 600 words; finished work and repeats merged.
+- 2026-12-09 04:36 Chose the Privacy test follow-up because the loop flagged the last report as tests not run, and the report named privacyAiConsent as the unconfirmed file.
+- 2026-12-09 04:36 Counted round 294 as a bug fix, so the Row 31 exit counter resets to 0.
+- 2026-12-09 04:36 Kept the failed-read fallback (switch stays on) as the current behaviour, and listed it under Blocked on Isa for a choice.
+- 2026-12-09 04:36 Allowed one test assertion change if an old test pins the old switch behaviour, recorded in the report, per the single follow-up rule.

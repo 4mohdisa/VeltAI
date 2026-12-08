@@ -5,13 +5,13 @@ NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/com
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 1 of 10 (round 293 checkpoint green, no changes).
+Row 31 exit counter: 0 of 10 (reset by the round 294 Privacy AI fix).
 Last full checkpoint: 293 (tsc 0; Jest 685 suites, 5,830 tests; lint 0).
 
 ## Next
-1. Round 294: Privacy AI switch (src/app/profile/privacy.tsx). Shows off while consent loads; tapping opens consent even if given. Fix if small.
-2. One screen per round. Any new bug resets the counter.
-3. Queue storage key export only after the exit rule (src/lib round).
+1. Round 295 (one follow-up): run privacyAiConsent and the other privacy render tests after the AI switch change. Fix only real regressions.
+2. Then one soak screen per round. Any new bug resets the counter.
+3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
 5. Stop only when the row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
@@ -38,6 +38,7 @@ Unread queue (271 to 273): amendQueued, discardQueued and rebaseQueued search me
 Quick add and gym session after a deep link save: go to the tab or stay (277, 278). Kept as is, pinned.
 Meal history back pill falls back to Home, not Food (282). Choice for Isa.
 feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 call back directly. Confirm they stay.
+Privacy AI switch on failed consent read: keep on (withdraw reachable) or disable until Retry works (294).
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint, Health purpose text, gymHistory.poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
@@ -52,14 +53,15 @@ Refused delete removes the row, which returns on refresh with no message. Long-p
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; re-splits macros via deriveTargets (Isa to confirm). kJ target kept unrounded, stored as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default. iOS does not report read denials. HealthKit bridge @kingstinct/react-native-healthkit 16.2.0. Steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. bodyProgressInputs mapping is my choice (to confirm). New strings en only, listed in ENGLISH_ONLY. Jev advisory only.
 Feedback: per-feature don't-ask list in lume.feedbackDontAskAgain; sign-out clears it. npm run feedback writes FEEDBACK_SUMMARY.md (git ignored). Future times clamp to now. Thumbs up Send needs text; Skip sends no note. Server accepts only the 13 app feature keys. canRate keeps 30-day and 24-hour limits.
 Rounds 275 to 277: history.tsx and calendar.tsx use closeOrFallback. quick-add.tsx and gym/session.tsx keep canGoBack branches; screen stays open after a save with nothing behind it (pinned).
-Rounds 286 to 292: double pushes fixed with pushOnce (insights, energy, training, nutrition, gym/streak, profile/goals measurements, gym/session exercise name).
+Rounds 286 to 292: double pushes fixed with pushOnce.
 
 ## Gotchas
 nvm use 22 (shell defaults to Node 24). Jest --ci, TZ Australia/Adelaide. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests are *.render.test.tsx in src/__tests__/render/. Add new hooks to src/lib/data/index.ts. Prompts must say: work only on loop/phase4, never switch, commit, push or merge. Simulator reads return 401 in local dev auth. Pass Jest lists via xargs in zsh. Never pgrep -fl. Property tests use pickFrom (src/__tests__/helpers/seededPick.ts), no fast-check. Shared generators: src/__tests__/helpers/foodStoreGen.ts; unread queue: src/__tests__/helpers/unreadQueue.ts. No Prettier on whole files. The Pick type from seededPick shadows TypeScript's Pick. Global expo-router mock is in render/setup.ts; spy on router.canGoBack per test. One screen per prompt.
 
 ## Not fixed
-Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. Queue key typed out in 8 test files. addUnread replaces the newer write's version with the older stored one when joining.
+Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboard may cover feedback note box (not seen on simulator). DB allows any feature name 1 to 64 chars; only server checks the list. feature_rated in PRIVACY_DATA.md omits paywall and trial. Saved sessionCount negative or fractional accepted. A setting change saved during the launch read can lose to that read. A discarded write already on the wire still lands (by design). First-try kill gap in runOrQueueSequence. addUnread replaces the newer write's version with the older stored one when joining.
 
 ## Loop log
 166 to 292: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings and checkpoints green. Bugs fixed: 275, 276 back fallbacks; 284 to 292 double pushes. Pinned with test.failing: 268, 272, 273.
 293: full checkpoint green, counter 1.
+294: Privacy AI row disabled with Checking… while loading; failed read shows Retry; new render test (4 cases). Counter reset to 0. privacyAiConsent not yet run.
