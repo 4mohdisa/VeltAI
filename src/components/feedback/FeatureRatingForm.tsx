@@ -19,7 +19,7 @@ import { space } from '@/lib/design/tokens';
 import { MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 import { FEATURE_KEYS, type FeatureKey, type FeatureRating } from '@/lib/feedback/features';
 import { loadFeedbackPromptState, saveFeedbackPromptState } from '@/lib/feedback/promptStore';
-import { canRateFeature, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
+import { canRateFeature, clampToNow, recordPrompt, type FeedbackPromptState } from '@/lib/feedback/throttle';
 
 const RATINGS: FeatureRating[] = ['up', 'down'];
 
@@ -72,7 +72,8 @@ export function FeatureRatingForm({ deviceFields, onSent }: { deviceFields: Feed
         ...deviceFields,
       });
       if (!(await storeInSession(readInSession(request, isSaved), () => track('feature_rated', { feature, rating })))) return;
-      const next = { ...recordPrompt(prompts, feature, Date.now()), lastPromptAt: prompts.lastPromptAt };
+      const now = Date.now();
+      const next = clampToNow({ ...recordPrompt(prompts, feature, now), lastPromptAt: prompts.lastPromptAt }, now);
       setPrompts(next);
       await storeInSession(saveFeedbackPromptState(next), () => {
         setFeature(null);

@@ -180,6 +180,15 @@ describe('throttle', () => {
     await pick(tree, features.goals);
     expect(allText(tree)).toContain(rating.recent);
   });
+
+  test('a prompt time a year ahead, from a clock set back, is saved as the current time', async () => {
+    const tree = await render({ lastPromptByFeature: { export: NOW + 365 * DAY } });
+    await pick(tree, features.goals);
+    await press(tree, rating.send, 'button');
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({ lastPromptAt: null, lastPromptByFeature: { export: NOW, goals: NOW } }),
+    );
+  });
 });
 
 describe('send', () => {

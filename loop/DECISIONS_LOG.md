@@ -20081,3 +20081,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:40 Round 238: picked the throttle clock fix because it was the open item from round 237 and is small, testable and has no owner dependency.
 - 2026-12-09 02:40 Round 238: a saved time in the future is clamped to now, so a backwards clock blocks prompts for at most the normal cooldown. Reason: the old behaviour could block a feature until the clock caught up.
 - 2026-12-09 02:40 Round 238: Jev said ask (63%). Not used, because the brief forbids action ask. Jev is advisory only.
+- 2026-12-09 02:41 Round 239 picks the rating form write path: it is a direct follow-up to round 238 and is a small, testable fix that the last report flagged.
+- 2026-12-09 02:41 The switch-read race stays on the list for round 240 or later: it touches the store hydrate order and needs a larger test set.
+- 2026-12-09 02:41 Round 240 stays the full checkpoint, as planned in the notes, so the exit counter is only advanced after a green checkpoint.
+- 2026-12-09 02:41 Row 14a stays PARTIAL and Row 31 stays PARTIAL: no owner decision has arrived and the soak exit counter is 0 of 10.
