@@ -20512,3 +20512,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:05 Limited the prompt to one screen and five steps to stay within the speed rules.
 - 2026-12-09 07:05 Required a render test that fails on the old condition, following the round 327 pattern.
 - 2026-12-09 07:05 Kept shared helpers and parked items out of scope so the change stays on the screen.
+- 2026-12-09 07:06 Counted round 328 (meals.tsx, no bug, no change) as clean: exit counter now 1 of 10.
+- 2026-12-09 07:06 Kept src/app/profile/privacy.tsx as the next soak target, as the notes and last report both recommend.
+- 2026-12-09 07:06 Agreed with Jev's run signal (78%). No new owner items raised.
