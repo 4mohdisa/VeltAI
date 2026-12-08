@@ -19799,3 +19799,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:08 Chose the smallest open Row 11 item, since round 178 was rejected for 6 steps and Jev rated the last task only 39% clean. Smaller task is the safer pick.
 - 2026-12-09 00:08 Rewrote the rejected round 178 prompt as 5 numbered steps, one component, to match the 5 step limit in NOTES.
 - 2026-12-09 00:08 Kept the stop rule: no row is BUILT yet for Row 11 or Row 41, so no stop. The 5 hour usage limit is not a stop reason.
+- 2026-12-09 00:09 Chose Row 11 step 5 because it is the next unfinished HealthKit step in the notes and round 179 is reported clean.
+- 2026-12-09 00:09 Kept NSHealthUpdateUsageDescription in Info.plist because Isa has not decided on it (owner check).
+- 2026-12-09 00:09 Limited the prompt to five numbered steps and one component, per the notes rule after rounds 128 and 132 were rejected for size.

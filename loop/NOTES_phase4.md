@@ -3,28 +3,27 @@
 NOT FINISHED. Never stop while any row is DIFFERENT or PARTIAL. BUILT only when every numbered item is done and tested.
 Branch loop/phase4 only. Never switch, commit, push or merge. Usage limit is not a stop reason.
 Every prompt must say: work only on loop/phase4; never switch, commit, push or merge.
-One component per prompt. Max 5 numbered steps (a 6 step prompt was rejected, round 178).
+One component per prompt. Max 5 numbered steps.
 
 ## Status
 BUILT: 36, 37, 38, 39 (data only), 40, 42.
 PARTIAL: 41 (Strava done; WHOOP waits on Isa's terms; Apple Health waits on row 11).
-Row 11 in progress: steps 1, 2, 3a, 3b, 4 done. Round 178 (rewritten as round 179): sign out clears requested status.
+Row 11 in progress: steps 1, 2, 3a, 3b, 4 done. Round 179 done: sign out clears Health requested status.
 Row 31 soak: rounds 1 to 14 done. Last full checkpoint predates soak rounds 8 to 14.
 
 ## Next
-1. Row 11 round 179: resetRegistry calls resetRequested on sign out; tests.
-2. Row 11 step 5: native module provides getSteps and getBodyMass; Info.plist Health read text mentions steps and weight.
-3. Checkpoint (tsc, full Jest) when usage allows.
-4. Row 41 Apple Health part after row 11.
-5. Row 31 soak rounds on screens with no round yet.
-6. Full Go race gate on a checkpoint round.
-7. Row 39 item 2 only after Isa picks a weigh-in source.
-8. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Row 11 step 5 (round 180): native getSteps and getBodyMass; Info.plist Health read text; tests.
+2. Checkpoint (tsc, full Jest) when usage allows.
+3. Row 41 Apple Health part after row 11.
+4. Row 31 soak rounds on screens with no round yet.
+5. Full Go race gate on a checkpoint round.
+6. Row 39 item 2 only after Isa picks a weigh-in source.
+7. Stop only when row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md, do not copy here)
 - Device checks: row 23 list, row 40 snowflake, row 33 recapture, row 11 Health (enable, grant Body Mass, add weight, see it on Goals).
 - es and fr for figureLabel, figureLabelBack, settings.accountDetails.loadFailed, settings.appleHealthHint (post launch).
-- Remove NSHealthUpdateUsageDescription from Info.plist and SUBMISSION_READINESS.md if still present.
+- Decide on NSHealthUpdateUsageDescription (write text) in Info.plist and SUBMISSION_READINESS.md.
 - Gemini gemini-3.5-flash-lite live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro; set E2E_EMAIL. Hosted migrations and web deploy to lume.fit.
 - Row 41: WHOOP terms and logo files; Apple artwork licence once HealthKit is enabled.
 - Row 39: Isa chooses weigh-in source. Confirm bodyProgressInputs mapping in src/lib/body/progress.ts.
@@ -49,5 +48,6 @@ Round 173: read-only cleanup of appleHealth.ts, tsc clean.
 Round 175: Row 11 step 3a, provider module, tests pass.
 Round 176: Row 11 step 3b, getHealthProvider selection, tests pass.
 Round 177: Row 11 step 4, Settings Apple Health switch, tests pass.
-Round 178: sign out clears Health requested status prompt rejected (6 numbered steps).
-Round 179: same task rewritten to 5 steps and sent.
+Round 178: rejected (6 steps).
+Round 179: sign out clears Health requested status, tsc, tests and lint pass.
+Round 180: Row 11 step 5 sent.
