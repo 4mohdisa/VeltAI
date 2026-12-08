@@ -20543,3 +20543,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:18 Told Claude Code to park, not build, any shared helper or hook change, because the notes say fixes stay on the screen and shared helpers stay unchanged.
 - 2026-12-09 07:18 Kept the Row 31 exit counter at 0 of 10. This round is an app change, so the counter resets only if it finds a new bug; the counter is already at 0.
 - 2026-12-09 07:18 Jev ranked the next action as run with 1.00 confidence and the risk score high. Kept the run choice: the sweep is small and screen scoped, so the risk stays low for this one step.
+- 2026-12-09 07:20 Round 338 picks the log-session skeleton fix: it is the next held-row item in the notes and is a single screen, which matches the one-screen-per-round sweep.
+- 2026-12-09 07:20 Allow the screen to choose the settle flag or the held-row check, since the notes give both as the rule and the choice depends on the screen's existing state.
+- 2026-12-09 07:20 Counter stays 0 of 10: no new bug is confirmed yet. If the fix finds a new app bug, the counter stays at 0 and the bug is logged.
