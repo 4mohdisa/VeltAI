@@ -20359,3 +20359,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:36 Counted round 294 as a bug fix, so the Row 31 exit counter resets to 0.
 - 2026-12-09 04:36 Kept the failed-read fallback (switch stays on) as the current behaviour, and listed it under Blocked on Isa for a choice.
 - 2026-12-09 04:36 Allowed one test assertion change if an old test pins the old switch behaviour, recorded in the report, per the single follow-up rule.
+- 2026-12-09 04:37 Chose the full checkpoint: the round 295 report recommends it, and the last full gate was round 293, so rounds 292 to 295 have not been covered by a full run.
+- 2026-12-09 04:37 Counter stays at 0 until this checkpoint is green; a green full run counts as clean round 1 of 10.
+- 2026-12-09 04:37 Kept the rule of no two closing checks in a row for the same task: round 295 was the privacy test check, round 296 is a full suite on the whole app.

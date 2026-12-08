@@ -5,11 +5,11 @@ NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/com
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 0 of 10 (reset by the round 294 Privacy AI fix).
+Row 31 exit counter: 0 of 10 (reset by round 294 Privacy AI change). Round 295 privacy tests green, no change.
 Last full checkpoint: 293 (tsc 0; Jest 685 suites, 5,830 tests; lint 0).
 
 ## Next
-1. Round 295 (one follow-up): run privacyAiConsent and the other privacy render tests after the AI switch change. Fix only real regressions.
+1. Round 296: full checkpoint (tsc, full Jest, lint). Green = counter 1.
 2. Then one soak screen per round. Any new bug resets the counter.
 3. Queue storage key export after the exit rule (needs a src/lib round).
 4. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
@@ -35,7 +35,7 @@ Meals today on Macros: follow today or the Food tab day? (test.failing)
 First-try kill gap (268): app killed during a workout's first send. Needs a design call.
 Decision 9b: confirm setQueueAccount keeps only the signed-in account's writes.
 Unread queue (271 to 273): amendQueued, discardQueued and rebaseQueued search memory only; addUnread drops edits when a newer write shares its key. Needs a fix choice.
-Quick add and gym session after a deep link save: go to the tab or stay (277, 278). Kept as is, pinned.
+Quick add and gym session after a deep link save: go to tab or stay (277, 278). Kept as is, pinned.
 Meal history back pill falls back to Home, not Food (282). Choice for Isa.
 feedback.tsx:82, leaving.tsx:120, delete-account.tsx:101 call back directly. Confirm they stay.
 Privacy AI switch on failed consent read: keep on (withdraw reachable) or disable until Retry works (294).
@@ -64,4 +64,5 @@ Carbs floored at 0. Strava and WHOOP imports do not count toward streak. Keyboar
 ## Loop log
 166 to 292: Rows 11, 41, 14a, Goals kJ, throttle, property tests, settings and checkpoints green. Bugs fixed: 275, 276 back fallbacks; 284 to 292 double pushes. Pinned with test.failing: 268, 272, 273.
 293: full checkpoint green, counter 1.
-294: Privacy AI row disabled with Checking… while loading; failed read shows Retry; new render test (4 cases). Counter reset to 0. privacyAiConsent not yet run.
+294: Privacy AI row disabled with Checking while loading; failed read shows Retry; 4-case render test. Counter reset to 0.
+295: privacy render tests (10 suites, 48 tests) green, tsc 0, lint 0 on changed files. No changes. Counter still 0.
