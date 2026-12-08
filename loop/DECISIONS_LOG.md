@@ -19889,3 +19889,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:41 Chose the checkpoint task because the loop note for this round requires a full type check and full Jest run with no file changes.
 - 2026-12-09 00:41 Did not follow the Jev ask signal (57%) because the brief forbids asking Isa; the Goals behaviour question is recorded in notes for his review instead.
 - 2026-12-09 00:41 Kept the round 198 Goals fix (Set my own disabled with no measurements) as made; it is reported to Isa, not reverted, because it blocks a zero calorie target.
+- 2026-12-09 00:42 Chose the failing suite fix first because the checkpoint flag requires a follow-up round and the gate must be green before the soak continues (Phase 4 rule: a red test gate is fixed, not skipped).
+- 2026-12-09 00:42 Limited the fix to the test file, because the screen text is the intended Row 41 change and the report says the test is stale.
+- 2026-12-09 00:42 Kept the Goals follow-ups (kJ message, custom target under the floor after sex change) in the parked list for later soak rounds, not this round.
+- 2026-12-09 00:43 Round 200 prompt was rejected for 8 numbered steps (loop cap is 5). Rewritten as 5 steps for the same test-only fix.
+- 2026-12-09 00:43 Kept the test-only fix as the recommended first step from the latest report; the button text is correct in the app.
+- 2026-12-09 00:43 Jev signal (run 99%) agrees with this choice; no override.
+- 2026-12-09 00:43 Stop not chosen: Row 31 exit rule not met and no row is BUILT-only-pending in a way that ends the loop.

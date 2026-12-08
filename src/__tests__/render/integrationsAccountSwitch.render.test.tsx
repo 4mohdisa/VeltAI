@@ -50,7 +50,7 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 const copy = en.profile.integrations;
-const CONNECT = copy.connect.replace('{{name}}', 'Strava');
+const CONNECT = copy.connectWithStrava;
 const CONNECTED = [{ provider: 'strava', connected: true, last_sync_at: null }];
 const NONE: typeof CONNECTED = [];
 const RETURN_TO = `${APP_SCHEME}://integrations/strava/`;
