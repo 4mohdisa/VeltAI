@@ -19896,3 +19896,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:43 Kept the test-only fix as the recommended first step from the latest report; the button text is correct in the app.
 - 2026-12-09 00:43 Jev signal (run 99%) agrees with this choice; no override.
 - 2026-12-09 00:43 Stop not chosen: Row 31 exit rule not met and no row is BUILT-only-pending in a way that ends the loop.
+- 2026-12-09 00:43 Round 201: full checkpoint first, because the only change since round 199 is a one line test title fix and the 664 suite count has not been confirmed since.
+- 2026-12-09 00:43 Goals follow-ups stay in Next; they are behaviour changes and wait until the checkpoint is green.
+- 2026-12-09 00:43 Simulator and Maestro skipped this round per Isa's rule (only row 23 and soak rows run them).
