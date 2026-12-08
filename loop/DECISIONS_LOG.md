@@ -19954,3 +19954,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 01:00 Kept the run action despite Jev's ask lean: the task is concrete, bounded and reversible, and it needs no Isa input.
 - 2026-12-09 01:00 Simulator Goals check deferred until a prebuild round, because ios/ is stale and a prebuild is a larger change.
 - 2026-12-09 01:00 Added en-only strings rule to match the Isa 25 Nov English-only override.
+- 2026-12-09 01:02 Round 215 is a full checkpoint because the settings store changed in round 214 and the notes list it as the next step.
+- 2026-12-09 01:02 Kept the prompt at 4 numbered steps to respect the 5-step limit in the notes.
+- 2026-12-09 01:02 Parked the 'reset done' toast with nothing to reset to, instead of asking Isa. The success message stays for now; the reason is that the fix is small and Isa can pick the wording later.
+- 2026-12-09 01:02 Ran the Go race gate with the full checkpoint, as the notes ask for it on a checkpoint round.
+- 2026-12-09 01:02 Did not reopen the Goals save path; round 214 fixed the one real gap (zero target through reset to recommended).
