@@ -19816,3 +19816,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:16 Round 183: the report's suggestion to add es and fr Health purpose text is not taken. ENGLISH_ONLY applies, so the text stays English.
 - 2026-12-09 00:16 Round 183: the report's Node 24 install issue is handled by an npm ci check under Node 22. The lock file is kept unless the Node 22 install proves it wrong.
 - 2026-12-09 00:16 Round 183: Row 41 Apple Health part is now unblocked by the bridge and is next after the checkpoint.
+- 2026-12-09 00:18 Chose Row 41 Apple Health part: order is 42, 36, 39, 41; 42, 36 and 39 are BUILT, and the bridge from round 182 unblocks it.
+- 2026-12-09 00:18 WHOOP stays out of this round: needs Isa's terms and logo files, so it goes to OWNER_CHECKS_phase4.md as an owner item, not a blocker for BUILT.
+- 2026-12-09 00:18 Row 41 may be set BUILT with owner check pending once the Apple Health items pass, per the brief's rule for owner-only items.
+- 2026-12-09 00:18 Row 31 soak and full Go race gate left for later rounds; Row 31 is not reached in this order yet.
+- 2026-12-09 00:18 Jev signal (run 77%) agrees with this choice.

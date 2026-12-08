@@ -19,6 +19,17 @@ export function isAppleHealthAvailable(): boolean {
   return appleHealthProvider.isAvailable();
 }
 
+/** Apple Health on Connected apps: unavailable in a build or on a device without
+ *  HealthKit, otherwise connected while the setting is on. iOS never says whether a
+ *  read was denied, so a denial still reads as connected, with no data. */
+export type AppleHealthStatus = 'unavailable' | 'connected' | 'not_connected';
+
+export function useAppleHealthStatus(): AppleHealthStatus {
+  const enabled = useSettingsStore((s) => s.appleHealthEnabled);
+  if (!isAppleHealthAvailable()) return 'unavailable';
+  return enabled ? 'connected' : 'not_connected';
+}
+
 function providerFor(enabled: boolean): HealthProvider {
   return enabled && isAppleHealthAvailable() ? appleHealthProvider : mockHealthProvider;
 }

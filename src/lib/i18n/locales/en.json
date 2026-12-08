@@ -196,6 +196,8 @@
       "intro": "Link a fitness app to import workouts automatically.",
       "stravaBlurb": "Import your runs, rides and swims as gym sessions.",
       "whoopBlurb": "Import WHOOP workouts with their calorie burn.",
+      "appleHealthBlurb": "Read your steps, active energy, weight and workouts. Lume never writes to Health.",
+      "appleHealthUnavailable": "Not available on this device.",
       "connected": "Connected",
       "connectedSynced": "Connected · synced {{time}}",
       "justNow": "just now",

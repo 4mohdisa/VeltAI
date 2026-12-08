@@ -47,6 +47,8 @@ const ENGLISH_ONLY = new Set([
   'onboarding.bodyType.figureLabelBack',
   // English only for now: es and fr text waits for Isa.
   'settings.appleHealthHint',
+  'profile.integrations.appleHealthBlurb',
+  'profile.integrations.appleHealthUnavailable',
   'aiQuery.consentNeeded',
   'gymSession.removeSet',
   'gymSession.noSets',
