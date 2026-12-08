@@ -20009,3 +20009,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:13 Full checkpoint is set for round 223, then every 4th soak round, because the Go race gate has not run since round 218.
 - 2026-12-09 02:13 No new owner step needed this round. Clerk key and seeded users stay parked in OWNER_CHECKS_phase4.md, not a blocker for the soak.
 - 2026-12-09 02:13 The Next line about a Clerk key is removed from the notes. It is an owner step and does not block the loop.
+- 2026-12-09 02:15 Chose the full checkpoint over the Settings review: the round 221 Food fix was only checked with two targeted suites, and Claude Code's own NEXT asked for a full run. Reason: the change must be confirmed across the app before the soak counts again.
+- 2026-12-09 02:15 Soak exit counter reset at round 221 because a bug was found; 10 clean rounds are needed from round 222.
+- 2026-12-09 02:15 Jev ranked running the next action first (91%). Kept the run action; chose a candidate by reason above.
+- 2026-12-09 02:15 Go race gate is included in this checkpoint because it was last run at round 218.
+- 2026-12-09 02:15 Next full checkpoint set every 4th soak round after this one (round 226).
