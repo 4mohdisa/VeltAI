@@ -159,6 +159,18 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
 }));
 
+// Calorie safety (1.4.1): the floor follows the profile's sex, so a custom target set
+// under one sex can sit below the floor of another. A change of sex raises it to the new
+// floor and never lowers it. Custom mode only: the recommendation is floored where it is made.
+useUserStore.subscribe((user, was) => {
+  if (user.profile.sex === was.profile.sex) return;
+  const { goalMode, customGoals } = useSettingsStore.getState();
+  const calories = withCalorieFloor(user.profile.sex, customGoals.calories);
+  if (goalMode === 'custom' && calories !== customGoals.calories) {
+    useSettingsStore.setState({ customGoals: { ...customGoals, calories } });
+  }
+});
+
 // --- Saved notification settings ----------------------------------------------
 
 /** Only what the user changed: a switch or a time they left alone is not in it. */

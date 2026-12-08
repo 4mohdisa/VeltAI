@@ -19902,3 +19902,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:44 Round 201 checkpoint accepted as green (tsc 0 errors, 664 suites, 5,700 tests). Test total corrected from 5,693 to 5,700 in notes.
 - 2026-12-09 00:44 Picked the kJ range message fix: the report recommends it and it is user facing, and it is a small change in one file set. Jev run 89% agrees.
 - 2026-12-09 00:44 Strava or WHOOP streak question stays under Blocked on Isa, not retried.
+- 2026-12-09 00:45 Chose the Goals sex change floor bug over the kJ rounding gap: it is a real under-floor target that the stored decision (raise, never lower, on sex change) already covers, and the kJ gap is small.
+- 2026-12-09 00:45 Round 202 kJ calorie range message was reported DONE with tsc 0 and 9 passing tests; marked complete in notes.
+- 2026-12-09 00:45 Kept the Strava and WHOOP streak question out of the prompt: Isa must decide, so it stays blocked.
+- 2026-12-09 00:45 Row 39 item 2 and Row 41 Strava button stay waiting on Isa's files; no retry this round.

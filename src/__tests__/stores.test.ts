@@ -382,4 +382,18 @@ describe('settings store', () => {
     settings().setCustomGoals({ protein: 5 });
     expect(settings().customGoals.protein).toBe(5);
   });
+
+  test.each([
+    ['a target under the male floor is raised to it', 1300, 1500],
+    ['a target above the male floor is unchanged', 1800, 1800],
+  ])('female to male: %s', (_, target, kept) => {
+    useUserStore.getState().setProfile({ sex: 'female' });
+    settings().setGoalMode('custom');
+    settings().setCustomGoals({ calories: target, protein: 90 });
+    expect(settings().customGoals.calories).toBe(target);
+
+    useUserStore.getState().setProfile({ sex: 'male' });
+
+    expect(settings().customGoals).toMatchObject({ calories: kept, protein: 90 });
+  });
 });
