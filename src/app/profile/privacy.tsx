@@ -103,7 +103,6 @@ export default function PrivacyScreen() {
     }
   };
 
-
   return (
     <Screen variant="floating" eyebrow={t('settings.privacyEyebrow')} title={t('settings.privacy')} showBack contentStyle={{ gap: 22 }}>
       <SettingsList

@@ -20475,3 +20475,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 06:54 Asked Claude Code to say built and tested, not verified, per the loop rules.
 - 2026-12-09 06:55 Rewrote the round 320 prompt to 4 numbered steps because the loop rejected the 8-step prompt (maximum 5 per the loop note).
 - 2026-12-09 06:55 Kept the insights.tsx soak as the next round, agreeing with Jev (run, 93%).
+- 2026-12-09 06:56 Round 320 insights.tsx soak: no app bug; consent uses replace, Back uses closeOrFallback; no change made.
+- 2026-12-09 06:56 Removed the stale handover note about the Insights title: the title shows in both the consent check and the full screen, so it is not a bug.
+- 2026-12-09 06:56 Chose privacy.tsx next because the handover lists it as the next soak and its AI switch push is a known double-push risk (fixed on ai-query and privacy in rounds 311 and 313).
+- 2026-12-09 06:56 Kept the report wording rule: say built and tested, never verified (loop note flag).
