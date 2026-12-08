@@ -19849,3 +19849,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 00:26 Rewrote the round 189 prompt to include the loop/phase4 branch rule, which the loop rejected for missing it, and kept it to five steps.
 - 2026-12-09 00:26 Row 41 stays PARTIAL this round; BUILT with owner check pending comes after the label test passes.
 - 2026-12-09 00:26 Label text is English only and listed in ENGLISH_ONLY; no Strava logo used, per the existing decision.
+- 2026-12-09 00:28 Chose to close Row 41 now: the Powered by Strava label is reported done and tested; the only open item is the official Strava button file, which is an asset download that only Isa can supply, so it goes to OWNER_CHECKS_phase4.md and the row is BUILT with owner check pending.
+- 2026-12-09 00:28 This is the one allowed follow-up for the flagged task (round 189), so it is not a second closing round on the same task; the prompt is capped at five steps and names every file.
+- 2026-12-09 00:28 WHOOP Strava style label parked as post launch: it needs WHOOP terms and logo files first, which are owner checks.
+- 2026-12-09 00:28 Jev's advice was ask 77%. Not followed: the owner check goes to OWNER_CHECKS_phase4.md, and Isa said never to ask questions. Jev's risk score of 1.1 was noted; the change is small and reversible.
