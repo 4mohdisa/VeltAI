@@ -20251,3 +20251,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:45 The first-try kill gap found in round 268 counts as a new finding, so the exit counter resets to 0. It is parked, not fixed: a fix needs a design call (queue before send risks a double send during a concurrent flush).
 - 2026-12-09 03:45 Round 268 redo was clean (counter 2). Round 269 was a checkpoint with no bug (counter 3). After the reset, the counter is 0.
 - 2026-12-09 03:45 Notes rewritten under 600 words, with finished work removed and repeats merged.
+- 2026-12-09 03:49 Chose the soak property test on addUnread as round 271, per the notes' Next list. Checkpoint waits until the counter reaches 9.
+- 2026-12-09 03:49 Added the missing Round 268 line and the 270 and 271 lines to the Row 31 notes in PHASE4_ROWS.md (round 268 was never recorded).
+- 2026-12-09 03:49 No decision 9b exists in the repo. Round 270's report says its test matches what setQueueAccount does. Left as a question for Isa in the owner list, not assumed approved.
+- 2026-12-09 03:49 Notes condensed to under 600 words: finished work deleted, repeated items merged.
