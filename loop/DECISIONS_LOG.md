@@ -20117,3 +20117,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 02:51 Round 245 runs the thumbs up step with one Skip tap added to each of the five tests in featureFeedbackHost.render.test.tsx and featureFeedbackHostSendDoubleTap.render.test.tsx. Assertions unchanged. Reason: the 8 Dec brief requires the thumbs up step, which supersedes the immediate-send behaviour those tests pinned.
 - 2026-12-09 02:51 Previous round's 'tests not run' flag is handled by requiring the type check and changed Jest files to run in this round.
 - 2026-12-09 02:51 Keyboard overlap check stays on the soak list (simulator), not in this round, per the speed rule.
+- 2026-12-09 02:53 Round 246 is a checkpoint, as the loop note asks: tsc and full Jest, no file changes. Reason: the thumbs up step (round 245) changed shared chip code and five host tests, so a full gate run is needed before the re-audit.
+- 2026-12-09 02:53 Jev 'ask' signal ignored: the brief forbids action ask. Jev's advisory stop score is not followed, because Row 14a and Row 31 are still open.
+- 2026-12-09 02:53 Row 14a stays PARTIAL until the re-audit passes. The thumbs up step is built, but the HealthKit chip waits on Row 11 screens and the keyboard check is not done.
