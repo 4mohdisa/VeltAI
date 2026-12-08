@@ -9,7 +9,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PixelRatio, StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { ErrorState } from '@/components/display/ErrorState';
@@ -24,6 +23,7 @@ import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { formatMonthYear, formatWeekdayDate } from '@/lib/formatting';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
+import { closeOrFallback } from '@/lib/nav';
 import { categoryAccent, color, layout, motion, opacity, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 
 export default function FoodCalendarScreen() {
@@ -51,7 +51,7 @@ export default function FoodCalendarScreen() {
 
   const pick = (iso: string) => {
     setSelectedDate(iso);
-    router.back();
+    closeOrFallback('/(tabs)/food');
   };
 
   const cells = monthGrid(month);
@@ -61,7 +61,7 @@ export default function FoodCalendarScreen() {
 
   if (error) {
     return (
-      <SheetContent variant="leading" title={t('calendar.title')} onClose={() => router.back()}>
+      <SheetContent variant="leading" title={t('calendar.title')} onClose={() => closeOrFallback('/(tabs)/food')}>
         <ErrorState title={t('calendar.loadFailedTitle')} message={t('calendar.loadFailedMessage')} onRetry={refetch} />
       </SheetContent>
     );
@@ -70,14 +70,14 @@ export default function FoodCalendarScreen() {
   // No dots yet would read as nothing logged; a read again over dots already held keeps the month.
   if (isLoading && loggedDays.size === 0) {
     return (
-      <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => router.back()}>
+      <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => closeOrFallback('/(tabs)/food')}>
         <SkeletonList rows={4} />
       </SheetContent>
     );
   }
 
   return (
-    <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => router.back()}>
+    <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => closeOrFallback('/(tabs)/food')}>
       <View style={{ marginBottom: -space.xl /* Leaves the 34pt safe-area inset as the design's 34pt bottom. */ }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.sm }}>
           <MonthArrow direction="back" onPress={() => pageBy(-1)} />

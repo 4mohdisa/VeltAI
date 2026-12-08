@@ -20272,3 +20272,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:59 Round 275 stays on the read-code pick (history.tsx back handling), as NOTES says, because the cycle puts read code after the round 274 diff review.
 - 2026-12-09 03:59 Prompt kept to 5 numbered steps, fixing the rejection of the previous 6-step prompt.
 - 2026-12-09 03:59 No simulator flow this round (row 23 and soak rounds only, per Isa's override 7). Simulator is not needed for a back-call fix covered by a render test.
+- 2026-12-09 04:01 Round 275 found a real bug (history back with no fallback) and fixed it, so the exit counter resets to 0, not 1.
+- 2026-12-09 04:01 Round 276 picks calendar.tsx because the same bug class is in the same folder and the report named its exact lines.
+- 2026-12-09 04:01 quick-add and gym session are left for a later round, since their fallbacks may differ on purpose and need a check of their own.
+- 2026-12-09 04:01 The unread queue helper change waits until the back fallback bugs are closed, to keep each round to one fix.
+- 2026-12-09 04:01 Round 276 prompt rewritten to 5 numbered steps after the loop rejected the previous 7-step prompt.
+- 2026-12-09 04:01 Kept the calendar.tsx fix as the next task, since it is the same bug class as round 275 and the notes already name it.
+- 2026-12-09 04:01 Quick-add and gym session comparison is read-only this round, so the step count stays at 5 and the fix waits for round 277.
+- 2026-12-09 04:02 Round 276 prompt rewritten to one screen (calendar.tsx) after the loop rejected the multi-screen version; quick-add and session moved to round 277.
+- 2026-12-09 04:02 Notes trimmed under 600 words; no status words changed.
