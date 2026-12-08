@@ -20149,3 +20149,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:02 Soak counter stays at 0 of 10 clean rounds. Round 252 counts as clean only if it finds no bug.
 - 2026-12-09 03:02 Method cycle for the soak: throttle properties (252), read screen code (253), review the Phase 4 diff (254), property tests on data logic (255), then repeat. Random Maestro runs wait for a simulator login.
 - 2026-12-09 03:02 No new npm dependency. The property test uses a seeded generator in the test file.
+- 2026-12-09 03:05 Kept the planned method order from NOTES (253 read screen code) over the Claude report's suggested promptStore property test, because the open canRateFeature question is a concrete, user-visible possible bug in the screen code that the plan already queues first.
+- 2026-12-09 03:05 Rounds 252 counted as clean; the exit counter is now 1 of 10 clean rounds, since round 251 found nothing and round 252 found nothing.
+- 2026-12-09 03:05 Kept the prompt to one area (the 14a feedback files) and up to 5 steps, so a single round can finish and check cleanly.
+- 2026-12-09 03:05 Did not ask Isa anything: the canRateFeature question has a clear fallback (match a recorded decision, or document it), so it is handled inside the round.
+- 2026-12-09 03:05 Jev signals were advisory only. Its run choice (83%) matches the plan, so no override was needed.
+- 2026-12-09 Round 253: canRateFeature keeps the 30 day feature cooldown and the rolling 24 hour limit, so a chip shown earlier that day blocks a Settings rating. Matches the rules built in round 533 (no recorded decision says otherwise); whether Settings ratings should share the chip's daily limit stays Isa's ruling. Only the comment in throttle.ts changed; feedbackThrottle.test.ts already pins both limits.

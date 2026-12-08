@@ -79,7 +79,9 @@ export function canPromptFeature(
 
 /** Whether the user may rate `feature` from Settings. They opened the screen
  *  themselves, so the rules that only hold back an unasked prompt (first session,
- *  the "Ask me for feedback" switch, don't ask again) do not apply. */
+ *  the "Ask me for feedback" switch, don't ask again) do not apply. The 30 day
+ *  feature cooldown and the rolling 24 hour limit do, so a chip shown earlier that
+ *  day blocks a rating here until 24 hours have passed. */
 export function canRateFeature(state: FeedbackPromptState, feature: FeatureKey, now: number): boolean {
   return canPromptFeature({ ...state, sessionCount: 2 }, feature, now, false, { askForFeedback: true, dontAskAgain: [] }).allowed;
 }
