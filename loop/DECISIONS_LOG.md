@@ -20286,3 +20286,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 04:03 Keep closeOrFallback as the one shared back helper; hand-written fallbacks are fixed only where they match the helper's behaviour.
 - 2026-12-09 04:03 Row 31 stays PARTIAL; no status word changes this round.
 - 2026-12-09 04:03 Jev advisory (run 99%) agrees with the next small step; chosen without override.
+- 2026-12-09 04:04 Round 277 quick-add.tsx unchanged: its hand-written back fallback differs on purpose (AUDIT M4, pinned by quickAdd.render.test.tsx:119); the open product question goes under Blocked on Isa, not as a bug.
+- 2026-12-09 04:04 Row 31 exit counter moves to 1 of 10 after the clean round 277 review.
+- 2026-12-09 04:04 Chose the gym session back fallback check because it is the same kind of single file check and is the next item in the loop's own order.
