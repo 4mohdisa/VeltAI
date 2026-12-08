@@ -20173,3 +20173,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 03:11 Kept the prompt at 5 numbered steps because the loop rejected a 6 step prompt last round.
 - 2026-12-09 03:11 Did not use fast-check: the notes forbid new dependencies and the repo already has pickFrom.
 - 2026-12-09 03:11 Kept Jev out of the prompt; its advisory signal was run at 96%, which agrees with running this row.
+- 2026-12-09 03:14 Chose the r256 recommended fix over the planned foodStore property tests: it is a real data loss bug in the same class as r256, and the Next list says a new bug resets the soak counter.
+- 2026-12-09 03:14 Chose the merge-on-next-save option with the notification store's unread flag over a full re-architecture, because the flag pattern already exists in the codebase.
+- 2026-12-09 03:14 The loop note says the same blocker came back twice in a row, but the report names no blocker and says nothing new is blocked. Recorded under Blocked as 'unnamed repeated blocker, not retried'; no task is skipped on that basis.
+- 2026-12-09 03:14 Soak counter stays at 0 of 10; round 256 was not clean, and round 257 is a bug fix, so it does not count either.
+- 2026-12-09 03:14 Row 39 item 2 and Row 41 Strava stay parked until Isa supplies the weigh-in source or the Strava file.
+- 2026-12-09 03:14 Chose the checkpoint task because the loop note rejected the previous prompt for having 8 steps and asked for one checkpoint task only.
+- 2026-12-09 03:14 Kept the round 257 fix as the next task so the open bug is not lost.
+- 2026-12-09 03:14 Did not count this checkpoint as a clean soak round; it only runs gates, so the counter stays at 0 of 10.
