@@ -20532,3 +20532,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:13 Kept the prompt to 5 numbered steps because the loop rejected the previous 8-step prompt; the 8-step override is not followed this round.
 - 2026-12-09 07:13 Chose the Food tab card and link first because they finish the in-progress Food tab fix from round 333 on the same screen.
 - 2026-12-09 07:13 Row 31 counter stays at 0 of 10; this is an app change, but it is the continuation of a fix already counted as in progress, and the counter resets after it is tested.
+- 2026-12-09 07:14 Round 335 picked the Today tab sweep item from the 334 NEXT list: it is the next held-rows gap and a small, testable fix.
+- 2026-12-09 07:14 Row 31 counter stays 0 of 10: this round fixes an app bug, so the counter is not advanced.
+- 2026-12-09 07:14 Food tab Retry question (calories card and link while an error notice shows): decided to keep the card and link visible whenever meals are held, with the error notice beside them, matching the held-rows rule. Not in this prompt; left for the next Food tab round.
+- 2026-12-09 07:14 Prompt limited to 5 numbered steps and one screen, per the notes' prompt limit.

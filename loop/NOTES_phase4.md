@@ -1,6 +1,6 @@
-# Lume Loop Notes: Phase 4 (round 334, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 335, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps (loop rejects more), no git commands, say built and tested (never verified). Every prompt states the loop/phase4 branch rule.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. Prompts: max 5 numbered steps, no git commands, say built and tested (never verified). Every prompt states the loop/phase4 branch rule.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
@@ -8,13 +8,14 @@ PARTIAL: 31 (soak). Moved to body3d: 37, 38.
 Row 31 exit counter: 0 of 10. Test-only fixes do not reset it. Any new app bug does.
 
 ## Next
-1. Round 334: Food tab calories card (food.tsx ~557) and meal history link (~728) keep showing while held meals stay on screen.
-2. Held-row sweep, one screen per round: (tabs)/index.tsx (macro rows 182, streak 128), profile/index.tsx:136, gym/log-session.tsx:174, dashboard/nutrition.tsx:160 (chart).
-3. Full checkpoint after the sweep (tsc, Jest, Go).
-4. Any new app bug resets the counter.
-5. Queue storage key export after the exit rule.
-6. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
-7. Stop only when the Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 335: Today tab (index.tsx 182 macro rows, 128 streak) keep held rows during re-read.
+2. Held-row sweep, one screen per round: profile/index.tsx:136, gym/log-session.tsx:174, dashboard/nutrition.tsx:160 (chart).
+3. Food tab Retry: keep calories card and meal history link visible when meals are held, error notice beside them (decided 335).
+4. Full checkpoint after the sweep (tsc, Jest, Go).
+5. Any new app bug resets the counter.
+6. Queue storage key export after the exit rule.
+7. Row 39 item 2 after Isa picks a weigh-in source. Row 41: official Strava Connect once Isa adds the file.
+8. Stop only when the Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -51,6 +52,6 @@ Carbs floored at 0. Keyboard may cover feedback note box. Setting change during 
 328 to 329: meals.tsx and privacy.tsx clean.
 330: checkpoint clean (tsc 0 errors; Jest 699 suites, 5,857 tests).
 331: gym/history.tsx keeps held sessions during a re-read. Counter reset to 0 of 10.
-332: Food tab held-meals fix (food.tsx, foodTabKeepsRows test). Counter stays 0 of 10.
-333: Food tab held-meals fix built and tested (skeleton and empty list only when nothing held). Counter stays 0 of 10.
-334: in progress, Food tab calories card and meal history link.
+332 to 333: Food tab held-meals fix built and tested. Counter stays 0 of 10.
+334: Food tab calories card and meal history link keep showing while meals are held (foodTabKeepsRows A2). Counter stays 0 of 10.
+335: in progress, Today tab held macro rows and streak (index.tsx 182, 128).

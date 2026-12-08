@@ -67,6 +67,13 @@ export default function DashboardScreen() {
   // null when nothing logged today came from a source that carries fibre.
   const fibreConsumed = useFibreConsumed();
   const gymLogged = currentStreak(streak).gymLoggedToday;
+  // A read again over a streak or macros a read already landed keeps them on screen.
+  const [gymRead, setGymRead] = useState(false);
+  if (!gymRead && !gymLoading && !gymError) setGymRead(true);
+  const [foodRead, setFoodRead] = useState(false);
+  if (!foodRead && !foodLoading && !foodError) setFoodRead(true);
+  const streakPending = gymLoading && !gymRead;
+  const macrosPending = foodLoading && !foodRead;
   // Real logged duration for today (undefined until logged — card renders without it).
   const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.day === today)?.durationMin);
   const [refreshing, setRefreshing] = useState(false);
@@ -125,7 +132,7 @@ export default function DashboardScreen() {
           </Text>
           {/* The streak is the only progression mechanic; the flame is the one
               tinted thing in the header (energy family). */}
-          {gymLoading ? (
+          {streakPending ? (
             // The store still holds its seed (13 days in dev, 0 in release) until
             // the read lands. Showing that as the user's streak was the bug.
             <View style={{ paddingTop: space.xs }} accessibilityLabel={t('dashboard.streakLoading')}>
@@ -179,7 +186,7 @@ export default function DashboardScreen() {
               scope={t('foodLog.today')}
               chevron
             />
-            {foodLoading ? (
+            {macrosPending ? (
               // Same rule as the streak: the food store's seed is not today's food.
               <Skeleton width="100%" height={MACRO_ROWS_H} />
             ) : foodError ? (
