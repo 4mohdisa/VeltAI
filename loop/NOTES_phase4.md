@@ -1,15 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 447)
+# Lume Loop Notes: Phase 4 (round 448)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and one screen or component per prompt.
 
 ## Status
 Order (Isa, 8 Dec): 42, 36, 39, 41, custom-food hunt, soak.
 - Row 42 BUILT (440). Row 36 BUILT (446), owner check pending.
-- Row 39 next: data only (weigh-ins, bodyProgressInputs), no drawing.
+- Row 39 in progress (448): data only (weigh-ins, bodyProgressInputs), no drawing. Step 1 of 5 is a read of existing code.
 - Row 41 after 39: Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 - PARTIAL: 31 soak. Counter 0 of 10.
-- Last full checkpoint 436: tsc 0; Jest 739 suites, 5,986 tests pass. Go race 50 packages ok (431).
-- Round 447: checkpoint (tsc and full Jest, no file changes).
+- Last full checkpoint 447: tsc 0; Jest 740 suites, 5,994 tests pass. Go race 50 packages ok (431).
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11. Row 36 clay size and @2x/@3x shapes; reuse of OptionCard and CUISINE_OPTIONS. 14a chip steps. Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy. Row 41 Strava zip, WHOOP terms, Apple artwork licence. Row 39 manual entry default. Goals Recommended to Custom. Account name cap and delete-account failure copy. food.macrosUnknownHint and food.energyUnknownHint wording. labelScan.figuresNeeded wording. Row 42 measurements and all-three-macros rule.
@@ -24,7 +23,7 @@ Candidates: WeekEnergyCard i18n; 15 s launch wait; food pull to refresh blanks r
 Screens: calories card hides when log read fails but rows held; dev-catalog hits without macros have add off; net of 0 shows +0 kcal surplus; refused delete no message; long-press Delete meal; calendar subtitle; Insights skeleton during consent; exercise history skeleton; plan.tsx stale Synced and no disconnect confirm; cuisine OptionCard no disabled look; no test that sheet stays open after failed save; Restore Purchases no busy state; Apple Health switch flips during prompt; winback bounces to Subscription when plan unknown; detail sheet secondary save skips unknown figure check (low risk).
 Goals: Reset to recommended shows done when nothing changed; weight progress skeleton during Try again.
 Account: read before save can land after it; worker exit warning (untraced).
-Label review: live total shows 0 kcal and 0 g while a field is blank; fibre starts at 0.
+Label review: live total shows 0 kcal and 0 g while a field is blank; fibre starts at 0. Label scan blanks save as 0 through typedFigure (lines 183 to 186): fix after Row 39 and 41.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom goals saved per account with goal mode; cleared on sign-out, expiry, account switch and Reset.
@@ -40,6 +39,7 @@ Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are the sh
 Loop limit: max 5 numbered steps and one screen or component per prompt.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs and tooling fixes do not change it. Jev advisory only.
 Order: Isa's 8 Dec order (42, 36, 39, 41) comes before the custom-food hunt.
+Round 448: Row 39 chosen over Row 41 and label scan blanks, per Isa's order.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci straight after --selectProjects. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests in src/__tests__/render. New en-only keys go on ENGLISH_ONLY. Use jest.spyOn(router, 'canGoBack'). A 500 is retried by the API client, so failing reads use 400. Pass test paths through xargs -0. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must still pass. allText() fails on the Food tab tree; use findAll.
@@ -48,6 +48,6 @@ nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci stra
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer. privacy.tsx stale read after save. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue; net of 0 shows +0 kcal surplus.
 
 ## Loop log
-414 to 436 summarised above. 437 to 446: custom food, label scan, Row 42 and Row 36 closed. 447: checkpoint, tsc and full Jest only, no file changes. Next: Row 39.
+414 to 436 summarised above. 437 to 446: custom food, label scan, Row 42 and Row 36 closed. 447: checkpoint, clean. 448: Row 39 step 1 (read existing weight and body progress code).
 
 Counter: 0 of 10.
