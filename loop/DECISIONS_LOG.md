@@ -20661,3 +20661,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:04 Chose the Today account switch flags because it is a small, screen only fix with a clear test, and a wrong account's data is a privacy risk.
 - 2026-12-10 01:04 Goals overwrite and midnight energy card stay open as candidates for later rounds; the Goals one may need a data decision first.
 - 2026-12-10 01:04 Stop is not allowed: Row 31 exit rule (10 clean rounds) is not met and rows 31 and the open items remain.
+- 2026-12-10 01:06 Chose heldFood reset: same defect class as the gymRead and foodRead fix in round 367, small and screen-only.
+- 2026-12-10 01:06 Round 367 found and fixed an app bug, so the soak counter resets to 0 of 10.
+- 2026-12-10 01:06 Goals overwrite check and midnight energy card wait; both are larger or need a product decision.
+- 2026-12-10 01:06 Prompt names the branch and keeps to four numbered steps per the rules.
