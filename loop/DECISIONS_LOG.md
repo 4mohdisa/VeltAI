@@ -21007,3 +21007,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:36 Kept the name weightProgress for the new hook (bodyProgressInputs is already taken by the Row 39 function); Isa asked to confirm, not blocking.
 - 2026-12-10 08:36 Step 2 changes only the data source of the Goals progress card. Look, strings and body components stay unchanged, so no restyle rule is broken.
 - 2026-12-10 08:36 Counter unchanged: this is feature work, not a bug hunt round.
+- 2026-12-10 08:37 Chose Row 39 step 2 retry over Row 41 and the label scan fix, per Isa's 8 Dec order (42, 36, 39, 41).
+- 2026-12-10 08:37 Approved the hook extension that Claude Code asked for (option 1). Row 39 is data only and the card's look is unchanged, so this is data work, not a restyle. Leaving the card on separate reads would leave useWeightProgress with no screen.
+- 2026-12-10 08:37 Refetch in the hook is always available, so Log weight on Goals can update the card without a second read of /api/body-weight.
+- 2026-12-10 08:37 No ask: the BLOCKED choice in the report is settled by this decision.
+- 2026-12-10 08:37 Counter stays 0 of 10: this is a feature step, not a clean hunt.
+- 2026-12-10 08:37 Rejected prompt covered two areas (hook plus card plus save). Rewritten to one screen (goals.tsx) with its data hook, which the rule allows.
+- 2026-12-10 08:37 Hook extension kept data only, card look unchanged, as approved in round 450.
+- 2026-12-10 08:37 Counter stays 0 of 10: a feature step does not change it.
+- 2026-12-10 08:37 Label scan blank-as-zero fix stays after Row 39 and 41, as noted in the parked list.

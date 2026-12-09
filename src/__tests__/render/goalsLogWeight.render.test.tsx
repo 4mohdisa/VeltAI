@@ -164,6 +164,22 @@ test('saved: today\'s weight is posted in the typed unit, the entry closes and t
   expect(useToastStore.getState().current?.message).toBe(en.goals.logWeight.saved);
 });
 
+test('saved: the weights are read once more, and a failed save reads nothing', async () => {
+  const reads = () => mockFetch.mock.calls.filter(([url, init]) => url.includes('/api/body-weight') && init?.method !== 'POST').length;
+  const tree = render();
+  await openEntry(tree);
+  expect(reads()).toBe(1);
+
+  postStatus = 400;
+  type(tree, KG, '70');
+  await press(tree, en.common.save);
+  expect(reads()).toBe(1);
+
+  postStatus = 201;
+  await press(tree, en.common.save);
+  expect(reads()).toBe(2);
+});
+
 test('error: the message and a 44 pt Retry show inline, the number stays, and Retry saves', async () => {
   postStatus = 500;
   const tree = render();

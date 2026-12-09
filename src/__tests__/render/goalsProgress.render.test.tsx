@@ -111,6 +111,15 @@ test('error: the failure shows with a 44 pt Retry, and Retry reads again', async
   expect(line(tree)).toBeDefined();
 });
 
+test('one source: the card and Log weight share a single weight read on mount', async () => {
+  weights = [row('2026-12-01', 83), row('2026-12-08', 82)];
+  const tree = render();
+  await settle();
+
+  expect(lists).toBe(1);
+  expect(line(tree)).toBeDefined();
+});
+
 test('empty: no weigh-ins asks for two days', async () => {
   const tree = render();
   await settle();
