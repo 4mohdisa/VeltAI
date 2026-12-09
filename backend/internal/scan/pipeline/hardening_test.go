@@ -228,7 +228,7 @@ func TestExtractLabel_ClampsExplodingConversion(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if got.CaloriesPer100g != maxCaloriesPer100 || got.ProteinPer100g != maxGramsPer100 {
+	if !readAs(got.CaloriesPer100g, maxCaloriesPer100) || !readAs(got.ProteinPer100g, maxGramsPer100) {
 		t.Fatalf("exploded values not clamped: %+v", got)
 	}
 	if got.Confidence != 0 {

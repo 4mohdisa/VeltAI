@@ -81,16 +81,18 @@ type ConfidenceBreakdown struct {
 }
 
 // LabelResult is a nutrition-label scan, already converted to per-100g values.
+// A per-100g figure the model did not read is nil (JSON null), never 0: 0 is a
+// figure the label prints.
 type LabelResult struct {
-	FoodName        string  `json:"food_name"`
-	ServingSizeG    float64 `json:"serving_size_g"`
-	CaloriesPer100g float64 `json:"calories_per_100g"`
-	ProteinPer100g  float64 `json:"protein_per_100g"`
-	CarbsPer100g    float64 `json:"carbs_per_100g"`
-	FatPer100g      float64 `json:"fat_per_100g"`
-	FibrePer100g    float64 `json:"fibre_per_100g"`
-	Confidence      int     `json:"confidence"`
-	MacroSource     string  `json:"macro_source"` // always "label_scan"
+	FoodName        string   `json:"food_name"`
+	ServingSizeG    float64  `json:"serving_size_g"`
+	CaloriesPer100g *float64 `json:"calories_per_100g"`
+	ProteinPer100g  *float64 `json:"protein_per_100g"`
+	CarbsPer100g    *float64 `json:"carbs_per_100g"`
+	FatPer100g      *float64 `json:"fat_per_100g"`
+	FibrePer100g    *float64 `json:"fibre_per_100g"`
+	Confidence      int      `json:"confidence"`
+	MacroSource     string   `json:"macro_source"` // always "label_scan"
 }
 
 // Densities maps a food category to its density in g/cm³, used to turn an

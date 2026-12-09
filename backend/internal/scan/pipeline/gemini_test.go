@@ -100,7 +100,7 @@ func TestExtractLabel_PerServingToPer100g(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	// factor = 100/50 = 2
-	if res.CaloriesPer100g != 400 || res.ProteinPer100g != 10 || res.CarbsPer100g != 60 || res.FatPer100g != 12 || res.FibrePer100g != 8 {
+	if !readAs(res.CaloriesPer100g, 400) || !readAs(res.ProteinPer100g, 10) || !readAs(res.CarbsPer100g, 60) || !readAs(res.FatPer100g, 12) || !readAs(res.FibrePer100g, 8) {
 		t.Errorf("per-100g conversion wrong: %+v", res)
 	}
 	if res.ServingSizeG != 50 || res.Confidence != 90 || res.MacroSource != "label_scan" || res.FoodName != "Granola" {
@@ -120,7 +120,7 @@ func TestExtractLabel_ZeroServingTreatedAsPer100g(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if res.CaloriesPer100g != 250 || res.ProteinPer100g != 8 || res.ServingSizeG != 100 {
+	if !readAs(res.CaloriesPer100g, 250) || !readAs(res.ProteinPer100g, 8) || res.ServingSizeG != 100 {
 		t.Errorf("zero-serving guard: %+v", res)
 	}
 	if res.FoodName != "" {

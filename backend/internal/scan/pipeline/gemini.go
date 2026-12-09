@@ -50,7 +50,7 @@ func (g *Gemini) Configured() bool { return g.key != "" }
 
 const identifyInstructions = `For each region return a JSON array of objects with keys: region_id (int), food_name (string), food_category (string), density_gcm3 (number), estimated_weight_g (number), calories_per_100g (number), protein_per_100g (number), carbs_per_100g (number), fat_per_100g (number), confidence (number 0-100), reasoning (string max 15 words). Return ONLY a valid JSON array, no other text.`
 
-const labelPrompt = `This is a nutrition facts label. Extract: {food_name (string or null), serving_size_g (number), calories_per_serving (number), protein_g (number), carbs_g (number), fat_g (number), fibre_g (number), confidence (number 0-100)}. Return ONLY valid JSON.`
+const labelPrompt = `This is a nutrition facts label. Extract: {food_name (string or null), serving_size_g (number), calories_per_serving (number or null), protein_g (number or null), carbs_g (number or null), fat_g (number or null), fibre_g (number or null), confidence (number 0-100)}. Use null for a figure the label does not show or that cannot be read; use 0 only when the label prints 0. Return ONLY valid JSON.`
 
 // aiFood mirrors one object of the Gemini JSON array (pass 3).
 type aiFood struct {
@@ -69,15 +69,16 @@ type aiFood struct {
 }
 
 // aiLabel mirrors the per-serving nutrition-label JSON (null food_name unmarshals to "").
+// A figure that is null or left out stays nil: not read, which is not 0.
 type aiLabel struct {
-	FoodName           string  `json:"food_name"`
-	ServingSizeG       float64 `json:"serving_size_g"`
-	CaloriesPerServing float64 `json:"calories_per_serving"`
-	ProteinG           float64 `json:"protein_g"`
-	CarbsG             float64 `json:"carbs_g"`
-	FatG               float64 `json:"fat_g"`
-	FibreG             float64 `json:"fibre_g"`
-	Confidence         float64 `json:"confidence"`
+	FoodName           string   `json:"food_name"`
+	ServingSizeG       float64  `json:"serving_size_g"`
+	CaloriesPerServing *float64 `json:"calories_per_serving"`
+	ProteinG           *float64 `json:"protein_g"`
+	CarbsG             *float64 `json:"carbs_g"`
+	FatG               *float64 `json:"fat_g"`
+	FibreG             *float64 `json:"fibre_g"`
+	Confidence         float64  `json:"confidence"`
 }
 
 // Model output is UNTRUSTED input: a prompt-injected or hallucinating model can
@@ -105,6 +106,16 @@ func clampNum(v, max float64) float64 {
 		return max
 	}
 	return v
+}
+
+// clampRead is clampNum of a figure the model read, times factor; a figure it
+// did not read (nil) stays nil, so it is never reported as 0.
+func clampRead(v *float64, factor, max float64) *float64 {
+	if v == nil {
+		return nil
+	}
+	clamped := clampNum(*v*factor, max)
+	return &clamped
 }
 
 // clampConfidence is the 0-100 confidence, NaN-safe.
@@ -205,11 +216,11 @@ func (g *Gemini) ExtractLabel(ctx context.Context, imageBytes []byte, mimeType s
 	return LabelResult{
 		FoodName:        truncRunes(lbl.FoodName, maxFoodNameRunes),
 		ServingSizeG:    serving,
-		CaloriesPer100g: clampNum(lbl.CaloriesPerServing*factor, maxCaloriesPer100),
-		ProteinPer100g:  clampNum(lbl.ProteinG*factor, maxGramsPer100),
-		CarbsPer100g:    clampNum(lbl.CarbsG*factor, maxGramsPer100),
-		FatPer100g:      clampNum(lbl.FatG*factor, maxGramsPer100),
-		FibrePer100g:    clampNum(lbl.FibreG*factor, maxGramsPer100),
+		CaloriesPer100g: clampRead(lbl.CaloriesPerServing, factor, maxCaloriesPer100),
+		ProteinPer100g:  clampRead(lbl.ProteinG, factor, maxGramsPer100),
+		CarbsPer100g:    clampRead(lbl.CarbsG, factor, maxGramsPer100),
+		FatPer100g:      clampRead(lbl.FatG, factor, maxGramsPer100),
+		FibrePer100g:    clampRead(lbl.FibreG, factor, maxGramsPer100),
 		Confidence:      clampConfidence(lbl.Confidence),
 		MacroSource:     "label_scan",
 	}, nil

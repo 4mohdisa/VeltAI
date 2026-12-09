@@ -424,7 +424,7 @@ func TestLabel_PerServingConvertsToPer100g(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ExtractLabel: %v", err)
 	}
-	if !approxEq(res.CaloriesPer100g, 400, 1e-9) {
+	if res.CaloriesPer100g == nil || !approxEq(*res.CaloriesPer100g, 400, 1e-9) {
 		t.Fatalf("CaloriesPer100g = %v, want 400", res.CaloriesPer100g)
 	}
 }

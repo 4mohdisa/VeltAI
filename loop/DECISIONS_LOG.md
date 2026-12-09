@@ -21127,3 +21127,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:41 Round 476 is the scheduled checkpoint from the loop note: run tsc and the full Jest suite, change no files.
 - 2026-12-10 09:41 Label scan unread figures arrive as 0 (LabelResult has no omitempty). Next soak round makes them nullable end to end, backend and ScanLabelResult. This follows Isa's rule that unknown numbers never show as 0, so it needs no Isa call.
 - 2026-12-10 09:41 Counter stays 0: the label scan finding is a new bug, so it resets the counter; it was already 0.
+- 2026-12-10 09:42 Chose the label scan nullable fix: it is the open bug from round 475 and follows the unknown-never-zero rule already in the decisions (no Isa call needed).
+- 2026-12-10 09:42 Round 476 checkpoint counted as clean with no file changes; checkpoints do not change the soak counter, so it stays 0 of 10.
+- 2026-12-10 09:42 Run action, not stop: Row 31 soak is PARTIAL and rows are not all BUILT or EXACT.
+- 2026-12-10 09:42 Jev suggested ask at 67%; ignored because ask is not allowed and nothing here needs Isa's decision. The fix follows an existing rule.
+- 2026-12-10 09:42 The 477 prompt was rejected for covering more than one component, so the label scan fix is split: backend first, app side in a later round.
+- 2026-12-10 09:42 Label scan unread figures become nullable end to end, following the unknown-never-zero rule (no Isa call needed).
+- 2026-12-10 09:42 Round 477 counts as a bug fix, so the soak counter stays at 0 of 10.
