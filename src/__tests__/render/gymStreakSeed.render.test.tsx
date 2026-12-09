@@ -6,6 +6,7 @@ import type { ReactTestRenderer } from 'react-test-renderer';
 
 import GymLogScreen from '@/app/(tabs)/gym';
 import { useGymStore } from '@/lib/data/gymStore';
+import en from '@/lib/i18n/locales/en.json';
 import { mockStreak } from '@/lib/mock/data';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -63,11 +64,13 @@ const renderGym = async () => {
   return tree;
 };
 
-// The count inside the streak strip card (the month calendar's day digits use the same variant).
+// The streak strip card, by any of its labels; the month calendar's day digits use the same variant.
+const isStripLabel = (label: unknown) =>
+  typeof label === 'string' &&
+  (label.startsWith('Streak detail.') || label === en.dashboard.streakLoading || label === en.dashboard.streakLoadError);
+const strip = (tree: ReactTestRenderer) => findAll(tree, (p) => typeof p.onPress === 'function' && isStripLabel(p.accessibilityLabel));
 const streakCount = (tree: ReactTestRenderer, n: number) =>
-  findAll(tree, (p) => typeof p.accessibilityLabel === 'string' && p.accessibilityLabel.startsWith('Streak detail.')).flatMap(
-    (strip) => strip.findAll((c) => c.props.variant === 'statSmall' && c.props.children === n),
-  );
+  strip(tree).flatMap((card) => card.findAll((c) => c.props.variant === 'statSmall' && c.props.children === n));
 
 jest.useFakeTimers({ doNotFake: ['setImmediate'] }).setSystemTime(new Date(2026, 10, 20, 9, 0, 0));
 
@@ -79,6 +82,7 @@ beforeEach(() => {
 
 test('the seeded streak never shows while the first read is in flight, and the real one shows once it lands', async () => {
   const tree = await renderGym();
+  expect(strip(tree).length).toBeGreaterThan(0);
   // Was 1: the dev seed's 13 stood as the user's streak until the read ended.
   expect(streakCount(tree, mockStreak.current)).toHaveLength(0);
 

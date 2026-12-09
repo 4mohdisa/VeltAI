@@ -20561,3 +20561,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-09 07:26 Added a gotcha: run node suites that name a changed screen file, not only render suites, because source-text suites slipped through in round 341.
 - 2026-12-09 07:26 Food Retry keeping the calories card hidden is a product choice, so it is parked for Isa, not built.
 - 2026-12-09 07:26 Jev signal (run 95%) agrees with the choice to run.
+- 2026-12-10 00:00 Chose the Gym failed-first-read seed leak over the midnight Today macro item: it is a visible wrong-data bug reported in the last round, and the fix pattern already exists on the Today tab.
+- 2026-12-10 00:00 Counted as a new app bug, so the Row 31 exit counter stays at 0 of 10.
+- 2026-12-10 00:00 Food Retry product question stays parked for Isa; no change until he decides.
+- 2026-12-10 00:00 Kept the gymRead flag from round 342; the new fix builds on it, not replaces it.

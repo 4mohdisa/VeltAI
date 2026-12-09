@@ -158,8 +158,8 @@ export default function GymLogScreen() {
             </Text>
           </View>
 
-          {/* The streak read failed: the card below still shows what the device
-              had, so label it rather than let it read as current. */}
+          {/* The streak read failed. Until one has landed the store holds its seed, so
+              the strip shows no count, as the Summary streak does. */}
           {gymError ? <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} /> : null}
 
           {/* Streak strip: flame, count and the right-aligned sessions and freezes footnote on one line. */}
@@ -167,7 +167,11 @@ export default function GymLogScreen() {
             variant="elevated"
             padded={false}
             onPress={() => pushOnce('/gym/streak')}
-            accessibilityLabel={t('gym.streakDetailLabel', { count: streak.current })}
+            accessibilityLabel={
+              gymRead
+                ? t('gym.streakDetailLabel', { count: streak.current })
+                : t(gymError ? 'dashboard.streakLoadError' : 'dashboard.streakLoading')
+            }
             style={{ paddingVertical: space.md, paddingHorizontal: space.lg }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: STREAK_STRIP_GAP }}>
@@ -176,7 +180,7 @@ export default function GymLogScreen() {
               </Svg>
               {streakPending ? (
                 <Skeleton width="40%" height={18} />
-              ) : (
+              ) : gymRead ? (
                 <>
                   <Text variant="statSmall" color={color.label}>
                     {streak.current}
@@ -185,7 +189,7 @@ export default function GymLogScreen() {
                     {t('gym.dayStreak', { count: streak.current })}
                   </Text>
                 </>
-              )}
+              ) : null}
               {!gymLoading && !gymError && !currentLoading && !currentError ? (
                 <Text variant="footnote" color={color.secondaryLabel} style={{ marginLeft: 'auto', flexShrink: 1 }}>
                   {`${t('gym.monthSessions', { count: currentMonthCount })} · ${t('gym.monthFreezes', { count: streak.freezesAvailable })}`}

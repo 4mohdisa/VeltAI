@@ -62,9 +62,10 @@ const screen = () => (
 
 const fill = (template: string, count: number) => template.replace('{{count}}', String(count));
 
-/** The streak strip card, found by the label the screen gives it. */
-function strip(tree: ReturnType<typeof renderScreen>, count: number): ReactTestInstance {
-  return findAll(tree, (p) => p.accessibilityLabel === fill(en.gym.streakDetailLabel_other, count))[0];
+/** The streak strip card, found by the label the screen gives it: its loading label until a read lands. */
+function strip(tree: ReturnType<typeof renderScreen>, count?: number): ReactTestInstance {
+  const label = count === undefined ? en.dashboard.streakLoading : fill(en.gym.streakDetailLabel_other, count);
+  return findAll(tree, (p) => p.accessibilityLabel === label)[0];
 }
 /** Every string or number child in the strip (the count renders as a number). */
 const stripTexts = (card: ReactTestInstance) =>
@@ -78,7 +79,7 @@ beforeEach(() => {
 });
 
 test('first read pending with nothing stored: the strip shows the skeleton, not "0 day streak"', () => {
-  const card = strip(renderScreen(screen()), 0);
+  const card = strip(renderScreen(screen()));
   expect(card).toBeDefined();
   expect(hasSkeleton(card)).toBe(true);
   expect(stripTexts(card)).not.toContain(en.gym.dayStreak_other);
@@ -87,7 +88,7 @@ test('first read pending with nothing stored: the strip shows the skeleton, not 
 
 test('once the read resolves with a streak, the skeleton is gone and the count shows', () => {
   const tree = renderScreen(screen());
-  expect(hasSkeleton(strip(tree, 0))).toBe(true);
+  expect(hasSkeleton(strip(tree))).toBe(true);
 
   mockGym = {
     isLoading: false,
