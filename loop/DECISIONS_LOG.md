@@ -20848,3 +20848,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:26 Row 31 stays PARTIAL: the exit rule (10 clean rounds, all gates green) is not met.
 - 2026-12-10 04:26 Every row in PHASE4_ROWS.md is BUILT or EXACT except Row 31, so no stop yet.
 - 2026-12-10 04:26 Only a single screen hunt this round, with no full suite, to keep the round small.
+- 2026-12-10 04:28 Round 411 hunts profile/leaving.tsx, as the last Goals report recommended; the Goals reset and weight-progress skeleton issues go to Parked because they are small and not on the current hunt path.
+- 2026-12-10 04:28 Goals bug from round 410 (Try again swapped the card for a skeleton) counts as a bug, so the soak counter resets to 0.
+- 2026-12-10 04:28 Jev says run at 98 percent; I agree, with no concrete reason to override.
+- 2026-12-10 04:28 No Isa question: the screen-only hunt is inside the approved Row 31 loop.
+- 2026-12-10 04:28 Rewrote the rejected prompt to 5 numbered steps (loop limit), keeping the same leaving.tsx hunt.
+- 2026-12-10 04:28 Chose the leaving.tsx hunt because round 411 started it and it is the next profile screen in order.
+- 2026-12-10 04:28 Kept the Goals Reset and weight skeleton items parked: they are not in the current hunt scope and are not needed to close the profile folder.
+- 2026-12-10 04:28 Notes compressed under 600 words; the old log lines were merged and finished work removed. No decisions removed.

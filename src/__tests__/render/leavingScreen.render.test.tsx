@@ -9,6 +9,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import LeavingScreen from '@/app/profile/leaving';
 import type { RetentionSummary } from '@/lib/api';
+import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import { __resetForTests, closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
@@ -192,4 +193,23 @@ test('Keep my plan goes back', async () => {
     buttonWithTitle(tree, L.keepPlan)!.props.onPress();
   });
   expect(router.back).toHaveBeenCalled();
+});
+
+// Opened with nothing behind it (a link, a restored app), Keep my plan used to call back on
+// an empty stack and do nothing, leaving the user on this screen.
+test('Keep my plan with nothing to go back to lands on Profile', async () => {
+  await act(async () => {
+    await i18n.changeLanguage('en');
+  });
+  const canGoBack = jest.spyOn(router, 'canGoBack').mockReturnValue(false);
+  try {
+    const tree = await render();
+    await act(async () => {
+      buttonWithTitle(tree, L.keepPlan)!.props.onPress();
+    });
+    expect(router.replace).toHaveBeenCalledWith('/profile');
+    expect(router.back).not.toHaveBeenCalled();
+  } finally {
+    canGoBack.mockRestore();
+  }
 });

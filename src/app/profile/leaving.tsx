@@ -2,7 +2,6 @@
 // The user's own last 30 days from GET /api/retention/summary (counts only), a
 // one-choice reason survey sent through POST /api/feedback (the reason key only),
 // Keep my plan and Manage subscription. Nothing on this screen is sent to analytics.
-import { router } from 'expo-router';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -24,6 +23,7 @@ import { isNumber, withFields } from '@/lib/data/gymShapes';
 import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { color, space } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
+import { closeOrFallback } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 
 const LEAVING_REASONS = [
@@ -117,7 +117,8 @@ function Leaving() {
       contentStyle={{ gap: space.xl }}
       footer={
         <View style={{ gap: space.sm }}>
-          <Button title={t('subscription.leaving.keepPlan')} onPress={() => router.back()} />
+          {/* Opened with nothing behind it (a link, a restored app), Keep my plan still leaves. */}
+          <Button title={t('subscription.leaving.keepPlan')} onPress={() => closeOrFallback('/profile')} />
           {isManageSubscriptionAvailable() ? (
             <Button title={t('subscription.manage')} variant="tertiary" onPress={() => void openSubscriptions()} />
           ) : null}
