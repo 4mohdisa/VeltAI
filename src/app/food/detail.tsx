@@ -501,6 +501,9 @@ function DetailForm({
   const [editing, setEditing] = useState<PadKey | null>(null);
   const [entry, setEntry] = useState('');
 
+  // An energy figure the source does not have, and none typed: logging would write 0 kcal.
+  const energyUnknown = calories === '';
+
   // What a field shows; an empty one is an unknown figure.
   const shown = (v: string, precision: number, format: (known: number) => string) =>
     figureText(v === '' ? null : roundFigure(v, precision), format);
@@ -578,7 +581,7 @@ function DetailForm({
   };
   const save = () => {
     const values = valuesWithinLimit();
-    if (!values || done.current) return;
+    if (!values || energyUnknown || done.current) return;
     done.current = true;
     onDone(values, slot);
   };
@@ -677,6 +680,11 @@ function DetailForm({
           <Text variant="footnote" color={color.secondaryLabel}>
             {t('food.caloriesForGrams', { grams: roundFigure(grams, MACRO_PRECISION) })}
           </Text>
+          {energyUnknown ? (
+            <Text variant="footnote" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
+              {t('food.energyUnknownHint')}
+            </Text>
+          ) : null}
         </View>
 
         <TextField label={t('food.nameField')} value={name} onChangeText={setName} autoCapitalize="words" />
@@ -782,7 +790,7 @@ function DetailForm({
           </View>
         ) : null}
 
-        <Button title={ctaLabel} onPress={save} />
+        <Button title={ctaLabel} onPress={save} disabled={energyUnknown} />
 
         {secondary ? (
           <Button

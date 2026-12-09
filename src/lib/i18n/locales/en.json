@@ -516,6 +516,7 @@
     "quickAddIncrease": "Increase by {{step}}",
     "quickAddMeal": "Meal",
     "caloriesForGrams": "for {{grams}} g",
+    "energyUnknownHint": "This food has no energy figure. Tap the dash to enter one.",
     "editItemTitle": "Edit item",
     "editFoodTitle": "Edit food",
     "renameFoodTitle": "Rename food",

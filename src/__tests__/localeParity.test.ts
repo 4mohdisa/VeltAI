@@ -245,6 +245,8 @@ const ENGLISH_ONLY = new Set([
   'gymSession.padWeightUnit',
   // Why the freeze sheet's Done is off when the last workout was not yesterday (src/app/gym/freeze.tsx).
   'gym.freeze.notYesterday',
+  // Why the food detail sheet's add is off when the food has no energy figure (src/app/food/detail.tsx).
+  'food.energyUnknownHint',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();

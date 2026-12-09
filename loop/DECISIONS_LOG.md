@@ -20905,3 +20905,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:43 Checkpoint does not change the counter. Row 31 stays PARTIAL; no stop while any row is open.
 - 2026-12-10 04:45 424: chose the Food tab hunt, as the last report recommends and Jev ranks it 95% run. Skipped the Energy wording fix because it is parked as a wording item, and skipped useGymRange because it is blocked and a shared hook.
 - 2026-12-10 04:45 424: checkpoint 423 passed (tsc 0, Jest 734 suites and 5,969 tests, Go race 50 packages ok). Counter stays at 1 of 10; checkpoints do not change it.
+- 2026-12-10 04:47 Counter reset to 0 because round 424 found and fixed a real bug on food.tsx (unknown energy row showed 0 kcal).
+- 2026-12-10 04:47 Chose the detail sheet unknown energy fix as the next round: it is a concrete data integrity bug (0 kcal written to the log) and it is one screen, which fits the one screen per hunt rule.
+- 2026-12-10 04:47 Quick add in food.tsx is left for its own round because the report said it needs a separate round.
+- 2026-12-10 04:47 Did not ask Isa about the double tap on one-tap plus or about kJ on per 100 g lines: both stay parked as wording or behaviour calls for later.
