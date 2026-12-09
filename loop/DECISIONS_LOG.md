@@ -21199,3 +21199,16 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:05 Row 36 stays PARTIAL. Its size test is committed and red; the fix needs Isa's choice between re-exporting @3x from the originals (option a) and a tolerance (option b, a test change needing approval). Option a is listed in OWNER_CHECKS_phase4.md.
 - 2026-12-10 10:05 Jev said ask 81%. Not used: the manager never asks. Run chosen because the next move is a concrete row (Row 39) that Jev cannot see is unblocked, and it is a smaller data task.
 - 2026-12-10 10:05 A red size test will fail the next full checkpoint. Not skipped, because skipping without a recorded reason is forbidden; the checkpoint will show it until Isa chooses.
+- 2026-12-10 10:08 Row 39 set to BUILT: the latest report shows all four items done and tested, and the server band fix (30 to 300 kg, 140 char note) was applied with tests.
+- 2026-12-10 10:08 Chose the Row 41 audit: it is the next concrete unfinished row. The full checkpoint would fail on the Row 36 size test until Isa chooses, so it waits.
+- 2026-12-10 10:08 Jev said ask 46%, run 41%. Not a strong preference; the run is an internal audit that needs no Isa input, so it stays run.
+- 2026-12-10 10:08 Row 36 leftover stays parked and the red size test is kept, not skipped.
+- 2026-12-10 10:08 Row audits do not change the soak counter, so it stays at 1 of 10.
+- 2026-12-10 10:09 498: the 497 Row 41 prompt was rejected for having 8 steps (limit 5). Re-sent as 5 steps.
+- 2026-12-10 10:09 498: Jev run 50% vs ask 42%. Chose run: the audit needs no Isa input, and Strava and WHOOP stay owner checks.
+- 2026-12-10 10:09 498: Row 36 size test stays red until Isa picks option (a) or (b). Not a reason to stop.
+- 2026-12-10 10:09 498: notes cut to under 600 words; finished work and repeated items merged.
+- 2026-12-10 10:09 Rewrote the rejected 498 prompt to cover one component only, as the loop note asked.
+- 2026-12-10 10:09 Jev stop (23%) overridden: Rows 31 and 36 are still PARTIAL, so stop is not allowed by the brief.
+- 2026-12-10 10:09 Ask (65%) not used: the brief forbids questions; the Row 36 size choice stays parked on OWNER_CHECKS_phase4.md.
+- 2026-12-10 10:09 Row 41 audit is a row audit, so the soak counter stays at 1 of 10.
