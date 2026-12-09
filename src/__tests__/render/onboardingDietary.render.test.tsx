@@ -64,3 +64,18 @@ test('picking a dietary option then pressing Continue navigates to the next onbo
 
   expect(router.push).toHaveBeenCalledWith('/onboarding/preview');
 });
+
+// Round 484: two pills tapped before the screen drew again both started from the same list,
+// so the second tap dropped the first pick. "None" still clears the rest on a quick tap.
+test.each([
+  ['two diets', ['vegan', 'gluten_free'], ['vegan', 'gluten_free']],
+  ['None then a diet', ['none', 'vegan'], ['vegan']],
+  ['a diet then None', ['vegan', 'none'], ['none']],
+] as const)('two taps before the next draw both count: %s', (_name, taps, kept) => {
+  const tree = renderScreen(<DietaryScreen />);
+  const presses = taps.map(
+    (value) => findAll(tree, (p) => p.accessibilityLabel === en.onboarding.dietary.options[value])[0].props.onPress as () => void,
+  );
+  act(() => presses.forEach((press) => press()));
+  expect(useOnboardingStore.getState().dietary_requirements).toEqual(kept);
+});

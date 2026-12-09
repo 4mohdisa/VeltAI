@@ -21150,3 +21150,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:48 Kept the onboarding Continue double tap parked: it is app-wide and needs its own decision, not a one-screen prompt.
 - 2026-12-10 09:49 Chose the diet picker soak: the last report says it is likely to drop a pick on quick taps, and the fix sits in a shared component, so it gets its own round. Jev ranked run at 93%, which agrees.
 - 2026-12-10 09:49 Counter stays at 0 of 10. The 482 fix is a bug fix and does not add to the counter. Only a clean or checked hunt adds 1.
+- 2026-12-10 09:51 Chose the onboarding diet step: it uses the same pattern as the 483 bug, so it is the most likely next bug.
+- 2026-12-10 09:51 Counter stays at 0 of 10: the 483 bug was new, so the counter reset to 0 and the 483 fix does not add to it.
+- 2026-12-10 09:51 The other three MultiSelectField users are parked for a later soak round, one screen per prompt.

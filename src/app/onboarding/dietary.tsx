@@ -3,7 +3,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
-import { Button, MultiSelectField } from '@/components/forms';
+import { Button, MultiSelectField, toggleValue } from '@/components/forms';
 import { navigate } from '@/lib/nav';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { DIETARY, nextDietary } from '@/components/onboarding/dietary';
@@ -13,7 +13,12 @@ export default function DietaryScreen() {
   const dietary = useOnboardingStore((s) => s.dietary_requirements);
   const setDietaryReqs = useOnboardingStore((s) => s.setDietaryReqs);
 
-  const handleChange = (next: string[]) => setDietaryReqs(nextDietary(dietary, next));
+  // From the picks as they are at the tap, not at the last draw: a second tap before the
+  // screen draws again would start from the old list and undo the first.
+  const handleChange = (_next: string[], tapped: string) => {
+    const picked = useOnboardingStore.getState().dietary_requirements;
+    setDietaryReqs(nextDietary(picked, toggleValue<string>(picked, tapped)));
+  };
 
   return (
     <OnbScaffold
