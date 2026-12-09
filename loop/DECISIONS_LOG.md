@@ -21093,3 +21093,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:29 Full checkpoint deferred to the next round: a doc-only round needs no full suite, and the shared hook change from round 467 still needs one.
 - 2026-12-10 09:29 Parked list updated: 'weight progress skeleton during Try again' and 'Trend chart on failed re-read' are done per the round 467 report, so they are removed from Parked.
 - 2026-12-10 09:29 Soak counter unchanged at 0 of 10: a documentation or tooling round does not change it, per the counter rule.
+- 2026-12-10 09:30 Round 469: chose the full checkpoint. The last report did not run the type check or tests, and the auto flag asked for a fix before moving on. This matches the notes' next step and Jev's top choice (run, 73%).
+- 2026-12-10 09:30 Round 469: stop was not chosen. Row 31 soak is PARTIAL (counter 0 of 10), so the stop rule does not apply.
+- 2026-12-10 09:30 Round 469: counter stays at 0. A checkpoint does not change it.

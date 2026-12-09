@@ -1,13 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 468)
+# Lume Loop Notes: Phase 4 (round 469)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and one screen or component per prompt.
 
 ## Status
-- Row 42 BUILT. Row 36 BUILT, owner check pending. Row 39 BUILT. Row 41 BUILT, owner check pending (round 468).
+- Rows 42, 36, 39, 41 BUILT. Rows 36 and 41 have owner checks pending.
 - Row 31 soak PARTIAL. Counter 0 of 10.
 - Round 466 full checkpoint clean: tsc 0; Jest 742 suites, 6,029 tests; Go race 50 packages ok.
-- Round 467: Goals Your progress card keeps trend chart on failed re-read (done, tested on 24 suites, not yet in a full checkpoint).
-- Round 468: Row 41 leftovers moved to OWNER_CHECKS (doc round).
+- Round 467: Goals Your progress card keeps the trend chart on a failed re-read (tested on 24 suites, no full run yet).
+- Round 468: Row 41 closed; leftovers moved to OWNER_CHECKS.
+- Round 469: full checkpoint sent (tsc, full Jest, Go race) for the 467 and 468 changes.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11. Row 36 clay size and @2x/@3x shapes. 14a chip steps. Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy. Row 41: Powered by Strava file, Connect with Strava button, Strava licence and zip source, WHOOP terms and artwork, Apple artwork licence, gym history logo size beside Powered by Strava text. Row 39: wording (Weigh-ins, No weigh-ins yet, Note (optional)), manual entry default, single shared read. Goals Recommended to Custom. Account name cap and delete-account copy. food.macrosUnknownHint and energyUnknownHint wording. labelScan.figuresNeeded wording. Row 42 measurements and all-three-macros rule. Custom food: caloriesNeeded hint wording; kcal placeholder vs dash; Food tab fallback. Goals 66 lb: pick 67 lb message or accept 66 lb. CHECKPOINT_phase4.md in .gitignore or not.
@@ -37,8 +38,8 @@ Preferences: failed read with nothing held shows dash; Not set only after a succ
 Unknown numbers with nothing held show a dash, never zero. Unknown energy, protein, carbs or fat never logs as 0.
 Back actions inside a screen use closeOrFallback('/profile'); custom food sheet keeps closeOrFallback('/(tabs)/food') (tested).
 Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are shared.
-Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts. useWeighIns deleted round 458. Round 467: a failed re-read keeps held points with rereadFailed set.
-Row 41: Strava logo only until Isa's terms. No WHOOP or Apple artwork in the app. Round 468: remaining items moved to OWNER_CHECKS; row BUILT with owner check pending.
+Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts. useWeighIns deleted round 458. A failed re-read keeps held points with rereadFailed set (round 467).
+Row 41: Strava logo only until Isa's terms. No WHOOP or Apple artwork in the app. Remaining items in OWNER_CHECKS.
 Loop limit: max 5 numbered steps and one screen or component per prompt. Prompts name loop/phase4 and forbid branch changes, pushes and git.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling or doc fixes and bug fixes do not change it. Jev advisory only.
 
@@ -49,7 +50,7 @@ nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci stra
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue; net of 0 shows +0 kcal surplus. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. The 140-character note limit is enforced by the input only. WHOOP sessions in gym history have no source label.
 
 ## Loop log
-414 to 446: custom food, label scan, Row 42, Row 36 closed. 447 to 451: Row 39 steps. 452 and 454: checkpoints clean. 455 to 457: Row 39 steps and held rows. 458: lint fix, useWeighIns deleted. 459: Row 41 steps 1 to 4 verified. 460: full checkpoint clean; Row 41 set DIFFERENT. 461: checkpoint clean. 462: custom food bug fixed; counter reset. 463: full checkpoint clean. 464: Goals and weigh-in hunt; 66 lb bound found and parked; counter reset to 0. 465: gym history Strava logo beside Powered by Strava text. 466: full checkpoint clean. 467: Goals trend chart kept on failed re-read. 468: Row 41 closed (BUILT, owner check pending); leftovers to OWNER_CHECKS.
+414 to 446: custom food, label scan, Row 42, Row 36 closed. 447 to 451: Row 39 steps. 452 and 454: checkpoints clean. 455 to 457: Row 39 steps and held rows. 458: lint fix, useWeighIns deleted. 459: Row 41 steps 1 to 4 verified. 460: full checkpoint clean; Row 41 marked not finished. 461: checkpoint clean. 462: custom food bug fixed; counter reset. 463: full checkpoint clean. 464: Goals and weigh-in hunt; 66 lb bound found and parked; counter reset to 0. 465: gym history Strava logo beside Powered by Strava text. 466: full checkpoint clean. 467: Goals trend chart kept on failed re-read. 468: Row 41 closed (BUILT, owner check pending); leftovers to OWNER_CHECKS. 469: full checkpoint sent.
 
-Next: full checkpoint (tsc, full Jest, Go race) for the round 467 shared hook change. Then soak rounds 1 to 10 on the changed screens. Also check the failed first weight read with Health samples (parked item) when a row needs it.
+Next: read round 469 checkpoint numbers. If clean, soak rounds 1 to 10 on the changed screens (Goals, weigh-ins, label scan, custom food, onboarding cuisine). Check the failed first weight read with Health samples when a row needs it.
 Counter: 0 of 10.
