@@ -20645,3 +20645,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:35 Treated the negative sign (plain hyphen) as already on Blocked on Isa ('minus sign'), so it is not retried.
 - 2026-12-10 00:35 Counted round 363 as a clean checkpoint only if all three gates pass; a checkpoint with no app change adds 1 to the soak counter.
 - 2026-12-10 00:35 Kept the Week and Energy back-from-background issue under Not fixed; it is a soak sweep for a later round, not part of this checkpoint.
+- 2026-12-10 00:37 Round 363 checkpoint was clean (tsc 0, Jest 717 suites and 5,905 tests, Go race 50 packages ok), so the Row 31 counter moves to 1 of 10.
+- 2026-12-10 00:37 Chose the Week background sweep because the handover names it as the next soak item and it is a known bug that can be fixed on the screen only, which keeps the shared hooks unchanged.
+- 2026-12-10 00:37 Row 31 stays PARTIAL. The stop rule needs every row BUILT or EXACT and the soak exit rule met, so the loop continues.
+- 2026-12-10 00:37 Jest open handle warning stays a candidate for a later round; it is not a user-facing bug.

@@ -14,6 +14,7 @@
 // The layout chrome (kicker, stat line, plot, axis, Breakdown row) is shared
 // with the other three detail routes: src/components/display/DetailChart.tsx.
 import type { JSX } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -72,7 +73,13 @@ export default function TrainingDetailScreen(): JSX.Element {
   const energy = useEnergyRange(today);
   // The range gives the week before alone when only this week's read failed. None of those
   // days is in this week, so that is a failed read here, not a week with no energy data.
-  const energyWeekMissing = energy.days.length > 0 && energy.days[energy.days.length - 1].date <= shiftISO(today, -7);
+  const noEnergyThisWeek = energy.days.length > 0 && energy.days[energy.days.length - 1].date <= shiftISO(today, -7);
+  // The day these days were read for. Back from a week or more away, the days held are an
+  // older read with nothing of this week to keep, and the new read has not landed to fail.
+  const [energyRead, setEnergyRead] = useState({ days: energy.days, today });
+  if (energyRead.days !== energy.days) setEnergyRead({ days: energy.days, today });
+  const energyRereading = noEnergyThisWeek && energyRead.today !== today;
+  const energyWeekMissing = noEnergyThisWeek && !energyRereading;
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
@@ -97,7 +104,7 @@ export default function TrainingDetailScreen(): JSX.Element {
           sessions={sessions}
           dates={dates}
           energyDays={energy.days}
-          energyLoading={energy.loading}
+          energyLoading={energy.loading || energyRereading}
           energyError={energy.isError || energyWeekMissing}
           onEnergyRetry={energy.refetch}
         />

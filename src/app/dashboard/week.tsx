@@ -69,12 +69,18 @@ export default function WeekDetailScreen(): JSX.Element {
   // The range gives the week before alone when only this week's read failed. Those days are
   // not this week, so that is a failed read here. Days up to yesterday are the read before
   // midnight, kept on screen while the new day's read runs.
-  const thisWeekMissing = days.length > 0 && days[days.length - 1].date <= shiftISO(today, -7);
+  const noneThisWeek = days.length > 0 && days[days.length - 1].date <= shiftISO(today, -7);
+  // The day these days were read for. Back from a week or more away, the days held are an
+  // older read with nothing of this week to keep, and the new read has not landed to fail.
+  const [read, setRead] = useState({ days, today });
+  if (read.days !== days) setRead({ days, today });
+  const rereading = noneThisWeek && read.today !== today;
+  const thisWeekMissing = noneThisWeek && !rereading;
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
       <KickerTitle kicker={t('nutrition.title')} title={t('dashboard.thisWeek')} tint={accent.blue} />
-      {loading ? (
+      {loading || rereading ? (
         <>
           <Skeleton height={HERO_H} rounded={radius.xl} />
           <Skeleton height={SEC_H} rounded={radius.xl} />
