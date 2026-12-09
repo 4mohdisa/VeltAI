@@ -20995,3 +20995,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:14 445: Chose option 1 from the report (per-row best filter, lossless) over keeping ship 38% bigger or moving originals. Isa's rules say never ask, so the recommended option was taken.
 - 2026-12-10 05:14 445: The 1.5 MB budget applies to shipped files. _raw is git ignored and never shipped, so the size test skips it.
 - 2026-12-10 05:14 445: The @2x and @3x aspect ratio difference goes to OWNER_CHECKS as a device check, not fixed now.
+- 2026-12-10 05:15 Row 36 set to BUILT with owner check pending: the report shows trimming and reuse of OptionCard and CUISINE_OPTIONS are done and tested; the device shape check and the reuse confirmation are owner steps already in OWNER_CHECKS_phase4.md.
+- 2026-12-10 05:15 Chose the close-out step first (cheap, one file) so the row count is accurate before Row 39 starts.
+- 2026-12-10 05:15 Row 39 next, per Isa's order 42, 36, 39, 41; it is data only, no drawing, so it does not touch body figure code.

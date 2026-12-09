@@ -1,11 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 445)
+# Lume Loop Notes: Phase 4 (round 446)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body3D. Max 5 numbered steps and one screen or component per prompt. Every prompt names loop/phase4 and forbids git.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or any body figure code. Max 5 numbered steps and one screen or component per prompt. Every prompt names loop/phase4 and forbids git.
 
 ## Status
-Order (Isa, 8 Dec): 42, 36, 39, 41, then the custom-food hunt.
+Order (Isa, 8 Dec): 42, 36, 39, 41, then the custom-food hunt, then soak.
 Row 42: BUILT (440).
-Row 36: PARTIAL, round 445. Done: no ClayGraphic; OptionCard and CUISINE_OPTIONS reused (442); cuisine reads CUISINE_OPTIONS (443). Open: shipped PNGs 1,486,796 bytes at filter 0, and the size test counts _raw, so it fails. Round 445: per-row best filter, restore from _raw, retrim, size test counts shipped files only. Then 39, 41.
+Row 36: BUILT (446), owner check pending (device shapes, OptionCard and CUISINE_OPTIONS reuse). Trim per-row filter, size test counts shipped files.
+Row 39: next. Data only (weigh-ins and bodyProgressInputs), no drawing. Manual entry default is an owner check.
+Row 41: after 39. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 PARTIAL: 31 soak. Counter 0 of 10.
 Last full checkpoint 439: tsc 0; Jest 740 suites, 5,993 tests pass. Go race 50 packages ok (431).
 
@@ -27,17 +29,16 @@ Label review: live total shows 0 kcal and 0 g while a field is blank; fibre star
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom goals saved per account with goal mode; cleared on sign-out, expiry, account switch and Reset.
 Deletion: Clerk first; 404 means deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account.
-Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
+Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys.
 Held rows stay visible during retry; skeleton only when nothing is held. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
 Account name: 50 char cap in app and server. Screen-only fixes; shared hooks unchanged.
 Preferences: failed read with nothing held shows dash; Not set only after a successful empty read. During a diet or cuisine save, chips disabled, sheet cannot close, cuisine taps ignored.
 Unknown numbers with nothing held show a dash, never zero. Unknown energy, protein, carbs or fat never logs as 0. Test subjects may carry fake macros when testing energy alone.
 Back actions inside a screen use closeOrFallback('/profile').
-Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are the shared pieces.
-Row 36 (445): trim with per-row best PNG filter, built-in zlib only. The 1.5 MB budget counts shipped files; _raw (git ignored, never shipped) is skipped by the test. Chosen over moving originals or rolling back.
+Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are the shared pieces. Trim with per-row best PNG filter, built-in zlib only. The 1.5 MB budget counts shipped files; _raw (git ignored, never shipped) is skipped by the test.
 Loop limit: max 5 numbered steps and one screen or component per prompt.
-Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs and fixes to tooling do not change it. Jev advisory only.
+Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs and tooling fixes do not change it. Jev advisory only.
 Order: Isa's 8 Dec order (42, 36, 39, 41) comes before the custom-food hunt. Isa's taps outrank older notes.
 
 ## Gotchas
@@ -50,6 +51,6 @@ Carbs floored at 0. Setting change during launch read can lose. First-try kill g
 All profile screens, integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/week, dashboard/training (fixed 418), energy.tsx (clean 419), dashboard/nutrition.tsx (fixed 421), food.tsx (fixed 424), food/detail.tsx (energy 425, macros 430), food tab quick-add (energy 426, macros 429), custom-food.tsx (fixed 435), label-scan.tsx (blank figures fixed 439).
 
 ## Loop log
-414 to 436 summarised above. 437: prompt rejected. 438: rewritten; no change. 439: label scan blank figures fixed, full checkpoint green. 440: Row 42 BUILT. 441: Row 36 prompt rejected (8 steps, two screens). 442: Row 36 step 1, reuse of OptionCard; row PARTIAL. 443: cuisine map reads CUISINE_OPTIONS; render test; tsc 0; 11 tests pass. 444: trim done, size test failed (shipped 1.49 MB, _raw counted 2.48 MB). Follow-up flagged. 445: per-row filter, restore, retrim, test counts shipped files.
+414 to 436 summarised above. 437: prompt rejected. 438: rewritten. 439: label scan blank figures fixed, full checkpoint green. 440: Row 42 BUILT. 441: Row 36 prompt rejected (8 steps). 442 to 445: Row 36 reuse, cuisine map, trim, per-row filter and shipped-file size test. 446: Row 36 closed as BUILT with owner check pending; next Row 39.
 
 Counter: 0 of 10.
