@@ -21139,3 +21139,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:44 The 478 prompt change in gemini.go is untested against live Gemini. Added a Gemini live label check to owner checks; it counts toward the 30 per day AI limit.
 - 2026-12-10 09:44 A negative figure is still clamped to 0 and shows as read. Parked for a later decision, because unknown-never-zero suggests it should be unread.
 - 2026-12-10 09:44 Bug fixes do not change the soak counter, so it stays at 0 of 10.
+- 2026-12-10 09:45 Chose the full checkpoint first because rounds 478 and 479 changed a shared type across backend and app, and the last full checkpoint (471, 476 partial) predates it.
+- 2026-12-10 09:45 Kept the counter at 0 of 10: a checkpoint does not change it, and the new bug found in 475 was already fixed.
+- 2026-12-10 09:45 Left the negative figure clamp and the live Gemini null check as open items for a later round, since they need a decision or a logged live call.
