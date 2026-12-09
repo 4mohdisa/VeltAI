@@ -1,7 +1,9 @@
 // Row 39 data, nothing drawn: the weigh-in model (src/lib/data/weighIns.ts) and the
 // weight progress inputs (src/lib/data/weightProgress.ts), read through the real API
 // client against a mocked fetch. An unknown weight is a status, never 0.
-import { saveWeighIn, useWeighIns, type WeighIn } from '@/lib/data/weighIns';
+import { useEffect } from 'react';
+
+import { saveWeighIn, type WeighIn } from '@/lib/data/weighIns';
 import { useWeightProgress, weightProgress, type WeightProgress, type WeightWindow } from '@/lib/data/weightProgress';
 import { addDays, isoDate } from '@/lib/date/localDate';
 import { closeQueueSession, setQueueAccount } from '@/lib/offline/queue';
@@ -40,10 +42,11 @@ const settle = () =>
   });
 
 let progress: WeightProgress;
-let weighIns: ReturnType<typeof useWeighIns>;
 function Probe({ window }: { window: WeightWindow }) {
-  progress = useWeightProgress(window);
-  weighIns = useWeighIns();
+  const read = useWeightProgress(window);
+  useEffect(() => {
+    progress = read;
+  });
   return null;
 }
 const read = async (window: WeightWindow = WINDOW_DAYS) => {
@@ -71,7 +74,6 @@ afterEach(async () => {
 test('empty read: no weigh-ins is an unknown weight, not 0', async () => {
   await read();
   expect(progress).toEqual({ status: 'empty', ...NOTHING_READ });
-  expect(weighIns).toMatchObject({ weighIns: [], isLoading: false, error: false });
 });
 
 test('open read: loading, with no weight yet', async () => {
@@ -93,7 +95,7 @@ test('successful read: the latest weight, its source and the change over the win
     includesHealth: false,
   });
   expect(progress.points.map((p) => p.weight)).toEqual([90, 84, 82.5]);
-  expect(weighIns.weighIns).toEqual<WeighIn[]>([
+  expect(progress.weighIns).toEqual<WeighIn[]>([
     { id: 'user-a-60', ownerId: 'user-a', date: day(60), weightKg: 90, note: null },
     { id: 'user-a-20', ownerId: 'user-a', date: day(20), weightKg: 84, note: null },
     { id: 'user-a-3', ownerId: 'user-a', date: day(3), weightKg: 82.5, note: 'after a run' },
@@ -111,7 +113,6 @@ test('failed read: an error with a retry, never an empty or zero weight', async 
   listStatus = 400;
   await read();
   expect(progress).toEqual({ status: 'error', ...NOTHING_READ });
-  expect(weighIns).toMatchObject({ weighIns: [], error: true });
 
   listStatus = 200;
   weights = [row(1, 80)];
@@ -157,7 +158,7 @@ test('unit conversion: pounds logged read as kg, and the figures follow the weig
   weights = [row(10, 176.4, 'lb'), row(1, 78)];
   await read();
   expect(progress).toMatchObject({ status: 'ready', latest: { weight: 78 }, change: -2, unit: 'kg' });
-  expect(weighIns.weighIns[0].weightKg).toBeCloseTo(80, 1);
+  expect(progress.weighIns[0].weightKg).toBeCloseTo(80, 1);
 
   act(() => useSettingsStore.getState().setUnit('weight', 'lb'));
   expect(progress).toMatchObject({ status: 'ready', latest: { weight: 172 }, change: -4.4, unit: 'lb' });
@@ -173,12 +174,11 @@ test('per-account isolation: the next account never sees the last account\'s wei
   weights = [row(2, 61, 'kg', 'user-b')];
   await act(() => setQueueAccount('user-b'));
   expect(progress).toEqual({ status: 'loading', ...NOTHING_READ });
-  expect(weighIns.weighIns).toEqual([]);
 
   held.splice(0).forEach((answer) => answer());
   await settle();
   expect(progress).toMatchObject({ status: 'ready', latest: { weight: 61 }, change: null });
-  expect(weighIns.weighIns.map((w) => w.ownerId)).toEqual(['user-b']);
+  expect(progress.weighIns.map((w) => w.ownerId)).toEqual(['user-b']);
 });
 
 test('whole trend: with no window the change runs from the first point to the latest', async () => {

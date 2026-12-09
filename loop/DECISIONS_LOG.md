@@ -21044,3 +21044,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:10 Failing reads in tests use 400, because the API client retries 500s.
 - 2026-12-10 09:10 Counter stays at 0 of 10: a feature fix does not add to the clean hunt count.
 - 2026-12-10 09:10 useWeighIns decision (step 5) and CHECKPOINT_phase4.md ignore stay open for later rounds.
+- 2026-12-10 09:12 Chose the lint fix first: the ESLint errors are a red gate in the file changed last round, and they are cheap to clear.
+- 2026-12-10 09:12 useWeighIns: delete only if no screen or component imports it, keeping production code free of dead code. If it is imported, the step stops and reports.
+- 2026-12-10 09:12 Trend chart on the Your progress card through a failed re-read is a Goals screen change, one component per prompt: parked under Weigh-ins for after the next checkpoint.
+- 2026-12-10 09:12 Round 457 counts as a fix, not a clean hunt: the soak counter stays at 0 of 10.
+- 2026-12-10 09:12 No full checkpoint this round; the last full checkpoint was round 456. Next full checkpoint after the Row 39 cleanup.

@@ -3,7 +3,6 @@
 // writes go through api.bodyWeight.
 import { api, type BodyWeight } from '@/lib/api';
 import { displayToKg, type WeightUnit } from '@/lib/units';
-import { useBodyWeight } from './useBodyWeight';
 
 export type WeighIn = { id: string; ownerId: string; date: string; weightKg: number; note: string | null };
 
@@ -22,10 +21,4 @@ export const toWeighIn = (row: BodyWeight): WeighIn => ({
 export async function saveWeighIn({ date, weight, unit, note }: WeighInEntry): Promise<WeighIn> {
   const notes = note?.trim();
   return toWeighIn(await api.bodyWeight.create({ date, weight, unit, ...(notes ? { notes } : {}) }));
-}
-
-/** `error` tells a failed read from a user with no weigh-ins: both have an empty list. */
-export function useWeighIns(): { weighIns: WeighIn[]; isLoading: boolean; error: boolean; refetch: () => void } {
-  const { data, isLoading, error, refetch } = useBodyWeight();
-  return { weighIns: data.map(toWeighIn), isLoading, error, refetch };
 }
