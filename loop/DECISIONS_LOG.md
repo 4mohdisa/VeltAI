@@ -20685,3 +20685,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:16 Chose the PNG trim: it is the next open step of Row 36 and is small, asset only and test light.
 - 2026-12-10 01:16 Recorded the onboarding cuisine.tsx duplicate image map and tile code as a parked duplicate, not a new round, because the Settings change is done and the sheet is limited to one screen per prompt.
 - 2026-12-10 01:16 Left the Settings sheet height concern as an owner device check (OWNER_CHECKS_phase4.md).
+- 2026-12-10 01:18 Chose Option A (re-export from originals) for the Row 36 trim, because it is the only option that keeps the art sharp and keeps @2x and @3x matched. Isa's decision is not waited for; the loop carries on.
+- 2026-12-10 01:18 This is the one allowed follow-up round for the Row 36 partly done flag, so no more closing checks on it beyond step 4.
+- 2026-12-10 01:18 Custom goal persistence and the Row 42 follow-up stay queued in the order Isa set.
+- 2026-12-10 01:18 Jev advisory only: its 53% ask is not an option in this loop, and its risk score is noted but the task is small and reversible.

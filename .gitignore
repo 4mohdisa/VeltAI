@@ -78,3 +78,6 @@ SCREEN_PACK/
 
 # Local feedback summary written by npm run feedback (holds user notes)
 /FEEDBACK_SUMMARY.md
+
+# Original 1024 px clay graphics, downloaded from assets/onboarding/MANIFEST.json for export only
+/assets/onboarding/_raw/
