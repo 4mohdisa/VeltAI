@@ -20657,3 +20657,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:42 Round 365 was an app change, so the soak counter stays at 0 of 10 until a clean checkpoint passes.
 - 2026-12-10 00:42 Folded the open handle check into the checkpoint round so it runs on the same full Jest pass and does not cost an extra round.
 - 2026-12-10 00:42 Kept the Strava and owner items parked; they need Isa's files or terms.
+- 2026-12-10 01:04 Counted the passing round 366 checkpoint and the open handle test fix as one clean checkpoint, so the Row 31 counter moves from 0 to 1 of 10.
+- 2026-12-10 01:04 Chose the Today account switch flags because it is a small, screen only fix with a clear test, and a wrong account's data is a privacy risk.
+- 2026-12-10 01:04 Goals overwrite and midnight energy card stay open as candidates for later rounds; the Goals one may need a data decision first.
+- 2026-12-10 01:04 Stop is not allowed: Row 31 exit rule (10 clean rounds) is not met and rows 31 and the open items remain.

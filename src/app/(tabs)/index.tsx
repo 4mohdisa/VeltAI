@@ -38,7 +38,7 @@ import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { useEnergyWeek } from '@/lib/data/energy';
-import { queueSession, subscribe } from '@/lib/offline/queue';
+import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
 import type { WeeklyEnergyBalance } from '@/lib/types';
 import { useGymRange } from '@/lib/data/gymRange';
 import { todayRow, workoutsWeek } from '@/lib/data/summaryCards';
@@ -74,6 +74,14 @@ export default function DashboardScreen() {
   if (!gymRead && !gymLoading && !gymError) setGymRead(true);
   const [foodRead, setFoodRead] = useState(false);
   if (!foodRead && !foodLoading && !foodError) setFoodRead(true);
+  // Another account starts again: what the stores hold until its own reads land is not its own.
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  const [readAs, setReadAs] = useState(account);
+  if (readAs !== account) {
+    setReadAs(account);
+    setGymRead(false);
+    setFoodRead(false);
+  }
   const streakPending = gymLoading && !gymRead;
   const macrosPending = foodLoading && !foodRead;
   // Past midnight the food store already holds the new day (zeros) while that day's read
