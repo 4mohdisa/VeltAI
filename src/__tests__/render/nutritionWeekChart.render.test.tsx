@@ -1,7 +1,7 @@
 // Row 31: Macros detail (src/app/dashboard/nutrition.tsx). The footnote under the week chart
 // showed today's percent of each target, under bars that show the week's grams. It now shows
 // each macro's share of the grams the bars show. A week with nothing logged has no share, and
-// a week whose foods carry no fibre shows a dash for fibre, not 0%.
+// a week whose foods carry no fibre shows a dash for fibre, not 0%. The four shares sum to 100.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import NutritionDetailScreen from '@/app/dashboard/nutrition';
@@ -46,4 +46,17 @@ test.each([
   ['dashes for a week with nothing logged', { protein: 0, carbs: 0, fat: 0, fibre: 0 }, 'Protein — · Carbs — · Fat — · Fibre —'],
 ])('the week chart footnote shows %s, not today\'s percent of target', (_, day, expected) => {
   expect(footnote(day)).toBe(expected);
+});
+
+// Each share rounded on its own: 12.4, 12.4, 12.4 and 62.8 gave 12 + 12 + 12 + 63 = 99, and
+// 12.6, 12.6, 12.6 and 62.2 gave 13 + 13 + 13 + 62 = 101.
+test.each([
+  ['99', { protein: 31, carbs: 31, fat: 31, fibre: 157 }, 'Protein 13% · Carbs 12% · Fat 12% · Fibre 63%'],
+  ['101', { protein: 63, carbs: 63, fat: 63, fibre: 311 }, 'Protein 13% · Carbs 13% · Fat 12% · Fibre 62%'],
+])('shares that each rounded alone add to %s add to 100 in the footnote', (_, day, expected) => {
+  const shown = footnote(day);
+  const percents = [...shown.matchAll(/(\d+)%/g)].map((m) => Number(m[1]));
+  expect(percents).toHaveLength(4);
+  expect(percents.reduce((sum, p) => sum + p, 0)).toBe(100);
+  expect(shown).toBe(expected);
 });

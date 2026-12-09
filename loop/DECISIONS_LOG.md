@@ -20747,3 +20747,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:49 387: week chart fibre and footnote chosen over subscription.tsx because the report left them open and they were already logged for verification this round.
 - 2026-12-10 03:49 387: bug 3 (failed first read) stays with Isa; the prompt only adds it to OWNER_CHECKS_phase4.md, no code change.
 - 2026-12-10 03:49 387: Jev ranks ask first (58%), but asking is not allowed; run chosen with a smaller task, as its risk reading suggests.
+- 2026-12-10 03:53 Chose the rounding fix: it is the follow-up to the flagged round 387 and it is the top Jev pick. A footnote that adds to 99 or 101 is a visible wrong number on a screen built this week.
+- 2026-12-10 03:53 Round 387 was flagged because the full Jest suite was not run. This round does not run it either; the full suite waits for the next checkpoint, so the counter stays at 0 of 10.
+- 2026-12-10 03:53 Did not use the stacking fix: the carbs and fibre convention differs by source, so it is parked for Isa's data decision.
+- 2026-12-10 03:53 Row 31 stays PARTIAL. No stop: rows 31 and the soak are still open.

@@ -56,6 +56,25 @@ const pctOf = (consumed: number, target: number) => (target > 0 ? Math.round((co
 
 const MACRO_KEYS = ['protein', 'carbs', 'fat', 'fibre'] as const;
 
+/** Each value as a whole percent of their total, summing to 100 (largest remainder): every
+ *  share is rounded down, then the points left over go to the largest remainders, the
+ *  earliest first on a tie. All zeros when there is no total. */
+function sharesOf100(values: readonly number[]): number[] {
+  const total = values.reduce((sum, v) => sum + v, 0);
+  if (total <= 0) return values.map(() => 0);
+  const exact = values.map((v) => (v / total) * 100);
+  const shares = exact.map(Math.floor);
+  const left = 100 - shares.reduce((sum, share) => sum + share, 0);
+  exact
+    .map((share, i) => ({ i, rest: share - shares[i] }))
+    .sort((a, b) => b.rest - a.rest)
+    .slice(0, left)
+    .forEach(({ i }) => {
+      shares[i] += 1;
+    });
+  return shares;
+}
+
 /** The design's chart right gutter and scale value label box. */
 const CHART_GUTTER_W = 44;
 const SCALE_LABEL_W = 40;
@@ -126,15 +145,17 @@ export default function NutritionDetailScreen(): JSX.Element {
     return { key: d.date, bars };
   });
 
-  // The footnote under the week chart: each macro's share of the grams its bars show. A week
-  // with nothing logged, or unread, has no share; fibre no logged food carries is unknown, not 0%.
+  // The footnote under the week chart: each macro's share of the grams its bars show, the four
+  // summing to 100. A week with nothing logged, or unread, has no share; fibre no logged food
+  // carries is unknown, not 0%.
   const weekGrams = Object.fromEntries(MACRO_KEYS.map((key) => [key, week.data.reduce((sum, d) => sum + d[key], 0)]));
   const weekGramsTotal = MACRO_KEYS.reduce((sum, key) => sum + weekGrams[key], 0);
+  const weekPercents = sharesOf100(MACRO_KEYS.map((key) => weekGrams[key]));
   const weekShares = Object.fromEntries(
-    MACRO_KEYS.map((key) => [
+    MACRO_KEYS.map((key, i) => [
       key,
       weekGramsTotal > 0 && (key !== 'fibre' || weekGrams.fibre > 0)
-        ? t('nutrition.percentValue', { value: Math.round((weekGrams[key] / weekGramsTotal) * 100) })
+        ? t('nutrition.percentValue', { value: weekPercents[i] })
         : '—',
     ]),
   );
