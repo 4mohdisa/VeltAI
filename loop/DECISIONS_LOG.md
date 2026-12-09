@@ -20808,3 +20808,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:15 Counter stays 0: the 399 notice fix was a parked item, and this new bug resets it anyway if found in a hunt.
 - 2026-12-10 04:15 Sheet fix is screen-only (the shared hooks stay unchanged), consistent with the 'screen-only fixes' decision.
 - 2026-12-10 04:15 Notes condensed to stay under 600 words; no items dropped from Blocked on Isa or Not fixed.
+- 2026-12-10 04:16 Round 400 preferences fix (sheet locked during diet or cuisine save) accepted as a bug fix. Counter stays 0 because a new bug was found and fixed this round.
+- 2026-12-10 04:16 Next hunt target is profile/index.tsx, not a shared component, to keep the round small.
+- 2026-12-10 04:16 Cuisine OptionCard disabled look stays parked: it needs a shared component change outside this screen-only rule.
+- 2026-12-10 04:16 No Jev advice followed: Jev's 86% run confidence agrees with the notes' next step.
+- 2026-12-10 04:17 Chose src/app/profile/index.tsx as the next unhunted profile screen, since round 401 named it.
+- 2026-12-10 04:17 Rewrote the rejected 6 step prompt into 5 numbered steps, because the loop rejects more than 5. The brief's 8 step limit is not used.
+- 2026-12-10 04:17 Kept the clean counter at 0 until this round reports. Hunt clean adds 1, a new bug resets to 0.
+- 2026-12-10 04:17 Added a fallback to delete-account.tsx in case index.tsx is missing, so the round still produces a hunt.
