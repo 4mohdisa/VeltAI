@@ -20874,3 +20874,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:32 Chose week.tsx over the handover's preferences.tsx because the latest report and notes both name week.tsx as next.
 - 2026-12-10 04:32 Kept the counter at 2 of 10: no bug found yet this round; a new bug would reset it to 0.
 - 2026-12-10 04:32 Jev ranked run at 91%; agreed, no reason to override.
+- 2026-12-10 04:34 Round 417 is a checkpoint because a handover just happened. It runs tsc and the full app Jest suite only, with no file changes, as the loop note asks.
+- 2026-12-10 04:34 Bug counter stays at 2 of 10. The 416 week hunt was already counted as clean. A checkpoint is not a hunt, so it does not add to the counter.
+- 2026-12-10 04:34 Chose candidate 1 to match Jev (run 79%). Jev's risk score is low (1.3 of 2) and the task is read-only, so no reason to deviate.
+- 2026-12-10 04:34 Row 31 stays PARTIAL. No PHASE4_ROWS.md status changes this round.
