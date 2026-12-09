@@ -1,16 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 378, 10 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 379, 10 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: one screen or component per prompt, max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42, 2e (owner confirm pending on saving goal mode).
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 1 of 10 (round 377 checkpoint clean: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok). Any new app bug resets to 0.
-Open: Row 42 follow-up (parked): older measurement tests press disabled Continue by calling the handler; move them to the disabled path.
+PARTIAL: 31 soak. Counter 2 of 10 (378 clean). Any new app bug resets to 0. Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
+Open: Row 42 follow-up: older measurement tests press disabled Continue through its handler; move them to the disabled path.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
-Row 36: clay cards draw 20 to 60 percent larger in the same box; Settings Cuisines sheet may not scroll on a small phone.
+Row 36: clay cards draw 20 to 60 percent larger; Settings Cuisines sheet may not scroll on a small phone.
 14a device: chip steps, keyboard over note box. WeekStrip two-month label may wrap on a narrow phone.
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMAIL and dev Clerk key. Hosted migrations and web deploy to lume.fit.
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
@@ -34,7 +34,7 @@ Other: refused delete removes row with no message; long-press Delete meal hard t
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets. customGoalsSet keeps user-set custom targets through a look at Recommended. Reset to recommended and sign-out clear it. kJ kept as fractional kcal. resetGoalsToAi never zeros.
-Custom goals (376): saved on device storage per account (lume.customGoals.<account id>, via secureStore), with goal mode. Restored at sign-in; cleared on sign-out, expired session, account switch and Reset.
+Custom goals: saved per account (lume.customGoals.<account id>, secureStore) with goal mode. Restored at sign-in; cleared on sign-out, expired session, account switch and Reset.
 Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets.
 Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys.
@@ -42,24 +42,25 @@ One-tap + logs 100 g per tap. closeOrFallback for any close or back. pushOnce fo
 Held rows stay visible during retry; skeleton only when loading and nothing held. Week chart uses weekSettled. Gym streak uses gymRead. Calendar 'held' = read landed for this account.
 Training energy follows the energy unit. Week, Energy, Training show skeleton over stale held days after 7+ days away.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept).
-Row 36 trim: re-export from originals; originals kept in /tmp (re-downloadable from MANIFEST.json) so the asset size test passes.
+Row 36: re-export from originals; originals kept in /tmp (re-downloadable from MANIFEST.json) so the asset size test passes.
 Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
 Render tests: src/__tests__/render/*.render.test.tsx. New hooks go in src/lib/data/index.ts; many tests mock expo-router locally, so add the hook to each copy.
 BSD sed has no \b; use perl. Source-text suites pin exact lines: grep src/__tests__ for the file name. go test without -count=1 reuses cached results.
-To prove a test fails on old code, swap the old condition back temporarily, then restore. New en-only key goes on ENGLISH_ONLY. allText throws on Today; use findAll. Week day button finder must exclude the In & out and Net switch.
+To prove a test fails on old code, swap the old condition back temporarily, then restore. New en-only key goes on ENGLISH_ONLY. allText throws on Today; use findAll.
 Mocked fetch that never settles triggers the Jest worker exit warning.
 
 ## Not fixed
-Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels stale past midnight (being fixed in round 378).
+Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified.
 Macros detail: account changed while open shows zeros, not skeleton. Training detail: failed re-read at midnight replaces sessions with error. Today: failed same-day refresh kept open past midnight shows failure text briefly; Energy balance card says 'No energy data for today' just after midnight; last good energy figures shown after a failed refresh with no sign it failed.
 Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or Training new read never settles, no Retry. Worker exit warning recurs in the 77-suite goals set: another suite leaks a handle. Measurements: 'Enter your age/height/weight' messages only show after a field is cleared following a press.
 
 ## Loop log
 342-349: gym streak, strip, held-row sweep, calendar fixes.
-350-375: checkpoints clean; Week, Energy, Training, Today, Calendar held-row and unit fixes with render tests; Goals Recommended-to-Custom fix (369); Row 42 built (370); Row 36 Cuisines sheet and clay re-export (372-374).
-376: custom goal persistence built and tested (8 tests, old-code proof).
-377: full checkpoint clean (tsc 0; Jest 722 suites; Go race 50 packages ok). Soak counter 1 of 10.
-378: bug hunt on food/history.tsx (day labels past midnight).
+350-375: checkpoints clean; held-row and unit fixes with render tests; Goals fix (369); Row 42 built (370); Row 36 Cuisines sheet and clay re-export (372-374).
+376: custom goal persistence built and tested.
+377: full checkpoint clean. Soak counter 1 of 10.
+378: bug hunt on food/history.tsx: no bug (day labels already correct past midnight). Soak counter 2 of 10.
+379: bug hunt on an unread src/app screen (chosen by Claude Code).

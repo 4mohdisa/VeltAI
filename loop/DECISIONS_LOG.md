@@ -20704,3 +20704,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:32 Chose history.tsx: it is an open, recorded bug on a screen not read this session, and fixing it is a bug hunt round. Row 42 follow-up and the cuisine dedupe stay parked for now.
 - 2026-12-10 03:32 Kept the fix on the screen only, per the earlier decision that shared helpers stay unchanged.
 - 2026-12-10 03:32 Jev advisory only; its next-action 73% agrees with running a task, and the task is kept small (one screen, four steps).
+- 2026-12-10 03:34 Round 378 found no new bug (history.tsx day labels already fixed, existing midnight test guards it), so soak counter moves from 1 to 2 of 10 and the item leaves the Not fixed list.
+- 2026-12-10 03:34 Chose a bug hunt round on an unread screen: Row 31 is still PARTIAL, so the loop must keep going and the soak needs clean rounds.
+- 2026-12-10 03:34 Notes trimmed to under 600 words as the brief requires; finished and duplicate items merged; blocked and owner items kept verbatim in short form.
+- 2026-12-10 03:34 Jev advisory: it favours run at 81%, which agrees with the row state. No reason to override.
