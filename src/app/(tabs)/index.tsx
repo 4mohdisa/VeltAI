@@ -102,6 +102,8 @@ export default function DashboardScreen() {
   // is an error state on the card, never a zero.
   const { week, loading: weekLoading, refetch: refetchWeek } = useEnergyWeek(today);
   const weekError = !weekLoading && week == null;
+  // A read again over a week a read already landed keeps both energy cards on screen.
+  const weekPending = weekLoading && week == null;
   const gymWeek = useGymRange(7, today);
   const { refetch: refetchGymWeek } = gymWeek;
   const reload = useCallback(() => {
@@ -185,8 +187,8 @@ export default function DashboardScreen() {
             This week and Workouts; there is no step data anywhere in the app, so
             it is not built rather than filled. Energy balance and This week share
             ONE 7-day energy read (today is its last day). */}
-        <EnergyBalanceCard day={todayRow(week?.days, today)} loading={weekLoading} error={weekError} energyUnit={energyUnit} />
-        <WeekEnergyCard days={week?.days ?? []} loading={weekLoading} error={weekError} energyUnit={energyUnit} />
+        <EnergyBalanceCard day={todayRow(week?.days, today)} loading={weekPending} error={weekError} energyUnit={energyUnit} />
+        <WeekEnergyCard days={week?.days ?? []} loading={weekPending} error={weekError} energyUnit={energyUnit} />
         <WorkoutsWeekCard week={workoutsWeek(gymWeek.sessions, today)} loading={gymWeek.loading} error={gymWeek.error} />
 
         <Card

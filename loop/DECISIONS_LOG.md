@@ -20622,3 +20622,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:25 Kept the soak counter at 0 of 10: round 355 changed app screens, so a clean round must come after the fix.
 - 2026-12-10 00:25 Kept the shared-hook fix parked for Isa: the hook is off limits without his OK, and the same check on three screens is an accepted cost until he decides.
 - 2026-12-10 00:25 Did not edit loop/NOTES_phase4.md in the prompt; the loop script owns the notes.
+- 2026-12-10 00:25 Round 356 (Plan screen) counted as a clean soak round: no app files changed, so counter is 1 of 10.
+- 2026-12-10 00:25 Round 357 goes to the Today energy cards next, as the previous report recommended, because useEnergyWeek was not checked for the failed this-week case.
+- 2026-12-10 00:25 Prompt limited to 4 numbered steps and one screen, per the loop rule for prompts, and names the branch.

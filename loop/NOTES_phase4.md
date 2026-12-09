@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 356, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 357, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (owner check pending), 40, 41 (owner check pending), 42.
-PARTIAL: 31 (soak, counter 0 of 10).
+PARTIAL: 31 (soak, counter 1 of 10).
 Moved to body3d: 37, 38.
 
 ## Next
 1. Any new app bug resets the soak counter. Test-only fixes do not. A clean round counts 1.
-2. Soak sweep: src/app/dashboard/plan.tsx (round 356, in progress). Then Today summary energy cards (useEnergyWeek, not read for the failed this-week case). Then Week chart title under kJ, then Week after 7+ days in background.
+2. Soak sweep: Today summary energy cards (useEnergyWeek, round 357 in progress). Then Week chart title under kJ, then Week after 7+ days in background.
 3. Queue storage key export after the exit rule.
 4. Row 41: official Strava Connect once Isa adds the file.
 5. Stop only when Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -42,14 +42,13 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. Source-text node suites pin exact lines: grep src/__tests__ for the screen file name. Re-render with a fresh element. go test without -count=1 reuses cached results. To prove a test fails on old code, swap the old condition back temporarily, then restore.
 
 ## Not fixed
-Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if account changed while open, week hook shows zeros, not skeleton. Pull to refresh across midnight counts new day's read (no test). Training detail: failed re-read at midnight replaces shown sessions with error notice; at Monday midnight training energy shows empty state until new week's read lands. Week detail: back from 7+ days in background shows load failure until new read lands (Week, Energy, Training energy card). Week detail chart title says Calories eaten under kJ. Week detail: Daily net chart day buttons have weekday-only VoiceOver labels. Today summary energy cards: useEnergyWeek not checked for the failed this-week case.
+Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if account changed while open, week hook shows zeros, not skeleton. Pull to refresh across midnight counts new day's read (no test). Training detail: failed re-read at midnight replaces shown sessions with error notice; at Monday midnight training energy shows empty state until new week's read lands. Week detail: back from 7+ days in background shows load failure until new read lands (Week, Energy, Training energy card). Week detail chart title says Calories eaten under kJ. Week detail: Daily net chart day buttons have weekday-only VoiceOver labels.
 
 ## Loop log
 342-349: gym streak and strip fixes, held-row sweep, calendar fixes.
 350: checkpoint clean: tsc 0; Jest 710 suites, 5,886 tests; Go race 50 packages ok.
 351: test-only refusal tests.
 352: Training energy follows energy unit. Counter reset to 0 of 10.
-353: Training handled; soak sweep on dashboard/week.tsx started.
-354: This week detail showed last week's days when only this week's read failed; fixed on screen with render test. Counter stays 0 of 10.
-355: Energy and Training energy card had the same failed this-week case; fixed on screen with render tests and test-only clock pins on three old Energy suites. tsc 0; 16 suites, 90 tests pass. Counter stays 0 of 10.
-356: soak sweep on src/app/dashboard/plan.tsx (in progress).
+353-355: Training, This week detail, Energy and Training energy card fixed on screen with render tests. Counter 0 of 10.
+356: Plan screen clean (no reads, no app changes). Counter 1 of 10.
+357: soak sweep on Today energy cards (useEnergyWeek failed this-week case) in progress.
