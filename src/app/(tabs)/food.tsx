@@ -67,7 +67,7 @@ import { useLoggedDays } from '@/lib/data/foodDays';
 import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { WeekStrip } from '@/components/food/WeekStrip';
-import { openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
+import { figureText, openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { useInsights } from '@/lib/data/aiBrain';
@@ -1118,7 +1118,8 @@ function SearchResultRow({
         </View>
         <Text variant="footnote" color={color.secondaryLabel}>
           {food.brand ? `${food.brand} · ` : ''}
-          {t('foodLog.per100', { value: formatCalories(food.kcalPer100) })}
+          {/* An API hit's per100 keeps an unknown energy null, as the detail sheet shows it. */}
+          {t('foodLog.per100', { value: figureText(food.per100 ? food.per100.calories : food.kcalPer100, formatCalories) })}
         </Text>
       </View>
       {/* The design's black + disc, same mark as the meal-card add button — a
