@@ -20950,3 +20950,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:59 Kept row 42 ahead of rows 36, 39 and 41 per Isa's 8 Dec order.
 - 2026-12-10 04:59 Notes condensed to under 600 words; all owner checks, blocked items and key decisions kept, parked items grouped.
 - 2026-12-10 04:59 Counter stays 0 of 10; no hunt result this round.
+- 2026-12-10 05:02 Chose the checkpoint: the previous round changed five other test files and the brief requires a full run on a checkpoint round.
+- 2026-12-10 05:02 Label scan audit placed in the same round as read only: it is the same row 42 bug, but a code change needs its own round after the gate is green.
+- 2026-12-10 05:02 Jev suggested ask at 53%: not used, because Isa's rule is never ask; park and carry on.
+- 2026-12-10 05:02 Jev suggested run at 40% for the checkpoint: kept, since the gate is the cheapest way to catch regressions from round 435.
+- 2026-12-10 05:02 Scope: Isa's 8 Dec order (42, 36, 39, 41) kept; the custom-food hunt waits behind them.
