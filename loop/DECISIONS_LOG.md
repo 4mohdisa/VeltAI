@@ -20700,3 +20700,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:26 Included the DECISIONS.md line 1299 correction because the round 376 report flagged it as now wrong; it is a text-only change.
 - 2026-12-10 01:26 Left the Row 42 follow-up and the queue test-isolation issue for later rounds, because a checkpoint should not mix in behaviour changes.
 - 2026-12-10 01:26 Counted the checkpoint toward the soak only if it is clean; any new app bug resets the counter to 0 of 10.
+- 2026-12-10 03:32 Round 377 checkpoint was clean, so the soak counter moves from 0 to 1 of 10.
+- 2026-12-10 03:32 Chose history.tsx: it is an open, recorded bug on a screen not read this session, and fixing it is a bug hunt round. Row 42 follow-up and the cuisine dedupe stay parked for now.
+- 2026-12-10 03:32 Kept the fix on the screen only, per the earlier decision that shared helpers stay unchanged.
+- 2026-12-10 03:32 Jev advisory only; its next-action 73% agrees with running a task, and the task is kept small (one screen, four steps).
