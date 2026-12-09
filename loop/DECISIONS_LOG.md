@@ -21119,3 +21119,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:38 Chose the label scan NaN guard and NUMBER_LABELS removal next: both are open items from round 473 and sit in one component, which fits one prompt.
 - 2026-12-10 09:38 Left the es and fr rewording of customFood.calorieError for a native check; it is recorded as a non-blocking note, not an owner gate.
 - 2026-12-10 09:38 Kept the prompt to one component and five steps to match the loop limit.
+- 2026-12-10 09:39 Round 475 is a full checkpoint, because rounds 472 to 474 changed label scan and custom food and the 15 label scan render files were not yet run.
+- 2026-12-10 09:39 Counter stays 0 of 10: round 474 was a bug fix, and checkpoints do not change the counter.
+- 2026-12-10 09:39 The fibre NaN guard and NUMBER_LABELS removal are closed in the notes (done in round 474).
+- 2026-12-10 09:39 The ScanLabelResult typing question is deferred to the next round, after the checkpoint shows the baseline.
+- 2026-12-10 09:39 No Jev advice was followed on the choice; Jev ranked the soak round first but a full checkpoint is needed first after three changes to label scan and custom food.
