@@ -21027,3 +21027,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:41 Kept the step to one screen (the Log weight form) to respect the one screen per prompt rule.
 - 2026-12-10 08:41 Counter stays at 0 of 10: checkpoints and feature steps do not change it.
 - 2026-12-10 08:41 Label scan blanks are deferred until after Rows 39 and 41, per the earlier note.
+- 2026-12-10 08:43 Chose checkpoint first: Round 453 changed the Goals form, and the last report and my own gotcha list both say only changed tests missed breakage before. Checkpoints do not change the soak counter.
+- 2026-12-10 08:43 Kept Row 39 step 4 as next task after the checkpoint is clean.
+- 2026-12-10 08:43 Trimmed the notes to fit the 600 word limit. Blocked and parked lists are condensed; no item was dropped from the decisions that still apply.
+- 2026-12-10 08:43 Jev advisory only: its 76% run signal agrees with the checkpoint choice.
