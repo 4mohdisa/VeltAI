@@ -21184,3 +21184,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:00 Rewrote the rejected round 491 prompt: it now says work only on loop/phase4, no git, no push, no branch switch.
 - 2026-12-10 10:00 Kept Jev's pick (Row 42 audit) over the full checkpoint: no source file changed since the clean round 489 checkpoint, so a repeat checkpoint adds no information.
 - 2026-12-10 10:00 Audit is read only and limited to PHASE4_ROWS.md, so no code risk while Row 42 is reopened.
+- 2026-12-10 10:01 Followed Isa's 8 Dec order (42, 36, 39, 41) rather than the previous report's suggestion to audit 41 next. Row 42 audit is complete and clean.
+- 2026-12-10 10:01 Row 42 stays BUILT: all four numbered items have code and passing tests (audit in 492).
+- 2026-12-10 10:01 Row audits are read only checks and do not change the bug counter (stays 1 of 10). A bug found in an audit resets it.
+- 2026-12-10 10:01 Jev suggested stop at 44%, but Rows 36, 39 and 41 are not yet audited. Stop is premature, so run is kept (reason in notes).
