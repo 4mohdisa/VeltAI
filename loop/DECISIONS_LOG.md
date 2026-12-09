@@ -20618,3 +20618,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:22 Chose candidate 1: it is the NEXT item from the 354 report and the same bug class as the fixed Week screen, so it is a direct soak-sweep item.
 - 2026-12-10 00:22 Fix on the screen only; the shared useEnergyRange hook stays unchanged (existing rule).
 - 2026-12-10 00:22 Counter stays at 0 of 10 until this round's result is known; any new app bug resets it to 0 (existing rule).
+- 2026-12-10 00:25 Chose the plan.tsx soak sweep: it is the next item in the handover and the latest report, and it is a small, low-risk screen check.
+- 2026-12-10 00:25 Kept the soak counter at 0 of 10: round 355 changed app screens, so a clean round must come after the fix.
+- 2026-12-10 00:25 Kept the shared-hook fix parked for Isa: the hook is off limits without his OK, and the same check on three screens is an accepted cost until he decides.
+- 2026-12-10 00:25 Did not edit loop/NOTES_phase4.md in the prompt; the loop script owns the notes.

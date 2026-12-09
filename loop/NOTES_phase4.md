@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 355, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 356, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
 
@@ -9,7 +9,7 @@ Moved to body3d: 37, 38.
 
 ## Next
 1. Any new app bug resets the soak counter. Test-only fixes do not. A clean round counts 1.
-2. Soak sweep: Training energy card and src/app/energy.tsx, same failed this-week case (round 355). Then Week chart title under kJ, then Week after 7+ days in background.
+2. Soak sweep: src/app/dashboard/plan.tsx (round 356, in progress). Then Today summary energy cards (useEnergyWeek, not read for the failed this-week case). Then Week chart title under kJ, then Week after 7+ days in background.
 3. Queue storage key export after the exit rule.
 4. Row 41: official Strava Connect once Isa adds the file.
 5. Stop only when Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
@@ -27,6 +27,7 @@ Goals and Food: confirm decisions.
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
 Ask Lume 402 false no-answer (aiBrain.ts:220-223). aiBrain 403 consent push uses plain navigate (aiBrain.ts:231). Label scan 402 router.back. App-wide double back. saveScannedItem row-ready check (scan.ts:495). Privacy AI switch on failed read. Saved meals servings choice. Unread queue. Deep links. Meal history back pill. Privacy Back with nothing behind goes home.
 Food tab Retry: calories card and meal history link stay hidden until a read succeeds. Product decision for Isa.
+Shared useEnergyRange: the one-line failed-this-week check sits on Week, Energy and Training. Moving it into the hook fixes the cause once. Decision for Isa.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es/fr feedback strings not required. Training attributed line in es/fr needs a native check.
@@ -41,7 +42,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. Source-text node suites pin exact lines: grep src/__tests__ for the screen file name. Re-render with a fresh element. go test without -count=1 reuses cached results. To prove a test fails on old code, swap the old condition back temporarily, then restore.
 
 ## Not fixed
-Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if account changed while open, week hook shows zeros, not skeleton. Pull to refresh across midnight counts new day's read (no test). Training detail: failed re-read at midnight replaces shown sessions with error notice; at Monday midnight training energy shows empty state until new week's read lands. useEnergyRange gives the week before alone when this week's read fails (root cause in shared hook; Training and energy.tsx checked in round 355). Week detail: back from 7+ days in background shows load failure until new read lands. Week detail chart title says Calories eaten under kJ. Week detail: Daily net chart day buttons have weekday-only VoiceOver labels.
+Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if account changed while open, week hook shows zeros, not skeleton. Pull to refresh across midnight counts new day's read (no test). Training detail: failed re-read at midnight replaces shown sessions with error notice; at Monday midnight training energy shows empty state until new week's read lands. Week detail: back from 7+ days in background shows load failure until new read lands (Week, Energy, Training energy card). Week detail chart title says Calories eaten under kJ. Week detail: Daily net chart day buttons have weekday-only VoiceOver labels. Today summary energy cards: useEnergyWeek not checked for the failed this-week case.
 
 ## Loop log
 342-349: gym streak and strip fixes, held-row sweep, calendar fixes.
@@ -50,4 +51,5 @@ Carbs floored at 0. Keyboard may cover feedback note box. Setting change during 
 352: Training energy follows energy unit. Counter reset to 0 of 10.
 353: Training handled; soak sweep on dashboard/week.tsx started.
 354: This week detail showed last week's days when only this week's read failed; fixed on screen with render test. Counter stays 0 of 10.
-355: soak sweep on Training energy card and energy.tsx (same case as 354).
+355: Energy and Training energy card had the same failed this-week case; fixed on screen with render tests and test-only clock pins on three old Energy suites. tsc 0; 16 suites, 90 tests pass. Counter stays 0 of 10.
+356: soak sweep on src/app/dashboard/plan.tsx (in progress).
