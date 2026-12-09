@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 372, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 373, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: ONE screen or component per prompt (a rejected prompt covered two), max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: ONE screen or component per prompt, max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
 
 ## Status
-BUILT: 11 (owner check pending), 14a, 39 (owner check pending), 40, 41 (owner check pending), 42 (round 370).
+BUILT: 11 (owner check pending), 14a, 39 (owner check pending), 40, 41 (owner check pending), 42.
 NOT DONE, in this order:
-- Row 36: (a) Settings > Cuisines uses clay images, delete emoji field (round 372, in progress). (b) Trim transparent edges of 20 PNGs (before and after bounds in report).
+- Row 36: (a) Cuisines sheet uses clay images, emoji removed (round 372, done). (b) Trim transparent edges of about 20 clay PNGs (round 373, in progress). Before and after bounds go in the report.
 - Custom goal persistence (2e): custom numbers live in memory only. Persist via PUT /api/goals or device storage, smallest change.
 - Row 42 follow-up (parked): older measurement tests that press Continue with blank fields still pass; move them to the disabled path.
 PARTIAL: 31 (soak). Counter 1 of 10. Any new app bug resets it.
@@ -13,6 +13,7 @@ Moved to body3d: 37, 38.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
+Row 36: Settings Cuisines sheet is taller now (four rows of image cards plus Save); BottomSheet may not scroll on a small phone. Check on device.
 14a device: chip steps, keyboard over the note box. WeekStrip two-month label may wrap on a narrow phone.
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMAIL and dev Clerk key. Hosted migrations and web deploy to lume.fit.
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
@@ -29,7 +30,7 @@ Row 42: sex and target weight on press-to-reveal path; add to disabled rule only
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording, dashboard kilojoule strings. Row 11 purpose strings en only. 14a es/fr feedback strings not required.
-Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two Gym test files; internal/aiquota, energy, entitlement, subscription lack own tests.
+Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two Gym test files; internal/aiquota, energy, entitlement, subscription lack own tests. Onboarding cuisine.tsx keeps its own map of the eight cuisine images and builds tiles by hand; it should read image from the shared data and use OptionCard.
 Candidates: WeekEnergyCard i18n not reactive; launch waits 15 s on network; food pull to refresh blanks rows; WHOOP sessions have no label; gym history loads at most 200 sessions.
 Other: refused delete removes row with no message; long-press Delete meal hard to find; recipe Retry keeps error 250 ms; calendar failed read drops subtitle; Insights no skeleton during consent check.
 
@@ -62,4 +63,5 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 369: Goals Recommended-to-Custom overwrite fixed (customGoalsSet).
 370: Row 42 built (disabled Continue with hint, 9 tests).
 371: Rejected prompt (two screens). Row 36 not touched.
-372: Row 36 step (a) Cuisines screen only, prompt rewritten to one screen. Next: PNG trim, then custom goal persistence, then soak.
+372: Row 36 step (a) Cuisines sheet done: clay image cards, emoji field removed, 1 render test, tsc 0. Sheet height needs a device look.
+373: Row 36 step (b) PNG trim started. Next: custom goal persistence, then Row 42 follow-up, then soak.

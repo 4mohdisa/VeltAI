@@ -20682,3 +20682,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:14 PNG trimming (asset task, not a screen) moves to the next round so this round stays to one component.
 - 2026-12-10 01:14 Custom goal persistence waits until Row 36 is done, per the order in the notes.
 - 2026-12-10 01:14 Row 31 soak counter stays at 1 of 10 until any new app bug is found or cleared.
+- 2026-12-10 01:16 Chose the PNG trim: it is the next open step of Row 36 and is small, asset only and test light.
+- 2026-12-10 01:16 Recorded the onboarding cuisine.tsx duplicate image map and tile code as a parked duplicate, not a new round, because the Settings change is done and the sheet is limited to one screen per prompt.
+- 2026-12-10 01:16 Left the Settings sheet height concern as an owner device check (OWNER_CHECKS_phase4.md).
