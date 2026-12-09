@@ -35,6 +35,11 @@ export default function FoodCalendarScreen() {
   const followToday = useFoodStore((s) => s.followToday);
   useEffect(followToday, [followToday, today]);
   const { data: loggedDays, isLoading, error, refetch } = useLoggedDays();
+  // Held means a read landed here, or this device's own rows put dots on: an empty month a
+  // read already showed is not "nothing yet".
+  const [read, setRead] = useState(false);
+  if (!read && !isLoading && !error) setRead(true);
+  const held = read || loggedDays.size > 0;
   // The dots run up to today, so a new day is a new read.
   const readOn = useRef(today);
   useEffect(() => {
@@ -61,7 +66,7 @@ export default function FoodCalendarScreen() {
   const nextDisabled = month.slice(0, 7) >= today.slice(0, 7);
 
   // A failed read again over dots already held keeps the month under a notice.
-  if (error && loggedDays.size === 0) {
+  if (error && !held) {
     return (
       <SheetContent variant="leading" title={t('calendar.title')} onClose={() => closeOrFallback('/(tabs)/food')}>
         <ErrorState title={t('calendar.loadFailedTitle')} message={t('calendar.loadFailedMessage')} onRetry={refetch} />
@@ -70,7 +75,7 @@ export default function FoodCalendarScreen() {
   }
 
   // No dots yet would read as nothing logged; a read again over dots already held keeps the month.
-  if (isLoading && loggedDays.size === 0) {
+  if (isLoading && !held) {
     return (
       <SheetContent variant="leading" title={t('calendar.title')} subtitle={t('calendar.subtitle')} onClose={() => closeOrFallback('/(tabs)/food')}>
         <SkeletonList rows={4} />

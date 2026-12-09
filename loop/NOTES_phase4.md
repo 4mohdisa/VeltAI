@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 347, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 348, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 4 numbered steps, say built and tested (never verified). Every prompt states the loop/phase4 branch rule. Go checkpoints use go test -race -count=1 ./... (cache hides the run otherwise).
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 2 of 10 (rounds 345 and 346 clean). Test-only fixes do not reset it. Any new app bug does.
+Row 31 exit counter: 2 of 10 (rounds 345 and 346 clean). Midnight fix (347) was a known bug, counter unchanged. Test-only fixes do not reset it. Any new app bug does.
 
 ## Next
-1. Round 347: midnight fix, Today tab macro rows hold values during the day re-read (index.tsx, render test first). Known bug, does not reset the counter.
+1. Round 348: soak read of calendar screen (held rows, failed reads, stale day labels).
 2. Any new app bug resets the counter.
 3. Food Retry: calories card and meal history link stay hidden until read succeeds. Product decision for Isa. Parked.
 4. Queue storage key export after the exit rule.
@@ -41,7 +41,7 @@ Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex c
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. allText fails on history.tsx; use findAll and assert length > 0. Network failures retried with real delays: use a 400 in tests. No git commands. Food tab is src/app/(tabs)/food.tsx. To prove a test fails on old code, swap the old condition back temporarily, then restore. Re-render with a fresh element, or React skips the update. Source-text node suites pin exact lines: grep src/__tests__ for the screen file name.
 
 ## Not fixed
-Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if the account changed while open, week hook shows zeros, not a skeleton. Today macro rows show the new day's store (zeros) during the midnight re-read (round 347 target).
+Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if the account changed while open, week hook shows zeros, not a skeleton. Pull to refresh that runs across midnight counts as the new day's read (no test).
 
 ## Loop log
 310 to 341: soak fixes; checkpoints clean at 325, 330, 341.
@@ -50,4 +50,5 @@ Carbs floored at 0. Keyboard may cover feedback note box. Setting change during 
 344: Full checkpoint started; not completed; 8-step prompt rejected.
 345: tsc and full Jest clean (707 suites, 5,879 tests). Counter 1 of 10.
 346: Go race -count=1 clean, 50 packages ok, no races. No files changed. Counter 2 of 10.
-347: midnight macro fix issued (4 steps).
+347: Today macro rows hold last read across midnight (index.tsx, render test). Known bug, counter unchanged.
+348: soak read of calendar screen issued.
