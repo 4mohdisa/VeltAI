@@ -20795,3 +20795,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:10 Rule 6 applied: privacy.tsx hunt is retried once with a strict file list; the out of scope change is recorded, not repeated.
 - 2026-12-10 04:10 Worker exit warning parked as untraced, per the report; not chased again.
 - 2026-12-10 04:10 Read-after-save race in the shared profile hook stays parked (shared hook changes are out of scope for screen fixes).
+- 2026-12-10 04:12 Chose the preferences.tsx hunt because the last report named it as NEXT and it is untouched by the 397 fix.
+- 2026-12-10 04:12 Kept the strict file list because two earlier rounds named the wrong screen.
+- 2026-12-10 04:12 Kept at most 5 steps and one bug per round, per the 26 Nov speed override and the soak rule.
+- 2026-12-10 04:12 Counter stays at 0 until a clean hunt adds 1 (397 found a bug, so the counter was reset).

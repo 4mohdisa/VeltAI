@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 397)
+# Lume Loop Notes: Phase 4 (round 398)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: at most 5 numbered steps, name the branch. Jest: --ci straight after --selectProjects and project names.
 
@@ -18,14 +18,14 @@ Account name cap 50 chars: Isa to confirm.
 ## Blocked on Isa (do not retry)
 Scan calibration (380). Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
 Ask Lume 402 false no-answer. aiBrain 403 consent push. Label scan 402 router.back. App-wide double back. saveScannedItem row-ready check. Privacy AI switch on failed read. Saved meals servings choice. Unread queue. Deep links. Meal history back pill. Privacy Back with nothing behind.
-Food tab Retry: calories card and meal history stay hidden until a read succeeds. Shared useEnergyRange: missing-week check. Sex and target weight: Continue gate and press-to-reveal path. Row 31 nutrition: failed first read with nothing stored shows 0. Week chart stacking: carbs includes fibre for USDA rows only. Subscription (shared hook): Try again shows no loading when a record is held; server lags store after restore or purchase.
+Food tab Retry: calories card and meal history stay hidden until a read succeeds. Shared useEnergyRange: missing-week check. Sex and target weight: Continue gate and press-to-reveal path. Row 31 nutrition: failed first read with nothing stored shows 0. Week chart stacking: carbs includes fibre for USDA rows only. Subscription (shared hook): Try again shows no loading when a record is held; server lags store after restore or purchase. Should a failed consent-date read show anything (privacy.tsx)?
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule. 14a es and fr feedback not required.
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; cuisine.tsx image map.
 Queue __resetForTests clears session subscribers.
 Candidates: WeekEnergyCard i18n; 15 s launch wait on network; food pull to refresh blanks rows; WHOOP sessions no label; gym history capped at 200.
-Other: refused delete no message; long-press Delete meal; recipe Retry 250 ms; calendar subtitle; Insights skeleton during consent; exercise history skeleton; muscles card vanishes; plan.tsx Synced N min stale and disconnect no confirm; connected apps buttons during retry; exercise-progress two issues; week footnote tie-break.
+Other: refused delete no message; long-press Delete meal; recipe Retry 250 ms; calendar subtitle; Insights skeleton during consent; exercise history skeleton; muscles card vanishes; plan.tsx Synced N min stale and disconnect no confirm; connected apps buttons during retry; exercise-progress two issues; week footnote tie-break; malformed consent date shows Invalid Date (server does not send one).
 Account: read started before a save can land after it (shared profile hook); worker exit warning in combined account and privacy run (untraced).
 
 ## Decisions
@@ -34,21 +34,23 @@ Deletion: Clerk first; 404 means deleted. Only purchases.ts imports RevenueCat. 
 Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. Held list stays visible during a re-read after a rating.
 Held rows stay visible during retry. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
-Account name: 50 char cap in app and server (PATCH /api/profile trims, refuses blank or over 50). Kept from round 396 as a tested fix, though made outside the named file.
-391 and 396: a new bug resets the soak counter to 0. 395: a clean hunt adds 1. Jev advisory only.
+Account name: 50 char cap in app and server (PATCH /api/profile trims, refuses blank or over 50). Kept as a tested fix made outside the named file.
+Privacy Try again on AI consent shows checking (397). Screen-only fixes; shared hooks unchanged.
+391, 394, 396, 397: a new bug resets the soak counter to 0. 395: a clean hunt adds 1. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; put --ci straight after --selectProjects and project names; projects node and render. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
-Render tests in src/__tests__/render. Source-text suites pin exact lines. go test needs -count=1. New en-only keys go on ENGLISH_ONLY. allText throws on Today; use findAll. A mocked fetch that never settles triggers the worker exit warning. zsh aborts on unmatched globs. Queue __resetForTests clears session subscribers. Pass file paths through xargs.
+Render tests in src/__tests__/render. Source-text suites pin exact lines (hydrationErrorScreens needs literal 'loadError ?' in nutrition.tsx). go test needs -count=1. New en-only keys go on ENGLISH_ONLY. allText throws on Today; use findAll. A mocked fetch that never settles triggers the worker exit warning. zsh aborts on unmatched globs. Pass file paths through xargs. Do not press a disabled button through its handler in tests.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Worker warning (untraced). Older measurement tests press a disabled Continue through its handler.
+Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Worker warning (untraced).
 Shared useApi: an older read can land after a newer one and drop a fresh rating (parked). feedback.tsx uses router.back() after send (safe today). delete-account.tsx Cancel uses navigation.goBack() (safe today). privacy.tsx: stale read after save (shared hook, parked).
 
 ## Loop log
 392: checkpoint clean.
 393: account.tsx named as hunt, no hunt ran. Counter unchanged.
-394: hunt on feedback.tsx. Bug fixed (failed re-read replaced list with error). Counter 0.
+394: hunt on feedback.tsx. Bug fixed. Counter 0.
 395: hunt on account.tsx. No bug. Counter 1.
-396: privacy.tsx prompt re-issued as 5 steps. Report hunted account.tsx instead: 3 bugs fixed (name cap, first-read skeleton, server name check). Counter 0.
-397: privacy.tsx hunt re-issued with a strict file list (one follow-up, rule 6).
+396: 3 bugs fixed on account.tsx (name cap, first-read skeleton, server name check). Counter 0.
+397: hunt on privacy.tsx. Bug fixed (Try again showed no checking state). Counter 0.
+398: preferences.tsx hunt issued with a strict one file list.

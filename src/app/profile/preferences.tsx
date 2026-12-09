@@ -60,7 +60,9 @@ function Preferences() {
   const summary = (field: FoodField) => {
     if (food.isLoading) return t('preferences.food.loading');
     const values = field === 'dietary' ? food.data.dietary : food.data.cuisines;
-    return values.length ? values.map((v) => labelOf(field, v)).join(', ') : t('preferences.food.notSet');
+    if (values.length) return values.map((v) => labelOf(field, v)).join(', ');
+    // A failed read with nothing held is unknown, not "Not set"; the notice above says why.
+    return food.error ? '—' : t('preferences.food.notSet');
   };
   const open = (field: FoodField) => {
     setDraft(field === 'dietary' ? food.data.dietary : food.data.cuisines);
