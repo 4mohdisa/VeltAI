@@ -1,44 +1,50 @@
-HANDOVER: loop/phase4, rounds 416 to 436 (row 31 soak and row 42 zero macros)
+HANDOVER: loop/phase4, rounds 437 to 455 (rows 42, 36 and 39)
 
 ROWS
-No PHASE4_ROWS.md row changed status. Row 31 is still in soak. Row 42 has one added note saying the custom food form was checked in render tests only, with no device; its status is still DIFFERENT. Nothing is in progress.
+- Row 42 is BUILT. Row 36 is BUILT. Row 39 was already BUILT and has a new 10 Dec note.
+- Nothing is in progress. The round 455 code has had no full checkpoint yet.
 
-BUILT (each with a render test that failed on the old code)
-- src/app/dashboard/training.tsx: past midnight into Monday, the energy card waits for the new read instead of saying "No energy data".
-- src/app/dashboard/nutrition.tsx: a failed first food log read shows "—" and no ring, not zeros or "No meals today".
-- src/app/(tabs)/food.tsx: a search row with unknown energy shows "–". The quick add + logs nothing when energy, protein, carbs or fat is unknown, and a toast says why. The shared helper per100Of feeds both the row and quick add.
-- src/app/food/detail.tsx: Add is off and save() refuses while energy or a macro field is empty, with a hint under the energy.
-- src/app/food/custom-food.tsx: protein, carbs and fat are required, with a "–" placeholder; Save is off with a hint until all three are typed, and a typed 0 saves.
-- New en-only strings, all on ENGLISH_ONLY: food.energyUnknownHint, food.macrosUnknownHint, customFood.macrosNeeded.
+BUILT
+- Row 42: src/app/food/label-scan.tsx. A blank calories, protein, carbs or fat never saves as 0: dash placeholder, Save off with a hint, and fields start blank after a failed read.
+- Row 36: scripts/trimOnboardingPng.js (Node built-ins only) trimmed 37 of the 40 onboarding PNGs. Shipped PNGs total 1,034,126 bytes. Originals are in assets/onboarding/_raw (git-ignored). src/app/onboarding/cuisine.tsx takes its images from CUISINE_OPTIONS.
+- Row 39:
+  - src/lib/data/weighIns.ts: WeighIn, toWeighIn, saveWeighIn, useWeighIns.
+  - src/lib/data/weightProgress.ts: useWeightProgress(days or 'all').
+  - src/app/profile/goals.tsx: the Your progress card, Log weight (through saveWeighIn, optional 140-character note) and the history all share one read.
+  - src/components/domain/WeighInHistory.tsx: weigh-in history, newest first.
 
-HUNTED CLEAN: src/app/energy.tsx (not under dashboard/) and src/app/dashboard/plan.tsx.
-
-LAST CHECKPOINT (round 436)
-tsc 0 errors. Jest 739 suites, 5,986 tests, all pass. Go race test (round 431): 50 packages ok.
+LAST CHECKS
+- Round 454, full: tsc 0 errors; Jest 741 suites, 6,017 tests; Go race 50 packages ok. Recorded in CHECKPOINT_phase4.md.
+- Round 455, Goals tests only: 22 suites, 195 tests pass; tsc 0 errors.
 
 DECISIONS
-- An unknown figure is never logged as 0. The energy hint is shown before the macros hint.
-- Fixes stay in the screen file; shared helpers (typedFigure, customFoodValues, useGymRange) are unchanged.
-- Tests that relied on "blank logs as 0" were updated to type real figures or 0, with the same expectations.
+- No ClayGraphic component: OptionCard's image slot and CUISINE_OPTIONS already show the approved clay PNGs.
+- weightProgress is its own name, because bodyProgressInputs (src/lib/body/progress.ts) already exists for the 3D project.
+- One /api/body-weight read on Goals. The history does not use useWeighIns: a second read showed the error twice and left one Retry stale.
+- PNG encoding picks the smallest of six filter choices; filter 0 alone grew the files 38%.
 
 GOTCHAS
-- sheetVariant.test.ts matches source text, so it breaks when button lines change.
-- allText() fails on the Food tab tree (circular JSON); use findAll on children instead.
+- PARTIAL is not a status word in PHASE4_ROWS.md; rows are BUILT or DIFFERENT.
+- Passing test paths together with --selectProjects ran the whole suite.
 - A 500 is retried by the API client, so failing reads in tests use 400.
-- Running only the changed tests missed breakage twice. Run a full checkpoint after any detail sheet or form change.
-- I ran git stash once (round 418) and git status once (round 435) against the rules.
+- ENGLISH_ONLY already spreads goals.logWeight and goals.weighIns; do not add those keys again.
+- es and fr have no goals.logWeight section.
+- I ran git check-ignore in round 454 against the no-git rule.
 
 NOT FIXED
-- src/app/food/label-scan.tsx lines 183–186: a blank calories, protein, carbs or fat still saves as 0 through typedFigure.
-- useGymRange (shared hook): held sessions are drawn on the new dates after a day change, and a failed midnight re-read throws them away.
-- Dev catalog hits without macros still log 0 g through quick add.
-- Energy: an equal intake and burn is coloured blue (the deficit colour), and a net of exactly 0 shows as "+0 kcal surplus".
+- CHECKPOINT_phase4.md is not git-ignored.
+- useWeighIns is called only by tests.
+- The 140-character note limit is enforced by the input only.
+- A failed re-read drops held rows (shared useApi).
+- History dates have no year, and the list has no limit.
+- Label scan: fibre still starts at 0, and the live total shows 0 while a figure is blank.
+- useGymRange day-change problem; dev catalog quick add logs 0 g; Energy colours and "+0 kcal surplus".
 
-FOR ISA
-- Wording of the three hints, and whether custom food should require all three macros.
-- Per 100 g lines show kcal even when kJ is chosen (app-wide).
-- Energy "This week" (last 7 days) differs from Training's (Monday to today).
-- The Food tab Retry item, still parked.
+FOR ISA (see OWNER_CHECKS_phase4.md)
+- Wording of the en-only hints and the new strings "Note (optional)", "Weigh-ins" and "No weigh-ins yet."
+- Whether custom food should require all three macros.
+- Device check of the trimmed @2x and @3x image shapes.
+- Confirm the OptionCard reuse, the weightProgress name and the shared read.
 
 NEXT
-Fix the label scan review blanks in src/app/food/label-scan.tsx.
+Full checkpoint: tsc, full Jest and Go race.
