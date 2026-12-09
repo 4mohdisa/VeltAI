@@ -20883,3 +20883,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:35 Limited the prompt to 5 steps and screen-only fixes, per the notes header rules.
 - 2026-12-10 04:35 Left the three wording calls for Isa (unknown value dash, Delete account toast, week row units) on Blocked, not decided here.
 - 2026-12-10 04:35 Did not add a new Parked item; the midnight re-read item is pointed at only if it sits on this screen.
+- 2026-12-10 04:38 418: training.tsx bug fixed (held read with no day from this Monday shows skeleton). New bug, so Row 31 counter resets to 0 of 10.
+- 2026-12-10 04:38 418: Claude Code used git stash push and pop once against the rules; tree reported intact. Rule restated in this prompt: no state-changing git commands.
+- 2026-12-10 04:38 419: energy.tsx hunt sent. The two useGymRange problems are shared-hook items, so they are parked (shared hooks stay unchanged), not fixed.
+- 2026-12-10 04:38 419: Jev advisory (run 74%) agrees with the choice; kept the hunt because it is the next unhunted screen in the plan.
