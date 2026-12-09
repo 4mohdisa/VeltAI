@@ -21165,3 +21165,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:55 Added a loop rule that rows and reports say built or checked, never verified, after the automatic wording flag on the last report (Isa verifies).
 - 2026-12-10 09:55 Recorded the leaving screen double tap on the same chip as harmless and parked it, per the 486 report.
 - 2026-12-10 09:55 Condensed the notes to stay under 600 words; no open item was dropped.
+- 2026-12-10 09:56 Chose the handover NEXT item: FeatureRatingForm is the last MultiSelectField user not yet checked for the quick-tap drop, and it is a small, testable change.
+- 2026-12-10 09:56 Kept the rule that the soak counter stays at 0 until this round reports clean; a clean result adds 1, a new bug resets it.
+- 2026-12-10 09:56 Did not add a live Gemini call; that stays in row 20 under the 30 a day budget.
