@@ -20600,3 +20600,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:15 A new app change resets the soak counter to 0 of 10, which is accepted under the notes' counter rule.
 - 2026-12-10 00:15 Removed the Today midnight macro line from Not fixed: round 347 fixed it, so the list was stale.
 - 2026-12-10 00:15 Food tab Retry product decision stays parked for Isa. It does not block the loop.
+- 2026-12-10 00:17 Chose a soak sweep on an uncovered dashboard screen: Row 31 exit rule is not met and the notes' next item 2 asks for it.
+- 2026-12-10 00:17 Queue storage key export deferred: it comes after the exit rule (notes next item 3).
+- 2026-12-10 00:17 Removed the stale 'Not fixed' midnight macro line: round 347 fixed it, per the latest report.
+- 2026-12-10 00:17 Full checkpoint deferred to a later round: a soak round only needs tsc and the changed suites.
+- 2026-12-10 00:17 Prompt kept to 4 numbered steps, per the notes' prompt limit.

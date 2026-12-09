@@ -42,6 +42,8 @@ import { weekOf } from '@/lib/data/foodDays';
 import { minutesByDate, sessionsOn, useGymRange } from '@/lib/data/gymRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { usePushOnce } from '@/lib/nav';
+import { useUnitPreferences } from '@/lib/settings/store';
+import { formatEnergy, kcalToDisplay } from '@/lib/units';
 import type { EnergyBalance } from '@/lib/types';
 import type { GymSession } from '@/lib/api';
 
@@ -117,6 +119,7 @@ function Body({
   onEnergyRetry: () => void;
 }): JSX.Element {
   const { t } = useTranslation();
+  const energyUnit = useUnitPreferences().energy;
   const minutes = minutesByDate(sessions, dates);
   // This calendar week, Monday to today: the week Summary Workouts counts
   // (summaryCards.ts workoutsWeek). The range ends today and spans 14 days, so
@@ -216,14 +219,14 @@ function Body({
               <Plot
                 cols={secCols}
                 height={SEC_H}
-                ceiling={formatNumber(secScale)}
+                ceiling={formatNumber(kcalToDisplay(secScale, energyUnit))}
                 gutterWidth={CHART_GUTTER_W}
                 scaleLabelWidth={SCALE_LABEL_W}
-                summary={t('dashboard.trainingEnergySummary', { count: energyWeek.length, value: formatNumber(secScale) })}
+                summary={t('dashboard.trainingEnergySummary', { count: energyWeek.length, value: formatEnergy(secScale, energyUnit) })}
               />
               <Axis labels={energyWeek.map((d) => weekdayLetter(d.date))} gutterWidth={CHART_GUTTER_W} />
               <Text variant="footnote" color={color.secondaryLabel}>
-                {t('dashboard.trainingKcalAttributed', { value: formatNumber(gymKcal) })}
+                {t('dashboard.trainingEnergyAttributed', { value: formatEnergy(gymKcal, energyUnit) })}
               </Text>
             </>
           )}

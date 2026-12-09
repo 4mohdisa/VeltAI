@@ -103,6 +103,6 @@ test("the 'This week' training energy card sums Monday to today, not the last 7 
     energyDay('2026-11-25', 100),
   ];
   const tree = await renderOn('2026-11-25T12:00:00', days);
-  expect(hasText(tree, en.dashboard.trainingKcalAttributed.replace('{{value}}', '300'))).toBe(true);
+  expect(hasText(tree, en.dashboard.trainingEnergyAttributed.replace('{{value}}', '300 kcal'))).toBe(true);
   expect(findAll(tree, (p) => p.accessibilityLabel === 'Training energy for each of the last 3 days, up to 100 kcal.').length).toBeGreaterThan(0);
 });
