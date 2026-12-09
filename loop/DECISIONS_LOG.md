@@ -20574,3 +20574,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:03 Split the previous NEXT (tsc, Jest, Go race) into two rounds: this round is tsc and Jest, Go race comes next. The rejected prompt had 8 steps, the limit is 5.
 - 2026-12-10 00:03 Row 31 exit counter stays at 0 until this result is known. A clean result counts as 1 of 10.
 - 2026-12-10 00:03 Jev signal (run 92%) agrees with the choice, so no override.
+- 2026-12-10 00:05 Chose the Go race checkpoint because the previous round cleared tsc and Jest, and the handover next step is Go race in its own round.
+- 2026-12-10 00:05 Kept the Food Retry product question and midnight macro rows as open items, since the first needs Isa and the second needs a code change that is a separate soak task.
+- 2026-12-10 00:05 Counted round 345 as clean (0 new bugs, gates green), so the Row 31 exit counter moves to 1 of 10.
+- 2026-12-10 00:05 Did not use action ask; the Food Retry question stays parked.
