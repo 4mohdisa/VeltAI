@@ -20831,3 +20831,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:21 Kept delete-account.tsx hunt as the recommended next step (from the last report).
 - 2026-12-10 04:21 Counter stays at 0 until this round's report is read; +1 only if clean, reset to 0 if a new bug is found.
 - 2026-12-10 04:21 Limited the prompt to 5 numbered steps (loop limit).
+- 2026-12-10 04:22 Round 405 delete-account hunt found a real bug (Cancel did nothing with nothing behind it). Fixed with closeOrFallback. Counter reset to 0.
+- 2026-12-10 04:22 Delete-account failure toast copy 'Check your connection and try again.' kept as is. It names a cause, which Isa may want changed; logged for Isa in OWNER_CHECKS_phase4.md.
+- 2026-12-10 04:22 Chose feedback.tsx because the handover flags it for the same back-navigation bug class, and it is the open item in the hunt list.
+- 2026-12-10 04:22 Notes trimmed to keep the file near the 600 word limit. No rule or open item removed.

@@ -3,7 +3,6 @@
 // feature rating, which the same switch covers, and My feedback. Sends only what
 // is shown here: no logs, headers, tokens or email.
 import { useRef, useState, useSyncExternalStore } from 'react';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import * as Device from 'expo-device';
 
@@ -23,6 +22,7 @@ import { isSaved, readInSession, storeInSession } from '@/lib/data/session';
 import { space } from '@/lib/design/tokens';
 import { FEEDBACK_CATEGORY_KEY, MAX_FEEDBACK_TEXT } from '@/lib/feedback/copy';
 import { FEATURE_KEYS } from '@/lib/feedback/features';
+import { closeOrFallback } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 
@@ -79,7 +79,8 @@ function FeedbackForms({ session }: { session: number }) {
       const request = api.feedback.post({ category, message: trimmed, ...deviceFields });
       await storeInSession(readInSession(request, isSaved), () => {
         showToast({ message: t('feedback.sent'), tone: 'success' });
-        router.back();
+        // Opened with nothing behind it (a link, a restored app), a sent report still leaves the form.
+        closeOrFallback('/profile');
       });
     } catch {
       showToast({ message: t('feedback.error'), tone: 'error' });

@@ -233,6 +233,21 @@ describe('the reply to a send', () => {
     expect(router.back).toHaveBeenCalledTimes(1);
   });
 
+  // Opened with nothing behind it (a link, a restored app), a sent report used to stay on the
+  // filled form, where Send would post it again.
+  test('in the same account, with nothing to go back to: the sent toast, and Profile', async () => {
+    const canGoBack = jest.spyOn(router, 'canGoBack').mockReturnValue(false);
+    try {
+      const { accept } = await sendAndHold();
+      await accept();
+      expect(toast()).toMatchObject({ message: en.feedback.sent, tone: 'success' });
+      expect(router.replace).toHaveBeenCalledWith('/profile');
+      expect(router.back).not.toHaveBeenCalled();
+    } finally {
+      canGoBack.mockRestore();
+    }
+  });
+
   test('in the same account, a failure: the error toast, and no back', async () => {
     const { refuse } = await sendAndHold();
     await refuse();
