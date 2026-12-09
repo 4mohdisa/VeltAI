@@ -11,7 +11,7 @@ import { useSettingsStore } from '@/lib/settings/store';
 import { act, renderScreen } from './helpers';
 
 const WINDOW_DAYS = 30;
-const NOTHING_READ = { points: [], count: 0, includesHealth: false, weighIns: [], unit: 'kg', refetch: expect.any(Function) };
+const NOTHING_READ = { points: [], count: 0, includesHealth: false, weighIns: [], unit: 'kg', rereadFailed: false, refetch: expect.any(Function) };
 const day = (ago: number) => addDays(isoDate(), -ago);
 const row = (ago: number, weight: number, unit = 'kg', user = 'user-a', notes: string | null = null) => ({
   id: `${user}-${ago}`, user_id: user, date: day(ago), weight, unit, notes, created_at: `${day(ago)}T00:00:00Z`,
@@ -121,7 +121,7 @@ test('failed read: an error with a retry, never an empty or zero weight', async 
   expect(progress).toMatchObject({ status: 'ready', latest: { weight: 80 } });
 });
 
-test('failed read again: the weigh-ins already read are held beside the error', async () => {
+test('failed read again: what was already read is held, with the failure beside it', async () => {
   weights = [row(5, 91), row(1, 90, 'kg', 'user-a', 'after a run')];
   await read('all');
   const before = progress.weighIns;
@@ -130,15 +130,23 @@ test('failed read again: the weigh-ins already read are held beside the error', 
   listStatus = 400;
   await act(async () => progress.refetch());
   await settle();
-  expect(progress.status).toBe('error');
+  expect(progress).toMatchObject({ status: 'ready', rereadFailed: true, latest: { weight: 90 }, change: -1 });
   expect(progress.weighIns).toEqual(before);
-  expect(progress.points).toEqual([]);
+  expect(progress.points.map((p) => p.weight)).toEqual([91, 90]);
+
+  hold = true;
+  await act(async () => progress.refetch());
+  expect(progress).toMatchObject({ status: 'ready', rereadFailed: false, latest: { weight: 90 } });
+  hold = false;
+  held.splice(0).forEach((answer) => answer());
+  await settle();
+  expect(progress).toMatchObject({ status: 'ready', rereadFailed: true });
 
   listStatus = 200;
   weights = [row(5, 91), row(1, 90), row(0, 89)];
   await act(async () => progress.refetch());
   await settle();
-  expect(progress).toMatchObject({ status: 'ready', latest: { weight: 89 } });
+  expect(progress).toMatchObject({ status: 'ready', rereadFailed: false, latest: { weight: 89 } });
   expect(progress.weighIns.map((w) => w.weightKg)).toEqual([91, 90, 89]);
 });
 

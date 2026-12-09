@@ -163,7 +163,8 @@ const MS_PER_DAY = 86_400_000;
 
 // Your progress: the logged weights, and Apple Health's when that is switched on, as
 // the change from the first day to the latest over a line, one point per day, spaced
-// by date. A trend needs two days; with fewer the section says how to get one.
+// by date. A trend needs two days; with fewer the section says how to get one. What was
+// read stays through a read again; one that fails adds the failure and Retry above it.
 function WeightProgress({ progress }: { progress: WeightProgressRead }) {
   const { t } = useTranslation();
   const { points, unit } = progress;
@@ -181,11 +182,15 @@ function WeightProgress({ progress }: { progress: WeightProgressRead }) {
       </View>
     );
   }
+  const failed =
+    progress.status === 'error' || progress.rereadFailed ? (
+      <LoadFailedNotice message={t('goals.progress.loadFailed')} onRetry={progress.refetch} />
+    ) : null;
   if (progress.status === 'error') {
     return (
       <View style={{ gap: space.md }}>
         {title}
-        <LoadFailedNotice message={t('goals.progress.loadFailed')} onRetry={progress.refetch} />
+        {failed}
       </View>
     );
   }
@@ -193,6 +198,7 @@ function WeightProgress({ progress }: { progress: WeightProgressRead }) {
     return (
       <View style={{ gap: space.md }}>
         {title}
+        {failed}
         <Text variant="footnote" color={color.secondaryLabel}>
           {t(progress.count === 0 ? 'goals.progress.emptyNone' : 'goals.progress.emptyOne')}
         </Text>
@@ -219,6 +225,7 @@ function WeightProgress({ progress }: { progress: WeightProgressRead }) {
   return (
     <View style={{ gap: space.md }}>
       {title}
+      {failed}
       <Card variant="elevated" style={{ gap: space.md }}>
         <ChartHeader title={t('goals.progress.weight')} note={shown(last.weight)} />
         <StatLine

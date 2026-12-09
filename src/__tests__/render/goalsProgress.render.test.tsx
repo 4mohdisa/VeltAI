@@ -1,5 +1,6 @@
 // Row 39: Your progress on the Goals screen (src/app/profile/goals.tsx). The logged
-// weights from GET /api/body-weight as a line. Loading, error, empty and data.
+// weights from GET /api/body-weight as a line. Loading, error, empty and data, and what was
+// read staying through a read again and a failed one.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
@@ -10,7 +11,7 @@ import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, allText, findAll, renderScreen } from './helpers';
 
 jest.mock('@/components/display/LoadingSkeleton', () => ({
-  Skeleton: () => null,
+  Skeleton: () => null, // found by its props, see `skeleton`
   SkeletonCard: () => null,
   SkeletonList: () => null,
 }));
@@ -55,6 +56,11 @@ const render = () =>
 type Tree = ReturnType<typeof render>;
 
 const line = (tree: Tree) => findAll(tree, (p) => typeof p.points === 'string' && p.vectorEffect === 'non-scaling-stroke')[0];
+/** The card's loading placeholder: the only Skeleton with the plot's height. */
+const skeleton = (tree: Tree) => findAll(tree, (p) => p.height === 120 && p.rounded !== undefined)[0];
+const retries = (tree: Tree) => findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function');
+/** Reads the weights again, as a saved weigh-in does. */
+const readAgain = (tree: Tree) => act(() => (findAll(tree, (p) => typeof p.onSaved === 'function')[0].props.onSaved as () => void)());
 const xy = (tree: Tree) => (line(tree).props.points as string).split(' ').map((pair) => pair.split(',').map(Number));
 
 beforeEach(() => {
@@ -109,6 +115,74 @@ test('error: the failure shows with a 44 pt Retry, and Retry reads again', async
   expect(lists).toBe(before + 1);
   expect(allText(tree)).not.toContain(en.goals.progress.loadFailed);
   expect(line(tree)).toBeDefined();
+});
+
+test('first read with nothing held: the skeleton, with no chart and no failure', async () => {
+  hold = true;
+  const tree = render();
+  await settle();
+
+  expect(skeleton(tree)).toBeDefined();
+  expect(line(tree)).toBeUndefined();
+  expect(retries(tree)).toHaveLength(0);
+});
+
+test('failed first read: the failure with Retry, no chart and no skeleton', async () => {
+  // A 4xx is answered once; the API client retries a GET that fails with a 5xx.
+  listStatus = 400;
+  const tree = render();
+  await settle();
+
+  expect(allText(tree)).toContain(en.goals.progress.loadFailed);
+  expect(retries(tree).length).toBeGreaterThan(0);
+  expect(line(tree)).toBeUndefined();
+  expect(skeleton(tree)).toBeUndefined();
+});
+
+test('failed read again with weights held: the chart stays, with the failure and Retry beside it', async () => {
+  weights = [row('2026-12-01', 83), row('2026-12-08', 82)];
+  const tree = render();
+  await settle();
+  const drawn = line(tree).props.points;
+
+  hold = true;
+  readAgain(tree);
+  await settle();
+  expect(held).toHaveLength(1);
+  expect(line(tree).props.points).toBe(drawn);
+  expect(skeleton(tree)).toBeUndefined();
+
+  // A 4xx is answered once; the API client retries a GET that fails with a 5xx.
+  listStatus = 400;
+  hold = false;
+  held.splice(0).forEach((answer) => answer());
+  await settle();
+  expect(line(tree).props.points).toBe(drawn);
+  expect(allText(tree)).toContain('82 kg');
+  expect(allText(tree).split(en.goals.progress.loadFailed)).toHaveLength(2);
+  expect(skeleton(tree)).toBeUndefined();
+
+  listStatus = 200;
+  weights = [row('2026-12-01', 83), row('2026-12-08', 82), row('2026-12-09', 81)];
+  const before = lists;
+  await act(async () => {
+    (retries(tree)[0].props.onPress as () => void)();
+  });
+  await settle();
+  expect(lists).toBe(before + 1);
+  expect(allText(tree)).not.toContain(en.goals.progress.loadFailed);
+  expect(line(tree).props.points).not.toBe(drawn);
+});
+
+test('failed read again with no weigh-ins held: the empty line stays, with the failure beside it', async () => {
+  const tree = render();
+  await settle();
+
+  listStatus = 400;
+  readAgain(tree);
+  await settle();
+  expect(allText(tree)).toContain(en.goals.progress.emptyNone);
+  expect(allText(tree).split(en.goals.progress.loadFailed)).toHaveLength(2);
 });
 
 test('one source: the card and Log weight share a single weight read on mount', async () => {

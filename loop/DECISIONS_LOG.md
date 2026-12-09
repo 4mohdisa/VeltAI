@@ -21084,3 +21084,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:25 Jev ranked the WHOOP label task first; I chose the checkpoint because the rule requires a full gate after a screen change and a red gate would block the next row.
 - 2026-12-10 09:25 Row 41 stays DIFFERENT until Isa's files arrive; the loop does not stop while a row is DIFFERENT.
 - 2026-12-10 09:25 CHECKPOINT_phase4.md git ignore status stays an owner question; not changed by the loop.
+- 2026-12-10 09:27 Chose the Goals trend chart fix: it is the one parked item that needs no decision from Isa, and it keeps the held rows rule that Isa approved.
+- 2026-12-10 09:27 Row 41 stays DIFFERENT this round. Its remaining items need Isa's files and licences; next round they move to OWNER_CHECKS_phase4.md with the exact links, and the row is set BUILT with owner check pending.
+- 2026-12-10 09:27 Soak counter stays at 0 of 10. This round is a bug fix, so it does not count as a clean hunt round.
+- 2026-12-10 09:27 Jev advisory was run 98% for continuing; no reason to override.

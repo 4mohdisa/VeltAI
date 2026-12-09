@@ -1,6 +1,6 @@
 // The Goals weigh-in history: every logged weight, newest first, in the user's weight
 // unit, with its note under it when it has one. Rows already read stay on screen while
-// they are read again; the skeleton shows only when there is nothing to show yet. It
+// they are read again, and after that read fails; the skeleton shows only when there is nothing to show yet. It
 // shares the weight progress read, so the card above and this list never disagree.
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';

@@ -20,7 +20,7 @@ export type WeightWindow = number | 'all';
 type Read = {
   /** Reads the logged weights again, whatever the status. */
   refetch: () => void;
-  /** One point per device day, oldest first, in `unit`. None while loading or after a failed read. */
+  /** One point per device day, oldest first, in `unit`, from the last read that worked. None until one has. */
   points: BodyWeightPoint[];
   /** Days with a weight: two entries on one day count once. */
   count: number;
@@ -30,11 +30,15 @@ type Read = {
    *  after a read again fails; none until a read has worked, and none of another account's. */
   weighIns: WeighIn[];
   unit: WeightUnit;
+  /** The latest read failed after an earlier one worked: what that one read is still given, for a view to keep beside Retry. */
+  rereadFailed: boolean;
 };
 
 export type WeightProgress = Read &
   (
+    /** Nothing read yet. */
     | { status: 'loading' }
+    /** The read failed with nothing read before it. */
     | { status: 'error' }
     /** No weigh-in and no Health sample: the weight is unknown. */
     | { status: 'empty' }
@@ -53,24 +57,22 @@ export function weightProgress(
   return { latest: points[points.length - 1] ?? null, change: bodyWeightChange(inWindow) };
 }
 
-/** The weight progress of the signed-in user. A read that fails is `error` whatever came
- *  before: with weigh-ins already read, `weighIns` still holds them beside the error, so a
- *  view can keep its rows and offer Retry; with none, there are no rows to show. */
+/** The weight progress of the signed-in user. Once a read has worked, what it read stays
+ *  through a read again and a failed one: the status stays `ready` or `empty`, and
+ *  `rereadFailed` says the latest read failed. `loading` and `error` are only for an account
+ *  with nothing read yet. */
 export function useWeightProgress(window: WeightWindow): WeightProgress {
   const unit = useUnitPreferences().weight;
   const read = useBodyWeight();
   // The shared read answers a failure with no rows, so the last rows that were read are held here.
   const session = useSyncExternalStore(subscribe, queueSession);
-  const [held, setHeld] = useState<{ session: number; rows: BodyWeight[] }>({ session, rows: [] });
-  if (held.session !== session) setHeld({ session, rows: [] });
+  const [held, setHeld] = useState<{ session: number; rows: BodyWeight[] | null }>({ session, rows: null });
+  if (held.session !== session) setHeld({ session, rows: null });
   else if (!read.isLoading && !read.error && held.rows !== read.data) setHeld({ session, rows: read.data });
   const health = useHealthBodyMass();
-  const isSettled = !read.isLoading && !health.isLoading && !read.error;
-  const points = useMemo(
-    () => (isSettled ? bodyWeightPoints(read.data, unit, health.samples) : []),
-    [isSettled, read.data, unit, health.samples],
-  );
-  const weighIns = useMemo(() => held.rows.map(toWeighIn), [held.rows]);
+  const rows = health.isLoading ? null : held.rows;
+  const points = useMemo(() => (rows ? bodyWeightPoints(rows, unit, health.samples) : []), [rows, unit, health.samples]);
+  const weighIns = useMemo(() => (held.rows ?? []).map(toWeighIn), [held.rows]);
   const base = {
     refetch: read.refetch,
     weighIns,
@@ -78,8 +80,9 @@ export function useWeightProgress(window: WeightWindow): WeightProgress {
     count: points.length,
     includesHealth: points.some((p) => p.source === 'health'),
     unit,
+    rereadFailed: rows != null && read.error && !read.isLoading,
   };
-  if (!isSettled) return { ...base, status: read.isLoading || health.isLoading ? 'loading' : 'error' };
+  if (!rows) return { ...base, status: read.isLoading || health.isLoading ? 'loading' : 'error' };
   const { latest, change } = weightProgress(points, window);
   return latest ? { ...base, status: 'ready', first: points[0], latest, change } : { ...base, status: 'empty' };
 }
