@@ -20998,3 +20998,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:15 Row 36 set to BUILT with owner check pending: the report shows trimming and reuse of OptionCard and CUISINE_OPTIONS are done and tested; the device shape check and the reuse confirmation are owner steps already in OWNER_CHECKS_phase4.md.
 - 2026-12-10 05:15 Chose the close-out step first (cheap, one file) so the row count is accurate before Row 39 starts.
 - 2026-12-10 05:15 Row 39 next, per Isa's order 42, 36, 39, 41; it is data only, no drawing, so it does not touch body figure code.
+- 2026-12-10 08:32 Round 447 is a checkpoint as the loop note asks: type check and full app Jest only, no file changes. Reason: the loop note's checkpoint instruction; the last full checkpoint was round 436.
+- 2026-12-10 08:32 Counter stays at 0 of 10. Reason: checkpoints do not change the counter (Isa's counter rule).
