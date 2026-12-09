@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 414)
+# Lume Loop Notes: Phase 4 (round 416)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: at most 8 numbered steps, up to 3 screens of one kind. Every prompt states the branch rule first. Never use the word 'verified' in reports: write 'checked' or 'built'.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: at most 5 numbered steps (the script limit), up to 3 screens of one kind. Every prompt states the branch rule first. Never use the word 'verified' in reports: write 'checked' or 'built'.
 
 ## Status
 BUILT: 2e, 11, 14a, 36, 39, 40, 41, 42. Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 1 of 10. A new bug resets to 0.
-Last checkpoint 402: tsc 0; Jest 732 suites, 5,963 tests. Go race 50 packages ok.
+PARTIAL: 31 soak. Counter 2 of 10. A new bug resets to 0.
+Last checkpoint 414: tsc 0; Jest 732 suites, 5,967 tests. Go race 50 packages ok.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11. Row 36 clay size. 14a chip steps. Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy. Row 41 Strava zip, WHOOP terms, Apple artwork licence. Row 39 manual entry default. Goals Recommended to Custom. Account name cap and delete-account failure copy: Isa to confirm.
@@ -30,8 +30,8 @@ Held rows stay visible during retry; skeleton only when nothing is held. Week ch
 Account name: 50 char cap in app and server. Screen-only fixes; shared hooks unchanged.
 Preferences: failed read with nothing held shows '—'; 'Not set' only after a successful empty read. While a diet or cuisine save runs, chips are disabled, the sheet cannot close, cuisine taps are ignored.
 Delete account: Cancel uses closeOrFallback('/profile') (405). Feedback sent: closeOrFallback('/profile') (406). Leaving: Keep my plan uses closeOrFallback('/profile') (412).
-391, 394, 396, 397, 398, 400, 401, 405, 406, 410, 412: new bug resets counter to 0. 395, 399, 407, 408, 409, 413: clean or verified, counter +1 or unchanged. Jev advisory only.
-414: checkpoint chosen; the last full run was at 402.
+391, 394, 396, 397, 398, 400, 401, 405, 406, 410, 412: new bug resets counter to 0. 395, 399, 407, 408, 409, 413, 414: clean or checked, counter +1. Jev advisory only.
+416: prompt rejected for 8 steps; rewritten to 5 steps, same task.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide. Jest projects are node and render; put --ci straight after --selectProjects and the project names. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
@@ -41,9 +41,10 @@ Render tests in src/__tests__/render. hydrationErrorScreens needs literal 'loadE
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer and drop a fresh rating. privacy.tsx stale read after save (shared hook). Worker warning (untraced). Leaving: reason chips can change during a send (low impact).
 
 ## Hunted, clean or fixed
-integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/nutrition, profile/index, delete-account, profile/support, profile/about, profile/goals (fixed 410), profile/leaving (fixed 412), profile/winback (clean 413). All profile screens hunted. Next: checkpoint (414), then dashboard screens.
+All profile screens hunted (goals fixed 410, leaving fixed 412, winback clean 413). integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/nutrition clean or fixed.
+Next: dashboard/week.tsx (round 416 hunt sent), then the other dashboard screens.
 
 ## Loop log
-395: account clean. 396 to 401: fixes in account, privacy, preferences, profile/index. 402: checkpoint clean. 405, 406: fixes in delete-account and feedback. 407: support clean. 408: verification passed. 409: about clean. 410: goals fixed. 411: leaving prompt rejected (8 steps). 412: leaving fixed (closeOrFallback). 413: winback clean. 414: full checkpoint (tsc, Jest, Go race).
+414: full checkpoint clean (tsc, Jest, Go race). 415: no hunt result recorded. 416: dashboard/week.tsx hunt sent (5-step prompt).
 
-Counter: 1 of 10.
+Counter: 2 of 10.

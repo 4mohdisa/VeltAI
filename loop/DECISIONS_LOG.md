@@ -20865,3 +20865,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:30 Winback (413) is clean: no change, counter goes from 0 to 1 of 10.
 - 2026-12-10 04:30 Loop flag on the last report (it said 'verified'): prompts now ban the word 'verified' and require 'checked' or 'built'. Isa does the verifying.
 - 2026-12-10 04:30 Winback bounce to Subscription when the plan is unknown (direct link only) is parked as low impact.
+- 2026-12-10 04:32 Counter moves from 1 to 2 of 10: round 414 checkpoint ran clean (tsc 0, Jest 732 suites and 5,967 tests, Go race 50 packages ok), no files changed.
+- 2026-12-10 04:32 Chose dashboard/week.tsx as the next dashboard screen, as the latest report recommends and the handover lists it as not yet hunted.
+- 2026-12-10 04:32 Jev ranked run at 88% and it is a normal soak round, so the choice follows Jev and the notes.
+- 2026-12-10 04:32 Row 31 is still PARTIAL, so stop is not allowed.
+- 2026-12-10 04:32 Kept the rule that a fix needs a failing test first and Jest runs only on changed files, to stay within the time box.
+- 2026-12-10 04:32 Rewrote the rejected prompt to 5 numbered steps (the limit in the loop note) and kept the same task: the dashboard/week.tsx hunt, which the last report and notes name as next.
+- 2026-12-10 04:32 Chose week.tsx over the handover's preferences.tsx because the latest report and notes both name week.tsx as next.
+- 2026-12-10 04:32 Kept the counter at 2 of 10: no bug found yet this round; a new bug would reset it to 0.
+- 2026-12-10 04:32 Jev ranked run at 91%; agreed, no reason to override.
