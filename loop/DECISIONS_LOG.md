@@ -20841,3 +20841,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:25 407: support.tsx hunt clean, no bug, counter 1 of 10.
 - 2026-12-10 04:25 408: the flagged report ran no checks. Answered with one verification round (tsc and Jest for 405 to 407 screens), not a hunt, so it is the one follow-up allowed. Counter stays 1.
 - 2026-12-10 04:25 Support message length cap and header comment wording parked (minor, post launch).
+- 2026-12-10 04:26 409: chose the hunt of profile/about.tsx because the 408 report recommended it and it is the next unhunted profile screen.
+- 2026-12-10 04:26 409: the 408 verification round was clean (tsc 0 errors; 20 suites and 195 tests passed), so the soak counter stays at 1.
