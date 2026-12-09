@@ -20763,3 +20763,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:56 391: prompt cut to 5 numbered steps (the loop limit) and states the loop/phase4 branch rule, to fix the rejected prompt.
 - 2026-12-10 03:56 391: removed the measurements message item from the open list. It was marked done in the handover.
 - 2026-12-10 03:56 391: Connected apps and Macros detail bugs were found and fixed earlier in the cycle, so they are logged in the loop log, not left open.
+- 2026-12-10 03:59 391: a new bug resets the soak counter to 0, because the exit rule is 10 rounds in a row finding no new bug. The report's step 5 wording is overridden by this rule.
+- 2026-12-10 03:59 392: full checkpoint chosen before the account.tsx hunt, because gates have not run since 389 and a fix landed in 391. Jev suggested run 50 percent; it is advisory and this run is kept for the gate reason.
+- 2026-12-10 03:59 Subscription items needing shared hook changes (Try again loading sign, failed store read looking like Not subscribed, server lag after restore) moved to Blocked on Isa / Not fixed, not retried.

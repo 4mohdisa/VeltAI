@@ -1,13 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 391)
+# Lume Loop Notes: Phase 4 (round 392)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands by the manager.
 
 ## Status
 BUILT: 2e (owner confirm pending), 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42.
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 0 of 10 (391 is the next soak round).
-Last full checkpoint 389: tsc 0 errors; Jest 726 suites, 5,945 tests (node and render projects), no worker warning.
-Go race last full run 377 (50 packages ok). Due at next checkpoint.
+PARTIAL: 31 soak. Counter 0 of 10. Round 391 found a bug (subscription.tsx restore and purchase now re-read the server record), so the counter reset to 0.
+Last full checkpoint 389: tsc 0 errors; Jest 726 suites, 5,945 tests; Go race 50 packages ok (run 377). Round 392 is a checkpoint because gates have not run since the 391 fix.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -18,8 +17,6 @@ Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork
 Row 39: manual entry is default weigh-in source; Isa to confirm bodyProgressInputs mapping.
 Goals: confirm Recommended-to-Custom keeps numbers, macros re-split, saving goal mode (2e).
 es and fr still English (fallback): Week chart title, VoiceOver summary, Daily net day labels.
-Row 31 nutrition bug 3: failed first read with nothing stored shows 0 and No meals logged today. Isa to choose.
-Week chart stacking: carbs includes fibre for USDA rows, not for Open Food Facts or label rows. Needs a data decision from Isa.
 
 ## Blocked on Isa (do not retry)
 Scan calibration (backend, 380): topCorrectedFoods can list a food under both eat more and eat less; % of scans can pass 100%.
@@ -29,6 +26,9 @@ Food tab Retry: calories card and meal history link stay hidden until a read suc
 Shared useEnergyRange: missing-week check (decision for Isa).
 Row 42: sex and target weight on press-to-reveal path; add to disabled rule only if Isa asks.
 Sex and target weight joining the onboarding Continue gate: Isa to decide.
+Row 31 nutrition bug 3: failed first read with nothing stored shows 0 and No meals logged today. Isa to choose.
+Week chart stacking: carbs includes fibre for USDA rows, not Open Food Facts or label rows. Data decision from Isa.
+Subscription (391, needs shared hook change): Try again shows no loading sign when a server record is held; a failed store read looks like Not subscribed; server can lag the store after restore or purchase.
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ wording, dashboard kilojoule strings. 14a es/fr feedback strings not required.
@@ -51,10 +51,10 @@ One-tap + logs 100 g per tap. closeOrFallback for any close or back. pushOnce fo
 Held rows stay visible during retry; skeleton only when loading and nothing held. Week chart uses weekSettled. Gym streak uses gymRead. Calendar held = read landed for this account.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept).
 Row 36: re-export from originals; originals kept in /tmp so the asset size test passes.
-Week footnote rounding: largest remainder, sums to 100 (388). A footnote adding to 99 or 101 is a visible wrong number.
-389: full checkpoint, read only.
-390: subscription.tsx bug hunt chosen (Jev run 38 percent agreed). Go race due at next checkpoint.
-391: subscription.tsx hunt re-issued as a 5-step prompt with the loop/phase4 branch rule (previous prompt rejected for 6 steps).
+Week footnote rounding: largest remainder, sums to 100 (388).
+391: a new bug resets the soak counter to 0 (exit rule: 10 rounds in a row with no new bug).
+391: subscription.tsx fixed on the screen only: restore and purchase re-read server record and store.
+392: full checkpoint before account.tsx hunt. Jev suggested run 50 percent; advisory, kept for the gate reason.
 Jev advisory only. Row 31 stays PARTIAL.
 
 ## Gotchas
@@ -71,4 +71,6 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 
 ## Loop log
 342-375: gym streak, strip, held-row sweep, calendar fixes, Goals fix, Row 42 built, Row 36 Cuisines sheet and clay re-export, custom goal persistence.
-377: full checkpoint clean. 378, 379: bug hunts, no new bug. 380: scan-calibration bugs (Blocked on Isa). 381-382: Row 42 measurement follow-up. 383: Connected apps fix. 384-385: dashboard and plan.tsx hunt; integrations Retry fix. 386: nutrition.tsx hunt, two Retry fixes; first-read-fail case to Isa. 387: week chart fibre stacking parked; footnote shows week shares. 388: footnote rounding fix. 389: full checkpoint, read only, clean. 390: subscription.tsx hunt chosen. 391: subscription.tsx hunt re-issued (soak 1 of 10 when it reports).
+377: full checkpoint clean. 378, 379: bug hunts, no new bug. 380: scan-calibration bugs (Blocked on Isa). 381-382: Row 42 measurement follow-up. 383: Connected apps fix. 384-385: dashboard and plan.tsx hunt; integrations Retry fix. 386: nutrition.tsx hunt, two Retry fixes; first-read-fail case to Isa. 387: week chart fibre stacking parked. 388: footnote rounding fix. 389: full checkpoint clean. 390: subscription.tsx hunt chosen.
+391: subscription.tsx bug fixed (restore and purchase re-read server record); counter reset to 0; three shared-hook issues to Blocked on Isa.
+392: full checkpoint (tsc, Jest, Go race), read only. Next: account.tsx bug hunt at round 393 (soak 1 of 10 when it reports clean).
