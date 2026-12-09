@@ -20927,3 +20927,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:52 Reused food.energyUnknownHint so no new strings are needed.
 - 2026-12-10 04:52 Added an explicit branch rule and no-git rule because the last prompt was rejected for not saying loop/phase4 only.
 - 2026-12-10 04:52 No simulator flow this round (row 23 and soak only).
+- 2026-12-10 04:54 Chose the food detail sheet macros fix over the row 36 audit: Claude Code named it as the next step after round 429, and it is the same bug class already fixed in quick add, so the change stays small.
+- 2026-12-10 04:54 Kept the existing food.macrosUnknownHint string instead of adding a new one, so no new en only key is needed.
+- 2026-12-10 04:54 Bug found this round resets the hunt counter to 0 (rule unchanged). A clean hunt adds 1.
+- 2026-12-10 04:54 Ignored the stale handover summary (rounds 398 to 415): the notes and the round 429 report are newer.

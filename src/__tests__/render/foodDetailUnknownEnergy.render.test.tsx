@@ -29,7 +29,8 @@ const METRICS: Metrics = {
 const ADD = en.addMenu.addToSlot.replace('{{slot}}', 'lunch');
 
 function sheet(kcalPer100: number | null) {
-  openFoodDetail({ mode: 'search', name: 'Mystery tea', kcalPer100 });
+  // Macros known, so only the energy figure decides (unknown macros: foodDetailUnknownMacros).
+  openFoodDetail({ mode: 'search', name: 'Mystery tea', kcalPer100, proteinPer100: 0.2, carbsPer100: 0.4, fatPer100: 0.1 });
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <FoodDetailScreen />
