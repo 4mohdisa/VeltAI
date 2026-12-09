@@ -182,3 +182,22 @@ test('the Cuisines sheet shows each cuisine with its own clay image, the stored 
   expect((card(options.western).props.accessibilityState as { selected: boolean }).selected).toBe(false);
   expect(allText(tree)).not.toMatch(/\p{Extended_Pictographic}|\p{Regional_Indicator}/u);
 });
+
+// Round 482: two cuisine cards tapped before the sheet drew again both started from the same
+// list, so the second tap dropped the first pick.
+test('two cuisine taps before the next draw are both kept and both saved', async () => {
+  setFetch(mockFetch());
+  const tree = render();
+  await settle();
+  await tap(rowPress(tree, en.preferences.food.cuisines));
+
+  const options = en.onboarding.cuisine.options;
+  const [african, western] = [chip(tree, options.african), chip(tree, options.western)].map((c) => c.props.onPress as () => void);
+  await act(async () => {
+    african();
+    western();
+  });
+  await tap(buttonWithTitle(tree, en.common.save)!);
+
+  expect(patches).toEqual([{ cuisines: ['south_asian', 'african', 'western'] }]);
+});

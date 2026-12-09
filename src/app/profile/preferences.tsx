@@ -96,7 +96,9 @@ function Preferences() {
   // sheet closing on success would drop it.
   const toggleCuisine = (value: CuisineType) => {
     if (saving) return;
-    setDraft(draft.includes(value) ? draft.filter((v) => v !== value) : [...draft, value]);
+    // From the list as it is at the tap, not at the last draw: a second tap before the sheet
+    // draws again would start from the old list and undo the first.
+    setDraft((picked) => (picked.includes(value) ? picked.filter((v) => v !== value) : [...picked, value]));
   };
 
   return (
