@@ -509,13 +509,18 @@ describe('Soak round 12: subscription', () => {
 
   test('loading: no failure notice shows while the reads are still open', async () => {
     __setPurchasesModule(fakeStore({ getCustomerInfo: () => new Promise(() => {}) }));
-    serverAnswers(() => new Promise(() => {}));
+    const open: ((answer: unknown) => void)[] = [];
+    serverAnswers(() => new Promise((r) => open.push(r)));
     const tree = render();
     await settle();
 
     expect(allText(tree)).toContain(en.subscription.checking);
     expect(allText(tree)).not.toContain(notice);
     expect(tryAgain(tree)).toBeUndefined();
+
+    // The reads land, so the API client's request timers do not outlive the suite.
+    open.forEach((land) => land(json(NONE)));
+    await settle();
   });
 
   test('error: a failed read of the server record says so, with a 44 pt Try again that reads both again', async () => {

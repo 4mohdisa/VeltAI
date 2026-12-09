@@ -31,11 +31,13 @@ test('after an account switch the month shows the skeleton until the new read la
   await act(() => setQueueAccount('user-a'));
   act(() => useFoodStore.setState({ byDate: {}, meals: [] }));
   let reads = 0;
+  const open: ((answer: unknown) => void)[] = [];
+  const empty = { ok: true, status: 200, json: async () => ({ data: [], error: null }) };
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(() => {
     reads += 1;
     // The first account's read lands with no days; the next account's stays in flight.
-    if (reads === 1) return Promise.resolve({ ok: true, status: 200, json: async () => ({ data: [], error: null }) });
-    return new Promise(() => undefined);
+    if (reads === 1) return Promise.resolve(empty);
+    return new Promise((r) => open.push(r));
   });
 
   const tree = renderScreen(screen());
@@ -49,4 +51,8 @@ test('after an account switch the month shows the skeleton until the new read la
   // Was the empty month: the first account's read still counted as held.
   expect(findAll(tree, (p) => p.rows === 4).length).toBeGreaterThan(0);
   expect(allText(tree)).not.toContain(en.calendar.jumpToToday);
+
+  // The read lands, so the API client's request timer does not outlive the suite.
+  open.forEach((land) => land(empty));
+  await settle();
 });
