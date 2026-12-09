@@ -1,6 +1,7 @@
 // Row 39: Apple Health body mass in Your progress on the Goals screen
 // (src/app/profile/goals.tsx). Read through the mock Health provider, only while
-// the Apple Health setting is on, and marked as from Health only when it was read.
+// the Apple Health setting is on, and marked as from Health only when it was read. When the
+// weigh-in read fails with nothing read before it, Health's samples still show under the failure.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
@@ -25,7 +26,8 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 
-const json = (data: unknown) => Promise.resolve({ ok: true, status: 200, json: async () => ({ data, error: null }) });
+const json = (data: unknown, status = 200) =>
+  Promise.resolve({ ok: status < 300, status, json: async () => ({ data, error: status < 300 ? null : 'error' }) });
 
 // Days are counted back from today, so the fixtures stay inside the 90 days read.
 const day = (ago: number) => addDays(isoDate(), -ago);
@@ -36,6 +38,8 @@ const logged = (ago: number, weight: number) => ({
 });
 
 let weights: unknown[];
+// A 4xx is answered once; the API client retries a GET that fails with a 5xx.
+let listStatus: number;
 const readBodyMass = jest.spyOn(mockHealthProvider, 'readBodyMass');
 
 const settle = async () => {
@@ -60,9 +64,12 @@ const xs = (tree: Tree) => (line(tree).props.points as string).split(' ').map((p
 
 beforeEach(() => {
   weights = [];
+  listStatus = 200;
   readBodyMass.mockClear();
   __setMockHealth({ bodyMass: [sample(10, 83), sample(5, 82.5), sample(0, 82)] });
-  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) => json(url.includes('/api/body-weight') ? weights : {}));
+  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn((url: string) =>
+    !url.includes('/api/body-weight') ? json({}) : listStatus < 300 ? json(weights) : json(null, listStatus),
+  );
   useSettingsStore.getState().reset();
   useUserStore.getState().resetProfile();
   useOnboardingStore.getState().reset();
@@ -152,4 +159,48 @@ test('switch on: a Health read that fails leaves the logged weights on the chart
   expect(xs(tree)).toHaveLength(2);
   expect(allText(tree)).not.toContain(en.goals.progress.loadFailed);
   expect(allText(tree)).not.toContain(en.goals.progress.fromHealth);
+});
+
+test('failed first weigh-in read with Health samples: the Health weights show under the failure, and Retry brings the logged ones', async () => {
+  await getHealthProvider().requestRead(['bodyMass']);
+  useSettingsStore.getState().setAppleHealthEnabled(true);
+  listStatus = 400;
+  const tree = await render();
+
+  expect(xs(tree)).toEqual([0, 50, 100]);
+  const text = allText(tree);
+  expect(text).toContain('82 kg');
+  expect(text).toContain(en.goals.progress.fromHealth);
+  expect(text.indexOf(en.goals.progress.loadFailed)).toBeGreaterThan(-1);
+  expect(text.indexOf(en.goals.progress.loadFailed)).toBeLessThan(text.indexOf(en.goals.progress.fromHealth));
+  // The weigh-ins were not read, so the history says so and never that there are none.
+  expect(text).not.toContain(en.goals.weighIns.empty);
+
+  listStatus = 200;
+  weights = [logged(0, 80)];
+  const retry = findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function')[0];
+  await act(async () => {
+    (retry.props.onPress as () => void)();
+  });
+  await settle();
+
+  expect(allText(tree)).not.toContain(en.goals.progress.loadFailed);
+  expect(xs(tree)).toEqual([0, 50, 100]);
+  expect(allText(tree)).toContain('80 kg');
+});
+
+test('failed first weigh-in read with no Health samples: the failure alone, with no chart and no weight', async () => {
+  __setMockHealth({ bodyMass: [] });
+  await getHealthProvider().requestRead(['bodyMass']);
+  useSettingsStore.getState().setAppleHealthEnabled(true);
+  listStatus = 400;
+  const tree = await render();
+
+  const text = allText(tree);
+  expect(text).toContain(en.goals.progress.loadFailed);
+  expect(line(tree)).toBeUndefined();
+  expect(text).not.toContain(' kg"');
+  expect(text).not.toContain(en.goals.progress.fromHealth);
+  expect(text).not.toContain(en.goals.progress.emptyNone);
+  expect(text).not.toContain(en.goals.weighIns.empty);
 });

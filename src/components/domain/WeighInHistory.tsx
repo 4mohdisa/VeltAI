@@ -1,7 +1,8 @@
 // The Goals weigh-in history: every logged weight, newest first, in the user's weight
 // unit, with its note under it when it has one. Rows already read stay on screen while
 // they are read again, and after that read fails; the skeleton shows only when there is nothing to show yet. It
-// shares the weight progress read, so the card above and this list never disagree.
+// shares the weight progress read, so the card above and this list never disagree. Until a
+// read has worked the list is not known to be empty, so a failed one shows the failure.
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -16,7 +17,7 @@ import { formatWeight } from '@/lib/units';
 
 export function WeighInHistory({ progress }: { progress: WeightProgress }) {
   const { t } = useTranslation();
-  const { weighIns, status, unit, refetch } = progress;
+  const { weighIns, weighInsRead, status, unit, refetch } = progress;
   const title = (
     <Text variant="label" color={color.secondaryLabel} accessibilityRole="header" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>
       {t('goals.weighIns.title')}
@@ -29,7 +30,7 @@ export function WeighInHistory({ progress }: { progress: WeightProgress }) {
         {title}
         {status === 'loading' ? (
           <Skeleton height={layout.buttonHeight} />
-        ) : status === 'error' ? (
+        ) : !weighInsRead ? (
           <LoadFailedNotice message={t('goals.progress.loadFailed')} onRetry={refetch} />
         ) : (
           <Text variant="footnote" color={color.secondaryLabel}>

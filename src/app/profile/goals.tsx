@@ -164,7 +164,8 @@ const MS_PER_DAY = 86_400_000;
 // Your progress: the logged weights, and Apple Health's when that is switched on, as
 // the change from the first day to the latest over a line, one point per day, spaced
 // by date. A trend needs two days; with fewer the section says how to get one. What was
-// read stays through a read again; one that fails adds the failure and Retry above it.
+// read stays through a read again; one that fails adds the failure and Retry above it,
+// and a first read that fails still shows Health's own weights under that line.
 function WeightProgress({ progress }: { progress: WeightProgressRead }) {
   const { t } = useTranslation();
   const { points, unit } = progress;
@@ -182,10 +183,7 @@ function WeightProgress({ progress }: { progress: WeightProgressRead }) {
       </View>
     );
   }
-  const failed =
-    progress.status === 'error' || progress.rereadFailed ? (
-      <LoadFailedNotice message={t('goals.progress.loadFailed')} onRetry={progress.refetch} />
-    ) : null;
+  const failed = progress.readFailed ? <LoadFailedNotice message={t('goals.progress.loadFailed')} onRetry={progress.refetch} /> : null;
   if (progress.status === 'error') {
     return (
       <View style={{ gap: space.md }}>

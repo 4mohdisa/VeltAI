@@ -21096,3 +21096,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:30 Round 469: chose the full checkpoint. The last report did not run the type check or tests, and the auto flag asked for a fix before moving on. This matches the notes' next step and Jev's top choice (run, 73%).
 - 2026-12-10 09:30 Round 469: stop was not chosen. Row 31 soak is PARTIAL (counter 0 of 10), so the stop rule does not apply.
 - 2026-12-10 09:30 Round 469: counter stays at 0. A checkpoint does not change it.
+- 2026-12-10 09:31 Chose a soak round on the Goals weigh-in path over the Health-only weight fix alone, because the soak needs a bug-hunt round and that fix is the case the soak should check.
+- 2026-12-10 09:31 Round 469 checkpoint is clean (tsc 0, 742 suites and 6,033 tests, Go race 50 packages ok), so no checkpoint this round.
+- 2026-12-10 09:31 Counter stays at 0 of 10 until this round is checked. A bug found resets it to 0; a clean round adds 1.
+- 2026-12-10 09:31 Health-only weight fix stays in scope only for this soak round, because the loop notes list it under Next and under Parked. Owner checks are not touched.
+- 2026-12-10 09:31 Custom food server refusal after the sheet closes is parked; it is not on the soak screen list for this round.
