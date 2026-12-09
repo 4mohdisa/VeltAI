@@ -1,48 +1,44 @@
-HANDOVER: loop/phase4, rounds 398 to 415 (row 31 soak)
+HANDOVER: loop/phase4, rounds 416 to 436 (row 31 soak and row 42 zero macros)
 
 ROWS
-No PHASE4_ROWS.md row changed status, and I did not edit that file or the notes. Row 31 is still in soak. The last fix was round 412 (Leaving). Since then the Win back and This week hunts were clean, so the zero-bug count is 2. Nothing is in progress.
+No PHASE4_ROWS.md row changed status. Row 31 is still in soak. Row 42 has one added note saying the custom food form was checked in render tests only, with no device; its status is still DIFFERENT. Nothing is in progress.
 
 BUILT (each with a render test that failed on the old code)
-- src/app/profile/preferences.tsx: a failed first read shows "—", not "Not set". During Try again the notice hides and held values stay. While a save runs, the diet chips are disabled, the sheet can't close and cuisine taps are ignored.
-- src/app/profile/index.tsx: the streak notice hides during Try again.
-- src/app/profile/delete-account.tsx: Cancel uses closeOrFallback('/profile').
-- src/app/profile/feedback.tsx: after a send, it uses closeOrFallback('/profile').
-- src/app/profile/goals.tsx: a goalsSettled flag keeps the held targets card on screen during Try again.
-- src/app/profile/leaving.tsx: Keep my plan uses closeOrFallback('/profile').
+- src/app/dashboard/training.tsx: past midnight into Monday, the energy card waits for the new read instead of saying "No energy data".
+- src/app/dashboard/nutrition.tsx: a failed first food log read shows "—" and no ring, not zeros or "No meals today".
+- src/app/(tabs)/food.tsx: a search row with unknown energy shows "–". The quick add + logs nothing when energy, protein, carbs or fat is unknown, and a toast says why. The shared helper per100Of feeds both the row and quick add.
+- src/app/food/detail.tsx: Add is off and save() refuses while energy or a macro field is empty, with a hint under the energy.
+- src/app/food/custom-food.tsx: protein, carbs and fat are required, with a "–" placeholder; Save is off with a hint until all three are typed, and a typed 0 saves.
+- New en-only strings, all on ENGLISH_ONLY: food.energyUnknownHint, food.macrosUnknownHint, customFood.macrosNeeded.
 
-HUNTED CLEAN: support.tsx, about.tsx, winback.tsx, dashboard/week.tsx.
+HUNTED CLEAN: src/app/energy.tsx (not under dashboard/) and src/app/dashboard/plan.tsx.
 
-LAST FULL CHECKPOINT (round 414)
-tsc 0 errors. Jest 732 suites, 5,967 tests, all pass. Go race test: 50 packages ok.
+LAST CHECKPOINT (round 436)
+tsc 0 errors. Jest 739 suites, 5,986 tests, all pass. Go race test (round 431): 50 packages ok.
 
 DECISIONS
-- Screen-only fixes; shared hooks and components stay unchanged.
-- During a retry the notice hides and held data stays; the skeleton shows only when nothing is held. Profile and Goals use a "settled" flag for this.
-- Back actions inside a screen use closeOrFallback('/profile'). The shared header back already falls back.
-- An unknown value with nothing held shows "—", which no screen has used for a missing value until now.
+- An unknown figure is never logged as 0. The energy hint is shown before the macros hint.
+- Fixes stay in the screen file; shared helpers (typedFigure, customFoodValues, useGymRange) are unchanged.
+- Tests that relied on "blank logs as 0" were updated to type real figures or 0, with the same expectations.
 
 GOTCHAS
-- The render setup mocks router (back, replace, canGoBack). To test "nothing behind", use jest.spyOn(router, 'canGoBack') and restore it; replaceProperty fails on a function.
+- sheetVariant.test.ts matches source text, so it breaks when button lines change.
+- allText() fails on the Food tab tree (circular JSON); use findAll on children instead.
 - A 500 is retried by the API client, so failing reads in tests use 400.
-- hydrationErrorScreens.test.ts needs the literal "gymError ?", so write "!gymLoading && gymError ?".
-- hydrateGym calls the streak only after loadQueue, so settle once before rejecting it.
-- goals.states runs en, es and fr blocks; a new test must set English itself.
-- Pass test paths through xargs -0. zsh aborts on unmatched globs.
-- Do not use sed with && in the replacement; & means the matched text.
+- Running only the changed tests missed breakage twice. Run a full checkpoint after any detail sheet or form change.
+- I ran git stash once (round 418) and git status once (round 435) against the rules.
 
 NOT FIXED
-- Preferences: cuisine cards don't look disabled during a save; OptionCard has no disabled prop.
-- Goals: weight progress swaps logged weights for a skeleton during its Try again. Reset to recommended says "done" even when nothing changed.
-- Leaving: the reason chips can be changed while a send runs.
-- Win back: a plan not yet read bounces the user to Subscription.
-- Support: the feedback box has no length limit.
-- Profile: the Apple Health switch can be flipped again during its permission request. Restore Purchases has no busy state.
-- Delete account: the failure toast names a cause ("Check your connection") the app doesn't know.
-- Week: breakdown rows show amounts without a unit.
+- src/app/food/label-scan.tsx lines 183–186: a blank calories, protein, carbs or fat still saves as 0 through typedFigure.
+- useGymRange (shared hook): held sessions are drawn on the new dates after a day change, and a failed midnight re-read throws them away.
+- Dev catalog hits without macros still log 0 g through quick add.
+- Energy: an equal intake and burn is coloured blue (the deficit colour), and a net of exactly 0 shows as "+0 kcal surplus".
 
 FOR ISA
-Confirm "—" for unknown values, the Delete account toast wording and the week row units.
+- Wording of the three hints, and whether custom food should require all three macros.
+- Per 100 g lines show kcal even when kJ is chosen (app-wide).
+- Energy "This week" (last 7 days) differs from Training's (Monday to today).
+- The Food tab Retry item, still parked.
 
 NEXT
-Hunt src/app/dashboard/training.tsx.
+Fix the label scan review blanks in src/app/food/label-scan.tsx.
