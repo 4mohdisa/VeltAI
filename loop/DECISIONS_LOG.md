@@ -20878,3 +20878,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:34 Bug counter stays at 2 of 10. The 416 week hunt was already counted as clean. A checkpoint is not a hunt, so it does not add to the counter.
 - 2026-12-10 04:34 Chose candidate 1 to match Jev (run 79%). Jev's risk score is low (1.3 of 2) and the task is read-only, so no reason to deviate.
 - 2026-12-10 04:34 Row 31 stays PARTIAL. No PHASE4_ROWS.md status changes this round.
+- 2026-12-10 04:35 Chose the training.tsx hunt because the last handover names it as next and the zero-bug counter needs more clean rounds.
+- 2026-12-10 04:35 Kept the counter at 2 of 10: round 418 is a hunt run with no result yet, so it does not count until the report arrives.
+- 2026-12-10 04:35 Limited the prompt to 5 steps and screen-only fixes, per the notes header rules.
+- 2026-12-10 04:35 Left the three wording calls for Isa (unknown value dash, Delete account toast, week row units) on Blocked, not decided here.
+- 2026-12-10 04:35 Did not add a new Parked item; the midnight re-read item is pointed at only if it sits on this screen.

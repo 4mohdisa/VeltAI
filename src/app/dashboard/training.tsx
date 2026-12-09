@@ -38,7 +38,7 @@ import {
 import { Text } from '@/components/primitives/Text';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatDuration, formatNumber, formatRelativeDate } from '@/lib/formatting';
-import { mean, shiftISO, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
+import { mean, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { weekOf } from '@/lib/data/foodDays';
 import { minutesByDate, sessionsOn, useGymRange } from '@/lib/data/gymRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
@@ -71,11 +71,13 @@ export default function TrainingDetailScreen(): JSX.Element {
   const today = useLocalDay();
   const { sessions, dates, loading, error, refetch } = useGymRange(RANGE_DAYS, today);
   const energy = useEnergyRange(today);
-  // The range gives the week before alone when only this week's read failed. None of those
-  // days is in this week, so that is a failed read here, not a week with no energy data.
-  const noEnergyThisWeek = energy.days.length > 0 && energy.days[energy.days.length - 1].date <= shiftISO(today, -7);
-  // The day these days were read for. Back from a week or more away, the days held are an
-  // older read with nothing of this week to keep, and the new read has not landed to fail.
+  // A landed read of this week always holds every day up to today, so held days that stop
+  // before this Monday are the week before alone (this week's read failed: a failed read here,
+  // not a week with no energy data) or an older read (see energyRereading).
+  const noEnergyThisWeek = energy.days.length > 0 && energy.days[energy.days.length - 1].date < weekOf(today)[0];
+  // The day these days were read for. Past midnight into a new week, or back from days away,
+  // the days held are an older read with nothing of this week to keep, and the new read has
+  // not landed to fail.
   const [energyRead, setEnergyRead] = useState({ days: energy.days, today });
   if (energyRead.days !== energy.days) setEnergyRead({ days: energy.days, today });
   const energyRereading = noEnergyThisWeek && energyRead.today !== today;
