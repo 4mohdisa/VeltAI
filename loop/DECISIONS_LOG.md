@@ -20900,3 +20900,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:42 422: chose the plan.tsx hunt as the next single task, as the last report recommended. Jev also ranks running the next action first (95%).
 - 2026-12-10 04:42 Kept the meal rows on plan.tsx opening the Food tab, because the code comment says the per-meal route was removed on purpose.
 - 2026-12-10 04:42 A full checkpoint waits until the counter reaches the usual checkpoint round; the nutrition fix was only checked with targeted tests so far.
+- 2026-12-10 04:43 Round 422: plan.tsx hunt clean, bug counter 0 to 1 (clean hunt adds 1).
+- 2026-12-10 04:43 Round 423: full checkpoint chosen because Claude Code recommended it after all five dashboard detail screens; the Training and Nutrition fixes (418, 421) have not run together. Jev run 79% agrees.
+- 2026-12-10 04:43 Checkpoint does not change the counter. Row 31 stays PARTIAL; no stop while any row is open.

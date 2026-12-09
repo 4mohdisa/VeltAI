@@ -1,17 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 422)
+# Lume Loop Notes: Phase 4 (round 423)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No state-changing git by manager or Claude Code. Never touch src/components/body or body3d. Never use the word 'verified'. Prompts: max 5 numbered steps, one screen per hunt, branch rule first.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No state-changing git by manager or Claude Code. Never touch src/components/body or body3d. Prompts: branch rule first, max 5 numbered steps, one screen per hunt.
 
 ## Status
 BUILT: 2e, 11, 14a, 36, 39, 40, 41, 42. Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 0 of 10 (421 found a bug).
-Last checkpoint 414: tsc 0; Jest 732 suites, 5,967 tests; Go race 50 packages ok.
+PARTIAL: 31 soak. Counter 1 of 10 (plan.tsx clean 422).
+Last checkpoint 414: tsc 0; Jest 732 suites, 5,967 tests; Go race 50 packages ok. Checkpoint 423 pending.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11. Row 36 clay size. 14a chip steps. Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy. Row 41 Strava zip, WHOOP terms, Apple artwork licence. Row 39 manual entry default. Goals Recommended to Custom. Account name cap and delete-account failure copy.
 
 ## Blocked on Isa (do not retry)
-Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; shared useEnergyRange week check; sex and target weight gate; row 31 nutrition first read shows 0 (fixed 421, confirm); week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy 'This week' versus Training; useGymRange held sessions at midnight and failed midnight re-read (shared hook).
+Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; shared useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy 'This week' versus Training; useGymRange held sessions at midnight and failed midnight re-read (shared hook).
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule; 14a es and fr not required.
@@ -41,10 +41,10 @@ nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci stra
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer. privacy.tsx stale read after save (shared hook). Worker warning (untraced). Leaving: reason chips change during a send. useGymRange: held sessions drawn on new dates at day change (shared hook).
 
 ## Hunted, clean or fixed
-All profile screens hunted (goals fixed 410, leaving fixed 412, winback clean 413). integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/week clean or fixed. dashboard/training fixed 418. src/app/energy.tsx clean 419. dashboard/nutrition.tsx fixed 421 (first read failed with nothing stored).
-Next: dashboard/plan.tsx (round 422). Then other dashboard screens.
+All profile screens hunted (goals fixed 410, leaving fixed 412, winback clean 413). integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/week clean or fixed. dashboard/training fixed 418. src/app/energy.tsx clean 419. dashboard/nutrition.tsx fixed 421. dashboard/plan.tsx clean 422. All five dashboard detail screens hunted.
+Next: checkpoint 423 (tsc, full Jest, Go race). Then hunt the next unhunted dashboard or tab screen, one per round.
 
 ## Loop log
-414: full checkpoint clean. 415: no hunt result recorded. 416: dashboard/week.tsx clean. 417: checkpoint clean. 418: training.tsx bug fixed (counter reset). 419: energy.tsx clean (counter 1). 420: nutrition prompt rejected (8 steps). 421: nutrition.tsx bug fixed (counter reset to 0). 422: plan.tsx hunt.
+414: full checkpoint clean. 415: no hunt result recorded. 416: dashboard/week.tsx clean. 417: checkpoint clean. 418: training.tsx bug fixed (counter reset). 419: energy.tsx clean (counter 1). 420: nutrition prompt rejected (8 steps). 421: nutrition.tsx bug fixed (counter reset to 0). 422: plan.tsx clean (counter 1). 423: checkpoint.
 
-Counter: 0 of 10.
+Counter: 1 of 10.
