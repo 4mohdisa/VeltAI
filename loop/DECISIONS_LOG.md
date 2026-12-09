@@ -20969,3 +20969,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:05 Kept typedFigure and all shared helpers unchanged so only label-scan.tsx and its tests move.
 - 2026-12-10 05:05 Required a full checkpoint (tsc and full Jest) because a form changed, per the gotcha in the notes.
 - 2026-12-10 05:05 Counter stays at 0 of 10: the label scan blanks are a new bug, and a fix does not add to the clean count until a clean hunt round follows.
+- 2026-12-10 05:07 Chose Row 42 close-out first: the 439 label scan fix finishes the zero macros work, and Isa's order puts 42 before 36, 39, 41.
+- 2026-12-10 05:07 Skipped useGymRange: it is a shared hook (rule: shared hooks unchanged) and is listed Blocked on Isa.
+- 2026-12-10 05:07 Kept the custom food hint wording and the all-three-macros rule as owner checks, since Isa has not decided them.
+- 2026-12-10 05:07 Counter stays at 0 of 10: the 439 blank-figure fix was a new bug, and a close-out round is not a clean hunt.
