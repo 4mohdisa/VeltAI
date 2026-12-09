@@ -20861,3 +20861,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:29 Counter stays at 0 of 10 because round 412 found and fixed a bug on profile/leaving.tsx.
 - 2026-12-10 04:29 Jev advisory run 96% agrees with the run action; no reason to override.
 - 2026-12-10 04:29 Row 31 stays PARTIAL, so the loop does not stop.
+- 2026-12-10 04:30 Round 414: full checkpoint chosen. The last full run was at 402, and fixes 405, 406, 410 and 412 came after it. Jev (run 88%) agrees.
+- 2026-12-10 04:30 Winback (413) is clean: no change, counter goes from 0 to 1 of 10.
+- 2026-12-10 04:30 Loop flag on the last report (it said 'verified'): prompts now ban the word 'verified' and require 'checked' or 'built'. Isa does the verifying.
+- 2026-12-10 04:30 Winback bounce to Subscription when the plan is unknown (direct link only) is parked as low impact.
