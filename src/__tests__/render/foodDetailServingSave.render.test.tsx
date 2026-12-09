@@ -74,7 +74,7 @@ test("a saved dish's Save changes writes the rescaled serving", () => {
   expect(mockEditSavedFood).toHaveBeenCalledWith('sf_curry', { name: 'Curry', servingG, ...figures });
 });
 
-test('a figure the source does not know shows a dash and logs as 0', () => {
+test('a figure the source does not know shows a dash and is not logged as 0', () => {
   openFoodDetail({ mode: 'search', name: 'Tea', kcalPer100: 40, proteinPer100: null, carbsPer100: 7.5, fatPer100: 0.4, slot: 'Lunch' });
 
   const tree = renderSheet();
@@ -83,5 +83,5 @@ test('a figure the source does not know shows a dash and logs as 0', () => {
   expect(proteinTile.findAll((n) => n.props.variant === 'statSmall')[0].props.children).toBe('–');
   act(() => buttonWithTitle(tree, 'Add to lunch')!.props.onPress());
 
-  expect(mockLogMeal).toHaveBeenCalledWith('Lunch', expect.objectContaining({ quantityG: 150, calories: 60, protein: 0, carbs: 11.3, fat: 0.6 }), 'manual');
+  expect(mockLogMeal).not.toHaveBeenCalled();
 });

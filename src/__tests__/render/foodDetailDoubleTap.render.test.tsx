@@ -44,7 +44,7 @@ function tapTwice(title: string) {
 }
 
 test('a search result is logged once', () => {
-  openFoodDetail({ mode: 'search', name: 'Rolled oats', kcalPer100: 380, slot: 'Dinner' });
+  openFoodDetail({ mode: 'search', name: 'Rolled oats', kcalPer100: 380, proteinPer100: 13, carbsPer100: 60, fatPer100: 7, slot: 'Dinner' });
   tapTwice(en.addMenu.addToSlot.replace('{{slot}}', 'dinner'));
   expect(logMeal).toHaveBeenCalledTimes(1);
 });
