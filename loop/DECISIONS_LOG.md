@@ -21242,3 +21242,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:15 Did not use action ask: forbidden. Row 36 options (a), (b), (c) stay with Isa in OWNER_CHECKS_phase4.md.
 - 2026-12-10 10:15 Soak counter moves 2 to 3 only if this round is clean; a new bug resets it to 0.
 - 2026-12-10 10:15 Did not change Row 36 status or the image tests: the notes show no approved option yet.
+- 2026-12-10 10:16 Chose the full checkpoint because round 505 finished the 12 feedback test files and the notes name a full checkpoint as the next step.
+- 2026-12-10 10:16 Chose run over stop because Row 36 is PARTIAL and Row 31 soak is at 2 of 10.
+- 2026-12-10 10:16 Did not use action ask, which is forbidden; Row 36 stays open until Isa answers in OWNER_CHECKS_phase4.md.
+- 2026-12-10 10:16 Kept the checkpoint to tsc and the full app Jest suite, as the loop note asks, so no Go run this round.
+- 2026-12-10 10:16 Told Claude Code to report the known Row 36 size failures separately so they are not mistaken for new bugs.
