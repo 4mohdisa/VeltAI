@@ -152,8 +152,13 @@ function Body({ days }: { days: EnergyBalance[] }): JSX.Element {
   const target = week.length > 0 ? week[week.length - 1].target : null;
   // Only a tapped bar names its day: the opening state stays the design's.
   const tapped = week.find((d) => d.date === pickedDate);
-  const tappedNet = tapped ? netOf(tapped) : null;
-  const tappedDay = tapped ? formatRelativeDate(new Date(`${tapped.date}T00:00:00`)) : '';
+  /** "Tue: -150 kcal net", or that the day has no net: the tapped day's line and each day button's spoken label. */
+  const netLine = (dayName: string, d: EnergyBalance) => {
+    const net = netOf(d);
+    return net == null
+      ? t('dashboard.weekPickedNoNet', { day: dayName })
+      : t('dashboard.weekPickedNet', { day: dayName, value: signedAmount(net), unit });
+  };
 
   return (
     <>
@@ -294,7 +299,7 @@ function Body({ days }: { days: EnergyBalance[] }): JSX.Element {
                         onPress={() => setPickedDate(d.date)}
                         haptic={false}
                         minTapTarget={false}
-                        accessibilityLabel={weekdayShort(d.date)}
+                        accessibilityLabel={netLine(weekdayShort(d.date), d)}
                         accessibilityState={{ selected: d.date === picked }}
                         style={{ flex: 1 }}
                       />
@@ -318,9 +323,7 @@ function Body({ days }: { days: EnergyBalance[] }): JSX.Element {
               </View>
               {tapped ? (
                 <Text variant="footnote" color={color.label}>
-                  {tappedNet == null
-                    ? t('dashboard.weekPickedNoNet', { day: tappedDay })
-                    : t('dashboard.weekPickedNet', { day: tappedDay, value: signedAmount(tappedNet), unit })}
+                  {netLine(formatRelativeDate(new Date(`${tapped.date}T00:00:00`)), tapped)}
                 </Text>
               ) : null}
               {avgNetWeek != null ? (

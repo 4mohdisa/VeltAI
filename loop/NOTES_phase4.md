@@ -1,19 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 361, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 362, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (owner check pending), 40, 41 (owner check pending), 42.
-PARTIAL: 31 (soak). Counter 1 of 10 after round 360 clean checkpoint. Any new app bug resets it. Test-only fixes do not.
+PARTIAL: 31 (soak). Counter 0 of 10 after round 361 (Week VoiceOver kJ summary, app fix). Any new app bug resets it. Test-only fixes do not.
 Moved to body3d: 37, 38.
 
 ## Next
-1. Round 361: Week detail chart VoiceOver summary (kJ unit, src/app/dashboard/week.tsx), render test that fails on old code. App change, resets counter to 0 of 10.
-2. Daily net chart day buttons: add value to VoiceOver labels.
-3. Soak sweep: Week after 7+ days in background.
-4. Queue storage key export after the exit rule.
-5. Row 41: official Strava Connect once Isa adds the file.
-6. Stop only when Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
+1. Round 362: Daily net chart day buttons, VoiceOver label includes the day's value (app change, resets counter).
+2. Soak sweep: Week detail after 7+ days in background.
+3. Queue storage key export after the exit rule.
+4. Row 41: official Strava Connect once Isa adds the file.
+5. Stop only when Row 31 exit rule is met and no row is DIFFERENT or PARTIAL.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -22,7 +21,7 @@ Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMA
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
 Row 39: manual entry is default weigh-in source; Isa to confirm, and confirm bodyProgressInputs mapping.
 Goals and Food: confirm decisions.
-Week chart title: es and fr for dashboard.kilojoulesEaten still English (fallback).
+Week chart title and VoiceOver summary: es and fr still English (fallback).
 
 ## Blocked on Isa (do not retry)
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
@@ -31,29 +30,27 @@ Food tab Retry: calories card and meal history link stay hidden until a read suc
 Shared useEnergyRange: the one-line failed-this-week check sits on Week, Energy and Training. Moving it into the hook fixes the cause once. Decision for Isa.
 
 ## Parked (post launch)
-es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es/fr feedback strings not required. Training attributed line in es/fr needs a native check.
+es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording, dashboard.weekKilojoulesEatenSummary, dashboard.kilojoulesEaten. Row 11 purpose strings en only. 14a es/fr feedback strings not required. Training attributed line in es/fr needs a native check.
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two Gym test files; internal/aiquota, energy, entitlement, subscription lack own tests.
 Candidates: Goals Recommended to Custom overwrites custom targets; WeekEnergyCard i18n not reactive; launch waits 15 s on network; food pull to refresh blanks rows; WHOOP sessions have no label; gym history loads at most 200 sessions.
 Other: refused delete removes row with no message; long-press Delete meal hard to find; recipe Retry keeps error for 250 ms; calendar failed read drops subtitle; Insights no skeleton during consent check.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. One-tap + logs 100 g per tap, by design. closeOrFallback for any close or back. pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. Held rows stay visible during a retry; skeleton only when loading and nothing held. Today energy cards use the same held rule. Week chart uses weekSettled. Gym streak uses gymRead. Calendar 'held' = a read landed for this account; dev seed dots do not count. Training energy follows the energy unit. Row 39 weigh-in: manual entry is the source; rules in src/lib/onboarding. Jev advisory only. Round 360: checkpoint kept over Jev's Week VoiceOver pick; it came back clean. Round 361: Week VoiceOver fix chosen (matches Jev's top pick).
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. One-tap + logs 100 g per tap, by design. closeOrFallback for any close or back. pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. Held rows stay visible during a retry; skeleton only when loading and nothing held. Today energy cards use the same held rule. Week chart uses weekSettled. Gym streak uses gymRead. Calendar 'held' = a read landed for this account; dev seed dots do not count. Training energy follows the energy unit. Row 39 weigh-in: manual entry is the source; rules in src/lib/onboarding. Week chart title and VoiceOver summary follow the energy unit (en only for kJ strings). Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. Source-text node suites pin exact lines: grep src/__tests__ for the screen file name. Re-render with a fresh element. go test without -count=1 reuses cached results. To prove a test fails on old code, swap the old condition back temporarily, then restore. Locale parity: a new en-only key must go on the English-only list in src/__tests__/localeParity.test.ts.
 
 ## Not fixed
-Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if account changed while open, week hook shows zeros, not skeleton. Pull to refresh across midnight counts new day's read (no test). Training detail: failed re-read at midnight replaces shown sessions with error notice; at Monday midnight training energy shows empty state until new week's read lands. Week detail: back from 7+ days in background shows load failure until new read lands (Week, Energy, Training energy card). Week detail chart VoiceOver summary says Calories eaten under kJ (fix in round 361). Week detail: Daily net chart day buttons have weekday-only VoiceOver labels. Today energy cards: a failed pull-to-refresh drops the held week, so both cards show load-failed text (keeping them needs a copy held on the screen). Today Energy balance card shows 'No energy data for today yet' just after midnight until the new day's read lands.
+Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if account changed while open, week hook shows zeros, not skeleton. Pull to refresh across midnight counts new day's read (no test). Training detail: failed re-read at midnight replaces shown sessions with error notice; at Monday midnight training energy shows empty state until new week's read lands. Week detail: back from 7+ days in background shows load failure until new read lands (Week, Energy, Training energy card). Week detail: Daily net chart day buttons have weekday-only VoiceOver labels (round 362 fix). Today energy cards: a failed pull-to-refresh drops the held week, so both cards show load-failed text (keeping them needs a copy held on the screen). Today Energy balance card shows 'No energy data for today yet' just after midnight until the new day's read lands.
 
 ## Loop log
 342-349: gym streak and strip fixes, held-row sweep, calendar fixes.
 350: checkpoint clean: tsc 0; Jest 710 suites, 5,886 tests; Go race 50 packages ok.
 351: test-only refusal tests.
-352: Training energy follows energy unit. Counter reset to 0 of 10.
-353-355: Training, This week detail, Energy and Training energy card fixed on screen with render tests. Counter 0 of 10.
-356: Plan screen clean. Counter 1 of 10.
-357: Today energy cards held-row fix with render test. Counter reset to 0 of 10.
-358: checkpoint clean (tsc 0; Jest 715 suites, 5,902 tests; Go race 50 packages ok). Counter 1 of 10.
-359: Week chart title follows energy unit (dashboard.kilojoulesEaten, en only), render test, locale parity list updated. Counter reset to 0 of 10.
-360: checkpoint clean (tsc 0; Jest 716 suites, 5,903 tests, 10 snapshots; Go race 50 packages ok). Counter 1 of 10.
-361: Week detail chart VoiceOver summary kJ fix queued (app change, resets counter).
+352: Training energy follows energy unit. Counter reset.
+353-357: Training, This week detail, Energy, Training energy card and Today energy cards fixed on screen with render tests. Plan screen clean (356).
+358, 360: checkpoints clean (tsc 0; Jest 716 suites, 5,903 tests; Go race 50 packages ok).
+359: Week chart title follows energy unit (en only), counter reset.
+361: Week detail chart VoiceOver kJ summary fixed with render test (en only keys), counter reset to 0 of 10.
+362: Daily net day button VoiceOver values queued.

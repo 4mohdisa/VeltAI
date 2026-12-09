@@ -47,7 +47,13 @@ const shown = () => ({
   range: DAYS.filter((d) => has(`${dayMonth(BEFORE)}${en.dashboard.rangeSeparator}${dayMonth(d)}`)),
   selected: DAYS.filter(
     (d) =>
-      findAll(tree, (p) => p.accessibilityLabel === weekdayShort(d) && (p.accessibilityState as { selected?: boolean })?.selected === true)
+      findAll(
+        tree,
+        (p) =>
+          typeof p.accessibilityLabel === 'string' &&
+          p.accessibilityLabel.startsWith(`${weekdayShort(d)}:`) &&
+          (p.accessibilityState as { selected?: boolean })?.selected === true,
+      )
         .length > 0,
   ),
   breakdown: [en.foodLog.today, en.history.yesterday, 'Mon 30 Nov'].filter(

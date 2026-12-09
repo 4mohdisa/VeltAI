@@ -103,10 +103,10 @@ test("a tapped bar shows that day's net, and a day without one says so", async (
   // Nothing is named before a tap.
   expect(texts(tree).some((l) => l.startsWith(`${tue}:`))).toBe(false);
 
-  await press(tree, 'Tue');
+  await press(tree, 'Tue: -150 kcal net');
   expect(texts(tree)).toContain(`${tue}: -150 kcal net`);
 
-  await press(tree, 'Wed');
+  await press(tree, 'Wed: no net computed');
   expect(texts(tree)).toContain(`${wed}: no net computed`);
   expect(texts(tree)).not.toContain(`${tue}: -150 kcal net`);
 });

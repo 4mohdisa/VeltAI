@@ -7335,7 +7335,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                     }
                   >
                     <View
-                      accessibilityLabel="Wed"
+                      accessibilityLabel="Wed: +85 kcal net"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -7379,7 +7379,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                       }
                     />
                     <View
-                      accessibilityLabel="Thu"
+                      accessibilityLabel="Thu: +100 kcal net"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -7423,7 +7423,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                       }
                     />
                     <View
-                      accessibilityLabel="Fri"
+                      accessibilityLabel="Fri: no net computed"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -7467,7 +7467,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                       }
                     />
                     <View
-                      accessibilityLabel="Sat"
+                      accessibilityLabel="Sat: +130 kcal net"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -7511,7 +7511,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                       }
                     />
                     <View
-                      accessibilityLabel="Sun"
+                      accessibilityLabel="Sun: +145 kcal net"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -7555,7 +7555,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                       }
                     />
                     <View
-                      accessibilityLabel="Mon"
+                      accessibilityLabel="Mon: +160 kcal net"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -7599,7 +7599,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                       }
                     />
                     <View
-                      accessibilityLabel="Tue"
+                      accessibilityLabel="Tue: +175 kcal net"
                       accessibilityRole="button"
                       accessibilityState={
                         {
