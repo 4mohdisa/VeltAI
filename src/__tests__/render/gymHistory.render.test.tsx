@@ -9,7 +9,9 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import { useGymStore } from '@/lib/data/gymStore';
 import GymHistoryScreen from '@/app/gym/history';
-import { act, allText, renderScreen } from './helpers';
+import { act, allText, findAll, renderScreen } from './helpers';
+
+const STRAVA_LOGO = require('../../../assets/brand/strava/api_logo_cptblWith_strava_stack_orange.svg');
 
 const mockListSessions = jest.fn();
 const mockStreak = jest.fn();
@@ -85,7 +87,7 @@ test("renders each fixture session's date, duration and notes", async () => {
 test.each([
   [true, 'shows'],
   [false, 'leaves out'],
-])('row 41 (c): a session with strava %s %s Powered by Strava', async (strava) => {
+])('row 41 (c): a session with strava %s %s Powered by Strava and the Strava logo', async (strava) => {
   mockListSessions.mockResolvedValue([
     { id: 's1', user_id: 'u1', date: '2026-11-20', name: 'Run', notes: null, duration_minutes: 30, created_at: '2026-11-20T09:00:00Z', strava },
   ]);
@@ -94,6 +96,8 @@ test.each([
   await settle();
 
   expect(allText(tree).includes('Powered by Strava')).toBe(strava);
+  const logos = findAll(tree, (p) => p.source === STRAVA_LOGO && p.accessibilityLabel === 'Compatible with Strava');
+  expect(logos.length > 0).toBe(strava);
 });
 
 test('renders the empty state when there are no sessions', async () => {

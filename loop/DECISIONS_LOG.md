@@ -21075,3 +21075,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:22 Folded the handover fix into the same round as a doc only step, since it does not change the counter.
 - 2026-12-10 09:22 Kept Row 41 DIFFERENT: its missing items need Isa's Strava, WHOOP and Apple files, so no step can close it this round.
 - 2026-12-10 09:22 Did not fix the trend chart re-read item this round: it is a known Parked item, not a new bug, and a fix would blur the soak count.
+- 2026-12-10 09:24 Chose the Row 41 gym history label because it is the only Row 41 item that needs no Isa file or licence.
+- 2026-12-10 09:24 The 66 lb refusal is a new bug, so the soak counter resets to 0 (rule: a new bug resets to 0).
+- 2026-12-10 09:24 66 lb bound stays parked: it needs Isa's choice between a 67 lb message and accepting 66 lb.
+- 2026-12-10 09:24 Stop is not allowed: Row 41 is DIFFERENT and Row 31 is PARTIAL.

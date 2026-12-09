@@ -37,8 +37,9 @@ its rules.
   - Licence: no separate licence is published. The guidelines page says use is under the Strava API
     Agreement and these guidelines, and that "The Strava name and logos are all protected by applicable
     trademark, copyright and other intellectual property laws."
-- Where it shows: the Strava card on Connected apps (`src/app/profile/integrations.tsx`), with the
-  accessibility label "Compatible with Strava".
+- Where it shows: the Strava card on Connected apps (`src/app/profile/integrations.tsx`), and beside the
+  "Powered by Strava" text on a session imported from Strava in gym history (`src/app/gym/history.tsx`),
+  each with the accessibility label "Compatible with Strava".
 
 ## WHOOP (parked)
 
