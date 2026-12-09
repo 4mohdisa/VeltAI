@@ -26,9 +26,9 @@ import { HealthDisclaimer } from '@/components/display/HealthDisclaimer';
 import { color, layout, radius, space, surface, textStyle } from '@/lib/design/tokens';
 import { useLargeText } from '@/lib/design/dynamicType';
 import { CALORIE_TARGET_MAX, NO_GOALS, useSettingsStore, useUnitPreferences } from '@/lib/settings/store';
-import { api } from '@/lib/api';
 import { savePlan, useGoals, useUserProfile } from '@/lib/data';
 import { dayMonth } from '@/lib/data/energyRange';
+import { saveWeighIn } from '@/lib/data/weighIns';
 import { useWeightProgress, type WeightProgress as WeightProgressRead } from '@/lib/data/weightProgress';
 import { fromIso, isoDate } from '@/lib/date/localDate';
 import { goalForDerivation, type PlanGoal } from '@/lib/goals/derive';
@@ -72,12 +72,16 @@ const FIGURE_WIDTH = 126;
 /** Placeholder height for the targets card while the recommendation loads; no token is a card height. */
 const TARGETS_CARD_H = 360;
 
-// Log weight: one number in the user's weight unit, saved as today's body weight.
-// Closed until asked for; a failed save keeps the typed number and offers Retry.
+/** The longest note a weigh-in keeps. */
+const WEIGH_IN_NOTE_MAX_LENGTH = 140;
+
+// Log weight: one number in the user's weight unit and an optional note, saved as today's
+// body weight. Closed until asked for; a failed save keeps what was typed and offers Retry.
 function LogWeight({ unit, session, onSaved }: { unit: WeightUnit; session: number; onSaved: () => void }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
+  const [note, setNote] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'error'>('idle');
   const [refusal, setRefusal] = useState<string>();
   // `status` disables Save only on the next render; a second press in the same moment would log the weight twice.
@@ -86,6 +90,7 @@ function LogWeight({ unit, session, onSaved }: { unit: WeightUnit; session: numb
   const close = () => {
     setOpen(false);
     setText('');
+    setNote('');
     setStatus('idle');
     setRefusal(undefined);
   };
@@ -104,7 +109,7 @@ function LogWeight({ unit, session, onSaved }: { unit: WeightUnit; session: numb
     sending.current = true;
     setStatus('saving');
     try {
-      await api.bodyWeight.create({ date: isoDate(), weight, unit });
+      await saveWeighIn({ date: isoDate(), weight, unit, note });
       // A save that lands after the account changed is not this account's to confirm.
       if (queueSession() !== session) return;
       close();
@@ -133,6 +138,13 @@ function LogWeight({ unit, session, onSaved }: { unit: WeightUnit; session: numb
         keyboardType="decimal-pad"
         placeholder={t(unit === 'kg' ? 'onboarding.measurements.weightKgPlaceholder' : 'onboarding.measurements.weightLbPlaceholder')}
         accessibilityLabel={t(unit === 'kg' ? 'onboarding.measurements.weightKgA11y' : 'onboarding.measurements.weightLbA11y')}
+      />
+      <TextField
+        label={t('goals.logWeight.noteLabel')}
+        value={note}
+        onChangeText={setNote}
+        editable={status !== 'saving'}
+        maxLength={WEIGH_IN_NOTE_MAX_LENGTH}
       />
       {status === 'error' ? <LoadFailedNotice message={t('goals.logWeight.failed')} onRetry={save} /> : null}
       <Button title={t('common.save')} loading={status === 'saving'} onPress={save} />

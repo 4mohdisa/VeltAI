@@ -21022,3 +21022,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:40 Round 452 checkpoint chosen first, as the last report recommended, because a shared screen and hook changed in round 451.
 - 2026-12-10 08:40 Prompt rewritten after the loop rejection: it now states the loop/phase4 only rule, no branch switching, push, merge or stash.
 - 2026-12-10 08:40 Checkpoint rounds do not change the 0 of 10 soak counter.
+- 2026-12-10 08:41 Chose Row 39 step 3 because the 452 full checkpoint was clean (0 type errors, 741 suites and 6,012 tests pass) and the step is the next in the Row 39 sequence.
+- 2026-12-10 08:41 Allowed one new en-only label key for the optional note, since the previous report said no existing string fits and Isa's override allows new en strings.
+- 2026-12-10 08:41 Kept the step to one screen (the Log weight form) to respect the one screen per prompt rule.
+- 2026-12-10 08:41 Counter stays at 0 of 10: checkpoints and feature steps do not change it.
+- 2026-12-10 08:41 Label scan blanks are deferred until after Rows 39 and 41, per the earlier note.

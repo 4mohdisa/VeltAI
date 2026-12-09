@@ -5,8 +5,11 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import GoalsScreen from '@/app/profile/goals';
 import { useToastStore } from '@/components/display/toastStore';
 import { useUserStore } from '@/lib/data/userStore';
+import * as weighIns from '@/lib/data/weighIns';
 import { isoDate } from '@/lib/date/localDate';
 import en from '@/lib/i18n/locales/en.json';
+import es from '@/lib/i18n/locales/es.json';
+import fr from '@/lib/i18n/locales/fr.json';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
@@ -68,6 +71,7 @@ const type = (tree: Tree, label: string, text: string) =>
 
 const KG = en.onboarding.measurements.weightKgA11y;
 const LB = en.onboarding.measurements.weightLbA11y;
+const NOTE = en.goals.logWeight.noteLabel;
 
 const openEntry = async (tree: Tree) => {
   await settle();
@@ -178,6 +182,60 @@ test('saved: the weights are read once more, and a failed save reads nothing', a
   postStatus = 201;
   await press(tree, en.common.save);
   expect(reads()).toBe(2);
+});
+
+test('saved: the save goes through saveWeighIn, with the note trimmed', async () => {
+  const saveWeighIn = jest.spyOn(weighIns, 'saveWeighIn');
+  const tree = render();
+  await openEntry(tree);
+  type(tree, KG, '82');
+  type(tree, NOTE, '  after a run ');
+  await press(tree, en.common.save);
+
+  expect(saveWeighIn).toHaveBeenCalledWith({ date: isoDate(), weight: 82, unit: 'kg', note: '  after a run ' });
+  expect(posts).toEqual([{ date: isoDate(), weight: 82, unit: 'kg', notes: 'after a run' }]);
+  expect(field(tree, NOTE)).toBeUndefined();
+  saveWeighIn.mockRestore();
+});
+
+test.each(['', '   '])('the note is optional: %p is saved as no note, not an empty one', async (note) => {
+  const tree = render();
+  await openEntry(tree);
+  type(tree, KG, '82');
+  type(tree, NOTE, note);
+  await press(tree, en.common.save);
+
+  expect(posts).toEqual([{ date: isoDate(), weight: 82, unit: 'kg' }]);
+});
+
+test('the note is one field capped at 140 characters, labelled in English only for now', async () => {
+  const tree = render();
+  await openEntry(tree);
+
+  expect(NOTE).toBe('Note (optional)');
+  expect(field(tree, NOTE).props.maxLength).toBe(140);
+  for (const locale of [es, fr]) {
+    expect((locale.goals as { logWeight?: { noteLabel?: string } }).logWeight?.noteLabel).toBeUndefined();
+  }
+});
+
+test('error: a failed save keeps the weight and the note, and cancel clears both', async () => {
+  // A 4xx is answered once, so the failure shows without waiting on a retry.
+  postStatus = 400;
+  const tree = render();
+  await openEntry(tree);
+  type(tree, KG, '82');
+  type(tree, NOTE, 'after a run');
+  await press(tree, en.common.save);
+
+  expect(allText(tree)).toContain(en.goals.logWeight.failed);
+  expect(field(tree, KG).props.value).toBe('82');
+  expect(field(tree, NOTE).props.value).toBe('after a run');
+
+  await press(tree, en.common.cancel);
+  await press(tree, en.goals.logWeight.action);
+  expect(field(tree, KG).props.value).toBe('');
+  expect(field(tree, NOTE).props.value).toBe('');
 });
 
 test('error: the message and a 44 pt Retry show inline, the number stays, and Retry saves', async () => {

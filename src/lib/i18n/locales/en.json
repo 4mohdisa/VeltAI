@@ -374,6 +374,7 @@
     },
     "logWeight": {
       "action": "Log weight",
+      "noteLabel": "Note (optional)",
       "saved": "Weight saved.",
       "failed": "Couldn't save your weight."
     },
