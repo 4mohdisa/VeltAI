@@ -66,6 +66,7 @@
       "nameUpdated": "Name updated.",
       "nameNotSaved": "Couldn't save your name. Try again.",
       "loadFailed": "Couldn't load your account details.",
+      "nameMax": "Names can be up to {{max}} characters.",
       "savedOffline": "Saved on this device — could not reach the server."
     },
     "deleteAccountDetails": {

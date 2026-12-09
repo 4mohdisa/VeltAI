@@ -110,6 +110,7 @@ const ENGLISH_ONLY = new Set([
   'subscription.billingProblem.tryAgain',
   'subscription.billingProblem.tryAgainFailed',
   'settings.accountDetails.loadFailed',
+  'settings.accountDetails.nameMax',
   'subscription.expired.badge',
   'subscription.expired.body',
   'subscription.expired.resubscribe',

@@ -6,13 +6,20 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 
 	"lume/backend/internal/db"
 	"lume/backend/internal/httpx"
 )
+
+// MaxDisplayName is the longest display name PATCH /api/profile accepts, in characters
+// after trimming. The app's Account screen (src/app/profile/account.tsx) caps the field
+// at the same number.
+const MaxDisplayName = 50
 
 // ErrNotFound is returned by ProfileStore when no profile row exists.
 var ErrNotFound = errors.New("profile not found")
@@ -167,6 +174,14 @@ func RegisterProfileWithIdentity(mux *http.ServeMux, st ProfileStore, deleteIden
 		if err := httpx.Decode(r, &body); err != nil {
 			httpx.Error(w, http.StatusBadRequest, err.Error())
 			return
+		}
+		if body.DisplayName != nil {
+			name := strings.TrimSpace(*body.DisplayName)
+			if n := utf8.RuneCountInString(name); n == 0 || n > MaxDisplayName {
+				httpx.Error(w, http.StatusBadRequest, fmt.Sprintf("display_name must be 1 to %d characters", MaxDisplayName))
+				return
+			}
+			body.DisplayName = &name
 		}
 		p, err := st.Update(r.Context(), UserID(r.Context()), body.DisplayName, body.AvatarURL)
 		if err != nil {

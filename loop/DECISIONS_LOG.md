@@ -20780,3 +20780,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:03 Kept router.back() on feedback.tsx out of scope: the report says it is safe today; parked under Not fixed.
 - 2026-12-10 04:03 Soak counter stays at 0: round 394 found a new bug (feedback.tsx held list lost on failed re-read), which resets it. Counter only moves up again after clean hunts.
 - 2026-12-10 04:03 Full checkpoint not forced this round; it is the next candidate once two more hunts are clean or a fix touches shared code.
+- 2026-12-10 04:04 395 was a clean hunt with no code change, so the soak counter goes from 0 to 1 of 10.
+- 2026-12-10 04:04 Chose privacy.tsx over delete-account.tsx: the 395 report lists three open issues there, and the delete flow was already read clean in 395.
+- 2026-12-10 04:04 Jest form is --selectProjects node render --ci <files>, per the 395 report that --ci must come straight after the project names.
+- 2026-12-10 04:04 A display name length limit is in scope because the 395 report found no limit in the app or on the server, and no Blocked item covers it.
+- 2026-12-10 04:04 Shared useApi older-read race stays parked, as the notes say.
+- 2026-12-10 04:05 Re-issued the round 396 prompt as 5 numbered steps because the loop rejected the 8-step version.
+- 2026-12-10 04:05 Kept the privacy.tsx hunt as the next task; it was already named as the round 396 target.
+- 2026-12-10 04:05 Shared hook race (bug c) stays parked; screen-only fixes only, as in earlier rounds.
+- 2026-12-10 04:05 Server name cap added only if missing, with a Go table test; no change if already enforced.
+- 2026-12-10 04:05 Soak counter stays at 1 of 10 until this round's report shows whether a bug was found.

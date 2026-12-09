@@ -12,18 +12,22 @@ import { Screen } from '@/components/navigation/Screen';
 import { Avatar } from '@/components/display/Avatar';
 import { Card } from '@/components/display/Card';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
+import { Skeleton } from '@/components/display/LoadingSkeleton';
 import { SettingsList } from '@/components/display/SettingsList';
 import { Button } from '@/components/forms/Button';
 import { TextField } from '@/components/forms/TextField';
 import { showToast } from '@/components/display/toastStore';
 import { Text } from '@/components/primitives/Text';
-import { color, space } from '@/lib/design/tokens';
+import { color, radius, space } from '@/lib/design/tokens';
 import { useUserProfileRead } from '@/lib/data';
 import { storeInSession } from '@/lib/data/session';
 import { useUserStore } from '@/lib/data/userStore';
 import { api } from '@/lib/api';
 import { usePushOnce } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+
+/** The longest display name, in characters: MaxDisplayName in backend/internal/auth/profile.go. */
+const MAX_NAME = 50;
 
 export default function AccountScreen() {
   const { t } = useTranslation();
@@ -43,7 +47,10 @@ export default function AccountScreen() {
     setName(null);
     setSaving(false);
   }
-  const dirty = name.trim().length > 0 && name.trim() !== profile.name;
+  const trimmed = name.trim();
+  const dirty = trimmed.length > 0 && trimmed.length <= MAX_NAME && trimmed !== profile.name;
+  // The first read with nothing stored: the name and email are not known yet, not blank.
+  const firstRead = isLoading && !profile.name && !profile.email;
 
   // Persist the display name (AUDIT_REPORT.md M7). The store takes it only once the
   // server has: the store is not kept across launches, and the next profile read
@@ -58,7 +65,7 @@ export default function AccountScreen() {
     sendingIn.current = session;
     setSaving(true);
     const sentIn = session;
-    const next = name.trim();
+    const next = trimmed;
     try {
       await storeInSession(api.profile.update({ display_name: next }), () => {
         useUserStore.getState().setProfile({ name: next });
@@ -86,20 +93,38 @@ export default function AccountScreen() {
       {/* Identity card — the design's elevated header. It shows only what the
           app actually knows: the avatar and the name being edited. Member-since
           and days-logged are in UI_PASS_GAPS.md (no source). */}
-      <Card variant="elevated">
-        <View style={{ alignItems: 'center', gap: space.md }}>
-          <Avatar name={name} size={84} />
-          {name.trim() ? (
-            <Text variant="statMedium" color={color.label} numberOfLines={1}>
-              {name}
-            </Text>
-          ) : null}
-        </View>
-      </Card>
+      {firstRead ? (
+        <>
+          <Skeleton height={164} rounded={radius.xl} />
+          <Skeleton height={72} rounded={radius.lg} />
+        </>
+      ) : (
+        <>
+          <Card variant="elevated">
+            <View style={{ alignItems: 'center', gap: space.md }}>
+              <Avatar name={name} size={84} />
+              {trimmed ? (
+                <Text variant="statMedium" color={color.label} numberOfLines={1}>
+                  {name}
+                </Text>
+              ) : null}
+            </View>
+          </Card>
 
-      <TextField label={t('settings.accountDetails.displayName')} value={name} onChangeText={setName} autoCapitalize="words" />
+          <TextField
+            label={t('settings.accountDetails.displayName')}
+            value={name}
+            onChangeText={setName}
+            autoCapitalize="words"
+            maxLength={MAX_NAME}
+            helper={name.length >= MAX_NAME ? t('settings.accountDetails.nameMax', { max: MAX_NAME }) : undefined}
+          />
+        </>
+      )}
       <View style={{ gap: space.xs }}>
-        <SettingsList rows={[{ icon: 'mail-outline', label: t('settings.accountDetails.email'), value: profile.email, kind: 'plain' }]} />
+        {firstRead ? null : (
+          <SettingsList rows={[{ icon: 'mail-outline', label: t('settings.accountDetails.email'), value: profile.email, kind: 'plain' }]} />
+        )}
 
         <SettingsList
           rows={[
