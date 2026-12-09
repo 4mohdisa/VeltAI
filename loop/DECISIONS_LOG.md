@@ -20987,3 +20987,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:11 Row 36 is PARTIAL until trimming and the cuisine map are both done and tested. Its status is not BUILT yet.
 - 2026-12-10 05:11 Accepted the report's flag as the one allowed follow-up for Row 36 (rule 6). If the next report is partly done again, park the leftover and move on.
 - 2026-12-10 05:11 Asset check: confirm whether assets/onboarding/_raw is git ignored and counted in the 1.5 MB budget. Park under owner checks if it is not.
+- 2026-12-10 05:12 Cuisine map (Row 36 step c) counted as done: CUISINE_OPTIONS now feeds the tile images, verified by the new render test.
+- 2026-12-10 05:12 Row 36 stays PARTIAL until the PNG trim is done; trimming uses a Node zlib script because Pillow and ImageMagick would need installs.
+- 2026-12-10 05:12 Counter stays 0 of 10: this round is a row step, not a bug hunt or checkpoint.
+- 2026-12-10 05:12 The partly done flag on the last report is closed by this single follow-up; the next task moves on if it is flagged again.
+- 2026-12-10 05:12 Jev's ask/stop advice ignored: Isa's rules forbid asking, and the row is not blocked.
