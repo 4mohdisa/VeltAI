@@ -1,45 +1,50 @@
-HANDOVER: loop/phase4, rounds 363 to 378
+HANDOVER: loop/phase4, rounds 379 to 397
 
 ROWS
-Row 42 is BUILT (onboarding Continue gate). Row 36 is BUILT for the Settings Cuisines sheet and the PNG re-export. Custom goal persistence (follow-up 2e) is BUILT. Row 31 is still in soak; round 378 found no bug. Nothing is in progress. I did not edit PHASE4_ROWS.md.
+No PHASE4_ROWS.md row changed status. Row 31 is still in soak; a bug was found in round 397, so the counter resets. Nothing is in progress. I did not edit PHASE4_ROWS.md or the notes.
 
 BUILT (each with a test that failed on the old code)
-- src/app/dashboard/week.tsx, src/app/energy.tsx, src/app/dashboard/training.tsx: skeleton, not load failure, while re-reading after 7 or more days away.
-- src/app/(tabs)/index.tsx: energy cards hold the last week through a failed refresh and across midnight; streak and macro flags reset on account change.
-- src/app/profile/goals.tsx, src/lib/settings/store.ts: custom targets kept through Recommended and back (customGoalsSet). They are saved per account as lume.customGoals.<account id> with the goal mode, and restored from src/lib/data/session.ts.
-- src/app/onboarding/measurements.tsx: Continue disabled until age, height and weight are valid; a hint names the blank ones.
-- src/components/onboarding/cuisines.ts, src/app/profile/preferences.tsx: clay image cards in the Cuisines sheet; emoji removed.
-- assets/onboarding/*.png: 40 files re-exported from the 1024 px originals.
-- Two test files no longer leave a fetch hanging (worker warning).
+- src/app/profile/integrations.tsx: held connections survive a failed re-read; Retry shows loading.
+- src/app/dashboard/nutrition.tsx: both Retry notices show a read is running; the week footnote shows shares of the week's grams, summing to 100.
+- src/app/profile/subscription.tsx: restore and purchase re-read the server record.
+- src/app/profile/feedback.tsx: My feedback stays up after a rating is sent.
+- src/app/profile/account.tsx and backend/internal/auth/profile.go: display name capped at 50; skeleton during the first read.
+- src/app/profile/privacy.tsx: Try again on the AI consent notice shows checking.
+- Six measurement test files no longer press a disabled Continue.
 
-LAST FULL CHECKPOINT (round 377)
-tsc 0 errors. Jest 722 suites, 5,934 tests, no worker warning. Go race: 50 packages ok, no races.
+LAST FULL CHECKPOINT (round 392)
+tsc 0 errors. Jest 727 suites, 5,947 tests. Go race: 50 packages ok.
+
+HUNTED, CLEAN
+gym/exercise-progress.tsx, profile/scan-calibration.tsx (the screen itself), dashboard/plan.tsx.
 
 DECISIONS
 - Screen-only fixes; shared hooks unchanged.
-- Restore runs in session.ts, not ClerkBridge, so it follows the account-switch reset.
-- Goal mode is saved with the numbers, or a restart falls back to Recommended.
-- PNG crop uses alpha above 8; alpha above 0 made @2x and @3x disagree.
-- Originals are not kept in assets/onboarding/_raw: the size test counts that folder.
-- New strings are en only, on ENGLISH_ONLY.
+- During a retry the notice hides; held data stays; skeleton only when nothing is held.
+- Week bar stacking is unchanged: whether carbs includes fibre differs by food source.
+- Twice the task named the wrong screen (plan.tsx, privacy.tsx); I fixed the screen the bug was on.
 
 GOTCHAS
-- jest --selectProjects swallows file paths that follow it; put --ci after it.
-- The queue's __resetForTests clears all subscribers, including session.ts.
-- zsh aborts a command on an unmatched glob.
+- Jest projects are node and render; there is no app project.
+- Put --ci straight after the project names, or file paths are taken as project names and the full suite runs.
+- hydrationErrorScreens.test.ts needs the literal "loadError ?" in nutrition.tsx.
+- Do not press a disabled button through its handler in tests.
 
 FOR ISA
-- Confirm saving the goal mode.
+- Approve the scan-calibration backend fix: the same food appears in both lists, and the percentage can pass 100.
+- Decide how carbs and fibre are stored.
+- Confirm the footnote meaning and the 50 character cap.
+- Choose what Macros shows when the first read fails with nothing stored (in OWNER_CHECKS_phase4.md).
 - Should sex and target weight join the Continue gate?
-- Look on a device: larger clay images; Cuisines sheet height (BottomSheet does not scroll).
-- Today shows the last good figures after a failed refresh with no notice.
+- Should a failed consent-date read show anything?
 
 NOT FIXED
-- src/app/onboarding/cuisine.tsx keeps its own image map.
-- Older measurement tests press a disabled Continue through its handler.
-- The worker warning appeared on a 77-suite subset in round 369, untraced.
-- Net uses a plain hyphen for VoiceOver.
-- Remove "history.tsx labels stale past midnight" from the Not fixed list; it is already fixed.
+- Subscription: Try again has no loading sign when a record is held; a failed store read looks like Not subscribed. Both need a hook change.
+- A profile read that lands after a save can restore the old name (shared hook).
+- useApi: an older read can land last.
+- exercise-progress: skeleton waits on the library read; muscles card vanishes when that read fails.
+- feedback.tsx and delete-account.tsx go back without closeOrFallback.
+- Worker exit warning in the combined account and privacy run, untraced.
 
 NEXT
-Row 31 bug hunt on a screen not yet read.
+Row 31 bug hunt on src/app/profile/preferences.tsx.
