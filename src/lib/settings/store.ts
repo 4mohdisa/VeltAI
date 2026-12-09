@@ -47,6 +47,9 @@ type SettingsState = {
   languageOverride: string | null;
   goalMode: GoalMode;
   customGoals: MacroGoals;
+  /** The custom targets hold numbers the user set, not only the recommendation they start
+   *  from; they are kept through a look at the recommendation and back. */
+  customGoalsSet: boolean;
   /** The custom calorie target was raised to the floor by a change of sex; cleared once
    *  the user sets calories or goes back to the recommendation. */
   calorieRaised: boolean;
@@ -104,6 +107,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   languageOverride: null,
   goalMode: 'ai',
   customGoals: aiGoals(), // seeds custom fields with the derived recommendation
+  customGoalsSet: false,
   calorieRaised: false,
   serverGoals: null,
   serverEntitlement: null,
@@ -133,6 +137,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         ...patch,
         ...(patch.calories != null ? { calories: inBandCalories(patch.calories) } : {}),
       },
+      customGoalsSet: true,
       ...(patch.calories != null && { calorieRaised: false }),
     })),
   setServerGoals: (serverGoals) => set({ serverGoals }),
@@ -146,7 +151,11 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
   // With no server row and no measurements there is no recommendation: the custom targets stay, never zeros.
   resetGoalsToAi: () =>
-    set((s) => ({ customGoals: s.serverGoals ?? deriveGoals(useUserStore.getState().profile) ?? s.customGoals, calorieRaised: false })),
+    set((s) => ({
+      customGoals: s.serverGoals ?? deriveGoals(useUserStore.getState().profile) ?? s.customGoals,
+      customGoalsSet: false,
+      calorieRaised: false,
+    })),
   setAnalyticsEnabled: (analyticsEnabled) => {
     set({ analyticsEnabled });
     // The privacy choice must survive restarts — persisted immediately,
@@ -184,6 +193,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       languageOverride: null,
       goalMode: 'ai',
       customGoals: aiGoals(),
+      customGoalsSet: false,
       calorieRaised: false,
       serverGoals: null,
       serverEntitlement: null,
@@ -200,13 +210,14 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 // Calorie safety (1.4.1): the floor follows the profile's sex, so a custom target set
 // under one sex can sit below the floor of another. A change of sex raises it to the new
 // floor and never lowers it, with protein, carbs and fat split from it as the recommendation
-// would; with no measurements to split from, the user's grams stay. Custom mode only: the
-// recommendation is floored where it is made.
+// would; with no measurements to split from, the user's grams stay. Custom mode, or the
+// user's own numbers kept behind the recommendation: the recommendation is floored where it
+// is made.
 useUserStore.subscribe((user, was) => {
   if (user.profile.sex === was.profile.sex) return;
-  const { goalMode, customGoals } = useSettingsStore.getState();
+  const { goalMode, customGoals, customGoalsSet } = useSettingsStore.getState();
   const calories = withCalorieFloor(user.profile.sex, customGoals.calories);
-  if (goalMode === 'custom' && calories !== customGoals.calories) {
+  if ((goalMode === 'custom' || customGoalsSet) && calories !== customGoals.calories) {
     const split = deriveGoals(user.profile, calories);
     const macros = split && { protein: split.protein, carbs: split.carbs, fat: split.fat };
     useSettingsStore.setState({ customGoals: { ...customGoals, ...macros, calories }, calorieRaised: true });

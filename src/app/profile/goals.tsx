@@ -284,6 +284,7 @@ function Goals({ session }: { session: number }) {
   const goalMode = useSettingsStore((s) => s.goalMode);
   const setGoalMode = useSettingsStore((s) => s.setGoalMode);
   const customGoals = useSettingsStore((s) => s.customGoals);
+  const customGoalsSet = useSettingsStore((s) => s.customGoalsSet);
   const calorieRaised = useSettingsStore((s) => s.calorieRaised);
   const setCustomGoals = useSettingsStore((s) => s.setCustomGoals);
   const resetGoalsToAi = useSettingsStore((s) => s.resetGoalsToAi);
@@ -448,7 +449,8 @@ function Goals({ session }: { session: number }) {
         disabled={noRecommendation}
         onChange={(v) => {
           // Your own targets start from the recommendation on screen, not a default profile's.
-          if (v === 'custom' && !isCustom) resetGoalsToAi();
+          // Numbers you already set are kept through a look at the recommendation and back.
+          if (v === 'custom' && !isCustom && !customGoalsSet) resetGoalsToAi();
           setGoalMode(v as 'ai' | 'custom');
         }}
         options={[

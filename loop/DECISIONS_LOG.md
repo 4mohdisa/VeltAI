@@ -20665,3 +20665,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:06 Round 367 found and fixed an app bug, so the soak counter resets to 0 of 10.
 - 2026-12-10 01:06 Goals overwrite check and midnight energy card wait; both are larger or need a product decision.
 - 2026-12-10 01:06 Prompt names the branch and keeps to four numbered steps per the rules.
+- 2026-12-10 01:08 Round 368: no app change. Heldfood reset not added because the new test passes on current code and no test shows a need. Test kept as a regression guard for the account switch path.
+- 2026-12-10 01:08 Round 368 is test only and passes, so it adds 1 to the Row 31 counter (1 of 10), per the rule that test-only rounds that pass count.
+- 2026-12-10 01:08 Chose Goals overwrite check next: it is the nearest open bug with possible data loss, ahead of the smaller Midnight card and the export work.
+- 2026-12-10 01:08 Goals fix only if data loss is confirmed; intended overwrite is recorded, not changed.

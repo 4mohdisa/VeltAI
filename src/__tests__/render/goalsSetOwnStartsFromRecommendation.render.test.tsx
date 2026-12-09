@@ -2,6 +2,8 @@
 // starts from the recommendation the screen was showing, the server's goals row, and
 // "Reset to recommended" goes back to that same row. Before, both took targets
 // derived from the store's seed profile, so the figure jumped to unrelated numbers.
+// Round 369: targets the user set are kept through Recommended and back to Custom. Before,
+// every switch to Custom put the recommendation over them.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GoalsScreen from '@/app/profile/goals';
@@ -80,4 +82,31 @@ test('"Reset to recommended" goes back to the recommendation on screen', async (
 
   expect(useSettingsStore.getState().customGoals).toEqual(RECOMMENDED);
   expect(calorieFigure(tree).props.value).toBe('1850');
+});
+
+test('targets the user set are kept through Recommended and back to Custom', async () => {
+  const tree = await render();
+  await press(tree, en.goals.custom);
+  act(() => useSettingsStore.getState().setCustomGoals({ calories: 2500, protein: 200 }));
+
+  await press(tree, en.goals.recommended);
+  expect(calorieFigure(tree).props.value).toBe('1850');
+  await press(tree, en.goals.custom);
+
+  // Was the recommendation again: 1,850 and 140 over the user's 2,500 and 200.
+  expect(useSettingsStore.getState().customGoals).toEqual({ ...RECOMMENDED, calories: 2500, protein: 200 });
+  expect(calorieFigure(tree).props.value).toBe('2500');
+});
+
+test('after "Reset to recommended", Custom starts from the recommendation again', async () => {
+  const tree = await render();
+  await press(tree, en.goals.custom);
+  act(() => useSettingsStore.getState().setCustomGoals({ calories: 2500 }));
+  await press(tree, en.goals.resetToRecommended);
+  act(() => useSettingsStore.getState().setServerGoals({ ...RECOMMENDED, calories: 1900 }));
+
+  await press(tree, en.goals.recommended);
+  await press(tree, en.goals.custom);
+
+  expect(useSettingsStore.getState().customGoals.calories).toBe(1900);
 });

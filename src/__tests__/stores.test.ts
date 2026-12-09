@@ -430,6 +430,17 @@ describe('settings store', () => {
     if (raised) expect(Math.abs(protein * 4 + carbs * 4 + fat * 9 - kept)).toBeLessThanOrEqual(10);
     else expect({ protein, carbs, fat }).toEqual({ protein: 90, carbs: 100, fat: 40 });
   });
+
+  test('female to male: a target the user set is raised while the recommendation is showing too', () => {
+    useUserStore.getState().setProfile({ sex: 'female', weightKg: 82, heightCm: 178, age: 28 });
+    settings().setGoalMode('custom');
+    settings().setCustomGoals({ calories: 1300 });
+    settings().setGoalMode('ai');
+
+    useUserStore.getState().setProfile({ sex: 'male' });
+
+    expect(settings().customGoals.calories).toBe(1500);
+  });
 });
 
 describe('Ask me for feedback', () => {
