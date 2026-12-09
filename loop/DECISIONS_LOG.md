@@ -21036,3 +21036,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:44 Label scan blank-as-zero fix stays parked until after Rows 39 and 41, per the existing note.
 - 2026-12-10 08:44 Round 454 checkpoint was clean (tsc 0, Jest 741 suites and 6,017 tests, Go race 50 packages ok). Counter stays 0 of 10 because checkpoints do not count.
 - 2026-12-10 08:44 Claude Code ran git check-ignore against the no-git rule in round 454; noted as a rule breach, no further action.
+- 2026-12-10 08:48 Accepted the shared single read for the weigh-in history (useWeightProgress returns weighIns). A second read showed the error twice and left Retry stale. Isa to confirm in OWNER_CHECKS_phase4.md.
+- 2026-12-10 08:48 Next round is a full checkpoint, because the Goals screen and its hook changed. Checkpoints do not change the soak counter (stays 0 of 10).
+- 2026-12-10 08:48 Kept the 5-step and one-screen-per-prompt limit from the notes. The brief's 8-step limit is overridden here by the notes' Loop limit decision.
