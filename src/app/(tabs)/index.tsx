@@ -6,7 +6,7 @@
 // The scroll deliberately runs under the status bar (no top safe-area edge) so
 // the FloatingHeader has something to blur — same treatment as Screen's
 // 'floating' variant, hand-rolled here because this screen owns its own scroll.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -38,6 +38,8 @@ import { fromIso } from '@/lib/date/localDate';
 import { useFoodStore } from '@/lib/data/foodStore';
 import { currentStreak, useGymStore } from '@/lib/data/gymStore';
 import { useEnergyWeek } from '@/lib/data/energy';
+import { queueSession, subscribe } from '@/lib/offline/queue';
+import type { WeeklyEnergyBalance } from '@/lib/types';
 import { useGymRange } from '@/lib/data/gymRange';
 import { todayRow, workoutsWeek } from '@/lib/data/summaryCards';
 import { useLocalDay } from '@/lib/data/useLocalDay';
@@ -101,9 +103,16 @@ export default function DashboardScreen() {
   // day) and This week; the last 7 days of sessions feed Workouts. A failed read
   // is an error state on the card, never a zero.
   const { week, loading: weekLoading, refetch: refetchWeek } = useEnergyWeek(today);
-  const weekError = !weekLoading && week == null;
-  // A read again over a week a read already landed keeps both energy cards on screen.
-  const weekPending = weekLoading && week == null;
+  // The last week a read landed, the day it was read for and the account it belongs to. Both
+  // energy cards draw from it, so they keep their content through a read again, a refresh
+  // that fails, and the read of a new day. A new day's read that fails lets it go.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [heldWeek, setHeldWeek] = useState<{ session: number; week: WeeklyEnergyBalance; day: string } | null>(null);
+  if (heldWeek != null && heldWeek.session !== session) setHeldWeek(null);
+  else if (week != null && heldWeek?.week !== week) setHeldWeek({ session, week, day: today });
+  else if (week == null && !weekLoading && heldWeek != null && heldWeek.day !== today) setHeldWeek(null);
+  const weekError = !weekLoading && week == null && heldWeek == null;
+  const weekPending = weekLoading && heldWeek == null;
   const gymWeek = useGymRange(7, today);
   const { refetch: refetchGymWeek } = gymWeek;
   const reload = useCallback(() => {
@@ -187,8 +196,8 @@ export default function DashboardScreen() {
             This week and Workouts; there is no step data anywhere in the app, so
             it is not built rather than filled. Energy balance and This week share
             ONE 7-day energy read (today is its last day). */}
-        <EnergyBalanceCard day={todayRow(week?.days, today)} loading={weekPending} error={weekError} energyUnit={energyUnit} />
-        <WeekEnergyCard days={week?.days ?? []} loading={weekPending} error={weekError} energyUnit={energyUnit} />
+        <EnergyBalanceCard day={todayRow(heldWeek?.week.days, heldWeek?.day ?? today)} loading={weekPending} error={weekError} energyUnit={energyUnit} />
+        <WeekEnergyCard days={heldWeek?.week.days ?? []} loading={weekPending} error={weekError} energyUnit={energyUnit} />
         <WorkoutsWeekCard week={workoutsWeek(gymWeek.sessions, today)} loading={gymWeek.loading} error={gymWeek.error} />
 
         <Card

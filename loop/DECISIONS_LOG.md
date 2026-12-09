@@ -20649,3 +20649,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:37 Chose the Week background sweep because the handover names it as the next soak item and it is a known bug that can be fixed on the screen only, which keeps the shared hooks unchanged.
 - 2026-12-10 00:37 Row 31 stays PARTIAL. The stop rule needs every row BUILT or EXACT and the soak exit rule met, so the loop continues.
 - 2026-12-10 00:37 Jest open handle warning stays a candidate for a later round; it is not a user-facing bug.
+- 2026-12-10 00:39 Chose the Today failed refresh fix: it is the NEXT item named in the latest report and an open user visible state. Jest open handle is test only and can follow after this round.
+- 2026-12-10 00:39 Midnight Energy balance card fix is included only if it stays a small change using the existing guard pattern; otherwise parked.
+- 2026-12-10 00:39 Round 364 Week, Energy and Training background fix counts as an app change, so the Row 31 counter resets to 0 of 10.
+- 2026-12-10 00:39 Shared hooks stay unchanged; the fix stays on the Today screen, per the standing decision.
