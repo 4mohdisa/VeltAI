@@ -20790,3 +20790,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:05 Shared hook race (bug c) stays parked; screen-only fixes only, as in earlier rounds.
 - 2026-12-10 04:05 Server name cap added only if missing, with a Go table test; no change if already enforced.
 - 2026-12-10 04:05 Soak counter stays at 1 of 10 until this round's report shows whether a bug was found.
+- 2026-12-10 04:10 Kept the account.tsx and backend profile.go changes from round 396: they are real bug fixes (50 character name cap, first read skeleton, server name check), tests pass, and they were committed by the loop. Reason: reverting would lose a tested fix.
+- 2026-12-10 04:10 Counted round 396 as a bug round: the new bugs reset the soak counter to 0.
+- 2026-12-10 04:10 Rule 6 applied: privacy.tsx hunt is retried once with a strict file list; the out of scope change is recorded, not repeated.
+- 2026-12-10 04:10 Worker exit warning parked as untraced, per the report; not chased again.
+- 2026-12-10 04:10 Read-after-save race in the shared profile hook stays parked (shared hook changes are out of scope for screen fixes).

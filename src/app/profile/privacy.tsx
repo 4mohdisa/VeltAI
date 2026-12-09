@@ -80,6 +80,13 @@ export default function PrivacyScreen() {
   }, [account, isSignedOut]);
   useFocusEffect(readConsent);
 
+  // Try again says it is reading: the notice leaves and the switch waits, as on the first read.
+  const retryConsent = () => {
+    setConsentFailed(false);
+    setAiConsent(null);
+    readConsent();
+  };
+
   // 5.1.2(i): the disclosure copy has always pointed here for withdrawal —
   // pre-audit no such control existed anywhere in the app (audit 2026-08-06).
   const withdrawAiConsent = async () => {
@@ -126,7 +133,7 @@ export default function PrivacyScreen() {
         ]}
       />
       {consentFailed ? (
-        <LoadFailedNotice message={t('settings.privacyDetails.aiLoadFailed')} onRetry={readConsent} />
+        <LoadFailedNotice message={t('settings.privacyDetails.aiLoadFailed')} onRetry={retryConsent} />
       ) : null}
       <SettingsList
         title={t('settings.privacyDetails.aiTitle')}

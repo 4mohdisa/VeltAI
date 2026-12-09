@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 396)
+# Lume Loop Notes: Phase 4 (round 397)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: at most 5 numbered steps, name the branch. Jest: --ci straight after --selectProjects and project names.
 
 ## Status
-BUILT: 2e (owner confirm pending), 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42.
+BUILT: 2e, 11, 14a, 36, 39, 40, 41, 42 (owner checks pending where noted in OWNER_CHECKS_phase4.md).
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 1 of 10. A clean hunt adds 1; a new bug resets to 0.
+PARTIAL: 31 soak. Counter 0 of 10. A clean hunt adds 1; a new bug resets to 0.
 Checkpoint 392 clean: tsc 0; Jest 727 suites, 5,947 tests; Go race 50 packages ok.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -13,7 +13,7 @@ Device: rows 23, 40, 33, 11 (HealthKit, prebuild --clean, new dev build). Row 36
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy.
 Row 41: Strava zip, WHOOP terms and logo, Apple artwork licence. Row 39: manual entry default; bodyProgressInputs mapping.
 Goals: Recommended to Custom keeps numbers, macros re-split, goal mode saved.
-es and fr still English (fallback): week chart title, VoiceOver summary, Daily net labels.
+Account name cap 50 chars: Isa to confirm.
 
 ## Blocked on Isa (do not retry)
 Scan calibration (380). Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
@@ -26,6 +26,7 @@ Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMeals
 Queue __resetForTests clears session subscribers.
 Candidates: WeekEnergyCard i18n; 15 s launch wait on network; food pull to refresh blanks rows; WHOOP sessions no label; gym history capped at 200.
 Other: refused delete no message; long-press Delete meal; recipe Retry 250 ms; calendar subtitle; Insights skeleton during consent; exercise history skeleton; muscles card vanishes; plan.tsx Synced N min stale and disconnect no confirm; connected apps buttons during retry; exercise-progress two issues; week footnote tie-break.
+Account: read started before a save can land after it (shared profile hook); worker exit warning in combined account and privacy run (untraced).
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom goals saved per account with goal mode; cleared on sign-out, expiry, account switch and Reset.
@@ -33,21 +34,21 @@ Deletion: Clerk first; 404 means deleted. Only purchases.ts imports RevenueCat. 
 Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. Held list stays visible during a re-read after a rating.
 Held rows stay visible during retry. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
-391: a new bug resets the soak counter to 0. Jev advisory only.
-395: a clean hunt round adds 1 to the counter.
-396: the privacy.tsx prompt was rejected (8 steps, max 5). Re-issued with 5 steps.
+Account name: 50 char cap in app and server (PATCH /api/profile trims, refuses blank or over 50). Kept from round 396 as a tested fix, though made outside the named file.
+391 and 396: a new bug resets the soak counter to 0. 395: a clean hunt adds 1. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; put --ci straight after --selectProjects and project names; projects node and render. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
 Render tests in src/__tests__/render. Source-text suites pin exact lines. go test needs -count=1. New en-only keys go on ENGLISH_ONLY. allText throws on Today; use findAll. A mocked fetch that never settles triggers the worker exit warning. zsh aborts on unmatched globs. Queue __resetForTests clears session subscribers. Pass file paths through xargs.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Worker warning in 77-suite goals set (untraced). Older measurement tests press a disabled Continue through its handler.
-Shared useApi: an older read can land after a newer one and drop a fresh rating (parked). feedback.tsx uses router.back() after send, not closeOrFallback (safe today). delete-account.tsx Cancel uses navigation.goBack() (safe today). privacy.tsx: stale read after save (shared hook, parked).
+Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Worker warning (untraced). Older measurement tests press a disabled Continue through its handler.
+Shared useApi: an older read can land after a newer one and drop a fresh rating (parked). feedback.tsx uses router.back() after send (safe today). delete-account.tsx Cancel uses navigation.goBack() (safe today). privacy.tsx: stale read after save (shared hook, parked).
 
 ## Loop log
 392: checkpoint clean.
-393: account.tsx named as hunt, but no hunt ran. Counter unchanged.
-394: hunt on feedback.tsx. Bug fixed: a failed re-read after a rating replaced the list with an error. Counter reset to 0.
-395: hunt on account.tsx. No bug. Counter 0 to 1.
-396: privacy.tsx prompt rejected (8 steps). Re-issued as 5 steps. Counter stays at 1.
+393: account.tsx named as hunt, no hunt ran. Counter unchanged.
+394: hunt on feedback.tsx. Bug fixed (failed re-read replaced list with error). Counter 0.
+395: hunt on account.tsx. No bug. Counter 1.
+396: privacy.tsx prompt re-issued as 5 steps. Report hunted account.tsx instead: 3 bugs fixed (name cap, first-read skeleton, server name check). Counter 0.
+397: privacy.tsx hunt re-issued with a strict file list (one follow-up, rule 6).
