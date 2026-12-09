@@ -21262,3 +21262,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:20 Split the prompt to five numbered steps to meet the loop limit after the last rejection.
 - 2026-12-10 10:20 Kept the 1 px stretch as an open device check, not a blocker, following the 509 decision.
 - 2026-12-10 10:20 Soak counter stays at 2 of 10 until this round's hunt result is known.
+- 2026-12-10 10:21 Chose the checkpoint because the Go race last ran at round 489 and the weigh-in bounds change came after it.
+- 2026-12-10 10:21 Folded the Row 36 note correction into this round because the built note says 1 px while the real stretch is 1 to 4 px; the status stays BUILT.
+- 2026-12-10 10:21 Took FeatureRatingForm off the soak list: four clean hunts with the same result.
+- 2026-12-10 10:21 Kept the soak counter at 2 of 10; a checkpoint does not change it under the counter rule.
+- 2026-12-10 10:21 Trimmed the notes to fit the 600 word limit. Decisions and the blocked list are kept in full meaning.
