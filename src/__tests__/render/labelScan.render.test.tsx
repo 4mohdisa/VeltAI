@@ -121,7 +121,7 @@ test('capturing a label calls api.scan.label and the review screen shows the par
   expect(findAll(tree, (p) => p.accessibilityLabel === 'Fibre (g)')[0].props.value).toBe('4');
 });
 
-test('a failed label scan shows the zeroed review with a low-confidence badge and an error toast, without crashing', async () => {
+test('a failed label scan shows the empty review with a low-confidence badge and an error toast, without crashing', async () => {
   mockTakePicture.mockResolvedValue({ base64: 'b64-bad' });
   mockScanLabel.mockRejectedValue(new Error('503'));
 
@@ -137,14 +137,14 @@ test('a failed label scan shows the zeroed review with a low-confidence badge an
   expect(mockScanLabel).toHaveBeenCalledWith('b64-bad');
   expect(allText(tree)).toContain('Nutrition Label Scanned');
   expect(allText(tree)).toContain('Low confidence');
-  expect(findAll(tree, (p) => p.accessibilityLabel === 'Calories per serving')[0].props.value).toBe('0');
+  expect(findAll(tree, (p) => p.accessibilityLabel === 'Calories per serving')[0].props.value).toBe('');
   expect(useToastStore.getState().current).toMatchObject({
     message: 'Couldn’t read the label — enter values manually',
     tone: 'warn',
   });
 });
 
-test('a used-up daily AI allowance shows the server message instead of the read-failed toast, then the zeroed review', async () => {
+test('a used-up daily AI allowance shows the server message instead of the read-failed toast, then the empty review', async () => {
   const message = "You've used today's AI allowance. It resets at midnight UTC.";
   mockTakePicture.mockResolvedValue({ base64: 'b64-limit' });
   mockScanLabel.mockRejectedValue(new ApiError(429, message, { code: 'ai_daily_limit_reached' }));
@@ -160,7 +160,7 @@ test('a used-up daily AI allowance shows the server message instead of the read-
 
   expect(useToastStore.getState().current).toMatchObject({ message, tone: 'info' });
   expect(allText(tree)).toContain('Nutrition Label Scanned');
-  expect(findAll(tree, (p) => p.accessibilityLabel === 'Calories per serving')[0].props.value).toBe('0');
+  expect(findAll(tree, (p) => p.accessibilityLabel === 'Calories per serving')[0].props.value).toBe('');
 });
 
 test('without consent, pressing capture opens /ai-consent, takes no photo and sends no scan', async () => {

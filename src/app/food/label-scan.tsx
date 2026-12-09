@@ -1,8 +1,8 @@
 // C3 · Nutrition-label scan — full-screen capture → OCR read → editable review.
 // Capture a nutrition-facts panel, POST it to /api/scan/label (per-100g OCR),
 // present it PER SERVING for edit, then save to the food log. Fully graceful:
-// no camera, no API key, or offline → an empty / zeroed review the user hand-
-// fills. Never crashes.
+// no camera, no API key, or offline → an empty review the user hand-fills.
+// Never crashes.
 import { useRef, useState } from 'react';
 import { Linking, ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -37,6 +37,7 @@ import { mealSlotName } from '@/lib/mealSlotName';
 import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { typedFigure, typedNumber } from '@/lib/food/customFoodValues';
+import { figureText } from '@/lib/food/detailSubject';
 import { queueSession } from '@/lib/offline/queue';
 import { useStillHere } from '@/lib/useMounted';
 import type { MealSlot } from '@/lib/mock/data';
@@ -69,10 +70,11 @@ export default function LabelScanScreen() {
   const [foodName, setFoodName] = useState('');
   const [servingSize, setServingSize] = useState('100');
   const [servingUnit, setServingUnit] = useState('g');
-  const [calories, setCalories] = useState('0');
-  const [protein, setProtein] = useState('0');
-  const [carbs, setCarbs] = useState('0');
-  const [fat, setFat] = useState('0');
+  // Blank until read or typed: an unread figure is unknown, not 0.
+  const [calories, setCalories] = useState('');
+  const [protein, setProtein] = useState('');
+  const [carbs, setCarbs] = useState('');
+  const [fat, setFat] = useState('');
   const [fibre, setFibre] = useState('0');
   const [servings, setServings] = useState(1);
   const [band, setBand] = useState<Band>('Low');
@@ -151,13 +153,13 @@ export default function LabelScanScreen() {
           return;
         }
         // Today's AI allowance is used up: say so with the server's message (as
-        // the photo scan does), then still open the zeroed review, since typing
+        // the photo scan does), then still open the empty review, since typing
         // a label in by hand needs no AI.
         if (e instanceof ApiError && e.code === 'ai_daily_limit_reached') {
           showToast({ message: e.message, tone: 'info' });
           track('scan_failed', { entry: 'label', reason: 'quota_exceeded' });
         } else {
-          // 503 (no GEMINI key) / offline / network → zeroed review to hand-enter.
+          // 503 (no GEMINI key) / offline / network → empty review to hand-enter.
           showToast({ message: t('labelScan.readFailed'), tone: 'warn' });
           track('scan_failed', { entry: 'label', reason: 'read_failed' });
         }
@@ -169,8 +171,11 @@ export default function LabelScanScreen() {
     }
   };
 
+  // A blank calories, protein, carbs or fat is not known, and would save as 0 nobody read (row 42).
+  const figureBlank = [calories, protein, carbs, fat].some((v) => v.trim() === '');
+
   const save = async () => {
-    if (sending.current) return;
+    if (sending.current || figureBlank) return;
     const qty = servings;
     // A blank, unreadable or zero serving size is refused, not logged as 100 g; a negative
     // one reaches the entry limit check below.
@@ -280,12 +285,13 @@ export default function LabelScanScreen() {
   // --- Review (editable, per serving) ---
   if (phase === 'review') {
     const totalCal = Math.round(num(calories) * servings);
+    const unknownMark = figureText(null, String);
     return (
       <Screen
         title={t('labelScan.reviewTitle')}
         showBack
         backLabel={t('common.cancel')}
-        footer={<Button title={t('labelScan.saveButton')} onPress={() => void save()} loading={submitting} />}
+        footer={<Button title={t('labelScan.saveButton')} onPress={() => void save()} loading={submitting} disabled={figureBlank} />}
       >
         <Badge label={t(BAND_KEY[band])} icon={band === 'High' ? 'checkmark-circle' : 'information-circle'} />
 
@@ -305,11 +311,17 @@ export default function LabelScanScreen() {
           </View>
         </View>
 
-        <TextField label={t('labelScan.caloriesPerServing')} value={calories} onChangeText={setCalories} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
-        <TextField label={t('labelScan.protein')} value={protein} onChangeText={setProtein} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
-        <TextField label={t('labelScan.carbs')} value={carbs} onChangeText={setCarbs} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
-        <TextField label={t('labelScan.fat')} value={fat} onChangeText={setFat} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+        <TextField label={t('labelScan.caloriesPerServing')} value={calories} onChangeText={setCalories} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
+        <TextField label={t('labelScan.protein')} value={protein} onChangeText={setProtein} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
+        <TextField label={t('labelScan.carbs')} value={carbs} onChangeText={setCarbs} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
+        <TextField label={t('labelScan.fat')} value={fat} onChangeText={setFat} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
         <TextField label={t('labelScan.fibre')} value={fibre} onChangeText={setFibre} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+
+        {figureBlank ? (
+          <Text variant="footnote" color={color.secondaryLabel}>
+            {t('labelScan.figuresNeeded')}
+          </Text>
+        ) : null}
 
         <Stepper
           label={t('recipesList.servingsLabel')}

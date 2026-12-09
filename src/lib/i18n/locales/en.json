@@ -1104,6 +1104,7 @@
     "amountNegative": "An amount cannot be negative. Check the values and try again.",
     "amountNotNumber": "One of the values is not a number. Check the values and try again.",
     "servingSizeNeeded": "Enter a serving size above 0 to log this food.",
+    "figuresNeeded": "Enter calories, protein, carbs and fat per serving to save. Type 0 if the label shows none.",
     "reviewTitle": "Nutrition Label Scanned",
     "saveButton": "Save to food log",
     "confidenceHigh": "High confidence",

@@ -251,6 +251,8 @@ const ENGLISH_ONLY = new Set([
   'food.macrosUnknownHint',
   // Why the custom food Save is off while protein, carbs or fat is blank (src/app/food/custom-food.tsx).
   'customFood.macrosNeeded',
+  // Why the label scan Save is off while calories, protein, carbs or fat is blank (src/app/food/label-scan.tsx).
+  'labelScan.figuresNeeded',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();

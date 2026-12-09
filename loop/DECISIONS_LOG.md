@@ -20955,3 +20955,17 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:02 Jev suggested ask at 53%: not used, because Isa's rule is never ask; park and carry on.
 - 2026-12-10 05:02 Jev suggested run at 40% for the checkpoint: kept, since the gate is the cheapest way to catch regressions from round 435.
 - 2026-12-10 05:02 Scope: Isa's 8 Dec order (42, 36, 39, 41) kept; the custom-food hunt waits behind them.
+- 2026-12-10 05:04 Label scan blanks block save like custom food, because Isa's rule is that an unknown figure never logs as 0 (row 42, 8 Dec).
+- 2026-12-10 05:04 Shared typedFigure and customFoodValues stay unchanged; the fix stays in the screen file, per the existing row 42 decision.
+- 2026-12-10 05:04 Kept run over Jev's stop and ask shares: the next task is small and concrete, and Isa's order puts row 42 first.
+- 2026-12-10 05:04 Counter stays 0 of 10: the label scan blank save is a new bug found on 436, so it resets rather than adds.
+- 2026-12-10 05:04 Rewrote the rejected prompt to 5 numbered steps (loop maximum), keeping the same task.
+- 2026-12-10 05:04 Label scan fix stays in the screen file; typedFigure and customFoodValues.ts unchanged, per the row 42 rule.
+- 2026-12-10 05:04 Row 42 stays DIFFERENT unless all its items are done (Isa still owes the hint wording and the all-three-macros rule).
+- 2026-12-10 05:04 Label scan goes before the dev catalog and energy items because it is the open row 42 zero-save bug.
+- 2026-12-10 05:04 Counter stays 0 of 10: a new bug was found, so no clean round is counted.
+- 2026-12-10 05:05 Chose the label scan blank-figure fix as the next task: it is the open Row 42 bug from the latest report and Isa's 8 Dec order puts Row 42 first.
+- 2026-12-10 05:05 Rewrote the rejected prompt to name the loop/phase4 branch, forbid git commands and branch changes, and cap the work at 5 steps.
+- 2026-12-10 05:05 Kept typedFigure and all shared helpers unchanged so only label-scan.tsx and its tests move.
+- 2026-12-10 05:05 Required a full checkpoint (tsc and full Jest) because a form changed, per the gotcha in the notes.
+- 2026-12-10 05:05 Counter stays at 0 of 10: the label scan blanks are a new bug, and a fix does not add to the clean count until a clean hunt round follows.

@@ -19,7 +19,7 @@ const METRICS: Metrics = {
 };
 
 jest.mock('@/lib/ai/consent', () => ({ hasAiConsent: jest.fn(() => Promise.resolve(true)) }));
-// No base64 from the camera opens the zeroed review without calling the API.
+// No base64 from the camera opens the empty review without calling the API.
 jest.mock('expo-camera', () =>
   jest.requireActual<typeof import('./cameraMock')>('./cameraMock').cameraMock(() => jest.fn(async () => ({}))),
 );
@@ -36,7 +36,7 @@ beforeEach(async () => {
 });
 afterEach(() => jest.useRealTimers());
 
-/** Capture a label, type its name and calories, then save it. */
+/** Capture a label, type its name, calories and macros, then save it. */
 async function saveLabel() {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -52,6 +52,8 @@ async function saveLabel() {
   type('Food name', 'Muesli');
   type('Calories per serving', '180');
   type(en.labelScan.protein, '12,5');
+  type(en.labelScan.carbs, '0');
+  type(en.labelScan.fat, '0');
   await act(async () => {
     (buttonWithTitle(tree, en.labelScan.saveButton)!.props.onPress as () => void)();
     await jest.advanceTimersByTimeAsync(0);
