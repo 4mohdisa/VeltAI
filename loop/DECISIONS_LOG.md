@@ -20751,3 +20751,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:53 Round 387 was flagged because the full Jest suite was not run. This round does not run it either; the full suite waits for the next checkpoint, so the counter stays at 0 of 10.
 - 2026-12-10 03:53 Did not use the stacking fix: the carbs and fibre convention differs by source, so it is parked for Isa's data decision.
 - 2026-12-10 03:53 Row 31 stays PARTIAL. No stop: rows 31 and the soak are still open.
+- 2026-12-10 03:54 Chose the full checkpoint because the automatic check flagged round 388 as not fully tested (full suite never run after round 387).
+- 2026-12-10 03:54 Kept the task to read only so the flag is cleared without adding new change risk.
+- 2026-12-10 03:54 Jev's top pick was run; it agrees with the loop note. No override.

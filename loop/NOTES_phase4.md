@@ -1,13 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 388, 10 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 389, checkpoint)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands by the manager.
 
 ## Status
 BUILT: 2e (owner confirm pending), 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42.
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 0 of 10. Last full checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
-387: week chart footnote shows week shares. Render suites green (14 of 14); full suite not run.
-388: rounding fix on the footnote (follow-up to 387).
+PARTIAL: 31 soak. Counter 0 of 10.
+Last full checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
+387 and 388: render suites green (14 of 14). Full suite not run since 377.
+389: full checkpoint (tsc and full Jest, read only). Result pending.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -38,7 +39,7 @@ Other: refused delete removes row with no message; long-press Delete meal hard t
 plan.tsx: 'Synced N min ago' does not update while open; disconnect has no confirmation (product choice).
 Connected apps: provider buttons stay active during a retry read.
 Exercise-progress: two issues from earlier hunt (not fixed).
-Week footnote shares can add to 99 or 101 (fix in 388, if it lands).
+Week footnote shares: fixed in 388 (sum to 100 with largest remainder). Tie-break gives earlier macro the extra point.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets. customGoalsSet keeps user-set custom targets through a look at Recommended. Reset and sign-out clear it. kJ kept as fractional kcal. resetGoalsToAi never zeros.
@@ -50,8 +51,8 @@ One-tap + logs 100 g per tap. closeOrFallback for any close or back. pushOnce fo
 Held rows stay visible during retry; skeleton only when loading and nothing held. Week chart uses weekSettled. Gym streak uses gymRead. Calendar 'held' = read landed for this account.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept).
 Row 36: re-export from originals; originals kept in /tmp so the asset size test passes.
-387: footnote shows week shares, screen only. Stacking parked (data decision).
-388: rounding fix chosen (Jev top pick, agreed). Reason: a footnote adding to 99 or 101 is a visible wrong number on a screen built this week.
+388: rounding fix chosen. A footnote adding to 99 or 101 is a visible wrong number.
+389: full checkpoint chosen after the loop flagged 388 as untested at suite level. Read only.
 Jev advisory only. Row 31 stays PARTIAL.
 
 ## Gotchas
@@ -71,5 +72,6 @@ Measurements: 'Enter your age/height/weight' messages only show after a press fo
 342-375: gym streak, strip, held-row sweep, calendar fixes, Goals fix, Row 42 built, Row 36 Cuisines sheet and clay re-export, custom goal persistence.
 377: full checkpoint clean. 378, 379: bug hunts, no new bug. 380: scan-calibration bugs (Blocked on Isa). 381-382: Row 42 measurement follow-up. 383: Connected apps fix. 384-385: dashboard/plan.tsx hunt; integrations Retry fix.
 386: bug hunt on dashboard/nutrition.tsx: two Retry fixes; first-read-fail case to Isa.
-387: week chart fibre stacking parked; footnote shows week shares; flagged for untested full suite.
-388: week footnote rounding fix (this round).
+387: week chart fibre stacking parked; footnote shows week shares.
+388: week footnote rounding fix (largest remainder, sums to 100).
+389: full checkpoint, tsc and full Jest, read only.
