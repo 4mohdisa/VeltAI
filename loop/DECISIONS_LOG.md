@@ -21227,3 +21227,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:11 Told Claude Code not to touch onboardingAssets.test.ts or assets/onboarding, so the known red Row 36 test is not changed without Isa's choice.
 - 2026-12-10 10:11 Allowed only a read only branch check, because the brief forbids Claude Code from switching or pushing branches.
 - 2026-12-10 10:11 Jev advisory only: its 62% for run agrees with the next action, and the 51% clean finish suggests keeping this task small.
+- 2026-12-10 10:12 Counter moves to 2 of 10: the 502 quick tap check found no new bug (same chip double tap was already parked).
+- 2026-12-10 10:12 Chose Row 36 item 2 because Row 36 is PARTIAL and the strict rule forbids stop or soak while any row is PARTIAL. Row 36 is the next row in the order 42, 36, 39, 41.
+- 2026-12-10 10:12 Option (a), re-export from originals, is preferred over option (b), a test tolerance change, because tolerance changes are not covered by Isa's override. If originals are missing, the row stays PARTIAL and the file names go to owner checks.
+- 2026-12-10 10:12 Jev suggested stop (26%) and ask (66%). Ignored: ask is forbidden, and stop is blocked by the PARTIAL rule.
+- 2026-12-10 10:12 Latest report's NEXT (get Isa's decision on sizes) is not used as a block, because the re-export route needs no Isa input unless originals are missing.
