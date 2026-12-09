@@ -21153,3 +21153,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:51 Chose the onboarding diet step: it uses the same pattern as the 483 bug, so it is the most likely next bug.
 - 2026-12-10 09:51 Counter stays at 0 of 10: the 483 bug was new, so the counter reset to 0 and the 483 fix does not add to it.
 - 2026-12-10 09:51 The other three MultiSelectField users are parked for a later soak round, one screen per prompt.
+- 2026-12-10 09:52 Chose the full checkpoint because rounds 481 to 484 changed shared MultiSelectField code and two onboarding steps; a clean gate is needed before more soak.
+- 2026-12-10 09:52 Counter stays at 0 of 10: round 484 found a real quick-tap bug (fixed), which resets the counter under the counter rule.
+- 2026-12-10 09:52 Leaving and the two feedback components stay queued after the checkpoint, one per round, as the notes already say.
