@@ -79,6 +79,8 @@ const ENGLISH_ONLY = new Set([
   'brand.compatibleWithStrava',
   // Log weight on the Goals screen (src/app/profile/goals.tsx).
   ...flatten(en.goals.logWeight, 'goals.logWeight').keys(),
+  // The weigh-in history on the Goals screen (src/components/domain/WeighInHistory.tsx).
+  ...flatten(en.goals.weighIns, 'goals.weighIns').keys(),
   // Your progress on the Goals screen (src/app/profile/goals.tsx).
   ...flatten(en.goals.progress, 'goals.progress').keys(),
   'onboarding.targets.caloriesRange',

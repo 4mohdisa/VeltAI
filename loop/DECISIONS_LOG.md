@@ -21031,3 +21031,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:43 Kept Row 39 step 4 as next task after the checkpoint is clean.
 - 2026-12-10 08:43 Trimmed the notes to fit the 600 word limit. Blocked and parked lists are condensed; no item was dropped from the decisions that still apply.
 - 2026-12-10 08:43 Jev advisory only: its 76% run signal agrees with the checkpoint choice.
+- 2026-12-10 08:44 Chose Row 39 step 4 because Isa's 8 Dec order puts row 39 before the custom-food hunt and the saved note is shown nowhere yet.
+- 2026-12-10 08:44 Did not change .gitignore for CHECKPOINT_phase4.md this round: it is a git rule and the loop owns commits; left as a tooling item for the next idle step. Isa decision noted in OWNER_CHECKS_phase4.md.
+- 2026-12-10 08:44 Label scan blank-as-zero fix stays parked until after Rows 39 and 41, per the existing note.
+- 2026-12-10 08:44 Round 454 checkpoint was clean (tsc 0, Jest 741 suites and 6,017 tests, Go race 50 packages ok). Counter stays 0 of 10 because checkpoints do not count.
+- 2026-12-10 08:44 Claude Code ran git check-ignore against the no-git rule in round 454; noted as a rule breach, no further action.

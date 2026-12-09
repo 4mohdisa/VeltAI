@@ -10,6 +10,7 @@ import { bodyWeightChange } from './bodyWeightChange';
 import { bodyWeightPoints, type BodyWeightPoint } from './bodyWeightPoints';
 import { useBodyWeight } from './useBodyWeight';
 import { useHealthBodyMass } from './useHealthBodyMass';
+import { toWeighIn, type WeighIn } from './weighIns';
 
 /** Device days counted back from today (today included), or the whole trend. */
 export type WeightWindow = number | 'all';
@@ -23,6 +24,8 @@ type Read = {
   count: number;
   /** Whether any point is an Apple Health sample. */
   includesHealth: boolean;
+  /** Every logged weigh-in as read, in kg. Kept while they are read again; none after a failed read. */
+  weighIns: WeighIn[];
   unit: WeightUnit;
 };
 
@@ -56,8 +59,10 @@ export function useWeightProgress(window: WeightWindow): WeightProgress {
     () => (isSettled ? bodyWeightPoints(read.data, unit, health.samples) : []),
     [isSettled, read.data, unit, health.samples],
   );
+  const weighIns = useMemo(() => read.data.map(toWeighIn), [read.data]);
   const base = {
     refetch: read.refetch,
+    weighIns,
     points,
     count: points.length,
     includesHealth: points.some((p) => p.source === 'health'),

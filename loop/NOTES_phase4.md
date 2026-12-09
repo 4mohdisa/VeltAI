@@ -1,19 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 454)
+# Lume Loop Notes: Phase 4 (round 455)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and one screen or component per prompt.
 
 ## Status
 Order (Isa, 8 Dec): 42, 36, 39, 41, custom-food hunt, soak.
 - Row 42 BUILT. Row 36 BUILT, owner check pending.
-- Row 39 in progress, data only. Done: weighIns.ts, weightProgress.ts (useWeightProgress), Goals card and Log weight read through the hook (451). Log weight saves through saveWeighIn with optional note, 140 cap (453).
-- Row 39 next: step 4 weigh-in history on Goals.
+- Row 39 in progress, data only. Done: weighIns.ts, weightProgress.ts (useWeightProgress), Goals card and Log weight read through the hook. Log weight saves through saveWeighIn with optional note, 140 cap in the input field.
+- Row 39 next: step 4 weigh-in history on Goals via useWeighIns (round 455).
 - Row 41 after 39: Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 - PARTIAL: 31 soak. Counter 0 of 10.
-- Round 454: full checkpoint after the 453 Goals form change.
-- Last full checkpoint 452: tsc 0; Jest 741 suites, 6,012 tests pass. Go race 50 packages ok (431).
+- Last full checkpoint 454: tsc 0; Jest 741 suites, 6,017 tests pass. Go race 50 packages ok.
+- Tooling: CHECKPOINT_phase4.md is not git ignored. Owner decision in OWNER_CHECKS_phase4.md.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
-Device: rows 23, 40, 33, 11. Row 36 clay size and @2x/@3x shapes. 14a chip steps. Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy. Row 41 Strava zip, WHOOP terms, Apple artwork licence. Row 39 manual entry default and weightProgress name. Goals Recommended to Custom. Account name cap and delete-account failure copy. food.macrosUnknownHint and food.energyUnknownHint wording. labelScan.figuresNeeded wording. Row 42 measurements and all-three-macros rule. Row 39 note label wording.
+Device: rows 23, 40, 33, 11. Row 36 clay size and @2x/@3x shapes. 14a chip steps. Gemini live check; rotate LUME_TEST_GEMINI_API_KEY; install Maestro; E2E_EMAIL and Clerk dev key; hosted migrations and lume.fit deploy. Row 41 Strava zip, WHOOP terms, Apple artwork licence. Row 39 manual entry default and weightProgress name. Goals Recommended to Custom. Account name cap and delete-account failure copy. food.macrosUnknownHint and food.energyUnknownHint wording. labelScan.figuresNeeded wording. Row 42 measurements and all-three-macros rule. Row 39 note label wording. CHECKPOINT_phase4.md in .gitignore or not.
 
 ## Blocked on Isa (do not retry)
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; shared useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week versus Training; useGymRange held sessions at midnight; kcal on per 100 g lines when kJ chosen; one-tap plus double tap.
@@ -24,7 +24,7 @@ Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMeals
 Candidates: WeekEnergyCard i18n; 15 s launch wait; food pull to refresh blanks rows; WHOOP sessions no label; gym history capped at 200.
 Screens: calories card hides when log read fails but rows held; net of 0 shows +0 kcal surplus; refused delete no message; long-press Delete meal; Insights skeleton during consent; exercise history skeleton; plan.tsx stale Synced; Restore Purchases no busy state; winback bounces when plan unknown.
 Goals: Reset to recommended shows done when nothing changed; weight progress skeleton during Try again.
-Weigh-ins: failed weight read with Health samples shows error, not Health-only weight. Note is saved but shown nowhere yet; 140 cap only in the input field; useWeighIns used only by tests.
+Weigh-ins: failed weight read with Health samples shows error, not Health-only weight. 140 cap only in the input field; useWeighIns used only by tests until step 4.
 Account: read before save can land after it; worker exit warning (untraced).
 Label review: live total shows 0 kcal and 0 g while a field is blank; fibre starts at 0. Label scan blanks save as 0 through typedFigure (lines 183 to 186): fix after Row 39 and 41.
 
@@ -42,6 +42,7 @@ Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are shared
 Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts (name kept, Isa to confirm); bodyProgressInputs unchanged. Round 453: one new en-only note label allowed.
 Loop limit: max 5 numbered steps and one screen or component per prompt.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling fixes and feature steps do not change it. Jev advisory only.
+Round 454 rule breach: Claude Code ran git check-ignore. Noted, no action.
 Order: Isa's 8 Dec order (42, 36, 39, 41) comes before the custom-food hunt.
 
 ## Gotchas
@@ -51,6 +52,6 @@ nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci stra
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer. privacy.tsx stale read after save. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue; net of 0 shows +0 kcal surplus.
 
 ## Loop log
-414 to 446: custom food, label scan, Row 42, Row 36 closed. 447: checkpoint, clean. 448 to 451: Row 39 steps 1 and 2. 452: full checkpoint clean. 453: Row 39 step 3 done (Log weight save with note). 454: checkpoint issued.
+414 to 446: custom food, label scan, Row 42, Row 36 closed. 447: checkpoint, clean. 448 to 451: Row 39 steps 1 and 2. 452: full checkpoint clean. 453: Row 39 step 3 done (Log weight save with note). 454: checkpoint clean (741 suites, 6,017 tests). 455: Row 39 step 4 issued.
 
 Counter: 0 of 10.

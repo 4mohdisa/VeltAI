@@ -9,7 +9,7 @@ import { useSettingsStore } from '@/lib/settings/store';
 import { act, renderScreen } from './helpers';
 
 const WINDOW_DAYS = 30;
-const NOTHING_READ = { points: [], count: 0, includesHealth: false, unit: 'kg', refetch: expect.any(Function) };
+const NOTHING_READ = { points: [], count: 0, includesHealth: false, weighIns: [], unit: 'kg', refetch: expect.any(Function) };
 const day = (ago: number) => addDays(isoDate(), -ago);
 const row = (ago: number, weight: number, unit = 'kg', user = 'user-a', notes: string | null = null) => ({
   id: `${user}-${ago}`, user_id: user, date: day(ago), weight, unit, notes, created_at: `${day(ago)}T00:00:00Z`,

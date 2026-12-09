@@ -372,6 +372,10 @@
       "fromHealth": "Includes weight from Apple Health.",
       "changeSince": "Change since {{date}}"
     },
+    "weighIns": {
+      "title": "Weigh-ins",
+      "empty": "No weigh-ins yet."
+    },
     "logWeight": {
       "action": "Log weight",
       "noteLabel": "Note (optional)",

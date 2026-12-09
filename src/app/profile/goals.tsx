@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/navigation/Screen';
 import { Card } from '@/components/display/Card';
+import { WeighInHistory } from '@/components/domain/WeighInHistory';
 import { ChartHeader, StatLine } from '@/components/display/DetailChart';
 import { Skeleton } from '@/components/display';
 import { EmptyState } from '@/components/display/EmptyState';
@@ -439,6 +440,7 @@ function Goals({ session }: { session: number }) {
       />
       <LogWeight unit={weightUnit} session={session} onSaved={weightProgress.refetch} />
       <WeightProgress progress={weightProgress} />
+      <WeighInHistory progress={weightProgress} />
       <SegmentedField
         variant="inset"
         compact
