@@ -47,6 +47,13 @@ const WEEK: WeeklyEnergyBalance = {
   weekly_net: 0,
 };
 
+// The fixture's days end on Sun 13 Sep 2026, so that is today: the server answers with the
+// seven days up to the day asked for, and older days alone are a failed read of this week.
+beforeAll(() => {
+  jest.useFakeTimers({ now: new Date('2026-09-13T12:00:00'), doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval', 'queueMicrotask'] });
+});
+afterAll(() => jest.useRealTimers());
+
 afterAll(async () => {
   await act(async () => {
     await i18n.changeLanguage('en');

@@ -57,6 +57,13 @@ const settle = async () => {
   });
 };
 
+// The fixture's days end on Thu 15 Jan 2026, so that is today: the server answers with the
+// seven days up to the day asked for, and older days alone are a failed read of this week.
+beforeAll(() => {
+  jest.useFakeTimers({ now: new Date('2026-01-15T12:00:00'), doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval', 'queueMicrotask'] });
+});
+afterAll(() => jest.useRealTimers());
+
 beforeEach(() => {
   mockGetWeek.mockClear();
 });

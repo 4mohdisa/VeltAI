@@ -20615,3 +20615,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:19 Limited the prompt to four numbered steps and asked for 'built and tested', not 'verified', per the notes.
 - 2026-12-10 00:19 No full suite or simulator flow this round, because the soak sweep is a single screen and simulator flows only run in row 23 and the soak rows.
 - 2026-12-10 00:19 Kept Row 31 PARTIAL: the exit rule (10 clean rounds in a row) is not met, and rows 37 and 38 stay out of the loop (body3d).
+- 2026-12-10 00:22 Chose candidate 1: it is the NEXT item from the 354 report and the same bug class as the fixed Week screen, so it is a direct soak-sweep item.
+- 2026-12-10 00:22 Fix on the screen only; the shared useEnergyRange hook stays unchanged (existing rule).
+- 2026-12-10 00:22 Counter stays at 0 of 10 until this round's result is known; any new app bug resets it to 0 (existing rule).

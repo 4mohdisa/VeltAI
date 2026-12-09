@@ -37,7 +37,7 @@ import {
 import { Text } from '@/components/primitives/Text';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatDuration, formatNumber, formatRelativeDate } from '@/lib/formatting';
-import { mean, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
+import { mean, shiftISO, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { weekOf } from '@/lib/data/foodDays';
 import { minutesByDate, sessionsOn, useGymRange } from '@/lib/data/gymRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
@@ -70,6 +70,9 @@ export default function TrainingDetailScreen(): JSX.Element {
   const today = useLocalDay();
   const { sessions, dates, loading, error, refetch } = useGymRange(RANGE_DAYS, today);
   const energy = useEnergyRange(today);
+  // The range gives the week before alone when only this week's read failed. None of those
+  // days is in this week, so that is a failed read here, not a week with no energy data.
+  const energyWeekMissing = energy.days.length > 0 && energy.days[energy.days.length - 1].date <= shiftISO(today, -7);
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
@@ -95,7 +98,7 @@ export default function TrainingDetailScreen(): JSX.Element {
           dates={dates}
           energyDays={energy.days}
           energyLoading={energy.loading}
-          energyError={energy.isError}
+          energyError={energy.isError || energyWeekMissing}
           onEnergyRetry={energy.refetch}
         />
       )}

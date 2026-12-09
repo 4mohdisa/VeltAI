@@ -35,7 +35,7 @@ import {
 import { Text } from '@/components/primitives/Text';
 import { accent, categoryAccent, color, layout, radius, space } from '@/lib/design/tokens';
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
-import { burnOf, mean, netOf, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
+import { burnOf, mean, netOf, shiftISO, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { usePushOnce } from '@/lib/nav';
 import { useUnitPreferences } from '@/lib/settings/store';
@@ -64,8 +64,13 @@ const signed = (n: number) => `${n < 0 ? '-' : '+'}${formatNumber(Math.abs(n))}`
 export default function EnergyScreen(): JSX.Element {
   const { t } = useTranslation();
   const { pushOnce } = usePushOnce();
-  const { days, loading, isError, refetch } = useEnergyRange(useLocalDay());
+  const today = useLocalDay();
+  const { days, loading, isError, refetch } = useEnergyRange(today);
   const latest = days.length > 0 ? days[days.length - 1] : null;
+  // The range gives the week before alone when only this week's read failed. Those days are
+  // not this week, so that is a failed read here. Days up to yesterday are the read before
+  // midnight, kept on screen while the new day's read runs.
+  const thisWeekMissing = latest != null && latest.date <= shiftISO(today, -7);
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
@@ -75,7 +80,7 @@ export default function EnergyScreen(): JSX.Element {
           <Skeleton height={HERO_H} rounded={radius.xl} />
           <Skeleton height={SEC_H} rounded={radius.xl} />
         </>
-      ) : isError ? (
+      ) : isError || thisWeekMissing ? (
         <LoadFailedNotice message={t('dashboard.energyLoadFailed')} onRetry={refetch} />
       ) : latest == null ? (
         <EmptyState
