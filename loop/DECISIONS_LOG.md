@@ -21232,3 +21232,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:12 Option (a), re-export from originals, is preferred over option (b), a test tolerance change, because tolerance changes are not covered by Isa's override. If originals are missing, the row stays PARTIAL and the file names go to owner checks.
 - 2026-12-10 10:12 Jev suggested stop (26%) and ask (66%). Ignored: ask is forbidden, and stop is blocked by the PARTIAL rule.
 - 2026-12-10 10:12 Latest report's NEXT (get Isa's decision on sizes) is not used as a block, because the re-export route needs no Isa input unless originals are missing.
+- 2026-12-10 10:14 Chose the soak check on FeatureRatingForm: the last report's NEXT step, a clean bug hunt task that needs no Isa decision.
+- 2026-12-10 10:14 Did not use action ask: the brief forbids it. Row 36 options (b) and (c) change a test and need Isa's approval, so Row 36 stays PARTIAL and parked in OWNER_CHECKS_phase4.md.
+- 2026-12-10 10:14 Did not stop: Row 36 is PARTIAL, so the stop rule does not apply. Jev's stop signal (21%) is advisory and not taken while Row 36 is PARTIAL.
+- 2026-12-10 10:14 Did not re-export or trim @2x or @3x files: the originals are missing and the last report found no export that passes both checks. Option (a) would change files that pass today and needs Isa's choice.
+- 2026-12-10 10:14 Known Row 36 size test failures (18 of 61) are parked, not fixed. The loop's flag about an unrun or failed test is answered by the step 5 run and by the report.
