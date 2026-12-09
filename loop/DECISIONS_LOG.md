@@ -21237,3 +21237,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:14 Did not stop: Row 36 is PARTIAL, so the stop rule does not apply. Jev's stop signal (21%) is advisory and not taken while Row 36 is PARTIAL.
 - 2026-12-10 10:14 Did not re-export or trim @2x or @3x files: the originals are missing and the last report found no export that passes both checks. Option (a) would change files that pass today and needs Isa's choice.
 - 2026-12-10 10:14 Known Row 36 size test failures (18 of 61) are parked, not fixed. The loop's flag about an unrun or failed test is answered by the step 5 run and by the report.
+- 2026-12-10 10:15 Chose the 12 unrun feedback test files: it is a clean soak round that closes an open gap from round 504 without touching Row 36.
+- 2026-12-10 10:15 Did not stop: Row 36 and Row 31 are PARTIAL, and the brief forbids stopping while any row is PARTIAL.
+- 2026-12-10 10:15 Did not use action ask: forbidden. Row 36 options (a), (b), (c) stay with Isa in OWNER_CHECKS_phase4.md.
+- 2026-12-10 10:15 Soak counter moves 2 to 3 only if this round is clean; a new bug resets it to 0.
+- 2026-12-10 10:15 Did not change Row 36 status or the image tests: the notes show no approved option yet.
