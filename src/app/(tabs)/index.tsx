@@ -55,7 +55,7 @@ export default function DashboardScreen() {
   const followToday = useFoodStore((s) => s.followToday);
   useEffect(followToday, [followToday, today]);
   const {
-    data: { streak, macros, plan },
+    data: { streak, macros: storeMacros, plan },
     foodLoading,
     foodError,
     refetchFood,
@@ -65,7 +65,7 @@ export default function DashboardScreen() {
     refetch,
   } = useDashboard();
   // null when nothing logged today came from a source that carries fibre.
-  const fibreConsumed = useFibreConsumed();
+  const storeFibre = useFibreConsumed();
   const gymLogged = currentStreak(streak).gymLoggedToday;
   // A read again over a streak or macros a read already landed keeps them on screen.
   const [gymRead, setGymRead] = useState(false);
@@ -74,6 +74,22 @@ export default function DashboardScreen() {
   if (!foodRead && !foodLoading && !foodError) setFoodRead(true);
   const streakPending = gymLoading && !gymRead;
   const macrosPending = foodLoading && !foodRead;
+  // Past midnight the food store already holds the new day (zeros) while that day's read
+  // is in flight. The macro rows keep what the last read showed until the new one lands.
+  // A read seen running now is today's; a settled read for today is what gets held.
+  const [foodReadFor, setFoodReadFor] = useState(today);
+  if (foodLoading && foodReadFor !== today) setFoodReadFor(today);
+  const [heldFood, setHeldFood] = useState<{ day: string; macros: typeof storeMacros; fibre: number | null } | null>(null);
+  if (
+    !foodLoading &&
+    !foodError &&
+    foodReadFor === today &&
+    (heldFood?.day !== today || heldFood.macros !== storeMacros || heldFood.fibre !== storeFibre)
+  ) {
+    setHeldFood({ day: today, macros: storeMacros, fibre: storeFibre });
+  }
+  const { macros, fibre: fibreConsumed } =
+    heldFood && heldFood.day !== today ? heldFood : { macros: storeMacros, fibre: storeFibre };
   // Real logged duration for today (undefined until logged — card renders without it).
   const todayDurationMin = useGymStore((s) => s.sessions.find((x) => x.day === today)?.durationMin);
   const [refreshing, setRefreshing] = useState(false);

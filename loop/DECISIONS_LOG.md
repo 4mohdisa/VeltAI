@@ -20578,3 +20578,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:05 Kept the Food Retry product question and midnight macro rows as open items, since the first needs Isa and the second needs a code change that is a separate soak task.
 - 2026-12-10 00:05 Counted round 345 as clean (0 new bugs, gates green), so the Row 31 exit counter moves to 1 of 10.
 - 2026-12-10 00:05 Did not use action ask; the Food Retry question stays parked.
+- 2026-12-10 00:06 Round 346 Go race checkpoint was clean (50 packages ok, no races, no file changes), so the Row 31 exit counter moves to 2 of 10.
+- 2026-12-10 00:06 Chose the open midnight macro bug as the next task: it is a known bug, not a new one, so it does not reset the counter, and it is a fix on one screen with a render test.
+- 2026-12-10 00:06 Recorded that the Go checkpoint command must include -count=1, because cached results were hiding the real run.
+- 2026-12-10 00:06 Food Retry, the Ask Lume 402 message and the other Isa items stay on Blocked on Isa; they are not retried.
+- 2026-12-10 00:06 Stop is not allowed: Row 31 is PARTIAL and the exit rule is not met.
