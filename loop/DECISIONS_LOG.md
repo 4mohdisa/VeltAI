@@ -21124,3 +21124,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:39 The fibre NaN guard and NUMBER_LABELS removal are closed in the notes (done in round 474).
 - 2026-12-10 09:39 The ScanLabelResult typing question is deferred to the next round, after the checkpoint shows the baseline.
 - 2026-12-10 09:39 No Jev advice was followed on the choice; Jev ranked the soak round first but a full checkpoint is needed first after three changes to label scan and custom food.
+- 2026-12-10 09:41 Round 476 is the scheduled checkpoint from the loop note: run tsc and the full Jest suite, change no files.
+- 2026-12-10 09:41 Label scan unread figures arrive as 0 (LabelResult has no omitempty). Next soak round makes them nullable end to end, backend and ScanLabelResult. This follows Isa's rule that unknown numbers never show as 0, so it needs no Isa call.
+- 2026-12-10 09:41 Counter stays 0: the label scan finding is a new bug, so it resets the counter; it was already 0.
