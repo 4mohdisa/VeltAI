@@ -1,7 +1,7 @@
 // Answers belong to the user who asked: one that comes after they left is dropped, and
 // what was already loaded for them goes when another account signs in.
 import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
-import { useSettingsStore } from '@/lib/settings/store';
+import { hydrateCustomGoals, useSettingsStore } from '@/lib/settings/store';
 import { useFoodStore } from './foodStore';
 import { isText, withFields } from './gymShapes';
 import { useGymStore } from './gymStore';
@@ -10,17 +10,20 @@ import { useUserStore } from './userStore';
 let loadedFor = queueAccount();
 
 /** Empty the stores when one account directly replaced another. A sign-out empties them
- *  itself (resetAllStores), and what is entered signed out stays for the next sign-in. */
+ *  itself (resetAllStores), and what is entered signed out stays for the next sign-in.
+ *  The account now signed in then gets back the custom goals it saved on this device. */
 function dropOtherAccount(): void {
   const account = queueAccount();
   if (account === loadedFor) return;
   const isSwitch = loadedFor !== undefined && account !== undefined;
   loadedFor = account;
-  if (!isSwitch) return;
-  useFoodStore.getState().reset();
-  useGymStore.getState().reset();
-  useUserStore.getState().resetProfile();
-  useSettingsStore.getState().reset();
+  if (isSwitch) {
+    useFoodStore.getState().reset();
+    useGymStore.getState().reset();
+    useUserStore.getState().resetProfile();
+    useSettingsStore.getState().reset();
+  }
+  if (account !== undefined) void hydrateCustomGoals(account);
 }
 
 // ponytail: the queue tells of a new account once its writes are stored, so a read of that

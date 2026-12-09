@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 375, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 376, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: ONE screen or component per prompt, max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36 (PNG trim done, device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42.
 NOT DONE, in this order:
-- Custom goal persistence (2e): custom numbers live in memory only. Persist via PUT /api/goals or device storage, smallest change.
+- Custom goal persistence (2e): IN PROGRESS (round 376). Device storage, keyed per account, cleared on sign-out and Reset to recommended.
 - Row 42 follow-up (parked): older measurement tests that press Continue with blank fields still pass; move them to the disabled path.
-PARTIAL: 31 (soak). Counter 0 of 10. Round 375 is a checkpoint; a clean run counts as 1. Any new app bug resets it.
+PARTIAL: 31 (soak). Counter 0 of 10. Round 375 checkpoint was clean (tsc 0; Jest 721 suites, 5,926 tests). A clean run counts as 1. Any new app bug resets it.
 Moved to body3d: 37, 38.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -43,6 +43,7 @@ Held rows stay visible during retry; skeleton only when loading and nothing held
 Training energy follows the energy unit. Row 39 weigh-in: manual entry is the source. Week, Energy, Training show skeleton over stale held days after 7+ days away.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept). Jev advisory only.
 Row 36 trim: Option A (re-export from originals), done in 374. Originals kept out of the repo (in /tmp, re-downloadable from MANIFEST.json) so the asset size test passes.
+376: custom goal persistence on device storage, not a backend route (no migration needed).
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
@@ -58,12 +59,11 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 
 ## Loop log
 342-349: gym streak and strip fixes, held-row sweep, calendar fixes.
-350, 358, 360, 363, 366: checkpoints clean (tsc 0; Jest 710-719 suites; Go race 50 packages ok).
+350, 358, 360, 363, 366, 375: checkpoints clean (tsc 0; Jest 710-721 suites; Go race 50 packages ok at 366).
 351-357, 359, 361, 362, 364, 365, 367, 368: Week/Energy/Training/Today/Calendar held-row and unit fixes, with render tests.
 369: Goals Recommended-to-Custom overwrite fixed (customGoalsSet).
 370: Row 42 built (disabled Continue with hint, 9 tests).
 371: Rejected prompt (two screens). Row 36 not touched.
-372: Row 36 step (a) Cuisines sheet done.
-373: Row 36 step (b) measured; Option A chosen.
-374: Row 36 step (b) done: 20 clay PNGs re-exported at @2x 112 and @3x 168, 1,077,163 bytes (was 761,188). tsc 0, 37 related tests pass. Device look pending.
-375: checkpoint round: full tsc and full app Jest, no file changes. Next: custom goal persistence, then Row 42 follow-up, then soak.
+372-374: Row 36 Cuisines sheet, measured, clay PNGs re-exported (1,077,163 bytes). Device look pending.
+375: checkpoint clean, no file changes.
+376: prompt sent for custom goal persistence (2e).

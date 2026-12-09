@@ -1,4 +1,5 @@
-// Settings store: goal mode, custom targets, macro split, units and language override are kept in memory only.
+// Settings store: macro split, units and language override are kept in memory only. Custom
+// targets the user set, and the goal mode with them, are saved on the device per account.
 import { create } from 'zustand';
 
 import {
@@ -15,7 +16,7 @@ import { deriveGoals } from '@/lib/goals/derive';
 import { calorieFloor, withCalorieFloor } from '@/lib/onboarding/deriveTargets';
 import { isFeatureKey, type FeatureKey } from '@/lib/feedback/features';
 import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings, type QuietHours } from '@/lib/notifications/types';
-import { getItem, readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
+import { deleteItem, getItem, readItem, setItem, STORAGE_KEYS } from '@/lib/storage/secureStore';
 import type { Sex } from '@/lib/types';
 
 // --- Goals ------------------------------------------------------------------
@@ -188,6 +189,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     dontAskUnread = false;
     dontAskChanges = {};
     dontAskReading = null;
+    // Sign-out: this account's saved custom goals go, read back or not.
+    if (goalsAccount !== undefined) void deleteItem(customGoalsKey(goalsAccount));
+    goalsAccount = undefined;
     set({
       units: seedUnits,
       languageOverride: null,
@@ -223,6 +227,52 @@ useUserStore.subscribe((user, was) => {
     useSettingsStore.setState({ customGoals: { ...customGoals, ...macros, calories }, calorieRaised: true });
   }
 });
+
+// --- Saved custom goals -------------------------------------------------------
+
+// The signed in account, from the moment its saved custom goals are asked for. Nothing is
+// saved or deleted without one.
+let goalsAccount: string | undefined;
+const customGoalsKey = (account: string): string => `${STORAGE_KEYS.customGoals}.${account}`;
+
+const isAmount = (v: unknown): boolean => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const isSavedCustomGoals = withFields({
+  mode: (v) => v === 'ai' || v === 'custom',
+  goals: withFields({ calories: isAmount, protein: isAmount, carbs: isAmount, fat: isAmount, fibre: isAmount }),
+});
+
+function savedCustomGoals(raw: string | null): { mode: GoalMode; goals: MacroGoals } | null {
+  try {
+    const saved: unknown = JSON.parse(raw ?? 'null');
+    return isSavedCustomGoals(saved) ? (saved as { mode: GoalMode; goals: MacroGoals }) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Targets the user set are saved as they change, with the mode they are used in. Reset to
+// recommended deletes them: there is nothing of the user's left to keep.
+useSettingsStore.subscribe((s, was) => {
+  if (goalsAccount === undefined) return;
+  if (s.customGoals === was.customGoals && s.customGoalsSet === was.customGoalsSet && s.goalMode === was.goalMode) return;
+  if (s.customGoalsSet) void setItem(customGoalsKey(goalsAccount), JSON.stringify({ mode: s.goalMode, goals: s.customGoals }));
+  else if (was.customGoalsSet) void deleteItem(customGoalsKey(goalsAccount));
+});
+
+/** Brings back the custom targets `account` set on this device, and the mode they were used
+ *  in, at sign-in or launch. Nothing saved, or something unreadable, leaves the
+ *  recommendation; targets set while the read ran are kept. Called once the last account's
+ *  state is gone (dropOtherAccount in @/lib/data/session). */
+export async function hydrateCustomGoals(account: string): Promise<void> {
+  goalsAccount = account;
+  const saved = savedCustomGoals(await getItem(customGoalsKey(account)));
+  if (!saved || goalsAccount !== account || useSettingsStore.getState().customGoalsSet) return;
+  useSettingsStore.setState({
+    goalMode: saved.mode,
+    customGoals: { ...saved.goals, calories: inBandCalories(saved.goals.calories) },
+    customGoalsSet: true,
+  });
+}
 
 // Counts the user's changes to "Ask me for feedback", and sign-outs, so a launch read that
 // was already running when one happened does not put the older saved value back.

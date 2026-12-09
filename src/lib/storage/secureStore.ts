@@ -31,6 +31,9 @@ export const STORAGE_KEYS = {
   // The features the user asked not to be asked about (JSON array of feature keys).
   // Cleared on sign-out, like the switch above.
   feedbackDontAskAgain: 'lume.feedbackDontAskAgain',
+  // The custom calorie and macro targets and the goal mode (JSON), one key per account:
+  // this prefix, a dot, then the account id. Deleted on sign-out and on Reset to recommended.
+  customGoals: 'lume.customGoals',
 } as const;
 
 /** Rejects when the read failed; null only when nothing is stored. For a caller that

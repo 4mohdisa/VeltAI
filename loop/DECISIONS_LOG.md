@@ -20693,3 +20693,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:21 Row 36 recorded as BUILT for the PNG trim (40 files, 1,077,163 bytes, @2x and @3x within 0.33 pt). The on-device look and the Cuisines sheet fit on a small phone stay as owner checks.
 - 2026-12-10 01:21 Soak counter for row 31 stays at 0 of 10 until this checkpoint is clean. A clean checkpoint counts as round 1 of 10.
 - 2026-12-10 01:21 The original clay PNGs stay out of the repo (in /tmp, re-downloadable from MANIFEST.json), so the asset size test passes.
+- 2026-12-10 01:22 Chose device storage over a backend PUT /api/goals: smallest change, no migration (hosted migrations are blocked on Isa).
+- 2026-12-10 01:22 Round 376 is the next item in the NOT DONE list after checkpoint 375.
+- 2026-12-10 01:22 Soak counter stays 0 of 10 because the next round changes app code.
