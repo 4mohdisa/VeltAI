@@ -20992,3 +20992,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:12 Counter stays 0 of 10: this round is a row step, not a bug hunt or checkpoint.
 - 2026-12-10 05:12 The partly done flag on the last report is closed by this single follow-up; the next task moves on if it is flagged again.
 - 2026-12-10 05:12 Jev's ask/stop advice ignored: Isa's rules forbid asking, and the row is not blocked.
+- 2026-12-10 05:14 445: Chose option 1 from the report (per-row best filter, lossless) over keeping ship 38% bigger or moving originals. Isa's rules say never ask, so the recommended option was taken.
+- 2026-12-10 05:14 445: The 1.5 MB budget applies to shipped files. _raw is git ignored and never shipped, so the size test skips it.
+- 2026-12-10 05:14 445: The @2x and @3x aspect ratio difference goes to OWNER_CHECKS as a device check, not fixed now.

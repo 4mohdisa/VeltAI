@@ -11,6 +11,20 @@ const MARGIN = 2;
 const SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 // Bytes per pixel for the two supported colour types: 6 is RGBA, 4 is greyscale with alpha.
 const CHANNELS = { 6: 4, 4: 2 };
+const FILTERS = [0, 1, 2, 3, 4];
+
+// The value a PNG filter predicts from the left (a), above (b) and upper left (c) bytes.
+function predict(filter, a, b, c) {
+  if (filter === 0) return 0;
+  if (filter === 1) return a;
+  if (filter === 2) return b;
+  if (filter === 3) return (a + b) >> 1;
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+}
 
 function decode(file, buf) {
   if (!buf.subarray(0, 8).equals(SIGNATURE)) throw new Error(`${file}: not a PNG`);
@@ -36,25 +50,12 @@ function decode(file, buf) {
   const pixels = Buffer.alloc(stride * height);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
+    if (!FILTERS.includes(filter)) throw new Error(`${file}: unknown filter type ${filter} on row ${y}`);
     const line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
     const out = pixels.subarray(y * stride, (y + 1) * stride);
     const prev = y > 0 ? pixels.subarray((y - 1) * stride, y * stride) : Buffer.alloc(stride);
     for (let x = 0; x < stride; x++) {
-      const a = x >= bpp ? out[x - bpp] : 0;
-      const b = prev[x];
-      const c = x >= bpp ? prev[x - bpp] : 0;
-      let add;
-      if (filter === 0) add = 0;
-      else if (filter === 1) add = a;
-      else if (filter === 2) add = b;
-      else if (filter === 3) add = (a + b) >> 1;
-      else if (filter === 4) {
-        const p = a + b - c;
-        const pa = Math.abs(p - a);
-        const pb = Math.abs(p - b);
-        const pc = Math.abs(p - c);
-        add = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
-      } else throw new Error(`${file}: unknown filter type ${filter} on row ${y}`);
+      const add = predict(filter, x >= bpp ? out[x - bpp] : 0, prev[x], x >= bpp ? prev[x - bpp] : 0);
       out[x] = (line[x] + add) & 0xff;
     }
   }
@@ -70,15 +71,39 @@ function chunk(type, data) {
   return Buffer.concat([head, data, crc]);
 }
 
+// One row filtered with the given type, its filter byte first.
+function filterRow(filter, pixels, y, stride, bpp) {
+  const row = Buffer.alloc(stride + 1);
+  row[0] = filter;
+  for (let x = 0; x < stride; x++) {
+    const i = y * stride + x;
+    const a = x >= bpp ? pixels[i - bpp] : 0;
+    const b = y > 0 ? pixels[i - stride] : 0;
+    const c = x >= bpp && y > 0 ? pixels[i - stride - bpp] : 0;
+    row[x + 1] = (pixels[i] - predict(filter, a, b, c)) & 0xff;
+  }
+  return row;
+}
+
+// The smallest deflate stream of: each filter type on every row, and the per row
+// pick with the lowest sum of absolute byte values (the usual PNG heuristic).
+function smallestIdat(pixels, height, stride, bpp) {
+  const rows = FILTERS.map((f) => Array.from({ length: height }, (_, y) => filterRow(f, pixels, y, stride, bpp)));
+  const weight = (row) => row.subarray(1).reduce((sum, v) => sum + (v < 128 ? v : 256 - v), 0);
+  const mixed = Array.from({ length: height }, (_, y) =>
+    rows.map((r) => r[y]).reduce((best, row) => (weight(row) < weight(best) ? row : best)),
+  );
+  return [...rows, mixed]
+    .map((r) => zlib.deflateSync(Buffer.concat(r), { level: 9 }))
+    .reduce((best, idat) => (idat.length < best.length ? idat : best));
+}
+
 function encode({ width, height, colourType, bpp, pixels }) {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(width, 0);
   header.writeUInt32BE(height, 4);
   header.set([8, colourType, 0, 0, 0], 8);
-  const stride = width * bpp;
-  const raw = Buffer.alloc((stride + 1) * height);
-  for (let y = 0; y < height; y++) pixels.copy(raw, y * (stride + 1) + 1, y * stride, (y + 1) * stride);
-  const idat = zlib.deflateSync(raw, { level: 9 });
+  const idat = smallestIdat(pixels, height, width * bpp, bpp);
   return Buffer.concat([SIGNATURE, chunk('IHDR', header), chunk('IDAT', idat), chunk('IEND', Buffer.alloc(0))]);
 }
 
@@ -126,14 +151,15 @@ for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith('.png')).sort())
   const raw = path.join(RAW, file);
   if (!fs.existsSync(raw)) fs.copyFileSync(target, raw);
   const encoded = encode(out);
-  // Read the new file back: it must decode, hold the same pixels, and its content
-  // must still reach the margin on every side (nothing clipped).
-  const check = decode(file, encoded);
+  fs.writeFileSync(target, encoded);
+  // Read the written file back: it must decode to the trimmed pixels, and its content
+  // must still reach the margin on every side (nothing clipped). If not, put the original back.
+  const check = decode(file, fs.readFileSync(target));
   const inner = alphaBox(check);
   const expected = { left: box.left - out.left, top: box.top - out.top, right: box.right - out.left, bottom: box.bottom - out.top };
   if (!check.pixels.equals(out.pixels) || JSON.stringify(inner) !== JSON.stringify(expected)) {
-    throw new Error(`${file}: the trimmed image does not read back the same, not written`);
+    fs.copyFileSync(raw, target);
+    throw new Error(`${file}: the trimmed image does not read back the same, original restored`);
   }
-  fs.writeFileSync(target, encoded);
   process.stdout.write(`${file}: ${original.length} -> ${encoded.length} bytes, ${img.width}x${img.height} -> ${out.width}x${out.height}\n`);
 }
