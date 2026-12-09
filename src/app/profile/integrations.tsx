@@ -4,10 +4,11 @@
 // Reads GET /api/integrations; connect opens the provider's OAuth URL in a
 // browser (expo-web-browser), sync imports activities. When the backend has no
 // credentials configured the connect call 503s and the row explains the
-// provider isn't available yet. Offline-safe: a failed list reads as nothing
+// provider isn't available yet. Offline-safe: a failed first list reads as nothing
 // connected, so the eyebrow says "Nothing connected" and each provider row
 // shows its own not-connected status (blurb and Connect button), under a
 // LoadFailedNotice with Retry so the failure is not mistaken for the truth.
+// A list that fails after one has landed keeps the last one, under the same notice.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PixelRatio, View } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
@@ -172,7 +173,7 @@ function Integrations({ session }: { session: number }) {
         setFailed(false);
         setLoading(false);
       }).catch(() => {
-        setConns([]); // backend down → every provider shows as not connected
+        // The list held stays: nothing read yet shows every provider as not connected.
         setFailed(true);
         setLoading(false);
       }),
@@ -260,7 +261,11 @@ function Integrations({ session }: { session: number }) {
     run(
       p.key,
       () => api.integrations.disconnect(p.key),
-      () => showToast({ message: t('profile.integrations.disconnected', { name: p.name }), tone: 'info' }),
+      () => {
+        // Dropped here too, so a failed list after it cannot show the provider still connected.
+        setConns((held) => held.filter((c) => c.provider !== p.key));
+        showToast({ message: t('profile.integrations.disconnected', { name: p.name }), tone: 'info' });
+      },
       () => showToast({ message: t('profile.integrations.disconnectFailed', { name: p.name }), tone: 'error' }),
     );
 

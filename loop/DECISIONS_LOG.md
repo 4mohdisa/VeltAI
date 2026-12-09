@@ -20721,3 +20721,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:38 382: Jev stop 41% (advisory) overridden: Row 31 is PARTIAL and the stop rules forbid stopping; the chosen task is test only and can be finished in one round.
 - 2026-12-10 03:38 382: Row 42 follow-up is the one allowed follow-up round; if it still fails, the leftover is parked, not repeated.
 - 2026-12-10 03:38 382: the disabled-Continue regression test is proven by a temporary removal of the rule, then restored.
+- 2026-12-10 03:41 Row 31 stays PARTIAL and the loop runs; Jev's stop advice (16%) is advisory and overridden because the brief says never stop while a row is PARTIAL.
+- 2026-12-10 03:41 The Jest command uses --selectProjects render, because --selectProjects app matches no project (the projects are node and render).
+- 2026-12-10 03:41 Older measurement tests were fixed to type valid figures before pressing Continue; disabled-state tests check disabled. Test-only change, measurements.tsx unchanged.
+- 2026-12-10 03:41 Soak counter stays at 0 of 10 until this bug hunt result is known.

@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 382, 10 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 383, 10 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands.
 
 ## Status
-BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42 (follow-up in progress, round 382), 2e (owner confirm pending on saving goal mode).
+BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42 (measurement tests fixed, 382), 2e (owner confirm pending on saving goal mode).
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 0 of 10 (reset at 380: scan calibration bugs). Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
-Open: Row 42 follow-up (382): older measurement tests press disabled Continue. Test-only fix.
+PARTIAL: 31 soak. Counter 0 of 10 (reset at 380). Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
+Open: none in Row 42.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -44,8 +44,8 @@ Held rows stay visible during retry; skeleton only when loading and nothing held
 Training energy follows the energy unit. Week, Energy, Training show skeleton over stale held days after 7+ days away.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept).
 Row 36: re-export from originals; originals kept in /tmp (re-downloadable from MANIFEST.json) so the asset size test passes.
-Round 380 flag: open part is a backend change needing Isa, so parked, not a follow-up round.
-382: Jev stop advice overridden; Row 31 is PARTIAL. Jev advisory only.
+382: older measurement tests type valid figures before pressing Continue; disabled-state tests check disabled. Test-only change.
+383: Jest uses --selectProjects render (app matches nothing). Jev stop advice overridden; Row 31 PARTIAL. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
@@ -57,15 +57,10 @@ Mocked fetch that never settles triggers the Jest worker exit warning. --selectP
 ## Not fixed
 Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified.
 Macros detail: account changed while open shows zeros, not skeleton. Training detail: failed re-read at midnight replaces sessions with error. Today: failed same-day refresh kept open past midnight shows failure text briefly; Energy balance card says 'No energy data for today' just after midnight; last good energy figures shown after a failed refresh with no sign it failed.
-Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or Training new read never settles, no Retry. Worker exit warning recurs in the 77-suite goals set: another suite leaks a handle. Measurements: 'Enter your age/height/weight' messages only show after a field is cleared following a press.
+Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or Training new read never settles, no Retry. Worker exit warning recurs in the 77-suite goals set: another suite leaks a handle. Measurements: 'Enter your age/height/weight' messages only show after a press followed by clearing a field.
 
 ## Loop log
-342-349: gym streak, strip, held-row sweep, calendar fixes.
-350-375: checkpoints clean; held-row and unit fixes with render tests; Goals fix (369); Row 42 built (370); Row 36 Cuisines sheet and clay re-export (372-374).
-376: custom goal persistence built and tested.
-377: full checkpoint clean. Soak counter 1 of 10.
-378: bug hunt food/history.tsx: no bug. Counter 2.
-379: bug hunt exercise-progress.tsx: no new bug. Counter 3.
-380: bug hunt scan-calibration.tsx: two backend bugs found (Blocked on Isa). Counter reset to 0.
-381: Row 42 follow-up started; the report was partly done and not finished.
-382: prompt rewritten to 5 steps and loop/phase4-only rule after rejection; Row 42 follow-up round.
+342-375: gym streak, strip, held-row sweep, calendar fixes, Goals fix (369), Row 42 built (370), Row 36 Cuisines sheet and clay re-export (372-374), custom goal persistence (376).
+377: full checkpoint clean. 378, 379: bug hunts food/history and exercise-progress, no new bug. 380: scan-calibration bugs found (Blocked on Isa), counter reset.
+381-382: Row 42 measurement test follow-up; 382 finished with test-only changes.
+383: bug hunt on the next unread dashboard or profile screen.
