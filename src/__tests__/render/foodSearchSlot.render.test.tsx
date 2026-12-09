@@ -126,6 +126,9 @@ test('a custom food logged to the chosen meal clears it, so the next add goes to
   act(() => {
     (field(en.food.nameField).props.onChangeText as (v: string) => void)('Rice Bowl');
     (field(en.customFood.caloriesLabel).props.onChangeText as (v: string) => void)('500');
+    (field(en.labelScan.protein).props.onChangeText as (v: string) => void)('0');
+    (field(en.labelScan.carbs).props.onChangeText as (v: string) => void)('0');
+    (field(en.labelScan.fat).props.onChangeText as (v: string) => void)('0');
   });
   act(() => (buttonWithTitle(form, en.customFood.saveButton)!.props.onPress as () => void)());
   expect(loggedSlot()).toBe('Dinner');

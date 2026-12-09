@@ -29,6 +29,9 @@ function saveRiceBowl(tree: ReturnType<typeof renderScreen>) {
   act(() => {
     (field('Name').props.onChangeText as (v: string) => void)('Rice Bowl');
     (field('Calories per 100g').props.onChangeText as (v: string) => void)('500');
+    (field('Protein (g)').props.onChangeText as (v: string) => void)('0');
+    (field('Carbs (g)').props.onChangeText as (v: string) => void)('0');
+    (field('Fat (g)').props.onChangeText as (v: string) => void)('0');
     (field('Fibre (g)').props.onChangeText as (v: string) => void)('4');
   });
   act(() => (buttonWithTitle(tree, 'Save food')!.props.onPress as () => void)());
@@ -40,11 +43,15 @@ test('filling the form (a decimal comma reads as a point) and pressing Save food
   const nameField = findAll(tree, (p) => p.label === 'Name')[0];
   const caloriesField = findAll(tree, (p) => p.label === 'Calories per 100g')[0];
   const proteinField = findAll(tree, (p) => p.label === 'Protein (g)')[0];
+  const carbsField = findAll(tree, (p) => p.label === 'Carbs (g)')[0];
+  const fatField = findAll(tree, (p) => p.label === 'Fat (g)')[0];
 
   act(() => {
     (nameField.props.onChangeText as (v: string) => void)('Rice Bowl');
     (caloriesField.props.onChangeText as (v: string) => void)('500');
     (proteinField.props.onChangeText as (v: string) => void)('20,5');
+    (carbsField.props.onChangeText as (v: string) => void)('0');
+    (fatField.props.onChangeText as (v: string) => void)('0');
   });
 
   const save = buttonWithTitle(tree, 'Save food')!;

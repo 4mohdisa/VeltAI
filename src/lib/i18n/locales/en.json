@@ -1247,6 +1247,7 @@
     "namePlaceholder": "e.g. Mum's chicken karahi",
     "caloriesLabel": "Calories per 100g",
     "calorieError": "Enter a calorie value greater than 0",
+    "macrosNeeded": "Enter protein, carbs and fat per 100g to save. Type 0 if the food has none.",
     "saved": "Saved “{{name}}”.",
     "saveButton": "Save food"
   },

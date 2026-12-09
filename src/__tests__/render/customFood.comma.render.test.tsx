@@ -32,6 +32,9 @@ function typeCalories(calories: string) {
   act(() => {
     (field(en.food.nameField).props.onChangeText as (v: string) => void)('Feast');
     (field(en.customFood.caloriesLabel).props.onChangeText as (v: string) => void)(calories);
+    (field(en.labelScan.protein).props.onChangeText as (v: string) => void)('0');
+    (field(en.labelScan.carbs).props.onChangeText as (v: string) => void)('0');
+    (field(en.labelScan.fat).props.onChangeText as (v: string) => void)('0');
   });
   const save = () => buttonWithTitle(tree, en.customFood.saveButton)!;
   return {

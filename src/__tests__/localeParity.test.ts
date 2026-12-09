@@ -249,6 +249,8 @@ const ENGLISH_ONLY = new Set([
   'food.energyUnknownHint',
   // Why the Food tab's one-tap add logs nothing for a search hit missing a macro (src/app/(tabs)/food.tsx).
   'food.macrosUnknownHint',
+  // Why the custom food Save is off while protein, carbs or fat is blank (src/app/food/custom-food.tsx).
+  'customFood.macrosNeeded',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();

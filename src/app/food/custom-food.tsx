@@ -11,14 +11,15 @@ import { useLocalSearchParams } from 'expo-router';
 import { SheetContent } from '@/components/navigation/SheetContent';
 import { TextField } from '@/components/forms/TextField';
 import { showToast } from '@/components/display/toastStore';
-import { space } from '@/lib/design/tokens';
+import { Text } from '@/components/primitives/Text';
+import { color, space } from '@/lib/design/tokens';
 import { logMeal, saveFood } from '@/lib/data';
 import { slotFromParam } from '@/lib/data/scan';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { useUnitPreferences } from '@/lib/settings/store';
 import { formatEnergy } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
-import { useDetailSubject } from '@/lib/food/detailSubject';
+import { figureText, useDetailSubject } from '@/lib/food/detailSubject';
 import { customFoodValues, typedNumber, type CustomFoodFields } from '@/lib/food/customFoodValues';
 import { closeOrFallback } from '@/lib/nav';
 
@@ -33,7 +34,10 @@ export default function CustomFoodScreen() {
   const calorieNum = typedNumber(macros.calories) ?? 0;
   // Inline validation (AUDIT_REPORT.md M8): calories must parse to a positive number.
   const calorieError = macros.calories.trim() !== '' && !(calorieNum > 0) ? t('customFood.calorieError') : undefined;
-  const canSave = name.trim().length > 0 && calorieNum > 0;
+  // A blank protein, carbs or fat is not known, and would save as 0 g nobody measured (row 42).
+  const macroBlank = [macros.protein, macros.carbs, macros.fat].some((v) => v.trim() === '');
+  const canSave = name.trim().length > 0 && calorieNum > 0 && !macroBlank;
+  const unknownMark = figureText(null, String);
 
   // The sheet stays mounted until navigation finishes, so a second tap in that time would
   // save the food, and log it, again.
@@ -51,7 +55,7 @@ export default function CustomFoodScreen() {
       showToast({ message: t(refused), tone: 'error' });
       return;
     }
-    if (saved.current) return;
+    if (!canSave || saved.current) return;
     saved.current = true;
     saveFood({ ...food, servingG: 100 });
     if (slot) {
@@ -88,24 +92,30 @@ export default function CustomFoodScreen() {
 
       <View style={{ flexDirection: 'row', gap: space.md }}>
         <View style={{ flex: 1 }}>
-          <TextField label={t('labelScan.protein')} value={macros.protein} onChangeText={set('protein')} keyboardType="decimal-pad" />
+          <TextField label={t('labelScan.protein')} value={macros.protein} onChangeText={set('protein')} keyboardType="decimal-pad" placeholder={unknownMark} required />
         </View>
         <View style={{ flex: 1 }}>
-          <TextField label={t('labelScan.carbs')} value={macros.carbs} onChangeText={set('carbs')} keyboardType="decimal-pad" />
+          <TextField label={t('labelScan.carbs')} value={macros.carbs} onChangeText={set('carbs')} keyboardType="decimal-pad" placeholder={unknownMark} required />
         </View>
       </View>
 
       <View style={{ flexDirection: 'row', gap: space.md }}>
         <View style={{ flex: 1 }}>
-          <TextField label={t('labelScan.fat')} value={macros.fat} onChangeText={set('fat')} keyboardType="decimal-pad" />
+          <TextField label={t('labelScan.fat')} value={macros.fat} onChangeText={set('fat')} keyboardType="decimal-pad" placeholder={unknownMark} required />
         </View>
         <View style={{ flex: 1 }}>
           <TextField label={t('labelScan.fibre')} value={macros.fibre} onChangeText={set('fibre')} keyboardType="decimal-pad" />
         </View>
       </View>
 
+      {macroBlank ? (
+        <Text variant="footnote" color={color.secondaryLabel}>
+          {t('customFood.macrosNeeded')}
+        </Text>
+      ) : null}
+
       {/* The design saves with a pill at the end of the sheet, not a header tick.
-          Same rule as before: a name and calories above zero, or it stays disabled. */}
+          It stays disabled until there is a name, calories above zero, and protein, carbs and fat. */}
       <Button title={t('customFood.saveButton')} onPress={done} disabled={!canSave} />
     </SheetContent>
   );

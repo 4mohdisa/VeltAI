@@ -26,6 +26,9 @@ function press(control: 'close' | 'save') {
   act(() => {
     (field(en.food.nameField).props.onChangeText as (v: string) => void)('Feast');
     (field(en.customFood.caloriesLabel).props.onChangeText as (v: string) => void)('250');
+    (field(en.labelScan.protein).props.onChangeText as (v: string) => void)('0');
+    (field(en.labelScan.carbs).props.onChangeText as (v: string) => void)('0');
+    (field(en.labelScan.fat).props.onChangeText as (v: string) => void)('0');
   });
   jest.clearAllMocks();
   const run =

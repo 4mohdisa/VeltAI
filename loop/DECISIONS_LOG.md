@@ -20938,3 +20938,15 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:57 Loop note marks round 432 as a checkpoint: full tsc and full app Jest, no file changes. Chosen over the hunt because the 431 full run failed before the three test fixes and was never rerun.
 - 2026-12-10 04:57 Jev run 84% agrees with the checkpoint; no override.
 - 2026-12-10 04:57 Checkpoints do not change the soak counter, so it stays at 0 of 10.
+- 2026-12-10 04:58 Followed Isa's 8 Dec order (42, 36, 39, 41) over the older note that put the custom-food hunt first. Isa's taps outrank older notes.
+- 2026-12-10 04:58 Checkpoint 432 was clean (tsc 0, Jest 738 suites, 5,982 tests). Per the counter rule, checkpoints do not change the counter, so it stays 0 of 10.
+- 2026-12-10 04:58 Row 42 audit is one prompt of 8 steps, fixing at most 3 screens, per the speed rule and the one screen per hunt rule.
+- 2026-12-10 04:58 Row 42 stays BUILT (under audit) until the audit shows no fake zeros remain.
+- 2026-12-10 04:59 Rewrote the rejected round 433 prompt to 5 numbered steps (the maximum), keeping the row 42 audit scope and the 3 screen limit, as Isa's order requires.
+- 2026-12-10 04:59 Kept the row 42 audit first, per Isa's 8 Dec order (42, 36, 39, 41).
+- 2026-12-10 04:59 Did not change the soak counter: a rejected prompt is not a hunt result.
+- 2026-12-10 04:59 434 prompt rejected by the loop for covering two screens; rewritten to one screen (custom-food.tsx) per the one screen rule.
+- 2026-12-10 04:59 Row 42 audit order: custom-food.tsx first, then nutrition.tsx, then food.tsx re-check, one per round.
+- 2026-12-10 04:59 Kept row 42 ahead of rows 36, 39 and 41 per Isa's 8 Dec order.
+- 2026-12-10 04:59 Notes condensed to under 600 words; all owner checks, blocked items and key decisions kept, parked items grouped.
+- 2026-12-10 04:59 Counter stays 0 of 10; no hunt result this round.
