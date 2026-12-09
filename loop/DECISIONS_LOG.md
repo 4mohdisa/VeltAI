@@ -20641,3 +20641,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:33 Round 362: chose the Daily net VoiceOver fix because it is the open item from round 361's report and it is an app change that resets the soak counter, which is the correct state after a fix.
 - 2026-12-10 00:33 Round 361 report: Week VoiceOver kJ summary accepted as built (render test fails on old code, en-only keys on the English-only list); counter reset to 0 of 10.
 - 2026-12-10 00:33 Notes trimmed: rounds 355 to 361 condensed into the loop log, as the report asked; finished items removed from Not fixed.
+- 2026-12-10 00:35 Chose the full checkpoint because the last app fix (round 362) reset the soak counter and the handover asks for a checkpoint after the notes catch-up.
+- 2026-12-10 00:35 Treated the negative sign (plain hyphen) as already on Blocked on Isa ('minus sign'), so it is not retried.
+- 2026-12-10 00:35 Counted round 363 as a clean checkpoint only if all three gates pass; a checkpoint with no app change adds 1 to the soak counter.
+- 2026-12-10 00:35 Kept the Week and Energy back-from-background issue under Not fixed; it is a soak sweep for a later round, not part of this checkpoint.
