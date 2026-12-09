@@ -21088,3 +21088,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:27 Row 41 stays DIFFERENT this round. Its remaining items need Isa's files and licences; next round they move to OWNER_CHECKS_phase4.md with the exact links, and the row is set BUILT with owner check pending.
 - 2026-12-10 09:27 Soak counter stays at 0 of 10. This round is a bug fix, so it does not count as a clean hunt round.
 - 2026-12-10 09:27 Jev advisory was run 98% for continuing; no reason to override.
+- 2026-12-10 09:29 Chose Row 41 close-out first: the round 467 plan said to move the leftovers to OWNER_CHECKS and close the row; the items need Strava, WHOOP and Apple licences or logins, so they are owner steps, not code.
+- 2026-12-10 09:29 Row 41 set BUILT with owner check pending, as the round 467 decision says. The strict rule allows only owner-login or licence items to stay open, and all listed items are of that kind.
+- 2026-12-10 09:29 Full checkpoint deferred to the next round: a doc-only round needs no full suite, and the shared hook change from round 467 still needs one.
+- 2026-12-10 09:29 Parked list updated: 'weight progress skeleton during Try again' and 'Trend chart on failed re-read' are done per the round 467 report, so they are removed from Parked.
+- 2026-12-10 09:29 Soak counter unchanged at 0 of 10: a documentation or tooling round does not change it, per the counter rule.
