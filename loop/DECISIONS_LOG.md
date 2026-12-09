@@ -20887,3 +20887,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:38 418: Claude Code used git stash push and pop once against the rules; tree reported intact. Rule restated in this prompt: no state-changing git commands.
 - 2026-12-10 04:38 419: energy.tsx hunt sent. The two useGymRange problems are shared-hook items, so they are parked (shared hooks stay unchanged), not fixed.
 - 2026-12-10 04:38 419: Jev advisory (run 74%) agrees with the choice; kept the hunt because it is the next unhunted screen in the plan.
+- 2026-12-10 04:40 Energy screen is at src/app/energy.tsx, not src/app/dashboard/energy.tsx. Recorded in notes.
+- 2026-12-10 04:40 Counter moves to 1 of 10: the energy hunt was clean (rule: a clean hunt adds 1).
+- 2026-12-10 04:40 Nutrition hunt chosen as the next step because the last report named it and it is the next screen on the list.
+- 2026-12-10 04:40 Energy 'This week' (last 7 days) versus Training 'This week' (Monday to today) recorded as Isa's decision in Blocked.
+- 2026-12-10 04:40 Energy hero chart colour at exact balance and '+0 kcal surplus' recorded under Parked. Small wording and polish, not fixed this round.
+- 2026-12-10 04:40 Kept the nutrition hunt as the next task: the last report named it as NEXT and the counter is at 1.
+- 2026-12-10 04:40 Cut the prompt to 5 numbered steps because the loop note rejected the last prompt for having 8 (the hard limit in the loop note is 5).
+- 2026-12-10 04:40 Did not run a checkpoint: the last one was round 414 and the counter rule does not need one now.
+- 2026-12-10 04:40 Kept the rule against state-changing git, and the rule against the word 'verified', in the prompt.

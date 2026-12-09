@@ -108,6 +108,8 @@ export default function NutritionDetailScreen(): JSX.Element {
   const fibreConsumed = useFibreConsumed();
   // The first read is still running with nothing stored: no number is known yet.
   const pending = loading && meals.length === 0;
+  // Nothing stored and no read landed: running or failed, the day's numbers are unknown, not 0.
+  const unread = meals.length === 0 && (loading || loadError != null);
   const cal = macros.calories;
   const remaining = formatEnergy(Math.max(0, cal.target - cal.consumed), energyUnit);
 
@@ -120,7 +122,7 @@ export default function NutritionDetailScreen(): JSX.Element {
     ...r,
     pct: pctOf(r.data.consumed, r.data.target),
     // Fibre no logged food carries is unknown, not 0 g.
-    known: !pending && (r.key !== 'fibre' || fibreConsumed != null),
+    known: !unread && (r.key !== 'fibre' || fibreConsumed != null),
   }));
 
   // The last 7 days, stacked by macro (protein/carbs/fat/fibre), each day's
@@ -171,7 +173,7 @@ export default function NutritionDetailScreen(): JSX.Element {
       <Card variant="elevated">
         <View style={{ gap: space.lg }}>
           <StatLine
-            value={pending ? '—' : formatNumber(kcalToDisplay(cal.consumed, energyUnit))}
+            value={unread ? '—' : formatNumber(kcalToDisplay(cal.consumed, energyUnit))}
             unit={`${energyUnit} ${t('nutrition.fromFood')}`}
             sub={t('nutrition.remainingToday')}
             tight
@@ -180,7 +182,7 @@ export default function NutritionDetailScreen(): JSX.Element {
             <ChartHeader title={t('nutrition.caloriesToday')} note={formatRelativeDate(fromIso(today))} hero />
             {pending ? (
               <Skeleton height={SEC_H} rounded={radius.xl} />
-            ) : (
+            ) : unread ? null : (
               <View
                 accessible
                 accessibilityLabel={t('nutrition.caloriesTodayLabel', { consumed: formatEnergy(cal.consumed, energyUnit), target: formatEnergy(cal.target, energyUnit), remaining })}
@@ -269,7 +271,7 @@ export default function NutritionDetailScreen(): JSX.Element {
           <View style={{ paddingHorizontal: space.xl, paddingBottom: space.xl }}>
             <Skeleton height={SEC_H} rounded={radius.xl} />
           </View>
-        ) : meals.length === 0 ? (
+        ) : meals.length === 0 && !unread ? (
           <View style={{ paddingHorizontal: space.xl, paddingBottom: space.xl }}>
             <Text variant="callout" color={color.secondaryLabel}>
               {t('nutrition.noMealsToday')}
