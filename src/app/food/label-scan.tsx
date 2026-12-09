@@ -48,8 +48,8 @@ type Band = 'High' | 'Medium' | 'Low';
 const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
-// What a typed figure shows in the totals; saving reads it with typedFigure.
-const num = (s: string): number => typedNumber(s) ?? 0;
+// A typed figure times the servings, as the total shows it: a dash while blank or unreadable, never 0.
+const totalText = (s: string, servings: number): string => figureText(typedNumber(s), (n) => formatNumber(n * servings));
 // Same cap as NumberEntryBar's default.
 const AMOUNT_MAX_LENGTH = 6;
 // Task thresholds: >=80 High, >=50 Medium, else Low.
@@ -75,7 +75,7 @@ export default function LabelScanScreen() {
   const [protein, setProtein] = useState('');
   const [carbs, setCarbs] = useState('');
   const [fat, setFat] = useState('');
-  const [fibre, setFibre] = useState('0');
+  const [fibre, setFibre] = useState('');
   const [servings, setServings] = useState(1);
   const [band, setBand] = useState<Band>('Low');
   // A meal's "Add to dinner" passes ?slot; with none, the meal for the time of day.
@@ -284,7 +284,6 @@ export default function LabelScanScreen() {
 
   // --- Review (editable, per serving) ---
   if (phase === 'review') {
-    const totalCal = Math.round(num(calories) * servings);
     const unknownMark = figureText(null, String);
     return (
       <Screen
@@ -315,7 +314,7 @@ export default function LabelScanScreen() {
         <TextField label={t('labelScan.protein')} value={protein} onChangeText={setProtein} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
         <TextField label={t('labelScan.carbs')} value={carbs} onChangeText={setCarbs} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
         <TextField label={t('labelScan.fat')} value={fat} onChangeText={setFat} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} required />
-        <TextField label={t('labelScan.fibre')} value={fibre} onChangeText={setFibre} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} />
+        <TextField label={t('labelScan.fibre')} value={fibre} onChangeText={setFibre} keyboardType="decimal-pad" maxLength={AMOUNT_MAX_LENGTH} placeholder={unknownMark} />
 
         {figureBlank ? (
           <Text variant="footnote" color={color.secondaryLabel}>
@@ -346,13 +345,13 @@ export default function LabelScanScreen() {
             {t('labelScan.total', { servings: formatDecimal(servings, 1) })}
           </Text>
           <Text variant="title3" color={color.black}>
-            {t('labelScan.totalKcal', { kcal: formatNumber(totalCal) })}
+            {t('labelScan.totalKcal', { kcal: totalText(calories, servings) })}
           </Text>
           <Text variant="footnote" color={color.gray600}>
             {t('labelScan.totalMacros', {
-              protein: formatNumber(num(protein) * servings),
-              carbs: formatNumber(num(carbs) * servings),
-              fat: formatNumber(num(fat) * servings),
+              protein: totalText(protein, servings),
+              carbs: totalText(carbs, servings),
+              fat: totalText(fat, servings),
             })}
           </Text>
         </View>

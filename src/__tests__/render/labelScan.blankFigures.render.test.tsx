@@ -1,13 +1,14 @@
 // Label scan review (src/app/food/label-scan.tsx), row 42: a blank calories,
 // protein, carbs or fat is unknown, so it is never logged as 0. Save is off with
-// a hint and the field shows a dash; a typed 0 saves. Same harness as
+// a hint and the field shows a dash; a typed 0 saves. Round 472: the live total
+// shows a dash for a blank figure, not 0, and fibre starts blank. Same harness as
 // labelScan.numbers.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import LabelScanScreen from '@/app/food/label-scan';
 import { useToastStore } from '@/components/display/toastStore';
 import en from '@/lib/i18n/locales/en.json';
-import { act, findAll, renderScreen } from './helpers';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
@@ -152,4 +153,42 @@ test('with every figure filled the hint is gone and Save is on', async () => {
   const tree = await openReview();
   expect(hintShown(tree)).toBe(false);
   expect(saveButton(tree).props.disabled).toBe(false);
+});
+
+test('the live total shows a dash, not 0, for a blank figure and keeps the filled ones', async () => {
+  const tree = await openReview();
+  act(() => (field(tree, 'Calories per serving').props.onChangeText as (v: string) => void)(''));
+  act(() => (field(tree, 'Protein (g)').props.onChangeText as (v: string) => void)(' '));
+  const text = allText(tree);
+  expect(text).toContain('– kcal');
+  expect(text).toContain('–g protein · 60g carbs · 7g fat');
+  expect(text).not.toContain('0 kcal');
+  expect(text).not.toContain('0g protein');
+});
+
+test('fibre starts blank with a dash placeholder, and a review nobody read saves no fibre', async () => {
+  mockTakePicture.mockResolvedValue({ base64: 'b64' });
+  mockScanLabel.mockRejectedValue(new Error('offline'));
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <LabelScanScreen />
+    </SafeAreaProvider>,
+  );
+  act(() => {
+    (findAll(tree, (p) => p.accessibilityLabel === 'Capture label')[0].props.onPress as () => void)();
+  });
+  await settle();
+  await settle();
+  expect(field(tree, 'Fibre (g)').props.value).toBe('');
+  expect(field(tree, 'Fibre (g)').props.placeholder).toBe('–');
+  expect(allText(tree)).toContain('– kcal');
+  for (const label of ['Calories per serving', 'Protein (g)', 'Carbs (g)', 'Fat (g)']) {
+    act(() => (field(tree, label).props.onChangeText as (v: string) => void)('5'));
+  }
+  await act(async () => {
+    (saveButton(tree).props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
+  expect('fibre' in savedBody() && savedBody().fibre !== undefined).toBe(false);
 });
