@@ -1,13 +1,13 @@
-# Lume Loop Notes: Phase 4 (round 376, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 377, 9 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: ONE screen or component per prompt, max 4 numbered steps, say built and tested (never verified), name the branch in every prompt.
 
 ## Status
-BUILT: 11 (owner check pending), 14a, 36 (PNG trim done, device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42.
+BUILT: 11 (owner check pending), 14a, 36 (PNG trim done, device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42, 2e custom goal persistence (owner confirm pending on saving mode with numbers).
 NOT DONE, in this order:
-- Custom goal persistence (2e): IN PROGRESS (round 376). Device storage, keyed per account, cleared on sign-out and Reset to recommended.
+- Round 377: full checkpoint (tsc, full Jest, Go race). Fix DECISIONS.md line near 1299 (custom goals now persisted per account).
 - Row 42 follow-up (parked): older measurement tests that press Continue with blank fields still pass; move them to the disabled path.
-PARTIAL: 31 (soak). Counter 0 of 10. Round 375 checkpoint was clean (tsc 0; Jest 721 suites, 5,926 tests). A clean run counts as 1. Any new app bug resets it.
+PARTIAL: 31 (soak). Counter 0 of 10. Round 375 checkpoint was clean (tsc 0; Jest 721 suites, 5,926 tests). A clean run counts as 1. Any new app bug resets it. Round 377 result decides the next count.
 Moved to body3d: 37, 38.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -17,7 +17,7 @@ Row 36: cards draw 20 to 60 percent larger in the same 56 pt box; Settings Cuisi
 Gemini live check; rotate LUME_TEST_GEMINI_API_KEY. Install Maestro. Set E2E_EMAIL and dev Clerk key. Hosted migrations and web deploy to lume.fit.
 Row 41: Strava zip into assets/brand/strava; WHOOP terms and logo; Apple artwork licence.
 Row 39: manual entry is default weigh-in source; Isa to confirm bodyProgressInputs mapping.
-Goals: confirm Recommended-to-Custom keeps typed numbers; confirm macros re-split via deriveTargets.
+Goals: confirm Recommended-to-Custom keeps typed numbers; confirm macros re-split via deriveTargets; confirm saving goal mode with the numbers (2e).
 es and fr still English (fallback): Week chart title, VoiceOver summary, Daily net day labels.
 
 ## Blocked on Isa (do not retry)
@@ -30,6 +30,7 @@ Row 42: sex and target weight on press-to-reveal path; add to disabled rule only
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording, dashboard kilojoule strings. Row 11 purpose strings en only. 14a es/fr feedback strings not required.
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two Gym test files; internal/aiquota, energy, entitlement, subscription lack own tests. cuisine.tsx keeps its own copy of eight image paths; read from shared data and use OptionCard.
+Queue __resetForTests clears session helper subscribers too; tests using it stop account-change handling for the rest of the file.
 Candidates: WeekEnergyCard i18n not reactive; launch waits 15 s on network; food pull to refresh blanks rows; WHOOP sessions have no label; gym history loads at most 200 sessions.
 Other: refused delete removes row with no message; long-press Delete meal hard to find; recipe Retry keeps error 250 ms; calendar failed read drops subtitle; Insights no skeleton during consent check.
 
@@ -42,8 +43,8 @@ One-tap + logs 100 g per tap. closeOrFallback for any close or back. pushOnce fo
 Held rows stay visible during retry; skeleton only when loading and nothing held. Week chart uses weekSettled. Gym streak uses gymRead. Calendar 'held' = read landed for this account.
 Training energy follows the energy unit. Row 39 weigh-in: manual entry is the source. Week, Energy, Training show skeleton over stale held days after 7+ days away.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept). Jev advisory only.
-Row 36 trim: Option A (re-export from originals), done in 374. Originals kept out of the repo (in /tmp, re-downloadable from MANIFEST.json) so the asset size test passes.
-376: custom goal persistence on device storage, not a backend route (no migration needed).
+Row 36 trim: Option A (re-export from originals). Originals kept out of the repo (in /tmp, re-downloadable from MANIFEST.json) so the asset size test passes.
+376: custom goal persistence on device storage (lume.customGoals.<account id>, via secureStore), not a backend route. Goal mode saved with the numbers. Expired session and account switch also clear the record.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
@@ -66,4 +67,5 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 371: Rejected prompt (two screens). Row 36 not touched.
 372-374: Row 36 Cuisines sheet, measured, clay PNGs re-exported (1,077,163 bytes). Device look pending.
 375: checkpoint clean, no file changes.
-376: prompt sent for custom goal persistence (2e).
+376: custom goal persistence built and tested (8 tests, old-code proof). No simulator flow, no full Jest run.
+377: full checkpoint sent (tsc, full Jest, Go race, DECISIONS.md line fix).

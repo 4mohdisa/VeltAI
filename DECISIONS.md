@@ -1296,7 +1296,7 @@ No code changed for this decision.
 ## "Set my own" starts from the recommendation on screen (Row 31, round 1135, 2026-12-04)
 
 - `customGoals` was seeded once, when the settings store was created, from the user store's default profile. Choosing "Set my own" therefore replaced the recommendation on screen (the server's goals row) with unrelated numbers, which became the targets used everywhere. "Reset to AI recommendation" used the local derivation, not the server row that AI mode shows.
-- `resetGoalsToAi` now uses `serverGoals`, falling back to the local derivation when there is no row, and the Goals screen calls it when the mode changes from AI to custom. Custom targets edited earlier in the same run are replaced when the user goes back to AI and then to custom again; custom mode is still local only (Phase 1 parked item, PHASE2_ROWS.md row 13), so nothing saved is lost.
+- `resetGoalsToAi` now uses `serverGoals`, falling back to the local derivation when there is no row, and the Goals screen calls it when the mode changes from AI to custom and the user has set no targets of their own. Custom targets the user set are kept when they go back to AI and then to custom again. Custom targets, the `customGoalsSet` flag and the goal mode are saved on device storage per account (`lume.customGoals.<account id>`), restored at sign-in, and cleared on sign-out and on Reset to recommended.
 - No assertion changed. Pinned by `goalsSetOwnStartsFromRecommendation.render.test.tsx`.
 
 ## Quick add does not log 0 kcal (Row 31, round 1143, 2026-12-04)

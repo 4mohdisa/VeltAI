@@ -20696,3 +20696,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:22 Chose device storage over a backend PUT /api/goals: smallest change, no migration (hosted migrations are blocked on Isa).
 - 2026-12-10 01:22 Round 376 is the next item in the NOT DONE list after checkpoint 375.
 - 2026-12-10 01:22 Soak counter stays 0 of 10 because the next round changes app code.
+- 2026-12-10 01:26 Chose the full checkpoint because round 376 added storage and sign-out paths, and no full tsc, Jest or Go run has happened since round 375.
+- 2026-12-10 01:26 Included the DECISIONS.md line 1299 correction because the round 376 report flagged it as now wrong; it is a text-only change.
+- 2026-12-10 01:26 Left the Row 42 follow-up and the queue test-isolation issue for later rounds, because a checkpoint should not mix in behaviour changes.
+- 2026-12-10 01:26 Counted the checkpoint toward the soak only if it is clean; any new app bug resets the counter to 0 of 10.
