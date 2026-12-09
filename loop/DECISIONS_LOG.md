@@ -21168,3 +21168,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:56 Chose the handover NEXT item: FeatureRatingForm is the last MultiSelectField user not yet checked for the quick-tap drop, and it is a small, testable change.
 - 2026-12-10 09:56 Kept the rule that the soak counter stays at 0 until this round reports clean; a clean result adds 1, a new bug resets it.
 - 2026-12-10 09:56 Did not add a live Gemini call; that stays in row 20 under the 30 a day budget.
+- 2026-12-10 09:57 Chose the checkpoint first: the last full run was round 485 and 486 to 488 touched shared quick-tap code.
+- 2026-12-10 09:57 Round 488 counted as a clean checked hunt (guard test, no bug), so the soak counter moves from 0 to 1 of 10.
+- 2026-12-10 09:57 The 8 Dec header reopens Rows 36, 39, 41 and 42. The BUILT status in the old notes is not trusted until each row's numbered items are audited, so Row 42 is audited next round.
+- 2026-12-10 09:57 Rows 37 and 38 are out of the loop (body3d project). Body code is not touched.
+- 2026-12-10 09:57 Live Gemini label check stays an owner check; the label prompt is untested live until Isa runs it.
