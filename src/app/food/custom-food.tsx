@@ -37,6 +37,8 @@ export default function CustomFoodScreen() {
   // A blank protein, carbs or fat is not known, and would save as 0 g nobody measured (row 42).
   const macroBlank = [macros.protein, macros.carbs, macros.fat].some((v) => v.trim() === '');
   const canSave = name.trim().length > 0 && calorieNum > 0 && !macroBlank;
+  // One reason at a time for Save being off: a blank energy first, then the blank macros.
+  const neededKey = macros.calories.trim() === '' ? 'customFood.caloriesNeeded' : macroBlank ? 'customFood.macrosNeeded' : null;
   const unknownMark = figureText(null, String);
 
   // The sheet stays mounted until navigation finishes, so a second tap in that time would
@@ -108,9 +110,9 @@ export default function CustomFoodScreen() {
         </View>
       </View>
 
-      {macroBlank ? (
+      {neededKey ? (
         <Text variant="footnote" color={color.secondaryLabel}>
-          {t('customFood.macrosNeeded')}
+          {t(neededKey)}
         </Text>
       ) : null}
 

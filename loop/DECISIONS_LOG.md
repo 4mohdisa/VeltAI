@@ -21057,3 +21057,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:15 Row 41 status conflict: the notes say DIFFERENT, the round 459 report says BUILT. Claude Code sets it to the word the numbered items support, with an owner check pending note if only Isa's licence items remain.
 - 2026-12-10 09:15 The official 'Powered by Strava' file is not in the repo and needs Isa's zip, so it goes to owner checks, not to a build step.
 - 2026-12-10 09:15 Jev advisory only. Its 60% ask and 32% stop do not apply: ask is never used, and stop is blocked while Row 31 is PARTIAL.
+- 2026-12-10 09:17 Chose the checkpoint because the automatic check flagged the last report as partly done and the loop note asks for one checkpoint task only (no files changed).
+- 2026-12-10 09:17 Jev suggested stop (60%). Kept run: Row 31 is PARTIAL and Row 41 is DIFFERENT, and the brief says never stop while a row is not BUILT or EXACT. Jev is advisory only.
+- 2026-12-10 09:17 Row 41 status stays DIFFERENT (report of round 460): the Powered by Strava file, the Connect with Strava button, WHOOP files and Apple artwork are not in the repo. Step 2 waits for the file, so the custom-food hunt goes next.
+- 2026-12-10 09:17 Counter unchanged at 0 of 10: checkpoints do not change it.
+- 2026-12-10 09:17 Handover file still lists useWeighIns as existing; deleted in round 458. Fix at next handover.
+- 2026-12-10 09:17 Run, not stop: Row 31 is PARTIAL and Row 41 is DIFFERENT, and the rules forbid stopping while either is open. Jev's stop signal is advisory only.
+- 2026-12-10 09:17 Row 41 step 2 needs Isa's Powered by Strava file, so the custom food hunt is the next round.
+- 2026-12-10 09:17 Prompt rewritten after the rejection: it names loop/phase4, forbids branch changes, pushes and git commands, and says to report BLOCKED if the branch is wrong.
+- 2026-12-10 09:17 Round 462 is a hunt round. A clean result adds 1 to the soak counter (0 to 1 of 10).

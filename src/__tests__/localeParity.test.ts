@@ -251,7 +251,8 @@ const ENGLISH_ONLY = new Set([
   'food.energyUnknownHint',
   // Why the Food tab's one-tap add logs nothing for a search hit missing a macro (src/app/(tabs)/food.tsx).
   'food.macrosUnknownHint',
-  // Why the custom food Save is off while protein, carbs or fat is blank (src/app/food/custom-food.tsx).
+  // Why the custom food Save is off while calories, or protein, carbs or fat, is blank (src/app/food/custom-food.tsx).
+  'customFood.caloriesNeeded',
   'customFood.macrosNeeded',
   // Why the label scan Save is off while calories, protein, carbs or fat is blank (src/app/food/label-scan.tsx).
   'labelScan.figuresNeeded',
