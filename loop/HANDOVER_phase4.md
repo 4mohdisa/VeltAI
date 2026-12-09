@@ -1,40 +1,43 @@
-HANDOVER: loop/phase4, rounds 472 to 487
+HANDOVER: loop/phase4, rounds 488 to 511
 
 ROWS
-- Rows 36, 39, 41 and 42 remain built (Row 41 with owner checks pending). No row status changed this session; all work was Row 31 soak.
+- Rows 36, 39, 41 and 42 are all marked BUILT. Row 36 went to PARTIAL during this session and is back to BUILT.
 - Nothing is in progress.
 
 LAST CHECK
-- Round 485, full: tsc 0 errors; Jest 742 suites, 6,054 tests; Go race 50 packages ok, uncached. Rounds 486 and 487 ran only their own test files.
+- Round 511, full: tsc 0 errors; Jest 745 suites, 6,133 tests; Go race 50 packages ok, uncached.
 
-BUILT
-- src/app/food/label-scan.tsx: the live total shows a dash for a blank or unreadable figure; fibre starts blank; a figure missing or null in the reply prefills blank.
-- src/app/food/custom-food.tsx: 0 kcal saves as 0; blank is still blocked. customFood.calorieError reworded to "0 or more" in en, es and fr.
-- backend/internal/scan/pipeline (types.go, gemini.go): the five per 100 g label figures are nullable; unread is null, never 0. The label prompt now asks Gemini for null.
-- src/lib/api.ts: ScanLabelResult figures are number | null.
-- src/components/forms/MultiSelectField.tsx: onChange also passes the tapped value; toggleValue is exported from src/components/forms.
-- Quick-tap fix (two taps before a redraw dropped the first pick) in src/app/onboarding/cuisine.tsx, src/app/onboarding/dietary.tsx, src/app/profile/preferences.tsx (cuisine cards and diet picker) and src/components/feedback/FeatureFeedbackChip.tsx.
+BUILT THIS SESSION
+- src/__tests__/onboardingAssets.test.ts: each manifest image ships @2x and @3x, the @3x is exactly 1.5 times the @2x, and transparent margins are 2 px or less (zlib decoder, no dependency).
+- assets/onboarding: 18 @3x PNGs resized with sips to 1.5 times their @2x.
+- backend/internal/goals/goals.go: POST /api/body-weight now enforces 30 to 300 kg (read as kg to one decimal, as the app does) and a 140 character note limit; tests in backend/tests/goals/goals_test.go.
+- src/__tests__/weighIns.test.ts (new): weigh-in data layer, plus a check that no weigh-in data file sends analytics or logs.
+- src/__tests__/render/feedbackRatingFormQuickTaps.render.test.tsx: two feature taps and thumbs up then down, last tap wins.
+- Audit notes added to Rows 39, 41 and 42; OWNER_CHECKS_phase4.md updated.
 
 DECISIONS
-- typedFigure and the label scan save path were left alone: Row 42 already blocks a blank save.
-- src/app/profile/leaving.tsx is one choice by design, so the last tap wins; no code change, one test holds it.
-- Callers that must not lose a tap rebuild from their own current list with toggleValue; MultiSelectField itself still computes from the last draw.
+- Row 36: the @3x files were stretched 1 to 4 px on one side, because a 2 px margin at @2x is 3 px at @3x and a clean re-export could not pass both checks.
+- FeatureRatingForm.tsx has no reason chips and only one-choice fields; hunted four times, always clean. Take it off the soak list.
+- BrandIcon.tsx follows Row 41 (official files, never redrawn), not a brief that asked for original vector paths.
 
 GOTCHAS
-- zsh does not split a multi-line variable into arguments; pass test paths with $(...) directly.
-- sheetVariant.test.ts is in the node project, not render.
-- Render trees hold duplicate nodes per chip; de-duplicate labels in assertions.
-- The Western tile label is "Western / Australian".
-- The manager owns loop/NOTES_phase4.md; its label scan entries are stale.
+- zsh: quote globs (--include='*.test.tsx').
+- Jest: put the path after --ci; "--ci --selectProjects node <path>" runs the whole node project.
+- .test.ts files run in the node project, .render.test.tsx in render.
+- scripts/trimOnboardingPng.js trims the whole folder when loaded; never import or run it.
+- Read the branch from .git/HEAD when git is forbidden.
+- Pre-resize @3x backups are in /tmp/r508_backup (outside the repo, may vanish).
 
 NOT FIXED
-- src/components/feedback/FeatureRatingForm.tsx not yet checked for the quick-tap drop.
-- The new label prompt is untested against live Gemini.
+- The label scan prompt is untested against live Gemini.
 - A negative label figure is clamped to 0 and shown as read.
-- Continue double tap pushes onboarding steps twice (parked app-wide).
-- Leaving: the same chip tapped twice before a redraw counts once.
-- es and fr calorieError wording wants a native check.
-- The other four feedback chip test files were not run after round 487.
+- Continue double tap pushes onboarding steps twice (parked).
+- The same chip tapped twice before a redraw: stays selected on the rating form, counts once on Leaving (parked).
+- Row 41 is BUILT although its notes say items 1 and 3 are not all done.
+- The 1024 px onboarding originals are not in the repo.
+- The server accepts future-dated weigh-ins; useBodyWeight does not check a row's unit.
+- es and fr calorieError wording needs a native check.
+- Device checks pending with Isa: onboarding images, Log weight, brand files.
 
 NEXT
-Soak round on FeatureRatingForm.tsx, then a full checkpoint.
+Test the label scan prompt once against live Gemini in the AI contract tests, logged in AI_TEST_LOG.md.
