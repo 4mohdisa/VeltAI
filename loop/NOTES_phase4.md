@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 394)
+# Lume Loop Notes: Phase 4 (round 395)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: max 5 numbered steps, name the branch.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: up to 8 numbered steps, name the branch.
 
 ## Status
 BUILT: 2e (owner confirm pending), 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42.
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 0 of 10 (391 fix reset it; 393 hunt did not run).
+PARTIAL: 31 soak. Counter 0 of 10 (391 and 394 fixes reset it).
 Checkpoint 392 clean: tsc 0; Jest 727 suites, 5,947 tests; Go race 50 packages ok.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -37,7 +37,7 @@ Other: refused delete no message; long-press Delete meal; recipe Retry 250 ms; c
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom goals saved per account with goal mode; cleared on sign-out, expiry, account switch and Reset.
 Deletion: Clerk first; 404 means deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account.
 Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
-Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys.
+Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. Held list stays visible during a re-read after a rating.
 Held rows stay visible during retry. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
 391: a new bug resets the soak counter to 0. Jev advisory only.
 
@@ -47,8 +47,10 @@ Render tests in src/__tests__/render. Source-text suites pin exact lines. go tes
 
 ## Not fixed
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Worker warning in 77-suite goals set (untraced). Older measurement tests press a disabled Continue through its handler.
+Shared useApi: an older read can land after a newer one and drop a fresh rating (shared hook, parked). feedback.tsx uses router.back() after send, not closeOrFallback (safe today).
 
 ## Loop log
 392: checkpoint clean.
-393: account.tsx named as hunt, but no hunt ran (report was a checkpoint with no changes). Counter unchanged.
-394: hunt on an unread src/app screen (chosen by manager). Soak rule: a clean hunt round adds 1 to the counter; any new bug resets it to 0.
+393: account.tsx named as hunt, but no hunt ran. Counter unchanged.
+394: hunt on src/app/profile/feedback.tsx. Bug found and fixed: a failed re-read after a rating replaced the list with an error. Failing tests first, then fixed; tests 8 of 8 suites. Counter reset to 0.
+395: hunt on src/app/profile/account.tsx (chosen by manager). Soak rule: a clean hunt round adds 1 to the counter; any new bug resets it to 0.

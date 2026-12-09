@@ -20775,3 +20775,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:00 Chose a bug hunt on an unread screen because the Subscription limits need a shared hook change that Isa has not approved.
 - 2026-12-10 04:00 Prompt kept to 5 numbered steps and names the loop/phase4 branch, after the last prompt was rejected for 6 steps and no branch rule.
 - 2026-12-10 04:00 No simulator flow this round (row 23 and soak rounds only, per Isa's override 7).
+- 2026-12-10 04:03 Chose the account.tsx hunt: round 393 named it, round 394 hunted a different screen, and this follows the rotation of unread screens.
+- 2026-12-10 04:03 Kept the useApi older-read race out of scope: it lives in a shared hook and the current rule is screen-only fixes; parked under Not fixed.
+- 2026-12-10 04:03 Kept router.back() on feedback.tsx out of scope: the report says it is safe today; parked under Not fixed.
+- 2026-12-10 04:03 Soak counter stays at 0: round 394 found a new bug (feedback.tsx held list lost on failed re-read), which resets it. Counter only moves up again after clean hunts.
+- 2026-12-10 04:03 Full checkpoint not forced this round; it is the next candidate once two more hunts are clean or a fix touches shared code.
