@@ -21267,3 +21267,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:21 Took FeatureRatingForm off the soak list: four clean hunts with the same result.
 - 2026-12-10 10:21 Kept the soak counter at 2 of 10; a checkpoint does not change it under the counter rule.
 - 2026-12-10 10:21 Trimmed the notes to fit the 600 word limit. Decisions and the blocked list are kept in full meaning.
+- 2026-12-10 10:22 Row 41 reopened to PARTIAL check under the strict rule: it was BUILT while its notes say items 1 and 3 are open.
+- 2026-12-10 10:22 Owner-only items (brand licence and official files) go to OWNER_CHECKS_phase4.md, not the row.
+- 2026-12-10 10:22 Live Gemini label scan test comes next, after Row 41, within the 30 a day cap.
+- 2026-12-10 10:22 Counter stays 2 of 10 for row 31; this round is a row fix, not a clean hunt.
+- 2026-12-10 10:23 Chose Row 41 over the live Gemini test: the strict rule says a reopened row comes first, and it is the top item in Next.
+- 2026-12-10 10:23 Rewrote the rejected prompt to 5 numbered steps (the loop limit) and added the loop/phase4 branch rule.
+- 2026-12-10 10:23 Row 41 owner items go to OWNER_CHECKS_phase4.md, not built, so the row can close without them.
+- 2026-12-10 10:23 No live AI call this round: the label scan test waits for its own round inside the 30 a day cap.

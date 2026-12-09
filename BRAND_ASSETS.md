@@ -73,7 +73,9 @@ its rules.
     Health data": Health data belongs to the user.
 - Official files: the icon artwork is on the HealthKit Human Interface Guidelines page and the badge
   artwork on the Works with Apple Health page; neither download link was readable by the loop.
-- Why parked: Lume is not HealthKit-enabled yet (row 11's real provider and Settings switch are not
-  built, and the entitlement was still in review), and the licence must be accepted by the owner. No
-  Apple artwork is in the repo. See OWNER_CHECKS_phase4.md.
-- Until then: `BrandIcon` renders nothing for Apple Health, and no screen shows a Health mark.
+- Why parked: the licence must be accepted by the owner, and the artwork is only for a
+  HealthKit-enabled app, which needs HealthKit on the app ID. No Apple artwork is in the repo. See
+  OWNER_CHECKS_phase4.md.
+- Until then: `BrandIcon` renders nothing for Apple Health. The Apple Health card on Connected apps
+  (`src/app/profile/integrations.tsx`) shows the app's own generic heart glyph, which is not Apple
+  artwork, and Settings and Goals name Apple Health in words only.
