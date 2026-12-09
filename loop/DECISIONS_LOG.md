@@ -21049,3 +21049,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:12 Trend chart on the Your progress card through a failed re-read is a Goals screen change, one component per prompt: parked under Weigh-ins for after the next checkpoint.
 - 2026-12-10 09:12 Round 457 counts as a fix, not a clean hunt: the soak counter stays at 0 of 10.
 - 2026-12-10 09:12 No full checkpoint this round; the last full checkpoint was round 456. Next full checkpoint after the Row 39 cleanup.
+- 2026-12-10 09:14 Chose Row 41 over the Parked weigh-in chart fix, because Isa's 8 Dec order puts Row 41 next and Row 39 is already BUILT.
+- 2026-12-10 09:14 Chose Row 41 over a full checkpoint: the counter rule says checkpoints do not change the soak counter. A full checkpoint is due soon and will be scheduled after Row 41.
+- 2026-12-10 09:14 Limited Row 41 to the Strava logo only, because no WHOOP file may be added without Isa's terms and no Apple artwork is approved.
+- 2026-12-10 09:14 Row 41 stays DIFFERENT until all its steps are done. Only the Strava licence and WHOOP terms go to OWNER_CHECKS_phase4.md.
