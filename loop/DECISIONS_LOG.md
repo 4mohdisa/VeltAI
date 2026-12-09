@@ -20973,3 +20973,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:07 Skipped useGymRange: it is a shared hook (rule: shared hooks unchanged) and is listed Blocked on Isa.
 - 2026-12-10 05:07 Kept the custom food hint wording and the all-three-macros rule as owner checks, since Isa has not decided them.
 - 2026-12-10 05:07 Counter stays at 0 of 10: the 439 blank-figure fix was a new bug, and a close-out round is not a clean hunt.
+- 2026-12-10 05:09 Chose Row 36: Isa's 8 Dec order is 42, 36, 39, 41, and Row 42 is now BUILT per the latest report.
+- 2026-12-10 05:09 Stop is not allowed: Row 31 is PARTIAL and rows 36, 39 and 41 are not BUILT.
+- 2026-12-10 05:09 Jev suggested run 41%, ask 30%, stop 29%: ignored 'ask' (never allowed) and 'stop' (rows still open). Run matches Isa's explicit order.
+- 2026-12-10 05:09 Row 36 prompt forbids body folders, git commands and es or fr edits, per the standing rules.
+- 2026-12-10 05:09 Row 36 gate: type check and changed-file Jest only. No simulator flow, which is reserved for row 23 and the soak.
+- 2026-12-10 05:09 Loop rejected the round 441 prompt (8 steps, two screens). Kept to 5 numbered steps and one component this round, following the loop's stricter limit over the older 8 step line in the brief.
+- 2026-12-10 05:09 Row 36 split: this round builds the shared component only; onboarding screens are wired one per round, so the work stays small.
+- 2026-12-10 05:09 Row 36 set to PARTIAL until onboarding uses the component.
+- 2026-12-10 05:09 No simulator flow for Row 36, as Isa's override 7 says (flows only in row 23 and the soak rows).
