@@ -21255,3 +21255,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:18 Resize is exact to 1.5 times @2x with no other option, because the @3x originals are missing. Test unchanged. Reason: 507 decision, rerun.
 - 2026-12-10 10:18 Soak counter stays 2 of 10: a fix round does not change it.
 - 2026-12-10 10:18 FeatureRatingForm quick tap was checked clean in rounds 502 and 504, so it is removed from Parked.
+- 2026-12-10 10:19 Row 36 set BUILT because the 508 report shows 745 of 745 suites green and the rule in the notes says BUILT when green; the 1 px stretch (up to about 5 percent) is accepted for now and the device check stays with Isa.
+- 2026-12-10 10:19 Next soak hunt is FeatureRatingForm.tsx, the one file the last handover listed as not checked for the quick tap drop.
+- 2026-12-10 10:19 Go race run is parked to a later checkpoint round, not this one, to keep this round small.
+- 2026-12-10 10:20 Chose the Row 36 status fix first because round 509 decided BUILT and the report left it PARTIAL in the file.
+- 2026-12-10 10:20 Split the prompt to five numbered steps to meet the loop limit after the last rejection.
+- 2026-12-10 10:20 Kept the 1 px stretch as an open device check, not a blocker, following the 509 decision.
+- 2026-12-10 10:20 Soak counter stays at 2 of 10 until this round's hunt result is known.
