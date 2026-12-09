@@ -45,8 +45,6 @@ jest.mock('expo-camera', () =>
   jest.requireActual<typeof import('./cameraMock')>('./cameraMock').cameraMock(() => mockTakePicture),
 );
 
-const NUMBER_LABELS = ['Serving size', 'Calories per serving', 'Protein (g)', 'Carbs (g)', 'Fat (g)', 'Fibre (g)'];
-
 const settle = async () => {
   await act(async () => {
     await new Promise((r) => setImmediate(r));

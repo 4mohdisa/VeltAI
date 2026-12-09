@@ -37,7 +37,7 @@ import { mealSlotName } from '@/lib/mealSlotName';
 import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { typedFigure, typedNumber } from '@/lib/food/customFoodValues';
-import { figureText } from '@/lib/food/detailSubject';
+import { figureText, isKnownFigure } from '@/lib/food/detailSubject';
 import { queueSession } from '@/lib/offline/queue';
 import { useStillHere } from '@/lib/useMounted';
 import type { MealSlot } from '@/lib/mock/data';
@@ -88,15 +88,16 @@ export default function LabelScanScreen() {
   // Convert the API's per-100g values back to PER SERVING (serving_size_g<=0 → 100).
   const prefillFrom = (r: ScanLabelResult) => {
     const size = r.serving_size_g > 0 ? r.serving_size_g : 100;
-    const per = (v: number) => round1((v * size) / 100);
+    // A figure the reply left out prefills its field blank, as unread, never as "NaN" or 0.
+    const per = (v: number | null | undefined, round = round1) => (isKnownFigure(v) ? String(round((v * size) / 100)) : '');
     setFoodName(r.food_name);
     setServingSize(String(round1(size)));
     setServingUnit('g');
-    setCalories(String(Math.round((r.calories_per_100g * size) / 100)));
-    setProtein(String(per(r.protein_per_100g)));
-    setCarbs(String(per(r.carbs_per_100g)));
-    setFat(String(per(r.fat_per_100g)));
-    setFibre(String(per(r.fibre_per_100g)));
+    setCalories(per(r.calories_per_100g, Math.round));
+    setProtein(per(r.protein_per_100g));
+    setCarbs(per(r.carbs_per_100g));
+    setFat(per(r.fat_per_100g));
+    setFibre(per(r.fibre_per_100g));
     setBand(bandFor(r.confidence));
   };
 

@@ -1,12 +1,13 @@
 // Hunt round 1474: the label scan review (src/app/food/label-scan.tsx) sent the label's
 // fibre to the server but left it off the row it puts in the day, so the day's fibre total
 // missed it until the next read, and a queued save until it synced. The row now carries
-// the same fibre as the write; a blank fibre stays unknown on both.
+// the same fibre as the write; a blank fibre stays unknown on both. Round 474: a reply with
+// no fibre_per_100g prefills a blank fibre field, not "NaN", and still saves.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import LabelScanScreen from '@/app/food/label-scan';
 import en from '@/lib/i18n/locales/en.json';
-import { act, findAll, renderScreen } from './helpers';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
@@ -102,6 +103,30 @@ test('a blank fibre stays unknown on the row and the write', async () => {
   act(() => pressSave(tree));
   await settle();
   const [, item, body] = mockSaveFoodLog.mock.calls[0];
+  expect(body.fibre).toBeUndefined();
+  expect('fibre' in item).toBe(false);
+});
+
+test.each([undefined, null])('a reply with fibre_per_100g %p shows a blank fibre field, no NaN, and saves without fibre', async (fibre) => {
+  mockScanLabel.mockResolvedValue({
+    food_name: 'Rolled Oats',
+    serving_size_g: 100,
+    calories_per_100g: 370,
+    protein_per_100g: 13,
+    carbs_per_100g: 60,
+    fat_per_100g: 7,
+    fibre_per_100g: fibre,
+    confidence: 90,
+  });
+  const tree = await openReview();
+  const [field] = findAll(tree, (p) => p.label === en.labelScan.fibre && typeof p.onChangeText === 'function');
+  expect(field.props.value).toBe('');
+  expect(allText(tree)).not.toContain('NaN');
+  expect(findAll(tree, (p) => p.value === 'NaN')).toHaveLength(0);
+  act(() => pressSave(tree));
+  await settle();
+  const [, item, body] = mockSaveFoodLog.mock.calls[0];
+  expect(body).toMatchObject({ calories: 370, protein: 13, carbs: 60, fat: 7 });
   expect(body.fibre).toBeUndefined();
   expect('fibre' in item).toBe(false);
 });
