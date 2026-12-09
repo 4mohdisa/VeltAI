@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 380, 10 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 382, 10 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands.
 
 ## Status
-BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42, 2e (owner confirm pending on saving goal mode).
+BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42 (follow-up in progress, round 382), 2e (owner confirm pending on saving goal mode).
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 3 of 10 (378 and 379 clean). Any new app bug resets to 0. Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
-Open: Row 42 follow-up: older measurement tests press disabled Continue through its handler; move them to the disabled path.
+PARTIAL: 31 soak. Counter 0 of 10 (reset at 380: scan calibration bugs). Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
+Open: Row 42 follow-up (382): older measurement tests press disabled Continue. Test-only fix.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -19,6 +19,7 @@ Goals: confirm Recommended-to-Custom keeps typed numbers; confirm macros re-spli
 es and fr still English (fallback): Week chart title, VoiceOver summary, Daily net day labels.
 
 ## Blocked on Isa (do not retry)
+Scan calibration (backend, round 380): (1) topCorrectedFoods can list one food under both eat more and eat less when under 6 foods are corrected. Fix: HAVING avg > 0 for under, < 0 for over; update correction_test.go:105-109, learning_store_pg_test.go:126-130, scan_test.go:276; check internal/ai/compute.go. (2) % of scans can pass 100%. Fix: count distinct corrected sessions in the same 90 days, or relabel.
 Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign (incl. Daily net hyphen), unknown units (also kg-only exercise weights), whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
 Ask Lume 402 false no-answer. aiBrain 403 consent push plain navigate. Label scan 402 router.back. App-wide double back. saveScannedItem row-ready check. Privacy AI switch on failed read. Saved meals servings choice. Unread queue. Deep links. Meal history back pill. Privacy Back with nothing behind goes home.
 Food tab Retry: calories card and meal history link stay hidden until a read succeeds (product decision).
@@ -34,7 +35,7 @@ Other: refused delete removes row with no message; long-press Delete meal hard t
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets. customGoalsSet keeps user-set custom targets through a look at Recommended. Reset to recommended and sign-out clear it. kJ kept as fractional kcal. resetGoalsToAi never zeros.
-Custom goals: saved per account (lume.customGoals.<account id>, secureStore) with goal mode. Restored at sign-in; cleared on sign-out, expired session, account switch and Reset.
+Custom goals saved per account (lume.customGoals.<account id>, secureStore) with goal mode. Restored at sign-in; cleared on sign-out, expired session, account switch and Reset.
 Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets.
 Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys.
@@ -43,14 +44,15 @@ Held rows stay visible during retry; skeleton only when loading and nothing held
 Training energy follows the energy unit. Week, Energy, Training show skeleton over stale held days after 7+ days away.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept).
 Row 36: re-export from originals; originals kept in /tmp (re-downloadable from MANIFEST.json) so the asset size test passes.
-Jev advisory only.
+Round 380 flag: open part is a backend change needing Isa, so parked, not a follow-up round.
+382: Jev stop advice overridden; Row 31 is PARTIAL. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
 Render tests: src/__tests__/render/*.render.test.tsx. New hooks go in src/lib/data/index.ts; many tests mock expo-router locally, so add the hook to each copy.
 BSD sed has no \b; use perl. Source-text suites pin exact lines: grep src/__tests__ for the file name. go test without -count=1 reuses cached results.
 To prove a test fails on old code, swap the old condition back temporarily, then restore. New en-only key goes on ENGLISH_ONLY. allText throws on Today; use findAll.
-Mocked fetch that never settles triggers the Jest worker exit warning. --selectProjects swallows file paths that follow it.
+Mocked fetch that never settles triggers the Jest worker exit warning. --selectProjects swallows file paths that follow it; put --ci after it.
 
 ## Not fixed
 Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified.
@@ -62,6 +64,8 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 350-375: checkpoints clean; held-row and unit fixes with render tests; Goals fix (369); Row 42 built (370); Row 36 Cuisines sheet and clay re-export (372-374).
 376: custom goal persistence built and tested.
 377: full checkpoint clean. Soak counter 1 of 10.
-378: bug hunt on food/history.tsx: no bug. Soak counter 2 of 10.
-379: bug hunt on src/app/gym/exercise-progress.tsx: no new bug, no files changed. Soak counter 3 of 10.
-380: bug hunt on src/app/profile/scan-calibration.tsx (in progress).
+378: bug hunt food/history.tsx: no bug. Counter 2.
+379: bug hunt exercise-progress.tsx: no new bug. Counter 3.
+380: bug hunt scan-calibration.tsx: two backend bugs found (Blocked on Isa). Counter reset to 0.
+381: Row 42 follow-up started; the report was partly done and not finished.
+382: prompt rewritten to 5 steps and loop/phase4-only rule after rejection; Row 42 follow-up round.

@@ -21,9 +21,10 @@ function enter(age: string) {
   const tree = renderScreen(<MeasurementsScreen />);
   const field = findAll(tree, (p) => p.label === m.ageLabel && typeof p.onChangeText === 'function')[0];
   act(() => (field.props.onChangeText as (t: string) => void)(age));
-  act(() => (buttonWithTitle(tree, m.continue)!.props.onPress as () => void)());
   return tree;
 }
+
+const continueButton = (tree: ReturnType<typeof renderScreen>) => buttonWithTitle(tree, m.continue)!;
 
 const storedAge = () => useOnboardingStore.getState().age ?? null;
 
@@ -44,6 +45,7 @@ test.each([
   ['a 400 digit age', '9'.repeat(400)],
 ])('%s never stores NaN or Infinity, and does not continue', (_, age) => {
   const tree = enter(age);
+  expect(continueButton(tree).props.disabled).toBe(true);
   const stored = storedAge();
   expect(stored === null || Number.isSafeInteger(stored)).toBe(true);
   // The box may echo what was typed ("Infinity"); everything else must not.
@@ -52,7 +54,8 @@ test.each([
 });
 
 test('a valid age stores the whole number and continues', () => {
-  enter(' 30 ');
+  const tree = enter(' 30 ');
+  act(() => (continueButton(tree).props.onPress as () => void)());
   expect(storedAge()).toBe(30);
   expect(router.push).toHaveBeenCalled();
 });

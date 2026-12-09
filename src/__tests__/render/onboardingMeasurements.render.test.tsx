@@ -48,9 +48,16 @@ test.each([
   expect(has(tree, 'accessibilityLabel', m.weightKgA11y)).toBe(true);
   expect(has(tree, 'placeholder', m.agePlaceholder)).toBe(true);
 
+  // Continue opens once age, height and weight are valid; sex is still unanswered, so the
+  // press stays here. Clearing the three after it brings up each required message.
+  const box = (key: 'label' | 'accessibilityLabel', value: string) =>
+    findAll(tree, (p) => p[key] === value && typeof p.onChangeText === 'function')[0];
+  const fields = [box('label', m.ageLabel), box('accessibilityLabel', m.heightCmA11y), box('accessibilityLabel', m.weightKgA11y)];
+  fields.forEach((field, i) => act(() => (field.props.onChangeText as (t: string) => void)(['30', '180', '70'][i])));
   const cont = buttonWithTitle(tree, m.continue);
-  expect(cont).toBeDefined();
+  expect(cont!.props.disabled).toBe(false);
   act(() => (cont!.props.onPress as () => void)());
+  fields.forEach((field) => act(() => (field.props.onChangeText as (t: string) => void)('')));
   const afterPress = allText(tree);
   for (const message of [m.ageRequired, m.sexRequired, m.heightRequired, m.weightRequired]) {
     expect(afterPress).toContain(message);

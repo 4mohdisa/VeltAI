@@ -24,9 +24,12 @@ function enter(feet: string, inches: string) {
     findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
   act(() => (field(m.heightFeetA11y).props.onChangeText as (t: string) => void)(feet));
   act(() => (field(m.heightInchesA11y).props.onChangeText as (t: string) => void)(inches));
-  act(() => (buttonWithTitle(tree, m.continue)!.props.onPress as () => void)());
   return tree;
 }
+
+const continueButton = (tree: ReturnType<typeof renderScreen>) => buttonWithTitle(tree, m.continue)!;
+const pressContinue = (tree: ReturnType<typeof renderScreen>) =>
+  act(() => (continueButton(tree).props.onPress as () => void)());
 
 const storedHeight = () => useOnboardingStore.getState().height_cm ?? null;
 
@@ -38,6 +41,7 @@ test.each([
   ['a decimal', '6.5'],
 ])('5 ft with %s for inches stores no height, shows the inches error and does not continue', (_, inches) => {
   const tree = enter('5', inches);
+  expect(continueButton(tree).props.disabled).toBe(true);
   expect(storedHeight()).toBeNull();
   expect(allText(tree)).toContain(inchesError);
   expect(router.push).not.toHaveBeenCalled();
@@ -45,13 +49,14 @@ test.each([
 
 test('5 ft with blank inches is 5 ft flat: 152 cm is stored and Continue moves on', () => {
   const tree = enter('5', '');
+  pressContinue(tree);
   expect(storedHeight()).toBe(152);
   expect(allText(tree)).not.toContain(inchesError);
   expect(router.push).toHaveBeenCalled();
 });
 
 test('5 ft 6 in stores 168 cm and Continue moves on', () => {
-  enter('5', '6');
+  pressContinue(enter('5', '6'));
   expect(storedHeight()).toBe(168);
   expect(router.push).toHaveBeenCalled();
 });

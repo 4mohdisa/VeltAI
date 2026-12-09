@@ -20713,3 +20713,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:35 Counted round 379 as clean (no new bug, no file changed), so the soak counter is 3 of 10.
 - 2026-12-10 03:35 Jev ranked ask above run. Ask is not allowed by the brief and Isa's standing rule is park and carry on, so run is kept.
 - 2026-12-10 03:35 Did not restart the older measurement test cleanup; it is an open follow-up, not a soak task, and is kept in Open.
+- 2026-12-10 03:38 Jev ranked the Row 42 follow-up first at 88%. I agree: it is a test only change, needs no approval, and it is the one open item on a row marked BUILT.
+- 2026-12-10 03:38 The automatic flag on round 380 (partly done) is handled by the parking rule: its open part is a backend change that needs Isa, so it is parked under Blocked on Isa, not given a follow-up round.
+- 2026-12-10 03:38 Soak counter reset to 0 of 10: round 380 found two bugs on the scan calibration screen. Both come from backend numbers, so no app change was made.
+- 2026-12-10 03:38 Backend bugs are parked, not fixed, because the rule is to never ask and a backend change needs Isa's approval. The report's proposed fixes are recorded in Blocked on Isa.
+- 2026-12-10 03:38 382: rejected prompt rewritten to 5 numbered steps and to state loop/phase4 only, as the loop note requires.
+- 2026-12-10 03:38 382: Jev stop 41% (advisory) overridden: Row 31 is PARTIAL and the stop rules forbid stopping; the chosen task is test only and can be finished in one round.
+- 2026-12-10 03:38 382: Row 42 follow-up is the one allowed follow-up round; if it still fails, the leftover is parked, not repeated.
+- 2026-12-10 03:38 382: the disabled-Continue regression test is proven by a temporary removal of the rule, then restored.

@@ -29,12 +29,17 @@ test('SYMPTOM 2: a disabled Continue on an empty form states its reason', () => 
   expect(allText(tree)).toContain('To continue, add: Age, Height, Current weight');
 });
 
-test('SYMPTOM 2: pressing Continue with an empty form states the specific reason per field', () => {
+test('SYMPTOM 2: pressing Continue, then clearing the age, states the specific reason per field', () => {
   const tree = renderScreen(<MeasurementsScreen />);
   // Nothing is shouted at an untouched form.
   expect(allText(tree)).not.toContain('Enter your age');
 
+  // Continue opens once age, height and weight are valid; sex is still unanswered.
+  typeIn(tree, 'Age', '30');
+  typeIn(tree, 'Height in centimetres', '180');
+  typeIn(tree, 'Current weight in kilograms', '70');
   TestPress(buttonWithTitle(tree, 'Continue')!);
+  typeIn(tree, 'Age', '');
 
   // The exact messages, next to the offending fields — not a generic toast,
   // and emphatically not silence.
@@ -107,7 +112,7 @@ test('Arabic-Indic and Devanagari digits in the weight are refused as invalid, n
     const weight = findAll(tree, (p) => p.accessibilityLabel === 'Current weight in kilograms')[0];
     act(() => (weight.props.onChangeText as (t: string) => void)(typed));
     TestPress(findAll(tree, (p) => p.accessibilityLabel === 'lb')[0]);
-    TestPress(buttonWithTitle(tree, 'Continue')!);
+    expect(buttonWithTitle(tree, 'Continue')!.props.disabled).toBe(true);
     expect(useOnboardingStore.getState().weight_kg ?? null).toBeNull();
     expect(allText(tree)).not.toContain('NaN');
   }
@@ -194,7 +199,10 @@ test('SYMPTOM 1: height, weight and units persist in canonical form as they chan
 
 test('ITEM 7: the screen never routes to a legal or consent screen', () => {
   const tree = renderScreen(<MeasurementsScreen />);
-  TestPress(buttonWithTitle(tree, 'Continue')!); // blocked path
+  typeIn(tree, 'Age', '30');
+  typeIn(tree, 'Height in centimetres', '180');
+  typeIn(tree, 'Current weight in kilograms', '70');
+  TestPress(buttonWithTitle(tree, 'Continue')!); // blocked path: sex is unanswered
   const targets = [...(router.push as jest.Mock).mock.calls, ...(router.replace as jest.Mock).mock.calls].flat().map(String);
   expect(targets.some((t) => t.includes('legal'))).toBe(false);
   expect(targets.some((t) => t.includes('consent'))).toBe(false);
@@ -202,11 +210,14 @@ test('ITEM 7: the screen never routes to a legal or consent screen', () => {
 
 test('ITEM 1: height and weight are required, each with its own visible reason', () => {
   const tree = renderScreen(<MeasurementsScreen />);
-  // Fill age + sex so ONLY height/weight can be the blockers.
-  act(() => (findAll(tree, (p) => p.label === 'Age')[0].props.onChangeText as (t: string) => void)('30'));
-  TestPress(findAll(tree, (p) => p.accessibilityLabel === 'Male')[0]);
-
+  // Age, height and weight open Continue; sex left unanswered holds the press on this
+  // screen. Clearing height and weight after it leaves them as the only blockers named.
+  typeIn(tree, 'Age', '30');
+  typeIn(tree, 'Height in centimetres', '180');
+  typeIn(tree, 'Current weight in kilograms', '70');
   TestPress(buttonWithTitle(tree, 'Continue')!);
+  typeIn(tree, 'Height in centimetres', '');
+  typeIn(tree, 'Current weight in kilograms', '');
   const text = allText(tree);
   expect(text).toContain('Enter your height');
   expect(text).toContain('Enter your weight');
@@ -230,6 +241,11 @@ test('ITEM 1: a complete form stores exactly what was typed, no substitution', (
   expect(useOnboardingStore.getState().height_cm).not.toBe(170);
   expect(useOnboardingStore.getState().weight_kg).not.toBe(70);
 });
+
+function typeIn(tree: ReturnType<typeof renderScreen>, label: string, text: string): void {
+  const box = findAll(tree, (p) => (p.label === label || p.accessibilityLabel === label) && typeof p.onChangeText === 'function')[0];
+  act(() => (box.props.onChangeText as (t: string) => void)(text));
+}
 
 function TestPress(node: { props: Record<string, unknown> }): void {
   const onPress = node.props.onPress as (() => void) | undefined;
@@ -303,9 +319,7 @@ describe('trailing text after a weight or cm height is refused, as the age box r
 
     expect(errorOf(tree, 'Current weight in kilograms')).toBe('Enter a weight between 30 and 300 kg');
     expect(useOnboardingStore.getState().weight_kg ?? null).toBeNull();
-    jest.mocked(router.push).mockClear();
-    TestPress(buttonWithTitle(tree, 'Continue')!);
-    expect(router.push).not.toHaveBeenCalled();
+    expect(buttonWithTitle(tree, 'Continue')!.props.disabled).toBe(true);
   });
 
   test.each(['180cm', '180 cm', '1 80', '18o'])('cm height "%s" shows the range message, saves no height and blocks Continue', (typed) => {
@@ -315,9 +329,7 @@ describe('trailing text after a weight or cm height is refused, as the age box r
 
     expect(errorOf(tree, 'Height in centimetres')).toBe('Enter a height between 100 and 250 cm');
     expect(useOnboardingStore.getState().height_cm ?? null).toBeNull();
-    jest.mocked(router.push).mockClear();
-    TestPress(buttonWithTitle(tree, 'Continue')!);
-    expect(router.push).not.toHaveBeenCalled();
+    expect(buttonWithTitle(tree, 'Continue')!.props.disabled).toBe(true);
   });
 
   test.each([
@@ -391,13 +403,21 @@ describe('ft/in height messages', () => {
   const fill = (tree: ReturnType<typeof renderScreen>, label: string, text: string) =>
     act(() => (box(tree, label).props.onChangeText as (t: string) => void)(text));
   const shown = (tree: ReturnType<typeof renderScreen>, message: string) => allText(tree).split(JSON.stringify(message)).length - 1;
+  // Age and weight valid, sex unanswered: a press with a valid height stays on this screen.
+  const completeExceptSex = (tree: ReturnType<typeof renderScreen>) => {
+    typeIn(tree, 'Age', '30');
+    typeIn(tree, 'Current weight in kilograms', '70');
+  };
 
   test('both boxes blank: one required message for the pair, nothing saved, Continue blocked', () => {
     const tree = open();
     expect(shown(tree, REQUIRED)).toBe(0);
 
     jest.mocked(router.push).mockClear();
+    completeExceptSex(tree);
+    fill(tree, 'Height, feet', '5');
     TestPress(buttonWithTitle(tree, 'Continue')!);
+    fill(tree, 'Height, feet', '');
 
     expect(shown(tree, REQUIRED)).toBe(1);
     expect(box(tree, 'Height, feet').props.error).toBeUndefined();
@@ -408,7 +428,10 @@ describe('ft/in height messages', () => {
 
   test('cm: the required message still shows once, under the cm box', () => {
     const tree = renderScreen(<MeasurementsScreen />);
+    completeExceptSex(tree);
+    fill(tree, 'Height in centimetres', '180');
     TestPress(buttonWithTitle(tree, 'Continue')!);
+    fill(tree, 'Height in centimetres', '');
 
     expect(shown(tree, REQUIRED)).toBe(1);
     expect(box(tree, 'Height in centimetres').props.error).toBe(REQUIRED);
@@ -416,6 +439,7 @@ describe('ft/in height messages', () => {
 
   test('only feet filled: blank inches count as 0, so there is no message and the height is saved', () => {
     const tree = open();
+    completeExceptSex(tree);
     fill(tree, 'Height, feet', '5');
     TestPress(buttonWithTitle(tree, 'Continue')!);
 
@@ -432,9 +456,6 @@ describe('ft/in height messages', () => {
     expect(box(tree, 'Height, feet').props.error).toBe('Enter a height between 3 and 8 ft');
     expect(box(tree, 'Height, inches').props.error).toBeUndefined();
     expect(shown(tree, REQUIRED)).toBe(0);
-    jest.mocked(router.push).mockClear();
-    TestPress(buttonWithTitle(tree, 'Continue')!);
-    expect(shown(tree, REQUIRED)).toBe(0);
-    expect(router.push).not.toHaveBeenCalled();
+    expect(buttonWithTitle(tree, 'Continue')!.props.disabled).toBe(true);
   });
 });
