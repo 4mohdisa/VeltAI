@@ -1,6 +1,7 @@
 // Round 488: the feature picker on the rating form (src/components/feedback/FeatureRatingForm.tsx,
 // on Help and feedback) is one choice and has no reason chips. Two feature chips tapped before
-// the next draw keep the last one, and that is the feature sent. Guard only: no bug was found.
+// the next draw keep the last one, and that is the feature sent. The thumbs field is one choice
+// too: up then down before the next draw keeps down. Guard only: no bug was found.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FeedbackScreen from '@/app/profile/feedback';
@@ -50,19 +51,30 @@ afterEach(async () => {
   await act(() => setQueueAccount(null));
 });
 
-test('two feature taps before the next draw keep the last one, and it is the one sent', async () => {
+const open = async () => {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <FeedbackScreen />
     </SafeAreaProvider>,
   );
   await settle();
+  // The tree repeats a node per chip, so the first match stands for the chip.
   const byLabel = (label: string, role: string) =>
     findAll(tree, (p) => p.accessibilityLabel === label && p.accessibilityRole === role)[0];
-  const { photo_scan, barcode_scan } = en.feedback.features;
-  const [photo, barcode] = [byLabel(photo_scan, 'checkbox'), byLabel(barcode_scan, 'checkbox')].map(
-    (c) => c.props.onPress as () => void,
-  );
+  const press = (label: string, role: string) => byLabel(label, role).props.onPress as () => void;
+  const send = async () => {
+    await act(async () => press(en.feedback.rating.send, 'button')());
+    await settle();
+  };
+  return { byLabel, press, send };
+};
+
+const { photo_scan, barcode_scan } = en.feedback.features;
+const { up, down } = en.feedback.rating;
+
+test('two feature taps before the next draw keep the last one, and it is the one sent', async () => {
+  const { byLabel, press, send } = await open();
+  const [photo, barcode] = [press(photo_scan, 'checkbox'), press(barcode_scan, 'checkbox')];
   act(() => {
     photo();
     barcode();
@@ -71,9 +83,26 @@ test('two feature taps before the next draw keep the last one, and it is the one
   expect(byLabel(photo_scan, 'checkbox').props.accessibilityState).toEqual({ checked: false });
   expect(byLabel(barcode_scan, 'checkbox').props.accessibilityState).toEqual({ checked: true });
 
-  act(() => byLabel(en.feedback.rating.up, 'button').props.onPress());
-  await act(async () => byLabel(en.feedback.rating.send, 'button').props.onPress());
-  await settle();
+  act(() => press(up, 'button')());
+  await send();
   expect(mockPost).toHaveBeenCalledTimes(1);
   expect(mockPost).toHaveBeenCalledWith(expect.objectContaining({ feature: 'barcode_scan', rating: 'up' }));
+});
+
+test('thumbs up then down before the next draw keeps down, with the feature, and both are sent', async () => {
+  const { byLabel, press, send } = await open();
+  act(() => press(photo_scan, 'checkbox')());
+  const [thumbsUp, thumbsDown] = [press(up, 'button'), press(down, 'button')];
+  act(() => {
+    thumbsUp();
+    thumbsDown();
+  });
+
+  expect(byLabel(up, 'button').props.accessibilityState).toEqual({ selected: false });
+  expect(byLabel(down, 'button').props.accessibilityState).toEqual({ selected: true });
+  expect(byLabel(photo_scan, 'checkbox').props.accessibilityState).toEqual({ checked: true });
+
+  await send();
+  expect(mockPost).toHaveBeenCalledTimes(1);
+  expect(mockPost).toHaveBeenCalledWith(expect.objectContaining({ feature: 'photo_scan', rating: 'down' }));
 });

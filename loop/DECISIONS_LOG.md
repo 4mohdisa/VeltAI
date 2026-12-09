@@ -21212,3 +21212,18 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:09 Jev stop (23%) overridden: Rows 31 and 36 are still PARTIAL, so stop is not allowed by the brief.
 - 2026-12-10 10:09 Ask (65%) not used: the brief forbids questions; the Row 36 size choice stays parked on OWNER_CHECKS_phase4.md.
 - 2026-12-10 10:09 Row 41 audit is a row audit, so the soak counter stays at 1 of 10.
+- 2026-12-10 10:10 Chose the soak task, not the Row 36 size choice, because Row 36 needs Isa's decision and cannot be done by the loop.
+- 2026-12-10 10:10 Kept the Jev ranked task (FeatureRatingForm quick-tap check) after looking again: it is the open item in the last report's NEXT, is small, and a clean result counts toward the soak counter.
+- 2026-12-10 10:10 Row 41 status wording is parked: it is a doc fix and does not change the counter; it goes to the next doc round.
+- 2026-12-10 10:10 Stop not chosen: Rows 31 and 36 are still PARTIAL, so the exit rule is not met.
+- 2026-12-10 10:10 Jev ask signal not followed: the action ask is forbidden by the brief, and the owner steps are already parked in OWNER_CHECKS_phase4.md.
+- 2026-12-10 10:11 501: rewrote the rejected 7 step prompt as 5 steps, same FeatureRatingForm check (rejected prompt had too many steps).
+- 2026-12-10 10:11 Kept the open NEXT item (FeatureRatingForm quick-tap) over the full checkpoint, since the checkpoint must follow the component change.
+- 2026-12-10 10:11 Row 36 size test stays red until Isa picks option (a) or (b); not changed by this round, no test edit approved.
+- 2026-12-10 10:11 Row 41 stays BUILT with owner check pending: only Isa-supplied brand files remain, which the status rules allow.
+- 2026-12-10 10:11 Jev said ask 50%; not used, because action ask is forbidden and the rest of the loop continues without Isa.
+- 2026-12-10 10:11 Chose the FeatureRatingForm quick tap check again, because the 501 prompt was rejected for not naming the loop/phase4 branch; the rewrite names it first and fixes all points.
+- 2026-12-10 10:11 Kept the prompt at 5 numbered steps and one component, per the speed override.
+- 2026-12-10 10:11 Told Claude Code not to touch onboardingAssets.test.ts or assets/onboarding, so the known red Row 36 test is not changed without Isa's choice.
+- 2026-12-10 10:11 Allowed only a read only branch check, because the brief forbids Claude Code from switching or pushing branches.
+- 2026-12-10 10:11 Jev advisory only: its 62% for run agrees with the next action, and the 51% clean finish suggests keeping this task small.
