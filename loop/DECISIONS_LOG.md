@@ -20754,3 +20754,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:54 Chose the full checkpoint because the automatic check flagged round 388 as not fully tested (full suite never run after round 387).
 - 2026-12-10 03:54 Kept the task to read only so the flag is cleared without adding new change risk.
 - 2026-12-10 03:54 Jev's top pick was run; it agrees with the loop note. No override.
+- 2026-12-10 03:55 Chose the subscription screen bug hunt: it is the next Row 31 hunt target named in the last report and the soak needs 10 clean hunt rounds.
+- 2026-12-10 03:55 Did not count the 389 checkpoint as a soak hunt round; soak counter stays 0 of 10.
+- 2026-12-10 03:55 Jev suggested run at 38 percent; agreed. Ask is not allowed and stop is wrong while Row 31 is PARTIAL.
+- 2026-12-10 03:55 Go race suite is due at the next checkpoint because it has not run since round 377.
+- 2026-12-10 03:55 Corrected the Jest project name in the notes to render (node and render projects).
+- 2026-12-10 03:56 391: subscription.tsx hunt chosen again. Jev ranked it first and the Go race checkpoint is not due until the next full checkpoint.
+- 2026-12-10 03:56 391: prompt cut to 5 numbered steps (the loop limit) and states the loop/phase4 branch rule, to fix the rejected prompt.
+- 2026-12-10 03:56 391: removed the measurements message item from the open list. It was marked done in the handover.
+- 2026-12-10 03:56 391: Connected apps and Macros detail bugs were found and fixed earlier in the cycle, so they are logged in the loop log, not left open.

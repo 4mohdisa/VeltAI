@@ -66,6 +66,13 @@ export default function SubscriptionScreen() {
   // oneRestoreAtATime with Profile.
   const [onceForManage] = useState(() => ownerGuard(queueSession));
 
+  // The server's record decides what shows when it has one, so it is read with the store's:
+  // a purchase or restore read from the store alone left an ended plan on screen as ended.
+  const readAgain = () => {
+    refetchServer();
+    refresh();
+  };
+
   const manage = () =>
     onceForManage(queueSession(), async (isCurrent) => {
       setManaging(true);
@@ -91,7 +98,7 @@ export default function SubscriptionScreen() {
           message: hasProEntitlement(info) ? t('profile.subscriptionRestored') : t('profile.noPurchasesToRestore'),
           tone: hasProEntitlement(info) ? 'success' : 'info',
         });
-        refresh();
+        readAgain();
       } catch {
         if (isCurrent()) showToast({ message: t('profile.storeUnreachable'), tone: 'error' });
       } finally {
@@ -122,7 +129,7 @@ export default function SubscriptionScreen() {
         case 'purchased':
         case 'restored':
           showToast({ message: t('subscription.welcomePro'), tone: 'success' });
-          refresh();
+          readAgain();
           break;
         case 'unavailable':
           showToast({ message: t('subscription.plansUnavailable'), tone: 'error' });
@@ -171,13 +178,7 @@ export default function SubscriptionScreen() {
 
       {/* What shows below is then the store's read or the last record the app held. */}
       {serverReadFailed ? (
-        <LoadFailedNotice
-          message={t('subscription.billingProblem.tryAgainFailed')}
-          onRetry={() => {
-            refetchServer();
-            refresh();
-          }}
-        />
+        <LoadFailedNotice message={t('subscription.billingProblem.tryAgainFailed')} onRetry={readAgain} />
       ) : null}
 
       {/* Price, payment method, usage bars and billing history are in the design
