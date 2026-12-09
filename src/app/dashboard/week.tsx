@@ -219,7 +219,7 @@ function Body({ days }: { days: EnergyBalance[] }): JSX.Element {
                   dimOpacity={HERO_DIM_OPACITY}
                   gutterWidth={CHART_GUTTER_W}
                   scaleLabelWidth={SCALE_LABEL_W}
-                  summary={t('dashboard.weekEatenSummary', { count: days.length, value: formatEnergy(heroScale, unit) })}
+                  summary={t(unit === 'kJ' ? 'dashboard.weekKilojoulesEatenSummary' : 'dashboard.weekEatenSummary', { count: days.length, value: formatEnergy(heroScale, unit) })}
                 />
                 {avgIn14 != null ? (
                   <>

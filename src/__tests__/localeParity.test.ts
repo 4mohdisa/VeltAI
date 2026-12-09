@@ -34,8 +34,10 @@ const ENGLISH_ONLY = new Set([
   ...flatten(en.legal.terms.sections, 'legal.terms.sections').keys(),
   // The paywall subscription terms (src/app/onboarding/paywall.tsx), English only until legal review.
   ...flatten(en.onboarding.paywall.terms, 'onboarding.paywall.terms').keys(),
-  // The This week intake chart title in kJ (src/app/dashboard/week.tsx).
+  // The This week intake chart title and spoken summary in kJ (src/app/dashboard/week.tsx).
   'dashboard.kilojoulesEaten',
+  'dashboard.weekKilojoulesEatenSummary_one',
+  'dashboard.weekKilojoulesEatenSummary_other',
   // Food search over the rate limit (src/lib/food/searchError.ts).
   'food.empty.searchRateLimited',
   // The feature feedback chip (src/components/feedback/FeatureFeedbackChip.tsx).

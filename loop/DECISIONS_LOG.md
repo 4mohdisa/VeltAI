@@ -20635,3 +20635,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:30 Kept the checkpoint over Jev's pick (Week chart VoiceOver fix, 93%): the round is scheduled as a checkpoint, and round 359 changed app code, so a full green gate must come first before another app change resets the soak counter.
 - 2026-12-10 00:30 Concrete reason Jev cannot see: the soak exit rule needs a full checkpoint after each app fix, and the VoiceOver fix is queued as the next task.
 - 2026-12-10 00:30 Counter stays at 0 of 10 after round 359; a clean checkpoint here moves it to 1 of 10.
+- 2026-12-10 00:31 Round 360 checkpoint came back clean (tsc 0, Jest 716 suites and 5,903 tests, Go race 50 packages ok), so the soak counter moves to 1 of 10.
+- 2026-12-10 00:31 Chose the Week VoiceOver fix over the Daily net labels because it is the first item in the queue and matches Jev's top pick; the app change resets the soak counter to 0 of 10.
+- 2026-12-10 00:31 Kept the prompt to 4 steps and one screen, per the rule on fix size and the one-line report format.

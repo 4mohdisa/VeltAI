@@ -887,6 +887,8 @@
     "lastDays_other": "Last {{count}} days",
     "weekEatenSummary_one": "Calories eaten on the last {{count}} day, scale up to {{value}}.",
     "weekEatenSummary_other": "Calories eaten on each of the last {{count}} days, scale up to {{value}}.",
+    "weekKilojoulesEatenSummary_one": "Kilojoules eaten on the last {{count}} day, scale up to {{value}}.",
+    "weekKilojoulesEatenSummary_other": "Kilojoules eaten on each of the last {{count}} days, scale up to {{value}}.",
     "weekEatenAverage_one": "Over the last {{count}} day you ate {{value}} a day on average.",
     "weekEatenAverage_other": "Over the last {{count}} days you ate {{value}} a day on average.",
     "weekAverageLine": "{{value}} average",

@@ -1,6 +1,6 @@
 // PHASE4_ROWS.md row 31: the This week detail (src/app/dashboard/week.tsx) names its intake
-// chart after the energy unit: "Calories eaten" in kcal, "Kilojoules eaten" in kJ. It used to
-// say "Calories eaten" over kJ figures. The real useEnergyRange hook runs against a mocked API
+// chart after the energy unit, in the title and in the chart's spoken summary: "Calories eaten"
+// in kcal, "Kilojoules eaten" in kJ. Both used to say "Calories eaten" over kJ figures. The real useEnergyRange hook runs against a mocked API
 // client, as in weekUnit.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -52,6 +52,14 @@ const screen = () => (
 type Tree = ReturnType<typeof renderScreen>;
 /** Chart titles on screen: the spoken chart summary also says "eaten", so match whole text nodes. */
 const titled = (tree: Tree, title: string) => findAll(tree, (p) => p.children === title).length > 0;
+/** The spoken summaries of the charts on screen. */
+const summaries = (tree: Tree) => [
+  ...new Set(findAll(tree, (p) => typeof p.summary === 'string').map((n) => n.props.summary as string)),
+];
+const settle = () =>
+  act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
 
 beforeEach(() => {
   jest.useFakeTimers({ now: new Date(`${TODAY}T12:00:00`), doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval', 'queueMicrotask'] });
@@ -65,9 +73,7 @@ afterEach(() => {
 test('the intake chart title follows the energy unit: calories in kcal, kilojoules in kJ', async () => {
   useSettingsStore.getState().setUnit('energy', 'kcal');
   const tree = renderScreen(screen());
-  await act(async () => {
-    await new Promise((r) => setImmediate(r));
-  });
+  await settle();
   expect(titled(tree, 'Calories eaten')).toBe(true);
   expect(titled(tree, 'Kilojoules eaten')).toBe(false);
 
@@ -77,4 +83,19 @@ test('the intake chart title follows the energy unit: calories in kcal, kilojoul
   // Was still "Calories eaten", over figures in kJ.
   expect(titled(tree, 'Kilojoules eaten')).toBe(true);
   expect(titled(tree, 'Calories eaten')).toBe(false);
+});
+
+test('the intake chart spoken summary follows the energy unit too', async () => {
+  useSettingsStore.getState().setUnit('energy', 'kcal');
+  const tree = renderScreen(screen());
+  await settle();
+  // 2,000 kcal a day on a scale 16 percent above it: 2,320 kcal, or 9,707 kJ.
+  expect(summaries(tree)).toContain('Calories eaten on each of the last 14 days, scale up to 2,320 kcal.');
+
+  act(() => useSettingsStore.getState().setUnit('energy', 'kJ'));
+  act(() => tree.update(screen())); // a fresh element, so React does not skip the render
+
+  // Was "Calories eaten on each of the last 14 days, scale up to 9,707 kJ."
+  expect(summaries(tree)).toContain('Kilojoules eaten on each of the last 14 days, scale up to 9,707 kJ.');
+  expect(summaries(tree).filter((line) => line.startsWith('Calories'))).toEqual([]);
 });
