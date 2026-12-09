@@ -21003,3 +21003,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:33 Chose Row 39 because Isa's 8 Dec order is 42, 36, 39, 41 and Row 39 is still open; the label scan blank fix is parked under Not fixed, not dropped.
 - 2026-12-10 08:33 Row 39 is data only per Isa's 8 Dec override; body figure code is out of bounds.
 - 2026-12-10 08:33 Full checkpoint not needed this round; only changed tests and tsc, since the last checkpoint (447) was clean.
+- 2026-12-10 08:36 Chose Row 39 step 2 over Row 41 and the label scan blanks, per Isa's 8 Dec order (42, 36, 39, 41).
+- 2026-12-10 08:36 Kept the name weightProgress for the new hook (bodyProgressInputs is already taken by the Row 39 function); Isa asked to confirm, not blocking.
+- 2026-12-10 08:36 Step 2 changes only the data source of the Goals progress card. Look, strings and body components stay unchanged, so no restyle rule is broken.
+- 2026-12-10 08:36 Counter unchanged: this is feature work, not a bug hunt round.
