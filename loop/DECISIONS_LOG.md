@@ -20632,3 +20632,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:29 Chose the kJ chart title: it is a concrete app bug on the soak sweep list and a small screen-only fix with a render test.
 - 2026-12-10 00:29 Counter stays at 1 of 10 until this round is clean; any new app bug resets it.
 - 2026-12-10 00:29 Row 31 stays PARTIAL; no stop because the exit rule is not met and no row is DIFFERENT or PARTIAL except Row 31.
+- 2026-12-10 00:30 Kept the checkpoint over Jev's pick (Week chart VoiceOver fix, 93%): the round is scheduled as a checkpoint, and round 359 changed app code, so a full green gate must come first before another app change resets the soak counter.
+- 2026-12-10 00:30 Concrete reason Jev cannot see: the soak exit rule needs a full checkpoint after each app fix, and the VoiceOver fix is queued as the next task.
+- 2026-12-10 00:30 Counter stays at 0 of 10 after round 359; a clean checkpoint here moves it to 1 of 10.
