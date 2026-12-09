@@ -20982,3 +20982,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 05:09 Row 36 split: this round builds the shared component only; onboarding screens are wired one per round, so the work stays small.
 - 2026-12-10 05:09 Row 36 set to PARTIAL until onboarding uses the component.
 - 2026-12-10 05:09 No simulator flow for Row 36, as Isa's override 7 says (flows only in row 23 and the soak rows).
+- 2026-12-10 05:11 Row 36: no new ClayGraphic component. OptionCard's image slot and CUISINE_OPTIONS are the shared pieces, which avoids duplication and keeps the approved artwork. Reason: clean code rule on duplication. Isa asked to confirm, so it goes to OWNER_CHECKS_phase4.md.
+- 2026-12-10 05:11 Row 36 item (a), trimming, stays open. Use a Node built-in zlib script instead of installing Pillow, so nothing new is installed. Next round after the cuisine fix.
+- 2026-12-10 05:11 Row 36 is PARTIAL until trimming and the cuisine map are both done and tested. Its status is not BUILT yet.
+- 2026-12-10 05:11 Accepted the report's flag as the one allowed follow-up for Row 36 (rule 6). If the next report is partly done again, park the leftover and move on.
+- 2026-12-10 05:11 Asset check: confirm whether assets/onboarding/_raw is git ignored and counted in the 1.5 MB budget. Park under owner checks if it is not.

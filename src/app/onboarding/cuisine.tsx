@@ -1,6 +1,6 @@
 // Cuisine — multi-select 2-col grid of clay image tiles. Drives which foods the
 // backend pre-seeds; at least one is required to continue.
-import { View, type ImageSourcePropType } from 'react-native';
+import { View } from 'react-native';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 
@@ -14,18 +14,6 @@ import { navigate } from '@/lib/nav';
 import { color, layout, radius, space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { CuisineType } from '@/lib/types';
-
-// The clay graphics (PHASE4_ROWS.md row 36); Metro picks the @2x or @3x copy.
-const IMAGES: Record<CuisineType, ImageSourcePropType> = {
-  south_asian: require('../../../assets/onboarding/cuisine_south_asian.png'),
-  east_asian: require('../../../assets/onboarding/cuisine_east_asian.png'),
-  southeast_asian: require('../../../assets/onboarding/cuisine_southeast_asian.png'),
-  middle_eastern: require('../../../assets/onboarding/cuisine_middle_eastern.png'),
-  mediterranean: require('../../../assets/onboarding/cuisine_mediterranean.png'),
-  western: require('../../../assets/onboarding/cuisine_western.png'),
-  african: require('../../../assets/onboarding/cuisine_african.png'),
-  latin_american: require('../../../assets/onboarding/cuisine_latin_american.png'),
-};
 
 export default function CuisineScreen() {
   const { t } = useTranslation();
@@ -79,7 +67,7 @@ export default function CuisineScreen() {
               }}
             >
               <Image
-                source={IMAGES[c.value]}
+                source={c.image}
                 style={{ width: layout.buttonHeight, height: layout.buttonHeight }}
                 contentFit="contain"
                 accessible={false}

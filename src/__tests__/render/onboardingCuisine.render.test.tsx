@@ -2,6 +2,7 @@
 // disabled until at least one is picked. These EXECUTE the screen; they are
 // not source-text greps.
 import CuisineScreen from '@/app/onboarding/cuisine';
+import { CUISINE_OPTIONS } from '@/components/onboarding/cuisines';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
@@ -88,4 +89,11 @@ test('each cuisine tile shows its own clay image and no emoji (row 36)', () => {
     Object.entries(options).map(([value, label]) => [label, [`cuisine_${value}`]]),
   );
   expect(allText(tree)).not.toMatch(/\p{Extended_Pictographic}|\p{Regional_Indicator}/u);
+});
+
+test('the tile images come from CUISINE_OPTIONS and stay decorative (row 36)', () => {
+  const tree = renderScreen(<CuisineScreen />);
+  const images = findAll(tree, (p) => typeof p.source === 'string' && p.accessible === false);
+  expect([...new Set(images.map((n) => n.props.source))]).toEqual(CUISINE_OPTIONS.map((o) => o.image));
+  expect(images.every((n) => n.props.accessibilityLabel === undefined)).toBe(true);
 });
