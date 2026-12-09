@@ -92,8 +92,12 @@ function Preferences() {
       setSaving(false);
     }
   };
-  const toggleCuisine = (value: CuisineType) =>
+  // While a save runs the sheet holds still: a change made now would not be sent, and the
+  // sheet closing on success would drop it.
+  const toggleCuisine = (value: CuisineType) => {
+    if (saving) return;
     setDraft(draft.includes(value) ? draft.filter((v) => v !== value) : [...draft, value]);
+  };
 
   return (
     <Screen variant="floating" eyebrow={t('settings.preferencesEyebrow')} title={t('preferences.title')} showBack contentStyle={{ gap: 18 }}>
@@ -138,7 +142,9 @@ function Preferences() {
 
       <BottomSheet
         visible={editing !== null}
-        onClose={() => setEditing(null)}
+        onClose={() => {
+          if (!saving) setEditing(null);
+        }}
         title={editing ? t(`preferences.food.${editing.field}`) : undefined}
       >
         <View style={{ gap: space.lg }}>
@@ -146,6 +152,7 @@ function Preferences() {
             <MultiSelectField
               options={DIETARY.map((value) => ({ label: labelOf('dietary', value), value }))}
               selected={draft}
+              disabled={saving}
               onChange={(next) => setDraft(nextDietary(draft, next))}
             />
           ) : (

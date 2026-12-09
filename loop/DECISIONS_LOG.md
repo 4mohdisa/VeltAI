@@ -20804,3 +20804,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:14 Kept the '—' for unknown values as it is. Isa's confirmation of '—' stays open in the blocked list and does not stop the loop.
 - 2026-12-10 04:14 Named the file and the exact condition in the prompt, because the notes record that earlier prompts named the wrong screen twice.
 - 2026-12-10 04:14 Soak counter stays at 0 until this hunt reports a clean result.
+- 2026-12-10 04:15 Chose the preferences sheet data-loss fix over a new hunt: a real bug found on the last hunted screen should be closed before moving on.
+- 2026-12-10 04:15 Counter stays 0: the 399 notice fix was a parked item, and this new bug resets it anyway if found in a hunt.
+- 2026-12-10 04:15 Sheet fix is screen-only (the shared hooks stay unchanged), consistent with the 'screen-only fixes' decision.
+- 2026-12-10 04:15 Notes condensed to stay under 600 words; no items dropped from Blocked on Isa or Not fixed.

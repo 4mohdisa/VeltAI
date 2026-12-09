@@ -5,7 +5,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import PreferencesScreen from '@/app/profile/preferences';
 import { useUserStore } from '@/lib/data/userStore';
 import en from '@/lib/i18n/locales/en.json';
-import { act, allText, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
@@ -109,4 +109,36 @@ test('while Try again reads, values the device holds stay on the rows', async ()
   expect(allText(tree)).not.toContain(en.preferences.food.loadFailed);
   expect(allText(tree)).toContain(en.onboarding.dietary.options.vegan);
   expect(allText(tree)).toContain(en.onboarding.cuisine.options.western);
+});
+
+test('while a diet save runs, the choices are disabled and the sheet cannot be closed', async () => {
+  setFetch(200);
+  const tree = render();
+  await settle();
+  const pressable = (label: string) =>
+    findAll(tree, (p) => typeof p.accessibilityLabel === 'string' && p.accessibilityLabel.startsWith(label) && typeof p.onPress === 'function')[0];
+  const press = async (label: string) => {
+    await act(async () => {
+      (pressable(label).props.onPress as () => void)();
+    });
+  };
+  await press(`${en.preferences.food.dietary},`);
+  await press(en.onboarding.dietary.options.halal);
+  (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(
+    () => new Promise((resolve) => held.push(() => resolve(json({ cuisines: ['western'], dietary_requirements: ['vegan', 'halal'] })))),
+  );
+  await act(async () => {
+    (buttonWithTitle(tree, en.common.save)!.props.onPress as () => void)();
+  });
+
+  const chip = pressable(en.onboarding.dietary.options.vegetarian);
+  expect(chip.props.disabled).toBe(true);
+  expect((chip.props.accessibilityState as { checked: boolean }).checked).toBe(false);
+
+  const close = findAll(tree, (p) => p.accessibilityLabel === en.common.close && typeof p.onTouchEnd === 'function')[0];
+  await act(async () => {
+    (close.props.onTouchEnd as () => void)();
+  });
+  expect(buttonWithTitle(tree, en.common.save)!.props.loading).toBe(true);
+  expect((pressable(en.onboarding.dietary.options.halal).props.accessibilityState as { checked: boolean }).checked).toBe(true);
 });
