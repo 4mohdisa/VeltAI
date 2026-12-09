@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"sort"
+	"strings"
 	"testing"
 	"time"
 
@@ -892,15 +893,48 @@ func TestBodyWeightOwnership(t *testing.T) {
 func TestBodyWeightValidation(t *testing.T) {
 	mux, _ := newMux()
 	cases := []map[string]any{
-		{"weight": 80},                       // no date
-		{"date": "2026-07-10"},               // no weight
-		{"date": "2026-07-10", "weight": 0},  // zero weight
-		{"date": "2026-07-10", "weight": -5}, // negative weight
-		{"date": "not-a-date", "weight": 80}, // bad date
+		{"weight": 80},                                        // no date
+		{"date": "2026-07-10"},                                // no weight
+		{"date": "2026-07-10", "weight": 0},                   // zero weight
+		{"date": "2026-07-10", "weight": -5},                  // negative weight
+		{"date": "not-a-date", "weight": 80},                  // bad date
+		{"date": "2026-07-10", "weight": 29.9},                // under the 30 kg band
+		{"date": "2026-07-10", "weight": 300.1},               // over the 300 kg band
+		{"date": "2026-07-10", "weight": 66, "unit": "lb"},    // 29.9 kg
+		{"date": "2026-07-10", "weight": 662, "unit": "lb"},   // 300.3 kg
+		{"date": "2026-07-10", "weight": 80, "unit": "stone"}, // unknown unit
+		{"date": "2026-07-10", "weight": 80, "notes": strings.Repeat("n", 141)},
 	}
 	for i, body := range cases {
 		if rr := do(t, mux, "POST", "/api/body-weight", "user_1", body); rr.Code != http.StatusBadRequest {
 			t.Errorf("case %d (%v): got %d, want 400", i, body, rr.Code)
+		}
+	}
+}
+
+// Row 39: the weigh-in band is the app's, 30 to 300 kg in the unit typed, read as kg
+// to one decimal as the app reads it. A saved weigh-in keeps the typed weight and unit.
+func TestBodyWeightBandMatchesTheApp(t *testing.T) {
+	mux, _ := newMux()
+	cases := []map[string]any{
+		{"date": "2026-07-10", "weight": 30},
+		{"date": "2026-07-11", "weight": 300},
+		{"date": "2026-07-12", "weight": 66.1, "unit": "lb"}, // 29.98 kg, which the app reads as 30.0
+		{"date": "2026-07-13", "weight": 661, "unit": "lb"},
+		{"date": "2026-07-14", "weight": 80, "notes": strings.Repeat("é", 140)},
+	}
+	for i, body := range cases {
+		rr := do(t, mux, "POST", "/api/body-weight", "user_1", body)
+		if rr.Code != http.StatusCreated {
+			t.Fatalf("case %d (%v): got %d, want 201; body %s", i, body, rr.Code, rr.Body.String())
+		}
+		saved := decodeData[goals.BodyWeight](t, rr)
+		wantUnit, _ := body["unit"].(string)
+		if wantUnit == "" {
+			wantUnit = "kg"
+		}
+		if saved.Unit != wantUnit || fmt.Sprint(saved.Weight) != fmt.Sprint(body["weight"]) {
+			t.Errorf("case %d: saved %v %s, want %v %s", i, saved.Weight, saved.Unit, body["weight"], wantUnit)
 		}
 	}
 }

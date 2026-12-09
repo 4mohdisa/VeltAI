@@ -5,10 +5,12 @@ package goals
 import (
 	"context"
 	"fmt"
+	"math"
 	"net/http"
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"lume/backend/internal/auth"
 	"lume/backend/internal/cuisine"
@@ -290,8 +292,8 @@ func (h *handler) postOnboarding(w http.ResponseWriter, r *http.Request) {
 	if strv(req.WeightUnit) == "lb" {
 		weightKg *= energy.LbToKg
 	}
-	if weightKg < 30 || weightKg > 300 {
-		httpx.Error(w, http.StatusBadRequest, "weight must be between 30 and 300 kg")
+	if weightKg < minBodyWeightKg || weightKg > maxBodyWeightKg {
+		httpx.Error(w, http.StatusBadRequest, bodyWeightBandMessage)
 		return
 	}
 	// The age gate is 13+ (matching the client's onboarding gate) — pre-audit
@@ -487,6 +489,27 @@ func (h *handler) listBodyWeight(w http.ResponseWriter, r *http.Request) {
 	httpx.JSON(w, http.StatusOK, entries)
 }
 
+// The accepted body weight band, the same one the app applies to a typed weight
+// (src/lib/onboarding/bodyWeight.ts), and the longest note the app lets a weigh-in carry.
+const (
+	minBodyWeightKg       = 30.0
+	maxBodyWeightKg       = 300.0
+	bodyWeightBandMessage = "weight must be between 30 and 300 kg"
+	maxWeighInNoteLen     = 140
+)
+
+// isWeighInWeight reports whether a weigh-in, in the unit it was typed, is inside
+// the band. It is read as kg to one decimal, as the app reads it, so a weight the
+// app accepts at the edge of the band is not refused here.
+func isWeighInWeight(weight float64, unit string) bool {
+	kg := weight
+	if unit == "lb" {
+		kg *= energy.LbToKg
+	}
+	kg = math.Round(kg*10) / 10
+	return kg >= minBodyWeightKg && kg <= maxBodyWeightKg
+}
+
 type bodyWeightReq struct {
 	Date   *string  `json:"date"`
 	Weight *float64 `json:"weight"`
@@ -509,10 +532,6 @@ func (h *handler) postBodyWeight(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, http.StatusBadRequest, "date must be YYYY-MM-DD")
 		return
 	}
-	if req.Weight == nil || *req.Weight <= 0 || *req.Weight > 1000 {
-		httpx.Error(w, http.StatusBadRequest, "weight must be between 0 and 1000")
-		return
-	}
 	unit := "kg"
 	if req.Unit != nil && *req.Unit != "" {
 		if *req.Unit != "kg" && *req.Unit != "lb" {
@@ -520,6 +539,14 @@ func (h *handler) postBodyWeight(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		unit = *req.Unit
+	}
+	if req.Weight == nil || !isWeighInWeight(*req.Weight, unit) {
+		httpx.Error(w, http.StatusBadRequest, bodyWeightBandMessage)
+		return
+	}
+	if req.Notes != nil && utf8.RuneCountInString(*req.Notes) > maxWeighInNoteLen {
+		httpx.Error(w, http.StatusBadRequest, fmt.Sprintf("notes must be %d characters or fewer", maxWeighInNoteLen))
+		return
 	}
 	saved, err := h.s.CreateBodyWeight(r.Context(), &BodyWeight{
 		UserID: uid,
