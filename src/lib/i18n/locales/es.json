@@ -999,7 +999,7 @@
     "title": "Alimento personalizado",
     "namePlaceholder": "p. ej., el karahi de pollo de mamá",
     "caloriesLabel": "Calorías por 100 g",
-    "calorieError": "Introduce un valor de calorías mayor que 0",
+    "calorieError": "Introduce un valor de calorías de 0 o más",
     "saved": "«{{name}}» guardado.",
     "saveButton": "Guardar alimento"
   },

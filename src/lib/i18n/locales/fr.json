@@ -999,7 +999,7 @@
     "title": "Aliment personnalisé",
     "namePlaceholder": "ex. : le karahi au poulet de maman",
     "caloriesLabel": "Calories pour 100 g",
-    "calorieError": "Saisissez une valeur calorique supérieure à 0",
+    "calorieError": "Saisissez une valeur calorique de 0 ou plus",
     "saved": "« {{name}} » enregistré.",
     "saveButton": "Enregistrer l’aliment"
   },

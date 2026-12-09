@@ -31,12 +31,14 @@ export default function CustomFoodScreen() {
   const [macros, setMacros] = useState<CustomFoodFields>({ calories: '', protein: '', carbs: '', fat: '', fibre: '' });
 
   const set = (key: keyof CustomFoodFields) => (value: string) => setMacros((m) => ({ ...m, [key]: value }));
-  const calorieNum = typedNumber(macros.calories) ?? 0;
-  // Inline validation (AUDIT_REPORT.md M8): calories must parse to a positive number.
-  const calorieError = macros.calories.trim() !== '' && !(calorieNum > 0) ? t('customFood.calorieError') : undefined;
+  // Null while blank or unreadable. A typed 0 is a real value (water, diet drinks), as label scan takes it.
+  const calorieNum = typedNumber(macros.calories);
+  const caloriesKnown = calorieNum != null && calorieNum >= 0;
+  // Inline validation (AUDIT_REPORT.md M8): typed calories must read as a number, 0 or more.
+  const calorieError = macros.calories.trim() !== '' && !caloriesKnown ? t('customFood.calorieError') : undefined;
   // A blank protein, carbs or fat is not known, and would save as 0 g nobody measured (row 42).
   const macroBlank = [macros.protein, macros.carbs, macros.fat].some((v) => v.trim() === '');
-  const canSave = name.trim().length > 0 && calorieNum > 0 && !macroBlank;
+  const canSave = name.trim().length > 0 && caloriesKnown && !macroBlank;
   // One reason at a time for Save being off: a blank energy first, then the blank macros.
   const neededKey = macros.calories.trim() === '' ? 'customFood.caloriesNeeded' : macroBlank ? 'customFood.macrosNeeded' : null;
   const unknownMark = figureText(null, String);
@@ -117,7 +119,7 @@ export default function CustomFoodScreen() {
       ) : null}
 
       {/* The design saves with a pill at the end of the sheet, not a header tick.
-          It stays disabled until there is a name, calories above zero, and protein, carbs and fat. */}
+          It stays disabled until there is a name, calories of 0 or more, and protein, carbs and fat. */}
       <Button title={t('customFood.saveButton')} onPress={done} disabled={!canSave} />
     </SheetContent>
   );

@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 472)
+# Lume Loop Notes: Phase 4 (round 473)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and one screen or component per prompt.
 
@@ -6,7 +6,8 @@ NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a 
 - Rows 42, 36, 39, 41 BUILT. Rows 36 and 41 have owner checks pending.
 - Row 31 soak PARTIAL. Counter 0 of 10.
 - Round 471: full checkpoint clean (tsc 0, Jest 742 suites and 6,035 tests, Go race 50 packages ok).
-- Round 472: soak round on label scan (blank figures and live total).
+- Round 472: label scan blank figures fixed (live total shows a dash, fibre starts blank). Closed. Tests pass.
+- Round 473: soak on custom food 0 kcal. In progress.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Row 41 Strava and WHOOP items (six), Row 39 wording and two failure lines on a device, Goals 66 lb decision, three custom food checks, Gemini live check, Maestro install, E2E account, hosted migrations, device look at Goals failure line and gym history logo.
@@ -22,7 +23,8 @@ Screens: calories card hides when log read fails but rows held; net of 0 shows +
 Goals: Reset to recommended shows done when nothing changed.
 Weigh-ins: 140 cap only in input; history has no year and no row limit; 661.4 lb accepted though message says 661 is highest.
 Account: read before save can land after it; worker exit warning (untraced).
-Custom food: unreadable fibre text dropped silently (deliberate, tested); 0 kcal cannot save as custom food while label scan accepts 0; server refusal after sheet closes only logged in dev; name field has no length limit.
+Custom food: unreadable fibre text dropped silently (deliberate, tested); server refusal after sheet closes only logged in dev; name field has no length limit.
+Label scan: fibre could show NaN if the backend reply lacks fibre_per_100g (needs a guard); NUMBER_LABELS unused in labelScan.blankFigures.render.test.tsx (remove).
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom goals saved per account with goal mode; cleared on sign-out, expiry, account switch and Reset.
@@ -37,18 +39,20 @@ Back actions inside a screen use closeOrFallback('/profile'); custom food sheet 
 Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are shared.
 Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts (Health-only fallback on failed first read). useWeighIns deleted.
 Row 41: Strava logo only until Isa's terms. No WHOOP or Apple artwork in the app.
+Label scan: live total shows a dash for a blank or unreadable figure; Save stays blocked while energy, protein, carbs or fat is blank.
+Custom food: 0 kcal is a real value and should save (round 473), matching label scan.
 Loop limit: max 5 numbered steps and one screen or component per prompt. Prompts name loop/phase4 and forbid branch changes, pushes and git.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling or doc fixes and bug fixes do not change it. Jev advisory only.
 
 ## Gotchas
-nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci straight after --selectProjects. Passing test paths with --selectProjects runs the whole suite. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried by the API client, so failing reads use 400. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must pass. allText() fails on the Food tab tree; use findAll. Status column holds only DIFFERENT, PARTIAL, BUILT or EXACT.
+nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci straight after --selectProjects. Passing test paths with --selectProjects runs the whole suite unless --ci comes first, so use only the render project with exact paths. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried by the API client, so failing reads use 400. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must pass. allText() fails on the Food tab tree; use findAll. Status column holds only DIFFERENT, PARTIAL, BUILT or EXACT.
 
 ## Not fixed
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. The 140-character note limit is enforced by the input only. WHOOP sessions in gym history have no source label. 66 lb is refused though the message names 66 as minimum; 661.4 lb accepted.
 
 ## Loop log
-414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed (counter reset). 471: full checkpoint clean.
-472: soak round on label scan blank figures (typedFigure). In progress.
+414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed (counter reset). 471: full checkpoint clean. 472: label scan blank figures fixed (live total dash, fibre blank); counter stays 0.
+473: soak on custom food 0 kcal save. In progress.
 
-Next: result of round 472. Then soak round on custom food 0 kcal, onboarding cuisine, Goals weigh-ins failed re-read.
+Next: result of round 473. Then soak on label scan fibre NaN guard and unused NUMBER_LABELS, then onboarding cuisine and Goals weigh-ins failed re-read.
 Counter: 0 of 10.

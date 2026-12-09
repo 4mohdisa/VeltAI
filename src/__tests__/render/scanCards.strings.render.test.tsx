@@ -150,7 +150,7 @@ test.each(LOCALES)('%s: custom food form labels, placeholder and error', async (
 
   const calories = findAll(tree, (p) => p.label === l.customFood.caloriesLabel && typeof p.onChangeText === 'function')[0];
   act(() => {
-    (calories.props.onChangeText as (v: string) => void)('0');
+    (calories.props.onChangeText as (v: string) => void)('-1');
   });
   expect(allText(tree)).toContain(l.customFood.calorieError);
 });

@@ -21110,3 +21110,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:35 Counted as a bug fix round: the counter stays at 0 of 10 until a clean hunt round adds 1.
 - 2026-12-10 09:35 Removed the three Goals items from Parked: fixed in rounds 467 and 470 (reported as stale in the round 471 report).
 - 2026-12-10 09:35 Kept the 66 lb bound and the Row 41 owner checks parked in OWNER_CHECKS_phase4.md: they need Isa.
+- 2026-12-10 09:36 Round 472 label scan blank figures: the bug was real (live total showed 0) and is fixed. Counter stays at 0 because a bug was found in the soak. The NOTES entry 'label scan blank figures' is closed.
+- 2026-12-10 09:36 Chose the custom food 0 kcal case next: it is a listed soak target and the label scan already accepts 0, so the two should agree. Zero is a real value for water and diet drinks.
+- 2026-12-10 09:36 Kept to one screen per prompt and at most 4 steps, per the loop limit.
+- 2026-12-10 09:36 Moved the label scan NaN fibre risk and the unused NUMBER_LABELS constant to the next label scan round, not this one.
+- 2026-12-10 09:36 Jev signals were advisory only. Its 'run' view agrees with the choice; the risk score is not a reason to stop because the owner items are already parked on OWNER_CHECKS_phase4.md.
