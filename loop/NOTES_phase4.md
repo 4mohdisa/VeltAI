@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 406)
+# Lume Loop Notes: Phase 4 (round 407)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts have at most 5 numbered steps. Every prompt states the branch rule first.
 
@@ -28,18 +28,18 @@ Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it
 Held rows stay visible during retry; skeleton only when nothing is held. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
 Account name: 50 char cap in app and server. Screen-only fixes; shared hooks unchanged.
 Preferences: failed read with nothing held shows '—'; 'Not set' only after a successful empty read. While a diet or cuisine save runs, chips are disabled, the sheet cannot close, cuisine taps are ignored.
-Delete account: Cancel uses closeOrFallback('/profile') (round 405).
-391, 394, 396, 397, 398, 400, 401, 405: new bug resets counter to 0. 395, 399: counter stays. Jev advisory only.
+Delete account: Cancel uses closeOrFallback('/profile') (round 405). Feedback sent: closeOrFallback('/profile') (round 406).
+391, 394, 396, 397, 398, 400, 401, 405, 406: new bug resets counter to 0. 395, 399: counter stays. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide. Jest projects are node and render; put --ci straight after --selectProjects and the project names. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
 Render tests in src/__tests__/render. hydrationErrorScreens needs literal 'loadError ?' in nutrition.tsx and 'gymError ?' in profile/index.tsx. Go test needs -count=1. New en-only keys go on ENGLISH_ONLY. allText throws on Today; use findAll. A mocked fetch that never settles triggers the worker exit warning. zsh aborts on unmatched globs; pass paths through xargs. Do not press a disabled button through its handler.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer and drop a fresh rating. feedback.tsx back navigation (hunt in progress, round 406). privacy.tsx stale read after save (shared hook). Worker warning (untraced).
+Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer and drop a fresh rating. privacy.tsx stale read after save (shared hook). Worker warning (untraced).
 
 ## Hunted, clean or fixed
-integrations, subscription, feedback (rating screen), account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/nutrition, profile/index (streak notice), delete-account (405: bug fixed).
+integrations, subscription, feedback (rating screen and back after send, fixed 406), account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/nutrition, profile/index (streak notice), delete-account (405: bug fixed).
 
 ## Loop log
 395: account.tsx hunt clean. Counter 1.
@@ -47,4 +47,8 @@ integrations, subscription, feedback (rating screen), account, privacy, preferen
 402: checkpoint clean (tsc 0, Jest 732 suites, 5,963 tests). Counter unchanged.
 403, 404: delete-account hunt rejected (step count, missing branch rule). Not run.
 405: delete-account.tsx hunt. Bug fixed (Cancel stuck with nothing behind). Counter 0.
-406: feedback.tsx back-navigation hunt issued. Counter 0 until the report is read; +1 if clean.
+406: feedback.tsx hunt. Bug fixed (back after send did nothing with nothing behind). Counter 0.
+407: profile/support.tsx hunt issued. Counter 0 until the report is read; +1 if clean.
+
+## Parked from 406 report (post launch, not fixed)
+Profile Apple Health switch can be flipped during the permission prompt. Profile Restore Purchases row has no busy state. Delete account failure toast names a cause the app does not know (Isa to confirm copy).

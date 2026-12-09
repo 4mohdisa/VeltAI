@@ -20835,3 +20835,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:22 Delete-account failure toast copy 'Check your connection and try again.' kept as is. It names a cause, which Isa may want changed; logged for Isa in OWNER_CHECKS_phase4.md.
 - 2026-12-10 04:22 Chose feedback.tsx because the handover flags it for the same back-navigation bug class, and it is the open item in the hunt list.
 - 2026-12-10 04:22 Notes trimmed to keep the file near the 600 word limit. No rule or open item removed.
+- 2026-12-10 04:24 Round 406 bug (feedback.tsx router.back after send) fixed; counter reset to 0 per the rule that a new bug resets it.
+- 2026-12-10 04:24 Chose the support.tsx hunt because the 406 report named it as the likeliest place for the same back-navigation pattern.
+- 2026-12-10 04:24 Kept Row 31 PARTIAL; no stop because the soak exit rule is not met and PARTIAL rows block stop.
