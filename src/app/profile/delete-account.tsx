@@ -18,6 +18,7 @@ import { color, layout, space } from '@/lib/design/tokens';
 import { useAppState } from '@/lib/auth/appState';
 import { api } from '@/lib/api';
 import { showToast } from '@/components/display/toastStore';
+import { closeOrFallback } from '@/lib/nav';
 import { isManageSubscriptionAvailable, openManageSubscription } from '@/lib/billing/subscriptionLinks';
 import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
 
@@ -96,9 +97,10 @@ export default function DeleteAccountScreen() {
     }
   };
 
+  // Opened with nothing behind it (a link, a restored app), Cancel still leaves the flow.
   const cancel = () => {
     leavingRef.current = true;
-    navigation.goBack();
+    closeOrFallback('/profile');
   };
 
   return (

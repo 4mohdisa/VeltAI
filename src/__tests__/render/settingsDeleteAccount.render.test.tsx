@@ -17,7 +17,9 @@ import { act, allText, buttonWithTitle, findAll, renderScreen, unmountAll } from
 
 const mockDelete = jest.fn();
 const mockDispatch = jest.fn();
-const mockGoBack = jest.fn();
+const mockBack = jest.fn();
+const mockReplace = jest.fn();
+const mockCanGoBack = jest.fn(() => true);
 const mockShowToast = jest.fn();
 
 jest.mock('@/lib/api', () => ({
@@ -31,7 +33,8 @@ jest.mock('@/lib/auth/appState', () => ({
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual('expo-router'),
-  useNavigation: () => ({ addListener: () => () => undefined, goBack: mockGoBack }),
+  useNavigation: () => ({ addListener: () => () => undefined }),
+  router: { back: () => mockBack(), replace: (href: string) => mockReplace(href), canGoBack: () => mockCanGoBack() },
 }));
 
 jest.mock('@/components/display/toastStore', () => ({
@@ -91,7 +94,9 @@ const fontWeightOf = (node: ReactTestInstance) => StyleSheet.flatten(node.props.
 beforeEach(async () => {
   mockDelete.mockReset();
   mockDispatch.mockReset();
-  mockGoBack.mockReset();
+  mockBack.mockReset();
+  mockReplace.mockReset();
+  mockCanGoBack.mockReset().mockReturnValue(true);
   mockShowToast.mockReset();
   await closeQueueSession();
 });
@@ -143,7 +148,18 @@ test('openManageSubscription opens the Apple subscriptions URL, and reports a li
 test('Cancel leaves without calling the API', () => {
   const tree = render();
   press(tree, 'Cancel');
-  expect(mockGoBack).toHaveBeenCalledTimes(1);
+  expect(mockBack).toHaveBeenCalledTimes(1);
+  expect(mockDelete).not.toHaveBeenCalled();
+});
+
+// Opened with nothing behind it (a link, a restored app), Cancel used to call goBack on an
+// empty stack and do nothing, leaving the user in the delete flow.
+test('Cancel with nothing to go back to lands on Profile', () => {
+  mockCanGoBack.mockReturnValue(false);
+  const tree = render();
+  press(tree, 'Cancel');
+  expect(mockReplace).toHaveBeenCalledWith('/profile');
+  expect(mockBack).not.toHaveBeenCalled();
   expect(mockDelete).not.toHaveBeenCalled();
 });
 

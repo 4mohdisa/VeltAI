@@ -20820,3 +20820,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:19 Checkpoint makes no changes, so the soak counter stays at 0 until the report is read.
 - 2026-12-10 04:19 Row 31 is PARTIAL, so stop is not allowed. Run is the only valid action.
 - 2026-12-10 04:19 Jev advisory agrees with run (97%). No override needed.
+- 2026-12-10 04:20 Chose the delete-account.tsx hunt: it is the next item in the Row 31 hunt list in the handover and is the highest risk screen left (deletion and sign-out).
+- 2026-12-10 04:20 Counter stays at 0 for now. Round 402 was a checkpoint, not a hunt. A clean hunt in 403 adds 1.
+- 2026-12-10 04:20 Kept the Jev advisory (run 95%) as support for the choice, and did not pick a different task from it.
+- 2026-12-10 04:20 Trimmed the notes to fit the 600 word limit. Full item lists stay in OWNER_CHECKS_phase4.md and the previous notes; nothing open was dropped.
+- 2026-12-10 04:21 The 403 hunt prompt was rejected by the loop for having 8 numbered steps (limit 5). The brief allows 8, but the loop limit wins, so this prompt has 5 steps for the same task.
+- 2026-12-10 04:21 Hunt delete-account.tsx next, as the last report recommended. Its back navigation gap is a known open item.
+- 2026-12-10 04:21 Counter stays at 0 until the report is read. A clean hunt adds 1, a new bug resets it.
+- 2026-12-10 04:21 Previous prompt rejected for not naming the loop/phase4 branch rule; this prompt states it first and forbids every git command.
+- 2026-12-10 04:21 Kept delete-account.tsx hunt as the recommended next step (from the last report).
+- 2026-12-10 04:21 Counter stays at 0 until this round's report is read; +1 only if clean, reset to 0 if a new bug is found.
+- 2026-12-10 04:21 Limited the prompt to 5 numbered steps (loop limit).
