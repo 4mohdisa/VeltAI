@@ -97,3 +97,24 @@ test('the tile images come from CUISINE_OPTIONS and stay decorative (row 36)', (
   expect([...new Set(images.map((n) => n.props.source))]).toEqual(CUISINE_OPTIONS.map((o) => o.image));
   expect(images.every((n) => n.props.accessibilityLabel === undefined)).toBe(true);
 });
+
+// Round 481: two tiles tapped before the screen drew again both read the same list, so the
+// second tap dropped the first pick, and a second tap on one tile left it picked.
+test('two taps before the next draw both count', () => {
+  const tree = renderScreen(<CuisineScreen />);
+  const press = (label: string) => findAll(tree, (p) => p.accessibilityLabel === label)[0].props.onPress as () => void;
+  const [southAsian, western] = [press('South Asian'), press(en.onboarding.cuisine.options.western)];
+
+  act(() => {
+    southAsian();
+    western();
+  });
+  expect(useOnboardingStore.getState().cuisines).toEqual(['south_asian', 'western']);
+
+  const sameTile = press(en.onboarding.cuisine.options.western);
+  act(() => {
+    sameTile();
+    sameTile();
+  });
+  expect(useOnboardingStore.getState().cuisines).toEqual(['south_asian', 'western']);
+});

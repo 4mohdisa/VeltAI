@@ -1,16 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 480)
+# Lume Loop Notes: Phase 4 (round 481)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps, ONE screen or component per prompt.
 
 ## Status
 - Rows 42, 36, 39, 41 BUILT (36 and 41 with owner checks pending).
 - Row 31 soak PARTIAL. Counter 0 of 10.
-- Round 476 checkpoint clean: tsc 0, Jest 742 suites, 6,045 tests.
-- Label scan null figures: backend 478, app 479 (tsc 0, one render suite 10 tests pass). Full checkpoint due in 480.
+- 480 full checkpoint clean: tsc 0, Jest 742 suites, 6,046 tests, Go race 50 packages ok.
 
 ## Next
-- 480: full checkpoint (tsc, full Jest, full Go race). Recorded in CHECKPOINT_phase4.md.
-- Then soak on onboarding cuisine, then Goals weigh-ins failed re-read.
+- 481: soak bug hunt on onboarding cuisine step (code read, one screen).
+- Then soak on Goals weigh-ins failed re-read.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Row 41 Strava and WHOOP (six). Row 39 wording and failure lines on device. Goals 66 lb. Three custom food. Gemini live label check (confirms null for unread; prompt changed in 478, untested). Maestro install. E2E account. Hosted migrations. Device look at Goals failure line and gym history logo. Native review of es and fr customFood.calorieError.
@@ -44,9 +43,10 @@ Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgr
 Row 41: Strava logo only until Isa's terms. No WHOOP or Apple artwork in the app.
 Label scan: live total shows a dash for a blank or unreadable figure; Save blocked while energy, protein, carbs or fat is blank.
 Custom food: 0 kcal is a real value and saves, matching label scan.
-476: label scan unknown figures nullable end to end (unknown-never-zero rule). 478 backend and 479 app complete.
+Label scan unknown figures nullable end to end (unknown-never-zero rule).
 Loop limit: max 5 numbered steps, ONE screen or component per prompt. Prompts name loop/phase4 and forbid branch changes, pushes and git.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling, doc fixes and bug fixes do not change it. Jev advisory only.
+Live AI calls only in row 20 and the 30 a day budget; owner checks stay on OWNER_CHECKS_phase4.md.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide. Jest: --selectProjects render --ci before exact paths. Full run: no path args. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried by the API client, so failing reads use 400. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must pass. allText() fails on the Food tab tree; use findAll. Status column holds only DIFFERENT, PARTIAL, BUILT or EXACT.
@@ -55,6 +55,6 @@ nvm use 22; TZ Australia/Adelaide. Jest: --selectProjects render --ci before exa
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. WHOOP sessions in gym history have no source label. 66 lb refused though the message names 66 as minimum; 661.4 lb accepted. Label scan negative figure clamps to 0 and shows as read. Gemini null for unread not tested live.
 
 ## Loop log
-414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed. 471: full checkpoint clean. 472: label scan blank figures fixed. 473: custom food 0 kcal saves. 474: label scan NaN guard, NUMBER_LABELS removed. 475: full checkpoint clean; label scan 0-for-unread bug found. 476: checkpoint clean. 477: rejected (two components); split into 478 and 479. 478: backend label figures nullable; scan packages ok. 479: app ScanLabelResult null figures, blank prefill, dash, Save blocked; render test added, tsc 0. 480: full checkpoint running.
+414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed. 471: full checkpoint clean. 472: label scan blank figures fixed. 473: custom food 0 kcal saves. 474: label scan NaN guard. 475: full checkpoint clean; label scan 0-for-unread bug found. 476: checkpoint clean. 477: rejected, split into 478 and 479. 478: backend label figures nullable. 479: app ScanLabelResult null figures, dash, Save blocked. 480: full checkpoint clean (tsc 0, 742 suites, 6,046 tests, Go race ok). 481: soak on onboarding cuisine running.
 
 Counter: 0 of 10.

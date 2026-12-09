@@ -22,9 +22,10 @@ export default function CuisineScreen() {
 
   const toggle = (value: CuisineType) => {
     haptics.selection();
-    setCuisines(
-      cuisines.includes(value) ? cuisines.filter((c) => c !== value) : [...cuisines, value],
-    );
+    // Read at the tap, not at the last draw: a second tap before the screen draws again
+    // would start from the old list and undo the first.
+    const picked = useOnboardingStore.getState().cuisines;
+    setCuisines(picked.includes(value) ? picked.filter((c) => c !== value) : [...picked, value]);
   };
 
   return (

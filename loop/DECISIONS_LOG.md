@@ -21142,3 +21142,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:45 Chose the full checkpoint first because rounds 478 and 479 changed a shared type across backend and app, and the last full checkpoint (471, 476 partial) predates it.
 - 2026-12-10 09:45 Kept the counter at 0 of 10: a checkpoint does not change it, and the new bug found in 475 was already fixed.
 - 2026-12-10 09:45 Left the negative figure clamp and the live Gemini null check as open items for a later round, since they need a decision or a logged live call.
+- 2026-12-10 09:46 Chose the onboarding cuisine soak because NOTES names it as the next soak target after the 480 checkpoint, and it is a small single screen.
+- 2026-12-10 09:46 Did not run the live Gemini label check from the 480 report: live calls belong to row 20 and the 30 per day budget, so it stays on OWNER_CHECKS_phase4.md.
+- 2026-12-10 09:46 Counter stays 0 of 10: a checkpoint does not change it, and this round is a hunt that may reset it.
