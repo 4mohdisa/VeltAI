@@ -209,7 +209,7 @@ function Body({ days }: { days: EnergyBalance[] }): JSX.Element {
             )
           ) : (
             <View style={{ gap: space.sm }}>
-              <ChartHeader title={t('dashboard.caloriesEaten')} note={t('dashboard.lastDays', { count: days.length })} hero />
+              <ChartHeader title={t(unit === 'kJ' ? 'dashboard.kilojoulesEaten' : 'dashboard.caloriesEaten')} note={t('dashboard.lastDays', { count: days.length })} hero />
               <View>
                 <Plot
                   cols={heroCols}

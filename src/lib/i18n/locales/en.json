@@ -882,6 +882,7 @@
     "weekNetAveragedOver": "Averaged over the {{value}} of {{total}} days Lume could compute",
     "rangeSeparator": " – ",
     "caloriesEaten": "Calories eaten",
+    "kilojoulesEaten": "Kilojoules eaten",
     "lastDays_one": "Last {{count}} day",
     "lastDays_other": "Last {{count}} days",
     "weekEatenSummary_one": "Calories eaten on the last {{count}} day, scale up to {{value}}.",

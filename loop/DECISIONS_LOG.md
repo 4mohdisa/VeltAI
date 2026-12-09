@@ -20629,3 +20629,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:27 Chose the full checkpoint first: the last app change needs the full gates before more soak rounds, and the report lists the change as tested only on 30 suites.
 - 2026-12-10 00:27 Added the failed-refresh and midnight Energy balance problems from the latest report to Not fixed; they need a decision or a held copy on the screen, not a soak fix.
 - 2026-12-10 00:27 Kept Row 31 PARTIAL; no row status changed this round.
+- 2026-12-10 00:29 Chose the kJ chart title: it is a concrete app bug on the soak sweep list and a small screen-only fix with a render test.
+- 2026-12-10 00:29 Counter stays at 1 of 10 until this round is clean; any new app bug resets it.
+- 2026-12-10 00:29 Row 31 stays PARTIAL; no stop because the exit rule is not met and no row is DIFFERENT or PARTIAL except Row 31.
