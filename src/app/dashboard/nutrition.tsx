@@ -54,6 +54,8 @@ import { mealSlotName } from '@/lib/mealSlotName';
 
 const pctOf = (consumed: number, target: number) => (target > 0 ? Math.round((consumed / target) * 100) : 0);
 
+const MACRO_KEYS = ['protein', 'carbs', 'fat', 'fibre'] as const;
+
 /** The design's chart right gutter and scale value label box. */
 const CHART_GUTTER_W = 44;
 const SCALE_LABEL_W = 40;
@@ -123,6 +125,19 @@ export default function NutritionDetailScreen(): JSX.Element {
     });
     return { key: d.date, bars };
   });
+
+  // The footnote under the week chart: each macro's share of the grams its bars show. A week
+  // with nothing logged, or unread, has no share; fibre no logged food carries is unknown, not 0%.
+  const weekGrams = Object.fromEntries(MACRO_KEYS.map((key) => [key, week.data.reduce((sum, d) => sum + d[key], 0)]));
+  const weekGramsTotal = MACRO_KEYS.reduce((sum, key) => sum + weekGrams[key], 0);
+  const weekShares = Object.fromEntries(
+    MACRO_KEYS.map((key) => [
+      key,
+      weekGramsTotal > 0 && (key !== 'fibre' || weekGrams.fibre > 0)
+        ? t('nutrition.percentValue', { value: Math.round((weekGrams[key] / weekGramsTotal) * 100) })
+        : '—',
+    ]),
+  );
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
@@ -197,10 +212,7 @@ export default function NutritionDetailScreen(): JSX.Element {
                 </View>
               )}
               <Text variant="footnote" color={color.secondaryLabel}>
-                {t(
-                  'nutrition.macroPercentFootnote',
-                  Object.fromEntries(rows.map((r) => [r.key, r.known ? t('nutrition.percentValue', { value: r.pct }) : '—'])),
-                )}
+                {t('nutrition.macroPercentFootnote', weekShares)}
               </Text>
             </>
           )}

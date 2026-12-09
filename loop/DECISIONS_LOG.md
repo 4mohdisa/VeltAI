@@ -20738,3 +20738,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:46 Reset the Row 31 soak counter to 0 of 10, because round 385 found a real bug.
 - 2026-12-10 03:46 Chose the nutrition.tsx bug hunt, as the latest report recommended, because it is a screen not yet read in the soak.
 - 2026-12-10 03:46 Jev ranks the same top action (run, about 70%). Agreed; no stop, because Row 31 is PARTIAL.
+- 2026-12-10 03:48 Chose the week chart check: it is a concrete data correctness suspect left by round 386, and it is screen scoped.
+- 2026-12-10 03:48 Auto flag on the round 386 report treated as cleared: its final run shows tsc 0, 13 render suites and 60 source-text tests passing. The first hydrationErrorScreens failure was fixed in the same round. No follow-up round spent on it.
+- 2026-12-10 03:48 Bug 3 (first read fails with nothing stored) is a design choice. Under the no-questions rule it goes to OWNER_CHECKS_phase4.md and is not asked.
+- 2026-12-10 03:48 Row 31 counter stays at 0 of 10 because round 386 found a bug.
+- 2026-12-10 03:48 Prompt kept to 5 numbered steps (older notes limit), with the report format included.
+- 2026-12-10 03:49 387: the previous prompt was rejected by the loop for not stating the loop/phase4 branch rule; rewritten with the branch rule first and no-switch rule.
+- 2026-12-10 03:49 387: week chart fibre and footnote chosen over subscription.tsx because the report left them open and they were already logged for verification this round.
+- 2026-12-10 03:49 387: bug 3 (failed first read) stays with Isa; the prompt only adds it to OWNER_CHECKS_phase4.md, no code change.
+- 2026-12-10 03:49 387: Jev ranks ask first (58%), but asking is not allowed; run chosen with a smaller task, as its risk reading suggests.

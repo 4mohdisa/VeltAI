@@ -105,5 +105,4 @@ test('logged fibre of 12 g shows 12 g', () => {
   const tree = renderNutrition();
 
   expect(breakdownLabel(tree, en.nutrition.fibre)).toBe(`${en.nutrition.fibre}, 40% of target, 12 of 30 g`);
-  expect(allText(tree)).toContain(`${en.nutrition.fibre} 40%`);
 });

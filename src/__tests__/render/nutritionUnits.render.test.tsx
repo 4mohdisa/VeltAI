@@ -63,22 +63,22 @@ async function renderTexts(lang: string): Promise<string[]> {
   return findAll(tree, (p) => typeof p.children === 'string').map((n) => n.props.children as string);
 }
 
-// Week peak 380 g × 1.1 headroom = 418; today 80, 88, 89 and 13 % of target.
+// Week peak 380 g × 1.1 headroom = 418; of the week's grams, 26, 53, 16 and 5 % by macro.
 test.each([
-  ['es', es, 'Proteína 80 % · Carbohidratos 88 % · Grasa 89 % · Fibra 13 %'],
-  ['fr', fr, 'Protéines 80 % · Glucides 88 % · Lipides 89 % · Fibres 13 %'],
-  ['en', en, 'Protein 80% · Carbs 88% · Fat 89% · Fibre 13%'],
+  ['es', es, 'Proteína 26 % · Carbohidratos 53 % · Grasa 16 % · Fibra 5 %'],
+  ['fr', fr, 'Protéines 26 % · Glucides 53 % · Lipides 16 % · Fibres 5 %'],
+  ['en', en, 'Protein 26% · Carbs 53% · Fat 16% · Fibre 5%'],
 ])('%s: the chart scale and footnote are translated', async (lang, strings, footnote) => {
   const texts = await renderTexts(lang);
   expect(texts.filter((c) => c === `418${strings.nutrition.gramsShort}`).length).toBeGreaterThan(0);
   expect(texts.filter((c) => c === footnote).length).toBeGreaterThan(0);
 });
 
-// The old code joined "label pct%" parts with " · ", so es and fr read "80%".
+// The old code joined "label pct%" parts with " · ", so es and fr read "26%" with no space.
 test.each([
   ['es', es],
   ['fr', fr],
 ])('%s: the footnote no longer reads the old literal join', async (lang, strings) => {
   const texts = await renderTexts(lang);
-  expect(texts.filter((c) => c.includes(`${strings.nutrition.protein} 80% · `))).toEqual([]);
+  expect(texts.filter((c) => c.includes(`${strings.nutrition.protein} 26% · `))).toEqual([]);
 });

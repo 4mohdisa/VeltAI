@@ -4278,7 +4278,7 @@ exports[`the four Summary detail views render identically across the chrome extr
                   ]
                 }
               >
-                Protein 80% · Carbs 88% · Fat 89% · Fibre —
+                Protein — · Carbs — · Fat — · Fibre —
               </Text>
             </View>
           </View>
