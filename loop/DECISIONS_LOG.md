@@ -21188,3 +21188,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:01 Row 42 stays BUILT: all four numbered items have code and passing tests (audit in 492).
 - 2026-12-10 10:01 Row audits are read only checks and do not change the bug counter (stays 1 of 10). A bug found in an audit resets it.
 - 2026-12-10 10:01 Jev suggested stop at 44%, but Rows 36, 39 and 41 are not yet audited. Stop is premature, so run is kept (reason in notes).
+- 2026-12-10 10:03 Chose the Row 36 item 2 test: it is the only missing item and the report's NEXT, and it is the one-follow-up round allowed by the partly done flag.
+- 2026-12-10 10:03 Row 36 stays PARTIAL until the test passes; the manager will set BUILT after the run.
+- 2026-12-10 10:03 Jev run 87% agreed; no ask or stop, because nothing needs Isa.
+- 2026-12-10 10:03 Counter stays at 1 of 10: a row audit and test addition do not change it.
+- 2026-12-10 10:03 495: Prompt rewritten to 5 numbered steps (loop maximum), keeping the same single task: Row 36 item 2 node test.
+- 2026-12-10 10:03 495: Row 36 closes to BUILT only after the node test passes; the outdated notes text is replaced in the same round.
+- 2026-12-10 10:03 495: Counter unchanged at 1 of 10. Row fixes and audits do not change it.
