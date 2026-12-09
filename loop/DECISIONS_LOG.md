@@ -20625,3 +20625,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:25 Round 356 (Plan screen) counted as a clean soak round: no app files changed, so counter is 1 of 10.
 - 2026-12-10 00:25 Round 357 goes to the Today energy cards next, as the previous report recommended, because useEnergyWeek was not checked for the failed this-week case.
 - 2026-12-10 00:25 Prompt limited to 4 numbered steps and one screen, per the loop rule for prompts, and names the branch.
+- 2026-12-10 00:27 Counter reset to 0 of 10: the Today energy card fix in round 357 is an app change, so by the soak rule it resets the counter (the report and the notes both said so; the earlier 1 of 10 is cancelled).
+- 2026-12-10 00:27 Chose the full checkpoint first: the last app change needs the full gates before more soak rounds, and the report lists the change as tested only on 30 suites.
+- 2026-12-10 00:27 Added the failed-refresh and midnight Energy balance problems from the latest report to Not fixed; they need a decision or a held copy on the screen, not a soak fix.
+- 2026-12-10 00:27 Kept Row 31 PARTIAL; no row status changed this round.
