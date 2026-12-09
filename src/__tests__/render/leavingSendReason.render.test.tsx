@@ -233,3 +233,23 @@ test('Manage subscription opens Apple’s page, and says so when it cannot', asy
   await manage();
   expect(showToast).toHaveBeenCalledWith({ message: en.profile.manageSubscriptionFailed, tone: 'error' });
 });
+
+// Round 486: the survey is one choice, so two chips tapped before the next draw leave the
+// last one chosen, never both and never neither, and that is the reason sent.
+test('two reason taps before the next draw: the last one is the one chosen and sent', async () => {
+  mockFeedbackPost.mockResolvedValue({ id: 'f1' });
+  const tree = await render();
+  const chips = () => findAll(tree, (p) => p.accessibilityRole === 'checkbox' && typeof p.onPress === 'function');
+  const press = (label: string) => chips().find((c) => c.props.accessibilityLabel === label)!.props.onPress as () => void;
+  const [first, second] = [press(L.reasons.too_expensive), press(L.reasons.not_using)];
+  await act(async () => {
+    first();
+    second();
+  });
+
+  const chosen = chips().filter((c) => (c.props.accessibilityState as { checked: boolean }).checked);
+  expect([...new Set(chosen.map((c) => c.props.accessibilityLabel))]).toEqual([L.reasons.not_using]);
+  await pressSend(tree);
+  await settle();
+  expect(mockFeedbackPost).toHaveBeenCalledWith({ category: 'account', message: 'leaving_reason:not_using' });
+});

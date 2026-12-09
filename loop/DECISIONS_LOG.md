@@ -21156,3 +21156,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:52 Chose the full checkpoint because rounds 481 to 484 changed shared MultiSelectField code and two onboarding steps; a clean gate is needed before more soak.
 - 2026-12-10 09:52 Counter stays at 0 of 10: round 484 found a real quick-tap bug (fixed), which resets the counter under the counter rule.
 - 2026-12-10 09:52 Leaving and the two feedback components stay queued after the checkpoint, one per round, as the notes already say.
+- 2026-12-10 09:53 Chose the leaving.tsx soak first because the 485 report names it as the next open MultiSelectField user with the quick-tap risk, and it follows the 483 and 484 fix pattern.
+- 2026-12-10 09:53 Kept the counter at 0 of 10 because the outcome is unknown; a found bug resets it, a clean check adds 1 next round.
+- 2026-12-10 09:53 Limited the round to one screen and one test file to respect the one screen per prompt rule.
+- 2026-12-10 09:53 Did not run the simulator because the rule runs flows only in row 23 and the soak rows, and the 485 report says no flow was needed for a small soak round.

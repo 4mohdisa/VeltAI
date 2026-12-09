@@ -1,20 +1,20 @@
-# Lume Loop Notes: Phase 4 (round 485)
+# Lume Loop Notes: Phase 4 (round 486)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps, ONE screen or component per prompt.
 
 ## Status
 - Rows 42, 36, 39, 41 BUILT (36 and 41 with owner checks pending).
 - Row 31 soak PARTIAL. Counter 0 of 10.
-- 480 full checkpoint clean: tsc 0, Jest 742 suites, 6,046 tests, Go race 50 packages ok.
+- 485 full checkpoint clean: tsc 0, Jest 742 suites, 6,054 tests, Go race 50 packages ok.
 
 ## Next
-- 485: full checkpoint (rounds 481 to 484 changed onboarding cuisine and diet, Food preferences, shared MultiSelectField).
-- Then soak on profile/leaving.tsx reason chips.
+- 486: soak on profile/leaving.tsx reason chips (quick-tap pick loss check).
 - Then soak on FeatureFeedbackChip.tsx and FeatureRatingForm.tsx.
 - Then soak on label scan after 478 and 479.
+- Then a full checkpoint.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
-Row 41 Strava and WHOOP (six). Row 39 wording and failure lines on device. Goals 66 lb. Three custom food. Gemini live label check (null for unread, prompt changed in 478, untested). Maestro install. E2E account. Hosted migrations. Device look at Goals failure line and gym history logo. Native review of es and fr customFood.calorieError.
+Row 41 Strava and WHOOP (six). Row 39 wording and failure lines on device. Goals 66 lb. Three custom food. Gemini live label check (null for unread, untested). Maestro install. E2E account. Hosted migrations. Device look at Goals failure line and gym history logo. Native review of es and fr customFood.calorieError.
 
 ## Blocked on Isa (do not retry)
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; app-wide Continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; shared useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week versus Training; useGymRange held sessions at midnight; kcal on per 100 g lines when kJ chosen; one-tap plus double tap; 66 lb lower bound.
@@ -46,18 +46,18 @@ Row 41: Strava logo only until Isa's terms. No WHOOP or Apple artwork in the app
 Label scan: live total shows a dash for a blank or unreadable figure; Save blocked while energy, protein, carbs or fat is blank.
 Custom food: 0 kcal is a real value and saves, matching label scan.
 Label scan unknown figures nullable end to end (unknown-never-zero rule).
-Food preferences diet picker and cuisine cards: taps build from the current draft via toggleValue (483, 482, 484 onboarding diet).
+Food preferences diet picker and cuisine cards, and onboarding diet and cuisine: taps build from the current draft via toggleValue (481 to 484).
 Loop limit: max 5 numbered steps, ONE screen or component per prompt. Prompts name loop/phase4 and forbid branch changes, pushes and git.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling, doc fixes and bug fixes do not change it. Jev advisory only.
-Live AI calls only in row 20 and the 30 a day budget; owner checks stay on OWNER_CHECKS_phase4.md.
+Live AI calls only in row 20 and the 30 a day budget.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide. Jest: --selectProjects render --ci before exact paths. Full run: no path args. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried by the API client, so failing reads use 400. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must pass. allText() fails on the Food tab tree; use findAll. Status column holds only DIFFERENT, PARTIAL, BUILT or EXACT.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. WHOOP sessions in gym history have no source label. 66 lb refused though the message names 66 as minimum; 661.4 lb accepted. Label scan negative figure clamps to 0 and shows as read. Gemini null for unread not tested live. Onboarding Continue can push a step twice on a double tap (app-wide, parked). Leaving, FeatureFeedbackChip and FeatureRatingForm use MultiSelectField with the same pattern, untested.
+Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. WHOOP sessions in gym history have no source label. 66 lb refused though the message names 66 as minimum; 661.4 lb accepted. Label scan negative figure clamps to 0 and shows as read. Gemini null for unread not tested live. Onboarding Continue can push a step twice on a double tap (app-wide, parked). Leaving reason chips and FeatureFeedbackChip, FeatureRatingForm use MultiSelectField; leaving is under test in round 486, the two feedback components still open.
 
 ## Loop log
-414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed. 471: full checkpoint clean. 472: label scan blank figures fixed. 473: custom food 0 kcal saves. 474: label scan NaN guard. 475: full checkpoint clean; label scan 0-for-unread bug found. 476: checkpoint clean. 477: rejected, split into 478 and 479. 478: backend label figures nullable. 479: app ScanLabelResult null figures, dash, Save blocked. 480: full checkpoint clean. 481: onboarding cuisine quick-tap bug fixed (counter reset to 0). 482: Food preferences cuisine quick-tap bug fixed. 483: diet picker quick-tap bug fixed via toggleValue (counter reset to 0). 484: onboarding diet quick-tap bug fixed (two diets kept), three render cases added (counter reset to 0). 485: full checkpoint.
+414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed. 471: full checkpoint clean. 472: label scan blank figures fixed. 473: custom food 0 kcal saves. 474: label scan NaN guard. 475: full checkpoint clean; label scan 0-for-unread bug found. 476: checkpoint clean. 477: rejected, split into 478 and 479. 478: backend label figures nullable. 479: app ScanLabelResult null figures, dash, Save blocked. 480: full checkpoint clean. 481: onboarding cuisine quick-tap bug fixed (counter reset to 0). 482: Food preferences cuisine quick-tap bug fixed. 483: diet picker quick-tap bug fixed via toggleValue (counter reset to 0). 484: onboarding diet quick-tap bug fixed, three render cases added (counter reset to 0). 485: full checkpoint clean. 486: leaving reason chips soak.
 
 Counter: 0 of 10.
