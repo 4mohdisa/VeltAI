@@ -20733,3 +20733,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:44 Chose plan.tsx Retry state: it is the NEXT item in the 384 report and the in-progress item in the notes.
 - 2026-12-10 03:44 Kept 'Synced N min ago' and disconnect confirmation parked: the first is a live-update change, the second is a product choice for Isa.
 - 2026-12-10 03:44 Row 31 stays PARTIAL; soak counter stays 0 of 10 until this round is clean.
+- 2026-12-10 03:46 Accepted the round 385 integrations.tsx Retry fix as BUILT for the Connected apps screen; the plan.tsx prompt was on the wrong file, and plan.tsx has nothing to fix.
+- 2026-12-10 03:46 Kept the test name integrationsRetryState.render.test.tsx instead of planRetryState; the test covers the real screen.
+- 2026-12-10 03:46 Reset the Row 31 soak counter to 0 of 10, because round 385 found a real bug.
+- 2026-12-10 03:46 Chose the nutrition.tsx bug hunt, as the latest report recommended, because it is a screen not yet read in the soak.
+- 2026-12-10 03:46 Jev ranks the same top action (run, about 70%). Agreed; no stop, because Row 31 is PARTIAL.

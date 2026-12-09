@@ -128,7 +128,8 @@ export default function NutritionDetailScreen(): JSX.Element {
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
       <KickerTitle kicker={t('nutrition.title')} title={t('nutrition.macrosTitle')} tint={categoryAccent.protein} />
 
-      {loadError ? <LoadFailedNotice message={t('nutrition.loadFailed')} onRetry={refetch} /> : null}
+      {/* Gone while Retry reads, so a second failure is seen to come back and Retry cannot run twice. */}
+      {!loading && loadError ? <LoadFailedNotice message={t('nutrition.loadFailed')} onRetry={refetch} /> : null}
 
       {/* Hero — the day's calories against the goal. */}
       <Card variant="elevated">
@@ -160,7 +161,8 @@ export default function NutritionDetailScreen(): JSX.Element {
       <Card variant="elevated">
         <View style={{ gap: space.lg }}>
           <ChartHeader title={t('nutrition.weekGramsTitle')} note={t('dashboard.lastDays', { count: week.data.length })} />
-          {week.isLoading && !weekSettled ? (
+          {/* A failed week has no chart to keep, so its Retry reads under the skeleton too. */}
+          {week.isLoading && (!weekSettled || week.error) ? (
             <Skeleton height={SEC_H} rounded={radius.xl} />
           ) : (
             <>
