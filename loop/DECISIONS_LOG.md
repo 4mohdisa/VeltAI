@@ -21160,3 +21160,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:53 Kept the counter at 0 of 10 because the outcome is unknown; a found bug resets it, a clean check adds 1 next round.
 - 2026-12-10 09:53 Limited the round to one screen and one test file to respect the one screen per prompt rule.
 - 2026-12-10 09:53 Did not run the simulator because the rule runs flows only in row 23 and the soak rows, and the 485 report says no flow was needed for a small soak round.
+- 2026-12-10 09:55 Chose FeatureFeedbackChip.tsx because the 486 report named it as the open multi-choice user of MultiSelectField; it is the next item in the NOTES order.
+- 2026-12-10 09:55 Kept the soak counter at 0 of 10 until this round's report is read; a clean hunt adds 1, a new bug resets it.
+- 2026-12-10 09:55 Added a loop rule that rows and reports say built or checked, never verified, after the automatic wording flag on the last report (Isa verifies).
+- 2026-12-10 09:55 Recorded the leaving screen double tap on the same chip as harmless and parked it, per the 486 report.
+- 2026-12-10 09:55 Condensed the notes to stay under 600 words; no open item was dropped.

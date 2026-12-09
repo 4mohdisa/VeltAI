@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/forms/Button';
-import { MultiSelectField } from '@/components/forms/MultiSelectField';
+import { MultiSelectField, toggleValue } from '@/components/forms/MultiSelectField';
 import { TextField } from '@/components/forms/TextField';
 import { Icon } from '@/components/primitives/Icon';
 import { Pressable } from '@/components/primitives/Pressable';
@@ -142,7 +142,9 @@ function FollowUpStep({
         <MultiSelectField
           options={DOWN_REASONS.map((value) => ({ value, label: t(`feedback.chip.reasons.${value}`) }))}
           selected={reasons}
-          onChange={setReasons}
+          // From the picks as they are at the tap: a second tap before the next draw would
+          // start from the old list and undo the first.
+          onChange={(_next, tapped) => setReasons((picked) => toggleValue(picked, tapped))}
         />
       ) : null}
       <TextField
