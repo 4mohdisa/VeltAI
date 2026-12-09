@@ -1424,6 +1424,7 @@
       "title": "A few more details",
       "subtitle": "To calculate your personal targets",
       "continue": "Continue",
+      "continueNeeds": "To continue, add: {{fields}}",
       "ageLabel": "Age",
       "agePlaceholder": "e.g. 28",
       "ageRequired": "Enter your age",

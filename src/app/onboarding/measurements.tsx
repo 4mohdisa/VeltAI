@@ -10,8 +10,9 @@ import { router, type Href } from 'expo-router';
 
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { Button, FieldShell, SegmentedField, TextField } from '@/components/forms';
+import { Text } from '@/components/primitives/Text';
 import { navigate } from '@/lib/nav';
-import { space } from '@/lib/design/tokens';
+import { color, space } from '@/lib/design/tokens';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import {
@@ -207,10 +208,10 @@ export default function MeasurementsScreen() {
   // user has actually filled in show errors (no shouting at an untouched
   // form); after it, REQUIRED-but-empty fields show their reason too.
   //
-  // Continue is never disabled. A disabled button was the whole of symptom 2
-  // in the 2026-08-08 agent run: the user tapped it on an incomplete form and
-  // got nothing — no navigation, no message, no toast — with no way to tell
-  // which field was at fault (audit 2026-08-08).
+  // Continue is disabled until age, height and current weight are all valid
+  // (decided 2026-12-07, over 2026-08-08). It is never silent: a line above it
+  // names each of the three still blank, and one typed out of range says so
+  // under its own box.
   const [submitted, setSubmitted] = useState(false);
 
   // Light range validation (inline, per-field). Optional fields only validate
@@ -279,22 +280,19 @@ export default function MeasurementsScreen() {
 
   // Height and weight are REQUIRED as of 2026-08-08: they feed BMR directly,
   // and substituting a population median invented the user's body data.
-  const blocked =
-    ageText.trim() === '' ||
-    sexValue === '' ||
-    heightEmpty ||
-    weightEmpty ||
-    targetEmpty ||
-    !!ageError ||
-    !!heightError ||
-    !!inchesError ||
-    !!weightError ||
-    !!targetError;
+  const ageEmpty = ageText.trim() === '';
+  const stillBlank = [
+    ageEmpty && t('onboarding.measurements.ageLabel'),
+    heightEmpty && t('onboarding.measurements.heightLabel'),
+    weightEmpty && t('onboarding.measurements.weightLabel'),
+  ].filter((label) => label !== false);
+  const waiting =
+    ageEmpty || heightEmpty || weightEmpty || !!ageError || !!heightError || !!inchesError || !!weightError;
+  const blocked = waiting || sexValue === '' || targetEmpty || !!targetError;
 
   const handleContinue = () => {
-    // Always reveal the reason first. Pressing Continue on an incomplete form
-    // now marks it submitted, which renders the specific message under each
-    // offending field, instead of the press doing nothing at all.
+    // Sex and target weight still answer on the press: it marks the form
+    // submitted, which renders the specific message under each one missing.
     if (blocked) {
       setSubmitted(true);
       return;
@@ -324,7 +322,16 @@ export default function MeasurementsScreen() {
       onBack={() => router.dismissTo('/onboarding/preview' as Href)}
       title={t('onboarding.measurements.title')}
       subtitle={t('onboarding.measurements.subtitle')}
-      footer={<Button title={t('onboarding.measurements.continue')} onPress={handleContinue} />}
+      footer={
+        <View style={{ gap: space.sm }}>
+          {stillBlank.length > 0 ? (
+            <Text variant="footnote" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
+              {t('onboarding.measurements.continueNeeds', { fields: stillBlank.join(', ') })}
+            </Text>
+          ) : null}
+          <Button title={t('onboarding.measurements.continue')} onPress={handleContinue} disabled={waiting} />
+        </View>
+      }
     >
       <View style={{ gap: space.xl }}>
         <TextField

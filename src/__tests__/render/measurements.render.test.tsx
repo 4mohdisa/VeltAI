@@ -19,13 +19,14 @@ afterEach(async () => {
   });
 });
 
-test('SYMPTOM 2: Continue is not a dead control on an empty form', () => {
+test('SYMPTOM 2: a disabled Continue on an empty form states its reason', () => {
   const tree = renderScreen(<MeasurementsScreen />);
   const cont = buttonWithTitle(tree, 'Continue');
   expect(cont).toBeDefined();
-  // A disabled button with no stated reason IS the bug: the user taps and
-  // nothing happens, no message, no navigation.
-  expect(cont!.props.disabled).toBeFalsy();
+  // Row 42 (2026-12-07): Continue waits for age, height and weight. A disabled button
+  // with no stated reason was the bug, so the line above it names what is missing.
+  expect(cont!.props.disabled).toBe(true);
+  expect(allText(tree)).toContain('To continue, add: Age, Height, Current weight');
 });
 
 test('SYMPTOM 2: pressing Continue with an empty form states the specific reason per field', () => {

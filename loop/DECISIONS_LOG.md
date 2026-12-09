@@ -20669,3 +20669,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:08 Round 368 is test only and passes, so it adds 1 to the Row 31 counter (1 of 10), per the rule that test-only rounds that pass count.
 - 2026-12-10 01:08 Chose Goals overwrite check next: it is the nearest open bug with possible data loss, ahead of the smaller Midnight card and the export work.
 - 2026-12-10 01:08 Goals fix only if data loss is confirmed; intended overwrite is recorded, not changed.
+- 2026-12-10 01:11 Row 42 first: Isa's 7 Dec decision overrides the 8 Aug decision and the 10 Dec check found it still unfinished; it is a small, approved fix.
+- 2026-12-10 01:11 Row 36 next, then custom goal persistence. Both were flagged NOT DONE on 10 Dec and must come before soak rounds.
+- 2026-12-10 01:11 Custom goal persistence is a Phase 4 leftover (Row 2e: goals kept only in memory, persist through the backend with the smallest change), not a new decision. Queued after Row 36.
+- 2026-12-10 01:11 Goals Recommended-to-Custom overwrite: fixed in round 369 (customGoalsSet flag). Isa to confirm the behaviour in OWNER_CHECKS_phase4.md.
+- 2026-12-10 01:11 Jev advisory only: its 'ask' weight is not followed; the loop never asks, so the choice is the smallest approved unfinished task.
