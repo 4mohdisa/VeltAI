@@ -37,7 +37,7 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { accent, categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatNumber, formatRelativeDate } from '@/lib/formatting';
-import { burnOf, dayMonth, mean, netOf, useEnergyRange, weekdayLetter, weekdayShort } from '@/lib/data/energyRange';
+import { burnOf, dayMonth, mean, netOf, shiftISO, useEnergyRange, weekdayLetter, weekdayShort } from '@/lib/data/energyRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { useUnitPreferences } from '@/lib/settings/store';
 import type { EnergyBalance } from '@/lib/types';
@@ -64,7 +64,12 @@ type Mode = 'balance' | 'net';
 
 export default function WeekDetailScreen(): JSX.Element {
   const { t } = useTranslation();
-  const { days, loading, isError, refetch } = useEnergyRange(useLocalDay());
+  const today = useLocalDay();
+  const { days, loading, isError, refetch } = useEnergyRange(today);
+  // The range gives the week before alone when only this week's read failed. Those days are
+  // not this week, so that is a failed read here. Days up to yesterday are the read before
+  // midnight, kept on screen while the new day's read runs.
+  const thisWeekMissing = days.length > 0 && days[days.length - 1].date <= shiftISO(today, -7);
 
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
@@ -74,7 +79,7 @@ export default function WeekDetailScreen(): JSX.Element {
           <Skeleton height={HERO_H} rounded={radius.xl} />
           <Skeleton height={SEC_H} rounded={radius.xl} />
         </>
-      ) : isError ? (
+      ) : isError || thisWeekMissing ? (
         <LoadFailedNotice message={t('dashboard.energyLoadFailed')} onRetry={refetch} />
       ) : days.length === 0 ? (
         <EmptyState

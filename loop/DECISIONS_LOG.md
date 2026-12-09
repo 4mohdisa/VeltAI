@@ -20605,3 +20605,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:17 Removed the stale 'Not fixed' midnight macro line: round 347 fixed it, per the latest report.
 - 2026-12-10 00:17 Full checkpoint deferred to a later round: a soak round only needs tsc and the changed suites.
 - 2026-12-10 00:17 Prompt kept to 4 numbered steps, per the notes' prompt limit.
+- 2026-12-10 00:19 Chose the week.tsx soak sweep because the previous NEXT line names it and Row 31 is the only PARTIAL row.
+- 2026-12-10 00:19 Did not stop: Row 31 is PARTIAL and the soak counter is 0 of 10.
+- 2026-12-10 00:19 Kept the Food tab Retry decision as parked for Isa; it does not block the soak.
+- 2026-12-10 00:19 Kept the shared-hook midnight issues out of this round so the sweep stays on one screen.
+- 2026-12-10 00:19 Trimmed the notes to fit the 600 word limit; no open item was dropped, only older log lines were merged.
+- 2026-12-10 00:19 Chose the week.tsx soak sweep because the last report and handover both name it as the next uncovered dashboard screen.
+- 2026-12-10 00:19 Added to the prompt that the loop/phase4 branch must be checked out and that the prompt may not switch branches, push or merge, to fix the rejected prompt.
+- 2026-12-10 00:19 Limited the prompt to four numbered steps and asked for 'built and tested', not 'verified', per the notes.
+- 2026-12-10 00:19 No full suite or simulator flow this round, because the soak sweep is a single screen and simulator flows only run in row 23 and the soak rows.
+- 2026-12-10 00:19 Kept Row 31 PARTIAL: the exit rule (10 clean rounds in a row) is not met, and rows 37 and 38 stay out of the loop (body3d).
