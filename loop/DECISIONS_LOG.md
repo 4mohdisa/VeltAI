@@ -21039,3 +21039,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:48 Accepted the shared single read for the weigh-in history (useWeightProgress returns weighIns). A second read showed the error twice and left Retry stale. Isa to confirm in OWNER_CHECKS_phase4.md.
 - 2026-12-10 08:48 Next round is a full checkpoint, because the Goals screen and its hook changed. Checkpoints do not change the soak counter (stays 0 of 10).
 - 2026-12-10 08:48 Kept the 5-step and one-screen-per-prompt limit from the notes. The brief's 8-step limit is overridden here by the notes' Loop limit decision.
+- 2026-12-10 09:10 Chose the held-rows fix first: the latest report and the approved rule 'Held rows stay visible during retry' both point to it, and it is a visible bug on the screen Isa reviews.
+- 2026-12-10 09:10 Fix stays inside useWeightProgress (approved to change for Row 39) and does not touch shared useApi, so the shared-hook issue stays parked.
+- 2026-12-10 09:10 Failing reads in tests use 400, because the API client retries 500s.
+- 2026-12-10 09:10 Counter stays at 0 of 10: a feature fix does not add to the clean hunt count.
+- 2026-12-10 09:10 useWeighIns decision (step 5) and CHECKPOINT_phase4.md ignore stay open for later rounds.

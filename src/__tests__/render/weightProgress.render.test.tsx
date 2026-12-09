@@ -120,6 +120,39 @@ test('failed read: an error with a retry, never an empty or zero weight', async 
   expect(progress).toMatchObject({ status: 'ready', latest: { weight: 80 } });
 });
 
+test('failed read again: the weigh-ins already read are held beside the error', async () => {
+  weights = [row(5, 91), row(1, 90, 'kg', 'user-a', 'after a run')];
+  await read('all');
+  const before = progress.weighIns;
+  expect(before.map((w) => w.weightKg)).toEqual([91, 90]);
+
+  listStatus = 400;
+  await act(async () => progress.refetch());
+  await settle();
+  expect(progress.status).toBe('error');
+  expect(progress.weighIns).toEqual(before);
+  expect(progress.points).toEqual([]);
+
+  listStatus = 200;
+  weights = [row(5, 91), row(1, 90), row(0, 89)];
+  await act(async () => progress.refetch());
+  await settle();
+  expect(progress).toMatchObject({ status: 'ready', latest: { weight: 89 } });
+  expect(progress.weighIns.map((w) => w.weightKg)).toEqual([91, 90, 89]);
+});
+
+test('failed read after an account change: the last account\'s held weigh-ins are not shown', async () => {
+  await act(() => setQueueAccount('user-a'));
+  weights = [row(1, 90)];
+  await read('all');
+  expect(progress.weighIns).toHaveLength(1);
+
+  listStatus = 400;
+  await act(() => setQueueAccount('user-b'));
+  await settle();
+  expect(progress).toEqual({ status: 'error', ...NOTHING_READ });
+});
+
 test('unit conversion: pounds logged read as kg, and the figures follow the weight unit setting', async () => {
   weights = [row(10, 176.4, 'lb'), row(1, 78)];
   await read();

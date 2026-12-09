@@ -161,3 +161,35 @@ test('held rows stay on screen while they are read again', async () => {
   expect(held).toHaveLength(1);
   expect(history(tree)).toContain('82 kg');
 });
+
+test('a failed read again keeps the held rows on screen, with the failure and one Retry above them', async () => {
+  weights = [row('2026-12-08', 82), row('2026-12-01', 83.4, 'after a run')];
+  const tree = render();
+  await settle();
+
+  // A 4xx is answered once; the API client retries a GET that fails with a 5xx.
+  listStatus = 400;
+  const refetch = findAll(tree, (p) => typeof p.onSaved === 'function')[0].props.onSaved as () => void;
+  act(() => refetch());
+  await settle();
+
+  // One notice, on the card above: the history keeps its rows and adds no second Retry.
+  expect(allText(tree).split(en.goals.progress.loadFailed)).toHaveLength(2);
+  const text = history(tree);
+  expect(text).not.toContain(en.goals.progress.loadFailed);
+  expect(text).toContain('82 kg');
+  expect(text).toContain('83.4 kg');
+  expect(text).toContain('after a run');
+  expect(text).not.toContain(HISTORY.empty);
+
+  listStatus = 200;
+  weights = [row('2026-12-09', 81.5), row('2026-12-08', 82)];
+  await act(async () => {
+    (retries(tree)[0].props.onPress as () => void)();
+  });
+  await settle();
+
+  expect(allText(tree)).not.toContain(en.goals.progress.loadFailed);
+  expect(history(tree)).toContain('81.5 kg');
+  expect(history(tree)).not.toContain('83.4 kg');
+});

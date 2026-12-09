@@ -1,9 +1,11 @@
 // What a weight progress view reads: the trend's points, the latest weight and where
 // it came from, and how far the weight moved over a chosen window. A weight that is
 // not known is a status, never 0. Nothing here draws.
-import { useMemo } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 
+import type { BodyWeight } from '@/lib/api';
 import { addDays, isoDate } from '@/lib/date/localDate';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useUnitPreferences } from '@/lib/settings/store';
 import type { WeightUnit } from '@/lib/units';
 import { bodyWeightChange } from './bodyWeightChange';
@@ -24,7 +26,8 @@ type Read = {
   count: number;
   /** Whether any point is an Apple Health sample. */
   includesHealth: boolean;
-  /** Every logged weigh-in as read, in kg. Kept while they are read again; none after a failed read. */
+  /** Every logged weigh-in of the last read that worked, in kg. Kept while they are read again and
+   *  after a read again fails; none until a read has worked, and none of another account's. */
   weighIns: WeighIn[];
   unit: WeightUnit;
 };
@@ -50,16 +53,24 @@ export function weightProgress(
   return { latest: points[points.length - 1] ?? null, change: bodyWeightChange(inWindow) };
 }
 
+/** The weight progress of the signed-in user. A read that fails is `error` whatever came
+ *  before: with weigh-ins already read, `weighIns` still holds them beside the error, so a
+ *  view can keep its rows and offer Retry; with none, there are no rows to show. */
 export function useWeightProgress(window: WeightWindow): WeightProgress {
   const unit = useUnitPreferences().weight;
   const read = useBodyWeight();
+  // The shared read answers a failure with no rows, so the last rows that were read are held here.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [held, setHeld] = useState<{ session: number; rows: BodyWeight[] }>({ session, rows: [] });
+  if (held.session !== session) setHeld({ session, rows: [] });
+  else if (!read.isLoading && !read.error && held.rows !== read.data) setHeld({ session, rows: read.data });
   const health = useHealthBodyMass();
   const isSettled = !read.isLoading && !health.isLoading && !read.error;
   const points = useMemo(
     () => (isSettled ? bodyWeightPoints(read.data, unit, health.samples) : []),
     [isSettled, read.data, unit, health.samples],
   );
-  const weighIns = useMemo(() => read.data.map(toWeighIn), [read.data]);
+  const weighIns = useMemo(() => held.rows.map(toWeighIn), [held.rows]);
   const base = {
     refetch: read.refetch,
     weighIns,
