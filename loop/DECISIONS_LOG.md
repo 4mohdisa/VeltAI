@@ -20856,3 +20856,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:28 Chose the leaving.tsx hunt because round 411 started it and it is the next profile screen in order.
 - 2026-12-10 04:28 Kept the Goals Reset and weight skeleton items parked: they are not in the current hunt scope and are not needed to close the profile folder.
 - 2026-12-10 04:28 Notes compressed under 600 words; the old log lines were merged and finished work removed. No decisions removed.
+- 2026-12-10 04:29 Chose winback hunt: it is the last unhunted profile screen and the notes name it as next.
+- 2026-12-10 04:29 Kept the prompt at 5 numbered steps, because round 411 was rejected at 8 steps (loop rule in notes).
+- 2026-12-10 04:29 Counter stays at 0 of 10 because round 412 found and fixed a bug on profile/leaving.tsx.
+- 2026-12-10 04:29 Jev advisory run 96% agrees with the run action; no reason to override.
+- 2026-12-10 04:29 Row 31 stays PARTIAL, so the loop does not stop.
