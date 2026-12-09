@@ -20565,3 +20565,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:00 Counted as a new app bug, so the Row 31 exit counter stays at 0 of 10.
 - 2026-12-10 00:00 Food Retry product question stays parked for Isa; no change until he decides.
 - 2026-12-10 00:00 Kept the gymRead flag from round 342; the new fix builds on it, not replaces it.
+- 2026-12-10 00:03 Chose the full checkpoint: rounds 342 and 343 changed the app and were checked only with subsets, and the next step in the notes says to run one.
+- 2026-12-10 00:03 Kept the Row 31 counter as it was. Round 343 was an app bug fix, so the counter is 0 of 10. A clean checkpoint with no new bug and all gates green counts as 1 of 10.
+- 2026-12-10 00:03 Did not pick the midnight Today fix first: it is an app bug that needs its own render test, and the checkpoint is the open item from the last report.
+- 2026-12-10 00:03 The Food Retry item stays parked: it is a product decision for Isa.
+- 2026-12-10 00:03 Jev advisory run at 94% agrees with run. No mention of Jev in the prompt.
+- 2026-12-10 00:03 Chose the checkpoint because the last full run was before rounds 342 and 343, and the loop note now asks for one task only.
+- 2026-12-10 00:03 Split the previous NEXT (tsc, Jest, Go race) into two rounds: this round is tsc and Jest, Go race comes next. The rejected prompt had 8 steps, the limit is 5.
+- 2026-12-10 00:03 Row 31 exit counter stays at 0 until this result is known. A clean result counts as 1 of 10.
+- 2026-12-10 00:03 Jev signal (run 92%) agrees with the choice, so no override.
