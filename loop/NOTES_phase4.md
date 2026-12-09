@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 383, 10 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 385, 10 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Loop limit: prompts have max 5 numbered steps.
 
 ## Status
-BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42 (measurement tests fixed, 382), 2e (owner confirm pending on saving goal mode).
+BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42, 2e (owner confirm pending on saving goal mode).
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 0 of 10 (reset at 380). Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
-Open: none in Row 42.
+PARTIAL: 31 soak. Counter 0 of 10 (reset at 383). Last full checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
+Open: Row 31 bug hunt on dashboard/plan.tsx Retry state (round 385).
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device: rows 23, 40, 33, 11 (HealthKit app ID, prebuild, new dev build). ios/ is stale: npx expo prebuild --clean.
@@ -32,6 +32,8 @@ Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMeals
 Queue __resetForTests clears session helper subscribers too.
 Candidates: WeekEnergyCard i18n not reactive; launch waits 15 s on network; food pull to refresh blanks rows; WHOOP sessions have no label; gym history loads at most 200 sessions.
 Other: refused delete removes row with no message; long-press Delete meal hard to find; recipe Retry keeps error 250 ms; calendar failed read drops subtitle; Insights no skeleton during consent check. exercise-progress: history card skeleton waits on exercise library read even when progress arrived; muscles card vanishes with no notice when library read fails.
+plan.tsx: 'Synced N min ago' does not update while open; disconnect has no confirmation (product choice).
+Connected apps: after a successful connect then a failed re-read, the new provider shows not connected under the notice until Retry works (needs list; Isa to confirm).
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets. customGoalsSet keeps user-set custom targets through a look at Recommended. Reset to recommended and sign-out clear it. kJ kept as fractional kcal. resetGoalsToAi never zeros.
@@ -44,15 +46,17 @@ Held rows stay visible during retry; skeleton only when loading and nothing held
 Training energy follows the energy unit. Week, Energy, Training show skeleton over stale held days after 7+ days away.
 Today gymRead and foodRead reset on account change; heldFood not reset (regression test kept).
 Row 36: re-export from originals; originals kept in /tmp (re-downloadable from MANIFEST.json) so the asset size test passes.
-382: older measurement tests type valid figures before pressing Continue; disabled-state tests check disabled. Test-only change.
-383: Jest uses --selectProjects render (app matches nothing). Jev stop advice overridden; Row 31 PARTIAL. Jev advisory only.
+382: older measurement tests type valid figures before pressing Continue; test-only change.
+383: Connected apps: failed re-read keeps held connections; disconnect drops that provider. Render project only.
+385: plan.tsx Retry loading state and held connections; 'Synced' and disconnect parked.
+Jev advisory only. Row 31 stays PARTIAL.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
 Render tests: src/__tests__/render/*.render.test.tsx. New hooks go in src/lib/data/index.ts; many tests mock expo-router locally, so add the hook to each copy.
 BSD sed has no \b; use perl. Source-text suites pin exact lines: grep src/__tests__ for the file name. go test without -count=1 reuses cached results.
 To prove a test fails on old code, swap the old condition back temporarily, then restore. New en-only key goes on ENGLISH_ONLY. allText throws on Today; use findAll.
-Mocked fetch that never settles triggers the Jest worker exit warning. --selectProjects swallows file paths that follow it; put --ci after it.
+--selectProjects swallows file paths that follow it; put --ci after it. Mocked fetch that never settles triggers the Jest worker exit warning. The queue's __resetForTests clears all subscribers, including session.ts.
 
 ## Not fixed
 Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified.
@@ -62,5 +66,7 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 ## Loop log
 342-375: gym streak, strip, held-row sweep, calendar fixes, Goals fix (369), Row 42 built (370), Row 36 Cuisines sheet and clay re-export (372-374), custom goal persistence (376).
 377: full checkpoint clean. 378, 379: bug hunts food/history and exercise-progress, no new bug. 380: scan-calibration bugs found (Blocked on Isa), counter reset.
-381-382: Row 42 measurement test follow-up; 382 finished with test-only changes.
-383: bug hunt on the next unread dashboard or profile screen.
+381-382: Row 42 measurement test follow-up.
+383: bug hunt on Connected apps: fixed lost connections on failed re-read; counter reset to 0.
+384: bug hunt on dashboard/plan.tsx Retry state found; prompt rejected (6 steps), rewritten to 5 steps.
+385: plan.tsx Retry loading state fix (in progress).

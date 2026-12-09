@@ -20725,3 +20725,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:41 The Jest command uses --selectProjects render, because --selectProjects app matches no project (the projects are node and render).
 - 2026-12-10 03:41 Older measurement tests were fixed to type valid figures before pressing Continue; disabled-state tests check disabled. Test-only change, measurements.tsx unchanged.
 - 2026-12-10 03:41 Soak counter stays at 0 of 10 until this bug hunt result is known.
+- 2026-12-10 03:43 Chose candidate 1: a concrete bug reported in the last round with a screen-only fix and a clear test, which keeps the soak moving.
+- 2026-12-10 03:43 Parked the stale 'Synced 5 min ago' label and the disconnect confirmation: not safety bugs, and the confirmation is a product choice.
+- 2026-12-10 03:43 Soak counter reset to 0 because round 383 found a new bug (Connected apps lost connections on a failed re-read).
+- 2026-12-10 03:43 Jev advised run (94%). Consistent with the run choice; no override needed.
+- 2026-12-10 03:44 Rewrote the rejected prompt to 5 numbered steps (loop limit), keeping every point of the plan.tsx task.
+- 2026-12-10 03:44 Chose plan.tsx Retry state: it is the NEXT item in the 384 report and the in-progress item in the notes.
+- 2026-12-10 03:44 Kept 'Synced N min ago' and disconnect confirmation parked: the first is a live-update change, the second is a product choice for Isa.
+- 2026-12-10 03:44 Row 31 stays PARTIAL; soak counter stays 0 of 10 until this round is clean.

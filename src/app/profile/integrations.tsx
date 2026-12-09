@@ -148,7 +148,8 @@ export default function IntegrationsScreen() {
 
 function Integrations({ session }: { session: number }) {
   const { t } = useTranslation();
-  const [conns, setConns] = useState<IntegrationConnection[]>([]);
+  // null until a list lands: a retry with nothing held shows the skeleton, one with a list keeps it.
+  const [conns, setConns] = useState<IntegrationConnection[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   // Each provider is busy on its own, so one's answer never ends another's spinner.
@@ -184,7 +185,15 @@ function Integrations({ session }: { session: number }) {
     void load();
   }, [load]);
 
-  const statusOf = (key: string) => conns.find((c) => c.provider === key);
+  // Retry says it is reading: the eyebrow, and the skeleton when no list is held.
+  const retry = () => {
+    setFailed(false);
+    setLoading(true);
+    return load();
+  };
+
+  const statusOf = (key: string) => conns?.find((c) => c.provider === key);
+  const awaitingFirstList = loading && conns === null;
   const health = useAppleHealthStatus();
 
   // Eyebrow reports what is actually connected. Apple Health counts only where this
@@ -263,7 +272,7 @@ function Integrations({ session }: { session: number }) {
       () => api.integrations.disconnect(p.key),
       () => {
         // Dropped here too, so a failed list after it cannot show the provider still connected.
-        setConns((held) => held.filter((c) => c.provider !== p.key));
+        setConns((held) => held?.filter((c) => c.provider !== p.key) ?? null);
         showToast({ message: t('profile.integrations.disconnected', { name: p.name }), tone: 'info' });
       },
       () => showToast({ message: t('profile.integrations.disconnectFailed', { name: p.name }), tone: 'error' }),
@@ -286,8 +295,8 @@ function Integrations({ session }: { session: number }) {
         {t('profile.integrations.intro')}
       </Text>
       <View style={{ gap: space.sm }}>
-        {failed ? <LoadFailedNotice message={t('integrationsDetails.loadFailed')} onRetry={load} /> : null}
-        {loading ? (
+        {failed ? <LoadFailedNotice message={t('integrationsDetails.loadFailed')} onRetry={retry} /> : null}
+        {awaitingFirstList ? (
           <>
             <Skeleton height={140} rounded={radius.xl} />
             <Skeleton height={140} rounded={radius.xl} />
@@ -351,7 +360,7 @@ function Integrations({ session }: { session: number }) {
             );
           })
         )}
-        {loading ? null : (
+        {awaitingFirstList ? null : (
           <Card variant="elevated">
             <View style={{ gap: space.md }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: PROVIDER_ROW_GAP }}>
