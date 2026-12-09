@@ -20896,3 +20896,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:40 Cut the prompt to 5 numbered steps because the loop note rejected the last prompt for having 8 (the hard limit in the loop note is 5).
 - 2026-12-10 04:40 Did not run a checkpoint: the last one was round 414 and the counter rule does not need one now.
 - 2026-12-10 04:40 Kept the rule against state-changing git, and the rule against the word 'verified', in the prompt.
+- 2026-12-10 04:42 421: nutrition.tsx fix accepted (failed first read with nothing stored shows a dash, no ring, no 'No meals today'). Counter reset to 0 because a new bug was found.
+- 2026-12-10 04:42 422: chose the plan.tsx hunt as the next single task, as the last report recommended. Jev also ranks running the next action first (95%).
+- 2026-12-10 04:42 Kept the meal rows on plan.tsx opening the Food tab, because the code comment says the per-meal route was removed on purpose.
+- 2026-12-10 04:42 A full checkpoint waits until the counter reaches the usual checkpoint round; the nutrition fix was only checked with targeted tests so far.
