@@ -75,5 +75,5 @@ any mix of kinds, each priced at its cost under Per call. Scan cost not yet
 measured. With no scans, all 20 at the insight price, the dearest of the three,
 is 20 x 30 x $0.0017 = about $1.02 a month.
 
-Photo and label scans also use Gemini (`gemini-2.5-flash`
+Photo and label scans also use Gemini (`gemini-3.5-flash-lite`
 unless `LUME_GEMINI_SCAN_MODEL` is set) and are not included above.

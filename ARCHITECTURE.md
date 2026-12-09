@@ -71,7 +71,7 @@ Webhooks, the OAuth callback and the health checks sit outside this chain.
 - Gemini answers insights, the morning brief, Ask Lume and all scans. Claude
   (Anthropic) answers insights, the brief and Ask Lume only when
   `LLM_PROVIDER=claude`, and never scans.
-- Scan model: `LUME_GEMINI_SCAN_MODEL`, default `gemini-2.5-flash`.
+- Scan model: `LUME_GEMINI_SCAN_MODEL`, default `gemini-3.5-flash-lite`.
 - The server refuses AI calls from a user who has not given AI consent.
 - **One daily limit.** Insights, the brief, Ask Lume, photo scans, pipeline scans
   and label scans share `LUME_AI_DAILY_LIMIT` per user per UTC day: default 20, 0

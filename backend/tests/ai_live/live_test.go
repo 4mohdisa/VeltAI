@@ -9,18 +9,20 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
+	"math"
+	"os"
 	"testing"
 
 	"lume/backend/internal/ai"
 	"lume/backend/internal/config"
 	"lume/backend/internal/scan"
+	"lume/backend/internal/scan/pipeline"
 )
 
 // Prices are USD per million tokens, read from the providers' pricing pages on
 // 30 Nov 2026.
 
-// gemini is priced for config.DefaultGeminiScanModel and for
-// gemini-3.5-flash-lite, which Google serves in its place from 1 Dec 2026.
+// gemini is priced for gemini-3.5-flash-lite, config.DefaultGeminiScanModel.
 var gemini = provider{
 	testKeyEnv: "LUME_TEST_GEMINI_API_KEY", backendKeyEnv: "GEMINI_API_KEY",
 	usage: geminiUsage, inPerMillion: 0.30, outPerMillion: 2.50,
@@ -102,6 +104,45 @@ func TestLiveGeminiPhotoScan(t *testing.T) {
 	}
 	if res.Confidence < 0 || res.Confidence > 1 {
 		t.Error("confidence is outside 0 to 1")
+	}
+}
+
+// TestLiveGeminiLabelScan sends the label prompt with a made-up printed label:
+// 50 g serving, 200 kcal, 5 g protein, 30 g carbohydrate, 7 g fat, 4 g fibre.
+func TestLiveGeminiLabelScan(t *testing.T) {
+	transport := liveClient(t, gemini, "gemini label scan "+config.GeminiScanModel())
+	g := pipeline.NewGemini(config.Env("GEMINI_API_KEY", ""))
+	g.HTTP.Transport = transport
+	label, err := os.ReadFile("testdata/nutrition_label.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := g.ExtractLabel(context.Background(), label, "image/png")
+	if err != nil {
+		t.Fatalf("ExtractLabel: %v", err)
+	}
+	if res.ServingSizeG != 50 {
+		t.Errorf("serving size = %g g, want 50", res.ServingSizeG)
+	}
+	per100g := map[string]struct {
+		got  *float64
+		want float64
+	}{
+		"calories": {res.CaloriesPer100g, 400},
+		"protein":  {res.ProteinPer100g, 10},
+		"carbs":    {res.CarbsPer100g, 60},
+		"fat":      {res.FatPer100g, 14},
+		"fibre":    {res.FibrePer100g, 8},
+	}
+	for name, v := range per100g {
+		if v.got == nil {
+			t.Errorf("%s was not read", name)
+		} else if math.Abs(*v.got-v.want) > 0.5 {
+			t.Errorf("%s = %g per 100 g, want %g", name, *v.got, v.want)
+		}
+	}
+	if res.Confidence < 0 || res.Confidence > 100 {
+		t.Error("confidence is outside 0 to 100")
 	}
 }
 

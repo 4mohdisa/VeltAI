@@ -44,7 +44,7 @@ always win. Production: set real env vars on the host.
 | `GEMINI_API_KEY` | Photo/label scan pipeline, and insights / morning brief / query by default | scan 503 and AI falls back to plain text without |
 | `LLM_PROVIDER` | Text AI provider for insights / morning brief / query: `gemini` or `claude`. Anything else is fatal at startup | no — default `gemini` |
 | `GEMINI_MODEL` | Gemini model for insights / brief / query (see AI_COSTS.md) | no — default `gemini-3.5-flash-lite` |
-| `LUME_GEMINI_SCAN_MODEL` | Gemini model for photo, pipeline and label scans (pending owner approval) | no — default `gemini-2.5-flash` |
+| `LUME_GEMINI_SCAN_MODEL` | Gemini model for photo, pipeline and label scans | no — default `gemini-3.5-flash-lite` |
 | `ANTHROPIC_API_KEY` | Only for the optional Claude fallback (`LLM_PROVIDER=claude`) | no — warned about only when the provider is `claude` |
 | `LUME_AI_CACHE_SECONDS` | Same user + same AI input inside this window is served from memory, not paid twice. `0` disables | no — default `900` |
 | `LUME_AI_DAILY_LIMIT` | Successful AI calls per user per UTC day: insights, brief, query, photo scans, pipeline scans and label scans share it. Over it the brief and insights use plain text, and the query and all three scans answer 429. `0` turns the cap off | no — default `20` |

@@ -4,7 +4,7 @@ Steps only Isa can do, in the order to do them. Each says what, where and why.
 
 ## 1. First: approve the Gemini scan model before 1 Dec 2026
 
-- [ ] **The live photo scan fails: Gemini answers 404 to `gemini-2.5-flash`.** It is the default of `LUME_GEMINI_SCAN_MODEL`, which both scan clients read. Google lists it as shut down on 1 Dec 2026 with `gemini-3.5-flash-lite` as the replacement. Approve the replacement model for photo, pipeline and label scans, set `LUME_GEMINI_SCAN_MODEL` to it, then rerun the live test.
+- [ ] **One passing live photo scan.** The scan default is now `gemini-3.5-flash-lite` (approved 30 Nov 2026; `LUME_GEMINI_SCAN_MODEL` overrides it), and the live label scan passed on it on 9 Dec 2026 UTC (AI_TEST_LOG.md). The live photo scan last ran on 29 Nov against `gemini-2.5-flash` and got a 404; it has not been rerun. Run it once: `LUME_TEST_LIVE_AI=1 go test -count=1 -run '^TestLiveGeminiPhotoScan$' ./tests/ai_live` in `backend/`. Also confirm the Gemini prices in `backend/tests/ai_live/live_test.go` (USD 0.30 in, 2.50 out per million tokens, read 30 Nov) against Google's pricing page for this model.
 
 ## 2. Apple and RevenueCat
 

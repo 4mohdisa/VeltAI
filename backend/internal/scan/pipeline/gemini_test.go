@@ -146,7 +146,6 @@ func hang(_ http.ResponseWriter, r *http.Request) {
 }
 
 // Both photo calls report every upstream failure as an error with no estimate.
-// Text that is not JSON is covered by TestIdentifyFoods_GarbageFallsBackAfterRetry.
 func TestGemini_UpstreamFailuresAreErrors(t *testing.T) {
 	body := func(b string) http.HandlerFunc {
 		return func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(b)) }
@@ -158,6 +157,7 @@ func TestGemini_UpstreamFailuresAreErrors(t *testing.T) {
 		"no candidates":  body(`{"candidates":[]}`),
 		"safety refusal": body(`{"candidates":[{"finishReason":"SAFETY","content":{"parts":[]}}]}`),
 		"malformed body": body(`{"candidates":[`),
+		"text not JSON":  body(string(wrapEnvelope(t, "Sorry, I cannot read this label."))),
 	}
 	for name, h := range cases {
 		t.Run(name, func(t *testing.T) {

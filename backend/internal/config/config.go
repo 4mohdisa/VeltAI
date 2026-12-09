@@ -149,7 +149,7 @@ func LLMProvider() string {
 }
 
 // DefaultGeminiScanModel answers scans when LUME_GEMINI_SCAN_MODEL is unset.
-const DefaultGeminiScanModel = "gemini-2.5-flash"
+const DefaultGeminiScanModel = "gemini-3.5-flash-lite"
 
 // GeminiScanModel is the Gemini model for photo, pipeline and label scans.
 func GeminiScanModel() string {

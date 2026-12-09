@@ -21275,3 +21275,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:23 Rewrote the rejected prompt to 5 numbered steps (the loop limit) and added the loop/phase4 branch rule.
 - 2026-12-10 10:23 Row 41 owner items go to OWNER_CHECKS_phase4.md, not built, so the row can close without them.
 - 2026-12-10 10:23 No live AI call this round: the label scan test waits for its own round inside the 30 a day cap.
+- 2026-12-10 10:26 Row 41 kept BUILT with owner check pending, because the round 512 report shows all non-owner items done and the remaining items need Isa's files or terms.
+- 2026-12-10 10:26 Live Gemini call allowed only in Row 20 and capped at one call this round, within the 30 a day rule.
+- 2026-12-10 10:26 Parked the Apple Health heart glyph question: it is an owner decision already in OWNER_CHECKS_phase4.md.
+- 2026-12-10 10:26 Soak counter stays 2 of 10; this row does not change it.

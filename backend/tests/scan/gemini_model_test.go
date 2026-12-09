@@ -1,6 +1,6 @@
 package scantests
 
-// LUME_GEMINI_SCAN_MODEL (PHASE4_ROWS.md row 20): unset is gemini-2.5-flash, and
+// LUME_GEMINI_SCAN_MODEL (PHASE4_ROWS.md row 20): unset is gemini-3.5-flash-lite, and
 // the photo scan, the pipeline and the label scan all ask for the configured model.
 
 import (
@@ -16,8 +16,8 @@ import (
 
 func TestGeminiScanModel(t *testing.T) {
 	cases := []struct{ name, value, legacy, want string }{
-		{"unset", "", "", "gemini-2.5-flash"},
-		{"blank", "  ", "", "gemini-2.5-flash"},
+		{"unset", "", "", "gemini-3.5-flash-lite"},
+		{"blank", "  ", "", "gemini-3.5-flash-lite"},
 		{"override", "test-model", "", "test-model"},
 		{"override with spaces", " test-model ", "", "test-model"},
 		{"old LUMO_ name", "", "legacy-model", "legacy-model"},
