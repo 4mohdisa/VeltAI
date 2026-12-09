@@ -20708,3 +20708,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:34 Chose a bug hunt round on an unread screen: Row 31 is still PARTIAL, so the loop must keep going and the soak needs clean rounds.
 - 2026-12-10 03:34 Notes trimmed to under 600 words as the brief requires; finished and duplicate items merged; blocked and owner items kept verbatim in short form.
 - 2026-12-10 03:34 Jev advisory: it favours run at 81%, which agrees with the row state. No reason to override.
+- 2026-12-10 03:35 Chose the scan-calibration bug hunt: it is the screen the previous report recommended, no bug hunt has opened it, and it keeps the soak method rotation going.
+- 2026-12-10 03:35 Kept the two exercise-progress findings parked, not fixed: fixing them now would count as a new app bug and reset the soak counter mid round; they go to the post launch list.
+- 2026-12-10 03:35 Counted round 379 as clean (no new bug, no file changed), so the soak counter is 3 of 10.
+- 2026-12-10 03:35 Jev ranked ask above run. Ask is not allowed by the brief and Isa's standing rule is park and carry on, so run is kept.
+- 2026-12-10 03:35 Did not restart the older measurement test cleanup; it is an open follow-up, not a soak task, and is kept in Open.

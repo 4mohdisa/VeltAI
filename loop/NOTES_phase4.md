@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 379, 10 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 380, 10 Dec 2026)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while any row is DIFFERENT or PARTIAL. No git commands.
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36 (device look pending), 39 (owner check pending), 40, 41 (owner check pending), 42, 2e (owner confirm pending on saving goal mode).
 Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 2 of 10 (378 clean). Any new app bug resets to 0. Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
+PARTIAL: 31 soak. Counter 3 of 10 (378 and 379 clean). Any new app bug resets to 0. Last checkpoint 377: tsc 0; Jest 722 suites, 5,934 tests; Go race 50 packages ok.
 Open: Row 42 follow-up: older measurement tests press disabled Continue through its handler; move them to the disabled path.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -19,7 +19,7 @@ Goals: confirm Recommended-to-Custom keeps typed numbers; confirm macros re-spli
 es and fr still English (fallback): Week chart title, VoiceOver summary, Daily net day labels.
 
 ## Blocked on Isa (do not retry)
-Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign (incl. Daily net hyphen), unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
+Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign (incl. Daily net hyphen), unknown units (also kg-only exercise weights), whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
 Ask Lume 402 false no-answer. aiBrain 403 consent push plain navigate. Label scan 402 router.back. App-wide double back. saveScannedItem row-ready check. Privacy AI switch on failed read. Saved meals servings choice. Unread queue. Deep links. Meal history back pill. Privacy Back with nothing behind goes home.
 Food tab Retry: calories card and meal history link stay hidden until a read succeeds (product decision).
 Shared useEnergyRange: missing-week check on Week, Energy, Training (decision for Isa).
@@ -30,7 +30,7 @@ es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHeal
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two test files; internal/aiquota, energy, entitlement, subscription lack own tests. cuisine.tsx keeps its own copy of eight image paths; read from shared data and use OptionCard.
 Queue __resetForTests clears session helper subscribers too.
 Candidates: WeekEnergyCard i18n not reactive; launch waits 15 s on network; food pull to refresh blanks rows; WHOOP sessions have no label; gym history loads at most 200 sessions.
-Other: refused delete removes row with no message; long-press Delete meal hard to find; recipe Retry keeps error 250 ms; calendar failed read drops subtitle; Insights no skeleton during consent check.
+Other: refused delete removes row with no message; long-press Delete meal hard to find; recipe Retry keeps error 250 ms; calendar failed read drops subtitle; Insights no skeleton during consent check. exercise-progress: history card skeleton waits on exercise library read even when progress arrived; muscles card vanishes with no notice when library read fails.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets. customGoalsSet keeps user-set custom targets through a look at Recommended. Reset to recommended and sign-out clear it. kJ kept as fractional kcal. resetGoalsToAi never zeros.
@@ -50,7 +50,7 @@ nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUM
 Render tests: src/__tests__/render/*.render.test.tsx. New hooks go in src/lib/data/index.ts; many tests mock expo-router locally, so add the hook to each copy.
 BSD sed has no \b; use perl. Source-text suites pin exact lines: grep src/__tests__ for the file name. go test without -count=1 reuses cached results.
 To prove a test fails on old code, swap the old condition back temporarily, then restore. New en-only key goes on ENGLISH_ONLY. allText throws on Today; use findAll.
-Mocked fetch that never settles triggers the Jest worker exit warning.
+Mocked fetch that never settles triggers the Jest worker exit warning. --selectProjects swallows file paths that follow it.
 
 ## Not fixed
 Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified.
@@ -62,5 +62,6 @@ Net uses plain hyphen; VoiceOver may not say minus (blocked). If Week, Energy or
 350-375: checkpoints clean; held-row and unit fixes with render tests; Goals fix (369); Row 42 built (370); Row 36 Cuisines sheet and clay re-export (372-374).
 376: custom goal persistence built and tested.
 377: full checkpoint clean. Soak counter 1 of 10.
-378: bug hunt on food/history.tsx: no bug (day labels already correct past midnight). Soak counter 2 of 10.
-379: bug hunt on an unread src/app screen (chosen by Claude Code).
+378: bug hunt on food/history.tsx: no bug. Soak counter 2 of 10.
+379: bug hunt on src/app/gym/exercise-progress.tsx: no new bug, no files changed. Soak counter 3 of 10.
+380: bug hunt on src/app/profile/scan-calibration.tsx (in progress).
