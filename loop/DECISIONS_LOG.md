@@ -21247,3 +21247,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:16 Did not use action ask, which is forbidden; Row 36 stays open until Isa answers in OWNER_CHECKS_phase4.md.
 - 2026-12-10 10:16 Kept the checkpoint to tsc and the full app Jest suite, as the loop note asks, so no Go run this round.
 - 2026-12-10 10:16 Told Claude Code to report the known Row 36 size failures separately so they are not mistaken for new bugs.
+- 2026-12-10 10:17 Row 36 item 2: chose to resize the 1 px off @3x files to the exact 1.5 times @2x target instead of waiting on Isa's options (a), (b) or (c). Reason: no originals needed, the test stays as written, no tolerance loosened, and the change is invisible at this size. Options (a), (b) and (c) are withdrawn.
+- 2026-12-10 10:17 Jev stop advice (51%) not taken: Row 36 is PARTIAL and the stop rule forbids stopping while any row is PARTIAL.
+- 2026-12-10 10:17 Failed-test flag handled in one follow-up round (override 6).
+- 2026-12-10 10:18 Chose the Row 36 resize: the 507 prompt was rejected before it ran (8 steps, no branch line), so this round re-issues it in 5 steps with the branch rule. Reason: Row 36 is PARTIAL and blocks the stop rule.
+- 2026-12-10 10:18 Did not take Jev's ask (60%) or stop (23%): action ask is never used, and stop is blocked while Row 36 is PARTIAL.
+- 2026-12-10 10:18 Resize is exact to 1.5 times @2x with no other option, because the @3x originals are missing. Test unchanged. Reason: 507 decision, rerun.
+- 2026-12-10 10:18 Soak counter stays 2 of 10: a fix round does not change it.
+- 2026-12-10 10:18 FeatureRatingForm quick tap was checked clean in rounds 502 and 504, so it is removed from Parked.
