@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 348, 9 Dec 2026)
+# Lume Loop Notes: Phase 4 (round 349, 9 Dec 2026)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 4 numbered steps, say built and tested (never verified). Every prompt states the loop/phase4 branch rule. Go checkpoints use go test -race -count=1 ./... (cache hides the run otherwise).
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body. Never stop while any row is DIFFERENT or PARTIAL. No git commands. Prompts: max 4 numbered steps, say built and tested (never verified). Every prompt states the loop/phase4 branch rule. Go checkpoints use go test -race -count=1 ./... 
 
 ## Status
 BUILT: 11 (owner check pending), 14a, 36, 39 (data only), 40, 41 (owner check pending), 42.
 PARTIAL: 31 (soak). Moved to body3d: 37, 38.
-Row 31 exit counter: 2 of 10 (rounds 345 and 346 clean). Midnight fix (347) was a known bug, counter unchanged. Test-only fixes do not reset it. Any new app bug does.
+Row 31 exit counter: 0 of 10. Round 348 found a new bug (calendar re-read swap, fixed), which reset it. Test-only fixes do not reset it.
 
 ## Next
-1. Round 348: soak read of calendar screen (held rows, failed reads, stale day labels).
+1. Round 349: calendar account-switch flag and dev seed dots on first read (render tests first).
 2. Any new app bug resets the counter.
 3. Food Retry: calories card and meal history link stay hidden until read succeeds. Product decision for Isa. Parked.
 4. Queue storage key export after the exit rule.
@@ -30,25 +30,26 @@ Ask Lume 402 false no-answer (aiBrain.ts:220-223). aiBrain 403 consent push uses
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose text, poweredByStrava, kJ range wording. Row 11 purpose strings en only. 14a es and fr feedback strings not required.
-Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two Gym test files; internal/aiquota, energy, entitlement, subscription have no own tests (covered from tests/).
+Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; saved dish edit from stale id; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; gym strip finder in two Gym test files; internal/aiquota, energy, entitlement, subscription have no own tests.
 Candidates: Goals Recommended to Custom overwrites custom targets; WeekEnergyCard i18n not reactive; launch waits 15 s on network; food pull to refresh blanks rows; WHOOP sessions have no label; gym history loads at most 200 sessions.
 Other: Refused delete removes row with no message. Long-press Delete meal hard to find. New recipe Retry keeps error for 250 ms debounce. Calendar failed read drops subtitle (design). Insights has no skeleton during consent check (design).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. One-tap + logs 100 g per tap, by design. closeOrFallback for any close or back. pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. Held rows stay visible during a retry: skeleton only when loading and nothing held. Week chart uses weekSettled, not data length. Gym streak uses gymRead. Gym strip count hidden until gymRead. Jev advisory only.
+Calorie floor 1500 (1200 female). Calorie target raised, never lowered, on sex change. Custom target raised only in custom mode; macros re-split via deriveTargets (Isa to confirm). kJ kept as fractional kcal. resetGoalsToAi never zeros. Deletion: Clerk first; 404 = deleted. Only purchases.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Blank measurements never produce targets. Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only. Strava logo in assets/brand/strava; no WHOOP file without Isa's terms. Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys. One-tap + logs 100 g per tap, by design. closeOrFallback for any close or back. pushOnce for router.push. Fix on the screen only; shared helpers stay unchanged. Held rows stay visible during a retry: skeleton only when loading and nothing held. Week chart uses weekSettled, not data length. Gym streak uses gymRead. Gym strip count hidden until gymRead. Calendar: 'held' = a read landed or device rows put dots on it (round 348). Jev advisory only.
 
 ## Gotchas
-nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. allText fails on history.tsx; use findAll and assert length > 0. Network failures retried with real delays: use a 400 in tests. No git commands. Food tab is src/app/(tabs)/food.tsx. To prove a test fails on old code, swap the old condition back temporarily, then restore. Re-render with a fresh element, or React skips the update. Source-text node suites pin exact lines: grep src/__tests__ for the screen file name.
+nvm use 22; TZ Australia/Adelaide; Jest --ci; pass file lists through xargs. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Render tests: src/__tests__/render/*.render.test.tsx. Add new hooks to src/lib/data/index.ts. Many tests mock expo-router locally: a new hook must go in each copy. BSD sed has no \b; use perl. Network failures retried with real delays: use a 400 in tests. No git commands. Food tab is src/app/(tabs)/food.tsx. To prove a test fails on old code, swap the old condition back temporarily, then restore. Re-render with a fresh element, or React skips the update. Source-text node suites pin exact lines: grep src/__tests__ for the screen file name.
 
 ## Not fixed
-Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if the account changed while open, week hook shows zeros, not a skeleton. Pull to refresh that runs across midnight counts as the new day's read (no test).
+Carbs floored at 0. Keyboard may cover feedback note box. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer version with older when joining. Week strip two-month label wrap unverified. history.tsx day labels go stale past midnight. Macros detail: if the account changed while open, week hook shows zeros, not a skeleton. Pull to refresh across midnight counts as new day's read (no test). Calendar: read-landed flag not cleared on account switch; dev seed dots may count as held on first read (round 349 target).
 
 ## Loop log
 310 to 341: soak fixes; checkpoints clean at 325, 330, 341.
-342: Gym streak uses gymRead; render test added, failed on old code.
-343: Gym strip hides store count until first read lands; test added.
-344: Full checkpoint started; not completed; 8-step prompt rejected.
+342: Gym streak uses gymRead; render test added.
+343: Gym strip hides store count until first read lands.
+344: Full checkpoint started; not completed.
 345: tsc and full Jest clean (707 suites, 5,879 tests). Counter 1 of 10.
-346: Go race -count=1 clean, 50 packages ok, no races. No files changed. Counter 2 of 10.
-347: Today macro rows hold last read across midnight (index.tsx, render test). Known bug, counter unchanged.
-348: soak read of calendar screen issued.
+346: Go race -count=1 clean, 50 packages ok. Counter 2 of 10.
+347: Today macro rows hold last read across midnight. Known bug, counter unchanged.
+348: Calendar re-read keeps an empty held month (2 render tests). New bug, counter reset to 0.
+349: Calendar account-switch flag and dev seed dots (in progress).

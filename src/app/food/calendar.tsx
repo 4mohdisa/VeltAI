@@ -6,7 +6,7 @@
 // A failed fetch shows an error with Retry instead of a dotless month, which
 // would claim nothing was logged. Future days are inert — the log records what
 // was eaten.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { PixelRatio, StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +25,7 @@ import { useLocalDay } from '@/lib/data/useLocalDay';
 import { formatMonthYear, formatWeekdayDate } from '@/lib/formatting';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { closeOrFallback } from '@/lib/nav';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { categoryAccent, color, layout, motion, opacity, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 
 export default function FoodCalendarScreen() {
@@ -35,11 +36,18 @@ export default function FoodCalendarScreen() {
   const followToday = useFoodStore((s) => s.followToday);
   useEffect(followToday, [followToday, today]);
   const { data: loggedDays, isLoading, error, refetch } = useLoggedDays();
-  // Held means a read landed here, or this device's own rows put dots on: an empty month a
-  // read already showed is not "nothing yet".
+  // Held means a read landed here for this account, or a read has settled and this device's
+  // own rows put dots on: an empty month a read already showed is not "nothing yet", and the
+  // dev seed's dots before any read are not the user's. Another account starts again.
   const [read, setRead] = useState(false);
   if (!read && !isLoading && !error) setRead(true);
-  const held = read || loggedDays.size > 0;
+  const session = useSyncExternalStore(subscribe, queueSession);
+  const [readIn, setReadIn] = useState(session);
+  if (readIn !== session) {
+    setReadIn(session);
+    setRead(false);
+  }
+  const held = read || (!isLoading && loggedDays.size > 0);
   // The dots run up to today, so a new day is a new read.
   const readOn = useRef(today);
   useEffect(() => {

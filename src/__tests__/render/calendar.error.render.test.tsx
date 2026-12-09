@@ -124,8 +124,16 @@ test('when the read lands, the loading state gives way to the month with its dot
 });
 
 test('a read again over days already held keeps the month and its dots', () => {
-  mockLoggedDays.mockReturnValue(reading(new Set([TODAY]), true));
+  mockLoggedDays.mockReturnValue(reading(new Set([TODAY]), false));
   const tree = renderCalendar();
+  mockLoggedDays.mockReturnValue(reading(new Set([TODAY]), true));
+  act(() => {
+    tree.update(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <FoodCalendarScreen />
+      </SafeAreaProvider>,
+    );
+  });
 
   expect(hasSkeleton(tree)).toBe(false);
   expect(dotLabels(tree).length).toBeGreaterThan(0);

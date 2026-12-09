@@ -20587,3 +20587,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:09 Chose the calendar screen for a small soak round: it has a held-row and failed-read risk not yet covered.
 - 2026-12-10 00:09 Food Retry product decision stays parked for Isa; it is not a blocker for the soak.
 - 2026-12-10 00:09 Row 31 stays PARTIAL; no stop while it is open.
+- 2026-12-10 00:10 Row 31 exit counter reset to 0 of 10: round 348 found a new app bug (calendar re-read swap), and the rules say any new app bug resets it.
+- 2026-12-10 00:10 Chose the account-switch flag fix first: it is a concrete, testable bug from the round 348 report and is small.
+- 2026-12-10 00:10 Dev seed fix is the second item in the same prompt because both touch the same held rule on one screen.
+- 2026-12-10 00:10 Food tab Retry stays parked for Isa; it is a product decision and not a blocker for the soak.

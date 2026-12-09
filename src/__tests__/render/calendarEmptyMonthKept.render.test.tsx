@@ -21,7 +21,8 @@ const METRICS: Metrics = {
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
 };
 
-/** How the read after the first one answers. */
+/** How the first read answers, and how the one after it does. */
+let firstRead: 'empty' | 'hang';
 let nextRead: 'hang' | 'fail';
 let reads: number;
 let tree: ReturnType<typeof renderScreen>;
@@ -44,10 +45,11 @@ beforeEach(() => {
   useFoodStore.getState().reset();
   act(() => useFoodStore.setState({ byDate: {}, meals: [] }));
   reads = 0;
+  firstRead = 'empty';
   (globalThis as unknown as { fetch: unknown }).fetch = jest.fn(() => {
     reads += 1;
-    if (reads === 1) return Promise.resolve({ ok: true, status: 200, json: async () => ({ data: [], error: null }) });
-    if (nextRead === 'hang') return new Promise(() => undefined);
+    if (reads === 1 && firstRead === 'empty') return Promise.resolve({ ok: true, status: 200, json: async () => ({ data: [], error: null }) });
+    if (reads === 1 || nextRead === 'hang') return new Promise(() => undefined);
     return Promise.resolve({ ok: false, status: 400, json: async () => ({ data: null, error: 'bad request' }) });
   });
 });
@@ -83,4 +85,15 @@ test('a failed read again over an empty month already read keeps it under a noti
   expect(monthShown()).toBe(true);
   expect(text).toContain(en.calendar.loadFailedMessage);
   expect(text).not.toContain(en.calendar.loadFailedTitle);
+});
+
+test('during the first read, the dev seed dots do not count as held', async () => {
+  act(() => useFoodStore.getState().reset()); // the dev seed: today's meals in the store
+  expect(Object.keys(useFoodStore.getState().byDate).length).toBeGreaterThan(0);
+  firstRead = 'hang';
+  tree = renderScreen(screen());
+  await pass(10);
+  // Was the month with the seed's dot on today, as if a read had found it.
+  expect(skeleton()).toBe(true);
+  expect(monthShown()).toBe(false);
 });
