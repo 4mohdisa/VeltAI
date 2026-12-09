@@ -58,9 +58,10 @@ function Preferences() {
   const labelOf = (field: FoodField, value: string) =>
     t(field === 'dietary' ? `onboarding.dietary.options.${value}` : `onboarding.cuisine.options.${value}`);
   const summary = (field: FoodField) => {
-    if (food.isLoading) return t('preferences.food.loading');
+    // Held values stay through a read, including a retry; "Loading…" only when nothing is held.
     const values = field === 'dietary' ? food.data.dietary : food.data.cuisines;
     if (values.length) return values.map((v) => labelOf(field, v)).join(', ');
+    if (food.isLoading) return t('preferences.food.loading');
     // A failed read with nothing held is unknown, not "Not set"; the notice above says why.
     return food.error ? '—' : t('preferences.food.notSet');
   };
@@ -123,7 +124,8 @@ function Preferences() {
         />
       ))}
 
-      {food.error ? <LoadFailedNotice message={t('preferences.food.loadFailed')} onRetry={food.refetch} /> : null}
+      {/* Try again says it is reading: the notice leaves until the retry settles. */}
+      {food.error && !food.isLoading ? <LoadFailedNotice message={t('preferences.food.loadFailed')} onRetry={food.refetch} /> : null}
       <SettingsList
         title={t('preferences.food.title')}
         rows={(['dietary', 'cuisines'] as const).map((field) => ({

@@ -20799,3 +20799,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:12 Kept the strict file list because two earlier rounds named the wrong screen.
 - 2026-12-10 04:12 Kept at most 5 steps and one bug per round, per the 26 Nov speed override and the soak rule.
 - 2026-12-10 04:12 Counter stays at 0 until a clean hunt adds 1 (397 found a bug, so the counter was reset).
+- 2026-12-10 04:14 Chose the parked preferences.tsx Try again issue from the round 398 report: it is a concrete bug with a known screen-only fix, and it keeps the soak on the screen just hunted.
+- 2026-12-10 04:14 Kept the fix screen-only, since Isa's rule and the notes say shared hooks stay unchanged.
+- 2026-12-10 04:14 Kept the '—' for unknown values as it is. Isa's confirmation of '—' stays open in the blocked list and does not stop the loop.
+- 2026-12-10 04:14 Named the file and the exact condition in the prompt, because the notes record that earlier prompts named the wrong screen twice.
+- 2026-12-10 04:14 Soak counter stays at 0 until this hunt reports a clean result.

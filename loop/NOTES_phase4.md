@@ -1,6 +1,6 @@
-# Lume Loop Notes: Phase 4 (round 398)
+# Lume Loop Notes: Phase 4 (round 399)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: at most 5 numbered steps, name the branch. Jest: --ci straight after --selectProjects and project names.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d work. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts: name the branch, at most 5 numbered steps (may be 8 per Isa's override). Jest: --ci straight after --selectProjects and project names.
 
 ## Status
 BUILT: 2e, 11, 14a, 36, 39, 40, 41, 42 (owner checks pending where noted in OWNER_CHECKS_phase4.md).
@@ -18,7 +18,7 @@ Account name cap 50 chars: Isa to confirm.
 ## Blocked on Isa (do not retry)
 Scan calibration (380). Idempotency-Key, hosted unit migrations, log bounds, non-ASCII digits, minus sign, unknown units, whole-gram chips. Clerk, SDK 57, npm audit, nested screens. Streak for imports.
 Ask Lume 402 false no-answer. aiBrain 403 consent push. Label scan 402 router.back. App-wide double back. saveScannedItem row-ready check. Privacy AI switch on failed read. Saved meals servings choice. Unread queue. Deep links. Meal history back pill. Privacy Back with nothing behind.
-Food tab Retry: calories card and meal history stay hidden until a read succeeds. Shared useEnergyRange: missing-week check. Sex and target weight: Continue gate and press-to-reveal path. Row 31 nutrition: failed first read with nothing stored shows 0. Week chart stacking: carbs includes fibre for USDA rows only. Subscription (shared hook): Try again shows no loading when a record is held; server lags store after restore or purchase. Should a failed consent-date read show anything (privacy.tsx)?
+Food tab Retry: calories card and meal history stay hidden until a read succeeds. Shared useEnergyRange: missing-week check. Sex and target weight: Continue gate and press-to-reveal path. Row 31 nutrition: failed first read with nothing stored shows 0. Week chart stacking: carbs includes fibre for USDA rows only. Subscription (shared hook): Try again shows no loading when a record is held; server lags store after restore or purchase. Should a failed consent-date read show anything (privacy.tsx)? Preferences: is '—' right for an unknown diet or cuisine (398)?
 
 ## Parked (post launch)
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule. 14a es and fr feedback not required.
@@ -36,21 +36,24 @@ Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it
 Held rows stay visible during retry. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
 Account name: 50 char cap in app and server (PATCH /api/profile trims, refuses blank or over 50). Kept as a tested fix made outside the named file.
 Privacy Try again on AI consent shows checking (397). Screen-only fixes; shared hooks unchanged.
-391, 394, 396, 397: a new bug resets the soak counter to 0. 395: a clean hunt adds 1. Jev advisory only.
+Preferences: failed read with nothing held shows '—' for diet and cuisines; 'Not set' only after a successful empty read (398).
+391, 394, 396, 397, 398: a new bug resets the soak counter to 0. 395: a clean hunt adds 1. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide; put --ci straight after --selectProjects and project names; projects node and render. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
-Render tests in src/__tests__/render. Source-text suites pin exact lines (hydrationErrorScreens needs literal 'loadError ?' in nutrition.tsx). go test needs -count=1. New en-only keys go on ENGLISH_ONLY. allText throws on Today; use findAll. A mocked fetch that never settles triggers the worker exit warning. zsh aborts on unmatched globs. Pass file paths through xargs. Do not press a disabled button through its handler in tests.
+Render tests in src/__tests__/render. Source-text suites pin exact lines (hydrationErrorScreens needs literal 'loadError ?' in nutrition.tsx). go test needs -count=1. New en-only keys go on ENGLISH_ONLY. allText throws on Today; use findAll. A mocked fetch that never settles triggers the worker exit warning. zsh aborts on unmatched globs. Pass file paths through xargs. Do not press a disabled button through its handler in tests. Prompts name the screen file exactly (twice the wrong screen was named).
 
 ## Not fixed
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Worker warning (untraced).
 Shared useApi: an older read can land after a newer one and drop a fresh rating (parked). feedback.tsx uses router.back() after send (safe today). delete-account.tsx Cancel uses navigation.goBack() (safe today). privacy.tsx: stale read after save (shared hook, parked).
+Preferences: Try again on the load-failed notice stays up during a read (398, being fixed in 399).
 
 ## Loop log
 392: checkpoint clean.
 393: account.tsx named as hunt, no hunt ran. Counter unchanged.
 394: hunt on feedback.tsx. Bug fixed. Counter 0.
 395: hunt on account.tsx. No bug. Counter 1.
-396: 3 bugs fixed on account.tsx (name cap, first-read skeleton, server name check). Counter 0.
-397: hunt on privacy.tsx. Bug fixed (Try again showed no checking state). Counter 0.
-398: preferences.tsx hunt issued with a strict one file list.
+396: 3 bugs fixed on account.tsx. Counter 0.
+397: hunt on privacy.tsx. Bug fixed. Counter 0.
+398: preferences.tsx hunt. Bug fixed ('—' for failed read). Counter 0. Parked: notice stays up during retry.
+399: preferences.tsx Try again notice fix issued (one file, strict list). Counter stays 0 until the result is reported.
