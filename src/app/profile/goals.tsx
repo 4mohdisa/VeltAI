@@ -295,7 +295,10 @@ function Goals({ session }: { session: number }) {
   // In AI mode show the derived recommendation; in custom mode the user's values.
   const { data: aiRecommendation, isLoading, error, refetch } = useGoals();
   // The read only feeds the recommendation; custom targets are the user's own and stay editable.
-  const aiLoading = !isCustom && isLoading;
+  // Once a read has settled, a read again (Try again) keeps the held targets on screen.
+  const [goalsSettled, setGoalsSettled] = useState(false);
+  if (!goalsSettled && !isLoading) setGoalsSettled(true);
+  const aiLoading = !isCustom && isLoading && (!goalsSettled || aiRecommendation == null);
   // No server row and no measurements: there is no recommendation to show, only the way to add them.
   const noRecommendation = !isCustom && aiRecommendation == null;
   // A failed read is not "no measurements": the notice above says it failed and offers Retry.

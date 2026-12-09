@@ -20843,3 +20843,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:25 Support message length cap and header comment wording parked (minor, post launch).
 - 2026-12-10 04:26 409: chose the hunt of profile/about.tsx because the 408 report recommended it and it is the next unhunted profile screen.
 - 2026-12-10 04:26 409: the 408 verification round was clean (tsc 0 errors; 20 suites and 195 tests passed), so the soak counter stays at 1.
+- 2026-12-10 04:26 Round 409 hunt of profile/about.tsx was clean, so the soak counter goes from 1 to 2 of 10 (no new bug; 407 and 409 clean, 408 verification unchanged).
+- 2026-12-10 04:26 Chose profile/goals.tsx because the latest report recommends it as the next profile screen not yet hunted.
+- 2026-12-10 04:26 Row 31 stays PARTIAL: the exit rule (10 clean rounds, all gates green) is not met.
+- 2026-12-10 04:26 Every row in PHASE4_ROWS.md is BUILT or EXACT except Row 31, so no stop yet.
+- 2026-12-10 04:26 Only a single screen hunt this round, with no full suite, to keep the round small.

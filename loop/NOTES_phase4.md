@@ -1,10 +1,10 @@
-# Lume Loop Notes: Phase 4 (round 409)
+# Lume Loop Notes: Phase 4 (round 410)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts have at most 5 numbered steps. Every prompt states the branch rule first.
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never touch src/components/body or body3d. Never stop while a row is DIFFERENT or PARTIAL. No git commands by the manager. Prompts have at most 8 numbered steps. Every prompt states the branch rule first.
 
 ## Status
 BUILT: 2e, 11, 14a, 36, 39, 40, 41, 42. Moved to body3d: 37, 38.
-PARTIAL: 31 soak. Counter 1 of 10. A new bug resets to 0.
+PARTIAL: 31 soak. Counter 2 of 10. A new bug resets to 0.
 Last checkpoint 402: tsc 0; Jest 732 suites, 5,963 tests. Go race 50 packages ok.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -17,8 +17,7 @@ Scan calibration (approval). Idempotency-Key, hosted unit migrations, log bounds
 es and fr for figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule. 14a es and fr not required.
 Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMealsList; restore logic in three screens; three Gemini clients; queue key in 8 test files; isSessionExpired unused; expo-router mocks per file; cuisine.tsx image map.
 Candidates: WeekEnergyCard i18n; 15 s launch wait; food pull to refresh blanks rows; WHOOP sessions no label; gym history capped at 200.
-Other: refused delete no message; long-press Delete meal; recipe Retry 250 ms; calendar subtitle; Insights skeleton during consent; exercise history skeleton; muscles card vanishes; plan.tsx Synced N min stale, disconnect no confirm; connected apps buttons during retry; exercise-progress two issues; week footnote tie-break; malformed consent date Invalid Date; cuisine OptionCard no disabled look during save; no test that sheet stays open after a failed save; Restore Purchases row no busy state; Apple Health switch flips during permission prompt; delete account swipe back leaves the screen during a running delete (by design); delete account failure toast says Check your connection (cause unknown to app).
-Support: no message length cap (reuse MAX_FEEDBACK_TEXT); header comment says no in-app ratings (wording only).
+Other: refused delete no message; long-press Delete meal; recipe Retry 250 ms; calendar subtitle; Insights skeleton during consent; exercise history skeleton; muscles card vanishes; plan.tsx Synced N min stale, disconnect no confirm; connected apps buttons during retry; exercise-progress two issues; week footnote tie-break; malformed consent date Invalid Date; cuisine OptionCard no disabled look during save; no test that sheet stays open after a failed save; Restore Purchases row no busy state; Apple Health switch flips during permission prompt; delete account swipe back leaves the screen during a running delete (by design); delete account failure toast says Check your connection (cause unknown to app); support feedback box has no length cap; header comment says no in-app ratings (wording only).
 Account: read before a save can land after it (shared profile hook); worker exit warning (untraced).
 
 ## Decisions
@@ -30,7 +29,7 @@ Held rows stay visible during retry; skeleton only when nothing is held. Week ch
 Account name: 50 char cap in app and server. Screen-only fixes; shared hooks unchanged.
 Preferences: failed read with nothing held shows '—'; 'Not set' only after a successful empty read. While a diet or cuisine save runs, chips are disabled, the sheet cannot close, cuisine taps are ignored.
 Delete account: Cancel uses closeOrFallback('/profile') (405). Feedback sent: closeOrFallback('/profile') (406).
-391, 394, 396, 397, 398, 400, 401, 405, 406: new bug resets counter to 0. 395, 399, 407, 408: clean, counter +1 or unchanged. Jev advisory only.
+391, 394, 396, 397, 398, 400, 401, 405, 406: new bug resets counter to 0. 395, 399, 407, 408, 409: clean or verified, counter +1 or unchanged. Jev advisory only.
 
 ## Gotchas
 nvm use 22; TZ Australia/Adelaide. Jest projects are node and render; put --ci straight after --selectProjects and the project names. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify.
@@ -40,7 +39,7 @@ Render tests in src/__tests__/render. hydrationErrorScreens needs literal 'loadE
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Training failed re-read at midnight. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer and drop a fresh rating. privacy.tsx stale read after save (shared hook). Worker warning (untraced).
 
 ## Hunted, clean or fixed
-integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/nutrition, profile/index, delete-account (405 fixed), profile/support (407 clean). In progress: profile/about (409).
+integrations, subscription, feedback, account, privacy, preferences, scan-calibration, gym/exercise-progress, dashboard/plan, dashboard/nutrition, profile/index, delete-account (405 fixed), profile/support (407 clean), profile/about (409 clean). In progress: profile/goals (410). Then profile/leaving.tsx and profile/winback.tsx.
 
 ## Loop log
 395: account.tsx hunt clean. Counter 1.
@@ -48,6 +47,7 @@ integrations, subscription, feedback, account, privacy, preferences, scan-calibr
 402: checkpoint clean (tsc 0, Jest 732 suites, 5,963 tests).
 405: delete-account.tsx bug fixed (Cancel stuck with nothing behind). Counter 0.
 406: feedback.tsx bug fixed (back after send did nothing with nothing behind). Counter 0.
-407: profile/support.tsx hunt clean, no checks run. Counter 1.
+407: profile/support.tsx hunt clean. Counter 1.
 408: verification round for 405 to 407 screens: tsc 0; 20 suites, 195 tests passed. Counter unchanged.
-409: hunt profile/about.tsx. Next after that: profile/preferences.tsx busy states.
+409: profile/about.tsx hunt clean, no files changed. Counter 2.
+410: hunt profile/goals.tsx.

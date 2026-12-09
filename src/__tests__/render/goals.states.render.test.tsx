@@ -123,3 +123,23 @@ describe.each([
     expect(values).toEqual(expect.arrayContaining(['2345', '151', '222', '77', '31']));
   });
 });
+
+// The targets the device holds stay on screen while Try again reads; the skeleton is only
+// for a first read. It used to stand in for the held card until the retry ended.
+test('Try again after a failed read keeps the targets card on screen, without the notice', async () => {
+  await act(async () => {
+    await i18n.changeLanguage('en');
+  });
+  mockGetGoals.mockRejectedValue(new Error('Network request failed'));
+  const tree = await renderGoals();
+  expect(allText(tree)).toContain(en.goals.dailyCalories);
+  expect(allText(tree)).toContain(en.goals.loadFailed);
+
+  mockGetGoals.mockReturnValue(new Promise(() => {}));
+  const retry = findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function')[0];
+  await act(async () => {
+    (retry.props.onPress as () => void)();
+  });
+  expect(allText(tree)).toContain(en.goals.dailyCalories);
+  expect(allText(tree)).not.toContain(en.goals.loadFailed);
+});
