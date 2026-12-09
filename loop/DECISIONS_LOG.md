@@ -21066,3 +21066,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:17 Row 41 step 2 needs Isa's Powered by Strava file, so the custom food hunt is the next round.
 - 2026-12-10 09:17 Prompt rewritten after the rejection: it names loop/phase4, forbids branch changes, pushes and git commands, and says to report BLOCKED if the branch is wrong.
 - 2026-12-10 09:17 Round 462 is a hunt round. A clean result adds 1 to the soak counter (0 to 1 of 10).
+- 2026-12-10 09:21 Chose the full checkpoint because round 462 changed code (custom food caloriesNeeded hint) and the notes and last report both ask for one.
+- 2026-12-10 09:21 Kept the counter at 0 of 10: the hunt found a bug, which resets it, and checkpoints do not change it.
+- 2026-12-10 09:21 Row 41 stays DIFFERENT and Row 31 stays PARTIAL, so the loop must continue; no stop.
+- 2026-12-10 09:21 Sent the three custom food questions to OWNER_CHECKS_phase4.md instead of asking Isa, per the no-questions rule.
+- 2026-12-10 09:21 Left the calories placeholder as kcal because scanCards.strings.render.test.tsx pins it in en, es and fr.
