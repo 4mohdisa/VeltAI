@@ -21079,3 +21079,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:24 The 66 lb refusal is a new bug, so the soak counter resets to 0 (rule: a new bug resets to 0).
 - 2026-12-10 09:24 66 lb bound stays parked: it needs Isa's choice between a 67 lb message and accepting 66 lb.
 - 2026-12-10 09:24 Stop is not allowed: Row 41 is DIFFERENT and Row 31 is PARTIAL.
+- 2026-12-10 09:25 Round 466 runs the full checkpoint because the gym history screen changed in round 465 and the notes say a changed screen needs a checkpoint.
+- 2026-12-10 09:25 Checkpoint rounds do not change the soak counter (stays 0 of 10), per the counter rule.
+- 2026-12-10 09:25 Jev ranked the WHOOP label task first; I chose the checkpoint because the rule requires a full gate after a screen change and a red gate would block the next row.
+- 2026-12-10 09:25 Row 41 stays DIFFERENT until Isa's files arrive; the loop does not stop while a row is DIFFERENT.
+- 2026-12-10 09:25 CHECKPOINT_phase4.md git ignore status stays an owner question; not changed by the loop.
