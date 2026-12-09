@@ -21101,3 +21101,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:31 Counter stays at 0 of 10 until this round is checked. A bug found resets it to 0; a clean round adds 1.
 - 2026-12-10 09:31 Health-only weight fix stays in scope only for this soak round, because the loop notes list it under Next and under Parked. Owner checks are not touched.
 - 2026-12-10 09:31 Custom food server refusal after the sheet closes is parked; it is not on the soak screen list for this round.
+- 2026-12-10 09:33 Chose the full checkpoint over soak round 2, because round 470 changed the shared hook's shape and the previous report asked for it first.
+- 2026-12-10 09:33 Soak counter stays at 0 of 10. Round 470 found a bug, so the clean count restarted; checkpoints do not change the counter.
+- 2026-12-10 09:33 Removed the stale Parked line 'failed weight read with Health samples shows error' and the two items round 467 fixed, because round 470 fixed the Health-only case.
+- 2026-12-10 09:33 No Jev override: Jev's 86% for running the next action agrees with this choice.
+- 2026-12-10 09:33 Owner check for the Health-only failure state on a device stays in OWNER_CHECKS_phase4.md; not repeated in the prompt.

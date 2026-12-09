@@ -1,14 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 470)
+# Lume Loop Notes: Phase 4 (round 471)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and one screen or component per prompt.
 
 ## Status
 - Rows 42, 36, 39, 41 BUILT. Rows 36 and 41 have owner checks pending.
-- Row 31 soak PARTIAL. Counter 0 of 10.
-- Round 469 checkpoint clean: tsc 0; Jest 742 suites, 6,033 tests; Go race 50 packages ok.
+- Row 31 soak PARTIAL. Counter 0 of 10 (round 470 bug reset it).
+- Round 470: Health-only fallback added to useWeightProgress (readFailed and weighInsRead fields). Checked on Goals render tests only.
+- Round 471: full checkpoint (tsc, full Jest, Go race) because the hook shape changed.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
-See OWNER_CHECKS_phase4.md. Includes Row 41 Strava and WHOOP items, Row 39 wording, Goals 66 lb decision, custom food checks, Gemini live check, Maestro install, E2E account, hosted migrations.
+See OWNER_CHECKS_phase4.md. Includes Row 41 Strava and WHOOP items, Row 39 wording and the two failure lines on a device, Goals 66 lb decision, custom food checks, Gemini live check, Maestro install, E2E account, hosted migrations.
 
 ## Blocked on Isa (do not retry)
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; shared useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week versus Training; useGymRange held sessions at midnight; kcal on per 100 g lines when kJ chosen; one-tap plus double tap; 66 lb lower bound.
@@ -35,7 +36,7 @@ Preferences: failed read with nothing held shows dash; Not set only after a succ
 Unknown numbers with nothing held show a dash, never zero. Unknown energy, protein, carbs or fat never logs as 0.
 Back actions inside a screen use closeOrFallback('/profile'); custom food sheet keeps closeOrFallback('/(tabs)/food') (tested).
 Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are shared.
-Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts. useWeighIns deleted round 458. A failed re-read keeps held points with rereadFailed set (round 467).
+Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts (Health-only fallback on failed first read, round 470). useWeighIns deleted round 458.
 Row 41: Strava logo only until Isa's terms. No WHOOP or Apple artwork in the app.
 Loop limit: max 5 numbered steps and one screen or component per prompt. Prompts name loop/phase4 and forbid branch changes, pushes and git.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling or doc fixes and bug fixes do not change it. Jev advisory only.
@@ -44,10 +45,10 @@ Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints
 nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci straight after --selectProjects. Passing test paths with --selectProjects runs the whole suite. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. New en-only keys go on ENGLISH_ONLY. A 500 is retried by the API client, so failing reads use 400. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must pass. allText() fails on the Food tab tree; use findAll. Status column holds only DIFFERENT, PARTIAL, BUILT or EXACT.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue; net of 0 shows +0 kcal surplus. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. The 140-character note limit is enforced by the input only. WHOOP sessions in gym history have no source label. Goals card: Health-only weight with a failed first weight read (soak round 1 checks this).
+Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue; net of 0 shows +0 kcal surplus. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. The 140-character note limit is enforced by the input only. WHOOP sessions in gym history have no source label.
 
 ## Loop log
-414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through round 469. 470: soak round 1 on the Goals weigh-in first-load path.
+414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through round 469. 470: soak round 1 found and fixed the Goals Health-only first-load failure (counter reset). 471: full checkpoint (tsc, full Jest, Go race) after the hook shape change.
 
-Next: soak round 1 (Goals weigh-in first-load failure with Health samples). Then soak rounds 2 to 10 on Goals, weigh-ins, label scan, custom food, onboarding cuisine.
+Next: full checkpoint result (round 471). Then soak round 2 on Goals weigh-ins (failed re-read after a good first read), label scan blank field save path, custom food, onboarding cuisine.
 Counter: 0 of 10.
