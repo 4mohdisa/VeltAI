@@ -126,7 +126,8 @@ function FeedbackForms({ session }: { session: number }) {
         disabled={!canSend}
         onPress={() => void send()}
       />
-      <FeatureRatingForm deviceFields={deviceFields} onSent={mine.refetch} />
+      {/* Read without the loading state: the list held stays up, also when this read fails. */}
+      <FeatureRatingForm deviceFields={deviceFields} onSent={mine.revalidate} />
       <SettingsList
         footer={t('feedback.askForFeedbackHelper')}
         rows={[

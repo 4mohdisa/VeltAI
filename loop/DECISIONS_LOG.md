@@ -20766,3 +20766,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 03:59 391: a new bug resets the soak counter to 0, because the exit rule is 10 rounds in a row finding no new bug. The report's step 5 wording is overridden by this rule.
 - 2026-12-10 03:59 392: full checkpoint chosen before the account.tsx hunt, because gates have not run since 389 and a fix landed in 391. Jev suggested run 50 percent; it is advisory and this run is kept for the gate reason.
 - 2026-12-10 03:59 Subscription items needing shared hook changes (Try again loading sign, failed store read looking like Not subscribed, server lag after restore) moved to Blocked on Isa / Not fixed, not retried.
+- 2026-12-10 04:00 Round 392 checkpoint was clean (tsc 0, Jest 727 suites and 5,947 tests, Go race 50 packages ok), so no gate run this round.
+- 2026-12-10 04:00 Soak counter stays at 0 of 10 after the round 391 reset; round 393 counts as soak 1 of 10 if it finds no bug. This matches the recorded decision.
+- 2026-12-10 04:00 Chose the account.tsx hunt because the last report named it as the next target and it is a screen not yet read.
+- 2026-12-10 04:00 Jev suggested asking Isa. Kept action run: Isa's standing order is never ask, and the exit rule is still open.
+- 2026-12-10 04:00 Trimmed the notes to fit the 600 word limit by merging Parked and Not fixed lines. No facts were dropped.
+- 2026-12-10 04:00 Round 393 did not run its account.tsx hunt; the latest report was a checkpoint with no file changes, so the soak counter stays at 0 of 10.
+- 2026-12-10 04:00 Chose a bug hunt on an unread screen because the Subscription limits need a shared hook change that Isa has not approved.
+- 2026-12-10 04:00 Prompt kept to 5 numbered steps and names the loop/phase4 branch, after the last prompt was rejected for 6 steps and no branch rule.
+- 2026-12-10 04:00 No simulator flow this round (row 23 and soak rounds only, per Isa's override 7).
