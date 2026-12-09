@@ -437,14 +437,15 @@ export type ScanAngleImage = { image_base64: string; mime_type?: string; angle: 
 export type ScanPipelineStart = { log_id: string; scan_session_id: string; status: string };
 
 // POST /api/scan/label — nutrition-label OCR, returned as per-100g values.
+// A figure the label scan did not read is null, which is not 0.
 export type ScanLabelResult = {
   food_name: string;
   serving_size_g: number;
-  calories_per_100g: number;
-  protein_per_100g: number;
-  carbs_per_100g: number;
-  fat_per_100g: number;
-  fibre_per_100g: number;
+  calories_per_100g: number | null;
+  protein_per_100g: number | null;
+  carbs_per_100g: number | null;
+  fat_per_100g: number | null;
+  fibre_per_100g: number | null;
   confidence: number;
   macro_source: string;
 };

@@ -1,12 +1,14 @@
 // Label scan review (src/app/food/label-scan.tsx), row 42: a blank calories,
 // protein, carbs or fat is unknown, so it is never logged as 0. Save is off with
 // a hint and the field shows a dash; a typed 0 saves. Round 472: the live total
-// shows a dash for a blank figure, not 0, and fibre starts blank. Same harness as
+// shows a dash for a blank figure, not 0, and fibre starts blank. Round 479: a figure
+// the reply sends as null (not read) prefills blank, never 0. Same harness as
 // labelScan.numbers.render.test.tsx.
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import LabelScanScreen from '@/app/food/label-scan';
 import { useToastStore } from '@/components/display/toastStore';
+import type { ScanLabelResult } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './helpers';
 
@@ -54,7 +56,7 @@ const settle = async () => {
 const field = (tree: ReturnType<typeof renderScreen>, label: string) =>
   findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onChangeText === 'function')[0];
 
-const OATS = {
+const OATS: Omit<ScanLabelResult, 'macro_source'> = {
   food_name: 'Rolled Oats',
   serving_size_g: 100,
   calories_per_100g: 370,
@@ -189,4 +191,18 @@ test('fibre starts blank with a dash placeholder, and a review nobody read saves
   });
   expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
   expect('fibre' in savedBody() && savedBody().fibre !== undefined).toBe(false);
+});
+
+test('a reply with protein null (not read) prefills a blank protein, a dash in the total, and Save off', async () => {
+  const tree = await openReview({ ...OATS, protein_per_100g: null });
+  expect(field(tree, 'Protein (g)').props.value).toBe('');
+  expect(field(tree, 'Calories per serving').props.value).toBe('370');
+  expect(allText(tree)).toContain('–g protein · 60g carbs · 7g fat');
+  expect(hintShown(tree)).toBe(true);
+  expect(saveButton(tree).props.disabled).toBe(true);
+  await act(async () => {
+    (saveButton(tree).props.onPress as () => void)();
+    await new Promise((r) => setImmediate(r));
+  });
+  expect(mockSaveFoodLog).not.toHaveBeenCalled();
 });

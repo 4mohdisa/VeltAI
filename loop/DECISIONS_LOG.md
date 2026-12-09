@@ -21134,3 +21134,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:42 The 477 prompt was rejected for covering more than one component, so the label scan fix is split: backend first, app side in a later round.
 - 2026-12-10 09:42 Label scan unread figures become nullable end to end, following the unknown-never-zero rule (no Isa call needed).
 - 2026-12-10 09:42 Round 477 counts as a bug fix, so the soak counter stays at 0 of 10.
+- 2026-12-10 09:44 Chose the app side label null task: it closes the open zero-for-unread bug, and the backend half is already done.
+- 2026-12-10 09:44 The full Go suite was not run in 478. The next checkpoint (round 480) runs the full Go race suite and the full Jest suite.
+- 2026-12-10 09:44 The 478 prompt change in gemini.go is untested against live Gemini. Added a Gemini live label check to owner checks; it counts toward the 30 per day AI limit.
+- 2026-12-10 09:44 A negative figure is still clamped to 0 and shows as read. Parked for a later decision, because unknown-never-zero suggests it should be unread.
+- 2026-12-10 09:44 Bug fixes do not change the soak counter, so it stays at 0 of 10.
