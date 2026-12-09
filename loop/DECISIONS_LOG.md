@@ -20689,3 +20689,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:18 This is the one allowed follow-up round for the Row 36 partly done flag, so no more closing checks on it beyond step 4.
 - 2026-12-10 01:18 Custom goal persistence and the Row 42 follow-up stay queued in the order Isa set.
 - 2026-12-10 01:18 Jev advisory only: its 53% ask is not an option in this loop, and its risk score is noted but the task is small and reversible.
+- 2026-12-10 01:21 375: the loop note asks for a checkpoint, so this round runs full tsc and full app Jest with no file changes. Jev (run 92%) agrees.
+- 2026-12-10 01:21 Row 36 recorded as BUILT for the PNG trim (40 files, 1,077,163 bytes, @2x and @3x within 0.33 pt). The on-device look and the Cuisines sheet fit on a small phone stay as owner checks.
+- 2026-12-10 01:21 Soak counter for row 31 stays at 0 of 10 until this checkpoint is clean. A clean checkpoint counts as round 1 of 10.
+- 2026-12-10 01:21 The original clay PNGs stay out of the repo (in /tmp, re-downloadable from MANIFEST.json), so the asset size test passes.
