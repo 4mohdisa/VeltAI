@@ -9,6 +9,16 @@ import { useUserStore } from '@/lib/data/userStore';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
+// Every asset is the number 1 under jest-expo; naming each cuisine image tells them apart.
+jest.mock('../../../assets/onboarding/cuisine_south_asian.png', () => 'cuisine_south_asian');
+jest.mock('../../../assets/onboarding/cuisine_east_asian.png', () => 'cuisine_east_asian');
+jest.mock('../../../assets/onboarding/cuisine_southeast_asian.png', () => 'cuisine_southeast_asian');
+jest.mock('../../../assets/onboarding/cuisine_middle_eastern.png', () => 'cuisine_middle_eastern');
+jest.mock('../../../assets/onboarding/cuisine_mediterranean.png', () => 'cuisine_mediterranean');
+jest.mock('../../../assets/onboarding/cuisine_western.png', () => 'cuisine_western');
+jest.mock('../../../assets/onboarding/cuisine_african.png', () => 'cuisine_african');
+jest.mock('../../../assets/onboarding/cuisine_latin_american.png', () => 'cuisine_latin_american');
+
 const METRICS: Metrics = {
   frame: { x: 0, y: 0, width: 393, height: 852 },
   insets: { top: 59, left: 0, right: 0, bottom: 34 },
@@ -146,4 +156,29 @@ test('error: a failed save keeps the stored values and shows the error toast', a
   expect(patches).toEqual([{ cuisines: ['south_asian', 'western'] }]);
   expect(useUserStore.getState().profile.cuisines).toEqual(['south_asian']);
   expect(useToastStore.getState().current?.message).toBe(en.preferences.food.saveFailed);
+});
+
+// PHASE4_ROWS.md row 36: the Cuisines sheet shows the clay image cards the onboarding step
+// uses. Before, it was a list of text chips.
+test('the Cuisines sheet shows each cuisine with its own clay image, the stored one selected, and no emoji', async () => {
+  setFetch(mockFetch());
+  const tree = render();
+  await settle();
+  await tap(rowPress(tree, en.preferences.food.cuisines));
+
+  const options = en.onboarding.cuisine.options;
+  const card = (label: string) => chip(tree, label);
+  const shown = (label: string) => [
+    ...new Set(
+      card(label)
+        .findAll((n) => typeof n.props.source === 'string')
+        .map((n) => n.props.source as string),
+    ),
+  ];
+  expect(Object.values(options).map((label) => [label, shown(label)])).toEqual(
+    Object.entries(options).map(([value, label]) => [label, [`cuisine_${value}`]]),
+  );
+  expect((card(options.south_asian).props.accessibilityState as { selected: boolean }).selected).toBe(true);
+  expect((card(options.western).props.accessibilityState as { selected: boolean }).selected).toBe(false);
+  expect(allText(tree)).not.toMatch(/\p{Extended_Pictographic}|\p{Regional_Indicator}/u);
 });

@@ -17,6 +17,7 @@ import { Button, MultiSelectField } from '@/components/forms';
 import { SegmentedField } from '@/components/forms/SegmentedField';
 import { Text } from '@/components/primitives/Text';
 import { CUISINE_OPTIONS } from '@/components/onboarding/cuisines';
+import { OptionCard } from '@/components/onboarding/OptionCard';
 import { DIETARY, nextDietary } from '@/components/onboarding/dietary';
 import { saveFoodPreferences, useFoodPreferences } from '@/lib/data';
 import { color, space } from '@/lib/design/tokens';
@@ -88,10 +89,8 @@ function Preferences() {
       setSaving(false);
     }
   };
-  const options =
-    editing?.field === 'dietary'
-      ? DIETARY.map((value) => ({ label: labelOf('dietary', value), value }))
-      : CUISINE_OPTIONS.map((o) => ({ label: labelOf('cuisines', o.value), value: o.value }));
+  const toggleCuisine = (value: CuisineType) =>
+    setDraft(draft.includes(value) ? draft.filter((v) => v !== value) : [...draft, value]);
 
   return (
     <Screen variant="floating" eyebrow={t('settings.preferencesEyebrow')} title={t('preferences.title')} showBack contentStyle={{ gap: 18 }}>
@@ -139,11 +138,27 @@ function Preferences() {
         title={editing ? t(`preferences.food.${editing.field}`) : undefined}
       >
         <View style={{ gap: space.lg }}>
-          <MultiSelectField
-            options={options}
-            selected={draft}
-            onChange={(next) => setDraft(editing?.field === 'dietary' ? nextDietary(draft, next) : next)}
-          />
+          {editing?.field === 'dietary' ? (
+            <MultiSelectField
+              options={DIETARY.map((value) => ({ label: labelOf('dietary', value), value }))}
+              selected={draft}
+              onChange={(next) => setDraft(nextDietary(draft, next))}
+            />
+          ) : (
+            // The onboarding step's two-column grid of clay image cards (row 36).
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.md }}>
+              {CUISINE_OPTIONS.map((o) => (
+                <View key={o.value} style={{ width: '47%', flexGrow: 1 }}>
+                  <OptionCard
+                    image={o.image}
+                    label={labelOf('cuisines', o.value)}
+                    selected={draft.includes(o.value)}
+                    onPress={() => toggleCuisine(o.value)}
+                  />
+                </View>
+              ))}
+            </View>
+          )}
           <Button
             title={t('common.save')}
             onPress={() => void save()}

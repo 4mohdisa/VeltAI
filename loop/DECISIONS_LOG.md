@@ -20674,3 +20674,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 01:11 Custom goal persistence is a Phase 4 leftover (Row 2e: goals kept only in memory, persist through the backend with the smallest change), not a new decision. Queued after Row 36.
 - 2026-12-10 01:11 Goals Recommended-to-Custom overwrite: fixed in round 369 (customGoalsSet flag). Isa to confirm the behaviour in OWNER_CHECKS_phase4.md.
 - 2026-12-10 01:11 Jev advisory only: its 'ask' weight is not followed; the loop never asks, so the choice is the smallest approved unfinished task.
+- 2026-12-10 01:14 Row 42 marked BUILT: the report shows 9 new render tests pass, tsc 0 and the old screen fails them.
+- 2026-12-10 01:14 Row 36 before custom goal persistence, per Isa's order 42, 36, 39, 41 and the notes.
+- 2026-12-10 01:14 Row 42 sex and target weight stay on the press-to-reveal path until Isa confirms; the follow-up is parked.
+- 2026-12-10 01:14 Row 31 stays PARTIAL, so no stop.
+- 2026-12-10 01:14 The rejected prompt covered more than one screen or component. This prompt covers only the Settings Cuisines screen.
+- 2026-12-10 01:14 PNG trimming (asset task, not a screen) moves to the next round so this round stays to one component.
+- 2026-12-10 01:14 Custom goal persistence waits until Row 36 is done, per the order in the notes.
+- 2026-12-10 01:14 Row 31 soak counter stays at 1 of 10 until any new app bug is found or cleared.
