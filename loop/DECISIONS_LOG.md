@@ -20838,3 +20838,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:24 Round 406 bug (feedback.tsx router.back after send) fixed; counter reset to 0 per the rule that a new bug resets it.
 - 2026-12-10 04:24 Chose the support.tsx hunt because the 406 report named it as the likeliest place for the same back-navigation pattern.
 - 2026-12-10 04:24 Kept Row 31 PARTIAL; no stop because the soak exit rule is not met and PARTIAL rows block stop.
+- 2026-12-10 04:25 407: support.tsx hunt clean, no bug, counter 1 of 10.
+- 2026-12-10 04:25 408: the flagged report ran no checks. Answered with one verification round (tsc and Jest for 405 to 407 screens), not a hunt, so it is the one follow-up allowed. Counter stays 1.
+- 2026-12-10 04:25 Support message length cap and header comment wording parked (minor, post launch).
