@@ -1,8 +1,9 @@
 // PHASE4_ROWS.md row 31, round 426: the Food tab's one-tap "+" on a search hit whose source has
 // no energy figure. The API marks it missing, so per100 calories is null and the flat kcalPer100
 // reads 0, and the "+" logged Math.round(0): 0 kcal nobody measured. It now logs nothing and the
-// toast says why, as the detail sheet does; a known figure logs as before. Same setup as
-// foodSearchQuickAddLimit.render.test.tsx.
+// toast says why, as the detail sheet does; a known figure logs as before. Row 42 step 2: the same
+// for an unknown protein, carbs or fat, which logged as 0 g. Same setup as
+// foodSearchQuickAddLimit.render.test.tsx. All figures are made up.
 import { TextInput } from 'react-native';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -32,6 +33,9 @@ const NO_ENERGY: FoodSearchHit = {
   fat: 0,
   per100: { calories: null, protein: null, carbs: null, fat: null },
 };
+/** An API hit with every figure known; each macro test drops one to unknown. */
+const KNOWN_PER100 = { calories: 412.6, protein: 21.04, carbs: 48.96, fat: 13.35 };
+const KNOWN_API: FoodSearchHit = { name: 'Test bar', kcalPer100: 412.6, protein: 21.04, carbs: 48.96, fat: 13.35, per100: KNOWN_PER100 };
 let mockHit = TEA;
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
@@ -86,4 +90,19 @@ test('unknown energy: the "+" logs nothing and the toast says why', async () => 
 test('known energy: the "+" logs the rounded kcal', async () => {
   await addHit(TEA);
   expect(logMeal).toHaveBeenCalledWith('Dinner', expect.objectContaining({ name: 'Green tea', calories: 1 }), 'manual');
+});
+
+test.each(['protein', 'carbs', 'fat'] as const)('unknown %s: the "+" logs nothing and the toast says why', async (macro) => {
+  await addHit({ ...KNOWN_API, [macro]: 0, per100: { ...KNOWN_PER100, [macro]: null } });
+  expect(logMeal).not.toHaveBeenCalled();
+  expect(toast()).toBe(en.food.macrosUnknownHint);
+});
+
+test('all four known: the "+" logs them rounded as before', async () => {
+  await addHit(KNOWN_API);
+  expect(logMeal).toHaveBeenCalledWith(
+    'Dinner',
+    expect.objectContaining({ name: 'Test bar', quantityG: 100, calories: 413, protein: 21, carbs: 49, fat: 13.4 }),
+    'manual',
+  );
 });

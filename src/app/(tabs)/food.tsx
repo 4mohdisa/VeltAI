@@ -63,6 +63,7 @@ import {
 import { subscribeToFoodLogStatus } from '@/lib/data/realtime';
 import { countsInTotals, findFoodItem, useFoodStore } from '@/lib/data/foodStore';
 import type { FoodSearchHit } from '@/lib/data/mappers';
+import type { FoodPer100 } from '@/lib/food/barcode';
 import { useLoggedDays } from '@/lib/data/foodDays';
 import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
@@ -85,8 +86,11 @@ const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
  *  the same default serving the detail sheet seeds a search result with. */
 const SEARCH_DEFAULT_G = 100;
 
-/** A hit's energy per 100 g. An API hit's per100 keeps an unknown figure null; its flat field reads 0. */
-const energyPer100 = (food: FoodSearchHit) => (food.per100 ? food.per100.calories : food.kcalPer100);
+/** A hit's figures per 100 g. An API hit's per100 keeps an unknown figure null; its flat fields
+ *  read 0. A catalog result has no per100, and a macro it does not carry logs as 0 (the local dev
+ *  catalog carries calories only). */
+const per100Of = (food: FoodSearchHit): FoodPer100 =>
+  food.per100 ?? { calories: food.kcalPer100, protein: food.protein ?? 0, carbs: food.carbs ?? 0, fat: food.fat ?? 0 };
 
 // Each meal slot gets its own glyph colour, as the design file does. Functional
 // use only: the dot is the section's category marker — nothing else on the card
@@ -438,22 +442,24 @@ export default function FoodLogScreen() {
   // Both "Add custom food" links carry the search's meal, so Save logs it there too.
   const openCustomFood = () => pushOnce({ pathname: '/food/custom-food', params: { slot: addSlot } });
   const quickAdd = (food: FoodSearchHit) => {
-    const kcal = energyPer100(food);
-    // No energy figure: logging would write 0 kcal nobody measured. The detail sheet takes one.
+    const { calories: kcal, protein, carbs, fat } = per100Of(food);
+    // An unknown figure would log as 0 nobody measured. The detail sheet takes one.
     if (!isKnownFigure(kcal)) {
       showToast({ message: t('food.energyUnknownHint'), tone: 'warn' });
+      return;
+    }
+    if (!isKnownFigure(protein) || !isKnownFigure(carbs) || !isKnownFigure(fat)) {
+      showToast({ message: t('food.macrosUnknownHint'), tone: 'warn' });
       return;
     }
     const item = {
       name: food.name,
       quantityG: SEARCH_DEFAULT_G,
       calories: Math.round(kcal),
-      // Same per-100 g basis as the energy figure, to the 1 decimal place the
-      // sheet saves. A catalog result may carry macros; a missing one logs as 0
-      // (the local dev catalog carries calories only).
-      protein: Math.round((food.protein ?? 0) * 10) / 10,
-      carbs: Math.round((food.carbs ?? 0) * 10) / 10,
-      fat: Math.round((food.fat ?? 0) * 10) / 10,
+      // Same per-100 g basis as the energy figure, to the 1 decimal place the sheet saves.
+      protein: Math.round(protein * 10) / 10,
+      carbs: Math.round(carbs * 10) / 10,
+      fat: Math.round(fat * 10) / 10,
       ...(food.fibre != null ? { fibre: Math.round(food.fibre * 10) / 10 } : {}),
     };
     // Search figures come unchecked from Open Food Facts and USDA; the server would refuse this log.
@@ -1127,7 +1133,7 @@ function SearchResultRow({
         </View>
         <Text variant="footnote" color={color.secondaryLabel}>
           {food.brand ? `${food.brand} · ` : ''}
-          {t('foodLog.per100', { value: figureText(energyPer100(food), formatCalories) })}
+          {t('foodLog.per100', { value: figureText(per100Of(food).calories, formatCalories) })}
         </Text>
       </View>
       {/* The design's black + disc, same mark as the meal-card add button — a

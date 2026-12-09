@@ -517,6 +517,7 @@
     "quickAddMeal": "Meal",
     "caloriesForGrams": "for {{grams}} g",
     "energyUnknownHint": "This food has no energy figure. Tap the dash to enter one.",
+    "macrosUnknownHint": "This food is missing protein, carbs or fat. Tap it to enter them.",
     "editItemTitle": "Edit item",
     "editFoodTitle": "Edit food",
     "renameFoodTitle": "Rename food",

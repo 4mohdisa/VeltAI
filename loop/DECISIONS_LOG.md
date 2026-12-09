@@ -20913,3 +20913,17 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:50 Reopened rows 42, 36, 39 and 41 per the 8 Dec override at the top of the brief; the notes still list them BUILT, so a row audit against each brief item is queued after this soak round. Not changed this round.
 - 2026-12-10 04:50 Reused food.energyUnknownHint rather than adding a string, so no new en or es/fr work.
 - 2026-12-10 04:50 Protein, carbs, fat and kJ items left to later rounds to keep this round to one step.
+- 2026-12-10 04:51 Chose row 42 audit first because the 8 Dec override sets the order 42, 36, 39, 41 and the unknown-macro 0 g bug is part of the row 42 protein bug.
+- 2026-12-10 04:51 Combined the unknown protein, carbs and fat fix into the row 42 step because it is the same 0 g logging bug and the notes list it as the next task.
+- 2026-12-10 04:51 Kept the counter at 0 of 10: the last report found a bug and fixed it, so it does not add to the clean count.
+- 2026-12-10 04:51 Parked the kcal on per 100 g lines when kJ is chosen as an app-wide wording call for Isa, as the report asked.
+- 2026-12-10 04:51 Used action run, not ask, per the no-questions rule.
+- 2026-12-10 04:52 Rewrote the rejected row 42 prompt (8 steps) to 5 steps on one screen, food.tsx quick add only, per the loop rule
+- 2026-12-10 04:52 Detail sheet macros move to the next round so the hunt stays one screen
+- 2026-12-10 04:52 Reuse the energy hint toast for macros with no new strings; its text names energy, flagged for Isa's wording review
+- 2026-12-10 04:52 Counter stays 0 of 10: a bug was found this round
+- 2026-12-10 04:52 Chose the quick add macros guard because the last report named it as the next gap and Row 42 is first in the reopened order.
+- 2026-12-10 04:52 Kept the rewritten prompt to 5 steps and one screen, per the speed rule.
+- 2026-12-10 04:52 Reused food.energyUnknownHint so no new strings are needed.
+- 2026-12-10 04:52 Added an explicit branch rule and no-git rule because the last prompt was rejected for not saying loop/phase4 only.
+- 2026-12-10 04:52 No simulator flow this round (row 23 and soak only).

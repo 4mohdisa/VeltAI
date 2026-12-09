@@ -247,6 +247,8 @@ const ENGLISH_ONLY = new Set([
   'gym.freeze.notYesterday',
   // Why the food detail sheet's add is off when the food has no energy figure (src/app/food/detail.tsx).
   'food.energyUnknownHint',
+  // Why the Food tab's one-tap add logs nothing for a search hit missing a macro (src/app/(tabs)/food.tsx).
+  'food.macrosUnknownHint',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();
