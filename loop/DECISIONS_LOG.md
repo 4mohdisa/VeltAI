@@ -21071,3 +21071,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:21 Row 41 stays DIFFERENT and Row 31 stays PARTIAL, so the loop must continue; no stop.
 - 2026-12-10 09:21 Sent the three custom food questions to OWNER_CHECKS_phase4.md instead of asking Isa, per the no-questions rule.
 - 2026-12-10 09:21 Left the calories placeholder as kcal because scanCards.strings.render.test.tsx pins it in en, es and fr.
+- 2026-12-10 09:22 Chose the soak hunt on the Goals and weigh-in code, because the counter needs clean hunt rounds to reach 10 and the soak is the only open work besides Row 41, which waits on Isa's files.
+- 2026-12-10 09:22 Folded the handover fix into the same round as a doc only step, since it does not change the counter.
+- 2026-12-10 09:22 Kept Row 41 DIFFERENT: its missing items need Isa's Strava, WHOOP and Apple files, so no step can close it this round.
+- 2026-12-10 09:22 Did not fix the trend chart re-read item this round: it is a known Parked item, not a new bug, and a fix would blur the soak count.

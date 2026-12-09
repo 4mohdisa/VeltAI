@@ -8,7 +8,7 @@ BUILT
 - Row 42: src/app/food/label-scan.tsx. A blank calories, protein, carbs or fat never saves as 0: dash placeholder, Save off with a hint, and fields start blank after a failed read.
 - Row 36: scripts/trimOnboardingPng.js (Node built-ins only) trimmed 37 of the 40 onboarding PNGs. Shipped PNGs total 1,034,126 bytes. Originals are in assets/onboarding/_raw (git-ignored). src/app/onboarding/cuisine.tsx takes its images from CUISINE_OPTIONS.
 - Row 39:
-  - src/lib/data/weighIns.ts: WeighIn, toWeighIn, saveWeighIn, useWeighIns.
+  - src/lib/data/weighIns.ts: WeighIn, toWeighIn, saveWeighIn.
   - src/lib/data/weightProgress.ts: useWeightProgress(days or 'all').
   - src/app/profile/goals.tsx: the Your progress card, Log weight (through saveWeighIn, optional 140-character note) and the history all share one read.
   - src/components/domain/WeighInHistory.tsx: weigh-in history, newest first.
@@ -33,7 +33,7 @@ GOTCHAS
 
 NOT FIXED
 - CHECKPOINT_phase4.md is not git-ignored.
-- useWeighIns is called only by tests.
+- useWeighIns was deleted in round 458 and is not in the repo.
 - The 140-character note limit is enforced by the input only.
 - A failed re-read drops held rows (shared useApi).
 - History dates have no year, and the list has no limit.
