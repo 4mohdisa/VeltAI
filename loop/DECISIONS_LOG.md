@@ -20816,3 +20816,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:17 Rewrote the rejected 6 step prompt into 5 numbered steps, because the loop rejects more than 5. The brief's 8 step limit is not used.
 - 2026-12-10 04:17 Kept the clean counter at 0 until this round reports. Hunt clean adds 1, a new bug resets to 0.
 - 2026-12-10 04:17 Added a fallback to delete-account.tsx in case index.tsx is missing, so the round still produces a hunt.
+- 2026-12-10 04:19 Loop note requires a checkpoint this round, so the pick is the checkpoint, not a hunt.
+- 2026-12-10 04:19 Checkpoint makes no changes, so the soak counter stays at 0 until the report is read.
+- 2026-12-10 04:19 Row 31 is PARTIAL, so stop is not allowed. Run is the only valid action.
+- 2026-12-10 04:19 Jev advisory agrees with run (97%). No override needed.
