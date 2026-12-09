@@ -1,11 +1,11 @@
-# Lume Loop Notes: Phase 4 (round 451)
+# Lume Loop Notes: Phase 4 (round 452)
 
-NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and ONE screen or component per prompt (a prompt is rejected if it covers more).
+NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps and ONE screen or component per prompt.
 
 ## Status
 Order (Isa, 8 Dec): 42, 36, 39, 41, custom-food hunt, soak.
-- Row 42 BUILT (440). Row 36 BUILT (446), owner check pending.
-- Row 39 in progress, data only. Step 1 (448): weighIns.ts, weightProgress.ts, 10 tests. Step 2 stopped twice (449, 450): card needs points, whole-trend change and refetch. Round 451: retry as one screen (goals.tsx) with the hook extended. Round 450 prompt was rejected for covering more than one screen.
+- Row 42 BUILT. Row 36 BUILT, owner check pending.
+- Row 39 in progress, data only. Done: weighIns.ts, weightProgress.ts (useWeightProgress returns points, count, first, latest, change, refetch, includesHealth, unit); Goals card and Log weight read through the hook (451). Round 452: full checkpoint running. Next: step 3, Log weight save via saveWeighIn with note field.
 - Row 41 after 39: Strava logo in assets/brand/strava; no WHOOP file without Isa's terms.
 - PARTIAL: 31 soak. Counter 0 of 10.
 - Last full checkpoint 447: tsc 0; Jest 740 suites, 5,994 tests pass. Go race 50 packages ok (431).
@@ -22,7 +22,7 @@ Duplicates: wholeNumber; new-day effect in five tabs; RecipesList and SavedMeals
 Candidates: WeekEnergyCard i18n; 15 s launch wait; food pull to refresh blanks rows; WHOOP sessions no label; gym history capped at 200.
 Screens: calories card hides when log read fails but rows held; dev-catalog hits without macros have add off; net of 0 shows +0 kcal surplus; refused delete no message; long-press Delete meal; calendar subtitle; Insights skeleton during consent; exercise history skeleton; plan.tsx stale Synced and no disconnect confirm; cuisine OptionCard no disabled look; no test that sheet stays open after failed save; Restore Purchases no busy state; Apple Health switch flips during prompt; winback bounces to Subscription when plan unknown; detail sheet secondary save skips unknown figure check (low risk).
 Goals: Reset to recommended shows done when nothing changed; weight progress skeleton during Try again.
-Weigh-ins: Goals log weight has no note field (saveWeighIn note not on screen); failed weight read with Health samples shows error, not Health-only weight.
+Weigh-ins: Goals log weight has no note field; saveWeighIn and useWeighIns are test-only until step 3; failed weight read with Health samples shows error, not Health-only weight.
 Account: read before save can land after it; worker exit warning (untraced).
 Label review: live total shows 0 kcal and 0 g while a field is blank; fibre starts at 0. Label scan blanks save as 0 through typedFigure (lines 183 to 186): fix after Row 39 and 41.
 
@@ -32,14 +32,13 @@ Deletion: Clerk first; 404 means deleted. Only purchases.ts imports RevenueCat. 
 Legal links open lume.fit. Manual entries win over Health samples. Health read off by default; steps read only.
 Feedback: per-feature don't-ask in lume.feedbackDontAskAgain; sign-out clears it; server accepts only the 13 app feature keys.
 Held rows stay visible during retry; skeleton only when nothing is held. Week chart uses weekSettled. Gym streak uses gymRead. Week footnote: largest remainder, sums to 100.
-Account name: 50 char cap in app and server. Screen-only fixes; shared hooks unchanged.
+Account name: 50 char cap in app and server. Screen-only fixes; shared hooks unchanged (except useWeightProgress, approved for Row 39).
 Preferences: failed read with nothing held shows dash; Not set only after a successful empty read. During a save, chips disabled, sheet cannot close, cuisine taps ignored.
 Unknown numbers with nothing held show a dash, never zero. Unknown energy, protein, carbs or fat never logs as 0. Test subjects may carry fake macros when testing energy alone.
 Back actions inside a screen use closeOrFallback('/profile').
 Row 36: no new ClayGraphic; OptionCard image slot and CUISINE_OPTIONS are shared. PNG trim with per-row filter, zlib only. Size budget counts shipped files; _raw is skipped.
 Row 39: weigh-in model in src/lib/data/weighIns.ts; progress hook useWeightProgress in weightProgress.ts (name kept, Isa to confirm); bodyProgressInputs unchanged.
-Round 450/451: hook extension approved (data only, card look unchanged). useWeightProgress returns points, whole-trend change (all time, no window), a weigh-in count and refetch on every state. Log weight calls that refetch; no second /api/body-weight read.
-Round 451: rejected prompt (two areas) rewritten to one screen, goals.tsx, plus its data hook.
+Round 452: full checkpoint before the next Row 39 step, because a shared screen and hook changed. Prompt rewritten after rejection to state the loop/phase4 only rule.
 Loop limit: max 5 numbered steps and one screen or component per prompt.
 Counter rule: a new bug resets to 0; a clean or checked hunt adds 1; checkpoints, close-outs, tooling fixes and feature steps do not change it. Jev advisory only.
 Order: Isa's 8 Dec order (42, 36, 39, 41) comes before the custom-food hunt.
@@ -51,6 +50,6 @@ nvm use 22; TZ Australia/Adelaide. Jest projects: node and render; put --ci stra
 Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Net plain hyphen (blocked). Shared useApi: older read can land after newer. privacy.tsx stale read after save. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue; net of 0 shows +0 kcal surplus.
 
 ## Loop log
-414 to 436 summarised above. 437 to 446: custom food, label scan, Row 42 and Row 36 closed. 447: checkpoint, clean. 448: Row 39 step 1 (weigh-in and weight progress data, 10 tests). 449: Row 39 step 2 stopped (card needs hook fields). 450: step 2 retry with hook extension, rejected for covering two areas. 451: step 2 retry as one screen (goals.tsx plus its hook).
+414 to 446: custom food, label scan, Row 42, Row 36 closed. 447: checkpoint, clean. 448: Row 39 step 1. 449: step 2 stopped (card needs hook fields). 450: rejected, two areas. 451: step 2 done as one screen (goals.tsx plus hook), related tests green. 452: full checkpoint prompt issued (first prompt rejected for missing branch rule).
 
 Counter: 0 of 10.

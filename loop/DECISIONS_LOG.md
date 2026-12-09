@@ -21016,3 +21016,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 08:37 Hook extension kept data only, card look unchanged, as approved in round 450.
 - 2026-12-10 08:37 Counter stays 0 of 10: a feature step does not change it.
 - 2026-12-10 08:37 Label scan blank-as-zero fix stays after Row 39 and 41, as noted in the parked list.
+- 2026-12-10 08:40 Chose the full checkpoint: Row 39 step 2 changed a shared screen and its data hook, and the last round ran only related tests. Checkpoints do not change the soak counter.
+- 2026-12-10 08:40 Kept Row 39 open (PARTIAL in practice) until the checkpoint is clean. Row 39 remains in progress, data only, and never touches body figure code.
+- 2026-12-10 08:40 Limited the checkpoint to tsc and Jest, since no Go or backend code changed in rows 39 or 41 since round 447.
+- 2026-12-10 08:40 Round 452 checkpoint chosen first, as the last report recommended, because a shared screen and hook changed in round 451.
+- 2026-12-10 08:40 Prompt rewritten after the loop rejection: it now states the loop/phase4 only rule, no branch switching, push, merge or stash.
+- 2026-12-10 08:40 Checkpoint rounds do not change the 0 of 10 soak counter.
