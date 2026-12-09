@@ -1,41 +1,45 @@
-HANDOVER: loop/phase4, Row 31 soak, rounds 347 to 362
+HANDOVER: loop/phase4, rounds 363 to 378
 
 ROWS
-Row 39 is BUILT: manual weigh-in (Log weight on Goals) already existed, and only its tests were extended. Row 31 is still in soak. Round 362 was an app fix, so the counter is 0 of 10. Nothing is in progress.
+Row 42 is BUILT (onboarding Continue gate). Row 36 is BUILT for the Settings Cuisines sheet and the PNG re-export. Custom goal persistence (follow-up 2e) is BUILT. Row 31 is still in soak; round 378 found no bug. Nothing is in progress. I did not edit PHASE4_ROWS.md.
 
-BUILT (each fix has a render test that failed on the old code)
-- src/app/(tabs)/index.tsx: macro rows hold the last read across midnight; energy cards keep their content during a re-read (weekPending).
-- src/app/food/calendar.tsx: an already-read empty month stays during a re-read; the read flag resets on account change; dots count only after a read settles.
-- src/app/dashboard/training.tsx: training energy follows the energy unit (two strings changed in en, es, fr); the energy card shows the load failure when this week's read fails.
-- src/app/dashboard/week.tsx and src/app/energy.tsx: when this week's read fails they show the load failure with Retry, not last week's days.
-- week.tsx also: chart title and spoken summary say Kilojoules under kJ (three en-only keys); Daily net day buttons speak day, net and unit.
-- src/app/dashboard/plan.tsx: read, clean, no reads on it.
+BUILT (each with a test that failed on the old code)
+- src/app/dashboard/week.tsx, src/app/energy.tsx, src/app/dashboard/training.tsx: skeleton, not load failure, while re-reading after 7 or more days away.
+- src/app/(tabs)/index.tsx: energy cards hold the last week through a failed refresh and across midnight; streak and macro flags reset on account change.
+- src/app/profile/goals.tsx, src/lib/settings/store.ts: custom targets kept through Recommended and back (customGoalsSet). They are saved per account as lume.customGoals.<account id> with the goal mode, and restored from src/lib/data/session.ts.
+- src/app/onboarding/measurements.tsx: Continue disabled until age, height and weight are valid; a hint names the blank ones.
+- src/components/onboarding/cuisines.ts, src/app/profile/preferences.tsx: clay image cards in the Cuisines sheet; emoji removed.
+- assets/onboarding/*.png: 40 files re-exported from the 1024 px originals.
+- Two test files no longer leave a fetch hanging (worker warning).
 
-LAST FULL CHECKPOINT (round 360)
-tsc 0 errors. Jest 716 suites, 5,903 tests. Go race with -count=1: 50 packages ok, no races. Rounds 361 and 362 ran related suites only.
+LAST FULL CHECKPOINT (round 377)
+tsc 0 errors. Jest 722 suites, 5,934 tests, no worker warning. Go race: 50 packages ok, no races.
 
 DECISIONS
-- Fix on the screen only; shared hooks stay unchanged. So the "newest day is 7 or more days old means failed read" check is copied on Week, Energy and Training.
-- En-only keys go on ENGLISH_ONLY in src/__tests__/localeParity.test.ts.
-- Fixtures with fixed dates pin the clock to the fixture week, because the server always returns the seven days ending on the date asked.
-- Confirm the branch by reading .git/HEAD; no git commands.
+- Screen-only fixes; shared hooks unchanged.
+- Restore runs in session.ts, not ClerkBridge, so it follows the account-switch reset.
+- Goal mode is saved with the numbers, or a restart falls back to Recommended.
+- PNG crop uses alpha above 8; alpha above 0 made @2x and @3x disagree.
+- Originals are not kept in assets/onboarding/_raw: the size test counts that folder.
+- New strings are en only, on ENGLISH_ONLY.
 
 GOTCHAS
-- loop/NOTES_phase4.md is behind: rounds 355 to 362 are not recorded.
-- allText throws on the Today screen; use findAll on children.
-- The Week day button finder must exclude the In & out and Net switch.
-- Source-text suites and the detailChrome snapshot pin Week labels.
+- jest --selectProjects swallows file paths that follow it; put --ci after it.
+- The queue's __resetForTests clears all subscribers, including session.ts.
+- zsh aborts a command on an unmatched glob.
 
 FOR ISA
-- Move the missing-week check into useEnergyRange?
-- Food tab Retry decision (parked).
-- Confirm manual weigh-in as the default source, and the bodyProgressInputs mapping.
-- Kilojoule strings and day button labels are English for es and fr users.
+- Confirm saving the goal mode.
+- Should sex and target weight join the Continue gate?
+- Look on a device: larger clay images; Cuisines sheet height (BottomSheet does not scroll).
+- Today shows the last good figures after a failed refresh with no notice.
 
 NOT FIXED
-- Today: a failed refresh swaps the energy cards for the load-failed text; just after midnight the Energy balance card says no data for today.
-- Back from 7 or more days in the background, Week, Energy and Training energy show the load failure until the read lands.
-- Net uses a plain hyphen; VoiceOver may not say "minus". Not checked on a device.
+- src/app/onboarding/cuisine.tsx keeps its own image map.
+- Older measurement tests press a disabled Continue through its handler.
+- The worker warning appeared on a 77-suite subset in round 369, untraced.
+- Net uses a plain hyphen for VoiceOver.
+- Remove "history.tsx labels stale past midnight" from the Not fixed list; it is already fixed.
 
 NEXT
-Update loop/NOTES_phase4.md for rounds 355 to 362, then run a full checkpoint.
+Row 31 bug hunt on a screen not yet read.
