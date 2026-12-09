@@ -67,7 +67,7 @@ import { useLoggedDays } from '@/lib/data/foodDays';
 import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { WeekStrip } from '@/components/food/WeekStrip';
-import { figureText, openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
+import { figureText, isKnownFigure, openFoodDetail, useDetailSubject, type DetailItem } from '@/lib/food/detailSubject';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { searchErrorKey } from '@/lib/food/searchError';
 import { useInsights } from '@/lib/data/aiBrain';
@@ -84,6 +84,9 @@ const SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 /** The search catalog is priced per 100 g, so a one-tap add logs exactly that —
  *  the same default serving the detail sheet seeds a search result with. */
 const SEARCH_DEFAULT_G = 100;
+
+/** A hit's energy per 100 g. An API hit's per100 keeps an unknown figure null; its flat field reads 0. */
+const energyPer100 = (food: FoodSearchHit) => (food.per100 ? food.per100.calories : food.kcalPer100);
 
 // Each meal slot gets its own glyph colour, as the design file does. Functional
 // use only: the dot is the section's category marker — nothing else on the card
@@ -435,10 +438,16 @@ export default function FoodLogScreen() {
   // Both "Add custom food" links carry the search's meal, so Save logs it there too.
   const openCustomFood = () => pushOnce({ pathname: '/food/custom-food', params: { slot: addSlot } });
   const quickAdd = (food: FoodSearchHit) => {
+    const kcal = energyPer100(food);
+    // No energy figure: logging would write 0 kcal nobody measured. The detail sheet takes one.
+    if (!isKnownFigure(kcal)) {
+      showToast({ message: t('food.energyUnknownHint'), tone: 'warn' });
+      return;
+    }
     const item = {
       name: food.name,
       quantityG: SEARCH_DEFAULT_G,
-      calories: Math.round(food.kcalPer100),
+      calories: Math.round(kcal),
       // Same per-100 g basis as the energy figure, to the 1 decimal place the
       // sheet saves. A catalog result may carry macros; a missing one logs as 0
       // (the local dev catalog carries calories only).
@@ -456,7 +465,7 @@ export default function FoodLogScreen() {
     logMeal(addSlot, item, 'manual');
     showToast({
       message: t('foodLog.addedToMeal', {
-        energy: formatEnergy(Math.round(food.kcalPer100), energyUnit),
+        energy: formatEnergy(Math.round(kcal), energyUnit),
         slot: mealSlotName(t, addSlot).toLowerCase(),
       }),
       tone: 'success',
@@ -1118,8 +1127,7 @@ function SearchResultRow({
         </View>
         <Text variant="footnote" color={color.secondaryLabel}>
           {food.brand ? `${food.brand} · ` : ''}
-          {/* An API hit's per100 keeps an unknown energy null, as the detail sheet shows it. */}
-          {t('foodLog.per100', { value: figureText(food.per100 ? food.per100.calories : food.kcalPer100, formatCalories) })}
+          {t('foodLog.per100', { value: figureText(energyPer100(food), formatCalories) })}
         </Text>
       </View>
       {/* The design's black + disc, same mark as the meal-card add button — a

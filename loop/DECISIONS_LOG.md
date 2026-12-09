@@ -20909,3 +20909,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 04:47 Chose the detail sheet unknown energy fix as the next round: it is a concrete data integrity bug (0 kcal written to the log) and it is one screen, which fits the one screen per hunt rule.
 - 2026-12-10 04:47 Quick add in food.tsx is left for its own round because the report said it needs a separate round.
 - 2026-12-10 04:47 Did not ask Isa about the double tap on one-tap plus or about kJ on per 100 g lines: both stay parked as wording or behaviour calls for later.
+- 2026-12-10 04:50 Chose the quick-add fix because the last report named it as the next round and it is a 0 kcal logging bug, the same class as the detail sheet fix (Counter stays 0; a new bug resets it).
+- 2026-12-10 04:50 Reopened rows 42, 36, 39 and 41 per the 8 Dec override at the top of the brief; the notes still list them BUILT, so a row audit against each brief item is queued after this soak round. Not changed this round.
+- 2026-12-10 04:50 Reused food.energyUnknownHint rather than adding a string, so no new en or es/fr work.
+- 2026-12-10 04:50 Protein, carbs, fat and kJ items left to later rounds to keep this round to one step.
