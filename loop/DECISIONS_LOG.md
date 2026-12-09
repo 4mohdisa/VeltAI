@@ -21053,3 +21053,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:14 Chose Row 41 over a full checkpoint: the counter rule says checkpoints do not change the soak counter. A full checkpoint is due soon and will be scheduled after Row 41.
 - 2026-12-10 09:14 Limited Row 41 to the Strava logo only, because no WHOOP file may be added without Isa's terms and no Apple artwork is approved.
 - 2026-12-10 09:14 Row 41 stays DIFFERENT until all its steps are done. Only the Strava licence and WHOOP terms go to OWNER_CHECKS_phase4.md.
+- 2026-12-10 09:15 Chose the full checkpoint: no full run since round 456, and rounds 457 to 459 changed code. Checkpoints do not change the soak counter.
+- 2026-12-10 09:15 Row 41 status conflict: the notes say DIFFERENT, the round 459 report says BUILT. Claude Code sets it to the word the numbered items support, with an owner check pending note if only Isa's licence items remain.
+- 2026-12-10 09:15 The official 'Powered by Strava' file is not in the repo and needs Isa's zip, so it goes to owner checks, not to a build step.
+- 2026-12-10 09:15 Jev advisory only. Its 60% ask and 32% stop do not apply: ask is never used, and stop is blocked while Row 31 is PARTIAL.
