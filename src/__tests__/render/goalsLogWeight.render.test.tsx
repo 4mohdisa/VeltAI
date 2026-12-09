@@ -113,14 +113,25 @@ test('idle: the field follows the lb preference', async () => {
   expect(field(tree, KG)).toBeUndefined();
 });
 
+const RANGE_KG = 'Enter a weight between 30 and 300 kg';
+const RANGE_LB = 'Enter a weight between 66 and 661 lb';
+
 test.each([
-  ['', en.onboarding.measurements.weightRequired],
-  ['70abc', 'Enter a weight between 30 and 300 kg'],
-  ['301', 'Enter a weight between 30 and 300 kg'],
-])('refused: %p is not sent and the reason shows under the field', async (text, reason) => {
+  ['', 'kg', en.onboarding.measurements.weightRequired],
+  ['   ', 'kg', en.onboarding.measurements.weightRequired],
+  ['70abc', 'kg', RANGE_KG],
+  ['0', 'kg', RANGE_KG],
+  ['-70', 'kg', RANGE_KG],
+  ['301', 'kg', RANGE_KG],
+  ['', 'lb', en.onboarding.measurements.weightRequired],
+  ['0', 'lb', RANGE_LB],
+  ['65', 'lb', RANGE_LB],
+  ['662', 'lb', RANGE_LB],
+] as const)('refused: %p in %s is not sent and the reason shows under the field', async (text, unit, reason) => {
+  useSettingsStore.getState().setUnit('weight', unit);
   const tree = render();
   await openEntry(tree);
-  type(tree, KG, text);
+  type(tree, unit === 'kg' ? KG : LB, text);
   await press(tree, en.common.save);
 
   expect(posts).toHaveLength(0);

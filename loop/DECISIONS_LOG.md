@@ -20595,3 +20595,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 00:14 Round 349 was an app fix, so the Row 31 counter stays at 0 of 10. Clean checkpoint rounds count from round 350.
 - 2026-12-10 00:14 Row 39 item 2 (weigh-in source) is not a login, account or payment step. Under the strict rule it should be PARTIAL, not BUILT. Queued after the soak with manual weigh-in entry as the default, pending Isa's choice.
 - 2026-12-10 00:14 Jev agrees on run (86%). Advisory only.
+- 2026-12-10 00:15 Chose row 39 item 2 over the soak sweep: the strict rule forbids leaving a PARTIAL row open for a non-login item, and the weigh-in source is not an owner step.
+- 2026-12-10 00:15 Manual weigh-in is the default source, as the notes already say. Isa's pick can override it later without blocking the row.
+- 2026-12-10 00:15 A new app change resets the soak counter to 0 of 10, which is accepted under the notes' counter rule.
+- 2026-12-10 00:15 Removed the Today midnight macro line from Not fixed: round 347 fixed it, so the list was stale.
+- 2026-12-10 00:15 Food tab Retry product decision stays parked for Isa. It does not block the loop.
