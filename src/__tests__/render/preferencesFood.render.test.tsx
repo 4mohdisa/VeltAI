@@ -201,3 +201,23 @@ test('two cuisine taps before the next draw are both kept and both saved', async
 
   expect(patches).toEqual([{ cuisines: ['south_asian', 'african', 'western'] }]);
 });
+
+// Round 483: the diet chips did the same, and "None" still clears the rest on a quick tap.
+test.each([
+  ['two diets', ['vegan', 'gluten_free'], ['halal', 'vegan', 'gluten_free']],
+  ['a diet then None', ['vegan', 'none'], ['none']],
+  ['None then a diet', ['none', 'vegan'], ['vegan']],
+] as const)('two diet taps before the next draw are both counted: %s', async (_name, taps, saved) => {
+  setFetch(mockFetch());
+  const tree = render();
+  await settle();
+  await tap(rowPress(tree, en.preferences.food.dietary));
+
+  const presses = taps.map((value) => chip(tree, en.onboarding.dietary.options[value]).props.onPress as () => void);
+  await act(async () => {
+    presses.forEach((press) => press());
+  });
+  await tap(buttonWithTitle(tree, en.common.save)!);
+
+  expect(patches).toEqual([{ dietary_requirements: saved }]);
+});

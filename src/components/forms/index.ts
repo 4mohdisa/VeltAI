@@ -10,6 +10,7 @@ export {
 } from './SegmentedField';
 export {
   MultiSelectField,
+  toggleValue,
   type MultiSelectFieldProps,
   type ChipOption,
 } from './MultiSelectField';

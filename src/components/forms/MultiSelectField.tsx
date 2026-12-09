@@ -13,9 +13,16 @@ export type ChipOption = { label: string; value: string };
 export type MultiSelectFieldProps = FieldShellProps & {
   options: ChipOption[];
   selected: string[];
-  onChange: (selected: string[]) => void;
+  /** The next selection, built from `selected` as last drawn, and the value tapped. A second
+   *  tap can land before the next draw, so a caller that must not lose one rebuilds from its
+   *  own current list with toggleValue. */
+  onChange: (selected: string[], tapped: string) => void;
   testID?: string;
 };
+
+/** `list` with `value` taken out if it is in, added at the end if not. */
+export const toggleValue = <T extends string>(list: readonly T[], value: T): T[] =>
+  list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 
 export function MultiSelectField({
   options,
@@ -28,14 +35,6 @@ export function MultiSelectField({
   disabled,
   testID,
 }: MultiSelectFieldProps) {
-  const toggle = (value: string) => {
-    if (selected.includes(value)) {
-      onChange(selected.filter((v) => v !== value));
-    } else {
-      onChange([...selected, value]);
-    }
-  };
-
   return (
     <FieldShell label={label} helper={helper} error={error} required={required} disabled={disabled}>
       <View testID={testID} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
@@ -47,7 +46,7 @@ export function MultiSelectField({
               disabled={disabled}
               minTapTarget={false}
               haptic={false}
-              onPress={() => toggle(opt.value)}
+              onPress={() => onChange(toggleValue(selected, opt.value), opt.value)}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: isSelected }}
               accessibilityLabel={opt.label}

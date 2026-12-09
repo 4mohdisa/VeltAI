@@ -13,7 +13,7 @@ import { BottomSheet } from '@/components/navigation/BottomSheet';
 import { SettingsList } from '@/components/display/SettingsList';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
 import { showToast } from '@/components/display/toastStore';
-import { Button, MultiSelectField } from '@/components/forms';
+import { Button, MultiSelectField, toggleValue } from '@/components/forms';
 import { SegmentedField } from '@/components/forms/SegmentedField';
 import { Text } from '@/components/primitives/Text';
 import { CUISINE_OPTIONS } from '@/components/onboarding/cuisines';
@@ -94,12 +94,13 @@ function Preferences() {
   };
   // While a save runs the sheet holds still: a change made now would not be sent, and the
   // sheet closing on success would drop it.
+  // Both pickers build from the list as it is at the tap, not at the last draw: a second tap
+  // before the sheet draws again would start from the old list and undo the first.
   const toggleCuisine = (value: CuisineType) => {
     if (saving) return;
-    // From the list as it is at the tap, not at the last draw: a second tap before the sheet
-    // draws again would start from the old list and undo the first.
-    setDraft((picked) => (picked.includes(value) ? picked.filter((v) => v !== value) : [...picked, value]));
+    setDraft((picked) => toggleValue(picked, value));
   };
+  const toggleDiet = (value: string) => setDraft((picked) => nextDietary(picked, toggleValue(picked, value)));
 
   return (
     <Screen variant="floating" eyebrow={t('settings.preferencesEyebrow')} title={t('preferences.title')} showBack contentStyle={{ gap: 18 }}>
@@ -155,7 +156,7 @@ function Preferences() {
               options={DIETARY.map((value) => ({ label: labelOf('dietary', value), value }))}
               selected={draft}
               disabled={saving}
-              onChange={(next) => setDraft(nextDietary(draft, next))}
+              onChange={(_next, tapped) => toggleDiet(tapped)}
             />
           ) : (
             // The onboarding step's two-column grid of clay image cards (row 36).

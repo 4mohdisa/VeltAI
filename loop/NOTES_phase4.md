@@ -1,19 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 482)
+# Lume Loop Notes: Phase 4 (round 483)
 
 NOT FINISHED. Branch loop/phase4 only. Never use action ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Max 5 numbered steps, ONE screen or component per prompt.
 
 ## Status
 - Rows 42, 36, 39, 41 BUILT (36 and 41 with owner checks pending).
-- Row 31 soak PARTIAL. Counter 0 of 10 (481 found a bug, so reset).
+- Row 31 soak PARTIAL. Counter 0 of 10.
 - 480 full checkpoint clean: tsc 0, Jest 742 suites, 6,046 tests, Go race 50 packages ok.
 
 ## Next
-- 482: soak on Food preferences toggle (preferences.tsx:99), same last-draw double tap pattern as 481.
-- Then soak on label scan after 478 and 479 changes.
-- Full checkpoint after the next batch of bug fixes.
+- 483: soak on diet picker in Food preferences (preferences.tsx:156, shared MultiSelectField). Likely drops a pick on quick taps.
+- Then soak on label scan after 478 and 479.
+- Full checkpoint after the next batch of fixes.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
-Row 41 Strava and WHOOP (six). Row 39 wording and failure lines on device. Goals 66 lb. Three custom food. Gemini live label check (confirms null for unread; prompt changed in 478, untested). Maestro install. E2E account. Hosted migrations. Device look at Goals failure line and gym history logo. Native review of es and fr customFood.calorieError.
+Row 41 Strava and WHOOP (six). Row 39 wording and failure lines on device. Goals 66 lb. Three custom food. Gemini live label check (null for unread, prompt changed in 478, untested). Maestro install. E2E account. Hosted migrations. Device look at Goals failure line and gym history logo. Native review of es and fr customFood.calorieError.
 
 ## Blocked on Isa (do not retry)
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; app-wide Continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; shared useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week versus Training; useGymRange held sessions at midnight; kcal on per 100 g lines when kJ chosen; one-tap plus double tap; 66 lb lower bound.
@@ -53,9 +53,9 @@ Live AI calls only in row 20 and the 30 a day budget; owner checks stay on OWNER
 nvm use 22; TZ Australia/Adelaide. Jest: --selectProjects render --ci before exact paths. Full run: no path args. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried by the API client, so failing reads use 400. Never use sed with && in a replacement. Never git stash. Any change to a detail sheet or form needs a full checkpoint; sheetVariant.test.ts must pass. allText() fails on the Food tab tree; use findAll. Status column holds only DIFFERENT, PARTIAL, BUILT or EXACT.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. WHOOP sessions in gym history have no source label. 66 lb refused though the message names 66 as minimum; 661.4 lb accepted. Label scan negative figure clamps to 0 and shows as read. Gemini null for unread not tested live. Onboarding Continue can push a step twice on a double tap (app-wide, parked). Food preferences toggle may drop a pick on quick taps (checking in 482).
+Carbs floored at 0. Setting change during launch read can lose. First-try kill gap in runOrQueueSequence. addUnread replaces newer with older. Macros account change shows zeros. Today stale energy after failed refresh. Shared useApi: older read can land after newer; a failed re-read drops held rows at the shared level. Leaving: reason chips change during a send. Dev catalog hits without macros log 0 g through quick add. Energy: equal intake and burn coloured blue. CHECKPOINT_phase4.md is not git ignored. Gym day-change problem in useGymRange. WHOOP sessions in gym history have no source label. 66 lb refused though the message names 66 as minimum; 661.4 lb accepted. Label scan negative figure clamps to 0 and shows as read. Gemini null for unread not tested live. Onboarding Continue can push a step twice on a double tap (app-wide, parked). Food preferences diet picker may drop a pick on quick taps (checking in 483).
 
 ## Loop log
-414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed. 471: full checkpoint clean. 472: label scan blank figures fixed. 473: custom food 0 kcal saves. 474: label scan NaN guard. 475: full checkpoint clean; label scan 0-for-unread bug found. 476: checkpoint clean. 477: rejected, split into 478 and 479. 478: backend label figures nullable. 479: app ScanLabelResult null figures, dash, Save blocked. 480: full checkpoint clean. 481: onboarding cuisine quick-tap bug fixed (counter reset to 0). 482: soak on Food preferences toggle running.
+414 to 469: custom food, label scan, Rows 42, 36, 39, 41 built; checkpoints clean through 469. 470: Goals Health-only first-load failure fixed. 471: full checkpoint clean. 472: label scan blank figures fixed. 473: custom food 0 kcal saves. 474: label scan NaN guard. 475: full checkpoint clean; label scan 0-for-unread bug found. 476: checkpoint clean. 477: rejected, split into 478 and 479. 478: backend label figures nullable. 479: app ScanLabelResult null figures, dash, Save blocked. 480: full checkpoint clean. 481: onboarding cuisine quick-tap bug fixed (counter reset to 0). 482: Food preferences cuisine quick-tap bug fixed. 483: soak on diet picker.
 
 Counter: 0 of 10.

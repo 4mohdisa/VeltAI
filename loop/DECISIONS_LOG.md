@@ -21148,3 +21148,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 09:48 Round 481 found a real bug (cuisine quick taps), so the soak counter resets to 0; round 482 is the next soak check.
 - 2026-12-10 09:48 Chose the Food preferences toggle because round 481 flagged the same last-draw pattern there; it is one screen and small.
 - 2026-12-10 09:48 Kept the onboarding Continue double tap parked: it is app-wide and needs its own decision, not a one-screen prompt.
+- 2026-12-10 09:49 Chose the diet picker soak: the last report says it is likely to drop a pick on quick taps, and the fix sits in a shared component, so it gets its own round. Jev ranked run at 93%, which agrees.
+- 2026-12-10 09:49 Counter stays at 0 of 10. The 482 fix is a bug fix and does not add to the counter. Only a clean or checked hunt adds 1.
