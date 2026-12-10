@@ -21291,3 +21291,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:30 Preview wording items (cuisine cap, calorie target card before targets exist, Create my account double tap) stay parked: the first two need Isa's wording decision and the third is the already parked Continue double tap issue.
 - 2026-12-10 10:30 Read-only style hunt with at most one small fix and one test: low risk, so Jev's 0.8 risk score is accepted for this round.
 - 2026-12-10 10:30 Jev advisory only; no mention in the prompt.
+- 2026-12-10 10:32 Round 517 found a real bug in done.tsx (double haptic and animation under Reduce Motion), so the soak counter resets to 0 of 10 per the exit rule.
+- 2026-12-10 10:32 Round 518 hunts dietary.tsx as Jev and the last report recommended, and folds in the two unchecked done.tsx flow questions (_layout and launch gate) as read only items.
+- 2026-12-10 10:32 Verifying the new done.tsx test against the old code is deferred: no git stash allowed, and a copy-and-restore step is risky in a soak round.
+- 2026-12-10 10:32 Jev advisory only; its top pick (dietary.tsx hunt) agrees with the latest report.
