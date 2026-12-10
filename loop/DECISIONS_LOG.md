@@ -22070,3 +22070,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:26 Row 41 stays BUILT with owner check pending, per Isa's instruction; WHOOP and Apple Health owner steps stay in OWNER_CHECKS_phase4.md.
 - 2026-12-11 06:26 No row is DIFFERENT or PARTIAL, so the loop continues on the soak (Row 31) until 10 clean rounds are met.
 - 2026-12-11 06:26 Food tab soak chosen next because the notes list it as the open soak target.
+- 2026-12-11 06:29 Chose Settings soak (Jev 93%, matches the report's NEXT). Settings does not depend on the Food tab fix or the unrun full suite, so the flagged blocker is not retried.
+- 2026-12-11 06:29 The full-suite leftover from round 685 is parked to the next checkpoint. Reason: the flag came back twice, and the rule says park the leftover and move on.
+- 2026-12-11 06:29 Search result + double tap servings stays on Blocked on Isa: it may be deliberate, so Isa must rule first.
+- 2026-12-11 06:29 Feedback prompt 5 second timer restart and the meal header long press delete alert are parked (Food and forms).
+- 2026-12-11 06:29 Full checkpoint is due after 3 more fixes or when soak is clean, whichever comes first.
+- 2026-12-11 06:30 Rewrote the rejected prompt to 5 numbered steps, the maximum the loop accepts, and kept Settings as the single task.
+- 2026-12-11 06:30 Full checkpoint moved to round 687 because the 685 fixes have had no full run, and a flagged report gets only one follow-up.
+- 2026-12-11 06:30 Settings parked items (Profile label, streak Try again, busy indicator, unknown stat reading) are not fixed in this round, to keep it small and within the time box.
+- 2026-12-11 06:30 Notes trimmed to under 600 words. Items are kept, only condensed.

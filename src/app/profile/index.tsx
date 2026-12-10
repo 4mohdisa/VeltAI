@@ -11,7 +11,7 @@
 // it onto the root stack unchanged. Same three parts as the scaffold: grey page,
 // blurred header strip, floating glass back button. Streak-only (no XP, no
 // ranks, no points).
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -102,11 +102,31 @@ function Profile() {
 
   // SIGN_OUT → machine purges every store (unsent writes wait), ends the Clerk
   // session (signOutSeam), RevenueCat identity resets via the bridge.
+  // One confirm at a time: a second tap while one is open would raise another, left
+  // over the sign-in screen once the first has signed the user out.
+  const confirmingSignOut = useRef(false);
   const confirmSignOut = () => {
-    Alert.alert(t('profile.signOutTitle'), t('profile.signOutMessage'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      { text: t('profile.signOut'), style: 'destructive', onPress: () => dispatch({ type: 'SIGN_OUT' }) },
-    ]);
+    if (confirmingSignOut.current) return;
+    confirmingSignOut.current = true;
+    const answered = () => {
+      confirmingSignOut.current = false;
+    };
+    Alert.alert(
+      t('profile.signOutTitle'),
+      t('profile.signOutMessage'),
+      [
+        { text: t('common.cancel'), style: 'cancel', onPress: answered },
+        {
+          text: t('profile.signOut'),
+          style: 'destructive',
+          onPress: () => {
+            answered();
+            dispatch({ type: 'SIGN_OUT' });
+          },
+        },
+      ],
+      { onDismiss: answered },
+    );
   };
 
   return (
