@@ -21868,3 +21868,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:22 Moved the onboarding screens soak to round 644 and kept the checkpoint at 645, as the notes say. The order is otherwise unchanged.
 - 2026-12-11 05:22 The earlier flag ('type check or tests not run') is on a clean soak read with no code change. Per the decision on flagged clean soak rounds, it is resolved by the 645 checkpoint, so no test run is forced now.
 - 2026-12-11 05:22 The soak counter stays at 3 of 10 because round 642 was clean and the 641 flag is still open until checkpoint 645.
+- 2026-12-11 05:23 Chose the scheduled soak round 644 (onboarding screens) because the 643 soak was clean and the next checkpoint at 645 is due.
+- 2026-12-11 05:23 Limited the prompt to two files, both read only, to keep the round inside the time box and the 5 step prompt cap.
+- 2026-12-11 05:23 Kept the soak counter at 3 of 10: clean soak rounds 642 and 643 do not raise it until the 645 checkpoint resolves the 641 flag.
+- 2026-12-11 05:23 Treated the automatic 'type check or tests not run' flag on round 643 as expected: clean soak rounds run no tests by rule, and the 645 checkpoint resolves it.
+- 2026-12-11 05:24 Chose the scheduled soak round 644 from the notes over the checkpoint, because the checkpoint is round 645 in the plan.
+- 2026-12-11 05:24 Added the branch rule (loop/phase4 only, no switch, push or merge) to the prompt, to fix the rejected prompt.
+- 2026-12-11 05:24 Bugs found in a soak round are reported and fixed the next round, test first, as the notes require.
+- 2026-12-11 05:24 Kept the clean soak round free of tests and file edits, per the decision for clean soak rounds.
