@@ -22011,3 +22011,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:10 Counter stays at 0 because round 674 is a bug fix; the next full checkpoint runs after it.
 - 2026-12-11 06:10 Kept the same frame guard pattern as GlassBackButton instead of a focus re-arm, per the round 673 reason.
 - 2026-12-11 06:10 Used a grep based test scope and exact paths to keep the round small.
+- 2026-12-11 06:11 Chose the checkpoint: the shared back and close buttons changed in rounds 673 and 674 and appear on almost every screen, and the last full run was round 668.
+- 2026-12-11 06:11 Checkpoint is read only (no file changes, not counted toward the soak), per the standing decision.
+- 2026-12-11 06:11 Left the GlassBackButton and GlassCloseButton duplicate guard as a parked cleanup item (a shared hook) rather than a checkpoint change.
+- 2026-12-11 06:11 Dropped the old handover summary from the notes: it described rounds 649 to 663 and is fully superseded by the rounds 664 to 674 log.
+- 2026-12-11 06:12 Round 675 is a checkpoint (tsc and full Jest, no file changes), as the notes say, and it does not count toward the soak.
+- 2026-12-11 06:12 The prompt now names the loop/phase4 branch only and bans git and pushing, because the last prompt was rejected for leaving this out.
+- 2026-12-11 06:12 Soak counter stays at 0. A green checkpoint lets rounds 676 onward soak tabs and Settings. A red checkpoint keeps the counter at 0.
