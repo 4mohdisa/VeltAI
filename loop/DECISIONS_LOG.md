@@ -21360,3 +21360,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:35 Round 531 found a new bug, so the soak counter resets to 0 of 10.
 - 2026-12-10 13:35 Told Claude Code to write 'checked' or 'built' instead of 'verified', because the loop note says Isa does the verifying.
 - 2026-12-10 13:35 Kept the Targets sex, activity and goal gate and the adjusted-target return path parked, because both are on the Blocked on Isa list.
+- 2026-12-10 13:36 Kept the checkpoint (full tsc and full app Jest) over Jev's paywall hunt, because the loop note requires a checkpoint this round. Reason: no full run since round 521, and rounds 529, 531 and 532 changed onboarding files. Jev cannot see the loop's checkpoint rule.
+- 2026-12-10 13:36 Paywall hunt moves to round 534, after the checkpoint result is in.
+- 2026-12-10 13:36 Counter stays at 0 of 10 until the paywall hunt runs. A checkpoint does not add to the counter.
