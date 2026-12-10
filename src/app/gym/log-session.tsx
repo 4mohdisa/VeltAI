@@ -29,6 +29,7 @@ import { logGymSession, useGym } from '@/lib/data';
 import { currentStreak } from '@/lib/data/gymStore';
 import { useToday } from '@/lib/data/gymSchedule';
 import { formatDuration } from '@/lib/formatting';
+import { figureText } from '@/lib/food/detailSubject';
 import { closeOrFallback } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useUnitPreferences } from '@/lib/settings/store';
@@ -352,12 +353,14 @@ function SomeOfItSheet({
         {planned.map((te) => {
           const on = !skipped.includes(te.id);
           const name = te.exercise?.name ?? t('gymSession.exerciseFallback');
+          // A figure the plan leaves out is unknown: a dash, never 0.
+          const plannedMinutes = te.planned_duration_minutes ?? (te.planned_sets == null ? null : minutesOf(te));
           const detail =
             te.exercise?.exercise_type === 'cardio'
-              ? t('gymSomeOfIt.cardioPlanned', { minutes: minutesOf(te) })
+              ? t('gymSomeOfIt.cardioPlanned', { minutes: figureText(plannedMinutes, String) })
               : t('gymSomeOfIt.strengthDetail', {
-                  sets: te.planned_sets ?? 0,
-                  reps: te.planned_reps ?? 0,
+                  sets: figureText(te.planned_sets, String),
+                  reps: figureText(te.planned_reps, String),
                   load: te.planned_weight
                     ? `${te.planned_weight} ${te.planned_weight_unit ?? 'kg'}`
                     : t('gymSomeOfIt.bodyweight'),

@@ -21823,3 +21823,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:09 The automatic flag on the last report is not a failure: round 631 was a clean soak read that runs no tests by design. The fix round runs the type check and the changed tests, so no follow-up round is needed.
 - 2026-12-11 05:09 Kept the prompt at 5 steps, per the earlier decision in these notes, although the brief allows up to 8.
 - 2026-12-11 05:09 Soak counter stays at 0 until the fix lands and 10 clean rounds follow.
+- 2026-12-11 05:10 Chose the soak read of log-session.tsx because the soak order is fixed and the round 632 fix is already green on the changed files.
+- 2026-12-11 05:10 Clean soak rounds run no tests, per the standing decision, so the round stays cheap.
+- 2026-12-11 05:10 The next full checkpoint is due at round 635 (every 5 rounds during the soak), so no full suite this round.

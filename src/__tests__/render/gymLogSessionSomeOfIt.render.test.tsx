@@ -136,3 +136,19 @@ describe.each(Object.keys(LOCALES) as (keyof typeof LOCALES)[])('%s', (lang) => 
     expect(hasText(tree, some.tickOne)).toBe(true);
   });
 });
+
+test('a planned exercise with no sets, reps or minutes shows a dash for each, never 0', async () => {
+  (useToday as jest.Mock).mockReturnValue({
+    today: {
+      ...TODAY,
+      exercises: [planned('te4', 'Plank', 'strength', {}), planned('te5', 'Walk', 'cardio', {})],
+    },
+    loading: false,
+    refetch: jest.fn(),
+  });
+  const tree = await openSheet('en', en);
+  const some = en.gymSomeOfIt;
+  expect(texts(tree).some((s) => s.startsWith('0 × ') || s === fill(some.cardioPlanned, { minutes: 0 }))).toBe(false);
+  expect(hasText(tree, fill(some.strengthDetail, { sets: '–', reps: '–', load: some.bodyweight }))).toBe(true);
+  expect(hasText(tree, fill(some.cardioPlanned, { minutes: '–' }))).toBe(true);
+});
