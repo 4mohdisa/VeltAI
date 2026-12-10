@@ -21407,3 +21407,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:46 Followed the notes order (next unread non-onboarding file) over the latest report's suggested measurements re-hunt, because onboarding reading is complete and the whole-pound weight issue is already on the Not fixed list.
 - 2026-12-10 13:46 Kept the 5-step limit from the notes, which overrides the brief's 8-step rule.
 - 2026-12-10 13:46 Compressed the notes to stay under 600 words; Blocked, Owner and Parked items are kept as short categories, with full detail in OWNER_CHECKS_phase4.md.
+- 2026-12-11 00:00 Round 541 report is CLEAN with no code change, so the soak counter goes from 1 to 2 of 10.
+- 2026-12-11 00:00 The 'tests not run' flag on 541 is accepted under the notes rule for clean hunts with no file change; no extra round spent on it.
+- 2026-12-11 00:00 Chose the soak hunt over the Targets re-run because the soak is the only PARTIAL row and the exit rule needs clean hunts in sequence.
+- 2026-12-11 00:00 Notes compressed to under 600 words; no open item was removed, only merged.

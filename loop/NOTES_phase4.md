@@ -1,19 +1,20 @@
-# Lume Loop Notes: Phase 4 (round 541)
+# Lume Loop Notes: Phase 4 (round 542)
 
 NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. English only (Isa 25 Nov). Max 5 numbered steps per prompt.
 
 ## Status
 - BUILT: 42; 39 (data only, device checks pending); 36 (device check pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak, counter 1 of 10. Round 539 bug (Measurements swipe back) fixed. Round 540 follow-up clean.
+- PARTIAL: 31 soak, counter 2 of 10. Round 539 bug (Measurements swipe back) fixed. 540 follow-up clean. 541 clean (tabs layout).
 - Last full checkpoint: 538 green (746 suites, 6,149 tests, tsc 0).
 
 ## Next
-1. Round 541: next unread file outside onboarding, in sorted order, skipping files listed in loop/SOAK_READ_phase4.md.
+1. Round 542: next unread file in loop/SOAK_READ_phase4.md order, src/app/(tabs)/food.tsx.
 2. A clean hunt adds 1 to the counter. A bug resets it to 0 and gets one follow-up round.
 3. Soak to 10 of 10, then a full checkpoint (Jest, tsc, Go race for changed packages). Stop only when every row is BUILT or EXACT.
+4. 'Tests not run' flag on a clean hunt with no code change: accept, no extra round.
 
 ## Owner checks (OWNER_CHECKS_phase4.md has detail)
-Row 36 @2x and @3x device check. Row 41 WHOOP and Strava files, Apple Health artwork, gym logo. Row 39 wording and kg or lb log. Row 42 device check. Haptic and Reduce Motion on Done. Done hand-off removes onboarding stack. Swipe back off on Measurements (round 539). Isa to confirm: Done refused for signed-in users too. Training days stored on device only. TRIAL_DAYS 7 matches App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations.
+Row 36 @2x and @3x device check. Row 41 WHOOP and Strava files, Apple Health artwork, gym logo. Row 39 wording and kg or lb log. Row 42 device check. Haptic and Reduce Motion on Done. Done hand-off removes onboarding stack. Swipe back off on Measurements. Isa to confirm: Done refused for signed-in users too. Training days stored on device only. TRIAL_DAYS 7 matches App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations.
 
 ## Blocked on Isa (do not retry)
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; Continue double tap (dietary, onboarding push, cuisine); saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week vs Training; useGymRange held sessions at midnight; kcal on per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap wording; calorie target card before targets; cuisine POST not checked against library; heavy user on low target; no way back to recommendation once adjusted.
@@ -46,4 +47,4 @@ nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; default shell is Node 24. 
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets (bug fixed, follow-up clean); 534 paywall clean; 535 welcome clean; 536 to 537 signup (bug fixed, clean); 538 full checkpoint green (746 suites, 6,149 tests, tsc 0); 539 onboarding hunt bug fixed (Measurements swipe back); 540 follow-up clean; 541 next soak hunt (running).
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 538 full checkpoint green; 539 onboarding bug fixed (Measurements swipe back); 540 follow-up clean; 541 tabs layout clean; 542 soak hunt food.tsx (running).

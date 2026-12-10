@@ -161,6 +161,8 @@ function dietaryConflict(name: string, reqs: DietaryRequirement[]): DietaryRequi
   return null;
 }
 type MealSection = { slot: MealSlot; subtotal: number; data: FoodRow[] };
+/** The day's macro grams; fibre is null when no counted row carries a fibre figure. */
+type CardMacros = { protein: number; carbs: number; fat: number; fibre: number | null };
 
 // The one SectionList renders two kinds of section: the meal slots (normal log)
 // and, while searching, a single results section. Branch on `kind` to render.
@@ -245,21 +247,22 @@ export default function FoodLogScreen() {
   // Day macro totals for the calories card — summed off the SAME rows the list
   // renders, by the same rule as the subtotals, so nothing here is a second source
   // of truth. (A row from a source without a fibre figure adds nothing to that
-  // total. No goal ring / "left today" number — the calorie goal is not read on this screen.)
+  // total, and with no such row at all fibre is unknown, as on Summary and Nutrition.
+  // No goal ring / "left today" number — the calorie goal is not read on this screen.)
   const macroTotals = useMemo(
     () =>
-      sections.reduce(
+      sections.reduce<CardMacros>(
         (a, s) =>
           s.data.filter(countsInTotals).reduce(
             (b, i) => ({
               protein: b.protein + i.protein,
               carbs: b.carbs + i.carbs,
               fat: b.fat + i.fat,
-              fibre: b.fibre + (i.fibre ?? 0),
+              fibre: i.fibre != null ? (b.fibre ?? 0) + i.fibre : b.fibre,
             }),
             a,
           ),
-        { protein: 0, carbs: 0, fat: 0, fibre: 0 },
+        { protein: 0, carbs: 0, fat: 0, fibre: null },
       ),
     [sections],
   );
@@ -818,7 +821,7 @@ function CaloriesCard({
   onPress,
 }: {
   total: number;
-  macros: { protein: number; carbs: number; fat: number; fibre: number };
+  macros: CardMacros;
   energyUnit: ReturnType<typeof useUnitPreferences>['energy'];
   onPress?: () => void;
 }) {
@@ -844,12 +847,17 @@ function CaloriesCard({
       <View style={{ flexDirection: 'row', gap: space.md }}>
         {columns.map((c) => (
           <View key={c.name} style={{ flex: 1, minWidth: 0, gap: 6 }}>
-            <ProgressBar value={c.target > 0 ? c.value / c.target : 0} tint={c.tint} track={color.light2} height={6} />
+            <ProgressBar
+              value={c.value != null && c.target > 0 ? c.value / c.target : 0}
+              tint={c.tint}
+              track={color.light2}
+              height={6}
+            />
             <Text variant="caption" color={color.secondaryLabel}>
               {c.name}
             </Text>
             <Text variant="statSmall" color={color.label}>
-              {`${Math.round(c.value)}g`}
+              {figureText(c.value, (g) => `${Math.round(g)}g`)}
             </Text>
           </View>
         ))}

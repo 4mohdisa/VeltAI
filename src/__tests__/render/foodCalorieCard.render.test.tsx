@@ -108,3 +108,22 @@ test('today: after the tab regains focus the calorie card opens Nutrition again'
   act(() => press());
   expect(router.push).toHaveBeenCalledTimes(2);
 });
+
+// Summary and Nutrition read fibre no logged food carries as unknown; the card agrees.
+test('a day whose foods carry no fibre figure shows fibre as a dash, not 0g', async () => {
+  act(() => useFoodStore.getState().setSelectedDate(todayISO()));
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <FoodLogScreen />
+    </SafeAreaProvider>,
+  );
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+  const fibreColumn = findAll(tree, (p) => p.children === en.nutrition.fibre)[0].parent!.parent!;
+  const shown = fibreColumn.findAll((n) => typeof n.props.children === 'string').map((n) => n.props.children);
+  expect(shown).toContain('–');
+  expect(shown).not.toContain('0g');
+  // Protein is known, so it still shows its grams.
+  expect(findAll(tree, (p) => p.children === '32g')).not.toHaveLength(0);
+});
