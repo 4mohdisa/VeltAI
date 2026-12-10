@@ -21943,3 +21943,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:44 Soak counter stays at 0 until this round reports clean or fixed.
 - 2026-12-11 05:44 Prompt kept to 5 numbered steps to meet the loop's maximum after the rejected 6-step prompt.
 - 2026-12-11 05:44 Checkpoint is left for the round after index.tsx, as the notes already plan, to cover round 659 with the full suite.
+- 2026-12-11 05:51 Round 661 is the checkpoint the notes scheduled after index.tsx, because Preview and Welcome changed since round 658 and the full suite has not run since. Signup soak moves to round 662.
+- 2026-12-11 05:51 Checkpoints run no file changes and do not count toward the soak; the counter stays at 0 of 10 after the round 660 fix.
