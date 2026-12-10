@@ -22093,3 +22093,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:35 Compressed the notes to about 600 words; short forms keep every Blocked on Isa and Parked item name.
 - 2026-12-11 06:35 Row status is not stopped: rows 39 and 41 are recorded BUILT in the notes but the handover of round 679 still says PARTIAL, so the next checkpoint must confirm PHASE4_ROWS.md.
 - 2026-12-11 06:35 Soak exit rule not met (counter 0), so no stop.
+- 2026-12-11 06:37 Round 690 starts with a read-only check of PHASE4_ROWS.md, because handover 679 lists rows 39 and 41 as PARTIAL while later notes say BUILT and the stop rule depends on the table.
+- 2026-12-11 06:37 Soak continues on the subscription screens next, as the order in the last report says. The full checkpoint waits until 5 soak rounds have changed code (count is 1 of 5 after round 689).
+- 2026-12-11 06:37 The two em dash English strings on Privacy and the Try again race on the consent notice are not fixed this round: copy is Isa's call and the race gives the same answer. Both are parked.
+- 2026-12-11 06:37 The notes file was condensed to fit the 600 word limit. Nothing was dropped from the blocked list, the owner checks or the parked list; repeats were merged.

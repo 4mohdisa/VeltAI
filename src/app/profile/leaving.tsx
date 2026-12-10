@@ -25,6 +25,7 @@ import { color, space } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
 import { closeOrFallback } from '@/lib/nav';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 
 const LEAVING_REASONS = [
   'too_expensive',
@@ -102,11 +103,13 @@ function Leaving() {
     }
   };
 
-  const openSubscriptions = async () => {
-    if (!(await openManageSubscription())) {
-      showToast({ message: t('profile.manageSubscriptionFailed'), tone: 'error' });
-    }
-  };
+  // One at a time, as on Subscription: a second tap before Apple's page opens would open it again.
+  const [onceForManage] = useState(() => ownerGuard(queueSession));
+  const openSubscriptions = () =>
+    onceForManage(queueSession(), async (isCurrent) => {
+      const opened = await openManageSubscription();
+      if (!opened && isCurrent()) showToast({ message: t('profile.manageSubscriptionFailed'), tone: 'error' });
+    });
 
   return (
     <Screen
