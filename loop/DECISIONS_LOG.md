@@ -21554,3 +21554,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:41 571: Row 39 audit chosen over Row 41 and the account switch fix, following the notes order and Jev's 94% run signal.
 - 2026-12-11 00:41 571: Row 39 audit is audit only (no code change) so a PARTIAL result can be fixed in its own round.
 - 2026-12-11 00:41 571: Prompt uses 5 numbered steps to meet the notes limit (570 was rejected at 8).
+- 2026-12-11 00:43 572: Row 39 follow-up chosen as the one allowed follow-up round for the flagged partial task (override 6). Jev ran 86%.
+- 2026-12-11 00:43 572: Item 4 (draw nothing) gets a source scan guard test, since no render test can prove absence of drawing.
+- 2026-12-11 00:43 572: Row 39 status decided by this round's result; if still partial, leftover goes under Parked and Row 41 audit starts.
