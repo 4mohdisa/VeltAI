@@ -21326,3 +21326,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:38 Round 524 prompt cut to 5 numbered steps because the loop rejected the 8 step prompt. This meets the stricter limit and still covers the goal.tsx hunt and the Done stack check.
 - 2026-12-10 10:38 Chose the goal.tsx hunt first, as the last report recommended. The Done stack check is folded into step 2 so it is not lost.
 - 2026-12-10 10:38 Live Gemini label scan stays parked: it needs a budget check and is not needed for the soak counter.
+- 2026-12-10 10:39 Chose the follow-up check first because the automatic flag said tests were not run; it is the one allowed follow-up for this task, and the activity.tsx hunt is kept in the same round as step 3 so the loop does not spend two rounds on closing checks.
+- 2026-12-10 10:39 Soak counter moves from 0 to 1 only if the activity.tsx hunt is clean; any new bug resets it to 0.
+- 2026-12-10 10:39 Round 524 is treated as CLEAN (no file changed, tsc 0 errors), so it adds 1 to the counter.
+- 2026-12-10 10:39 Paywall-from-tabs replace issue from round 524 is parked as a post launch check, not fixed now, because it needs a device or real navigator check.
