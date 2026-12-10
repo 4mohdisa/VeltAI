@@ -20,7 +20,7 @@ export function StreakCounter({ days, active = true, caption }: StreakCounterPro
   const lit = active && days != null && days > 0;
   const shown = days ?? '—';
   return (
-    <View style={{ alignItems: 'center', gap: space.xs }} accessibilityLabel={`${shown} ${label}`}>
+    <View style={{ alignItems: 'center', gap: space.xs }} accessibilityLabel={days == null ? t('gym.streakUnavailable') : `${days} ${label}`}>
       <StreakFlame size={44} active={lit} />
       <Text variant="statLarge" color={lit ? color.label : color.tertiaryLabel}>
         {shown}

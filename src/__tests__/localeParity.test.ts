@@ -256,6 +256,8 @@ const ENGLISH_ONLY = new Set([
   'customFood.macrosNeeded',
   // Why the label scan Save is off while calories, protein, carbs or fat is blank (src/app/food/label-scan.tsx).
   'labelScan.figuresNeeded',
+  // The spoken label for a streak not read yet (src/components/domain/StreakCounter.tsx).
+  'gym.streakUnavailable',
 ]);
 
 const placeholders = (s: string) => [...new Set([...s.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]))].sort();

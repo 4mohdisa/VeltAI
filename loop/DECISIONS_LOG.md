@@ -21718,3 +21718,18 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:31 Calendar icon sharing is a Parked UI item, not a bug, so it does not block the soak.
 - 2026-12-11 01:31 Heart icon question is closed per the handover (OWNER_CHECKS line 270); the stale NOT FIXED line is removed from notes.
 - 2026-12-11 01:31 Prompt kept to 5 steps, following the notes limit (the brief allows 8).
+- 2026-12-11 01:32 Row 41 accepted as BUILT with 'owner check pending': the artwork needs Isa to accept WHOOP's Terms and Apple's artwork licence, which is an account and agreement step, so it goes to OWNER_CHECKS_phase4.md.
+- 2026-12-11 01:32 Automatic flag on round 606 (tests not run) kept as no action: round 606 changed no code, so there was nothing for the type check or tests to verify. This is my concrete reason, which Jev cannot see from the report.
+- 2026-12-11 01:32 Jev ask at 81% not followed: the owner steps are already parked in OWNER_CHECKS_phase4.md and the brief says never use ask. Continuing the soak does not need Isa.
+- 2026-12-11 01:32 Soak round 1 starts on StreakCounter, a real component named in Parked and Accessibility. The unknown-streak wording fix stays parked because it is a separate row item, not a soak bug.
+- 2026-12-11 01:32 Clean soak rounds run no tests (per notes). Soak counter stays 0 of 10 until round 607 is clean.
+- 2026-12-11 01:33 Rewrote the rejected round 607 prompt: it now states the loop/phase4 only rule, forbids branch switching, push, merge and any git command, and never touches main.
+- 2026-12-11 01:33 Kept round 607 as soak file 1 of 10 because the rejected prompt never ran.
+- 2026-12-11 01:33 Folded the parked unknown streak screen reader item into this soak file because it is in the StreakCounter scope and matches the 'unknown shows a dash' decision.
+- 2026-12-11 01:33 Chose the soak read over the owner check merge: the merge is a manager note edit, and Isa's artwork decisions are still pending.
+- 2026-12-11 01:33 Did not use ask: Isa's rule is park and carry on, and the rejection was a prompt fault, not a question.
+- 2026-12-11 01:33 Rewrote the rejected round 607 prompt to 5 numbered steps, the maximum in the loop rule, and added the branch rule (loop/phase4 only, no push, merge or main).
+- 2026-12-11 01:33 Chose soak file 1 (StreakCounter) because the notes name it as the next soak step and it contains the open screen reader label issue.
+- 2026-12-11 01:33 Kept the icon choice and the owner check merge on Blocked or owner lists, since both need Isa.
+- 2026-12-11 01:33 Row 41 is BUILT with owner check pending, so no stop: the soak is at 0 of 10 and the loop continues.
+- 2026-12-11 01:33 Ignored the Jev ask signal: the brief forbids ask, and the loop can carry on with a soak file.
