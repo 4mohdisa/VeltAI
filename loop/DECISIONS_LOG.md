@@ -22066,3 +22066,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:24 Row 41 to be marked BUILT with 'owner check pending': the only open items are WHOOP and Apple Health downloads that need Isa's terms acceptance, which is an owner step under the brief.
 - 2026-12-11 06:24 The WHOOP glyph question is parked, not fixed, because it is a visual choice and the brief keeps the Phase 1 look.
 - 2026-12-11 06:24 The Food tab soak follows the checkpoint, so the soak starts from a green baseline.
+- 2026-12-11 06:26 Round 684 checkpoint is green (tsc 0, Jest 773 suites, 6,305 tests), so the flagged report is answered and needs no follow-up round.
+- 2026-12-11 06:26 Row 41 stays BUILT with owner check pending, per Isa's instruction; WHOOP and Apple Health owner steps stay in OWNER_CHECKS_phase4.md.
+- 2026-12-11 06:26 No row is DIFFERENT or PARTIAL, so the loop continues on the soak (Row 31) until 10 clean rounds are met.
+- 2026-12-11 06:26 Food tab soak chosen next because the notes list it as the open soak target.

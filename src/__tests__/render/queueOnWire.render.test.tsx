@@ -310,7 +310,7 @@ describe('two edits of one food', () => {
 
   test('are not kept once the food is deleted', async () => {
     const answer = await onWire(() => editFoodItem(rowId, { calories: 300 }));
-    act(() => deleteFoodItem(rowId));
+    act(() => void deleteFoodItem(rowId));
     await pass();
     await signOut();
     await answer(lost);

@@ -563,9 +563,9 @@ export function saveScannedItem(itemId: string): void {
  *  estimate the user explicitly rejected resurrected as a review card on the
  *  next refresh — and, once 'ready', sat in the log forever. */
 export function discardScannedItem(itemId: string): void {
-  deleteFoodItem(itemId);
+  // A second tap on Discard finds the row gone, and is not another discard.
+  if (deleteFoodItem(itemId)) track('scan_discarded', { entry: scanEntryOf(itemId) });
   scanEstimates.delete(itemId);
-  track('scan_discarded', { entry: scanEntryOf(itemId) });
   scanEntries.delete(itemId);
 }
 

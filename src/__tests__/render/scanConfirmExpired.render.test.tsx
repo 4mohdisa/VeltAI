@@ -178,7 +178,7 @@ test('a scan removed before the refusal stays removed', async () => {
   let answer: (reply: unknown) => void = () => undefined;
   fetchMock().mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
   await saveAll();
-  act(() => deleteFoodItem(scanned()[0].id));
+  act(() => void deleteFoodItem(scanned()[0].id));
   answer({ ok: false, status: 422, json: async () => ({ data: null, error: 'bad' }) });
   await pass();
   expect([scanned(), underReview(), toast()]).toEqual([[], false, undefined]);

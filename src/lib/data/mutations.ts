@@ -819,7 +819,8 @@ const deleteServerFood = async (id: string, day?: string): Promise<void> => {
 
 onReplay(FOOD_DELETE_PATH, (m) => sendDelete(api.foodLogs.delete, (m.body as FoodDelete).id), { independent: true });
 
-export const deleteFoodItem = (id: string) => {
+/** Whether the row was there to delete: a second call for one row finds none. */
+export const deleteFoodItem = (id: string): boolean => {
   const itemId = currentMealId(id);
   const found = findFoodItem(itemId);
   stopPoller(itemId);
@@ -839,6 +840,7 @@ export const deleteFoodItem = (id: string) => {
     found?.item.serverLogId,
     (serverId, by) => keepWrite(by, FOOD_DELETE_PATH, { id: serverId, day: found?.day }),
   );
+  return found != null;
 };
 
 // --- Saved foods ---

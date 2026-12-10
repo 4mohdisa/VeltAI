@@ -1,7 +1,7 @@
 // ScanFeedbackPrompt — the one-tap accuracy check shown once after saving a
 // scan. Four ratings feed the backend's calibration. Auto-dismisses after 5s so
 // it never blocks the log; tapping a rating dismisses immediately.
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
@@ -29,6 +29,13 @@ const OPTIONS: { labelKey: string; rating: ScanFeedbackRating }[] = [
 export function ScanFeedbackPrompt({ onRate, onDismiss }: ScanFeedbackPromptProps) {
   const { t } = useTranslation();
   const reduce = useReduceMotion();
+  // One rating per prompt: a second chip tapped before the prompt leaves would send another.
+  const rated = useRef(false);
+  const rate = (rating: ScanFeedbackRating) => {
+    if (rated.current) return;
+    rated.current = true;
+    onRate(rating);
+  };
 
   useEffect(() => {
     const timer = setTimeout(onDismiss, AUTO_DISMISS_MS);
@@ -56,7 +63,7 @@ export function ScanFeedbackPrompt({ onRate, onDismiss }: ScanFeedbackPromptProp
             key={o.rating}
             haptic
             minTapTarget={false}
-            onPress={() => onRate(o.rating)}
+            onPress={() => rate(o.rating)}
             accessibilityRole="button"
             accessibilityLabel={t(o.labelKey)}
             style={{

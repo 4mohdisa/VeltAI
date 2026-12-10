@@ -5,6 +5,7 @@ import type { ReactElement } from 'react';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import FoodLogScreen from '@/app/(tabs)/food';
+import { track } from '@/lib/analytics';
 import { useToastStore } from '@/components/display/toastStore';
 import { AppStateProvider } from '@/lib/auth/appState';
 import { ClerkBridge } from '@/lib/auth/ClerkBridge';
@@ -20,6 +21,7 @@ jest.mock('@/lib/billing/purchases', () => ({
   ...jest.requireActual('@/lib/billing/purchases'),
   onAuthUserChanged: jest.fn().mockResolvedValue(undefined),
 }));
+jest.mock('@/lib/analytics', () => ({ ...jest.requireActual('@/lib/analytics'), track: jest.fn() }));
 jest.mock('@/components/display/LoadingSkeleton', () => ({
   Skeleton: () => null,
   SkeletonList: () => null,
@@ -80,4 +82,22 @@ test('two quick taps on Save all save the reviewed scan once', async () => {
 
   // Was 2: the second tap confirmed the same scan again.
   expect(server.posts.filter((p) => p.path === '/api/scan/confirm')).toHaveLength(1);
+});
+
+test('two quick taps on Discard report the discarded scan once', async () => {
+  await act(async () => {
+    const id = useFoodStore
+      .getState()
+      .logMeal('Lunch', { name: 'Pasta', quantityG: 200, calories: 300, protein: 10, carbs: 30, fat: 4 }, 'photo', false, DAY);
+    useFoodStore.getState().updateScannedItem(id, { status: 'ready', scanSessionId: 's1', estimatedWeightG: 100 });
+  });
+  const discard = findAll(tree, (p) => p.title === en.gymSession.discard && typeof p.onPress === 'function')[0].props.onPress as () => void;
+  act(() => {
+    discard();
+    discard();
+  });
+  await pass();
+
+  // Was 2: the second tap, on a row already gone, was counted as another discard.
+  expect(jest.mocked(track).mock.calls.filter(([name]) => name === 'scan_discarded')).toHaveLength(1);
 });
