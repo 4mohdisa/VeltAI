@@ -21452,3 +21452,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:14 Round 550 is a checkpoint, not a soak round, so the soak counter stays at 0 of 10.
 - 2026-12-11 00:14 Jev suggested running the next soak round; I kept the notes order, as the notes say, and did not take the Jev pick.
 - 2026-12-11 00:14 Did not treat the failing test as a reason to stop; fixed it inside the checkpoint round.
+- 2026-12-11 00:15 Round 550 accepted as closed: full Jest green (747 suites, 6,154 tests), tsc 0, noFabricatedData fix kept. Soak counter stays 0 of 10 because 549 was a bug.
+- 2026-12-11 00:15 Round 551 soak reads src/app/dashboard/nutrition.tsx, the next file in the sorted order in the notes.
+- 2026-12-11 00:15 Soak hunts follow the notes order, not Jev's picks (Jev ranked the owner check refresh higher, but the soak is the only open PARTIAL row and the exit rule needs 10 clean rounds).
+- 2026-12-11 00:15 Round 551 has no screen change expected, so the 'tests not run' flag is accepted if it fires on a clean hunt.
+- 2026-12-11 00:15 Notes condensed to stay under 600 words. Finished items removed, open items kept.
+- 2026-12-11 00:16 Issued the soak read on nutrition.tsx as round 551, as the notes say. Rewrote the prompt to 5 numbered steps because the loop rejected the last prompt for having 8 steps (maximum 5).
+- 2026-12-11 00:16 Kept the soak hunt on the notes order, not Jev's picks, per the standing decision.
+- 2026-12-11 00:16 Kept the counter at 0 until this round reports. A clean report moves it to 1; a bug resets it to 0 with one follow-up round.
+- 2026-12-11 00:16 Chose the soak read over a checkpoint: the checkpoint is due only after 10 clean rounds.
+- 2026-12-11 00:16 Parked the Jev 'run 91%' signal as advisory: the notes already set the next task, so no reason to change it.

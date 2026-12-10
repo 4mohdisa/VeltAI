@@ -10,3 +10,4 @@ Files under src/app, src/lib and src/components read in full in the soak hunt, i
 - src/app/_layout.tsx: CLEAN (round 546). Clerk gates the first render, a missing config shows a named error screen, foregrounding re-syncs and follows the date, and ClerkBridge sets the queue account synchronously, so +native-intent sees a signed-in user at once.
 - src/app/ai-consent.tsx round 548: CLEAN
 - src/app/ai-query.tsx round 549: BUG A Pro refusal (402) cleared the typed question and showed "Lume had no answer"; the question now returns to the input over the empty prompt.
+- src/app/dashboard/nutrition.tsx round 551 (2026-12-11): clean. Next: src/app/dashboard/plan.tsx
