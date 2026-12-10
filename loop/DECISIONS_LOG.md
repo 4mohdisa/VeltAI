@@ -21999,3 +21999,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:06 Round 670 counts as clean, so the soak counter moves from 1 to 2. Round 671 is the next clean round to test.
 - 2026-12-11 06:06 Kept the soak order (account.tsx, then tabs and settings) because the open soak list and Row 31 exit rule need it. A checkpoint comes after the next fixes, not now.
 - 2026-12-11 06:06 Prompt is 5 steps and names loop/phase4, as the rejected-prompt rule requires.
+- 2026-12-11 06:07 The 671 automatic flag said type check or tests were not run. tsc ran and passed, and no code changed, so no Jest run was needed. This counts as the one follow-up allowed, and the soak rule for read-only clean rounds covers it. No extra round spent on it.
+- 2026-12-11 06:07 Chose delete-account.tsx next: it is the riskiest async tap in the account group and was flagged for GlassBackButton double tap in the last report.
+- 2026-12-11 06:07 Counter stays at 2 because 671 was clean. The counter only resets on a fix.

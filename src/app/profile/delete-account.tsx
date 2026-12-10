@@ -98,7 +98,9 @@ export default function DeleteAccountScreen() {
   };
 
   // Opened with nothing behind it (a link, a restored app), Cancel still leaves the flow.
+  // Leaving skips the step guard, so a second tap in the same frame would close the screen behind.
   const cancel = () => {
+    if (leavingRef.current) return;
     leavingRef.current = true;
     closeOrFallback('/profile');
   };

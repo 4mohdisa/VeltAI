@@ -79,3 +79,4 @@ Round 667: paywall.tsx retryPlans fixed, test first. Try again had no alive guar
 Round 669, profile/about.tsx, clean, counter 1
 Round 670, profile/index.tsx, clean
 Round 671, profile/account.tsx, clean
+Round 672, profile/delete-account.tsx, fixed, counter reset to 0: two Cancel taps in one frame went back twice (Cancel skips the step guard), closing the screen behind Delete Account; cancel() now returns once leavingRef is set (test in settingsDeleteAccount.render.test.tsx, red before, green after; 3 delete-account suites, 22 tests pass; tsc 0 errors; ESLint clean). Delete, busy, error and sign-out paths were already guarded. GlassBackButton left for its own round.

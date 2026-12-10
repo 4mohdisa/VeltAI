@@ -152,6 +152,18 @@ test('Cancel leaves without calling the API', () => {
   expect(mockDelete).not.toHaveBeenCalled();
 });
 
+// Row 31 round 672: Cancel goes back past the step guard, so two taps in one frame went
+// back twice and closed the screen behind Delete Account as well.
+test('two Cancel taps in the same frame go back once', () => {
+  const tree = render();
+  const onPress = buttonWithTitle(tree, 'Cancel')!.props.onPress as () => void;
+  act(() => {
+    onPress();
+    onPress();
+  });
+  expect(mockBack).toHaveBeenCalledTimes(1);
+});
+
 // Opened with nothing behind it (a link, a restored app), Cancel used to call goBack on an
 // empty stack and do nothing, leaving the user in the delete flow.
 test('Cancel with nothing to go back to lands on Profile', () => {
