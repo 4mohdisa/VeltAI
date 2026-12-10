@@ -1,18 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 590)
+# Lume Loop Notes: Phase 4 (round 591)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git writes. Prompts: max 5 numbered steps (script limit), one screen per round for typed forms. One follow-up per flagged task.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git writes. Prompts: max 5 numbered steps, one screen per round for typed forms. One follow-up per flagged task.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39, 42.
 - PARTIAL: 41 (owner check pending) until WHOOP and Apple Health artwork are in assets/brand with SHA-256 in BRAND_ASSETS.md.
-- Row 31 soak: counter 0 of 10. Last green checkpoint 585 (tsc 0, Jest 752 suites, 6,190 tests). Go race last green 566.
+- Row 31 soak: counter 0 of 10. The handover's 10 of 10 is superseded (soak bug resets counter). Last green checkpoint 585 (tsc 0, Jest 752 suites, 6,190 tests). Go race last green 566.
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d). Never touch src/components/body.
 
 ## Next
-1. Round 590: log meal form account switch check (one screen).
-2. Then body weight entry form, then gym forms, one per round.
+1. Round 591: body weight entry form account switch check (one screen).
+2. Then gym forms, one per round.
 3. Soak: src/app/food/history.tsx.
-4. Row 31 BUILT after 10 clean soak rounds, then full checkpoint, then stop only if every row is BUILT or EXACT.
+4. Full checkpoint, then Row 31 soak to 10 clean rounds, then BUILT if every row is BUILT or EXACT, then stop.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device checks rows 36, 39, 41, 42, log weight kg and lb. TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today day choice. Strava API Agreement. WHOOP and Apple Health artwork downloads (row 41).
@@ -23,7 +23,7 @@ Scan calibration, Idempotency-Key, hosted unit migrations, log bounds, non-ASCII
 ## Parked (post launch)
 - Signup and onboarding: old code kept on different email; placeholders untranslated; 1024 px originals not in repo; es and fr missing keys.
 - Navigation and paywall: onboarding or paywall over tabs; trial line says 7 days from code; Try again has no unmount guard.
-- Food and forms: double tap calls replace twice; forms reset on account change (raise only with failing test); barcode overlay hides Close up to 15 s; typed forms beyond label scan, custom food and New Recipe not checked.
+- Food and forms: double tap calls replace twice; barcode overlay hides Close up to 15 s; typed forms beyond label scan, custom food, New Recipe and quick add not checked.
 - Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split('').
 - Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; useGymRange old range after midnight. Settings 'leaving' row uses heart-outline (src/app/profile/index.tsx:175).
 - Weigh-ins: future date accepted; non lb read as kg; 661.4 lb accepted.
@@ -31,16 +31,16 @@ Scan calibration, Idempotency-Key, hosted unit migrations, log bounds, non-ASCII
 - Strava connect button has no busy spinner; no Strava or WHOOP asset seen on a device yet.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Account switch uses the inline useSyncExternalStore pattern (history.tsx, new-recipe.tsx), no shared helper. Row 41 WHOOP and Apple artwork are owner checks, but row stays PARTIAL until files are in place. Round 590: prompt cut to 5 steps after script rejection.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Account switch uses the inline useSyncExternalStore pattern (quick-add, history.tsx, new-recipe.tsx, label-scan, custom-food), no shared helper.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. Never toEqual on render nodes. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Signing out and back in mid-form clears label scan and custom food (fixed for those two screens, not for others). Heart glyph on Settings leaving row still open.
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Heart glyph on Settings leaving row still open (src/app/profile/index.tsx:175).
 
 ## Loop log
-547 to 562 build and soak; 566 Go race green; 567 Row 42 BUILT; 568 Row 36 BUILT; 570 checkpoint green; 572 Row 39 BUILT; 577 Strava Connect button; 578 Powered by Strava logo; 579 label scan account switch; 581 custom-food account switch; 582 Apple Health card link icon; 584 Settings Apple Health glyph fixed on card; 585 checkpoint green; 586 row 41 parked as owner check; 587 new-recipe.tsx account switch fix; 588 New Recipe test files green (18 files, 100 tests); 589 Apple Health toggle row icon (Settings); 590 log meal form check (in progress).
+547 to 562 build and soak; 566 Go race green; 567 Row 42 BUILT; 568 Row 36 BUILT; 570 checkpoint green; 572 Row 39 BUILT; 577 Strava Connect button; 578 Powered by Strava logo; 579 label scan account switch; 581 custom-food account switch; 582 Apple Health card link icon; 584 Settings Apple Health glyph fixed on card; 585 checkpoint green; 586 row 41 parked as owner check; 587 new-recipe.tsx account switch fix; 588 New Recipe test files green; 589 Apple Health toggle row icon; 590 quick-add account switch fix and test (2 cases, green); 591 body weight entry form check (in progress).
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next file: src/app/food/history.tsx after the log meal check is green.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next file: src/app/food/history.tsx after the body weight check is green.

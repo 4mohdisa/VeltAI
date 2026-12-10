@@ -21635,3 +21635,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:08 Kept one screen per round, as set in NOTES_phase4, instead of the brief's up to 3.
 - 2026-12-11 01:08 Treated round 589 (Apple Health toggle icon) as done per the loop log; the Settings leaving row heart stays parked.
 - 2026-12-11 01:08 Soak counter stays at 0 of 10 because this is a build round, not a clean soak round.
+- 2026-12-11 01:10 Chose the body weight entry form check as the next single task: the latest report named it as NEXT and the notes list it first after quick-add; Jev's run signal agrees.
+- 2026-12-11 01:10 Treated the handover's 10 of 10 soak claim as superseded by the notes counter (0 of 10), because a soak bug resets the counter to 0.
+- 2026-12-11 01:10 Kept the Settings leaving row heart icon parked for this round to keep the prompt to one screen and five steps.
+- 2026-12-11 01:10 Kept row 41 PARTIAL until WHOOP and Apple Health artwork are in assets/brand with SHA-256 entries, as an owner check.
+- 2026-12-11 01:10 Kept rows 37 and 38 out of this loop; they belong to branch body3d.
