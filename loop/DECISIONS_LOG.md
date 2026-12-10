@@ -21655,3 +21655,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:14 Row 41: the WHOOP and Apple Health artwork downloads are owner steps under the brand terms. They go to OWNER_CHECKS_phase4.md (already listed there). Row 41 is marked BUILT with the text 'owner check pending' so the loop can finish. Strava stays complete. This overrides the older PARTIAL rule in the notes, per the brief's owner check rule.
 - 2026-12-11 01:14 Soak rounds run no tests when clean. This round runs tests only because it may change code.
 - 2026-12-11 01:14 Prompt kept to 5 numbered steps, one screen file, one test file.
+- 2026-12-11 01:15 Round 595 heart glyph change counted as a real fix, so the soak counter resets to 0 (soak rule).
+- 2026-12-11 01:15 Full checkpoint chosen next because the last checkpoint was round 585 and the change touched a shared Settings test.
+- 2026-12-11 01:15 Heart glyph owner question closed: no heart icon remains in Settings or on the Apple Health card.
+- 2026-12-11 01:15 Strava spinner and WHOOP and Apple artwork stay parked or owner checks; they do not block the soak.
