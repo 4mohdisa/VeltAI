@@ -188,10 +188,10 @@ export function useBrainProfile(): {
   return { profile, loading, notEnoughData, isError, refetch };
 }
 
-/** One-shot AI query. `ask` resolves the answer text (or a friendly message);
- *  `unavailable` becomes true on a 503 (ANTHROPIC_API_KEY unset) or any error. */
-/** ask() resolves to the answer text, '' when there is none, or null when the
- *  daily AI limit or the Pro gate refused the question, so the caller can keep it to resend. */
+/** One-shot AI query. ask() resolves to the answer text or a friendly message, '' when
+ *  there is no answer, or null when the Pro gate or the daily AI limit refused the question,
+ *  so the caller can keep it to resend. `unavailable` turns on for the daily limit, a 503
+ *  (with the server's message as the answer) and any other error, but not a Pro refusal. */
 export function useAIQuery(): {
   ask: (question: string) => Promise<string | null>;
   loading: boolean;

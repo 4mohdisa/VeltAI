@@ -21443,3 +21443,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:11 Included the log fix (duplicate 546 line, missing list prefix) flagged in the 548 report, since it is a one line file cleanup in the same round.
 - 2026-12-11 00:11 Kept to 5 numbered steps (loop rule in notes). Did not use Jev's pick, per the notes rule that soak hunts follow the notes order.
 - 2026-12-11 00:11 Full Jest stays at the 10 of 10 checkpoint; the last full run was round 538, which the checkpoint covers.
+- 2026-12-11 00:13 Soak counter reset to 0 at round 549 under the rule 'a bug resets the counter to 0'. The report said it stayed at 1, but that does not match the rule, so I used 0.
+- 2026-12-11 00:13 Round 550 is a checkpoint: full Jest is overdue (last run 538, four fixes since) and the rule says a full checkpoint before soak 10 of 10.
+- 2026-12-11 00:13 The doubled useAIQuery comment and the SOAK log line 8 format are fixed in the same follow-up round, as wording only.
+- 2026-12-11 00:13 Jev suggested a different pick; I kept the checkpoint because the notes list the full run as overdue and it covers the fixes not yet verified.
