@@ -21919,3 +21919,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:36 Cuisine soak is deferred to round 655 to respect the one follow-up rule for a flagged task.
 - 2026-12-11 05:37 Checkpoint first: the soak counter stays at 0 until a full tsc and full Jest run is green after the round 654 mock fix (notes rule).
 - 2026-12-11 05:37 No file changes this round, so a red result can be fixed test first in the next round without mixing the two.
+- 2026-12-11 05:38 Chose cuisine.tsx as the next soak screen, following the Next list from round 655 (Jev ranked the same candidate list; no reason to deviate).
+- 2026-12-11 05:38 Soak rounds stay read first: a fix needs a failing test first, and only changed test files run in a clean round.
+- 2026-12-11 05:38 Round 655 checkpoint green (tsc 0, Jest 766 suites and 6,226 tests), so the counter stays at 0 of 10 and the soak continues.

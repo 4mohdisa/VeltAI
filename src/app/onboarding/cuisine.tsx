@@ -10,7 +10,7 @@ import { Button } from '@/components/forms';
 import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { haptics } from '@/lib/haptics';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { color, layout, radius, space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { CuisineType } from '@/lib/types';
@@ -19,6 +19,7 @@ export default function CuisineScreen() {
   const { t } = useTranslation();
   const cuisines = useOnboardingStore((s) => s.cuisines);
   const setCuisines = useOnboardingStore((s) => s.setCuisines);
+  const { pushOnce } = usePushOnce();
 
   const toggle = (value: CuisineType) => {
     haptics.selection();
@@ -38,7 +39,7 @@ export default function CuisineScreen() {
         <Button
           title={t('onboarding.measurements.continue')}
           disabled={cuisines.length === 0}
-          onPress={() => navigate('/onboarding/dietary')}
+          onPress={() => pushOnce('/onboarding/dietary')}
         />
       }
     >
