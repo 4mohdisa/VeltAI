@@ -21834,3 +21834,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:13 The flagged report (type check or tests not run) is expected: round 634 was a clean soak round, which runs no tests by rule. The checkpoint round resolves the flag, so no separate follow-up round is needed.
 - 2026-12-11 05:13 Soak order is unchanged: new-template, schedule, session, templates. Each soak is logged in loop/SOAK_READ_phase4.md.
 - 2026-12-11 05:13 Counter stays at 0 of 10 until a clean soak run of 10 rounds in a row is recorded.
+- 2026-12-11 05:15 Chose the next soak file in the set order (new-template) because the notes and last report both name it as next.
+- 2026-12-11 05:15 Kept the clean read rule: no tests on a clean soak round, tests only for a found bug (Isa decision, notes Decisions).
+- 2026-12-11 05:15 Kept the counter at 0 of 10 because the last checkpoint was green and no soak bug is open.
