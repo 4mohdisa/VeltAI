@@ -21423,3 +21423,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:05 Accepted the 'tests not run' flag on the clean round 544 hunt with no code change, per the notes rule; no extra round.
 - 2026-12-11 00:05 Counter moves to 2 of 10 on a clean hunt.
 - 2026-12-11 00:05 Full checkpoint deferred until soak reaches 10 of 10, since the brief says full suites only on checkpoint rounds.
+- 2026-12-11 00:07 Round 546 is a checkpoint as the loop note requires: full tsc and full app Jest, no file changes. Reason: the loop note sets this round, and the prior checkpoint was round 538.
+- 2026-12-11 00:07 Soak counter reset to 0 for the +native-intent.tsx bug (Claude Code report, round 545). The follow-up soak read of _layout.tsx moves to the round after this checkpoint.
+- 2026-12-11 00:07 Signed-out links to other screens (for example lume://food) are left as they are. Whether every signed-out link goes to the gate is a design call for Isa, so it is parked and not decided here.
+- 2026-12-11 00:07 Jev signals treated as advisory. Followed the checkpoint note, which overrides the soak order for this round only.
+- 2026-12-11 00:07 Rewrote the rejected prompt to state the loop/phase4 branch rule first, with a check of .git/HEAD and a ban on branch switches, git commands, pushes and merges.
+- 2026-12-11 00:07 Round 547 is the follow-up checkpoint for the 545 fix: whole render Jest project plus tsc, then the next soak read in the notes order (_layout.tsx).
+- 2026-12-11 00:07 Kept the soak order from the notes instead of Jev's picks; Jev's 95 percent run signal agrees with a run action.
+- 2026-12-11 00:07 Notes trimmed to keep the open items (Blocked, Parked, Owner checks) in short form; no item removed.
+- 2026-12-11 00:07 Signed-out links to other screens (lume://food) stay a design call for Isa and are not changed this round.

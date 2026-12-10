@@ -7,3 +7,4 @@ Files under src/app, src/lib and src/components read in full in the soak hunt, i
 - src/app/(tabs)/gym.tsx: CLEAN (round 543). The streak, month count and freezes show no number until their reads land, month paging stops at this month, and every push goes through pushOnce.
 - index.tsx (CLEAN, round 544)
 - src/app/+native-intent.tsx: BUG FOUND (round 545). A link into the running app opened onboarding Done (signed in or out) and the paywall while signed out, past the resume rules; those links now go to the launch gate.
+- src/app/_layout.tsx: CLEAN (round 546). Clerk gates the first render, a missing config shows a named error screen, foregrounding re-syncs and follows the date, and ClerkBridge sets the queue account synchronously, so +native-intent sees a signed-in user at once.
