@@ -21891,3 +21891,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:27 Kept the soak counter at 0 after the 646 bug; it resets to 0 for any soak bug and cannot start counting until clean rounds follow the checkpoint.
 - 2026-12-11 05:27 Kept one-screen-per-round and test-first rules from the 645 rejection; prompt is under 5 steps.
 - 2026-12-11 05:27 Did not carry the Jev signal (low completion confidence) into the choice; it is advisory only and a small test-first fix is already the smallest safe task.
+- 2026-12-11 05:28 Chose the round 648 checkpoint because the notes set it as the next step and it clears the round 641 insights.tsx flag.
+- 2026-12-11 05:28 Kept the soak counter at 0 because the checkpoint has not yet run green.
+- 2026-12-11 05:28 Did not add any tests in the checkpoint round, per the checkpoint rule (no file changes).
+- 2026-12-11 05:28 Jev advisory only (run 99%). Agreed; no concrete reason to deviate.
