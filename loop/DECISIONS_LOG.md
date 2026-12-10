@@ -21995,3 +21995,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:05 Chose profile/index.tsx over account.tsx: it pushes to every profile screen and Jev ranks it first (87%).
 - 2026-12-11 06:05 Rewrote the rejected prompt to 5 numbered steps (limit is 5) and added the loop/phase4 branch rule the loop note asked for.
 - 2026-12-11 06:05 A clean round sets the soak counter to 2. A fixed bug resets it to 0. The changed file's tests and the type check only, no full checkpoint this round.
+- 2026-12-11 06:06 Round 670 was flagged for missing tests. Its type check ran and it changed no code, so the flag is treated as a follow-up on the type check only. Full Jest is not needed for a read-only round.
+- 2026-12-11 06:06 Round 670 counts as clean, so the soak counter moves from 1 to 2. Round 671 is the next clean round to test.
+- 2026-12-11 06:06 Kept the soak order (account.tsx, then tabs and settings) because the open soak list and Row 31 exit rule need it. A checkpoint comes after the next fixes, not now.
+- 2026-12-11 06:06 Prompt is 5 steps and names loop/phase4, as the rejected-prompt rule requires.

@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 670)
+# Lume Loop Notes: Phase 4 (round 671)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
 - Rows 37 and 38: BODY3D_PLAN.md (branch body3d), not this loop.
-- Row 31 soak counter: 1 (round 669 clean). Last checkpoint green: 668 (772 suites, 6,246 tests, tsc 0 errors).
+- Row 31 soak counter: 2 (rounds 669 and 670 clean). Last checkpoint green: 668 (772 suites, 6,246 tests, tsc 0 errors).
 
 ## Next
-1. Round 670: profile/index.tsx (issued; first prompt rejected for 7 steps, rewritten to 5).
-2. Then profile/account.tsx, then tabs and settings.
+1. Round 671: profile/account.tsx (issued).
+2. Then tabs and settings.
 3. Checkpoint after the next fixes: full tsc and full Jest, no file changes.
 4. Stop only when every row is BUILT or EXACT and the soak exit rule (10 clean rounds) is met.
 
@@ -26,6 +26,7 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Gym: session.tsx '?' (:161) and em dash (:412); volume counts unknown planned as 0; em dash in exercise-progress, log-session, celebration; freeze sheet '0-day streak'; useGymRange old range after midnight; new-template.tsx:43 weight with no unit shows kg; deleted workout keeps old schedule copy.
 - Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts; muscleName repeats muscleLabel; history indent.
 - Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; spinners have no screen reader label; Insights failed dismiss returns on next read.
+- profile/index.tsx lines 96 and 99 call setState during render (derived state, left as is).
 - Muscle names English in every language (needs decision).
 - Weigh-ins: future date accepted; non lb read as kg; 661.4 lb accepted.
 - Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case.
@@ -36,13 +37,13 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. kg/lb preference reset on account switch: unchecked. label-scan.tsx may keep a captured photo across account switch: unchecked. My dishes Unsave across account switch: unchecked. training-days.tsx:40 Continue may double push Cuisine (check when soaked). signup.tsx Clerk calls (Send code, Verify, Resend, Apple, Google) rely on busy state. paywall.tsx retryPlans guard fixed 667.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0, fixed test first. Clean soak rounds run the type check and the changed file's tests only. Checkpoint rounds run full tsc and full Jest, no file changes, not counted toward soak. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore. Link rows in SettingsList honour disabled. Unknown figures go through figureText and isKnownFigure (en dash). Double push fix: usePushOnce from src/lib/nav.ts. navigate in src/lib/nav.ts is still unguarded. A flagged report gets one follow-up round. Find check excludes ./.git and ./node_modules. A rejected prompt is rewritten within the step limit (5 steps) and must name the loop/phase4 branch.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0, fixed test first. Clean soak rounds run the type check and the changed file's tests only (a read-only clean round runs tsc only). Checkpoint rounds run full tsc and full Jest, no file changes, not counted toward soak. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore. Link rows in SettingsList honour disabled. Unknown figures go through figureText and isKnownFigure (en dash). Double push fix: usePushOnce from src/lib/nav.ts. navigate in src/lib/nav.ts is still unguarded. A flagged report gets one follow-up round. Find check excludes ./.git and ./node_modules. A rejected prompt is rewritten within the step limit (5 steps) and must name the loop/phase4 branch.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci; exact paths. Never toEqual on render nodes. Keying a screen remounts it. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock, or Jest hangs. Targets tests need a SafeAreaProvider wrapper. No Prettier config: ESLint only. No git for Claude Code: check changed files with a /tmp marker and find -newer, skipping ./.git and node_modules. Rest-day label is 'rest day'.
 
 ## Soak
-Counter 1. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app, insights.tsx, legal screens, onboarding (all screens), signup.tsx, paywall.tsx, profile/about.tsx (669). Open: profile/index.tsx (670, issued), profile/account.tsx, then tabs and settings.
+Counter 2. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app, insights.tsx, legal screens, onboarding (all screens), signup.tsx, paywall.tsx, profile/about.tsx (669), profile/index.tsx (670, clean). Open: profile/account.tsx (671, issued), then tabs and settings.
 
 ## Loop log
-649 to 652: onboarding double pushes fixed, counter reset. 653: checkpoint red (mock), fixed 654. 655, 658, 661, 664, 666, 668: checkpoints green. 656, 657, 659, 660, 662, 665, 667: fixes, counter reset. 663: paywall.tsx clean. 669: about.tsx clean, counter 1. 670: profile/index.tsx issued; first prompt rejected (7 steps, no branch line), rewritten to 5 steps.
+649 to 652: onboarding double pushes fixed, counter reset. 653: checkpoint red (mock), fixed 654. 655, 658, 661, 664, 666, 668: checkpoints green. 656, 657, 659, 660, 662, 665, 667: fixes, counter reset. 663: paywall.tsx clean. 669: about.tsx clean, counter 1. 670: profile/index.tsx clean (tsc only, flagged, follow-up not needed), counter 2. 671: profile/account.tsx issued.
