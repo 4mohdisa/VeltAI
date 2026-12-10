@@ -1,17 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 667)
+# Lume Loop Notes: Phase 4 (round 668)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
 - Rows 37 and 38: BODY3D_PLAN.md (branch body3d), not this loop.
-- Row 31 soak counter: 0. 666 checkpoint green: 772 suites, 6,244 tests, tsc 0 errors.
+- Row 31 soak counter: 0 (reset in 667, bug fixed). Last checkpoint green: 666 (772 suites, 6,244 tests, tsc 0 errors).
 
 ## Next
-1. Round 667: paywall.tsx retryPlans alive guard. Test first, red before fix.
-2. Round 668: profile/about.tsx tap navigate must be a user tap, else usePushOnce.
+1. Round 668: full checkpoint (tsc and full Jest, no file changes). paywall.tsx changed in 667.
+2. Round 669: profile/about.tsx tap navigate must be a user tap, else usePushOnce, with test.
 3. Then profile/account.tsx, same rule.
-4. Checkpoint after fixes (full tsc and full Jest, no file changes).
+4. Checkpoint after those fixes.
 5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -37,13 +37,13 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. kg/lb preference reset on account switch: unchecked. label-scan.tsx may keep a captured photo across account switch: unchecked. My dishes Unsave across account switch: unchecked. training-days.tsx:40 Continue may double push Cuisine (check when soaked).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0, fixed test first. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes; checkpoints do not count toward soak. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore. Link rows in SettingsList honour disabled. Unknown figures go through figureText and isKnownFigure (en dash). Double push fix: usePushOnce from src/lib/nav.ts. navigate in src/lib/nav.ts is still unguarded. A flagged report gets one follow-up round. Find check excludes ./.git and ./node_modules. Clerk path guard fixed in 665 (Isa approved).
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov): new strings en only; this overrides CLAUDE.md's en, es, fr line. es and fr untouched. Soak bug resets counter to 0, fixed test first. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes; checkpoints do not count toward soak. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore. Link rows in SettingsList honour disabled. Unknown figures go through figureText and isKnownFigure (en dash). Double push fix: usePushOnce from src/lib/nav.ts. navigate in src/lib/nav.ts is still unguarded. A flagged report gets one follow-up round. Find check excludes ./.git and ./node_modules. Clerk path guard fixed in 665 (Isa approved). Paywall retryPlans guard fixed in 667 (tests red first).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci; exact paths. Go needs -count=1 and LUME_TEST_DATABASE_URL (lume_test_local, localhost). Never toEqual on render nodes. Keying a screen remounts it. Global expo-router mock's useFocusEffect runs only on mount: capture callbacks locally to test re-arm. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock, or Jest hangs (copy from onboardingIndex.render.test.tsx). Targets tests need a SafeAreaProvider wrapper. No Prettier config: ESLint only. No git for Claude Code: check changed files with a /tmp marker and find -newer, skipping ./.git and node_modules. Rest-day label is 'rest day'.
 
 ## Soak
-Counter 0. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, activity.tsx, goal.tsx, body-type.tsx, training-days.tsx, measurements.tsx, dietary.tsx, cuisine.tsx, targets.tsx, preview.tsx, index.tsx, signup.tsx (DevSignup and Clerk path fixed), paywall.tsx (clean 663, retryPlans open). Open: paywall retryPlans (667), profile/about.tsx, profile/account.tsx.
+Counter 0. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, activity.tsx, goal.tsx, body-type.tsx, training-days.tsx, measurements.tsx, dietary.tsx, cuisine.tsx, targets.tsx, preview.tsx, index.tsx, signup.tsx (DevSignup and Clerk path fixed), paywall.tsx (retryPlans fixed 667). Open: profile/about.tsx, profile/account.tsx.
 
 ## Loop log
-649 to 652: onboarding double pushes fixed, counter reset. 653: checkpoint red (mock), fixed 654. 655, 658, 661: checkpoints green. 656, 657, 659, 660: double pushes fixed, counter reset. 662: signup.tsx DevSignup fixed, counter reset. 663: paywall.tsx clean, counter 1. 664: checkpoint green (771 suites, 6,238 tests). 665: signup.tsx Clerk path ref guard fixed, counter reset to 0. 666: checkpoint green (772 suites, 6,244 tests, tsc 0 errors). 667: paywall.tsx retryPlans guard issued.
+649 to 652: onboarding double pushes fixed, counter reset. 653: checkpoint red (mock), fixed 654. 655, 658, 661: checkpoints green. 656, 657, 659, 660: double pushes fixed, counter reset. 662: signup.tsx DevSignup fixed, counter reset. 663: paywall.tsx clean, counter 1. 664: checkpoint green (771 suites, 6,238 tests). 665: signup.tsx Clerk path ref guard fixed, counter reset. 666: checkpoint green (772 suites, 6,244 tests, tsc 0 errors). 667: paywall.tsx retryPlans guard fixed, counter reset to 0. 668: full checkpoint issued.

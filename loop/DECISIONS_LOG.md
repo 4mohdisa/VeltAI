@@ -21975,3 +21975,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:00 Kept the soak counter at 0 because the round is a fix. It needs 10 clean rounds in a row after this.
 - 2026-12-11 06:00 Asked for a shared helper check before writing a new guard, to avoid duplicated logic.
 - 2026-12-11 06:00 Used the existing English only rule for any new string.
+- 2026-12-11 06:02 Round 667 paywall retryPlans guard accepted: both new tests were red before the fix and pass after it.
+- 2026-12-11 06:02 Round 668 is a full checkpoint because paywall.tsx changed and the last full run (round 666) predates it. Checkpoints run full tsc and full Jest with no file changes and do not count toward the soak.
+- 2026-12-11 06:02 CLAUDE.md Phase 4 rule says en, es and fr; Isa's 25 Nov override says English only. The override wins for new strings. es and fr files stay untouched.
+- 2026-12-11 06:02 Next order after the checkpoint: profile/about.tsx, then profile/account.tsx, then a checkpoint, then soak the next screen group outside onboarding.
