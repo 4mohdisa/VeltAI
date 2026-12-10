@@ -21536,3 +21536,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:32 Checkpoint first because the counter is 10 of 10 and the exit rule needs a green checkpoint. Reason: last full run was round 559.
 - 2026-12-11 00:32 Kept the Node 22 path, TZ and local test database from the gotchas. Reason: prevent wrong runtime and non local DB.
 - 2026-12-11 00:32 Condensed the notes to about 600 words by merging repeated Parked and Blocked items. No open item was dropped.
+- 2026-12-11 00:33 Row 31 not set BUILT this round: the 566 report found a bug (label-scan and custom-food keep typed figures on direct account switch), and the rule says a soak bug resets the counter to 0.
+- 2026-12-11 00:33 Rows 42, 36, 39 and 41 were reopened by Isa on 8 Dec. The notes' BUILT status is not trusted, so Row 42 is re-verified first, in Isa's order (42, 36, 39, 41).
+- 2026-12-11 00:33 Round 559 checkpoint entry was missing from loop/CHECKPOINT_phase4.md; recorded here as known, not re-run.
+- 2026-12-11 00:33 Stop is not chosen while any reopened row is unverified (header rule: never stop while a row is DIFFERENT or PARTIAL).
