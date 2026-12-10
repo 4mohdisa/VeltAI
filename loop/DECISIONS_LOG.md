@@ -22133,3 +22133,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:49 Recorded the full checkpoint after 696 as green: the 696 report ran the full Jest suite (776 of 776 suites, 6,313 of 6,313 tests) and tsc with 0 errors, so no separate checkpoint round is needed.
 - 2026-12-11 06:49 The VoiceOver double read of the streak spinner ('Loading your streak' read for the spinner and for the text beside it) needs a device. It is an owner check, not a Jest task, so it is not retried in the loop.
 - 2026-12-11 06:49 The 696 in-flight guard applies only to refetch during a refetch, so a slow first read can still be refreshed over. Accepted for now; logged under Not fixed.
+- 2026-12-11 06:51 Chose the checkpoint over the queued busy prop: round 697 changed three source files and added a test, so the notes call for a full run before more changes.
+- 2026-12-11 06:51 Jev ranked run at 100%, which agrees with this choice; no reason to override.
+- 2026-12-11 06:51 Soak counter stays at 0 until this checkpoint reports. A green checkpoint with no fix counts as clean round 1 of 10; any fix resets the counter to 0.
+- 2026-12-11 06:51 The anomaly banner double dismiss stays unfixed and is listed in NEXT. It was seen only in code reading, not tested, so it waits until after the checkpoint and the busy prop task.
