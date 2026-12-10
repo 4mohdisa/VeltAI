@@ -56,8 +56,13 @@ export function GymPatternsCard(): JSX.Element {
   const { t } = useTranslation();
   const { patterns: rawPatterns, loading, isError, refetch } = useGymPatterns();
   const patterns = isGymPatternsShape(rawPatterns) ? rawPatterns : null;
+  const notEnough =
+    !patterns || (patterns.avg_sessions_per_week === 0 && patterns.most_trained_muscles.length === 0);
+  // A failed read is not "not enough data": say so instead of the keep-logging prompt.
+  const failed = isError && notEnough;
 
-  if (loading) {
+  // A first read shows the skeleton. A read again after a failed one keeps the notice below.
+  if (loading && !failed) {
     return (
       <Card variant="elevated">
         <View style={{ gap: space.md }}>
@@ -69,11 +74,7 @@ export function GymPatternsCard(): JSX.Element {
     );
   }
 
-  const notEnough =
-    !patterns || (patterns.avg_sessions_per_week === 0 && patterns.most_trained_muscles.length === 0);
-
-  // A failed read is not "not enough data": say so instead of the keep-logging prompt.
-  if (isError && notEnough) return <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />;
+  if (failed) return <LoadFailedNotice busy={loading} message={t('gym.loadFailed')} onRetry={refetch} />;
 
   if (notEnough) {
     return (

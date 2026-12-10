@@ -21,8 +21,8 @@ const PATTERNS = {
 
 const refetch = jest.fn();
 
-const mockPatterns = (patterns: unknown, isError: boolean) => {
-  (useGymPatterns as jest.Mock).mockReturnValue({ patterns, loading: false, isError, refetch });
+const mockPatterns = (patterns: unknown, isError: boolean, loading = false) => {
+  (useGymPatterns as jest.Mock).mockReturnValue({ patterns, loading, isError, refetch });
 };
 
 type Tree = ReturnType<typeof renderScreen>;
@@ -57,4 +57,27 @@ test('loaded data shows no error notice', () => {
 
   expect(allText(tree)).not.toContain(en.gym.loadFailed);
   expect(retryButtons(tree).length).toBe(0);
+});
+
+test('while the retry reads, the notice stays with a spinner and no Try again, which returns when it fails again', () => {
+  const spinners = () => findAll(tree, (p) => p.accessibilityLabel === en.gym.loadFailed);
+  mockPatterns(null, false, true);
+  const tree = renderScreen(<GymPatternsCard />);
+  expect(allText(tree)).not.toContain(en.gym.loadFailed);
+
+  mockPatterns(null, true);
+  act(() => tree.update(<GymPatternsCard />));
+  expect(retryButtons(tree).length).toBeGreaterThan(0);
+  expect(spinners()).toHaveLength(0);
+
+  mockPatterns(null, true, true);
+  act(() => tree.update(<GymPatternsCard />));
+  expect(allText(tree)).toContain(en.gym.loadFailed);
+  expect(spinners().length).toBeGreaterThan(0);
+  expect(retryButtons(tree)).toHaveLength(0);
+
+  mockPatterns(null, true);
+  act(() => tree.update(<GymPatternsCard />));
+  expect(spinners()).toHaveLength(0);
+  expect(retryButtons(tree).length).toBeGreaterThan(0);
 });
