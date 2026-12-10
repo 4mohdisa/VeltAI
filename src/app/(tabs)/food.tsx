@@ -803,11 +803,12 @@ function ConsentedInsights({ session, onOpen }: { session: number; onOpen: () =>
  *  read failed. Its own component so useInsights mounts, and reads, only after
  *  AI consent. */
 function InsightsBanner({ onOpen }: { onOpen: () => void }) {
-  const { anomalies, isError, dismiss } = useInsights();
+  const { anomalies, isError, dismiss, refetch } = useInsights();
   return (
     <AnomalyBanner
       anomalies={anomalies}
       isError={isError}
+      onRetry={refetch}
       onPress={onOpen}
       onDismiss={(id) => dismiss(id, 'anomaly')}
     />

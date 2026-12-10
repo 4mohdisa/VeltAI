@@ -22129,3 +22129,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:44 Full checkpoint runs after the busy indicator fix, because the last full run was 694 and the shared hook changes.
 - 2026-12-11 06:44 Prompt capped at 5 numbered steps to match the loop limit that rejected the earlier 8 step prompt.
 - 2026-12-11 06:44 Spinner label stays English only per Isa's 25 Nov override, even though CLAUDE.md still mentions es and fr.
+- 2026-12-11 06:49 Chose Food tab soak over the Jev pick (LoadFailedNotice busy prop on streak detail). Reason Jev cannot see: the 696 notice change is still unsoaked, and src/app/gym/streak.tsx is on the clean soak list. Changing it now would reset that screen's clean count for a cosmetic spinner. The busy prop goes after the Food soak as a queued candidate.
+- 2026-12-11 06:49 Recorded the full checkpoint after 696 as green: the 696 report ran the full Jest suite (776 of 776 suites, 6,313 of 6,313 tests) and tsc with 0 errors, so no separate checkpoint round is needed.
+- 2026-12-11 06:49 The VoiceOver double read of the streak spinner ('Loading your streak' read for the spinner and for the text beside it) needs a device. It is an owner check, not a Jest task, so it is not retried in the loop.
+- 2026-12-11 06:49 The 696 in-flight guard applies only to refetch during a refetch, so a slow first read can still be refreshed over. Accepted for now; logged under Not fixed.

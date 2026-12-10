@@ -9,7 +9,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { router } from 'expo-router';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 
 import { Text } from '@/components/primitives/Text';
@@ -23,6 +22,7 @@ import { api } from '@/lib/api';
 import { categoryAccent, color, motion, radius, shadow, space, surface } from '@/lib/design/tokens';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { openFoodDetail } from '@/lib/food/detailSubject';
+import { usePushOnce } from '@/lib/nav';
 import { formatNumber } from '@/lib/formatting';
 import { formatDecimal } from '@/lib/units';
 
@@ -141,21 +141,23 @@ export function ScanReviewCard({
   // mode — name only. Its macros stay out of reach here on purpose: this card
   // re-scales energy from the AI's estimate at `estimatedWeightG`, so an edited
   // calorie figure would be scaled a second time.
-  const rename = (it: ReviewItem) => {
-    openFoodDetail({
-      mode: 'review',
-      item: {
-        id: it.id,
-        name: it.name,
-        quantityG: it.weightG,
-        calories: it.calories,
-        protein: it.protein,
-        carbs: it.carbs,
-        fat: it.fat,
-      },
-    });
-    router.push('/food/detail');
-  };
+  // One push per visit: a quick second tap would open the sheet twice.
+  const { pushOnce } = usePushOnce();
+  const rename = (it: ReviewItem) =>
+    pushOnce('/food/detail', () =>
+      openFoodDetail({
+        mode: 'review',
+        item: {
+          id: it.id,
+          name: it.name,
+          quantityG: it.weightG,
+          calories: it.calories,
+          protein: it.protein,
+          carbs: it.carbs,
+          fat: it.fat,
+        },
+      }),
+    );
 
   return (
     <Animated.View

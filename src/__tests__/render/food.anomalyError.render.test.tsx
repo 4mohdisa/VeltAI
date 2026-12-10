@@ -11,7 +11,8 @@ import { hasAiConsent } from '@/lib/ai/consent';
 import { useInsights } from '@/lib/data/aiBrain';
 import { useFoodStore } from '@/lib/data/foodStore';
 import type { AIAnomaly } from '@/lib/api';
-import { act, findAll, renderScreen } from './helpers';
+import en from '@/lib/i18n/locales/en.json';
+import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 
@@ -46,6 +47,7 @@ const insights = (isError: boolean, anomalies: AIAnomaly[], loading = false) => 
   loading,
   isError,
   dismiss: jest.fn(),
+  refetch: jest.fn(),
 });
 
 beforeEach(() => {
@@ -81,6 +83,18 @@ test('a failed insights read shows ErrorState in place of the anomaly banner', a
   expect(errorStates(tree).length).toBeGreaterThan(0);
   expect(hasText(tree, 'Something went wrong')).toBe(true);
   expect(hasText(tree, 'Unusual spike in sodium')).toBe(false);
+});
+
+test('a failed insights read offers Retry, which reads the insights again', async () => {
+  const failed = insights(true, []);
+  (useInsights as jest.Mock).mockReturnValue(failed);
+  const tree = await renderFoodLog();
+
+  // Was no button: the error stayed on the Food tab until the screen was opened again.
+  const retry = buttonWithTitle(tree, en.errorState.retry);
+  expect(retry).toBeDefined();
+  act(() => (retry!.props.onPress as () => void)());
+  expect(failed.refetch).toHaveBeenCalledTimes(1);
 });
 
 test('a successful insights read keeps the anomaly banner and no ErrorState', async () => {

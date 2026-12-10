@@ -2,7 +2,8 @@
 // anomalies. Slides down + fades in on appear, opens the anomalies view on tap,
 // and dismisses (session-local + best-effort server) all anomalies on close.
 // The screen passes the useInsights result in; a failed read shows ErrorState
-// in the banner's place. Reduce-motion aware.
+// in the banner's place, with Retry when the screen gives a way to read again.
+// Reduce-motion aware.
 import { useEffect, useState } from 'react';
 import type { JSX } from 'react';
 import { Animated, View } from 'react-native';
@@ -19,6 +20,7 @@ import { accent, color, radius, space, surface } from '@/lib/design/tokens';
 export function AnomalyBanner(props: {
   anomalies: AIAnomaly[];
   isError: boolean;
+  onRetry?: () => void;
   onPress: () => void;
   onDismiss: (id: string) => void;
 }): JSX.Element | null {
@@ -40,7 +42,7 @@ export function AnomalyBanner(props: {
     Animated.spring(anim, { toValue: 1, useNativeDriver: true, friction: 8, tension: 60 }).start();
   }, [visible, reduceMotion, anim]);
 
-  if (isError) return <ErrorState testID="food-insights-error" />;
+  if (isError) return <ErrorState testID="food-insights-error" onRetry={props.onRetry} />;
   if (!visible) return null;
 
   const text =
