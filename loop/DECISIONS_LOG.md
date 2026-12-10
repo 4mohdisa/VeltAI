@@ -21887,3 +21887,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:26 Kept one screen per prompt, max 5 steps, as the 645 rejection in the notes requires. The top brief's 3-screen allowance is overridden by that newer decision.
 - 2026-12-11 05:26 Test first, same pattern as activity.tsx, so the fix is shown to fail before it passes.
 - 2026-12-11 05:26 Soak counter stays at 0 of 10. The checkpoint at 648 resolves the open insights.tsx flag from round 641.
+- 2026-12-11 05:27 Chose body-type.tsx fix next because the 646 report names it as the same double push and the soak order is 646 goal, 647 body-type, 648 checkpoint.
+- 2026-12-11 05:27 Kept the soak counter at 0 after the 646 bug; it resets to 0 for any soak bug and cannot start counting until clean rounds follow the checkpoint.
+- 2026-12-11 05:27 Kept one-screen-per-round and test-first rules from the 645 rejection; prompt is under 5 steps.
+- 2026-12-11 05:27 Did not carry the Jev signal (low completion confidence) into the choice; it is advisory only and a small test-first fix is already the smallest safe task.

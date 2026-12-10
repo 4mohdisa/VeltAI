@@ -13,7 +13,7 @@ import { Text } from '@/components/primitives/Text';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { color, layout, radius, space } from '@/lib/design/tokens';
 import { haptics } from '@/lib/haptics';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { BodyType } from '@/lib/types';
 
@@ -96,6 +96,7 @@ export default function BodyTypeScreen() {
   const bodyType = useOnboardingStore((s) => s.body_type);
   const setBodyType = useOnboardingStore((s) => s.setBodyType);
   const reduceMotion = useReduceMotion();
+  const { pushOnce } = usePushOnce();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -107,10 +108,10 @@ export default function BodyTypeScreen() {
     haptics.selection();
     if (timer.current) clearTimeout(timer.current);
     if (reduceMotion) {
-      navigate('/onboarding/targets');
+      pushOnce('/onboarding/targets');
       return;
     }
-    timer.current = setTimeout(() => navigate('/onboarding/targets'), 300);
+    timer.current = setTimeout(() => pushOnce('/onboarding/targets'), 300);
   };
 
   return (
