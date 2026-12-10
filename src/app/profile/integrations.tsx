@@ -11,6 +11,7 @@
 // A list that fails after one has landed keeps the last one, under the same notice.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PixelRatio, View } from 'react-native';
+import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -23,6 +24,7 @@ import { LoadFailedNotice, Skeleton } from '@/components/display';
 import { mixHex } from '@/components/domain/GymCalendar';
 import { Button } from '@/components/forms/Button';
 import { Icon } from '@/components/primitives/Icon';
+import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
@@ -41,10 +43,10 @@ type OAuthProvider = {
    *  for a provider the app holds no official brand file for (BRAND_ASSETS.md). */
   drawn?: { glyph: string; stroke: string };
   blurbKey: 'profile.integrations.stravaBlurb' | 'profile.integrations.whoopBlurb';
-  /** The connect button's own wording where the brand's guidelines name one, in place of
-   *  "Connect {name}". Strava's is "Connect with Strava"; its official button file is not
-   *  in the repo yet (OWNER_CHECKS_phase4.md), so the app's own Button carries the words. */
-  connectKey?: 'profile.integrations.connectWithStrava';
+  /** The brand's own connect button where its guidelines require one, in place of the
+   *  app's "Connect {name}" Button: the official file at its 1x size, read out by the
+   *  brand's own wording (BRAND_ASSETS.md). */
+  connectButton?: { source: number; width: number; height: number; labelKey: 'profile.integrations.connectWithStrava' };
   connect: () => Promise<{ url: string }>;
   sync: () => Promise<{ imported: number; skipped: number }>;
 };
@@ -54,7 +56,12 @@ const PROVIDERS: OAuthProvider[] = [
     key: 'strava',
     name: 'Strava',
     blurbKey: 'profile.integrations.stravaBlurb',
-    connectKey: 'profile.integrations.connectWithStrava',
+    connectButton: {
+      source: require('../../../assets/brand/strava/btn_strava_connect_with_orange.svg'),
+      width: 237,
+      height: 48,
+      labelKey: 'profile.integrations.connectWithStrava',
+    },
     connect: api.integrations.connectStrava,
     sync: api.integrations.syncStrava,
   },
@@ -86,6 +93,32 @@ const PROVIDER_CHIP_SIZE = 34;
 const PROVIDER_CHIP_TINT = 0.14;
 const PROVIDER_GLYPH_SIZE = 19;
 const PROVIDER_GLYPH_STROKE = 1.9;
+
+/** A brand's official connect button, drawn from its file unaltered. `title` is its
+ *  accessibility label; while `loading` it cannot be pressed again. */
+function BrandConnectButton({
+  file,
+  title,
+  loading,
+  onPress,
+}: {
+  file: NonNullable<OAuthProvider['connectButton']>;
+  title: string;
+  loading: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={loading}
+      accessibilityLabel={title}
+      accessibilityState={{ disabled: loading, busy: loading }}
+      style={{ alignSelf: 'center' }}
+    >
+      <Image source={file.source} contentFit="contain" accessible={false} style={{ width: file.width, height: file.height }} />
+    </Pressable>
+  );
+}
 
 /** Apple Health's key for the busy and sending guards, beside the OAuth providers'. */
 const APPLE_HEALTH = 'appleHealth';
@@ -347,9 +380,16 @@ function Integrations({ session }: { session: number }) {
                         <Button title={t('profile.integrations.disconnect')} variant="tertiary" disabled={working} onPress={() => onDisconnect(p)} />
                       </View>
                     </View>
+                  ) : p.connectButton ? (
+                    <BrandConnectButton
+                      file={p.connectButton}
+                      title={t(p.connectButton.labelKey)}
+                      loading={working}
+                      onPress={() => onConnect(p)}
+                    />
                   ) : (
                     <Button
-                      title={p.connectKey ? t(p.connectKey) : t('profile.integrations.connect', { name: p.name })}
+                      title={t('profile.integrations.connect', { name: p.name })}
                       variant="primary"
                       loading={working}
                       onPress={() => onConnect(p)}

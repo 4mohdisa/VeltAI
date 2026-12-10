@@ -5,7 +5,6 @@
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import IntegrationsScreen from '@/app/profile/integrations';
-import { Button } from '@/components/forms/Button';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, renderScreen, unmountAll } from './helpers';
 
@@ -59,7 +58,8 @@ async function render() {
   return tree;
 }
 
-const titled = (tree: Tree, title: string) => tree.root.findAllByType(Button).filter((b) => b.props.title === title);
+// Strava's connect control is its own brand button, not the app's Button, so the title is matched on any control.
+const titled = (tree: Tree, title: string) => tree.root.findAll((n) => typeof n.type !== 'string' && n.props.title === title && typeof n.props.onPress === 'function');
 const press = (button: Tree['root']) => settleAfter(() => (button.props.onPress as () => void)());
 
 beforeEach(() => {

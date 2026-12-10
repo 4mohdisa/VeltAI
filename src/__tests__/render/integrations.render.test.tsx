@@ -19,6 +19,8 @@ jest.mock('@/components/display', () => ({
 }));
 
 const mockList = jest.fn();
+// Every asset is the number 1 under jest-expo; naming the button file tells it apart.
+jest.mock('../../../assets/brand/strava/btn_strava_connect_with_orange.svg', () => 'btn_strava_connect_with_orange');
 jest.mock('@/lib/api', () => ({
   api: {
     integrations: {
@@ -102,6 +104,21 @@ test('a failed list degrades every provider to Not connected', async () => {
   expect(text).toContain('Import your runs, rides and swims as gym sessions.');
   expect(buttonWithTitle(tree, 'Connect with Strava')).toBeDefined();
   expect(buttonWithTitle(tree, 'Connect WHOOP')).toBeDefined();
+});
+
+test('row 41: the Strava connect control is the official Connect with Strava button file, unstretched, and the WHOOP one is the app button', async () => {
+  mockList.mockResolvedValue([]);
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <IntegrationsScreen />
+    </SafeAreaProvider>,
+  );
+  await settle();
+
+  const strava = buttonWithTitle(tree, 'Connect with Strava')!;
+  expect(strava.findAll((n) => n.props.source === 'btn_strava_connect_with_orange' && n.props.style?.width === 237 && n.props.style?.height === 48).length).toBeGreaterThan(0);
+  expect(strava.findAll((n) => n.props.accessibilityLabel === 'Connect with Strava').length).toBeGreaterThan(0);
+  expect(buttonWithTitle(tree, 'Connect WHOOP')!.findAll((n) => n.props.source === 'btn_strava_connect_with_orange')).toHaveLength(0);
 });
 
 test('row 41 (c): the Strava card offers Connect with Strava until connected, then Sync now and Disconnect', async () => {

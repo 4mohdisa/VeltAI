@@ -29,11 +29,12 @@ its rules.
   - Strava publishes no stand-alone square logo or icon, only these wordmarks and the button.
 - Official files:
   - https://developers.strava.com/downloads/1.2-Strava-API-Logos.zip (Powered by and Compatible with logos; EPS, SVG, PNG)
-  - https://developers.strava.com/downloads/1.1-Connect-with-Strava-Buttons.zip (Connect with Strava buttons; not downloaded into the repo, the app does not use the button yet)
+  - https://developers.strava.com/downloads/1.1-Connect-with-Strava-Buttons.zip (Connect with Strava buttons; SVG, PNG, EPS)
 - File in the repo:
   - `assets/brand/strava/api_logo_cptblWith_strava_stack_orange.svg`, 176 by 60, unchanged from
     `1.2-Strava-API-Logos/Compatible with Strava/cptblWith_strava_orange/` in the logos zip downloaded
     on 8 December 2026. SHA-256 `8010e11ff3ad655368f7576e6f49b32005c24677daecd9aa4caf7e4b44e058cc`.
+  - `assets/brand/strava/btn_strava_connect_with_orange.svg`, 237 by 48, unchanged from `1.1 Connect with Strava Buttons/Connect with Strava Orange/` in https://developers.strava.com/downloads/1.1-Connect-with-Strava-Buttons.zip, a public download with no login and no terms page, downloaded on 11 December 2026. SHA-256 `cc5b78798ae02919cfde7c2d9f66a9298e51d2c0bb3e9523c9d9b1aec8a63857`. Rule: the button is 48 px high at 1x, is never altered, and must link to Strava's OAuth authorise URL; it is the Strava card's connect control on Connected apps, drawn 237 by 48 pt.
   - Licence: no separate licence is published. The guidelines page says use is under the Strava API
     Agreement and these guidelines, and that "The Strava name and logos are all protected by applicable
     trademark, copyright and other intellectual property laws."

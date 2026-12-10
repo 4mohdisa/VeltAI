@@ -21564,3 +21564,16 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:45 Round 573 prompt was rejected for having 8 numbered steps (limit 5). Rewrote it as one Row 41 audit step with 5 numbered steps.
 - 2026-12-11 00:45 Chose the Row 41 audit first because it is the last reopened row and it is the next item in NOTES. Jev ranked run at 92%, and the same choice fits the notes.
 - 2026-12-11 00:45 Soak counter stays 0. This round changes no app code, so a clean soak round is not counted yet.
+- 2026-12-11 00:46 Chose the Row 41 follow-up (one allowed follow-up for a PARTIAL task) because the two Strava files are public downloads with no login, so they are not owner steps under the rules.
+- 2026-12-11 00:46 Jev suggested ask at 78%, but ask is not allowed in this loop, so I did not follow that. Run is the next valid action.
+- 2026-12-11 00:46 Moved the Apple Health glyph question to owner checks rather than changing it in this round, to keep the follow-up small.
+- 2026-12-11 00:46 Kept the soak counter at 0 until the label-scan and custom-food bug is fixed and a clean round follows.
+- 2026-12-11 00:46 Asked the Strava API Agreement question through the owner checks file, not by stopping the round.
+- 2026-12-11 00:47 Rejected prompt (two screens) was not run, so the Row 41 follow-up is not spent; rewrote it to one component (Strava card in integrations.tsx) with 8 steps.
+- 2026-12-11 00:47 Jev advised ask; ask is not allowed, so ignored. Chose run because the Strava assets are public downloads covered by the 575 decision.
+- 2026-12-11 00:47 Gym history Powered by Strava logo moved to a later round to keep one screen per prompt.
+- 2026-12-11 00:47 Jev risk 1.6 noted. Mitigation: no login or terms step is taken; any login or terms step is parked as an owner check.
+- 2026-12-11 00:47 Rejected prompt rewritten: 5 numbered steps (max 5) and an explicit loop/phase4-only branch rule, as the loop note requires.
+- 2026-12-11 00:47 Jev said ask 66%. Ignored, because action ask is not allowed. The step is one small component with a park fallback.
+- 2026-12-11 00:47 Strava button: download only if it is public with no login or terms click-through; otherwise keep the app button and record why. Row 41 stays PARTIAL until the Powered by Strava logo is done.
+- 2026-12-11 00:47 Soak counter stays 0 until the account switch fix and a clean round follow.
