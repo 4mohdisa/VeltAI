@@ -100,6 +100,14 @@ test.each(NAMES)('%s ships @2x and @3x, with @3x 1.5 times the @2x size', (name)
   expect(large).toEqual({ width: small.width * 1.5, height: small.height * 1.5 });
 });
 
+// The display size is about 56 pt, so the longer side of each @2x copy is 112 px.
+const DISPLAY_PX_AT_2X = 112;
+
+test.each(NAMES)('%s@2x is sized for a 56 pt display', (name) => {
+  const { width, height } = sizeOf(readFileSync(PNG_PATH(name, 2)));
+  expect(Math.max(width, height)).toBe(DISPLAY_PX_AT_2X);
+});
+
 test.each(NAMES.flatMap((name) => [PNG_PATH(name, 2), PNG_PATH(name, 3)]))(
   '%s is trimmed to a transparent margin of 2 px or less',
   (file) => {

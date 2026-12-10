@@ -21540,3 +21540,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:33 Rows 42, 36, 39 and 41 were reopened by Isa on 8 Dec. The notes' BUILT status is not trusted, so Row 42 is re-verified first, in Isa's order (42, 36, 39, 41).
 - 2026-12-11 00:33 Round 559 checkpoint entry was missing from loop/CHECKPOINT_phase4.md; recorded here as known, not re-run.
 - 2026-12-11 00:33 Stop is not chosen while any reopened row is unverified (header rule: never stop while a row is DIFFERENT or PARTIAL).
+- 2026-12-11 00:35 Chose Row 36 audit over the others because Isa's order for the reopened rows is 42, 36, 39, 41, and 42 is now re-verified BUILT.
+- 2026-12-11 00:35 Left the label-scan and custom-food account switch bug for after the Row 36 audit, since Isa's instruction puts row audits first. It stays open and the soak counter stays 0 until it is fixed.
+- 2026-12-11 00:35 Jev ranked run highest at 65 percent. Its advice agrees with the choice, so no second look was needed.
+- 2026-12-11 00:35 Row 39 is data only (weigh-ins and bodyProgressInputs) and must not touch body figure code, so its audit has no body drawing scope.
