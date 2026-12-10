@@ -21780,3 +21780,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:47 The round 619 'tests not run' flag is expected for a read-only soak round (existing decision); no follow-up fix round needed.
 - 2026-12-11 01:47 Soak counter moves 0 to 1 of 10 (round 619 found no bug). It stays at 1 only if the round 620 checkpoint is green; a red checkpoint resets it to 0.
 - 2026-12-11 01:47 Stop is not allowed: Row 31 soak exit rule is not met.
+- 2026-12-11 01:48 Chose soak file 6 (label-scan.tsx) as the next task: it is the next unchecked file and was flagged in round 618.
+- 2026-12-11 01:48 Kept the soak counter at 1: round 620 checkpoint was green, and this round is a read only check that adds no count until its result is known.
+- 2026-12-11 01:48 Left the Try again busy indicator and the owner check overlap for later: both are small polish items, and the soak order comes first.
+- 2026-12-11 01:48 Trimmed the notes to fit the 600 word limit: finished rounds are merged into the loop log, and the blocked list is grouped without dropping items.
