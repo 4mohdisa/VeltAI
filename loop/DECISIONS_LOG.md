@@ -22105,3 +22105,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:39 Round 691 is the full checkpoint the notes ask for, because fixes in rounds 689 and 690 came after the last green checkpoint at 688.
 - 2026-12-11 06:39 Prompt kept to 5 numbered steps to match the loop limit in the rejection note, even though the brief allows 8.
 - 2026-12-11 06:39 No row status changed: rows 36, 39, 41 and 42 are already BUILT.
+- 2026-12-11 06:40 Chose Strava connect first because it is item 2 of the open soak list in NOTES Next; the report's suggestion of profile/account.tsx was already soaked clean in round 676.
+- 2026-12-11 06:40 Kept row statuses as they are: rows 36, 39, 41, 42 BUILT (41 with owner check pending). No row is DIFFERENT or PARTIAL, so the stop rule is not met yet.
+- 2026-12-11 06:40 Compressed the notes to about 600 words; no open item was dropped, grouped under the same headings.
+- 2026-12-11 06:41 Rewrote the rejected prompt to state that work is only on loop/phase4, with no branch switch, push, merge or git commands by Claude Code (Isa's loop note).
+- 2026-12-11 06:41 Kept the soak order from round 692: Strava connect first, then profile/account.tsx, streak Try again and the Settings busy indicator, because the Strava item was the open soak item in the notes.
+- 2026-12-11 06:41 Limited the prompt to 5 steps and changed tests only (no full suite) because only one screen is in scope this round; the full checkpoint follows any fix.
+- 2026-12-11 06:41 Compressed the notes to under 600 words; the Blocked on Isa and Parked items remain in the repo files and are not dropped.
