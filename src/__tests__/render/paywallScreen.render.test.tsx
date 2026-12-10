@@ -122,6 +122,42 @@ test('no plans shows the plans unavailable notice, and Try again loads them', as
   expect(allText(tree)).toContain(monthlyLabel);
 });
 
+/** A read the test answers later, with the resolver it can call. */
+function heldRead() {
+  let answer!: (offerings: Offering[]) => void;
+  jest.mocked(getOfferings).mockReturnValueOnce(new Promise((r) => (answer = r)));
+  return (offerings: Offering[]) => act(async () => answer(offerings));
+}
+
+test('a Try again answer that lands after the screen closes is never read', async () => {
+  jest.mocked(getOfferings).mockResolvedValueOnce([]);
+  const tree = await render();
+  const answer = heldRead();
+  await press(tree, en.common.tryAgain);
+  act(() => tree.unmount());
+
+  const packagesRead = jest.fn(() => offering(false).packages);
+  await answer([{ identifier: 'default', get packages() { return packagesRead(); } }]);
+  expect(packagesRead).not.toHaveBeenCalled();
+});
+
+test('two quick Try again taps: an earlier answer landing last does not replace the later one', async () => {
+  jest.mocked(getOfferings).mockResolvedValueOnce([]);
+  const tree = await render();
+  const answerFirst = heldRead();
+  const answerSecond = heldRead();
+  const onPress = pressable(tree, en.common.tryAgain)!.props.onPress as () => void;
+  act(() => {
+    onPress();
+    onPress();
+  });
+
+  await answerSecond([offering(false)]);
+  await answerFirst([]);
+  expect(allText(tree)).toContain(monthlyLabel);
+  expect(allText(tree)).not.toContain(p.plansUnavailable);
+});
+
 test('each package shows the store price and period', async () => {
   const tree = await render();
   expect(allText(tree)).toContain(monthlyLabel);

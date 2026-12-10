@@ -11,7 +11,7 @@
 // Billing not configured: a release build shows plans unavailable; a dev build
 // (no key / Expo Go) shows the dev note and Continue proceeds, so the app stays
 // fully usable.
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -111,20 +111,31 @@ export default function PaywallScreen() {
     track('paywall_viewed');
   }, []);
 
-  useEffect(() => {
-    if (!billing) return;
-    let alive = true;
+  // Only the latest plans read is applied, and only while the screen is open, so an
+  // earlier answer landing last, or one after the screen closed, is dropped.
+  const alive = useRef(true);
+  const plansRead = useRef(0);
+  const loadPlans = useCallback(() => {
+    const read = ++plansRead.current;
     void getOfferings().then((offerings) => {
-      if (alive) setPlans(plansFrom(offerings));
+      if (alive.current && plansRead.current === read) setPlans(plansFrom(offerings));
     });
+  }, []);
+
+  useEffect(() => {
+    alive.current = true;
     return () => {
-      alive = false;
+      alive.current = false;
     };
-  }, [billing]);
+  }, []);
+
+  useEffect(() => {
+    if (billing) loadPlans();
+  }, [billing, loadPlans]);
 
   const retryPlans = () => {
     setPlans({ status: 'loading' });
-    void getOfferings().then((offerings) => setPlans(plansFrom(offerings)));
+    loadPlans();
   };
 
   const selected =

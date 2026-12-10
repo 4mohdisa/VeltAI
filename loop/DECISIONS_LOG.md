@@ -21971,3 +21971,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:58 Chose the checkpoint first: signup.tsx changed in 665 and the last full run was 664, so a full tsc and Jest run comes before more soak. Reason: the 665 report recommends it and the notes order step 4 after the fixes.
 - 2026-12-11 05:58 Kept each prompt to 5 numbered steps (loop limit), not the brief's 8.
 - 2026-12-11 05:58 Soak counter stays at 0 after 665. Checkpoints do not count toward the soak.
+- 2026-12-11 06:00 Chose the paywall retryPlans guard (round 667 in the notes) because it is the next open soak item and the notes already rank it first.
+- 2026-12-11 06:00 Kept the soak counter at 0 because the round is a fix. It needs 10 clean rounds in a row after this.
+- 2026-12-11 06:00 Asked for a shared helper check before writing a new guard, to avoid duplicated logic.
+- 2026-12-11 06:00 Used the existing English only rule for any new string.
