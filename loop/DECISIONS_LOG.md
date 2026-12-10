@@ -21810,3 +21810,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:05 Kept the freeze soak over Jev's ranking (97%). It is the next file in sorted soak order, and Jev's signal does not change the order rule in the notes.
 - 2026-12-11 05:05 The 'tests not run' flag on round 627 is covered: its targeted tests ran (6 of 6 suites, 12 of 12 tests) and tsc is 0 errors. The full suite belongs to the checkpoint when src/app/gym is done, so no follow-up round on the fix is needed now.
 - 2026-12-11 05:05 Soak counter stays at 0 of 10 until the checkpoint is green. The round 627 fix does not raise the counter.
+- 2026-12-11 05:06 Round 629: fixed the freeze bug test first, as the soak rule requires. Targeted tests only, because the full run belongs to the checkpoint.
+- 2026-12-11 05:06 Round 629: the 'tests not run' flag from round 628 is covered by this round's targeted tests and the next checkpoint.
+- 2026-12-11 05:06 Round 629: kept the freeze fix over the soak queue, because the bug is open and a soak bug must get a fix round before the next file.

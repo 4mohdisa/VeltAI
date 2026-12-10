@@ -98,3 +98,15 @@ test('a real streak shows the sheet title and confirm copy from en.json', async 
 test('the confirm copy keeps the plural for two or more freezes', () => {
   expect(i18n.t('gym.freeze.confirm', { count: 2 })).toBe(en.gym.freeze.confirm_other.replace('{{count}}', '2'));
 });
+
+test('a failed read over a stored streak shows the load failure with Try again above the freeze card', async () => {
+  useGymStore.setState({
+    streak: { current: 4, longest: 4, totalGymDays: 9, freezesAvailable: 1, gymLoggedToday: false },
+  });
+  const tree = await renderFreeze(failed);
+
+  expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+  expect(findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function').length > 0).toBe(true);
+  expect(hasText(tree, en.gym.freeze.confirm_one.replace('{{count}}', '1'))).toBe(true);
+  expect(hasText(tree, en.gymFreeze.emptyTitle)).toBe(false);
+});

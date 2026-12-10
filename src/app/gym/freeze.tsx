@@ -1,8 +1,8 @@
 // D5 · Apply streak freeze
 // Confirmation sheet: "Use 1 of your X freezes for [date]?" X-left dismisses,
 // tick-right applies. Freezes protect a day from breaking the streak. A failed
-// read with nothing stored shows the LoadFailedNotice with Retry; with no streak
-// to protect yet, an empty state points to logging a session instead. At 0
+// read shows the LoadFailedNotice with Retry, above the stored streak if there is
+// one; with no streak to protect yet, an empty state points to logging a session instead. At 0
 // freezes Done is off, and so it is unless the last workout was yesterday: the server
 // refuses a day already trained or a broken streak. A caption says which.
 import { useState } from 'react';
@@ -81,24 +81,28 @@ export default function FreezeScreen() {
           onAction={() => router.replace('/gym/log-session')}
         />
       ) : (
-        <Card>
-          <View style={{ alignItems: 'center', gap: space.sm, paddingVertical: space.md }}>
-            <Icon name="snow" size={44} color={color.gray500} />
-            <Text variant="title3" color={color.black} style={{ textAlign: 'center' }}>
-              {streak.freezesAvailable === 0
-                ? t('gym.freeze.noneLeft')
-                : t('gym.freeze.confirm', { count: streak.freezesAvailable })}
-            </Text>
-            <Text variant="callout" color={color.gray500} style={{ textAlign: 'center' }}>
-              {t('gym.freeze.explainer', { days: streak.current })}
-            </Text>
-            {reason ? (
-              <Text variant="caption" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
-                {reason}
+        <>
+          {/* A failed read over a stored streak: the figures stay, labelled as not current. */}
+          {!isLoading && error ? <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} /> : null}
+          <Card>
+            <View style={{ alignItems: 'center', gap: space.sm, paddingVertical: space.md }}>
+              <Icon name="snow" size={44} color={color.gray500} />
+              <Text variant="title3" color={color.black} style={{ textAlign: 'center' }}>
+                {streak.freezesAvailable === 0
+                  ? t('gym.freeze.noneLeft')
+                  : t('gym.freeze.confirm', { count: streak.freezesAvailable })}
               </Text>
-            ) : null}
-          </View>
-        </Card>
+              <Text variant="callout" color={color.gray500} style={{ textAlign: 'center' }}>
+                {t('gym.freeze.explainer', { days: streak.current })}
+              </Text>
+              {reason ? (
+                <Text variant="caption" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
+                  {reason}
+                </Text>
+              ) : null}
+            </View>
+          </Card>
+        </>
       )}
     </SheetContent>
   );
