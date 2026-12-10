@@ -21303,3 +21303,15 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:34 Round 520 rewrites the rejected 519 prompt to 5 numbered steps, the limit in the loop note.
 - 2026-12-10 10:34 Signed-out resume never targets /onboarding/done or /onboarding/paywall, because purchase and completion need an account (Jev advisory only).
 - 2026-12-10 10:34 Swipe-back and replace checks stay in the soak queue for the next round, to keep this prompt small.
+- 2026-12-10 10:35 Round 521 is the checkpoint the loop note asks for: full tsc and full app Jest, no file changes. Chosen over the soak item because the loop note sets this round's task.
+- 2026-12-10 10:35 Round 520 resume fix accepted: resumeTarget refuses /onboarding/done for both signed in and signed out, and refuses /onboarding/paywall when signed out. Reading of brief step 2 (Done refused even when signed in) kept; Isa to confirm.
+- 2026-12-10 10:35 Row 31 stays PARTIAL, so the loop continues and stop is not allowed.
+- 2026-12-10 10:35 Chose the checkpoint first because the last change (520, resumeTarget signedIn) was only checked at unit level and the brief asks for a full gate after changes.
+- 2026-12-10 10:35 Kept the soak counter at 0 of 10 until this round's results are known; a clean checkpoint adds 1 next round.
+- 2026-12-10 10:35 Rewrote the rejected prompt to state the loop/phase4 only rule and the no git rule at the top, as the loop note asked.
+- 2026-12-10 10:35 Step 5 allows a fix only if the bug is real, so the soak check cannot widen into a restyle or an unplanned change.
+- 2026-12-10 10:35 Isa's confirmation that Done is refused for signed-in users too stays in OWNER_CHECKS_phase4.md; no question is asked.
+- 2026-12-10 10:36 Used 5 numbered steps, meeting the loop note limit of 5, although the brief allows 8.
+- 2026-12-10 10:36 Kept the round 521 checkpoint as the next action because the Done swipe bug and the gate render tests are both unverified.
+- 2026-12-10 10:36 Soak counter set to 1 of 10 (518 was a clean hunt; 520 was a fix and is not counted); the 521 result decides the next value.
+- 2026-12-10 10:36 Go tests excluded from round 521 because the change under test is app side only.
