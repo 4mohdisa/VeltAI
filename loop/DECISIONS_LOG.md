@@ -22152,3 +22152,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:55 701: chose the streak screen busy state because it is the first item in Next and is the smallest step after the green 700 checkpoint.
 - 2026-12-11 06:55 700 checkpoint green (tsc 0 errors, Jest 777 of 777 suites), so soak counter moves from 1 to 2.
 - 2026-12-11 06:55 Kept the Settings streak rule: Try again is hidden, not disabled, while the read runs, so the failed notice leaves as the existing test expects.
+- 2026-12-11 06:57 Moved the checkpoint from 705 to 702 because the 701 change touched a screen mounted by several suites, and the latest report says those suites are unchecked. Reason: a shared screen change needs a full run before more soak work.
+- 2026-12-11 06:57 Kept Jev's top choice (run) and the next soak task order. Jev's risk score is advisory; no concrete reason to override it.
