@@ -113,3 +113,11 @@ test('while Try again reads, the notice and its button are gone, and come back i
   await settle();
   expect(notices()).toHaveLength(1);
 });
+
+test('a failed first gym read shows a dash for the streak stats, not 0', async () => {
+  mockStreak.mockImplementation(badRequest);
+  const tree = await renderProfile();
+  const values = stats(tree).map((n) => String(n.props.value));
+  expect(values.join(',')).toBe('—');
+  expect(values.includes('0')).toBe(false);
+});

@@ -21689,3 +21689,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:23 Notifications off by default question: parked for Isa in OWNER_CHECKS_phase4.md. Reminder switches stay as they are. Nothing is scheduled until iOS permission is granted. Changing defaults is a product call, not a loop fix.
 - 2026-12-11 01:23 Failed first streak read showing 0 instead of a dash conflicts with the existing decision 'Unknown numbers show a dash, never zero'. Treated as a real bug to confirm in the next soak round in profile/index.tsx, then fix with one test if confirmed.
 - 2026-12-11 01:23 Weekly summary and Thinking of leaving share the calendar icon: duplicate icon only, left as is.
+- 2026-12-11 01:25 Row 41 set to PARTIAL, not BUILT: the WHOOP and Apple Health artwork is not in the repo, and the 8 Dec strict rule only allows a login, account or payment step to stay open. Download is not a login step, so try it first (next list item 4).
+- 2026-12-11 01:25 The streak dash fix uses the existing decision 'Unknown numbers show a dash, never zero'. It does not override any Isa decision.
+- 2026-12-11 01:25 Notifications list: taps during the default-switch flash can overwrite saved settings, so the loading state is fixed before more soak files. The reminder-on-by-default question stays open in OWNER_CHECKS_phase4.md.
+- 2026-12-11 01:25 Soak counter stays at 2 of 10 until round 602 is checked. Any bug found resets it to 0.
+- 2026-12-11 01:25 Chose round 602 (profile streak dash) because it is the next item in the notes and the rule 'unknown numbers show a dash, never zero' is already a decision.
+- 2026-12-11 01:25 Kept the prompt to 5 numbered steps, as the loop rule requires, after the last prompt was rejected for having 8.
+- 2026-12-11 01:25 Left the reminder-switches-on-by-default question with Isa (Blocked on Isa); no code change for it.
+- 2026-12-11 01:25 Row 41 artwork stays parked in OWNER_CHECKS_phase4.md; it needs Isa's login.

@@ -8,19 +8,22 @@ import { Text } from '@/components/primitives/Text';
 import { color, space } from '@/lib/design/tokens';
 
 export type StreakCounterProps = {
-  days: number;
+  /** null when the streak is unknown (no read has landed); shows a dash, not 0. */
+  days: number | null;
   active?: boolean;
   caption?: string;
 };
 
 export function StreakCounter({ days, active = true, caption }: StreakCounterProps) {
   const { t } = useTranslation();
-  const label = caption ?? t('gym.dayStreak', { count: days });
+  const label = caption ?? t('gym.dayStreak', { count: days ?? 0 });
+  const lit = active && days != null && days > 0;
+  const shown = days ?? '—';
   return (
-    <View style={{ alignItems: 'center', gap: space.xs }} accessibilityLabel={`${days} ${label}`}>
-      <StreakFlame size={44} active={active && days > 0} />
-      <Text variant="statLarge" color={active && days > 0 ? color.label : color.tertiaryLabel}>
-        {days}
+    <View style={{ alignItems: 'center', gap: space.xs }} accessibilityLabel={`${shown} ${label}`}>
+      <StreakFlame size={44} active={lit} />
+      <Text variant="statLarge" color={lit ? color.label : color.tertiaryLabel}>
+        {shown}
       </Text>
       <Text variant="caption" color={color.label} style={{ textTransform: 'uppercase', letterSpacing: 1 }}>
         {label}

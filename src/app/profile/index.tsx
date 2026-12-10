@@ -88,6 +88,9 @@ export default function ProfileScreen() {
   // A read again over stats a read already settled keeps them on screen.
   const [gymSettled, setGymSettled] = useState(false);
   if (!gymSettled && !gymLoading) setGymSettled(true);
+  // Until a read on this screen lands, the store's zeros are not the user's streak: show a dash.
+  const [gymRead, setGymRead] = useState(false);
+  if (!gymRead && !gymLoading && !gymError) setGymRead(true);
   const { exporting, exportData } = useExportShare();
   const appleHealthEnabled = useSettingsStore((s) => s.appleHealthEnabled);
 
@@ -152,16 +155,16 @@ export default function ProfileScreen() {
                   title={t('profile.streak')}
                   glyph={<FlameGlyph size={GLYPH_SIZE} active tint={categoryAccent.streak} />}
                 />
-                <StreakCounter days={streak.current} />
+                <StreakCounter days={gymRead ? streak.current : null} />
               </View>
             </Card>
 
             {/* Streak stats */}
             <Card variant="elevated">
               <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-                <Stat value={streak.longest} label={t('profile.longest')} size="medium" align="center" />
-                <Stat value={streak.totalGymDays} label={t('profile.totalDays')} size="medium" align="center" />
-                <Stat value={streak.freezesAvailable} label={t('profile.freezes')} size="medium" align="center" />
+                <Stat value={gymRead ? streak.longest : '—'} label={t('profile.longest')} size="medium" align="center" />
+                <Stat value={gymRead ? streak.totalGymDays : '—'} label={t('profile.totalDays')} size="medium" align="center" />
+                <Stat value={gymRead ? streak.freezesAvailable : '—'} label={t('profile.freezes')} size="medium" align="center" />
               </View>
             </Card>
           </>
