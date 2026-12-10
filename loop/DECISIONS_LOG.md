@@ -21776,3 +21776,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:46 label-scan.tsx is queued as soak file 6, since the round 618 report flagged it as an unchecked account switch risk. It is not run this round, so a single read-only round covers one file.
 - 2026-12-11 01:46 Read-only round: no tests run, as the soak rules require. The automatic 'tests not run' flag is expected and is not a reason to add tests.
 - 2026-12-11 01:46 Round 620 checkpoint stays as planned: full tsc and full Jest, no file changes.
+- 2026-12-11 01:47 Chose the scheduled checkpoint (round 620) because the notes set it as the next step after the quick-add read; Jev also ranks it first.
+- 2026-12-11 01:47 The round 619 'tests not run' flag is expected for a read-only soak round (existing decision); no follow-up fix round needed.
+- 2026-12-11 01:47 Soak counter moves 0 to 1 of 10 (round 619 found no bug). It stays at 1 only if the round 620 checkpoint is green; a red checkpoint resets it to 0.
+- 2026-12-11 01:47 Stop is not allowed: Row 31 soak exit rule is not met.
