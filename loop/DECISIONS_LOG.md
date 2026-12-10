@@ -21754,3 +21754,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:40 Chose the gymStreak Try again test over soak file 3. Reason: it is a named, documented test gap on a path that a failed read exercises, and the 613 checkpoint is green, so the test is the cleanest next step. Jev's ranking agrees.
 - 2026-12-11 01:40 Round 613 checkpoint recorded as green (tsc 0 errors, Jest 756 suites and 6,204 tests passing). Soak counter stays 0 of 10 because the checkpoint was not a soak round.
 - 2026-12-11 01:40 Prompt kept to 5 numbered steps and limited to one test file, per the 5 step cap and the test-only rule for this gap.
+- 2026-12-11 01:41 Round 615 runs soak file 3 as read only, per the plan in the notes; no tests, because clean soak rounds run no tests.
+- 2026-12-11 01:41 The notice-vanishing bug on streak detail is logged for the next round, not fixed now, so this round stays a clean soak round and Jev's preference is kept.
+- 2026-12-11 01:41 The gymStreak Try again test from round 614 is treated as green (7 of 7 passing, tsc 0 errors), so the soak counter stays at 0 until a clean soak file round finishes.
+- 2026-12-11 01:41 Jev suggested a different order; kept the plan because the notes list soak file 3 next and Jev's confidence is low.
