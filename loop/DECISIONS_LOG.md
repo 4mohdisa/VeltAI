@@ -21520,3 +21520,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:29 Kept history.tsx as the next file, because the handover and last report both name it as next.
 - 2026-12-11 00:29 Kept the soak as a clean no-change hunt with no tests run, per the accepted decision for clean rounds.
 - 2026-12-11 00:29 Condensed the notes to stay under 600 words; full detail stays in the existing owner, known issues and soak log files.
+- 2026-12-11 00:29 Chose the next soak read: the soak is the only PARTIAL row and it is at 8 of 10, so one more clean file keeps the exit rule moving.
+- 2026-12-11 00:29 Treated the auto flag on round 563 as a false positive: a clean soak round runs no tests by the notes rule, and the report said so.
+- 2026-12-11 00:29 Kept the prompt to 5 numbered steps and named the branch rule, as the notes require.
+- 2026-12-11 00:29 Told Claude Code to report 'no tests (clean round)' explicitly so the next check does not flag the round again.
+- 2026-12-11 00:29 Condensed the notes to stay under 600 words. No decision, blocked item or owner check was dropped.
