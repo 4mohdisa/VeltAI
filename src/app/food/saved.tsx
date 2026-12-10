@@ -5,7 +5,7 @@
 // A failed load with nothing saved on the device shows ErrorState, not the empty
 // copy; a failed refresh over rows already shown keeps them under LoadFailedNotice.
 // Reached from the add-menu's "My dishes" card.
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -30,11 +30,18 @@ import { openFoodDetail, type DetailItem } from '@/lib/food/detailSubject';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { formatDecimal } from '@/lib/units';
 import { closeOrFallback, usePushOnce } from '@/lib/nav';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import type { MealSlot, SavedFood } from '@/lib/mock/data';
 
 const toEditable = (f: SavedFood): DetailItem => ({ id: f.id, ...foodItemFromSaved(f) });
 
+// A search typed by one account belongs to that account: a sign out or a switch of account starts the sheet afresh.
 export default function SavedFoodsScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <SavedFoods key={session} />;
+}
+
+function SavedFoods() {
   const { t } = useTranslation();
   // Slot targeting from the food log's per-meal "+" (via the add menu).
   const { slot } = useLocalSearchParams<{ slot?: string }>();

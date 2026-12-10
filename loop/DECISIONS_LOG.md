@@ -21788,3 +21788,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:49 The automatic 'type check or tests not run' flag covers a read-only soak round with no file changes. Per the decision that clean soak rounds run no tests, no test run is needed. Not spending a closing check round on it.
 - 2026-12-11 01:49 Did not open src/app/food/ myself; the step tells Claude Code to list and sort it, since the previous report did not list the folder.
 - 2026-12-11 01:49 Still open from earlier: unknown Settings stat read as 'em dash, Longest'; no busy indicator during Try again on streak screens; OWNER_CHECKS_phase4.md lines 269 to 271 overlap (owner merge).
+- 2026-12-11 01:50 Soak bug rule applies: a real bug found by a read round resets the counter to 0 and needs a test-first fix round (round 623).
+- 2026-12-11 01:50 The report's claim that the sheet stays open across a switch is not checked; the test will show whether the bug is reachable. Search text is kept as a real bug because it shows another account's search.
+- 2026-12-11 01:50 Unsave confirm dialog concern is parked as a possible same-class issue; the server refuses non-owner deletes, so it is not a blocker for this round.
+- 2026-12-11 01:50 The loop flag 'tests not run' covers the read-only round 622 with no file changes, which needed no tests (decision from round 621).
+- 2026-12-11 01:50 Soak folder src/app/food/ is complete after saved.tsx; the next soak folder is chosen in the round after the fix and checkpoint.
