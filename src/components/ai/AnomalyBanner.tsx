@@ -16,6 +16,8 @@ import { Text } from '@/components/primitives/Text';
 import type { AIAnomaly } from '@/lib/api';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { accent, color, radius, space, surface } from '@/lib/design/tokens';
+import { queueSession } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 
 export function AnomalyBanner(props: {
   anomalies: AIAnomaly[];
@@ -29,6 +31,8 @@ export function AnomalyBanner(props: {
   const reduceMotion = useReduceMotion();
   const [hidden, setHidden] = useState(false);
   const [anim] = useState(() => new Animated.Value(0));
+  // One close at a time: a second tap in the same frame, before the banner hides, dismisses nothing again.
+  const [oncePerClose] = useState(() => ownerGuard(queueSession));
 
   const visible = anomalies.length > 0 && !hidden;
 
@@ -50,10 +54,11 @@ export function AnomalyBanner(props: {
       ? anomalies[0].title ?? t('insights.anomaly.fallbackTitle')
       : t('insights.anomaly.bannerCount', { count: anomalies.length });
 
-  const closeAll = () => {
-    setHidden(true);
-    anomalies.forEach((a) => onDismiss(a.id));
-  };
+  const closeAll = () =>
+    oncePerClose(queueSession(), async () => {
+      setHidden(true);
+      anomalies.forEach((a) => onDismiss(a.id));
+    });
 
   return (
     <Animated.View

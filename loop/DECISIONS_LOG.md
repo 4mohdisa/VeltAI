@@ -22154,3 +22154,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:55 Kept the Settings streak rule: Try again is hidden, not disabled, while the read runs, so the failed notice leaves as the existing test expects.
 - 2026-12-11 06:57 Moved the checkpoint from 705 to 702 because the 701 change touched a screen mounted by several suites, and the latest report says those suites are unchecked. Reason: a shared screen change needs a full run before more soak work.
 - 2026-12-11 06:57 Kept Jev's top choice (run) and the next soak task order. Jev's risk score is advisory; no concrete reason to override it.
+- 2026-12-11 06:58 Chose the anomaly banner over LoadFailedNotice: it is a known bug with no test, and the soak rule favours fixing confirmed bugs first (Jev 98% run agrees).
+- 2026-12-11 06:58 Set soak counter to 3: the 702 checkpoint was green and covers round 701; the 702 report did not state the counter.
+- 2026-12-11 06:58 Prompt limited to one component and exact Jest paths; the full suite waits for the 705 checkpoint.
+- 2026-12-11 06:58 Rows 36, 39, 41 and 42 remain BUILT; no row is DIFFERENT or PARTIAL, so stop is still blocked only by the soak exit rule.

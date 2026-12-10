@@ -4,7 +4,8 @@
 import { AnomalyBanner } from '@/components/ai/AnomalyBanner';
 import { AnomalyCard } from '@/components/ai/AnomalyCard';
 import type { AIAnomaly } from '@/lib/api';
-import { allText, renderScreen } from './helpers';
+import en from '@/lib/i18n/locales/en.json';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => true) }));
 
@@ -32,6 +33,24 @@ test('AnomalyBanner shows the shared error copy instead of anomalies when the in
   const text = allText(tree);
   expect(text).toContain('Something went wrong');
   expect(text).not.toContain('Unusual spike in sodium');
+});
+
+test('closing the AnomalyBanner twice in the same frame sends each dismiss once', () => {
+  const onDismiss = jest.fn();
+  const second: AIAnomaly = { ...FIXTURE, id: 'anomaly-2' };
+  const tree = renderScreen(
+    <AnomalyBanner anomalies={[FIXTURE, second]} isError={false} onPress={jest.fn()} onDismiss={onDismiss} />,
+  );
+
+  const [close] = findAll(tree, (p) => p.accessibilityLabel === en.insights.anomaly.dismiss && typeof p.onPress === 'function');
+  const tap = close.props.onPress as () => void;
+  act(() => {
+    tap();
+    tap();
+  });
+
+  expect(onDismiss.mock.calls.map(([id]) => id)).toStrictEqual(['anomaly-1', 'anomaly-2']);
+  expect(findAll(tree, (p) => p.accessibilityLabel === en.insights.anomaly.dismiss)).toHaveLength(0);
 });
 
 test('AnomalyCard shows the fixture anomaly title and body', () => {
