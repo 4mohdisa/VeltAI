@@ -1,19 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 624)
+# Lume Loop Notes: Phase 4 (round 625)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git commands by Claude Code. Prompts: max 5 numbered steps. One follow-up per flagged task. Never touch src/components/body, BODY3D_PLAN.md or body3d. Every prompt must say: work only on loop/phase4, no branch switch, push, merge or main.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
-- Row 31 soak: counter 0 of 10. Round 622 found saved.tsx search-text bug; round 623 fixed it test first (2 of 2 new tests pass, 12 suites and 39 tests for saved and hooks pass, 6 other saved-dish suites with 96 tests pass, tsc 0). Full Jest not yet run after the fix.
-- Round 620 checkpoint green: tsc 0; Jest 757 suites, 6,208 tests.
+- Row 31 soak: counter 0 of 10.
+- Round 624 checkpoint green: tsc 0; Jest 758 suites, 6,210 tests. Includes saved.tsx fix from 623.
 - Go race 50 packages ok (round 596).
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 624: full checkpoint (full tsc and full Jest), no file changes.
-2. If green, choose the next soak folder after src/app/food/ and track it in loop/SOAK_READ_phase4.md.
+1. Round 625: checkpoint (tsc and full Jest, no file changes).
+2. If green, soak src/app/gym/ in sorted order, starting at the first file not yet logged in loop/SOAK_READ_phase4.md.
 3. If red, counter stays 0; fix test first in the next round.
-4. A soak bug resets the counter to 0 and gets a test-first fix round. A red checkpoint sets the counter to 0.
+4. A soak bug resets the counter to 0 and gets a test-first fix round.
 5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -41,10 +41,10 @@ Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk firs
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1 and LUME_TEST_DATABASE_URL on the command line (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes; compare booleans or counts. Keying a screen remounts it: re-look-up nodes after an account switch. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon. Unknown Settings stat reads as 'em dash, Longest'; neither streak screen shows busy indicator during Try again. Unsave dialog across switch: unchecked.
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon. Unknown Settings stat reads as 'em dash, Longest'; neither streak screen shows busy indicator during Try again. Unsave dialog across switch: unchecked. label-scan.tsx may keep a captured photo across an account switch: unchecked.
 
 ## Loop log
-600 to 612: profile, notifications list, quiet hours and SettingsList fixes; soak fixes at 608 and 609; checkpoint 610 failed, fixed at 612. 613 full checkpoint green. 614 gymStreak Try again tests. 615 to 617 soak files 3 and 4 (617 found photo-capture bug). 618 photo-capture fixed test first. 619 soak file 5 quick-add, no bug, counter 1. 620 checkpoint green. 621 soak file 6 label-scan.tsx, no bug, counter 2. 622 saved.tsx read: search text survives account switch (bug, counter reset to 0). 623 saved.tsx fixed test first, 2 new tests pass, full Jest not yet run. 624 full checkpoint (pending).
+600 to 612: profile, notifications list, quiet hours and SettingsList fixes; soak fixes at 608 and 609; checkpoint 610 failed, fixed at 612. 613 full checkpoint green. 614 gymStreak Try again tests. 615 to 617 soak files 3 and 4 (617 found photo-capture bug). 618 photo-capture fixed test first. 619 soak quick-add, no bug. 620 checkpoint green. 621 label-scan.tsx, no bug. 622 saved.tsx search text bug (counter reset). 623 saved.tsx fixed test first. 624 full checkpoint green (758 suites, 6,210 tests). 625 checkpoint (pending).
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. src/app/food/ fully read. Next: round 624 checkpoint, then choose the next soak folder.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. src/app/food/ fully read. Next: src/app/gym/ in sorted order.

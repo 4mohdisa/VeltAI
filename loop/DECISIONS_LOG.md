@@ -21796,3 +21796,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:51 Chose the full checkpoint first: the round 623 report ran only the changed tests and did not run full Jest, so the automatic flag is handled by a full run with no file changes.
 - 2026-12-11 01:51 Kept the soak counter at 0 because a checkpoint is not a clean soak round and the saved.tsx fix is not yet confirmed by a full run.
 - 2026-12-11 01:51 Did not fix failures in the checkpoint round so a red result stays a clean report for the next fix round.
+- 2026-12-11 01:52 Chose the checkpoint because the LOOP NOTE says this round is a checkpoint; the round 624 report was green, so the soak counter stays at 0 and this run is a second confirmation.
+- 2026-12-11 01:52 Set the next soak folder to src/app/gym/ (sorted order) as the report suggested; it is the next folder after src/app/food/.
+- 2026-12-11 01:52 Kept the rule that a checkpoint with no files changed does not add a PASS line, so the counter stays at 0 of 10.
+- 2026-12-11 01:52 Kept the unsave dialog and label-scan photo checks open as Parked/Not fixed; they are not tested this round.
+- 2026-12-11 01:52 Did not treat the duplicate OWNER_CHECKS lines 269 to 271 as urgent; they wait until Isa acts.
