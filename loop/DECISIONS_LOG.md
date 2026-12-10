@@ -21607,3 +21607,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:02 Glyph task kept first because it is the only open item in row 41 and the handover names it as NEXT.
 - 2026-12-11 01:02 Row 41 close-out and the full checkpoint wait for the next rounds so each prompt stays small and within the step limit.
 - 2026-12-11 01:02 The settled heart glyph question in OWNER_CHECKS_phase4.md is left for the manager to update, as the prompt forbids edits to that file.
+- 2026-12-11 01:03 Round 585 is a checkpoint because the loop note requires one (last full run was round 570). Chose the one-thing checkpoint prompt with no file changes.
+- 2026-12-11 01:03 Row 41 stays PARTIAL. The WHOOP and Apple artwork files are missing, not just unverified. Decide next round whether they are owner checks or deliverables.
+- 2026-12-11 01:03 Heart glyph question (OWNER_CHECKS line 270) can close: the Apple Health card and the Settings switch both use the link icon now. Closing it is a file edit for a later round.
+- 2026-12-11 01:03 Jev signal (run 93%) agrees with the plan. No reason to override.
+- 2026-12-11 01:03 Rule for prompts raised to 8 steps and up to 3 same-kind screens, per Isa's 26 Nov override. The 5-step cap in the notes is older and is replaced.
