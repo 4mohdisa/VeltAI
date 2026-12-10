@@ -22062,3 +22062,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:23 Full checkpoint kept as the next action after row 41 closes, because rounds 676 to 682 changed components and tests without a full run.
 - 2026-12-11 06:23 The lb range copy ('66 to 661 lb' while 66 lb is refused) and the 0.45359237 versus 0.453592 conversion mismatch are copy or precision fixes that need Isa's English call; parked, not changed.
 - 2026-12-11 06:23 Row 36 _raw deletion and the English-only CLAUDE.md line stay with Isa (OWNER_CHECKS_phase4.md).
+- 2026-12-11 06:24 Chose the checkpoint first: the last report did not run tsc or the full Jest suite, and round 676 changes are still unverified. This is the one follow-up allowed for the flagged report.
+- 2026-12-11 06:24 Row 41 to be marked BUILT with 'owner check pending': the only open items are WHOOP and Apple Health downloads that need Isa's terms acceptance, which is an owner step under the brief.
+- 2026-12-11 06:24 The WHOOP glyph question is parked, not fixed, because it is a visual choice and the brief keeps the Phase 1 look.
+- 2026-12-11 06:24 The Food tab soak follows the checkpoint, so the soak starts from a green baseline.
