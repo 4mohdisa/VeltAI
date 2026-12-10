@@ -21659,3 +21659,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:15 Full checkpoint chosen next because the last checkpoint was round 585 and the change touched a shared Settings test.
 - 2026-12-11 01:15 Heart glyph owner question closed: no heart icon remains in Settings or on the Apple Health card.
 - 2026-12-11 01:15 Strava spinner and WHOOP and Apple artwork stay parked or owner checks; they do not block the soak.
+- 2026-12-11 01:17 Round 596 checkpoint is green (tsc 0, Jest 754 suites and 6,195 tests, Go race 50 packages), so the soak can continue from counter 0 of 10.
+- 2026-12-11 01:17 Next soak file is src/app/profile/integrations.tsx, because it holds the Strava, WHOOP and Apple Health cards changed in rows 36, 39 and 41 and was not read in the soak yet.
+- 2026-12-11 01:17 Clean soak rounds run no tests, per the existing decision, so this round checks code only.
+- 2026-12-11 01:17 Heart glyph line in Not fixed is closed (round 595), so it is removed from the notes; the Strava spinner and missing logo on device stay parked.
+- 2026-12-11 01:17 Row 41 stays BUILT with owner check pending (artwork downloads are Isa's steps), so it does not block the soak.
