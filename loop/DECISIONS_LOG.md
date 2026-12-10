@@ -21763,3 +21763,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:42 The report's NEXT item (Settings unknown stat spoken label) stays Parked. It was already logged in round 608 and in the Parked list, so it is not a new soak fix.
 - 2026-12-11 01:42 Round 616 uses a named test first and no new strings, so no English-only key is added.
 - 2026-12-11 01:42 The report's note that Freezes is read label first while Longest and Sessions are read number first is a wording item and stays Parked.
+- 2026-12-11 01:43 Round 616 streak notice: chose option (a), keep current behaviour. Settings hides the notice while Try again reads, and profileKeepsGymStats.render.test.tsx pins it. The streak detail screen already matches, so this is not a bug. Option (b) would reverse a tested decision on two screens, and this round does not do that.
+- 2026-12-11 01:43 Jev said ask at 85%. Kept run because the report gives a concrete reason Jev cannot see: a passing test pins the behaviour, and the only fix would break it. Ask is not allowed under the brief.
+- 2026-12-11 01:43 Round 616 flag (tests not run) closed: no code changed, and the streak Try again tests passed 7 of 7 at round 614.
+- 2026-12-11 01:43 Soak counter stays at 0 of 10. Round 616 ran no tests and changed nothing, so it does not count as a clean soak round. Round 617 is the first to count.
