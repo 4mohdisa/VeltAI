@@ -21860,3 +21860,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:21 Next full checkpoint due at round 645 (every 5 rounds). Red keeps the counter at 0.
 - 2026-12-11 05:21 Clean soak rounds run no tests, per the existing decision. The round 637 flag closes with the 640 checkpoint, per the existing decision.
 - 2026-12-11 05:21 Notes condensed to fit the 600 word limit. Blocked and parked items are kept, merged where they repeat.
+- 2026-12-11 05:22 Round 642 is the soak of src/app/index.tsx, the next file in the soak order and the first file with no line in the soak log.
+- 2026-12-11 05:22 Round 641 (insights.tsx) was flagged for no tests run. The notes rule says a flagged clean soak round is resolved by the next checkpoint at 645, so no test run now.
+- 2026-12-11 05:22 Clean soak rounds run no tests, and checkpoints run full tsc and Jest every 5 rounds, so the soak continues without a full run now.
+- 2026-12-11 05:22 Prompt capped at 5 steps and names exact files and test paths, per the notes.

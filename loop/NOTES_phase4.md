@@ -1,18 +1,18 @@
-# Lume Loop Notes: Phase 4 (round 641)
+# Lume Loop Notes: Phase 4 (round 642)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts max 5 steps. No git by Claude Code. Reports say checked and passed, never verified.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
-- Row 31 soak: counter 3 of 10 (638 and 639 clean, 640 checkpoint green). Counter was reset at 637, so 634 and 636 do not count.
+- Row 31 soak: counter 3 of 10. 638 and 639 clean. 640 checkpoint green. 641 insights.tsx clean but flagged (no tests run); it is resolved at checkpoint 645. Counter stays 3 until then.
 - Last green checkpoint: round 640 (tsc 0; Jest 760 suites, 6,216 tests). Go race 50 packages ok (round 596).
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 641: soak src/app/insights.tsx (first in-app file with no line in loop/SOAK_READ_phase4.md).
+1. Round 642: soak src/app/index.tsx (no line in loop/SOAK_READ_phase4.md yet).
 2. A soak bug resets the counter to 0 and gets a test-first fix round.
-3. Checkpoint every 5 rounds (next 645): full tsc and full Jest, no file changes. Red keeps the counter at 0.
-4. Then soak in order: src/app/index.tsx, onboarding screens, legal/privacy.tsx, legal/terms.tsx, profile/about.tsx, profile/account.tsx.
+3. Checkpoint at 645: full tsc and full Jest, no file changes. Red keeps the counter at 0.
+4. Then soak in order: onboarding screens, legal/privacy.tsx, legal/terms.tsx, profile/about.tsx, profile/account.tsx.
 5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -44,7 +44,7 @@ Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk firs
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths. Go needs -count=1 and LUME_TEST_DATABASE_URL (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes. Keying a screen remounts it. Files under assets/brand must be in BRAND_ASSETS.md with SHA-256. No Prettier config: ESLint only. allText() returns JSON text. No git for Claude Code: check changed files with a /tmp marker and find -newer.
 
 ## Soak
-Counter 3 of 10. Log: loop/SOAK_READ_phase4.md. Done and clean or fixed: all gym and food files in src/app (22 files). Next: src/app/insights.tsx, then the list in Next item 4.
+Counter 3 of 10. Log: loop/SOAK_READ_phase4.md. Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx (641, pending checkpoint 645). Next: src/app/index.tsx, then the list in Next item 4.
 
 ## Loop log
-613 full checkpoint green. 617 photo-capture bug, fixed 618. 622 saved.tsx search bug, fixed 623. 626 and 627 exercise-progress missing values, fixed. 628 and 629 freeze.tsx notice bug, fixed. 630 full checkpoint green. 631 history.tsx bug, counter reset, fixed 632. 633 log-session.tsx bug fixed. 634 muscles.tsx clean. 635 full checkpoint green. 636 new-template.tsx clean. 637 schedule.tsx bug fixed (counter reset). 638 session.tsx clean. 639 templates.tsx clean. 640 full checkpoint green (760 suites, 6,216 tests). 641 insights.tsx soak due.
+631 history.tsx bug, counter reset, fixed 632. 633 log-session.tsx bug fixed. 634 muscles.tsx clean. 635 full checkpoint green. 636 new-template.tsx clean. 637 schedule.tsx bug fixed (counter reset). 638 session.tsx clean. 639 templates.tsx clean. 640 full checkpoint green (760 suites, 6,216 tests). 641 insights.tsx clean, flagged for no tests (resolved at 645). 642 index.tsx soak due.
