@@ -4,6 +4,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
 import GymHistoryScreen from '@/app/gym/history';
 import { useGymStore } from '@/lib/data/gymStore';
+import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
 const mockListSessions = jest.fn();
@@ -53,4 +54,17 @@ test('a first read with nothing held still shows the loading state, not the empt
   mockListSessions.mockReturnValue(new Promise(() => undefined));
   const tree = render();
   expect(findAll(tree, (p) => p.children === 'No sessions yet')).toHaveLength(0);
+});
+
+test('a failed read over held sessions shows the load failure with Try again above them', async () => {
+  useGymStore.setState({ sessions: [{ id: 's1', date: 'Today', day: '2026-12-09', durationMin: 45, effort: null, notes: NOTE }] });
+  mockListSessions.mockRejectedValue(Object.assign(new Error('Bad request'), { status: 400 }));
+  const tree = render();
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
+
+  expect(findAll(tree, (p) => p.children === en.gym.loadFailed).length > 0).toBe(true);
+  expect(findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function').length > 0).toBe(true);
+  expect(findAll(tree, (p) => p.children === NOTE).length > 0).toBe(true);
 });

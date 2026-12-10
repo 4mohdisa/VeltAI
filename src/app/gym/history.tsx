@@ -50,7 +50,10 @@ export default function GymHistoryScreen() {
           message={t('gymHistory.emptyMessage')}
         />
       ) : (
-        <Card variant="elevated" padded={false}>
+        <>
+          {/* A failed read over sessions already held: they stay, labelled as not current. */}
+          {!loading && error ? <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} /> : null}
+          <Card variant="elevated" padded={false}>
           {sessions.map((session, i) => (
           <View
             key={session.id}
@@ -88,7 +91,8 @@ export default function GymHistoryScreen() {
             ) : null}
           </View>
           ))}
-        </Card>
+          </Card>
+        </>
       )}
     </Screen>
   );

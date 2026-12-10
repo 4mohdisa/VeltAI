@@ -21819,3 +21819,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:09 Round 631 soaks history.tsx next, following the sorted order in NOTES. Jev's advisory run score agrees.
 - 2026-12-11 05:09 Clean soak round: no tests and no code edits, as the Decisions list requires.
 - 2026-12-11 05:09 A soak bug found in this round is logged only and resets the counter; the fix goes to a test-first round after this one.
+- 2026-12-11 05:09 Chose the test-first fix for the history.tsx:44 bug the soak round logged, because a soak bug must get a test-first fix before the next soak file.
+- 2026-12-11 05:09 The automatic flag on the last report is not a failure: round 631 was a clean soak read that runs no tests by design. The fix round runs the type check and the changed tests, so no follow-up round is needed.
+- 2026-12-11 05:09 Kept the prompt at 5 steps, per the earlier decision in these notes, although the brief allows up to 8.
+- 2026-12-11 05:09 Soak counter stays at 0 until the fix lands and 10 clean rounds follow.
