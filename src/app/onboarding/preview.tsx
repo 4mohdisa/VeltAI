@@ -10,7 +10,7 @@ import { Button } from '@/components/forms';
 import { Text } from '@/components/primitives/Text';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { color, motion, space } from '@/lib/design/tokens';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import { TRIAL_DAYS } from '@/lib/billing/purchases';
 
@@ -25,6 +25,7 @@ export default function PreviewScreen() {
   const dietary = useOnboardingStore((s) => s.dietary_requirements);
   const reduceMotion = useReduceMotion();
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
 
   const shown = cuisines.length > 4 ? cuisines.slice(0, 3) : cuisines;
   const insights: string[] = [
@@ -40,7 +41,7 @@ export default function PreviewScreen() {
       title={t('onboarding.preview.title')}
       footer={
         <View style={{ gap: space.sm }}>
-          <Button title={t('onboarding.preview.createAccount')} onPress={() => navigate('/onboarding/signup')} />
+          <Button title={t('onboarding.preview.createAccount')} onPress={() => pushOnce('/onboarding/signup')} />
           <Text variant="footnote" color={color.secondaryLabel} style={{ textAlign: 'center' }}>
             {t('onboarding.preview.trialNote', { days: TRIAL_DAYS })}
           </Text>
