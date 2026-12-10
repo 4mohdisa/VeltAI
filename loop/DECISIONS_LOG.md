@@ -21846,3 +21846,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:17 Chose the session soak over checkpoint because the checkpoint is due at 640 and the soak counter needs clean rounds first.
 - 2026-12-11 05:17 Parked: a day set to a workout that is later deleted keeps the old copy until the screen is reopened (post launch, low impact).
 - 2026-12-11 05:17 Notes condensed to fit the 600 word limit; no items dropped, only merged.
+- 2026-12-11 05:19 Round 639 soaks templates.tsx, the last file on the soak list, as the notes ask.
+- 2026-12-11 05:19 Clean soak rounds 634, 636 and 638 stay flagged until the round 640 checkpoint, as the notes decided.
+- 2026-12-11 05:19 Counter stays at 0 of 10; a clean read does not count until the checkpoint resolves it.
+- 2026-12-11 05:19 Session.tsx small items (unknown sets shown as '?', em dash in empty value box) are parked, not fixed in a clean round.
+- 2026-12-11 05:19 Auto flag on the last report (tests not run) is covered by the clean read rule and the round 640 checkpoint, so no test run is forced now.
