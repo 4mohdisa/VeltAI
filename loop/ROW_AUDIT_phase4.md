@@ -49,3 +49,20 @@ Tests run this round: 13 Jest files, 147 of 147 tests passed (the 13 files named
 
 Result: items 1 to 3 DONE and tested, item 4 DONE without a test. Status PARTIAL until the item 4 guard test exists. Device check of Log weight stays in OWNER_CHECKS_phase4.md (Row 39).
 Row 39 follow-up round 572 (11 Dec 2026): BUILT. Item 4 now has a guard, src/__tests__/bodyProgressNoDrawing.test.ts (fails when a screen uses bodyProgressInputs or progress.ts imports react-native or src/components/body). Mutation checks, each file restored byte for byte: item 1, saveWeighIn without api.bodyWeight.create fails 12 tests in weighIns.test.ts and goalsLogWeight.render.test.tsx; item 2, no Health merge in weightProgress.ts fails 4 of 10 in goalsProgressHealth.render.test.tsx; item 3, no clamp in progress.ts fails 1 of 19 in bodyProgressInputs.test.ts. After restore: 11 Jest files, 130 of 130 tests pass; tsc 0 errors; Go -race tests/goals and internal/goals ok.
+
+## Row 41 audit round 574
+
+Audit only, 11 Dec 2026: no code changed, nothing built, no mutation checks (the row is not complete, so they would not change the result).
+
+1. Download the official assets from each brand's own guidelines page: Strava (Connect with Strava button and logo, Powered by Strava attribution), WHOOP (developer brand guidelines), Apple (Apple Health icon or Works with Apple Health badge).
+   MISSING in part. In the repo: only assets/brand/strava/api_logo_cptblWith_strava_stack_orange.svg (the Compatible with Strava logo). Not in the repo: the Connect with Strava button file and the Powered by Strava logo file. Both are public zips on developers.strava.com that need no login and no terms page, so item 4 does not cover them; they were moved to owner checks in rounds 459 to 468 (OWNER_CHECKS_phase4.md lines 266 and 268). WHOOP and Apple Health files are also absent, correctly parked under item 4. Test for the part that exists: src/__tests__/brandAssets.test.ts ("assets/brand holds at least the Strava file").
+2. Save under assets/brands/ with a README noting the source URL and usage rules.
+   DONE, with two accepted path differences: the folder is assets/brand/ (as the row's files column says) and the record is BRAND_ASSETS.md at the repo root, with source URL, rules and SHA-256 per file. Test: src/__tests__/brandAssets.test.ts (fails when a file under assets/brand is not recorded or its SHA-256 differs).
+3. Use them on the Connected apps screen and any import or source labels, at the sizes the guidelines allow.
+   MISSING in part. Done: the Compatible with Strava logo through BrandIcon (src/components/display/BrandIcon.tsx:16) on the Connected apps Strava card (src/app/profile/integrations.tsx:326) and on Strava sessions in gym history (src/app/gym/history.tsx:78); tests: src/components/display/BrandIcon.render.test.tsx, src/__tests__/render/integrations.render.test.tsx, src/__tests__/render/gymHistory.render.test.tsx. Not done: the Strava connect action is the app's own Button with the words Connect with Strava (src/app/profile/integrations.tsx:57), not the official button; Powered by Strava on gym history is text, not the official file; the WHOOP and Apple Health cards still show the app's drawn glyphs (integrations.tsx, the Svg branch above line 326), and WHOOP sessions carry no source label.
+4. If a download needs accepting terms or a login, park it as an owner check with the URL.
+   DONE. WHOOP (terms on download) and Apple Health (artwork licence) are parked with their URLs in OWNER_CHECKS_phase4.md (lines 269 and 270) and recorded as parked in BRAND_ASSETS.md. Test: src/__tests__/brandAssets.test.ts ("is recorded as parked with no file", "only Strava has files until the owner checks for the others are done").
+
+Tests run: tsc 0 errors; 4 Jest files, 18 of 18 tests pass (brandAssets.test.ts, BrandIcon.render.test.tsx, integrations.render.test.tsx, gymHistory.render.test.tsx). No Go file changed, so no Go tests.
+
+Result: items 2 and 4 DONE, items 1 and 3 MISSING in part. Status PARTIAL.

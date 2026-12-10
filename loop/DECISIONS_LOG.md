@@ -21557,3 +21557,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:43 572: Row 39 follow-up chosen as the one allowed follow-up round for the flagged partial task (override 6). Jev ran 86%.
 - 2026-12-11 00:43 572: Item 4 (draw nothing) gets a source scan guard test, since no render test can prove absence of drawing.
 - 2026-12-11 00:43 572: Row 39 status decided by this round's result; if still partial, leftover goes under Parked and Row 41 audit starts.
+- 2026-12-11 00:45 573: Row 39 BUILT accepted. The 572 follow-up added a source guard test for item 4 and mutation checks for items 1 to 3, all failing as shown in the report.
+- 2026-12-11 00:45 573: Row 39 gap parked: goalsWeighInHistory.render.test.tsx still passes when saveWeighIn skips the API. Item 1 is guarded by weighIns.test.ts, so this is a test gap, not a blocker.
+- 2026-12-11 00:45 573: Row 41 audit chosen as the one row step this round, because it is the last reopened row and the notes order it next.
+- 2026-12-11 00:45 573: label-scan and custom-food typed figures fix moved to the round after the audit, to keep one task per round.
+- 2026-12-11 00:45 Round 573 prompt was rejected for having 8 numbered steps (limit 5). Rewrote it as one Row 41 audit step with 5 numbered steps.
+- 2026-12-11 00:45 Chose the Row 41 audit first because it is the last reopened row and it is the next item in NOTES. Jev ranked run at 92%, and the same choice fits the notes.
+- 2026-12-11 00:45 Soak counter stays 0. This round changes no app code, so a clean soak round is not counted yet.
