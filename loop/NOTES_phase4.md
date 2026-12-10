@@ -1,19 +1,20 @@
-# Lume Loop Notes: Phase 4 (round 610)
+# Lume Loop Notes: Phase 4 (round 612)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git commands by Claude Code. Prompts: max 8 numbered steps. One follow-up per flagged task. Never touch src/components/body, BODY3D_PLAN.md or body3d. Every prompt must say: work only on loop/phase4, no branch switch, push, merge or main.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git commands by Claude Code. Prompts: max 5 numbered steps (loop limit). One follow-up per flagged task. Never touch src/components/body, BODY3D_PLAN.md or body3d. Every prompt must say: work only on loop/phase4, no branch switch, push, merge or main.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending: WHOOP and Apple Health artwork), 42.
-- Row 31 soak: counter 0 of 10. Round 609 fixed two bugs, so the counter reset.
-- Last full checkpoint: round 599 (tsc 0, Jest 754 suites, 6,198 tests). Round 610 repeats it.
+- Row 31 soak: counter 0 of 10. Round 610 checkpoint had one red test, so the counter stays 0.
+- Round 610 checkpoint: tsc 0 errors; Jest 756 suites, 1 failing test (profileExportAccount.render.test.tsx, restore test, stale row node after round 608 Settings reset).
 - Go race 50 packages ok (round 596).
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 610: checkpoint, full tsc and full Jest, no file changes.
-2. Round 611: follow up from 609 (other gymStreak test files, Try again over kept numbers), or soak file 3 if the checkpoint is clean.
+1. Round 612 (now): fix the stale Restore purchases row lookup in profileExportAccount.render.test.tsx (test only). Rerun that file and the profile and settings render tests.
+2. Round 613: follow up on the gymStreak Try again test gap, or soak file 3 once the gate is green.
 3. One soak file per round until counter 10 of 10.
-4. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
+4. Full tsc and Jest checkpoint at round 620.
+5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device checks for rows 36, 39, 41, 42; log weight kg and lb. TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today day choice. Strava API Agreement. WHOOP logo zip and Apple Health artwork (row 41). Lines 269, 270 and 271 overlap: merge once Isa acts. Reminder switches on by default, held back only by iOS permission (Isa to confirm).
@@ -28,11 +29,11 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts.
 - Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; useGymRange old range after midnight.
 - Weigh-ins: future date accepted; non lb read as kg; 661.4 lb accepted.
-- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case (soak 609 checks it); gymStreak Try again over kept numbers; screen reader reads dash then label ('em dash, Longest').
+- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case; gymStreak Try again over kept numbers; screen reader reads dash then label ('em dash, Longest').
 - Strava connect button has no busy spinner.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. A red checkpoint keeps the soak counter at 0. Prompts capped at 5 steps after loop rejection (round 607).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1 and LUME_TEST_DATABASE_URL on the command line (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
@@ -41,7 +42,7 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --sel
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon.
 
 ## Loop log
-600 profile clean; 601 NotificationSettingsList clean; 602 profile first streak read dash (fixed); 603 notifications list waits for saved settings (fixed); 604 quiet hours row waits for load, SettingsList link rows honour disabled (fixed); 605 full render project clean; 606 row 41 parked BUILT with owner check pending; 607 prompt rejected (8 steps); 608 soak file 1: unknown streak screen reader label 'Streak not available yet' (fixed, counter 0); 609 soak file 2: profile restarts on account change, streak detail keeps numbers under notice (fixed, counter 0); 610 checkpoint: full tsc and full Jest, no changes.
+600 profile clean; 601 NotificationSettingsList clean; 602 profile first streak read dash (fixed); 603 notifications list waits for saved settings (fixed); 604 quiet hours row waits for load, SettingsList link rows honour disabled (fixed); 605 full render project clean; 606 row 41 parked BUILT with owner check pending; 607 prompt rejected (8 steps); 608 soak file 1: unknown streak screen reader label (fixed, counter 0); 609 soak file 2: profile restarts on account change, streak detail keeps numbers under notice (fixed, counter 0); 610 checkpoint: tsc 0, Jest 1 failing test (restore test); 611 fix attempt not completed (rejected or incomplete); 612 fix stale restore row lookup (test only).
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 611 follow up from 609, or soak file 3 if round 610 is clean.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 612 test fix, then soak file 3 once the gate is green.

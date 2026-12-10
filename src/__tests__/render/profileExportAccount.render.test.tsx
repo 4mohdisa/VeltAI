@@ -165,14 +165,15 @@ test("the same account's restore still shows its toast", async () => {
 test("A's restore still waiting on StoreKit does not block B's restore", async () => {
   mockRestore.mockReturnValueOnce(new Promise(() => undefined)).mockResolvedValueOnce({});
   const tree = await render();
-  const row = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.restorePurchases)[0];
+  // Settings starts again for another account, so the row is looked up again after the switch.
+  const row = () => findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.profile.restorePurchases)[0];
   await act(async () => {
-    (row.props.onPress as () => void)();
+    (row().props.onPress as () => void)();
   });
 
   await act(() => setQueueAccount('user-b'));
   await act(async () => {
-    (row.props.onPress as () => void)();
+    (row().props.onPress as () => void)();
   });
   await settle();
 

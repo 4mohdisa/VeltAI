@@ -21741,3 +21741,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:37 Soak counter stays at 0 of 10 because round 609 was not clean and fixed two bugs.
 - 2026-12-11 01:37 Follow up tests from the 609 report (other gymStreak files, Try again over kept numbers) move to round 611 so this checkpoint stays report only.
 - 2026-12-11 01:37 No Jev signal is mentioned in the prompt. Its advice to ask or stop is not taken, since the brief forbids asking and the work is clear.
+- 2026-12-11 01:38 Round 611 fixes the red gate first: the failing test is a stale node reference after the round 608 Settings reset, so the test is updated, not the app code.
+- 2026-12-11 01:38 Soak counter stays at 0 of 10 because a red gate blocks the exit rule; rounds 600 and 601 do not count towards the reset.
+- 2026-12-11 01:38 Only the changed test file and the profile and settings render tests run this round, not the full suite, because round 610 was the checkpoint.
+- 2026-12-11 01:38 Jev ranked run highest (94%); the fix is a small test-only change, so I kept it.
+- 2026-12-11 01:38 Kept the prompt to 5 numbered steps after the loop rejected the 8 step version.
+- 2026-12-11 01:38 Test-only fix for the stale row lookup, keeping the round 608 Settings reset as the intended behaviour.
+- 2026-12-11 01:38 Soak counter stays 0 until the checkpoint gate is green again.
