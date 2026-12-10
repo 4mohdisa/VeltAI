@@ -1,6 +1,6 @@
-# Lume Loop Notes: Phase 4 (round 656)
+# Lume Loop Notes: Phase 4 (round 657)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts ONE screen per round, max 5 steps. No git by Claude Code.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts ONE screen per round, max 5 steps. No git by Claude Code. Every prompt must say: work only on loop/phase4, no branch switch, no push, no merge, never main.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
@@ -10,10 +10,10 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 - Go race 50 packages ok (round 596).
 
 ## Next
-1. Round 656: soak onboarding/cuisine.tsx. If the Continue double push is real, failing test first, then usePushOnce.
-2. Then targets, preview, index, signup, paywall; then profile/about.tsx, profile/account.tsx. Check each tap navigate is a user tap first.
+1. Round 657 (rewritten after rejection, branch rule added): soak onboarding/targets.tsx. If a double push is real, failing test first, then usePushOnce.
+2. Then preview, index, signup, paywall; then profile/about.tsx, profile/account.tsx. Check each tap navigate is a user tap first.
 3. A soak bug resets the counter to 0 and gets a test-first fix the next round.
-4. Local expo-router mocks for a usePushOnce screen must define useFocusEffect.
+4. Local expo-router mocks for usePushOnce screens must define useFocusEffect.
 5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -36,16 +36,16 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Strava connect and streak Try again and Settings have no busy indicator while reading.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. kg/lb preference reset on account switch: not checked. label-scan.tsx may keep a captured photo across an account switch: unchecked. My dishes Unsave dialog across an account switch: not checked. LegalRedirect would step back twice under StrictMode (app does not use it).
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. kg/lb preference reset on account switch: not checked. label-scan.tsx may keep a captured photo across an account switch: unchecked. My dishes Unsave dialog across an account switch: not checked. LegalRedirect would step back twice under StrictMode (app does not use it). training-days.tsx:40 Continue may double push Cuisine (unguarded navigate, check when soaked).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0 and is fixed the next round, test first. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Prompts ONE screen per round, max 5 steps. Unknown figures go through figureText and isKnownFigure (en dash). Onboarding double push: use usePushOnce from src/lib/nav.ts. navigate in src/lib/nav.ts is still unguarded. A flagged report gets one follow-up round.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0 and is fixed the next round, test first. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Unknown figures go through figureText and isKnownFigure (en dash). Onboarding double push: use usePushOnce from src/lib/nav.ts. navigate in src/lib/nav.ts is still unguarded. A flagged report gets one follow-up round.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci; exact paths. Go needs -count=1 and LUME_TEST_DATABASE_URL (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes. Keying a screen remounts it. Global expo-router mock's useFocusEffect runs only on mount: capture callbacks locally to test re-arm. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. No Prettier config: ESLint only. No git for Claude Code: check changed files with a /tmp marker and find -newer. Rest-day label is 'rest day'.
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, index.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, activity.tsx, goal.tsx, body-type.tsx, training-days.tsx, measurements.tsx, dietary.tsx. Next: cuisine (round 656), targets, preview, index, signup, paywall, profile/about.tsx, profile/account.tsx.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, index.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, activity.tsx, goal.tsx, body-type.tsx, training-days.tsx, measurements.tsx, dietary.tsx, cuisine.tsx (fixed 656). Next: targets (round 657), preview, index, signup, paywall, profile/about.tsx, profile/account.tsx.
 
 ## Loop log
-649, 650, 652: onboarding double pushes fixed, counter reset. 651: follow-up flagged, parked. 653: checkpoint red (onboardingSignedInBack mock). 654: test-only mock fix. 655: checkpoint green (766 suites, 6,226 tests, no file changes). 656: soak cuisine.tsx.
+649, 650, 652: onboarding double pushes fixed, counter reset. 651: follow-up flagged, parked. 653: checkpoint red (onboardingSignedInBack mock). 654: test-only mock fix. 655: checkpoint green (766 suites, 6,226 tests, no file changes). 656: cuisine double push fixed with usePushOnce, failing test first, counter reset. 657: first prompt rejected (no branch rule), rewritten; soak targets.tsx pending.

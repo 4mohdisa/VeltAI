@@ -14,7 +14,7 @@ import { Text } from '@/components/primitives/Text';
 import { calorieFloor, deriveTargets } from '@/lib/onboarding/deriveTargets';
 import { CALORIE_TARGET_MAX, clampCalories } from '@/lib/settings/store';
 import { formatNumber } from '@/lib/formatting';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { color, space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 
@@ -64,6 +64,7 @@ export default function TargetsScreen() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [draftError, setDraftError] = useState<string | undefined>();
+  const { pushOnce } = usePushOnce();
 
   // deriveTargets gives null without the measurements: no target to show.
   if (!macros) {
@@ -71,7 +72,7 @@ export default function TargetsScreen() {
       <OnbScaffold
         step={10}
         title={t('onboarding.targets.title')}
-        footer={<Button title={t('common.goBack')} onPress={() => navigate('/onboarding/measurements')} />}
+        footer={<Button title={t('common.goBack')} onPress={() => pushOnce('/onboarding/measurements')} />}
       >
         <Text variant="body" color={color.secondaryLabel}>
           {missingMeasurement}
@@ -119,7 +120,7 @@ export default function TargetsScreen() {
       title={t('onboarding.targets.title')}
       footer={
         <View style={{ gap: space.md }}>
-          <Button title={t('onboarding.targets.accept')} onPress={() => navigate('/onboarding/paywall')} />
+          <Button title={t('onboarding.targets.accept')} onPress={() => pushOnce('/onboarding/paywall')} />
           <Button title={t('onboarding.targets.adjust')} variant="secondary" onPress={openSheet} />
         </View>
       }

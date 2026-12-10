@@ -21922,3 +21922,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:38 Chose cuisine.tsx as the next soak screen, following the Next list from round 655 (Jev ranked the same candidate list; no reason to deviate).
 - 2026-12-11 05:38 Soak rounds stay read first: a fix needs a failing test first, and only changed test files run in a clean round.
 - 2026-12-11 05:38 Round 655 checkpoint green (tsc 0, Jest 766 suites and 6,226 tests), so the counter stays at 0 of 10 and the soak continues.
+- 2026-12-11 05:39 Round 657 soaks targets.tsx next, as the round 656 handover names it. Counter stays 0 until this read is logged as clean.
+- 2026-12-11 05:39 Test work only if a double push is confirmed (test first, then usePushOnce), so clean soak rounds run no tests.
+- 2026-12-11 05:39 Kept the rule that a soak bug resets the counter to 0 and is fixed the next round.
+- 2026-12-11 05:39 Kept the local expo-router mock rule: any mock used by a usePushOnce screen must define useFocusEffect.
+- 2026-12-11 05:40 Rewrote the rejected round 657 prompt to add the rule to work only on loop/phase4, with no branch switch, push, merge or main, as the loop note asked.
+- 2026-12-11 05:40 Kept the one screen per round rule and the 5 step limit from the notes, despite the brief allowing 3 screens.
+- 2026-12-11 05:40 Kept the test first rule for any soak bug, and the rule that a clean soak round runs no tests.
+- 2026-12-11 05:40 Asked for usePushOnce from src/lib/nav.ts, the existing hook, not a new helper.
+- 2026-12-11 05:40 Chose targets.tsx as the next soak screen, as the notes list it next.
