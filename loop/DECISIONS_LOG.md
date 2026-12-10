@@ -22007,3 +22007,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:09 Guard reuses the existing leavingRef pattern or usePushOnce. No new helper, as the clean code rules require.
 - 2026-12-11 06:09 Stop not chosen: Row 31 soak is still PARTIAL until 10 clean rounds, and the brief forbids stopping while a row is open.
 - 2026-12-11 06:09 Owner items stay parked in OWNER_CHECKS_phase4.md. None blocks this round.
+- 2026-12-11 06:10 Chose the GlassCloseButton guard: the last report named it as the open shared navigation gap, and it is small and test first.
+- 2026-12-11 06:10 Counter stays at 0 because round 674 is a bug fix; the next full checkpoint runs after it.
+- 2026-12-11 06:10 Kept the same frame guard pattern as GlassBackButton instead of a focus re-arm, per the round 673 reason.
+- 2026-12-11 06:10 Used a grep based test scope and exact paths to keep the round small.

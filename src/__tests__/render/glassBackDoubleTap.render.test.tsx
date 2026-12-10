@@ -4,7 +4,7 @@
 // takes a tap again.
 import { router } from 'expo-router';
 
-import { GlassBackButton } from '@/components/navigation/GlassButtons';
+import { GlassBackButton, GlassCloseButton } from '@/components/navigation/GlassButtons';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -15,10 +15,10 @@ jest.mock('expo-router', () => ({
 
 type Tree = ReturnType<typeof renderScreen>;
 
-const backButton = (tree: Tree) => findAll(tree, (p) => p.accessibilityLabel === en.common.goBack && typeof p.onPress === 'function')[0];
+const button = (tree: Tree, label: string) => findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0];
 
-function tapTwiceInOneFrame(tree: Tree) {
-  const onPress = backButton(tree).props.onPress as () => void;
+function tapTwiceInOneFrame(tree: Tree, label = en.common.goBack) {
+  const onPress = button(tree, label).props.onPress as () => void;
   act(() => {
     onPress();
     onPress();
@@ -44,4 +44,22 @@ test('a back the screen cancels takes the next tap on the following frame', asyn
   await nextFrame();
   tapTwiceInOneFrame(tree);
   expect(stepBack).toHaveBeenCalledTimes(2);
+});
+
+// Round 674: the glass close button had the same unguarded back.
+test('two taps on Close in one frame go back once', () => {
+  tapTwiceInOneFrame(renderScreen(<GlassCloseButton />), en.common.close);
+  expect(router.back).toHaveBeenCalledTimes(1);
+});
+
+test('Close takes the next tap on the following frame', async () => {
+  const close = jest.fn();
+  const tree = renderScreen(<GlassCloseButton onPress={close} />);
+
+  tapTwiceInOneFrame(tree, en.common.close);
+  expect(close).toHaveBeenCalledTimes(1);
+
+  await nextFrame();
+  tapTwiceInOneFrame(tree, en.common.close);
+  expect(close).toHaveBeenCalledTimes(2);
 });

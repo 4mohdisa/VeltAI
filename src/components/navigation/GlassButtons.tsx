@@ -166,7 +166,15 @@ export function GlassBackButton({ onPress, label, testID }: GlassNavButtonProps 
 
 export function GlassCloseButton({ onPress, testID }: GlassNavButtonProps) {
   const { t } = useTranslation();
+  // A second tap in the same frame would go back again and pop the screen behind. A close
+  // the screen cancels re-arms on the next frame.
+  const pending = useRef(false);
   const handlePress = () => {
+    if (pending.current) return;
+    pending.current = true;
+    requestAnimationFrame(() => {
+      pending.current = false;
+    });
     if (onPress) onPress();
     else goBackOrHome();
   };
