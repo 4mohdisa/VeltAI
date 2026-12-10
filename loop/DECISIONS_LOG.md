@@ -21751,3 +21751,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:39 Chose the full checkpoint first because round 610 was red and round 612 fixed it only in the render project; the soak counter cannot advance until the full Jest run is green.
 - 2026-12-11 01:39 Kept the soak counter at 0 of 10 until the checkpoint passes, per the existing decision that a red checkpoint keeps the counter at 0.
 - 2026-12-11 01:39 Prompt limited to 4 numbered steps plus a no-touch line, under the 5-step loop limit.
+- 2026-12-11 01:40 Chose the gymStreak Try again test over soak file 3. Reason: it is a named, documented test gap on a path that a failed read exercises, and the 613 checkpoint is green, so the test is the cleanest next step. Jev's ranking agrees.
+- 2026-12-11 01:40 Round 613 checkpoint recorded as green (tsc 0 errors, Jest 756 suites and 6,204 tests passing). Soak counter stays 0 of 10 because the checkpoint was not a soak round.
+- 2026-12-11 01:40 Prompt kept to 5 numbered steps and limited to one test file, per the 5 step cap and the test-only rule for this gap.

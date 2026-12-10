@@ -118,3 +118,39 @@ test('a failed read over a stored streak keeps its numbers and shows the load fa
   expect(findAll(tree, (p) => p.label === en.profile.longest && p.value === 6).length).toBe(1);
   expect(findAll(tree, (p) => p.value === '—' || p.value === 0).length).toBe(0);
 });
+
+describe('Try again over a stored streak', () => {
+  const STORED = { current: 3, longest: 6, totalGymDays: 14, freezesAvailable: 1, gymLoggedToday: false };
+  const longestShown = (tree: Tree, value: number) => findAll(tree, (p) => p.label === en.profile.longest && p.value === value).length === 1;
+  const pressTryAgain = async (tree: Tree) => {
+    const [retry] = findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function');
+    await act(async () => (retry.props.onPress as () => void)());
+    await settle();
+  };
+
+  test('a failed retry reads once more and keeps the numbers under the notice', async () => {
+    useGymStore.setState({ streak: STORED });
+    const tree = await renderStreak(failed);
+    const before = streakCalls();
+
+    await pressTryAgain(tree);
+
+    expect(streakCalls() - before).toBe(1);
+    expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+    expect(longestShown(tree, 6)).toBe(true);
+  });
+
+  test('a retry that succeeds clears the notice and shows the new numbers', async () => {
+    useGymStore.setState({ streak: STORED });
+    let answer: () => Promise<unknown> = failed;
+    const tree = await renderStreak(() => answer());
+    answer = () =>
+      json({ current_streak: 4, longest_streak: 8, last_gym_date: '2026-11-20', freeze_used: false, last_freeze_date: null, total_days: 15 });
+
+    await pressTryAgain(tree);
+
+    expect(hasText(tree, en.gym.loadFailed)).toBe(false);
+    expect(longestShown(tree, 8)).toBe(true);
+    expect(longestShown(tree, 6)).toBe(false);
+  });
+});
