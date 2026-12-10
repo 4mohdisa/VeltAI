@@ -21330,3 +21330,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:39 Soak counter moves from 0 to 1 only if the activity.tsx hunt is clean; any new bug resets it to 0.
 - 2026-12-10 10:39 Round 524 is treated as CLEAN (no file changed, tsc 0 errors), so it adds 1 to the counter.
 - 2026-12-10 10:39 Paywall-from-tabs replace issue from round 524 is parked as a post launch check, not fixed now, because it needs a device or real navigator check.
+- 2026-12-10 10:40 Round 525 follow-up closed: tsc 0 errors and 13 render tests passed for goal and done, so the flag is cleared.
+- 2026-12-10 10:40 Round 525 activity.tsx hunt counted as CLEAN, soak counter moves from 1 to 2 of 10.
+- 2026-12-10 10:40 Next hunt is training-days.tsx, the next onboarding step, as the report recommends.
+- 2026-12-10 10:40 Repeat push on goal and activity cards stays parked with the Continue double tap, not a new bug.
+- 2026-12-10 10:40 Duplicated timer and pick code in goal and activity is parked as a cleanup item, not done in a soak round.

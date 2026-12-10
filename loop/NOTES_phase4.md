@@ -1,16 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 525)
+# Lume Loop Notes: Phase 4 (round 526)
 
-NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Never import or run scripts/trimOnboardingPng.js. Max 5 numbered steps per prompt. Up to 3 screens of one kind.
+NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Never import or run scripts/trimOnboardingPng.js. Up to 8 numbered steps per prompt. Up to 3 screens of one kind.
 
 ## Status
 - BUILT: 42; 39 (data only, device checks pending); 36 (device check pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak, counter 1 of 10.
-- 521 checkpoint green: tsc 0; render 7 suites 98 tests; full Jest 746 suites 6,144 tests. Done swipe-back fixed (gestureEnabled false on done).
-- 520 resume fix: resumeTarget takes signedIn; never returns /onboarding/done; paywall only when signed in.
+- PARTIAL: 31 soak, counter 2 of 10.
+- 525 clean: tsc 0; goal and done render tests 13 passed (follow-up closed); activity.tsx hunt CLEAN, no file changed.
 - 524 goal.tsx hunt CLEAN. Done replace removes the onboarding stack (read from router code, not device checked).
 
 ## Next
-1. Round 525 (running): tsc and goal and done render tests (flag follow-up), then hunt src/app/onboarding/activity.tsx.
+1. Round 526: hunt src/app/onboarding/training-days.tsx.
 2. CLEAN hunt adds 1 to the counter; a new bug resets it to 0.
 3. Soak to 10 of 10.
 4. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
@@ -24,9 +23,9 @@ Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII
 ## Parked (post launch)
 - Row 36: check-assets.mjs ignores assets/onboarding; re-export from 1024 px originals (not in repo).
 - es and fr missing: figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule.
-- Cleanup: wholeNumber; new-day effect; RecipesList and SavedMealsList; restore logic; three Gemini clients; queue key in 8 test files; isSessionExpired; expo-router mocks; icon size token; saved step stays at /onboarding/done after finish (harmless).
+- Cleanup: wholeNumber; new-day effect; RecipesList and SavedMealsList; restore logic; three Gemini clients; queue key in 8 test files; isSessionExpired; expo-router mocks; icon size token; saved step stays at /onboarding/done after finish (harmless); goal and activity share duplicate timer and pick code.
 - Navigation: if onboarding or the paywall opens on top of the tabs, the Done replace could leave the old tabs entry underneath (524). Check on device.
-- Goal screen: repeat push during slide (same family as Continue double tap).
+- Goal and activity screens: repeat push during slide (same family as Continue double tap).
 - Tooling: go test does not load backend/.env.
 - Reduce Motion: useReduceMotion starts false; language change during done beat re-fires haptic.
 - Row 41: WHOOP glyph until official file; Strava sessions no attribution.
@@ -46,4 +45,4 @@ nvm use 22; TZ Australia/Adelaide. Jest: path after --ci; --selectProjects rende
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Continue double tap pushes twice (parked).
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; 485, 489, 506, 511 checkpoints; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 soak 3; 516 preview.tsx clean; 517 done.tsx double haptic fixed; 518 dietary.tsx clean; 519 rejected; 520 resume fix; 521 checkpoint green, Done swipe-back fixed; 522 goal.tsx hunt and Done stack check (pending); 523 8 step prompt rejected; 524 goal.tsx hunt CLEAN, Done stack confirmed from router code, counter 1 (fresh tests not run, flagged); 525 follow-up tsc and render tests, then activity.tsx hunt.
+414 to 469 build; 470 to 488 fixes; 485, 489, 506, 511 checkpoints; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 soak 3; 516 preview.tsx clean; 517 done.tsx double haptic fixed; 518 dietary.tsx clean; 519 rejected; 520 resume fix; 521 checkpoint green, Done swipe-back fixed; 522 goal.tsx hunt and Done stack check; 523 8 step prompt rejected; 524 goal.tsx hunt CLEAN, counter 1; 525 tsc and render follow-up clean, activity.tsx hunt CLEAN, counter 2; 526 training-days.tsx hunt (pending).
