@@ -1,42 +1,41 @@
-HANDOVER: loop/phase4, rounds 634 to 648
+HANDOVER: loop/phase4, rounds 649 to 663
 
 ROWS
-No row in PHASE4_ROWS.md changed state. All work was Row 31 soak. Rows 20 and 41 stay BUILT, with the owner check pending. Rows 36, 39 and 42 stay BUILT. The soak counter is 0 after the round 647 fix. Nothing is in progress.
+No row in PHASE4_ROWS.md changed state. All work was the Row 31 soak. Rows 20 and 41 stay BUILT, with your check pending. Rows 36, 39 and 42 stay BUILT. Round 662 fixed a bug, so the soak counter reset to 0. Round 663 was clean; I didn't track the counter in it, but by the usual rule it is now 1. Nothing is in progress.
 
-BUILT THIS SESSION (each fix test first)
-- gym/schedule.tsx: rowFor takes a chosen day's workout from the current templates list, so a renamed workout shows its new name. Test: gymScheduleRenamedWorkout.
-- onboarding/activity.tsx, goal.tsx, body-type.tsx: the auto-advance pick uses usePushOnce instead of navigate. Under Reduce Motion a double tap had pushed the next step twice. Tests: onboarding{Activity,Goal,BodyType}DoublePush.render.test.tsx.
-- Soaked clean: muscles, new-template, session, templates, insights, index, legal/privacy, legal/terms, onboarding/_layout.
-- Checkpoint (round 648): tsc 0 errors. Jest passed 763 of 763 suites and 6,220 of 6,220 tests. All 6 insights test files passed.
+BUILT (each fix test first)
+Unguarded tap pushes switched from navigate to usePushOnce, with one DoublePush test per screen:
+- onboarding/training-days, measurements, dietary, cuisine and preview.
+- targets: Accept and Go back. The hook sits above the early return.
+- index (Welcome): Get Started and Sign in.
+- signup: the dev fallback (no Clerk key) only.
+Clean on soak: paywall.tsx.
+Last full run, round 661: tsc 0 errors, Jest 770 of 770 suites and 6,236 of 6,236 tests, exit 0. Since then, signup.tsx (round 662) and one new test changed, and the full suite has not run.
 
 FILES
-src/lib/nav.ts (navigate is a plain push; usePushOnce re-arms on focus), the screens above, src/__tests__/render/, loop/SOAK_READ_phase4.md.
+src/lib/nav.ts (usePushOnce re-arms on focus), src/app/onboarding/*.tsx, src/__tests__/render/onboarding*DoublePush.render.test.tsx, loop/SOAK_READ_phase4.md (append only).
 
 DECISIONS
-- A double push is fixed with the existing usePushOnce, not a new helper.
-- A schedule choice keeps its override so an offline queued choice still shows; only its template is re-read.
-- Unknown figures use figureText and isKnownFigure from src/lib/food/detailSubject.ts (en dash).
+- A double push is fixed with the existing usePushOnce. No new helper.
+- One hook can guard several buttons on a screen, because only one push should win per visit.
+- Paywall needs no change. ownerGuard and oneRestoreAtATime refuse a second tap even in the same frame.
 
 GOTCHAS
 - Node 22 lives at ~/.nvm/versions/node/v22.23.5/bin. Set TZ=Australia/Adelaide. Run Jest as --selectProjects node render --ci with exact paths.
-- There is no Prettier config, so use ESLint only.
-- No git: check changes with a /tmp marker and find -newer.
-- The global render setup mocks expo-router, and its useFocusEffect runs only on mount. To test a re-arm, capture focus callbacks in a local mock (see the BodyType test).
-- Rest-day label on the schedule row: "rest day" (gymSchedule.restDay), not "Rest day".
-- Edit the soak log only by appending, unless a task names a line.
+- In zsh, an unquoted variable holding several paths becomes one argument. Use a glob or an array.
+- A test that mocks expo-router locally must define useFocusEffect once its screen uses usePushOnce. Without it, the test fails with "useFocusEffect is not a function".
+- A test rendering a screen that imports @clerk/clerk-expo must mock it, or Jest never exits. Copy the mock from onboardingIndex.render.test.tsx.
+- Targets tests need a SafeAreaProvider wrapper.
+- find -newer: also skip ./.git itself. Its mtime changes from outside the loop.
+- No git. Use ESLint only; there is no Prettier config.
 
 NOT FIXED
-- training-days.tsx:40: Continue calls navigate with no guard, so a double tap may push Cuisine twice. Other navigate callers may share this.
-- session.tsx:161: an unknown planned sets or reps shows "?".
-- Em dashes where figureText gives an en dash: session.tsx:412, new-template.tsx:40-41, exercise-progress, log-session.
-- new-template.tsx:43: a weight with no unit shows "kg".
-- A schedule day set to a deleted workout keeps the old copy until the screen remounts.
-- Insights: a failed dismiss comes back on the next read.
-- The entry gate spinner has no screen reader label.
-- Carried over: the freeze sheet's "0-day streak"; history.tsx indent; muscle names are English in every language; OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
+- signup.tsx, Clerk path: Send code, Verify, Resend and the Apple and Google buttons block a second tap only through the busy state. A tap in the same frame can call Clerk twice. A fix needs a ref guard or ownerGuard; that is your decision.
+- paywall.tsx, retryPlans: no alive guard. A double tap reads the offerings twice, and the earlier answer could land last.
+- Carried over: session.tsx:161 shows "?" for an unknown planned figure; em dashes where figureText gives an en dash (session.tsx:412, new-template.tsx:40-41, exercise-progress, log-session); new-template.tsx:43 shows "kg" for a weight with no unit; a schedule day set to a deleted workout keeps its old copy; a failed Insights dismiss comes back on the next read; the entry gate spinner has no screen reader label; the freeze sheet's "0-day streak"; history.tsx indent; muscle names are English in every language; OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
 
 NEEDS ISA
-Unchanged: the "day streak" caption, the calendar icon, the WHOOP terms and Apple artwork licence, the Apple Health scope, reminders on by default, the kJ preference.
+Unchanged: the "day streak" caption, the calendar icon, the WHOOP terms and Apple artwork licence, the Apple Health scope, reminders on by default, the kJ preference. New: whether to guard the Clerk calls in signup.tsx.
 
 NEXT
-Soak src/app/onboarding/training-days.tsx. If the Continue double push is confirmed, write a failing test first, then switch it to usePushOnce. Then the remaining onboarding screens.
+Run a full checkpoint (tsc and full Jest). The onboarding navigate soak is complete. Then soak the next screen group outside onboarding.
