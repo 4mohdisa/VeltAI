@@ -106,7 +106,9 @@ export default function TargetsScreen() {
       );
       return;
     }
-    setCalorieTarget(typed);
+    // Saving the shown target unchanged is no adjustment: stored, it stopped the
+    // recommendation following a weight or goal corrected afterwards.
+    if (typed !== macros.calories) setCalorieTarget(typed);
     setSheetOpen(false);
   };
 

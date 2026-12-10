@@ -21353,3 +21353,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:45 Prompt cut to 5 numbered steps because the loop script rejected the 6-step prompt; this is the working limit even though the brief allows 8.
 - 2026-12-10 10:45 Kept the measurements and body-type work from the round 529 plan; the round 529 bug is already fixed, so this round only verifies and hunts.
 - 2026-12-10 10:45 Jev advisory (run 99%) agrees with the planned next action; no override.
+- 2026-12-10 13:32 Round 530 result: measurements render files pass (6 suites, 74 tests) and body-type.tsx is clean, so the soak counter goes from 0 to 1.
+- 2026-12-10 13:32 Round 531 picks targets.tsx: it is the next onboarding step in the hunt order and shows calculated numbers, where a wrong value matters most. Jev ranks run at 77 percent; its advice agrees, so no second look needed.
+- 2026-12-10 13:32 Shared pick timer duplication (goal, activity, body type) stays parked; it is a refactor, not a bug, and the time box rule applies.

@@ -53,3 +53,23 @@ test('a plain whole number in the band is saved and shown', async () => {
   expect(useOnboardingStore.getState().calorie_target).toBe(2000);
   expect(allText(tree)).toContain('2,000');
 });
+
+// Round 531: Save with the shown target untouched stored it as an adjusted target, so the
+// recommendation no longer followed a measurement corrected afterwards.
+test('saving the shown target unchanged stores no adjusted target', async () => {
+  const tree = renderScreen(
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <TargetsScreen />
+    </SafeAreaProvider>,
+  );
+  await act(async () => (buttonWithTitle(tree, tg.adjust)!.props.onPress as () => void)());
+  act(() => (buttonWithTitle(tree, en.common.save)!.props.onPress as () => void)());
+
+  expect(useOnboardingStore.getState().calorie_target).toBeNull();
+  // 75 kg gives 1,940 kcal; at 95 kg the recommendation moves to 2,180.
+  expect(allText(tree)).toContain('1,940');
+  act(() => {
+    useOnboardingStore.setState({ weight_kg: 95 });
+  });
+  expect(allText(tree)).toContain('2,180');
+});
