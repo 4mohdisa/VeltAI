@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 542)
+# Lume Loop Notes: Phase 4 (round 543)
 
 NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. English only (Isa 25 Nov). Max 5 numbered steps per prompt.
 
 ## Status
 - BUILT: 42; 39 (data only, device checks pending); 36 (device check pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak, counter 2 of 10. Round 539 bug (Measurements swipe back) fixed. 540 follow-up clean. 541 clean (tabs layout).
+- PARTIAL: 31 soak. Counter 0 of 10 after the 542 food.tsx bug (unknown fibre shown as 0g, now a dash). Round 543 is the one follow-up for that fix plus the gym.tsx read.
 - Last full checkpoint: 538 green (746 suites, 6,149 tests, tsc 0).
 
 ## Next
-1. Round 542: next unread file in loop/SOAK_READ_phase4.md order, src/app/(tabs)/food.tsx.
+1. Round 543: follow-up on food fix (tsc, render project), then soak read src/app/(tabs)/gym.tsx.
 2. A clean hunt adds 1 to the counter. A bug resets it to 0 and gets one follow-up round.
 3. Soak to 10 of 10, then a full checkpoint (Jest, tsc, Go race for changed packages). Stop only when every row is BUILT or EXACT.
 4. 'Tests not run' flag on a clean hunt with no code change: accept, no extra round.
@@ -31,7 +31,7 @@ Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII
 - Tooling: go test does not load backend/.env. Loop script: accept clean tsc with no Jest when no file changed.
 - Reduce Motion: useReduceMotion starts false.
 - Row 41: WHOOP glyph until official file; Strava sessions no attribution.
-- Screens: calories card hides on failed read; net 0 shows +0; long-press delete meal; Insights skeleton during consent; Restore no busy state; winback bounces when plan unknown; chip double tap; targets range error keeps old language.
+- Screens: calories card hides on failed read; net 0 shows +0; long-press delete meal; Insights skeleton during consent; Restore no busy state; winback bounces when plan unknown; chip double tap; targets range error keeps old language; Summary and Food show 'logged' for days with only pending or failed scans (left as is).
 - Goals Reset shows done when nothing changed. Account read before save can land after it.
 - Custom food: unreadable fibre dropped; name has no length limit.
 - Label scan: negative figure clamps to 0; angled labels untested; prompt untested against live Gemini.
@@ -47,4 +47,4 @@ nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; default shell is Node 24. 
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 538 full checkpoint green; 539 onboarding bug fixed (Measurements swipe back); 540 follow-up clean; 541 tabs layout clean; 542 soak hunt food.tsx (running).
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 539 onboarding bug fixed (Measurements swipe back); 540 clean; 541 tabs layout clean; 542 food.tsx bug fixed (fibre dash), counter reset; 543 food follow-up and gym.tsx read (running).

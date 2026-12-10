@@ -21411,3 +21411,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:00 The 'tests not run' flag on 541 is accepted under the notes rule for clean hunts with no file change; no extra round spent on it.
 - 2026-12-11 00:00 Chose the soak hunt over the Targets re-run because the soak is the only PARTIAL row and the exit rule needs clean hunts in sequence.
 - 2026-12-11 00:00 Notes compressed to under 600 words; no open item was removed, only merged.
+- 2026-12-11 00:02 Chose candidate 1: the soak order in the notes puts gym.tsx next, and the food bug fix needs its one allowed follow-up round, so both are combined in this round.
+- 2026-12-11 00:02 Soak counter reset to 0 because round 542 found a bug. A clean gym.tsx read in this round brings it to 1.
+- 2026-12-11 00:02 Jev ranked running the next action at 97 percent. The notes order (soak read gym.tsx) is kept as the reason, since the notes say soak hunts follow the notes order, not Jev's picks.
+- 2026-12-11 00:02 The full render project is run once as the follow-up because a change in the Food tab can affect shared render tests. Full Jest is not needed yet; the checkpoint is at 10 of 10.
+- 2026-12-11 00:02 No owner step taken. Owner checks stay in OWNER_CHECKS_phase4.md and are not retried.

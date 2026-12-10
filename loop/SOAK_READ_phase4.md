@@ -4,3 +4,4 @@ Files under src/app, src/lib and src/components read in full in the soak hunt, i
 
 - src/app/(tabs)/_layout.tsx
 - src/app/(tabs)/food.tsx: BUG FOUND (round 542). The calories card showed 0g fibre when no logged food carried a fibre figure; it now shows a dash, as Summary and Nutrition do.
+- src/app/(tabs)/gym.tsx: CLEAN (round 543). The streak, month count and freezes show no number until their reads land, month paging stops at this month, and every push goes through pushOnce.
