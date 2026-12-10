@@ -21295,3 +21295,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:32 Round 518 hunts dietary.tsx as Jev and the last report recommended, and folds in the two unchecked done.tsx flow questions (_layout and launch gate) as read only items.
 - 2026-12-10 10:32 Verifying the new done.tsx test against the old code is deferred: no git stash allowed, and a copy-and-restore step is risky in a soak round.
 - 2026-12-10 10:32 Jev advisory only; its top pick (dietary.tsx hunt) agrees with the latest report.
+- 2026-12-10 10:33 Chose the resume fix over the swipe back item: a signed-out cold start can enter the tabs with no session, which is a more serious launch bug than the swipe back.
+- 2026-12-10 10:33 Jev advisory ranked run highest (44%); agreed with run, Jev confidence is low (0.16).
+- 2026-12-10 10:33 Counter reset to 0 of 10: the suspected bug is a new bug under the soak exit rule, even though it is traced by reading only.
+- 2026-12-10 10:33 Did not retry the Continue double tap: it is on Blocked on Isa.
+- 2026-12-10 10:33 Automatic check flag on round 518 (Jest not run): this round runs tsc and the changed Jest files, so the gate is covered.
+- 2026-12-10 10:34 Round 520 rewrites the rejected 519 prompt to 5 numbered steps, the limit in the loop note.
+- 2026-12-10 10:34 Signed-out resume never targets /onboarding/done or /onboarding/paywall, because purchase and completion need an account (Jev advisory only).
+- 2026-12-10 10:34 Swipe-back and replace checks stay in the soak queue for the next round, to keep this prompt small.

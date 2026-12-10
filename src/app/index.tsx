@@ -79,7 +79,7 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
         // No session → the local flags are someone else's history (reinstall,
         // revocation). Sign-in lives in the onboarding stack, but resume at
         // the step they reached rather than restarting the whole flow.
-        land(resumeTarget(store.last_step), false);
+        land(resumeTarget(store.last_step, false), false);
         return;
       }
 
@@ -120,7 +120,7 @@ function FlagGatedIndex({ signedIn }: { signedIn: boolean }) {
           return;
         }
       }
-      land(resumeTarget(useOnboardingStore.getState().last_step), false);
+      land(resumeTarget(useOnboardingStore.getState().last_step, true), false);
     };
     void decide();
     return () => {

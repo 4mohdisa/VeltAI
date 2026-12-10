@@ -9,17 +9,28 @@ import { useOnboardingStore } from '@/lib/stores/onboarding';
 
 beforeEach(() => useOnboardingStore.getState().reset());
 
-test('a recorded step is where onboarding resumes', () => {
-  expect(resumeTarget('/onboarding/measurements')).toBe('/onboarding/measurements');
-  expect(resumeTarget('/onboarding/body-type')).toBe('/onboarding/body-type');
+test.each([true, false])('a recorded step is where onboarding resumes (signed in: %s)', (signedIn) => {
+  expect(resumeTarget('/onboarding/measurements', signedIn)).toBe('/onboarding/measurements');
+  expect(resumeTarget('/onboarding/body-type', signedIn)).toBe('/onboarding/body-type');
 });
 
-test('no recorded step (or a stale/foreign one) falls back to the start', () => {
-  expect(resumeTarget(null)).toBe('/onboarding');
-  expect(resumeTarget(undefined)).toBe('/onboarding');
-  expect(resumeTarget('/onboarding')).toBe('/onboarding');
-  expect(resumeTarget('/(tabs)/food')).toBe('/onboarding');
-  expect(resumeTarget('/legal/privacy')).toBe('/onboarding');
+test.each([true, false])('no recorded step (or a stale/foreign one) falls back to the start (signed in: %s)', (signedIn) => {
+  expect(resumeTarget(null, signedIn)).toBe('/onboarding');
+  expect(resumeTarget(undefined, signedIn)).toBe('/onboarding');
+  expect(resumeTarget('/onboarding', signedIn)).toBe('/onboarding');
+  expect(resumeTarget('/(tabs)/food', signedIn)).toBe('/onboarding');
+  expect(resumeTarget('/legal/privacy', signedIn)).toBe('/onboarding');
+});
+
+// Done hands off to the tabs by itself, so resuming there would let a signed-out launch
+// into the app with no session.
+test.each([true, false])('Done is never where onboarding resumes (signed in: %s)', (signedIn) => {
+  expect(resumeTarget('/onboarding/done', signedIn)).toBe('/onboarding');
+});
+
+test('the paywall is resumed only with an account', () => {
+  expect(resumeTarget('/onboarding/paywall', false)).toBe('/onboarding');
+  expect(resumeTarget('/onboarding/paywall', true)).toBe('/onboarding/paywall');
 });
 
 test('the step is persisted alongside the answers, not held in memory', () => {
