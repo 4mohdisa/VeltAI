@@ -1,4 +1,5 @@
 // Row 11 · The one way the app reaches Health data.
+import { queueSession } from '@/lib/offline/queue';
 import { useSettingsStore } from '@/lib/settings/store';
 
 import { appleHealthProvider } from './appleHealthProvider';
@@ -38,7 +39,9 @@ function providerFor(enabled: boolean): HealthProvider {
 /** The Settings switch. On asks to read every kind first and only then turns the
  *  setting on, so Health reads that follow the setting run after the answer. When
  *  the request fails or HealthKit refuses it, the setting stays off and this throws,
- *  so the caller shows its error. Off turns it off and forgets what was asked. */
+ *  so the caller shows its error. Off turns it off and forgets what was asked. An
+ *  answer that comes after a sign out or a switch of account is no one's: the setting
+ *  stays off and what was asked is forgotten, with no error. */
 export async function setAppleHealth(enabled: boolean): Promise<void> {
   const { setAppleHealthEnabled } = useSettingsStore.getState();
   if (!enabled) {
@@ -46,7 +49,9 @@ export async function setAppleHealth(enabled: boolean): Promise<void> {
     appleHealthProvider.resetRequested();
     return;
   }
+  const session = queueSession();
   const status = await providerFor(true).requestRead(HEALTH_KINDS);
+  if (queueSession() !== session) return appleHealthProvider.resetRequested();
   if (!HEALTH_KINDS.every((kind) => status[kind] === 'requested')) throw new Error('Apple Health permission request failed');
   setAppleHealthEnabled(true);
 }

@@ -21664,3 +21664,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:17 Clean soak rounds run no tests, per the existing decision, so this round checks code only.
 - 2026-12-11 01:17 Heart glyph line in Not fixed is closed (round 595), so it is removed from the notes; the Strava spinner and missing logo on device stay parked.
 - 2026-12-11 01:17 Row 41 stays BUILT with owner check pending (artwork downloads are Isa's steps), so it does not block the soak.
+- 2026-12-11 01:18 Round 597 soak read counted as 1 of 10: it changed no code and ran no tests, which matches the clean soak rule.
+- 2026-12-11 01:18 Round 598 is the one allowed follow-up for the flagged round 597 (type check and tests not run). It runs the type check and only the health and integrations tests, then closes the setAppleHealth race question.
+- 2026-12-11 01:18 Apple Health read scope (steps only or the four types) is Isa's decision. It stays blocked and is not changed.
+- 2026-12-11 01:18 Soak counter stays open. Row 31 is not BUILT until 10 clean rounds in a row are done.
+- 2026-12-11 01:19 Cut the round 598 prompt to 5 numbered steps because the loop rejected the 8 step version (the loop maximum is 5).
+- 2026-12-11 01:19 Round 598 is the one allowed follow-up for the flagged setAppleHealth race, so the soak counter stays at 1 of 10 until it is closed.
+- 2026-12-11 01:19 Apple Health read scope not changed: Isa has not answered, so it stays on Blocked and is not retried.
+- 2026-12-11 01:19 Soak continues one file per round after 598; full checkpoint kept for a later round.
