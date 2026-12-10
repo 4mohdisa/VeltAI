@@ -21697,3 +21697,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:25 Kept the prompt to 5 numbered steps, as the loop rule requires, after the last prompt was rejected for having 8.
 - 2026-12-11 01:25 Left the reminder-switches-on-by-default question with Isa (Blocked on Isa); no code change for it.
 - 2026-12-11 01:25 Row 41 artwork stays parked in OWNER_CHECKS_phase4.md; it needs Isa's login.
+- 2026-12-11 01:27 Round 602 was a bug fix (first streak read showed 0 instead of a dash), so the soak counter reset to 0; this is the rule in the notes.
+- 2026-12-11 01:27 Settings keeps showing dashes after a failed first read even if the Gym tab loaded the streak earlier; no loaded flag added to the gym store. Simpler, and matches unknown numbers show a dash.
+- 2026-12-11 01:27 Screen reader label for the unknown streak ('— day streak') parked, not fixed now, to keep round 603 to the notifications bug.
+- 2026-12-11 01:27 Full render project run parked to the next checkpoint round, since round 603 is a fix round and only its own files are run.

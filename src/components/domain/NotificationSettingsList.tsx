@@ -49,8 +49,11 @@ export function NotificationSettingsList() {
   const [draft, setDraft] = useState<Partial<QuietHours> | null>(null);
   const editing = draft && { ...(quiet ?? DEFAULT_NOTIFICATION_SETTINGS.quietHours), ...draft };
 
+  // Until the saved settings are read the switches show defaults, so nothing saves yet.
+  // A failed read still settles: the store reads again before it saves a change.
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    void hydrateNotificationSettings();
+    void hydrateNotificationSettings().finally(() => setLoaded(true));
   }, []);
 
   // The settings before the first change still being saved, and how many are. A refused
@@ -62,6 +65,7 @@ export function NotificationSettingsList() {
   // The daily schedule reschedules only when permission is already granted and never prompts.
   // A change the device does not store is undone and told, in the session it was made in.
   const save = (patch: Partial<NotificationSettings>) => {
+    if (!loaded) return;
     const session = queueSession();
     beforeSaving.current ??= settings;
     saving.current += 1;
@@ -108,6 +112,7 @@ export function NotificationSettingsList() {
     label: t(`notifications.${category}.label`),
     kind: 'toggle',
     switchValue: category === 'promotional' ? settings.promotionalOptIn : settings.enabled[category],
+    disabled: !loaded,
     onToggle: (on) => toggle(category, on),
   }));
   rows.push({
