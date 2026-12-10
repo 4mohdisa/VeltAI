@@ -22175,3 +22175,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:03 Kept the Gym tab task as the pick: it is the next read-type LoadFailedNotice user in the list and is small.
 - 2026-12-11 07:03 Try again is hidden, not disabled, while the read runs, matching the streak screen and its existing test.
 - 2026-12-11 07:03 Checkpoint still due after the 697 to 705 changes; it runs after this fix, not as a soak round.
+- 2026-12-11 07:05 Chose the Summary tab busy state because the latest report named it as the next task and it is the same pattern as the Gym tab fix just made (one screen per round rule).
+- 2026-12-11 07:05 Round 706 is a fix round, so the soak counter stays at 0; only clean rounds add to it.
+- 2026-12-11 07:05 Asked for the missing round 706 line in SOAK_READ_phase4.md, which the last report flagged as absent.
+- 2026-12-11 07:05 Full checkpoint deferred until after this and the Gym remaining notices, since several shared fixes have built up; a checkpoint does not count toward the soak.

@@ -165,7 +165,9 @@ test('Try again on the macros reads food only, and the gym card stays', async ()
   const before = readCounts();
   down.food = false;
   tryAgain(tree, en.nutrition.macrosLoadFailed);
-  expect(macrosLoading(tree)).toBe(true);
+  // The failed notice stays while the read runs again; the skeleton is for a first read.
+  expect(findAll(tree, (p) => p.message === en.nutrition.macrosLoadFailed && p.busy === true)).toHaveLength(1);
+  expect(macrosLoading(tree)).toBe(false);
   expectGymShown(tree);
 
   await settle();
@@ -190,4 +192,45 @@ test.each([
   expect(readCounts()).toEqual({ food: before.food, gym: before.gym + 1 });
   expectGymShown(tree);
   expectFoodShown(tree);
+});
+
+describe('while Try again reads', () => {
+  const noticeWith = (tree: ReactTestRenderer, message: string) => findAll(tree, (p) => p.message === message && typeof p.busy === 'boolean');
+  const tryAgainIn = (notice: ReactTestRenderer['root']) =>
+    notice.findAll((n) => n.props.accessibilityLabel === en.common.tryAgain && typeof n.props.onPress === 'function');
+  const spinnersIn = (notice: ReactTestRenderer['root'], label: string) => notice.findAll((n) => n.props.accessibilityLabel === label);
+
+  test.each([
+    ['the streak', 'gym', ['/api/gym/streak', '/api/gym/sessions'], en.dashboard.streakLoadError, en.dashboard.streakLoading],
+    ['the macros', 'food', ['/api/food/logs'], en.nutrition.macrosLoadFailed, en.nutrition.macrosLoadFailed],
+    ['the gym card', 'gym', ['/api/gym/streak', '/api/gym/sessions'], en.gym.loadFailed, en.gym.loadFailed],
+  ] as const)('%s notice stays with a spinner and no Try again, which returns when the read fails again', async (_where, source, paths, failedText, busyText) => {
+    down[source] = true;
+    const tree = await renderSummary();
+    const [shown] = noticeWith(tree, failedText);
+    expect(shown.props.busy).toBe(false);
+    expect(tryAgainIn(shown).length).toBeGreaterThan(0);
+    expect(spinnersIn(shown, busyText)).toHaveLength(0);
+
+    const landings: (() => void)[] = [];
+    const online = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation((url: string) =>
+      paths.some((path) => url.includes(path)) ? new Promise((resolve) => landings.push(() => resolve(failed()))) : online?.(url),
+    );
+    act(() => (tryAgainIn(shown)[0].props.onPress as () => void)());
+    await settle();
+
+    const [reading] = noticeWith(tree, busyText);
+    expect(reading.props.busy).toBe(true);
+    expect(spinnersIn(reading, busyText).length).toBeGreaterThan(0);
+    expect(tryAgainIn(reading)).toHaveLength(0);
+
+    await act(async () => landings.forEach((land) => land()));
+    await settle();
+    await settle();
+    const [again] = noticeWith(tree, failedText);
+    expect(again.props.busy).toBe(false);
+    expect(spinnersIn(again, busyText)).toHaveLength(0);
+    expect(tryAgainIn(again).length).toBeGreaterThan(0);
+  });
 });

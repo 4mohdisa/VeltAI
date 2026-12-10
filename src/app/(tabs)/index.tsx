@@ -167,16 +167,22 @@ export default function DashboardScreen() {
           </Text>
           {/* The streak is the only progression mechanic; the flame is the one
               tinted thing in the header (energy family). */}
-          {streakPending ? (
+          {gymError ? (
+            // The read FAILED, so the store's number is whatever was already
+            // there — not this user's current streak. Say so instead of printing it.
+            // While it reads again the notice stays, with a spinner in place of Try again.
+            <LoadFailedNotice
+              busy={gymLoading}
+              message={t(gymLoading ? 'dashboard.streakLoading' : 'dashboard.streakLoadError')}
+              onRetry={refetchGym}
+              style={{ marginTop: space.xs }}
+            />
+          ) : streakPending ? (
             // The store still holds its seed (13 days in dev, 0 in release) until
             // the read lands. Showing that as the user's streak was the bug.
             <View style={{ paddingTop: space.xs }} accessibilityLabel={t('dashboard.streakLoading')}>
               <Skeleton width={96} height={16} />
             </View>
-          ) : gymError ? (
-            // The read FAILED, so the store's number is whatever was already
-            // there — not this user's current streak. Say so instead of printing it.
-            <LoadFailedNotice message={t('dashboard.streakLoadError')} onRetry={refetchGym} style={{ marginTop: space.xs }} />
           ) : (
             <Pressable
               onPress={() => pushOnce('/gym/streak')}
@@ -221,11 +227,11 @@ export default function DashboardScreen() {
               scope={t('foodLog.today')}
               chevron
             />
-            {macrosPending ? (
+            {foodError ? (
+              <LoadFailedNotice busy={foodLoading} message={t('nutrition.macrosLoadFailed')} onRetry={refetchFood} />
+            ) : macrosPending ? (
               // Same rule as the streak: the food store's seed is not today's food.
               <Skeleton width="100%" height={MACRO_ROWS_H} />
-            ) : foodError ? (
-              <LoadFailedNotice message={t('nutrition.macrosLoadFailed')} onRetry={refetchFood} />
             ) : (
               <MacroTargetRows
                 rows={[
@@ -248,9 +254,9 @@ export default function DashboardScreen() {
             Same rule as the streak: until the first read lands, the gym store
             still holds its seed, so the card is not shown. A failed read cannot
             say whether today is logged, so it never offers a second log. */}
-        {streakPending ? null : gymError ? (
-          <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetchGym} />
-        ) : (
+        {gymError ? (
+          <LoadFailedNotice busy={gymLoading} message={t('gym.loadFailed')} onRetry={refetchGym} />
+        ) : streakPending ? null : (
           <GymStatusCard
             logged={gymLogged}
             durationMin={todayDurationMin}
