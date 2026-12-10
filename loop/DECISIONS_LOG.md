@@ -21826,3 +21826,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:10 Chose the soak read of log-session.tsx because the soak order is fixed and the round 632 fix is already green on the changed files.
 - 2026-12-11 05:10 Clean soak rounds run no tests, per the standing decision, so the round stays cheap.
 - 2026-12-11 05:10 The next full checkpoint is due at round 635 (every 5 rounds during the soak), so no full suite this round.
+- 2026-12-11 05:12 Chose the soak of muscles.tsx because the soak order is log-session (done 633), then muscles, new-template, schedule, session, templates, and the counter is at 0.
+- 2026-12-11 05:12 Clean soak round runs no tests, per the standing decision, so the counter logic stays simple.
+- 2026-12-11 05:12 Full checkpoint kept for round 635 as the notes say; the em dash fix is parked until the soak pass is done to avoid a mixed round.
+- 2026-12-11 05:12 Jev ranks run at 99 percent; I kept the same choice. No reason to override.
