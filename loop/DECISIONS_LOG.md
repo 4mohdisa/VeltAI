@@ -21953,3 +21953,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:52 Capped the prompt at 5 numbered steps because the loop rejected a 6-step prompt last round. The brief allows 8, but the rejection is the newer fact.
 - 2026-12-11 05:52 Clean soak rounds run no tests, per the existing decision.
 - 2026-12-11 05:52 Added the git-folder exclusion from the last report to future find checks.
+- 2026-12-11 05:53 Round 663 soaks paywall.tsx as the NOTES NEXT list says; soak rounds stay clean unless a bug is found.
+- 2026-12-11 05:53 Round 664 is a checkpoint (full tsc and Jest), because signup.tsx changed in round 662 and the last full run was round 661.
+- 2026-12-11 05:53 The Clerk path double-call in signup.tsx is real, but it needs a ref guard, not usePushOnce. It is queued as its own soak item after paywall, test first, so it is not hidden in this round.
+- 2026-12-11 05:53 Notes condensed to stay under 600 words; blocked and parked items kept by name, not dropped.
