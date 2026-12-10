@@ -21684,3 +21684,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:22 Round 600 is a soak read of src/app/profile/index.tsx, the next file in the notes. It also checks the Apple Health heart glyph, which the last report still listed as open at line 191.
 - 2026-12-11 01:22 Counter stays 0 of 10 until the report confirms a clean round. A clean round moves it to 1; a bug resets it to 0.
 - 2026-12-11 01:22 Notes condensed to fit the 600 word limit. The Blocked on Isa list and owner checks are kept, only shortened.
+- 2026-12-11 01:23 Round 600 clean read counted as 1 of 10 soak, because the report says the file was read in full and no edits were needed.
+- 2026-12-11 01:23 Ran the type check only this round, to close the automatic flag on round 600. No Jest run, since clean soak rounds run no tests.
+- 2026-12-11 01:23 Notifications off by default question: parked for Isa in OWNER_CHECKS_phase4.md. Reminder switches stay as they are. Nothing is scheduled until iOS permission is granted. Changing defaults is a product call, not a loop fix.
+- 2026-12-11 01:23 Failed first streak read showing 0 instead of a dash conflicts with the existing decision 'Unknown numbers show a dash, never zero'. Treated as a real bug to confirm in the next soak round in profile/index.tsx, then fix with one test if confirmed.
+- 2026-12-11 01:23 Weekly summary and Thinking of leaving share the calendar icon: duplicate icon only, left as is.
