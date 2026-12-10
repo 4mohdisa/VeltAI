@@ -1,18 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 654)
+# Lume Loop Notes: Phase 4 (round 655)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts ONE screen per round, max 5 steps. No git by Claude Code.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
 - Rows 37 and 38: in BODY3D_PLAN.md (branch body3d), not this loop.
-- Row 31 soak counter: 0 of 10. Last checkpoint 653: tsc 0; Jest 765 of 766 suites (1 failing: onboardingSignedInBack, caused by 650). Last fully green checkpoint: 648.
+- Row 31 soak counter: 0 of 10. Round 653 checkpoint red (onboardingSignedInBack mock). Round 654 fixed it (test only, useFocusEffect added). Full checkpoint pending in round 655.
+- Last fully green checkpoint: 648 (763 suites, 6,220 tests).
 - Go race 50 packages ok (round 596).
 
 ## Next
-1. Round 654: fix the local expo-router mock in onboardingSignedInBack.render.test.tsx (add useFocusEffect). Also check other local mocks that render training-days, dietary or measurements. Test-only.
-2. Round 655: soak onboarding/cuisine.tsx (Continue likely unguarded), then targets, preview, index, signup, paywall; then profile/about.tsx, profile/account.tsx. Check each tap navigate is a user tap first.
-3. Run a full checkpoint (tsc, full Jest) once the mock fix is in. Counter stays 0 until it is green.
-4. A soak bug resets the counter to 0 and gets a test-first fix the next round.
+1. Round 655: checkpoint. Full tsc and full Jest, no file changes. Counter stays 0 until green.
+2. If green: soak onboarding/cuisine.tsx (Continue likely unguarded), then targets, preview, index, signup, paywall; then profile/about.tsx, profile/account.tsx. Check each tap navigate is a user tap first.
+3. A soak bug resets the counter to 0 and gets a test-first fix the next round.
+4. Any usePushOnce fix on a screen that another test mocks expo-router for locally needs useFocusEffect in that mock.
 5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -47,4 +48,4 @@ Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --sel
 Counter 0 of 10. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, index.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, activity.tsx, goal.tsx, body-type.tsx, training-days.tsx, measurements.tsx, dietary.tsx (double pushes fixed with usePushOnce). Next: cuisine, targets, preview, index, signup, paywall, profile/about.tsx, profile/account.tsx.
 
 ## Loop log
-631 to 647: history, log-session, schedule, activity, goal and body-type bugs found and fixed test first. 634 to 644: clean. 648 checkpoint green (763 suites, 6,220 tests, tsc 0). 649, 650, 652: onboarding double pushes fixed, counter reset. 651: follow-up flagged, parked. 653: checkpoint: tsc 0; full Jest 765 of 766 suites, one red (onboardingSignedInBack mock missing useFocusEffect, from 650). Counter stays 0. 654: test-only mock fix, then targeted checks.
+649, 650, 652: onboarding double pushes fixed, counter reset. 651: follow-up flagged, parked. 653: checkpoint red (one suite: onboardingSignedInBack mock missing useFocusEffect). 654: test-only mock fix (4 local expo-router mocks checked, all have useFocusEffect now). 655: checkpoint run, no file changes.

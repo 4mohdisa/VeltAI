@@ -21917,3 +21917,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:36 Kept the soak counter at 0: a red checkpoint keeps it at 0 until the suite is green.
 - 2026-12-11 05:36 Did not run full tsc or full Jest this round: a test-only mock change is covered by the targeted files, and the next checkpoint will run the full suite.
 - 2026-12-11 05:36 Cuisine soak is deferred to round 655 to respect the one follow-up rule for a flagged task.
+- 2026-12-11 05:37 Checkpoint first: the soak counter stays at 0 until a full tsc and full Jest run is green after the round 654 mock fix (notes rule).
+- 2026-12-11 05:37 No file changes this round, so a red result can be fixed test first in the next round without mixing the two.
