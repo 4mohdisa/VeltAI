@@ -4,6 +4,7 @@
 import DoneScreen from '@/app/onboarding/done';
 import { showToast } from '@/components/display/toastStore';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
+import { haptics } from '@/lib/haptics';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
@@ -13,10 +14,13 @@ import { act, allText, renderScreen } from './helpers';
 
 jest.mock('@/lib/design/reduceMotion', () => ({ useReduceMotion: jest.fn(() => false) }));
 jest.mock('@/components/display/toastStore', () => ({ showToast: jest.fn() }));
+jest.mock('@/lib/haptics', () => ({ haptics: { success: jest.fn() } }));
 
 beforeEach(() => {
   (useReduceMotion as jest.Mock).mockReturnValue(false);
   (showToast as jest.Mock).mockClear();
+  (haptics.success as jest.Mock).mockClear();
+  (router.replace as jest.Mock).mockClear();
   jest.useFakeTimers();
 });
 
@@ -63,4 +67,19 @@ test('the hand-off timer replaces the stack with the main tabs', () => {
   });
 
   expect(router.replace).toHaveBeenCalledWith('/(tabs)');
+});
+
+test('Reduce Motion arriving after the first draw: one haptic, one hand-off', () => {
+  const tree = renderScreen(<DoneScreen />);
+  (useReduceMotion as jest.Mock).mockReturnValue(true);
+  act(() => {
+    tree.update(<DoneScreen />);
+  });
+  act(() => {
+    jest.advanceTimersByTime(750);
+  });
+
+  expect(haptics.success).toHaveBeenCalledTimes(1);
+  expect(router.replace).toHaveBeenCalledTimes(1);
+  expect(showToast).toHaveBeenCalledTimes(1);
 });

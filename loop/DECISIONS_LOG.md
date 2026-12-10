@@ -21286,3 +21286,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:29 Chose soak round 3 again because the live label scan is already done (round 513) and the owner-run photo scan is Isa's step.
 - 2026-12-10 10:29 No live AI calls this round: cost, and it would not add a soak count.
 - 2026-12-10 10:29 Kept Row 31 PARTIAL until the soak exit rule (10 of 10) is met.
+- 2026-12-10 10:30 Kept Jev's top pick: it is the same hunt I recommended (done.tsx). Label corrected to soak round 4 because the preview.tsx hunt in round 516 was clean and moves the counter to 3 of 10.
+- 2026-12-10 10:30 Preview hunt (round 516) counted as clean: soak counter now 3 of 10. Done.tsx hunt, if clean, makes it 4.
+- 2026-12-10 10:30 Preview wording items (cuisine cap, calorie target card before targets exist, Create my account double tap) stay parked: the first two need Isa's wording decision and the third is the already parked Continue double tap issue.
+- 2026-12-10 10:30 Read-only style hunt with at most one small fix and one test: low risk, so Jev's 0.8 risk score is accepted for this round.
+- 2026-12-10 10:30 Jev advisory only; no mention in the prompt.

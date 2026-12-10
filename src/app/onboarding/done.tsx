@@ -20,19 +20,22 @@ export default function DoneScreen() {
   const scale = useSharedValue(reduceMotion ? 1 : 0.8);
   const opacity = useSharedValue(reduceMotion ? 1 : 0);
 
+  // The success beat and the hand-off run once: Reduce Motion is read after the first
+  // draw, so they must not depend on it, or the haptic would fire twice.
   useEffect(() => {
     haptics.success();
-    if (!reduceMotion) {
-      scale.value = withTiming(1, { duration: motion.duration.slow });
-      opacity.value = withTiming(1, { duration: motion.duration.slow });
-    }
     // 750ms: the 700ms entrance animation finishes before the hand-off.
     const timer = setTimeout(() => {
       showToast({ message: t('onboarding.done.welcomeToast'), tone: 'success' });
       replace('/(tabs)');
     }, 750);
     return () => clearTimeout(timer);
-  }, [opacity, reduceMotion, scale, t]);
+  }, [t]);
+
+  useEffect(() => {
+    scale.value = reduceMotion ? 1 : withTiming(1, { duration: motion.duration.slow });
+    opacity.value = reduceMotion ? 1 : withTiming(1, { duration: motion.duration.slow });
+  }, [opacity, reduceMotion, scale]);
 
   const animStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
