@@ -21625,3 +21625,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:06 Round 588 is a test round, so the soak counter stays at 0 of 10; a test round does not count as a clean soak round.
 - 2026-12-11 01:06 Asked for one follow-up only if a test fails, per Isa's one follow-up rule.
 - 2026-12-11 01:06 Did not start the soak on history.tsx until the New Recipe tests are green.
+- 2026-12-11 01:07 Chose the heart icon fix first: it is a Row 41 brand icon item, small, and the handover's stated next step. Account switch checks on other forms go next.
+- 2026-12-11 01:07 Row 41 stays PARTIAL, not BUILT. The brief allows only login, account or payment steps to stay open, and the WHOOP and Apple Health artwork files are not yet in assets/brand with SHA-256 entries. Owner check lines are recorded, but the row is not closed on them.
+- 2026-12-11 01:07 Did not touch the 'leaving' row icon (profile/index.tsx:175). It is not a brand icon; it is parked.
+- 2026-12-11 01:07 Soak counter stays 0 of 10. Round 588 was a test round and the New Recipe fix holds.
+- 2026-12-11 01:07 Rows 37 and 38 stay out of this loop (BODY3D_PLAN.md, branch body3d).
+- 2026-12-11 01:08 Round 590: rewrote the prompt to 5 numbered steps because the loop rejected the 8 step prompt (script limit is 5, which overrides the brief's 8).
+- 2026-12-11 01:08 Chose the log meal form first: it is the most typed-input screen left unchecked, and the notes name it as the next check.
+- 2026-12-11 01:08 Kept one screen per round, as set in NOTES_phase4, instead of the brief's up to 3.
+- 2026-12-11 01:08 Treated round 589 (Apple Health toggle icon) as done per the loop log; the Settings leaving row heart stays parked.
+- 2026-12-11 01:08 Soak counter stays at 0 of 10 because this is a build round, not a clean soak round.

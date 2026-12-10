@@ -15,7 +15,7 @@
 // pretending. The first POST and every replay
 // carry one idempotency key, so a POST that timed out after the server saved it
 // is not saved again. /api/food/quick-add ignores that key, so it is not used.
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { KeyboardAvoidingView, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +37,7 @@ import type { MealSlot } from '@/lib/mock/data';
 import { mealSlotName } from '@/lib/mealSlotName';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { closeOrFallback } from '@/lib/nav';
-import { queueSession } from '@/lib/offline/queue';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
 /** The design's figure: 250 kcal to start, ±50 on the discs, four add-on presets. */
 const DEFAULT_KCAL = 250;
@@ -49,6 +49,12 @@ const DISC_GLYPH = 20;
 const HERO_PRESSED_OPACITY = 0.6;
 
 export default function QuickAddScreen() {
+  // What one account typed belongs to that account: a sign out or a switch of account starts the sheet afresh.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <QuickAdd key={session} />;
+}
+
+function QuickAdd() {
   const { t } = useTranslation();
   // Slot targeting from the food log's per-meal "+" (via the add menu).
   const { slot } = useLocalSearchParams<{ slot?: string }>();
@@ -76,7 +82,7 @@ export default function QuickAddScreen() {
     sending.current = true;
     setSubmitting(true);
     // A reply that comes after a sign out or a switch of account belongs to no one on screen,
-    // so it only frees the button for whoever is signed in now.
+    // so it shows no toast and does not go back.
     const session = queueSession();
     const release = () => {
       sending.current = false;
