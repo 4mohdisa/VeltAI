@@ -21315,3 +21315,14 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:36 Kept the round 521 checkpoint as the next action because the Done swipe bug and the gate render tests are both unverified.
 - 2026-12-10 10:36 Soak counter set to 1 of 10 (518 was a clean hunt; 520 was a fix and is not counted); the 521 result decides the next value.
 - 2026-12-10 10:36 Go tests excluded from round 521 because the change under test is app side only.
+- 2026-12-10 10:38 Done swipe-back bug was real and fixed in round 521 (gestureEnabled false on done). Per the soak rule a new bug resets the counter to 0. Counter set to 0. Device check for the swipe goes to owner checks.
+- 2026-12-10 10:38 Chose the goal.tsx hunt as the next soak round, following the 521 report's recommendation and the list of onboarding screens with few loop log mentions.
+- 2026-12-10 10:38 Step 2 folds in the open question about replace('/(tabs)') from Done, so it is checked in the same round with no extra prompt.
+- 2026-12-10 10:38 Jev ranked run at 88%, which matches the choice. No reason to override it.
+- 2026-12-10 10:38 Continue double tap stays parked with Isa, not part of this round.
+- 2026-12-10 10:38 The loop note says the prompt was rejected for 7 steps with a maximum of 5. Brief override 5 (26 Nov) and the current state say up to 8 steps, so this prompt has 8 steps and was kept within that limit.
+- 2026-12-10 10:38 Kept the soak round on goal.tsx and the Done stack check as the next task, as the latest report recommends.
+- 2026-12-10 10:38 Counter stays at 0 until this round reports CLEAN or a fix; a new bug resets it to 0.
+- 2026-12-10 10:38 Round 524 prompt cut to 5 numbered steps because the loop rejected the 8 step prompt. This meets the stricter limit and still covers the goal.tsx hunt and the Done stack check.
+- 2026-12-10 10:38 Chose the goal.tsx hunt first, as the last report recommended. The Done stack check is folded into step 2 so it is not lost.
+- 2026-12-10 10:38 Live Gemini label scan stays parked: it needs a budget check and is not needed for the soak counter.
