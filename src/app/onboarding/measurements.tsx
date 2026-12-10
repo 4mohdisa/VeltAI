@@ -11,7 +11,7 @@ import { router, type Href } from 'expo-router';
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { Button, FieldShell, SegmentedField, TextField } from '@/components/forms';
 import { Text } from '@/components/primitives/Text';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { color, space } from '@/lib/design/tokens';
 import { useSettingsStore } from '@/lib/settings/store';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
@@ -69,6 +69,7 @@ export default function MeasurementsScreen() {
   const setMeasurements = useOnboardingStore((s) => s.setMeasurements);
   const goal = useOnboardingStore((s) => s.goal);
   const showTarget = goal === 'lose' || goal === 'muscle';
+  const { pushOnce } = usePushOnce();
 
   // Prefill once from the persisted store so back/forward preserves answers.
   const [ageText, setAgeText] = useState(() => {
@@ -311,7 +312,7 @@ export default function MeasurementsScreen() {
     const { setUnit } = useSettingsStore.getState();
     setUnit('weight', weightUnit);
     setUnit('height', heightUnit);
-    navigate('/onboarding/body-type');
+    pushOnce('/onboarding/body-type');
   };
 
   return (

@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 649)
+# Lume Loop Notes: Phase 4 (round 650)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts ONE screen per round, max 5 steps. No git by Claude Code.
 
@@ -8,8 +8,8 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 - Row 31 soak counter: 0 of 10. Last green checkpoint: round 648 (tsc 0; Jest 763 suites, 6,220 tests). Go race 50 packages ok (round 596).
 
 ## Next
-1. Round 649: soak training-days.tsx. Continue (line 40) may double push. If confirmed: failing test first, then usePushOnce.
-2. Then remaining onboarding screens, profile/about.tsx, profile/account.tsx.
+1. Round 650: soak onboarding/measurements.tsx (Continue may double push). If confirmed: failing test first, then usePushOnce.
+2. Then onboarding dietary, cuisine, targets, preview, index, signup, paywall; then profile/about.tsx, profile/account.tsx. Check each tap navigate is a user tap first.
 3. A soak bug resets the counter to 0 and gets a test-first fix the next round.
 4. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
@@ -42,7 +42,7 @@ Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk firs
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci; exact paths. Go needs -count=1 and LUME_TEST_DATABASE_URL (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes. Keying a screen remounts it. Global expo-router mock's useFocusEffect runs only on mount: capture callbacks locally to test re-arm. No Prettier config: ESLint only. No git for Claude Code: check changed files with a /tmp marker and find -newer.
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, index.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, onboarding/activity.tsx, goal.tsx, body-type.tsx (double push fixed 645 to 647). Next: training-days.tsx (649), remaining onboarding, profile/about.tsx, profile/account.tsx.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app (22 files), insights.tsx, index.tsx, legal/privacy.tsx, legal/terms.tsx, onboarding/_layout.tsx, onboarding/activity.tsx, goal.tsx, body-type.tsx (double push fixed 645 to 647), onboarding/training-days.tsx (double push fixed 649, test first). Next: onboarding measurements.tsx (650), then the other onboarding screens, profile/about.tsx, profile/account.tsx.
 
 ## Loop log
-631 to 647: history, log-session, schedule, activity, goal and body-type bugs found and fixed test first (counter resets at 631, 637, 644, 646, 647). 634, 636, 638, 639, 641 to 643, 644 (_layout): clean. 635, 640 and 648 checkpoints green (648: 763 suites, 6,220 tests, tsc 0). 649: training-days.tsx soak.
+631 to 647: history, log-session, schedule, activity, goal and body-type bugs found and fixed test first (counter resets at 631, 637, 644, 646, 647). 634, 636, 638, 639, 641 to 643, 644 (_layout): clean. 635, 640 and 648 checkpoints green (648: 763 suites, 6,220 tests, tsc 0). 649: training-days.tsx Continue double push confirmed, fixed with usePushOnce, new render test (2 of 2 suites, 8 of 8 tests), tsc 0, ESLint clean; counter reset to 0. 650: measurements.tsx soak.
