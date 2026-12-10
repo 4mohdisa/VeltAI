@@ -5,7 +5,8 @@
 // inventing them, this screen shows only what the server actually knows. A
 // failed read with nothing stored shows the LoadFailedNotice with Retry; a user
 // who has never trained sees the empty state instead of a row of zeros. While
-// the first read runs with nothing stored, neither shows. The freezes figure
+// the first read runs with nothing stored, neither shows. While Try again reads,
+// the notice stays with a spinner and no Try again, as on Settings. The freezes figure
 // opens the freeze sheet; at 0 it says why, and stays tappable so the sheet can
 // show the rule.
 import { View } from 'react-native';
@@ -35,12 +36,19 @@ export default function StreakDetailScreen() {
   } = useGym();
   const hasStreak = streak.longest > 0 || streak.totalGymDays > 0;
   const noFreezes = streak.freezesAvailable === 0;
+  const loadFailed = error ? (
+    <LoadFailedNotice
+      busy={isLoading}
+      message={t(isLoading ? 'dashboard.streakLoading' : 'gym.loadFailed')}
+      onRetry={refetch}
+    />
+  ) : null;
 
   return (
     <Screen variant="floating" title={t('profile.streak')} showBack contentStyle={{ gap: space.xl }}>
-      {isLoading && !hasStreak ? null : error && !hasStreak ? (
-        <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
-      ) : !hasStreak ? (
+      {!hasStreak && loadFailed ? (
+        loadFailed
+      ) : !hasStreak && isLoading ? null : !hasStreak ? (
         <EmptyState
           icon={<FlameGlyph size={EMPTY_STATE_ICON_SIZE} active={false} tint={color.gray400} />}
           title={t('gymStreak.emptyTitle')}
@@ -51,7 +59,7 @@ export default function StreakDetailScreen() {
       ) : (
         <>
           {/* A failed read over a stored streak: the numbers stay, labelled as not current. */}
-          {!isLoading && error ? <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} /> : null}
+          {loadFailed}
           <Card variant="elevated">
             <StreakCounter days={streak.current} />
           </Card>

@@ -154,3 +154,42 @@ describe('Try again over a stored streak', () => {
     expect(longestShown(tree, 6)).toBe(false);
   });
 });
+
+describe('Try again while the read runs again', () => {
+  const STORED = { current: 3, longest: 6, totalGymDays: 14, freezesAvailable: 1, gymLoggedToday: false };
+  const tryAgainIn = (tree: Tree) => findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function');
+  const spinners = (tree: Tree) => findAll(tree, (p) => p.accessibilityLabel === en.dashboard.streakLoading);
+
+  test.each([
+    ['nothing stored', undefined],
+    ['a stored streak', STORED],
+  ])('%s: a spinner stands in for Try again, and a second press reads nothing more', async (_name, stored) => {
+    if (stored) useGymStore.setState({ streak: stored });
+    let answer: () => Promise<unknown> = failed;
+    const tree = await renderStreak(() => answer());
+    expect(tryAgainIn(tree).length).toBeGreaterThan(0);
+    expect(spinners(tree)).toHaveLength(0);
+    expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+
+    let land: (response: unknown) => void = () => undefined;
+    answer = () => new Promise((resolve) => (land = resolve));
+    const before = streakCalls();
+    const press = tryAgainIn(tree)[0].props.onPress as () => void;
+    act(() => press());
+    await settle();
+
+    expect(spinners(tree).length).toBeGreaterThan(0);
+    expect(tryAgainIn(tree)).toHaveLength(0);
+    expect(hasText(tree, en.dashboard.streakLoading)).toBe(true);
+    expect(hasText(tree, en.gym.loadFailed)).toBe(false);
+    act(() => press());
+    await settle();
+    expect(streakCalls() - before).toBe(1);
+
+    await act(async () => land(await failed()));
+    await settle();
+    expect(spinners(tree)).toHaveLength(0);
+    expect(tryAgainIn(tree).length).toBeGreaterThan(0);
+    expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+  });
+});

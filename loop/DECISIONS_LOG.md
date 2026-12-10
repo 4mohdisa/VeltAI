@@ -22149,3 +22149,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:53 Chose the checkpoint over Jev's pick (streak busy state, 96%) because the loop requires a full checkpoint at round 700, the last full run was round 696 and the handover says rounds 697 to 699 changed source files since then. Running the busy state change before the checkpoint would mix a new change into a green or red result, so the checkpoint runs first. Streak busy state moves to the next round.
 - 2026-12-11 06:53 Kept the rejected prompt's fix: the prompt now names the loop/phase4 branch, bans git commands and file changes, and gives one task only.
 - 2026-12-11 06:53 Did not count this round as a soak round until the checkpoint result is known.
+- 2026-12-11 06:55 701: chose the streak screen busy state because it is the first item in Next and is the smallest step after the green 700 checkpoint.
+- 2026-12-11 06:55 700 checkpoint green (tsc 0 errors, Jest 777 of 777 suites), so soak counter moves from 1 to 2.
+- 2026-12-11 06:55 Kept the Settings streak rule: Try again is hidden, not disabled, while the read runs, so the failed notice leaves as the existing test expects.
