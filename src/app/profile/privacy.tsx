@@ -16,6 +16,7 @@ import { useExportShare } from '@/lib/exportShare';
 import { useOpenLegalPage } from '@/lib/legal';
 import { usePushOnce } from '@/lib/nav';
 import { queueAccount, subscribe } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 import { useSettingsStore } from '@/lib/settings/store';
 
 /** When the server recorded AI consent, or null if it has none or can't be read. */
@@ -46,6 +47,10 @@ export default function PrivacyScreen() {
   const [consentedAt, setConsentedAt] = useState<string | null>(null);
   const [revoking, setRevoking] = useState(false);
   const [consentFailed, setConsentFailed] = useState(false);
+  // `revoking` shows on the next render only, so a second flip of the switch before it would
+  // withdraw again, or open the consent screen over a withdrawal. Keyed by account, so
+  // another account signed in meanwhile can use its own switch.
+  const [oneFlipPerAccount] = useState(() => ownerGuard(queueAccount));
 
   const [isSignedOut, setIsSignedOut] = useState(false);
   const account = useSyncExternalStore(subscribe, queueAccount);
@@ -90,7 +95,6 @@ export default function PrivacyScreen() {
   // 5.1.2(i): the disclosure copy has always pointed here for withdrawal —
   // pre-audit no such control existed anywhere in the app (audit 2026-08-06).
   const withdrawAiConsent = async () => {
-    if (revoking) return;
     setRevoking(true);
     try {
       const isWithdrawn = await revokeAiConsent();
@@ -156,8 +160,10 @@ export default function PrivacyScreen() {
             // On opens the consent screen; off withdraws on the server first. Nothing until read.
             onToggle: (on) => {
               if (aiConsent === null) return;
-              if (on) pushOnce('/ai-consent');
-              else void withdrawAiConsent();
+              void oneFlipPerAccount(account, async () => {
+                if (on) pushOnce('/ai-consent');
+                else await withdrawAiConsent();
+              });
             },
           },
         ]}

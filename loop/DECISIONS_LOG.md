@@ -22088,3 +22088,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:34 Recorded the Preferences same-frame diet or cuisine race under Parked: it needs two taps in one frame.
 - 2026-12-11 06:34 Did not change any row status. Rows 39 and 41 are BUILT per the round 683 to 687 log; the handover line saying PARTIAL is older and is ignored.
 - 2026-12-11 06:34 Did not mark 'Blocked on Isa' for any item this round: the last report shows nothing failing and no new owner step.
+- 2026-12-11 06:35 Chose privacy.tsx soak because the round 688 notes name it as the next soak target and the checkpoint is already green.
+- 2026-12-11 06:35 Kept the Jev run recommendation (96 percent) since the notes give a concrete order and no Isa-only step is pending.
+- 2026-12-11 06:35 Compressed the notes to about 600 words; short forms keep every Blocked on Isa and Parked item name.
+- 2026-12-11 06:35 Row status is not stopped: rows 39 and 41 are recorded BUILT in the notes but the handover of round 679 still says PARTIAL, so the next checkpoint must confirm PHASE4_ROWS.md.
+- 2026-12-11 06:35 Soak exit rule not met (counter 0), so no stop.

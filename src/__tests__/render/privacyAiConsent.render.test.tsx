@@ -149,6 +149,28 @@ test('while the withdraw request is in flight, the row says so and a second togg
   expect(revoke).toHaveBeenCalledTimes(1);
 });
 
+test.each([
+  ['off again', false],
+  ['back on', true],
+])('a second flip %s before the screen draws again withdraws once and opens nothing', async (_name, second) => {
+  consent.mockResolvedValue(true);
+  mockGetConsent.mockResolvedValue({ consented: true, consented_at: CONSENTED_AT });
+  hold(revoke, false);
+  const tree = await render();
+  (router.push as jest.Mock).mockClear();
+
+  const flip = aiSwitch(tree).props.onValueChange as (v: boolean) => void;
+  await act(async () => {
+    flip(false);
+    flip(second);
+    await new Promise((r) => setImmediate(r));
+  });
+
+  // Was 2 withdrawals for "off again", and the consent screen over a withdrawal for "back on".
+  expect(revoke).toHaveBeenCalledTimes(1);
+  expect(router.push).not.toHaveBeenCalled();
+});
+
 test('a withdraw the server has but the device did not save says the change was not saved and turns the switch off', async () => {
   consent.mockResolvedValueOnce(true).mockResolvedValue(false);
   mockGetConsent.mockResolvedValue({ consented: true, consented_at: CONSENTED_AT });
