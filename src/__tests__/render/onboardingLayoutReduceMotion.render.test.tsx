@@ -37,7 +37,8 @@ test('Reduce Motion on drops the slide to no animation', () => {
   expect(stackAnimation(tree)).toBe('none');
 });
 
-test('Done has no swipe back, and every other step keeps it', () => {
+// Measurements' Back skips Signup (onboardingSignedInBack), so a swipe must not pop to it.
+test('Done and Measurements have no swipe back, and every other step keeps it', () => {
   (useReduceMotion as jest.Mock).mockReturnValue(false);
   const stack = findAll(renderScreen(<OnboardingLayout />), (p) => 'screenOptions' in p)[0].props as {
     screenOptions: { gestureEnabled?: boolean };
@@ -48,5 +49,8 @@ test('Done has no swipe back, and every other step keeps it', () => {
   );
 
   expect(stack.screenOptions.gestureEnabled).toBe(true);
-  expect(screens).toEqual([{ name: 'done', options: { gestureEnabled: false } }]);
+  expect(screens).toEqual([
+    { name: 'measurements', options: { gestureEnabled: false } },
+    { name: 'done', options: { gestureEnabled: false } },
+  ]);
 });

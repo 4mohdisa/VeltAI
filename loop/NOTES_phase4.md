@@ -1,17 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 538)
+# Lume Loop Notes: Phase 4 (round 539)
 
-NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Never import or run scripts/trimOnboardingPng.js. Max 5 numbered steps per prompt. English only (Isa 25 Nov).
+NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Never import or run scripts/trimOnboardingPng.js. English only (Isa 25 Nov). Max 5 numbered steps per prompt.
 
 ## Status
 - BUILT: 42; 39 (data only, device checks pending); 36 (device check pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak, counter 1 of 10 (537 signup follow-up CLEAN).
-- 533 checkpoint green: tsc 0 errors, Jest 746 suites, 6,148 tests. No full run since the 536 signup fix.
+- PARTIAL: 31 soak, counter 2 of 10. 538 full checkpoint clean: tsc 0 errors, Jest 746 suites, 6,149 tests.
 
 ## Next
-1. Round 538: full checkpoint. npx tsc --noEmit and npx jest --ci. A clean result adds 1 to the counter (2 of 10).
-2. A CLEAN hunt adds 1. A new bug resets the counter to 0.
-3. Next hunt: the next onboarding screen not yet read in this pass. paywall.tsx was done clean at 534.
-4. Soak to 10 of 10, then stop only when every row is BUILT or EXACT.
+1. Round 539: hunt the next onboarding screen not yet read (sorted file list, skip the read ones). Clean adds 1. A new bug resets the counter to 0.
+2. Read so far: preview, done, dietary, goal, activity, training-days, cuisine, measurements, body-type, targets, paywall, welcome, signup.
+3. Soak to 10 of 10, then stop only when every row is BUILT or EXACT.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Row 36 @2x and @3x device check incl. stretch. Row 41 WHOOP terms and logo, Apple Health artwork and icon, Strava button and files, Strava agreement, gym logo device check. Row 39 wording, failure lines, kg/lb log, real Health body mass. Goals 66 lb. Three custom food. Gemini live photo scan on new default; confirm prices. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Native review of es and fr customFood.calorieError. Row 42 device check. Haptic and Reduce Motion on done (device). Done swipe-back cannot be used on device. Isa to confirm: Done refused for signed-in users too. Device check: Done hand-off removes onboarding stack. Training days stored on device only (needs backend field, Isa decides). Confirm App Store trial is 7 days (paywall uses TRIAL_DAYS). Confirm language rule for new strings.
@@ -20,7 +18,7 @@ Row 36 @2x and @3x device check incl. stretch. Row 41 WHOOP terms and logo, Appl
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402; aiBrain 403 consent push; label scan router.back; app-wide double back; Continue double tap (dietary, onboarding push and cuisine); saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week vs Training; useGymRange held sessions at midnight; kcal on per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap wording; calorie target card before targets; cuisine POST not checked against library; pounds typed whole read back 0.1 lb off; heavy user on low target; no way back to recommendation once adjusted.
 
 ## Parked (post launch)
-- Signup: 'Use a different email' keeps the old code in the field; Verify not blocked while Resend runs; placeholders you@example.com and 123456 not translated.
+- Signup: 'Use a different email' keeps the old code; Verify not blocked while Resend runs; placeholders you@example.com and 123456 not translated.
 - Row 36: check-assets.mjs ignores assets/onboarding; re-export from 1024 px originals (not in repo).
 - es and fr missing: figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule.
 - Measurements: '3 to 8 ft' message; cleared cm box brings back ft/in values.
@@ -41,10 +39,10 @@ Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII
 Calorie floor 1500 (1200 female); target raised never lowered on sex change. Custom goals per account; cleared on sign-out, expiry, account switch, Reset. Deletion: Clerk first; 404 means deleted. Only purchases.ts (src/lib/purchases/revenuecat.ts via src/lib/billing/purchases.ts) imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Feedback: lume.feedbackDontAskAgain; sign-out clears. Held rows stay visible during retry. Week footnote: largest remainder. Account name 50 char cap. Unknown numbers show a dash, never zero. Label scan: Save blocked while energy, protein, carbs or fat blank. Body weight band 30 to 300 kg; note 140 chars. Row 36 @3x resized 1.5 times @2x. BrandIcon follows Row 41. Live AI only in row 20 and owner checks, 30 a day. Signed-out resume never targets /onboarding/done or /onboarding/paywall; signed-in Done also refused. Done gesture back disabled. Jev advisory only. Max 5 steps per prompt. English only per Isa's 25 Nov override. Soak hunts follow the order in the notes, not Jev's calc-bug picks.
 
 ## Gotchas
-nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; TZ Australia/Adelaide. Jest: --selectProjects render BEFORE --ci; partial patterns miss files. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. zsh: quote globs. Read branch from .git/HEAD. Automatic 'tests not run' flag fires on clean hunts with no file change.
+nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; default shell is Node 24. TZ Australia/Adelaide. Jest: --selectProjects render BEFORE --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. zsh: quote globs. Read branch from .git/HEAD. Automatic 'tests not run' flag fires on clean hunts with no file change.
 
 ## Not fixed
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; 485, 489, 506, 511 checkpoints; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 soak 3; 516 to 518 preview, done, dietary; 520 resume fix; 521 checkpoint green (746 suites, 6,144 tests); 522 to 528 hunts; 529 measurements BUG FIXED; 530 measurements clean; 531 targets BUG FIXED; 532 Targets follow-up clean; 533 checkpoint green (6,148 tests, tsc 0); 534 paywall CLEAN; 535 welcome CLEAN; 536 signup hunt BUG FIXED (keyboard double submit, counter reset); 537 signup follow-up CLEAN (84 of 84 render tests, counter 1); 538 full checkpoint (running).
+414 to 469 build; 470 to 488 fixes; 485, 489, 506, 511 checkpoints; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 soak 3; 516 to 518 preview, done, dietary; 520 resume fix; 521 checkpoint green; 522 to 528 hunts; 529 measurements BUG FIXED; 530 measurements clean; 531 targets BUG FIXED; 532 Targets follow-up clean; 533 checkpoint green; 534 paywall CLEAN; 535 welcome CLEAN; 536 signup BUG FIXED (keyboard double submit, counter reset); 537 signup follow-up CLEAN; 538 full checkpoint green (746 suites, 6,149 tests, tsc 0); 539 onboarding hunt (running).

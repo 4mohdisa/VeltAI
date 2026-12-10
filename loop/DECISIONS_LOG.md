@@ -21395,3 +21395,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:43 The NEXT list still says to hunt paywall.tsx, but the log shows it was done clean at round 534. Not repeated.
 - 2026-12-10 13:43 The four Targets render tests were covered by the round 532 follow-up and the round 533 full run, so they are not repeated separately.
 - 2026-12-10 13:43 Row 31 stays PARTIAL until the counter reaches 10. Stop is not allowed while it is PARTIAL.
+- 2026-12-10 13:44 Chose the next unread onboarding screen over the measurements second pass, because the measurements items are on the Blocked on Isa list (do not retry).
+- 2026-12-10 13:44 Agreed with Jev (run 90 percent): the soak counter is at 2 of 10 after a clean 538 checkpoint, so the next hunt continues the soak.
+- 2026-12-10 13:44 No full suite this round; the 538 checkpoint was green and only the touched test files need to run.
+- 2026-12-10 13:44 Counter moves to 2 of 10 for the clean 538 full checkpoint (tsc 0 errors, Jest 746 suites, 6,149 tests).
