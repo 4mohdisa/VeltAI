@@ -1,45 +1,44 @@
-HANDOVER: loop/phase4, rounds 602 to 618
+HANDOVER: loop/phase4, rounds 619 to 633
 
 ROWS
-- Row 41 is now BUILT, with "owner check pending" (round 606). Strava is complete. The WHOOP and Apple Health official artwork is parked in OWNER_CHECKS_phase4.md line 271.
-- Rows 20 (owner check pending), 36, 39 and 42 were already BUILT; no change.
-- Row 31 soak: the counter is 0 after the round 618 bug fix.
+- No row in PHASE4_ROWS.md changed state this session. Everything was Row 31 soak work.
+- Rows 20 and 41 stay BUILT with owner check pending; rows 36, 39 and 42 stay BUILT.
+- Row 31 soak counter: 0. The bug fixes in rounds 623, 627, 629, 632 and 633 kept it there.
 - Nothing is in progress.
 
-BUILT THIS SESSION
-- Settings (src/app/profile/index.tsx): an unknown streak shows a dash, never 0. The screen restarts on an account change (keyed on queueAccount).
-- StreakCounter: an unknown streak (null) shows a dash and reads "Streak not available yet" (key gym.streakUnavailable, en only, on ENGLISH_ONLY).
-- Streak detail (src/app/gym/streak.tsx): the "couldn't load" notice now shows above stored numbers when a read fails.
-- Notifications list: switches and the quiet hours row are disabled until saved settings load, and saves are blocked meanwhile. SettingsList link rows now honour disabled.
-- Photo capture (src/app/food/photo-capture.tsx): keyed on queueSession, so photos taken by one account are cleared on a switch or sign-out.
-- Last full run (round 613): tsc 0 errors; Jest 756 of 756 suites, 6,204 of 6,204 tests. Round 618 then added one test file.
+BUILT THIS SESSION (each fix written test first)
+- food/saved.tsx (My dishes): the screen is keyed on queueSession, so the search box empties on a sign-out or account switch. Test: savedAccountSwitch.render.test.tsx.
+- gym/exercise-progress.tsx: a missing weight, reps or sets shows a dash. The bar is empty, not the 7% minimum, and "Best set" shows a dash instead of "0 sets". Test: exerciseProgressMissingFigures.render.test.tsx.
+- gym/freeze.tsx and gym/history.tsx: a failed read over stored data now shows LoadFailedNotice with Try again above the kept card or rows. Tests: added to gymFreeze.emptyStates and gymHistoryKeepsRows.
+- gym/log-session.tsx: "Only some of it" rows show a dash for unknown planned sets, reps or minutes. Test: added to gymLogSessionSomeOfIt.
+- Soaked clean: quick-add.tsx, label-scan.tsx.
+- Last full checkpoint (round 630): tsc 0 errors; Jest 759 of 759 suites, 6,213 of 6,213 tests. Rounds 632 and 633 then added 2 tests.
 
 FILES
-src/app/profile/index.tsx, src/app/gym/streak.tsx, src/components/domain/StreakCounter.tsx, src/components/domain/NotificationSettingsList.tsx, src/components/display/SettingsList.tsx, src/app/food/photo-capture.tsx, src/__tests__/localeParity.test.ts (ENGLISH_ONLY), loop/SOAK_READ_phase4.md.
+The files above, their tests under src/__tests__/render/, and loop/SOAK_READ_phase4.md.
 
 DECISIONS
-- Account reset uses the inline wrapper keyed on useSyncExternalStore(subscribe, ...), with no shared helper. Settings keys on queueAccount, not the session, so the sign-out purge doesn't start a read. Photo capture keys on queueSession, as Quick add does.
-- The streak detail notice leaves while Try again reads and returns on failure, matching Settings and profileKeepsGymStats.render.test.tsx. The item is closed.
-- New strings go in en only and are listed on ENGLISH_ONLY (Isa's 25 Nov override).
+- Unknown figures go through figureText and isKnownFigure from src/lib/food/detailSubject.ts, which give an en dash.
+- A failed read over stored data keeps the data and shows the notice above it, matching gym/streak.tsx:54.
+- The account reset is the inline wrapper keyed on useSyncExternalStore(subscribe, queueSession), with no shared helper.
 
 GOTCHAS
-- Node 22 is at ~/.nvm/versions/node/v22.23.5/bin; set TZ=Australia/Adelaide; put --selectProjects before --ci; zsh needs an array for several paths.
-- Keying a screen remounts it, so a test that holds a node across an account switch must look it up again (this broke profileExportAccount in round 609).
-- Dev builds reset the gym store to a mock seed, not zeros.
-- After a shared-component change, run the full suite, not only the changed files.
-- Run no git commands; the loop handles git.
-
-NEEDS ISA
-- The visible "day streak" caption under a dash.
-- The calendar icon shared by "Thinking of leaving" and Weekly summary.
-- WHOOP terms and the Apple artwork licence.
-- Plus the earlier list: Apple Health read scope, reminders on by default, kJ preference.
+- Node 22: ~/.nvm/versions/node/v22.23.5/bin. Set TZ=Australia/Adelaide. Run Jest with --selectProjects node render --ci.
+- The repo has no Prettier config. Running prettier rewrites a whole file in double quotes, so use ESLint only.
+- allText() returns JSON text, not a list. Collect text with findAll on string children.
+- No git: check changed files with a /tmp marker and find -newer. loop/loop.log changes on its own.
 
 NOT FIXED
-- The screen reader reads an unknown Settings stat as "em dash, Longest".
-- No busy indicator while Try again reads, on either streak screen.
-- src/app/food/label-scan.tsx may keep a captured photo across an account switch; unchecked.
-- OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
+- Em dashes ('—') where figureText gives an en dash ('–'): exercise-progress (no personal best) and the log-session celebration.
+- log-session volume counts an unknown planned weight, sets or reps as 0. Its rows show the plan's weight unit, not the user's.
+- muscleName repeats muscleLabel. Muscle names are English in every language.
+- The freeze sheet says "0-day streak" when the current streak is 0.
+- Not checked: My dishes' Unsave dialog across an account switch.
+- history.tsx rows are indented one level shallow (existing).
+- Carried over: the screen reader reads "em dash, Longest" on Settings; no busy indicator on streak Try again; OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
+
+NEEDS ISA
+Unchanged: the "day streak" caption under a dash, the shared calendar icon, the WHOOP terms and Apple artwork licence, the Apple Health read scope, reminders on by default, and the kJ preference.
 
 NEXT
-Soak the next file in sorted order: src/app/food/quick-add.tsx.
+Soak src/app/gym/muscles.tsx. After it: new-template, schedule, session, templates.
