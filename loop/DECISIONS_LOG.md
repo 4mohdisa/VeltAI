@@ -21903,3 +21903,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:31 Kept the soak one screen per round, with a clean round running no tests, per the notes.
 - 2026-12-11 05:31 Did not run a checkpoint now: the counter is already 0 and the 649 fix ran its own targeted tests; the next checkpoint falls at the regular interval.
 - 2026-12-11 05:31 Jev advisory run 99%, followed; no reason to override.
+- 2026-12-11 05:33 Chose the measurements sibling tests over Jev's dietary.tsx pick: the automatic flag on round 650 says tests were not run, and the usePushOnce change could break sibling tests on the same screen. This is the one allowed follow-up for that report (rule 6). Dietary moves to round 652.
+- 2026-12-11 05:33 Soak counter stays at 0 of 10. Round 650 fixed a real bug, and this round is a follow-up with no soak read.
+- 2026-12-11 05:33 Only the failing-test-first rule applies if a sibling suite fails. No source change is made in the follow-up round.
