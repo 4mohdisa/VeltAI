@@ -21279,3 +21279,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:26 Live Gemini call allowed only in Row 20 and capped at one call this round, within the 30 a day rule.
 - 2026-12-10 10:26 Parked the Apple Health heart glyph question: it is an owner decision already in OWNER_CHECKS_phase4.md.
 - 2026-12-10 10:26 Soak counter stays 2 of 10; this row does not change it.
+- 2026-12-10 10:28 Chose the soak round because Row 31 is the only PARTIAL row and needs 8 more clean or checked rounds; the exit rule depends on it.
+- 2026-12-10 10:28 Did not repeat the live photo scan this round: Row 20 is BUILT, the photo scan is already an owner check, and a live call adds cost without moving the soak counter.
+- 2026-12-10 10:28 Jev suggested running the next action at 50 percent; I kept the soak round because it is the planned next step and the counter needs it. Jev's risk score is low to moderate and the prompt bans live calls and git.
+- 2026-12-10 10:29 Rewrote the rejected prompt to 5 numbered steps (the loop maximum), keeping the same soak round 3 task.
+- 2026-12-10 10:29 Chose soak round 3 again because the live label scan is already done (round 513) and the owner-run photo scan is Isa's step.
+- 2026-12-10 10:29 No live AI calls this round: cost, and it would not add a soak count.
+- 2026-12-10 10:29 Kept Row 31 PARTIAL until the soak exit rule (10 of 10) is met.
