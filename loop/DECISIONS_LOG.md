@@ -21419,3 +21419,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:03 544: kept notes order for the soak, index.tsx next after gym.tsx, as the notes require (Jev's picks are advisory).
 - 2026-12-11 00:03 544: counter moves to 1 of 10 because round 543 was a clean gym.tsx read after the food follow-up, which was green.
 - 2026-12-11 00:03 544: the one-file read round is kept small so the soak does not spend two rounds on closing checks.
+- 2026-12-11 00:05 Chose the soak read per the notes order; the Plan card fix is parked because it cannot show today (plans only fill in dev builds).
+- 2026-12-11 00:05 Accepted the 'tests not run' flag on the clean round 544 hunt with no code change, per the notes rule; no extra round.
+- 2026-12-11 00:05 Counter moves to 2 of 10 on a clean hunt.
+- 2026-12-11 00:05 Full checkpoint deferred until soak reaches 10 of 10, since the brief says full suites only on checkpoint rounds.

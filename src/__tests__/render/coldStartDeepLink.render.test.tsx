@@ -56,6 +56,7 @@ const routes = inMemoryContext({
   'profile/account': stub('account'),
   'onboarding/index': stub('welcome'),
   'onboarding/paywall': stub('paywall'),
+  'onboarding/done': stub('done'),
 });
 
 const settle = () =>
@@ -113,4 +114,18 @@ test('a link to the running app opens its screen', async () => {
   await settle();
   expect(seen).toEqual(['summary signedIn', 'account signedIn']);
   expect(allText(tree)).toContain('account');
+});
+
+// The resume rules hold for a link into the running app too: Done is never a landing
+// place, and the paywall needs an account to sell to.
+test.each([
+  [true, 'lume://onboarding/done', 'done'],
+  [false, 'lume://onboarding/done', 'done'],
+  [false, 'lume://onboarding/paywall', 'paywall'],
+])('signed in: %s, a link to the running app at %s does not open it', async (signedIn, url, screen) => {
+  mockSignedIn = signedIn;
+  await launch(ROOT_URL);
+  await act(async () => mockOpenLink({ url }));
+  await settle();
+  expect(seen.some((s) => s.startsWith(screen))).toBe(false);
 });
