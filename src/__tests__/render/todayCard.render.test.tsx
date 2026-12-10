@@ -208,6 +208,23 @@ test('a logged session dated the day before is still found and shown', async () 
   expect(text).not.toContain("Couldn't load your gym data.");
 });
 
+test('a first read in flight shows the skeleton, not the failed text, for today and for the logged session', async () => {
+  const skeletonLines = () => findAll(tree, (p) => p.width === '55%' && p.height === 18).length;
+  let landToday: (today: unknown) => void = () => undefined;
+  mockGetToday.mockReturnValue(new Promise((resolve) => (landToday = resolve)));
+  mockListSessions.mockReturnValue(new Promise(() => undefined));
+  const tree = renderScreen(<TodayCard />);
+  await settle();
+  expect(skeletonLines()).toBe(1);
+  expect(allText(tree)).not.toContain(en.gym.loadFailed);
+
+  await act(async () => landToday({ ...PLANNED_WORKOUT, already_checked_in: true, session_id: 'g1' }));
+  await settle();
+  expect(allText(tree)).toContain('Logged');
+  expect(skeletonLines()).toBe(1);
+  expect(allText(tree)).not.toContain(en.gym.loadFailed);
+});
+
 describe('while Try again reads', () => {
   type Tree = ReturnType<typeof renderScreen>;
   const notice = (tree: Tree) => findAll(tree, (p) => p.message === en.gym.loadFailed && typeof p.onRetry === 'function')[0];

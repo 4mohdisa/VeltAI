@@ -4,7 +4,7 @@
 // chips and the Start action beneath. Self-contained via useToday(); a failed
 // read shows the load-failed notice with a retry, and keeps it, with a spinner in
 // place of Try again, while that retry reads.
-import type { JSX } from 'react';
+import { useState, type JSX } from 'react';
 import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { PixelRatio, View, type TextStyle } from 'react-native';
@@ -188,6 +188,16 @@ function LoggedSessionDetail({ session }: { session: GymSession }): JSX.Element 
   );
 }
 
+/** The card's loading lines, for a read that has not landed yet. */
+function SkeletonLines(): JSX.Element {
+  return (
+    <View style={{ gap: space.sm }}>
+      <Skeleton width="55%" height={18} />
+      <Skeleton width="80%" height={14} />
+    </View>
+  );
+}
+
 /** Logged state. Owns the balance fetch so the other states never make it. The
  *  burn is the day's total; with none recorded the sub-line stays kcal-free
  *  rather than claiming 0 kcal burned. */
@@ -199,6 +209,9 @@ function LoggedCard({ title, sessionId }: { title: string; sessionId: string | n
   const burned = balance?.calories_out_exercise ?? 0;
   const { sessions, loading, refetch } = useGymRange(2, day);
   const session = sessions.find((s) => s.id === sessionId);
+  // Until the first range read lands, a missing session is not yet a failure.
+  const [rangeRead, setRangeRead] = useState(false);
+  if (!rangeRead && !loading) setRangeRead(true);
 
   return (
     <Card variant="elevated" padded={false} style={{ padding: space.lg }}>
@@ -213,12 +226,14 @@ function LoggedCard({ title, sessionId }: { title: string; sessionId: string | n
         />
         {session ? (
           <LoggedSessionDetail session={session} />
-        ) : sessionId ? (
+        ) : !sessionId ? null : !rangeRead ? (
+          <SkeletonLines />
+        ) : (
           // already_checked_in named a session this range read didn't come back
           // with (e.g. just logged, outside the fetched window) — say so rather
           // than silently dropping the stats/chips below the header.
           <LoadFailedNotice busy={loading} message={t('gym.loadFailed')} onRetry={refetch} />
-        ) : null}
+        )}
       </View>
     </Card>
   );
@@ -239,10 +254,7 @@ export function TodayCard(): JSX.Element {
   if (loading && !(failed && isError)) {
     return (
       <Card variant="elevated" padded={false} style={{ padding: space.lg }}>
-        <View style={{ gap: space.sm }}>
-          <Skeleton width="55%" height={18} />
-          <Skeleton width="80%" height={14} />
-        </View>
+        <SkeletonLines />
       </Card>
     );
   }

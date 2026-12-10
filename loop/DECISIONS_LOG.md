@@ -22185,3 +22185,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:07 Round 708 narrowed to TodayCard only, because the loop rejected the previous prompt for covering more than one component. Muscle chart, patterns and schedule move to rounds 709 to 711.
 - 2026-12-11 07:07 The prompt now names the loop/phase4 branch check and forbids git commands, as the rejection required.
 - 2026-12-11 07:07 Busy text reuses the failed text with a spinner and adds no strings, so en, es and fr stay in step without new copy.
+- 2026-12-11 07:09 Round 708 was flagged by the automatic check (suites not run), so it gets one follow-up round and does not count toward the soak.
+- 2026-12-11 07:09 The follow-up also fixes the first read state the report spotted (failed text shown before any failure), since it is one component and a regression risk.
+- 2026-12-11 07:09 Soak counter stays at 0 until a clean round after the follow-up and a green checkpoint.
+- 2026-12-11 07:09 Gym tab muscle chart and patterns notices stay in the queue after this follow-up.
+- 2026-12-11 07:09 Kept the prompt to 5 numbered steps because the loop rejected 7; Isa's 8 step allowance is overridden by the loop limit of 5.
+- 2026-12-11 07:09 Round 709 is the one allowed follow-up for the flagged round 708 task; a second flag parks the leftover.
+- 2026-12-11 07:09 Ran the untested TodayCard and Gym suites first, by exact path, before changing code, because the 708 report did not run them.
+- 2026-12-11 07:09 First read shows the skeleton, not failed text, since the failed text on a first read is a misleading state (the 708 report's spotted item).
