@@ -22116,3 +22116,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:42 Kept the soak counter at 0: a checkpoint is not a soak round, and 10 clean soak rounds are still needed.
 - 2026-12-11 06:42 Next soak items stay in the order in the notes: streak Try again, then Settings busy indicator.
 - 2026-12-11 06:42 Strava connect counted as clean in round 693 with no code change, per the report and the rule to keep checks short.
+- 2026-12-11 06:43 Chose the streak Try again soak as the next item in the notes' Next list, since it is the next open soak item and the Row 31 exit rule needs 10 clean rounds.
+- 2026-12-11 06:43 Kept the soak counter at 0 until this round reports clean; the counter only moves on a clean round.
+- 2026-12-11 06:43 Used changed-file Jest only this round; the full suite last ran green on round 694, and a full checkpoint is scheduled after any fix.
+- 2026-12-11 06:43 Treated the notes as newer than the handover summary: rows 36, 39, 41 and 42 are BUILT per the 677 to 684 log, so the open work is soak only.
+- 2026-12-11 06:43 Rewrote round 695 prompt to 5 numbered steps (loop limit) and kept the single streak Try again task.
+- 2026-12-11 06:43 Chose streak Try again first because it is the open soak item in the notes and is small.
+- 2026-12-11 06:43 Kept full checkpoint for after the next fix, since round 694 was green and only one file set changes.
+- 2026-12-11 06:43 Notes trimmed to the open items so the reply stays short.

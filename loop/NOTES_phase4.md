@@ -1,18 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 694)
+# Lume Loop Notes: Phase 4 (round 695)
 
 NOT FINISHED. Branch loop/phase4 only. Never switch, push or merge. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code. English only (Isa, 25 Nov).
 
 ## Status
 - Rows 36, 39, 41, 42 BUILT (41 owner check pending).
-- Soak counter 0. Last green full checkpoint 691 (tsc 0 errors, Jest 776 suites, 6,311 tests).
-- 693: Strava connect clean, no code change. Flagged for no Jest run.
-- 694: follow-up checkpoint (tsc and full Jest) running now.
+- Soak counter 0. Last green full checkpoint 694 (tsc 0 errors, Jest 776 suites, 6,311 tests).
+- 695: soak of Settings streak Try again, prompt sent again after the loop rejected the first (8 steps, limit 5).
 
 ## Next
-1. Checkpoint 694 result. Fix if red, add a render test for each fix.
-2. Soak streak Try again in Settings.
-3. Soak Settings busy indicator.
-4. Full checkpoint after any fix. Stop only when every row is BUILT or EXACT and 10 clean soak rounds have run.
+1. Soak streak Try again in Settings (round 695). Fix if red, add a render test for each fix.
+2. Soak Settings busy indicator.
+3. Full checkpoint after any fix. Stop only when every row is BUILT or EXACT and 10 clean soak rounds have run.
 
 ## Owner checks
 See OWNER_CHECKS_phase4.md. Main items: device checks rows 36, 39, 41, 42 (kg and lb); TRIAL_DAYS 7 vs App Store; native review of es and fr customFood.calorieError; live Gemini photo scan; rotate Gemini test key; Maestro install; E2E account; hosted migrations; Strava and WHOOP terms and logo; Apple Artwork Licence and Apple Health icon; reminders on by default; CLAUDE.md Phase 4 line; row 36 _raw assets; em dash copy call; real Strava sign-in on a device.
@@ -37,13 +35,13 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Flagged report gets one follow-up; second flag parks the leftover. Prompts use at most 8 numbered steps.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Flagged report gets one follow-up; second flag parks the leftover. Prompts use at most 5 numbered steps (loop limit, round 694 rejection).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Repo folder is LumeAI, not VeltAI. No git for Claude Code.
 
 ## Soak
-Counter 0. Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding, signup.tsx, paywall.tsx, profile screens (about, index, account), GlassBackButton, GlassCloseButton, Food tab, Sign out, Preferences, Privacy, profile subscription, leaving and winback, Strava connect (693), checkpoints 688, 691. Open: checkpoint 694, streak Try again, Settings busy indicator.
+Counter 0. Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding, signup.tsx, paywall.tsx, profile screens (about, index, account), GlassBackButton, GlassCloseButton, Food tab, Sign out, Preferences, Privacy, profile subscription, leaving and winback, Strava connect (693), checkpoints 688, 691, 694. Open: streak Try again (695), Settings busy indicator.
 
 ## Loop log
-649 to 652: onboarding double pushes fixed. 653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 690: Leaving Manage subscription double tap fixed. 691: checkpoint green. 692: Strava connect soak planned. 693: Strava connect clean, no change, flagged for no Jest run. 694: follow-up full checkpoint.
+649 to 652: onboarding double pushes fixed. 653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 690: Leaving Manage subscription double tap fixed. 691: checkpoint green. 693: Strava connect clean. 694: follow-up checkpoint green. 695: streak Try again soak (prompt rewritten to 5 steps).

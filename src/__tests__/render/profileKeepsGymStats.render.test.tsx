@@ -92,7 +92,7 @@ test('a first gym read that has not landed shows the skeletons, not the stats', 
   expect(stats(tree)).toHaveLength(0);
 });
 
-test('while Try again reads, the notice and its button are gone, and come back if it fails', async () => {
+test('one tap on Try again reads once; while it reads, the notice and its button are gone, and come back if it fails', async () => {
   mockStreak.mockImplementation(badRequest);
   const tree = await renderProfile();
   const notices = () => findAll(tree, (p) => p.message === en.profile.loadFailed);
@@ -101,6 +101,7 @@ test('while Try again reads, the notice and its button are gone, and come back i
   const pending: (() => void)[] = [];
   const fail = () => pending.splice(0).forEach((reject) => reject());
   mockStreak.mockImplementation(() => new Promise((_, reject) => pending.push(() => reject(Object.assign(new Error('Bad request'), { status: 400 })))));
+  const readsBefore = mockStreak.mock.calls.length;
   act(() => (tryAgain()[0].props.onPress as () => void)());
   // Was 1: the notice stayed up with Try again live, and nothing said a read was running.
   expect(notices()).toHaveLength(0);
@@ -109,10 +110,13 @@ test('while Try again reads, the notice and its button are gone, and come back i
 
   // The streak call starts after the queue loads, so let it start before failing it.
   await settle();
+  expect(mockStreak.mock.calls.length).toBe(readsBefore + 1);
   expect(notices()).toHaveLength(0);
   await act(async () => fail());
   await settle();
   expect(notices()).toHaveLength(1);
+  expect(tryAgain().length).toBeGreaterThan(0);
+  expect(mockStreak.mock.calls.length).toBe(readsBefore + 1);
 });
 
 test('a failed first gym read shows a dash for the streak stats, not 0', async () => {
