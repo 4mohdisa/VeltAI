@@ -1,43 +1,41 @@
-HANDOVER: loop/phase4, rounds 547 to 562
+HANDOVER: loop/phase4, rounds 563 to 582
 
 ROWS
-- Built before this session: 20, 36, 39, 41 (owner items pending) and 42. This session built no new row.
-- In progress: the Row 31 soak. It is a file-by-file bug hunt in sorted order through src/app, src/lib and src/components, skipping onboarding, body and __tests__. Progress is logged in loop/SOAK_READ_phase4.md, one line per file. Read through src/app/food/detail.tsx. Next: src/app/food/history.tsx.
-- Soak counter: 7 of 10. It was reset to 0 at round 553. A clean round adds 1; a bug resets it to 0.
+- Row 31 soak: reached 10 of 10 clean rounds (last file read: src/app/food/meals.tsx). Round 566 checkpoint green. Sign-off is for Isa or the manager; PHASE4_ROWS.md not edited for it.
+- Rows 36, 39, 42: re-audited after Isa's 8 Dec reopen, all BUILT. Each item has a test proven to fail when its code is broken. Audits are in loop/ROW_AUDIT_phase4.md.
+- Row 41: PARTIAL. Strava is complete (Compatible with logo, Connect with Strava button, Powered by Strava logo). Open: WHOOP and Apple Health official files, waiting on Isa's owner checks.
+- Nothing is in progress.
 
-FIXES THIS SESSION (each with a test that fails before the fix)
-- Round 549, src/app/ai-query.tsx and src/lib/data/aiBrain.ts: a Pro refusal (402) now keeps the typed question and shows the starting prompt, not "Lume had no answer". Test: src/__tests__/render/aiQuery402.render.test.tsx.
-- Round 550, src/app/+native-intent.tsx: a one-line /** */ comment became //. src/__tests__/noFabricatedData.test.ts now also skips lines starting with /* in its scheme check.
-- Round 553, src/app/dashboard/training.tsx: the screen reads its sessions again when the gym store's sessions change, so a session logged from the empty state shows on return. Test added to src/__tests__/render/dashboardTraining.emptyStates.render.test.tsx.
+BUILT THIS SESSION
+- Strava card uses the official button: src/app/profile/integrations.tsx, assets/brand/strava/btn_strava_connect_with_orange.svg.
+- Gym history shows the official Powered by Strava logo: src/app/gym/history.tsx, assets/brand/strava/api_logo_pwrdBy_strava_horiz_orange.svg.
+- Apple Health card shows the neutral link icon, not a heart (integrations.tsx).
+- Account switch fix: src/app/food/label-scan.tsx and src/app/food/custom-food.tsx start afresh when the session changes.
+- New tests: bodyProgressNoDrawing.test.ts, onboardingClayGraphics, gymHistoryStravaLogo, labelScanAccountSwitch, customFoodAccountSwitch (the last four in src/__tests__/render/).
 
 LAST CHECKS
-- Round 559 checkpoint: tsc 0 errors. Full Jest: 747 suites, 6,155 tests, all passing.
+- Round 570: tsc 0 errors; Jest 748 suites, 6,178 tests, all passing. No full run since; later rounds ran only affected files, all green.
 
 DECISIONS
-- New strings go in en only (Isa, 25 Nov).
-- The manager edits loop/NOTES_phase4.md. Soak rounds only append to loop/SOAK_READ_phase4.md.
-- A clean round makes no code change and runs no tests.
-- Bugs already listed in the Parked list of loop/NOTES_phase4.md are not raised again.
+- Account switch uses the inline pattern from history.tsx: a wrapper keyed on useSyncExternalStore(subscribe, queueSession). There is no shared helper.
+- One test in labelScan.render.test.tsx asserted the old behaviour (Save freed for the next account); it was replaced.
+- Strava gives no minimum logo size, so the Powered by logo is 16 pt high, in proportion.
+- Row 41 stays PARTIAL because the WHOOP and Apple deliverables are missing, not just unverified.
+- Every file under assets/brand must be recorded in BRAND_ASSETS.md with its SHA-256 (brandAssets.test.ts enforces it).
 
 GOTCHAS
-- Use Node 22 at ~/.nvm/versions/node/v22.23.5/bin and TZ=Australia/Adelaide.
-- Put --selectProjects before --ci, and use exact test file paths.
-- Run git commands only for read-only checks such as reading .git/HEAD. Never switch branches.
-- The server's energy week endpoint always returns 7 days, so the empty states on the energy screens can't appear after a successful read.
+- Node 22 at ~/.nvm/versions/node/v22.23.5/bin, TZ=Australia/Adelaide; --selectProjects before --ci.
+- zsh does not split a string of paths: use an array for multiple test files.
+- Never toEqual on render nodes: a failure prints the whole tree and can crash Node. Compare counts or strings.
+- allText is the whole tree as JSON, props included.
+- Git: read-only only. The manager owns loop/NOTES_phase4.md and loop/DECISIONS_LOG.md.
 
-NOT FIXED / PARKED (new this session; manager to fold into the notes)
-- Waiting on Isa:
-  - Nutrition's "Meals today" follows the Food tab's chosen day (marked test.failing).
-  - Unlogged days count as 0 eaten in the averages on the This week and Energy screens.
-- Found but not fixed:
-  - Training: the re-read flashes the skeleton.
-  - useGymRange shows the old range for a moment after midnight.
-  - Summary's gym week may go stale after a log.
-  - Barcode scan: the lookup overlay hides Close during a lookup of up to 15 seconds.
-  - Food add tiles: a double tap calls replace() twice.
-  - Food detail: kcal is shown when kJ is chosen (already parked).
-  - Food detail: the sheet's own barcode lookup has no account-change check (harmless).
-  - The calendar header uses split('') instead of spread (already parked).
+NOT FIXED
+- Heart glyph remains on the Apple Health toggle row in Settings (src/app/profile/index.tsx:191).
+- OWNER_CHECKS_phase4.md line 270 still asks whether the heart glyph on the card stays.
+- Other typed forms may lack the account switch reset; src/app/food/new-recipe.tsx is unchecked.
+- The Strava connect button shows no spinner while busy; neither Strava asset has been seen on a device.
+- Signing out and back in mid-form also clears label scan and custom food.
 
 NEXT
-Soak-read src/app/food/history.tsx, then continue in sorted order. Run full Jest at the next checkpoint.
+Replace the heart glyph in src/app/profile/index.tsx:191, then check new-recipe.tsx for the account switch gap. Run a full checkpoint first.
