@@ -1,14 +1,14 @@
-# Lume Loop Notes: Phase 4 (round 548)
+# Lume Loop Notes: Phase 4 (round 549)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Max 5 numbered steps per prompt (loop rule). Every prompt states: work only on loop/phase4, no branch switch.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Max 5 numbered steps per prompt (loop rule, 548). Every prompt states: work only on loop/phase4, no branch switch.
 
 ## Status
 - BUILT: 42; 36 (device check pending); 39 (data only, device checks pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak. Counter 1 of 10 (547 clean). Round 548 is the soak read of src/app/ai-consent.tsx (result pending). Sorted file read tracked in loop/SOAK_READ_phase4.md. Read so far: through src/app/_layout.tsx.
+- PARTIAL: 31 soak. Counter 2 of 10 (547 and 548 clean). Round 549: soak read of the next sorted src/app file after ai-consent.tsx. Log in loop/SOAK_READ_phase4.md. Read so far: through src/app/ai-consent.tsx.
 - Last full checkpoint: 538 green (746 suites, 6,149 tests, tsc 0). Render project green at 546 (527 suites, 3,109 tests).
 
 ## Next
-1. Round 548: soak-read src/app/ai-consent.tsx. Clean adds 1.
+1. Round 549: soak read next src/app file, then fix the SOAK_READ log (duplicate 546 line, list prefix). Clean adds 1.
 2. A bug resets the counter to 0 and gets one follow-up round.
 3. Soak to 10 of 10, then full checkpoint (Jest, tsc, Go race for changed packages). Stop only when every row is BUILT or EXACT.
 4. 'Tests not run' flag on a clean hunt with no code change: accept, no extra round.
@@ -48,4 +48,4 @@ Use Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Au
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Any signed-out link into the app (e.g. lume://food) still opens its screen.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 539 onboarding bug fixed; 540 clean; 541 tabs layout clean; 542 food.tsx fibre bug fixed; 543 food follow-up green, gym.tsx clean; 544 index.tsx clean; 545 +native-intent.tsx bug fixed; 546 full checkpoint; 547 render project run and _layout.tsx clean (counter 1); 548 soak read src/app/ai-consent.tsx (pending).
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 539 onboarding bug fixed; 540 clean; 541 tabs layout clean; 542 food.tsx fibre bug fixed; 543 food follow-up green, gym.tsx clean; 544 index.tsx clean; 545 +native-intent.tsx bug fixed; 546 full checkpoint; 547 render project run and _layout.tsx clean (counter 1); 548 ai-consent.tsx clean (counter 2); 549 soak read of next src/app file (pending).

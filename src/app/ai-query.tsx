@@ -78,6 +78,7 @@ function AskLume({ session }: { session: number }) {
       if (!isCurrent()) return;
       if (res === null) {
         setInput(q);
+        setAttempted(false);
         return;
       }
       setAnswer(res);
@@ -120,7 +121,7 @@ function AskLume({ session }: { session: number }) {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
         >
-          {!attempted ? (
+          {!attempted && !unavailable ? (
             <View style={{ alignItems: 'center', gap: space.md }}>
               <Icon name="sparkles" size={40} color={categoryAccent.ai} />
               <Text variant="body" color={color.secondaryLabel} style={{ textAlign: 'center' }}>

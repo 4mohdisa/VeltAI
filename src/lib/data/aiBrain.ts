@@ -191,7 +191,7 @@ export function useBrainProfile(): {
 /** One-shot AI query. `ask` resolves the answer text (or a friendly message);
  *  `unavailable` becomes true on a 503 (ANTHROPIC_API_KEY unset) or any error. */
 /** ask() resolves to the answer text, '' when there is none, or null when the
- *  daily AI limit refused the question, so the caller can keep it to resend. */
+ *  daily AI limit or the Pro gate refused the question, so the caller can keep it to resend. */
 export function useAIQuery(): {
   ask: (question: string) => Promise<string | null>;
   loading: boolean;
@@ -219,7 +219,7 @@ export function useAIQuery(): {
       // closed opens nothing: not the paywall, the consent screen or a toast.
       if (isUpgradeRequired(e)) {
         if (mounted.current) await handleUpgradeRequired(e);
-        return '';
+        return null;
       }
       // 403 ai_consent_required = the server has no AI-partner consent on
       // record for this user. Not an outage, and not something to pay for:

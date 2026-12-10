@@ -21439,3 +21439,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:09 Kept the prompt to 5 numbered steps. The loop rejected an 8 step prompt, and the brief's 8 step limit conflicts with the current loop rule, so 5 is the safe limit.
 - 2026-12-11 00:09 Kept the soak counter at 1 of 10 until this round reports. A clean result adds 1; a bug resets to 0 with one follow-up round.
 - 2026-12-11 00:09 Condensed the notes to stay under 600 words. Parked and owner items are kept in summary form; the full lists stay in OWNER_CHECKS_phase4.md and the parked files.
+- 2026-12-11 00:11 Round 549 is the soak read of the next sorted src/app file; a clean result adds 1 to the counter (now 2 of 10), per notes order.
+- 2026-12-11 00:11 Included the log fix (duplicate 546 line, missing list prefix) flagged in the 548 report, since it is a one line file cleanup in the same round.
+- 2026-12-11 00:11 Kept to 5 numbered steps (loop rule in notes). Did not use Jev's pick, per the notes rule that soak hunts follow the notes order.
+- 2026-12-11 00:11 Full Jest stays at the 10 of 10 checkpoint; the last full run was round 538, which the checkpoint covers.
