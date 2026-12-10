@@ -14,7 +14,7 @@ import { useToastStore } from '@/components/display/toastStore';
 import { useFoodSearch } from '@/lib/data';
 import type { FoodResult } from '@/lib/mock/data';
 import { __resetForTests, setQueueAccount } from '@/lib/offline/queue';
-import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
+import { act, allText, buttonWithTitle, findAll, renderScreen } from './helpers';
 
 const mockCreateRecipe = jest.fn();
 jest.mock('@/lib/api', () => ({
@@ -147,7 +147,7 @@ describe.each([
 ])("A's recipe answered after %s", (_label, leave) => {
   afterEach(() => act(() => setQueueAccount(null)));
 
-  test.each(['saved', 'failed'] as const)('when %s shows no toast, does not go back, and Save Recipe is ready again', async (outcome) => {
+  test.each(['saved', 'failed'] as const)('when %s shows no toast, does not go back, and the form starts afresh with nothing to save', async (outcome) => {
     await __resetForTests();
     await setQueueAccount('user-a');
     let end = { saved: () => undefined as void, failed: () => undefined as void };
@@ -170,12 +170,14 @@ describe.each([
     expect(useToastStore.getState().current).toBeNull();
     expect(router.back).not.toHaveBeenCalled();
     expect(buttonWithTitle(tree, 'Save Recipe')!.props.loading).toBe(false);
+    expect(buttonWithTitle(tree, 'Save Recipe')!.props.disabled).toBe(true);
+    expect(findAll(tree, (p) => p.label === 'Name' && typeof p.onChangeText === 'function')[0].props.value).toBe('');
+    expect(allText(tree)).not.toContain(FIXTURE_FOOD.name);
 
-    mockCreateRecipe.mockResolvedValueOnce({ id: 'recipe-2' });
     await act(async () => {
       pressSave(tree);
       await new Promise((r) => setImmediate(r));
     });
-    expect(mockCreateRecipe).toHaveBeenCalledTimes(2);
+    expect(mockCreateRecipe).toHaveBeenCalledTimes(1);
   });
 });

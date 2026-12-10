@@ -7,7 +7,7 @@
 // Ingredient fibre/protein/carbs/fat are the food's per-100g values scaled by grams. A
 // source without a macro (the dev catalog carries kcal only) adds nothing to that
 // macro. Totals reflect what the source data has.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { track } from '@/lib/analytics';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { closeOrFallback } from '@/lib/nav';
-import { queueSession } from '@/lib/offline/queue';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { color, layout, space, surface } from '@/lib/design/tokens';
 import { formatCalories, formatGrams, formatNumber } from '@/lib/formatting';
 import { useFoodSearch } from '@/lib/data';
@@ -40,10 +40,16 @@ import { devWarn } from '@/lib/env';
 type Stage = { kind: 'search' } | { kind: 'qty'; food: FoodResult; grams: string; editIndex?: number };
 
 export default function NewRecipeScreen() {
-  const { t } = useTranslation();
   // Feature entered — one mount event per major surface, so "which features
   // does anyone actually open?" is answerable without a per-screen scheme.
   useEffect(() => track('feature_used', { name: 'recipes' }), []);
+  // A draft belongs to the account that typed it: a sign out or a switch of account starts the form afresh.
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <NewRecipe key={session} />;
+}
+
+function NewRecipe() {
+  const { t } = useTranslation();
 
   const [name, setName] = useState('');
   const [servingCount, setServingCount] = useState(1);
@@ -108,7 +114,7 @@ export default function NewRecipeScreen() {
     sending.current = true;
     setSaving(true);
     // A reply that comes after a sign out or a switch of account belongs to no one on screen,
-    // so it only frees Save Recipe for whoever is signed in now.
+    // so it shows no toast and does not go back.
     const session = queueSession();
     const release = () => {
       sending.current = false;

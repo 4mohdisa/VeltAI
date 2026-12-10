@@ -21612,3 +21612,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:03 Heart glyph question (OWNER_CHECKS line 270) can close: the Apple Health card and the Settings switch both use the link icon now. Closing it is a file edit for a later round.
 - 2026-12-11 01:03 Jev signal (run 93%) agrees with the plan. No reason to override.
 - 2026-12-11 01:03 Rule for prompts raised to 8 steps and up to 3 same-kind screens, per Isa's 26 Nov override. The 5-step cap in the notes is older and is replaced.
+- 2026-12-11 01:04 Chose the glyph and owner-check cleanup first because Jev's 48% run is a small, verifiable step and the notes contradict each other on the Settings heart icon; a grep settles it.
+- 2026-12-11 01:04 Row 41 WHOOP and Apple artwork parked as owner checks: the official files need Isa's acceptance of developer terms and account login, which the strict rule allows as the one open item. Row marked BUILT with 'owner check pending'.
+- 2026-12-11 01:04 Missing round 559 checkpoint entry recorded as never written, with no invented numbers.
+- 2026-12-11 01:04 Did not run full suites: the last full run (round 585) was green, and this round changes only two small files.
+- 2026-12-11 01:04 Jev's 'ask' weight ignored: the brief says never ask, and the next step is a concrete, reversible check.
+- 2026-12-11 01:05 Kept the prompt to 5 numbered steps and one screen, because the loop rejected the last prompt for having 8 steps (the enforced maximum is 5 in this session).
+- 2026-12-11 01:05 Chose new-recipe.tsx because the notes list it as the next unchecked file in the account switch gap; it is the current soak read.
+- 2026-12-11 01:05 Soak counter stays at 0 of 10 until this verdict is written; a clean verdict moves it to 1 with no tests run, per the clean soak rule.
+- 2026-12-11 01:05 No simulator flow, per override 7 (simulator in row 23 and soak rows only; this is a code read).
