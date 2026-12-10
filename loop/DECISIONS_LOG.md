@@ -21801,3 +21801,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:52 Kept the rule that a checkpoint with no files changed does not add a PASS line, so the counter stays at 0 of 10.
 - 2026-12-11 01:52 Kept the unsave dialog and label-scan photo checks open as Parked/Not fixed; they are not tested this round.
 - 2026-12-11 01:52 Did not treat the duplicate OWNER_CHECKS lines 269 to 271 as urgent; they wait until Isa acts.
+- 2026-12-11 01:53 Round 626 soaks exercise-progress.tsx, the first unlogged file in src/app/gym/, as the notes say.
+- 2026-12-11 01:53 Clean soak round: read only, no tests, per the existing rule for clean soak rounds.
+- 2026-12-11 01:53 Round 625 checkpoint is green (tsc 0, 758 suites, 6,210 tests), so the soak counter stays at 0 and the soak continues.
