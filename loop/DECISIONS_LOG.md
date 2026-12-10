@@ -21371,3 +21371,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:37 Kept the paywall hunt over Jev's calc-bug pick, because the Next list sets the soak order.
 - 2026-12-10 13:37 Folded the four unrun Targets render tests into step 3 so they are not left open.
 - 2026-12-10 13:37 Kept the soak counter at 0 of 10 until this round reports.
+- 2026-12-10 13:39 Round 535 hunts the next unread onboarding screen. Soak order from the Next list beats Jev's calc-bug pick, as in round 534.
+- 2026-12-10 13:39 Counter: round 534 paywall hunt was CLEAN, so the soak counter goes to 1 of 10.
+- 2026-12-10 13:39 The automatic 'tests not run' flag: round 535 includes one tsc run, and no two closing-check rounds in a row for the same task.
+- 2026-12-10 13:39 English-only rule kept: Isa's 25 Nov override (new strings en only) beats the CLAUDE.md en, es and fr rule for this project. Recorded here so it is not reopened.
+- 2026-12-10 13:39 Path fix: RevenueCat is reached only through src/lib/purchases/revenuecat.ts and src/lib/billing/purchases.ts. The RevenueCat-only rule holds.
