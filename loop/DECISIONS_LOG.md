@@ -21477,3 +21477,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:20 Full checkpoint Jest is overdue (last at round 538). It runs after the soak reaches 10 of 10, as the notes set. Flagged in the notes so it is not forgotten.
 - 2026-12-11 00:20 Summary gym week staleness (index.tsx:124) stays parked until that file comes up in the soak order.
 - 2026-12-11 00:20 Prompt kept to 5 numbered steps and stays inside the safety rules (no git, no live AI, no body figure code).
+- 2026-12-11 00:20 Soak keeps the notes order (energy.tsx next), not Jev's picks; Jev is advisory only.
+- 2026-12-11 00:20 The 'tests not run' loop flag on the clean round 554 is accepted under the existing rule (clean hunt, no code change, no extra round).
+- 2026-12-11 00:20 Counter is 1 of 10 after round 554 (clean). Round 555 continues the soak; a full checkpoint is due after the soak reaches 10 of 10.
+- 2026-12-11 00:20 Row 31 stays PARTIAL, so the loop does not stop.
