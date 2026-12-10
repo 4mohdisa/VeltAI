@@ -7,7 +7,7 @@ import { Button } from '@/components/forms';
 import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { OptionCard } from '@/components/onboarding/OptionCard';
 import { haptics } from '@/lib/haptics';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { TrainingDays } from '@/lib/types';
@@ -25,6 +25,7 @@ export default function TrainingDaysScreen() {
   const { t } = useTranslation();
   const trainingDays = useOnboardingStore((s) => s.training_days);
   const setTrainingDays = useOnboardingStore((s) => s.setTrainingDays);
+  const { pushOnce } = usePushOnce();
 
   const pick = (value: TrainingDays) => {
     setTrainingDays(value);
@@ -37,7 +38,7 @@ export default function TrainingDaysScreen() {
       step={3}
       scroll
       title={t('onboarding.trainingDays.title')}
-      footer={<Button title={t('onboarding.measurements.continue')} onPress={() => navigate('/onboarding/cuisine')} />}
+      footer={<Button title={t('onboarding.measurements.continue')} onPress={() => pushOnce('/onboarding/cuisine')} />}
     >
       <View style={{ gap: space.md }}>
         {TRAINING_DAYS.map((value, i) => (

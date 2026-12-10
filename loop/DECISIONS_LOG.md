@@ -21895,3 +21895,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:28 Kept the soak counter at 0 because the checkpoint has not yet run green.
 - 2026-12-11 05:28 Did not add any tests in the checkpoint round, per the checkpoint rule (no file changes).
 - 2026-12-11 05:28 Jev advisory only (run 99%). Agreed; no concrete reason to deviate.
+- 2026-12-11 05:30 Chose training-days.tsx as the next soak screen, as the round 648 handover asks, because it may share the onboarding double push bug.
+- 2026-12-11 05:30 Kept the soak counter at 0 of 10. The round 648 checkpoint was green, but the soak counter only moves on clean soak rounds, and training-days is not yet cleared.
+- 2026-12-11 05:30 Used usePushOnce, not a new helper, because activity, goal and body-type already use it.
+- 2026-12-11 05:30 Kept the test-first rule for a confirmed bug, and no full suite on a clean soak round.
