@@ -188,7 +188,7 @@ export default function ProfileScreen() {
             ...(isAppleHealthAvailable()
               ? [
                   {
-                    icon: 'heart.text.square',
+                    icon: 'link-outline',
                     label: t('settings.appleHealth'),
                     accessibilityHint: t('settings.appleHealthHint'),
                     kind: 'toggle' as const,

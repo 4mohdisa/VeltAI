@@ -141,3 +141,11 @@ test('turning the switch off asks nothing and clears the requested status', asyn
   expect(await appleHealthProvider.getAuthorization('steps')).toBe('not_determined');
   expect(healthSwitch(tree).props.value).toBe(false);
 });
+
+test('the switch row shows the neutral link icon, never a heart or health glyph', async () => {
+  let row = healthSwitch(await render());
+  const iconNames = () => [...new Set(row.findAll((n) => typeof n.props.name === 'string').map((n) => String(n.props.name)))];
+  while (iconNames().length === 0) row = row.parent!;
+  expect(iconNames()).toContain('link-outline');
+  expect(iconNames().filter((n) => /heart|health|apple/i.test(n)).length).toBe(0);
+});

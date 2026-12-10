@@ -21599,3 +21599,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:00 new-recipe.tsx account check is parked to the soak queue for after Row 41, so the soak keeps its file by file order.
 - 2026-12-11 01:00 Artwork terms for WHOOP and Apple go to OWNER_CHECKS_phase4.md with 'owner check pending' if the glyph round closes the rest of Row 41.
 - 2026-12-11 01:00 Prompt is one screen only, per the one screen per prompt rule.
+- 2026-12-11 01:01 Chose the Settings heart glyph: the previous report named it as the open Row 41 item and it is a one line, reversible change on one screen.
+- 2026-12-11 01:01 Jev suggested ask at 8 percent. Not used: the brief says never ask, and the change is small and testable.
+- 2026-12-11 01:01 Settled the OWNER_CHECKS question on the card glyph: neutral link icon stays, per the 582 report.
+- 2026-12-11 01:01 Row 41 stays PARTIAL until the Settings glyph is fixed and the WHOOP and Apple artwork terms are parked as owner checks.
+- 2026-12-11 01:02 Loop rejected the 583 prompt for having 7 steps (maximum 5 in this run). Rewritten to 5 steps, one screen only, per the one screen rule in the notes.
+- 2026-12-11 01:02 Glyph task kept first because it is the only open item in row 41 and the handover names it as NEXT.
+- 2026-12-11 01:02 Row 41 close-out and the full checkpoint wait for the next rounds so each prompt stays small and within the step limit.
+- 2026-12-11 01:02 The settled heart glyph question in OWNER_CHECKS_phase4.md is left for the manager to update, as the prompt forbids edits to that file.
