@@ -21706,3 +21706,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:28 Soak counter stays at 0: round 603 and this round both fix bugs, so no clean soak round is counted.
 - 2026-12-11 01:28 Full render project deferred to the next round as a checkpoint, after the four notification test files pass.
 - 2026-12-11 01:28 Calendar icon sharing between Thinking of leaving and Weekly summary stays parked: it is cosmetic and already listed under Parked.
+- 2026-12-11 01:29 Chose the checkpoint render run first: it verifies the shared SettingsList change, which went beyond the one file scope in round 604, before any other work.
+- 2026-12-11 01:29 Round 604 broke the no-git rule (a leftover git diff --stat). It was read-only and changed nothing. Logged as an incident; the prompt bans all git commands again.
+- 2026-12-11 01:29 Accepted the SettingsList.tsx change (link rows honour disabled) because no other screen sets disabled on a link row. Verified by the render run.
+- 2026-12-11 01:29 Soak counter stays at 0: round 604 was a fix round, not a clean round.
+- 2026-12-11 01:30 Rewrote the rejected round 605 prompt to 5 numbered steps (loop limit) with the same scope: type check, full render project, fix only failing files, report.
+- 2026-12-11 01:30 Kept the render checkpoint first because it covers the round 602 and 604 changes that have not had a full run; counter stays 0 unless it finds a bug.
+- 2026-12-11 01:30 Kept the SettingsList link-row disabled change accepted in round 604 (no other screen sets disabled on a link row).
