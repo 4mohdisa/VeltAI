@@ -13,7 +13,7 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { isClerkEnabled } from '@/lib/auth/clerkEnv';
 import { color, space } from '@/lib/design/tokens';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 
 // The launch gate's split (index.tsx): useAuth exists only under Clerk, and
 // isClerkEnabled() is fixed for the process, so the branch is stable.
@@ -28,15 +28,16 @@ function ClerkWelcome() {
 
 function Welcome({ signedIn }: { signedIn: boolean }) {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   return (
     <OnbScaffold
       showBack={false}
       showProgress={false}
       footer={
         <View style={{ gap: space.sm }}>
-          <Button title={t('onboarding.welcomeGetStarted')} onPress={() => navigate('/onboarding/goal')} />
+          <Button title={t('onboarding.welcomeGetStarted')} onPress={() => pushOnce('/onboarding/goal')} />
           {signedIn ? null : (
-            <Pressable accessibilityRole="link" onPress={() => navigate('/onboarding/signup?mode=signin')}>
+            <Pressable accessibilityRole="link" onPress={() => pushOnce('/onboarding/signup?mode=signin')}>
               <Text variant="footnote" color={color.label} style={{ textAlign: 'center' }}>
                 {t('onboarding.welcomeSignIn')}
               </Text>
