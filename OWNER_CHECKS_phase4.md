@@ -247,6 +247,7 @@ Nothing new is needed: `verify:go`, `verify:migrations` and `db:reset` refuse to
 - Round 1576: (1) a serving edited then edited back can drift a few kcal, because basisOf rescales from the row's rounded saved values; keep a per 100 g basis on logged rows, or accept the drift? (2) backend/internal/goals/goals.go:405 uses a 1200 kcal floor when sex is unknown, the app uses 1500; align them?
 - Round 1580: a saved food or meal the server refuses with a 4xx other than 401 stays in the list with no message. Show a message and drop it, or leave it for the next refresh?
 - Soak round 1 (7 Dec), Goals screen, behaviour unchanged: (a) switching to Custom with no measurements stores zero targets (0 kcal and 0 g for every macro), below the calorie floor the app enforces elsewhere, and Reset to recommended does the same; disable Custom until measurements exist, or start it at the calorie floor? (b) changing Goal or Activity with no measurements shows 'Couldn't save your change. Try again.', but trying again never works; say to add measurements instead (a new string), or disable both rows until they exist?
+- Swipe back is off on onboarding Measurements (round 539). Isa to check on a device that this is acceptable.
 
 ## Row 33 screen pack
 
