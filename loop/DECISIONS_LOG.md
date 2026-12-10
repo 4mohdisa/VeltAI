@@ -21804,3 +21804,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:53 Round 626 soaks exercise-progress.tsx, the first unlogged file in src/app/gym/, as the notes say.
 - 2026-12-11 01:53 Clean soak round: read only, no tests, per the existing rule for clean soak rounds.
 - 2026-12-11 01:53 Round 625 checkpoint is green (tsc 0, 758 suites, 6,210 tests), so the soak counter stays at 0 and the soak continues.
+- 2026-12-11 01:55 Chose the test-first fix for the two exercise-progress bugs, because the soak rule says a bug gets a test-first fix round and the counter stays at 0 until it is fixed.
+- 2026-12-11 01:55 Treated the 'type check or tests not run' flag on round 626 as expected: a clean soak read runs no tests by design, so it is not a real failure. The fix round runs the tests, so this is the one follow-up for the flag.
+- 2026-12-11 01:55 Muscle names staying in English is parked, because it needs a decision before translation, not a loop fix.

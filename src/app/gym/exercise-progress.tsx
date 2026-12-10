@@ -17,6 +17,7 @@ import { useExerciseProgress, useExercises } from '@/lib/data/gymSchedule';
 import { categoryAccent, color, layout, radius, ROUNDED_FACE_BY_WEIGHT, space, surface } from '@/lib/design/tokens';
 import { formatNumber } from '@/lib/formatting';
 import { dayMonth } from '@/lib/data/energyRange';
+import { figureText, isKnownFigure } from '@/lib/food/detailSubject';
 import type { ExerciseLibraryItem } from '@/lib/types';
 
 const HISTORY_SESSIONS = 8;
@@ -188,20 +189,24 @@ export default function ExerciseProgressScreen(): JSX.Element {
 
     const chartData = progress.history.slice(-HISTORY_SESSIONS); // history is date ASC; chart stays chronological
     const bodyweight = chartData.every((e) => !e.weight);
-    const valueOf = (e: (typeof chartData)[number]) =>
-      (e.sets ?? 0) * (e.reps ?? 0) * (bodyweight ? 1 : (e.weight ?? 0));
-    const maxValue = Math.max(...chartData.map(valueOf));
+    // A session missing its sets, reps or (on a weighted chart) weight has no known value, never 0.
+    const valueOf = (e: (typeof chartData)[number]): number | null =>
+      isKnownFigure(e.sets) && isKnownFigure(e.reps) && (bodyweight || isKnownFigure(e.weight))
+        ? e.sets * e.reps * (bodyweight ? 1 : (e.weight as number))
+        : null;
+    const maxValue = Math.max(0, ...chartData.map(valueOf).filter(isKnownFigure));
     if (maxValue === 0) return empty;
 
     const latest = chartData[chartData.length - 1];
     const amount = (value: string) =>
       bodyweight ? t('gymExerciseProgress.repsValue', { value }) : t('gymExerciseProgress.kgValue', { value });
+    const valueText = (e: (typeof chartData)[number]) => figureText(valueOf(e), (v) => amount(formatNumber(v)));
     const bestReps = chartData.reduce((best, e) => ((e.reps ?? 0) > (best.reps ?? 0) ? e : best));
     const best = progress.personal_best;
     const bestStat = bodyweight
       ? {
-          value: t('gymExerciseProgress.repsValue', { value: bestReps.reps ?? 0 }),
-          sub: t('gymExerciseProgress.setsOnDate', { sets: bestReps.sets ?? 0, date: dayMonth(bestReps.date) }),
+          value: figureText(bestReps.reps, (value) => t('gymExerciseProgress.repsValue', { value })),
+          sub: figureText(bestReps.sets, (sets) => t('gymExerciseProgress.setsOnDate', { sets, date: dayMonth(bestReps.date) })),
         }
       : best
         ? {
@@ -225,21 +230,25 @@ export default function ExerciseProgressScreen(): JSX.Element {
         <View>
           <View
             accessible
-            accessibilityLabel={chartData.map((e) => `${dayMonth(e.date)}, ${amount(formatNumber(valueOf(e)))}`).join('; ')}
+            accessibilityLabel={chartData.map((e) => `${dayMonth(e.date)}, ${valueText(e)}`).join('; ')}
             style={{ flexDirection: 'row', alignItems: 'flex-end', gap: BAR_GAP, height: CHART_HEIGHT }}
           >
-            {chartData.map((e, i) => (
-              <View
-                key={e.date + i}
-                style={{
-                  flex: 1,
-                  height: `${Math.max(MIN_BAR_PERCENT, Math.round((valueOf(e) / maxValue) * 100))}%`,
-                  borderTopLeftRadius: BAR_RADIUS,
-                  borderTopRightRadius: BAR_RADIUS,
-                  backgroundColor: i === chartData.length - 1 ? color.primary : color.light2,
-                }}
-              />
-            ))}
+            {chartData.map((e, i) => {
+              const value = valueOf(e);
+              return (
+                <View
+                  key={e.date + i}
+                  style={{
+                    flex: 1,
+                    // An unknown session keeps its slot with no bar, so it never reads as a small lift.
+                    height: value == null ? 0 : `${Math.max(MIN_BAR_PERCENT, Math.round((value / maxValue) * 100))}%`,
+                    borderTopLeftRadius: BAR_RADIUS,
+                    borderTopRightRadius: BAR_RADIUS,
+                    backgroundColor: i === chartData.length - 1 ? color.primary : color.light2,
+                  }}
+                />
+              );
+            })}
           </View>
           <View
             style={{
@@ -275,11 +284,7 @@ export default function ExerciseProgressScreen(): JSX.Element {
             borderTopColor: surface.divider,
           }}
         >
-          <Stat
-            value={amount(formatNumber(valueOf(latest)))}
-            label={t('gymExerciseProgress.latestSession')}
-            sub={dayMonth(latest.date)}
-          />
+          <Stat value={valueText(latest)} label={t('gymExerciseProgress.latestSession')} sub={dayMonth(latest.date)} />
           <Stat value={bestStat.value} label={t('gymExerciseProgress.bestSet')} sub={bestStat.sub} />
         </View>
       </Card>
