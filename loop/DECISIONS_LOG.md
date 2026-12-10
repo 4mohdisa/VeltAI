@@ -22043,3 +22043,17 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:18 Added the branch rule (loop/phase4 only, no git, no push or merge) at the top of the prompt, because the last prompt was rejected for leaving it out.
 - 2026-12-11 06:18 Failed or login-gated downloads are parked in OWNER_CHECKS_phase4.md with the exact URL, per the no-questions rule.
 - 2026-12-11 06:18 No live AI calls and no simulator flow this round, per the speed overrides and the row 23 rule.
+- 2026-12-11 06:20 Round 680 picks row 39 data items 1 to 4: it is the next open row in the Isa order 42, 36, 39, 41.
+- 2026-12-11 06:20 Prompt names the exact row and bans drawing, figure and body folder edits, per Isa's 8 Dec reopen notes.
+- 2026-12-11 06:20 Full Jest checkpoint deferred until row 39 closes, because round 676 changes still need one full run then.
+- 2026-12-11 06:20 Steps stay inside one data area, to keep to one step per round and the time box.
+- 2026-12-11 06:20 Owner checks unchanged: no new items this round.
+- 2026-12-11 06:20 Rewrote the round 680 prompt to 5 numbered steps because the loop rejected the 6-step version (loop note).
+- 2026-12-11 06:20 Row 39 items are referenced from PHASE4_ROWS.md, not restated, so the prompt stays short.
+- 2026-12-11 06:20 Row 39 checks use the Phase 4 decisions (30 to 300 kg band, manual wins over Health, dash not zero) and add the future-date rule from the Parked list.
+- 2026-12-11 06:20 Chose row 39 over row 41 because the reopen order is 42, 36, 39, 41 and row 39 is still PARTIAL.
+- 2026-12-11 06:20 No simulator flow in row 39 (simulator flows only in row 23 and soak rows).
+- 2026-12-11 06:21 Chose row 39 items 1 to 4 because the loop order is 42, 36, 39, 41 and row 39 is still PARTIAL; the handover says its items were not verified in code.
+- 2026-12-11 06:21 Prompt now names the loop/phase4 branch and forbids git, switching and pushing, because the loop rejected the last prompt for omitting this.
+- 2026-12-11 06:21 Prompt capped at 5 numbered steps and asks Claude Code to read the row's items itself rather than copying them, to avoid guessing wording.
+- 2026-12-11 06:21 Full checkpoint deferred until row 41 or 39 closes, per the notes; Jev's 83 percent run signal agrees.

@@ -125,3 +125,22 @@ test('a logged weight just after midnight beats a Health sample taken that same 
 test('a Health sample with an unreadable time is left out', () => {
   expect(bodyWeightPoints([], 'kg', [sample('not a date', 80)])).toEqual([]);
 });
+
+test.each([0, -80, Number.NaN, Number.POSITIVE_INFINITY, 29.9, 300.1])(
+  'a Health sample of %p kg is not a body weight, so it is left out and never shown as 0',
+  (kg) => {
+    expect(bodyWeightPoints([], 'kg', [sample('2026-12-08T02:00:00Z', kg)])).toEqual([]);
+  },
+);
+
+test('the band is read to one decimal, as a typed weight is: 29.96 kg and 300.04 kg stay', () => {
+  const points = bodyWeightPoints([], 'kg', [sample('2026-12-07T02:00:00Z', 29.96), sample('2026-12-08T02:00:00Z', 300.04)]);
+  expect(points.map((p) => p.weight)).toEqual([30, 300]);
+});
+
+test('a stored row outside the band is left out, and the Health sample of that day stands', () => {
+  const rows = [row('2026-12-08', 0, '2026-12-08T03:00:00Z')];
+  expect(bodyWeightPoints(rows, 'kg', [sample('2026-12-08T02:00:00Z', 82)])).toEqual([
+    { date: '2026-12-08', weight: 82, source: 'health' },
+  ]);
+});
