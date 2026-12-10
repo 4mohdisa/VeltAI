@@ -21356,3 +21356,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:32 Round 530 result: measurements render files pass (6 suites, 74 tests) and body-type.tsx is clean, so the soak counter goes from 0 to 1.
 - 2026-12-10 13:32 Round 531 picks targets.tsx: it is the next onboarding step in the hunt order and shows calculated numbers, where a wrong value matters most. Jev ranks run at 77 percent; its advice agrees, so no second look needed.
 - 2026-12-10 13:32 Shared pick timer duplication (goal, activity, body type) stays parked; it is a refactor, not a bug, and the time box rule applies.
+- 2026-12-10 13:35 Chose the follow-up run of the four Targets test files first, because the automatic flag marked round 531 as tests not run and the rule allows one follow-up round per flagged task.
+- 2026-12-10 13:35 Round 531 found a new bug, so the soak counter resets to 0 of 10.
+- 2026-12-10 13:35 Told Claude Code to write 'checked' or 'built' instead of 'verified', because the loop note says Isa does the verifying.
+- 2026-12-10 13:35 Kept the Targets sex, activity and goal gate and the adjusted-target return path parked, because both are on the Blocked on Isa list.
