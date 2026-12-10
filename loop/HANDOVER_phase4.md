@@ -1,41 +1,49 @@
-HANDOVER: loop/phase4, rounds 563 to 582
+HANDOVER: loop/phase4, rounds 584 to 601
 
 ROWS
-- Row 31 soak: reached 10 of 10 clean rounds (last file read: src/app/food/meals.tsx). Round 566 checkpoint green. Sign-off is for Isa or the manager; PHASE4_ROWS.md not edited for it.
-- Rows 36, 39, 42: re-audited after Isa's 8 Dec reopen, all BUILT. Each item has a test proven to fail when its code is broken. Audits are in loop/ROW_AUDIT_phase4.md.
-- Row 41: PARTIAL. Strava is complete (Compatible with logo, Connect with Strava button, Powered by Strava logo). Open: WHOOP and Apple Health official files, waiting on Isa's owner checks.
+- BUILT: 20 (owner check pending), 36, 39, 42. No row changed status this session.
+- Row 41: PARTIAL. Strava is complete; WHOOP and Apple Health official artwork wait on Isa.
+- Row 31 soak: counter reset to 0 by the round 598 fix. Rounds 600 and 601 were clean, so 2 of 10 if the manager counts both.
 - Nothing is in progress.
 
 BUILT THIS SESSION
-- Strava card uses the official button: src/app/profile/integrations.tsx, assets/brand/strava/btn_strava_connect_with_orange.svg.
-- Gym history shows the official Powered by Strava logo: src/app/gym/history.tsx, assets/brand/strava/api_logo_pwrdBy_strava_horiz_orange.svg.
-- Apple Health card shows the neutral link icon, not a heart (integrations.tsx).
-- Account switch fix: src/app/food/label-scan.tsx and src/app/food/custom-food.tsx start afresh when the session changes.
-- New tests: bodyProgressNoDrawing.test.ts, onboardingClayGraphics, gymHistoryStravaLogo, labelScanAccountSwitch, customFoodAccountSwitch (the last four in src/__tests__/render/).
+- Settings (src/app/profile/index.tsx): Apple Health row uses link-outline; "Thinking of leaving" row uses calendar-outline. No heart icon remains.
+- Account switch reset added to src/app/food/new-recipe.tsx and src/app/food/quick-add.tsx.
+- Apple Health race fixed in src/lib/health/index.ts: setAppleHealth leaves the setting off if the session changed while the permission sheet was open.
+- New tests: quickAddAccountSwitch and goalsLogWeightAccountSwitch (src/__tests__/render/), plus new cases in settingsAppleHealth, recipeCreate and src/lib/health/index.test.ts.
+- OWNER_CHECKS_phase4.md line 270: heart question closed, Apple Health artwork check kept.
+
+CHECKED CLEAN, NO CHANGE
+- Log weight (src/app/profile/goals.tsx), src/app/gym/exercise-progress.tsx, src/app/food/history.tsx, src/app/profile/integrations.tsx, src/components/domain/NotificationSettingsList.tsx.
 
 LAST CHECKS
-- Round 570: tsc 0 errors; Jest 748 suites, 6,178 tests, all passing. No full run since; later rounds ran only affected files, all green.
+- Round 599: tsc 0 errors; Jest 754 suites, 6,198 tests, all passing. Round 601: tsc 0 errors.
+- Round 596: Go race, 50 packages ok.
 
 DECISIONS
-- Account switch uses the inline pattern from history.tsx: a wrapper keyed on useSyncExternalStore(subscribe, queueSession). There is no shared helper.
-- One test in labelScan.render.test.tsx asserted the old behaviour (Save freed for the next account); it was replaced.
-- Strava gives no minimum logo size, so the Powered by logo is 16 pt high, in proportion.
-- Row 41 stays PARTIAL because the WHOOP and Apple deliverables are missing, not just unverified.
-- Every file under assets/brand must be recorded in BRAND_ASSETS.md with its SHA-256 (brandAssets.test.ts enforces it).
+- Account switch uses the inline wrapper keyed on useSyncExternalStore(subscribe, queueSession), with no shared helper. Plain functions compare queueSession() before and after, because a hook cannot be used there.
+- A late answer after a session change is dropped silently, so the next account sees no error it did not cause.
+- Tests that pinned the old "Save ready again for the next account" behaviour were replaced.
 
 GOTCHAS
-- Node 22 at ~/.nvm/versions/node/v22.23.5/bin, TZ=Australia/Adelaide; --selectProjects before --ci.
-- zsh does not split a string of paths: use an array for multiple test files.
-- Never toEqual on render nodes: a failure prints the whole tree and can crash Node. Compare counts or strings.
-- allText is the whole tree as JSON, props included.
-- Git: read-only only. The manager owns loop/NOTES_phase4.md and loop/DECISIONS_LOG.md.
+- Node 22 at ~/.nvm/versions/node/v22.23.5/bin, TZ=Australia/Adelaide; --selectProjects before --ci; zsh needs an array for several paths.
+- Go tests need LUME_TEST_DATABASE_URL set on the command line (local lume_test_local database); it is not in the loop shell.
+- Never toEqual or toBeUndefined on render nodes; compare booleans, counts or strings.
+- quickAdd.render.test.tsx mocks subscribe, so the wrapper never re-keys in that file.
+- The manager owns loop/NOTES_phase4.md and loop/DECISIONS_LOG.md.
+
+NEEDS ISA
+- Apple Health read scope: steps only, or the four types read now.
+- Reminder switches are on by default; only iOS permission holds notifications back.
+- A failed first streak read shows zeros, not dashes (Settings); history shows 0 kcal for unlogged days.
+- kJ preference is ignored where formatCalories is used.
 
 NOT FIXED
-- Heart glyph remains on the Apple Health toggle row in Settings (src/app/profile/index.tsx:191).
-- OWNER_CHECKS_phase4.md line 270 still asks whether the heart glyph on the card stays.
-- Other typed forms may lack the account switch reset; src/app/food/new-recipe.tsx is unchecked.
-- The Strava connect button shows no spinner while busy; neither Strava asset has been seen on a device.
-- Signing out and back in mid-form also clears label scan and custom food.
+- loop/NOTES_phase4.md still lists the leaving row heart as open.
+- "Thinking of leaving" and Weekly summary share the calendar icon.
+- Notifications list briefly shows defaults before saved settings load.
+- Strava connect button has no busy spinner; no Strava or WHOOP logo seen on a device.
+- Whether the kg/lb preference resets on account switch is unchecked.
 
 NEXT
-Replace the heart glyph in src/app/profile/index.tsx:191, then check new-recipe.tsx for the account switch gap. Run a full checkpoint first.
+Continue the soak with the next file in the manager's list.
