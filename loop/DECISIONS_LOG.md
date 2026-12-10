@@ -21909,3 +21909,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:33 Round 651 was flagged again for the type check and tests not being run. Under the one follow-up rule, the flag is parked: tsc and the two measurements sibling test files go to the next checkpoint, not a closing round.
 - 2026-12-11 05:33 Next soak target is dietary.tsx, as the notes set, because it is the next unsoaked onboarding screen with a navigate call.
 - 2026-12-11 05:33 Usage of usePushOnce is kept as the only fix for double pushes, with no new helper.
+- 2026-12-11 05:34 Chose the checkpoint over cuisine. The automatic flag says the last report did not run tsc, and the flagged-report rule requires this to be dealt with first. Jev ranked cuisine at 80%, but this is a concrete reason Jev cannot see: the 652 dietary fix has no tsc run yet, and the notes name the next checkpoint as the place to run it.
+- 2026-12-11 05:34 Checkpoint runs with no file changes, per the loop note. A red result keeps the soak counter at 0 and is fixed test first in round 654.
+- 2026-12-11 05:34 Dietary double push (652) is recorded as fixed with usePushOnce. Its tsc check is deferred to this checkpoint, not counted as passed until it runs.
+- 2026-12-11 05:34 Cuisine stays the next soak target (round 654 if this checkpoint is green).
