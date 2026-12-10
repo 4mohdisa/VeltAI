@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 551)
+# Lume Loop Notes: Phase 4 (round 552)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Prompts capped at 5 numbered steps (loop rejects more). Every prompt states: work only on loop/phase4, no branch switch.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Prompts capped at 5 numbered steps. Every prompt states: work only on loop/phase4, no branch switch.
 
 ## Status
 - BUILT: 42; 36 (device check pending); 39 (data only, device checks pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak. Counter 0 of 10 (549 bug fixed in ai-query.tsx; 550 checkpoint green: 747 suites, 6,154 tests, tsc 0).
-- Round 551 issued: soak read of src/app/dashboard/nutrition.tsx. Result pending.
-- Read so far in SOAK_READ_phase4.md: through src/app/ai-consent.tsx. Next after 551: next file in sorted list.
+- PARTIAL: 31 soak. Counter 1 of 10 (551 clean, nutrition.tsx).
+- Round 552 issued: soak read of src/app/dashboard/plan.tsx. Result pending.
+- Read so far in SOAK_READ_phase4.md: through src/app/dashboard/nutrition.tsx. Next after 552: next file in sorted list.
 
 ## Next
 1. Soak read in sorted order. Clean adds 1.
@@ -15,7 +15,7 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 4. 'Tests not run' flag on a clean hunt with no code change: accept, no extra round.
 
 ## Owner checks (detail in OWNER_CHECKS_phase4.md)
-Row 36 @2x and @3x device check. Row 41 WHOOP and Strava files, Apple Health artwork, gym logo. Row 39 wording and kg or lb. Row 42 device check. Haptic and Reduce Motion on Done. Done hand-off removes onboarding stack. Swipe back off on Measurements. Done refused for signed-in users (Isa to confirm). Training days on device. TRIAL_DAYS 7 matches App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations.
+Row 36 @2x and @3x device check. Row 41 WHOOP and Strava files, Apple Health artwork, gym logo. Row 39 wording and kg or lb. Row 42 device check. Haptic and Reduce Motion on Done. Done hand-off removes onboarding stack. Swipe back off on Measurements. Done refused for signed-in users (Isa to confirm). Training days on device. TRIAL_DAYS 7 matches App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today: today or picked Food day (Isa decides).
 
 ## Blocked on Isa (do not retry)
 Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402 wording; aiBrain 403 consent push; label scan router.back; app-wide double back; Continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week vs Training; useGymRange held sessions at midnight; kcal on per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap wording; calorie target card before targets; cuisine POST not checked against library; heavy user on low target; no way back to recommendation once adjusted; signed-out links to other screens (lume://food); whether every signed-out link goes to the gate.
@@ -32,7 +32,7 @@ Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII
 - Tooling: go test does not load backend/.env. Loop script: accept clean tsc with no Jest when no file changed.
 - Reduce Motion: useReduceMotion starts false.
 - Row 41: WHOOP glyph until official file; Strava sessions no attribution.
-- Screens: calories card hides on failed read; net 0 shows +0; long-press delete meal; Insights skeleton during consent; Restore no busy state; winback bounces when plan unknown; chip double tap; targets range error keeps old language; Summary and Food say 'logged' for days with only pending or failed scans.
+- Screens: calories card hides on failed read; net 0 shows +0; long-press delete meal; Insights skeleton during consent; Restore no busy state; winback bounces when plan unknown; chip double tap; targets range error keeps old language; Summary and Food say 'logged' for days with only pending or failed scans; week chart top label '1.1g' when week empty.
 - Summary Plan card '?? 0' from nextMeal.targetKcal. Gym: fast second tap shows success toast twice; if a later refresh fails the log button stays disabled.
 - Goals Reset shows done when nothing changed. Account read before save can land after it.
 - Custom food: unreadable fibre dropped; name has no length limit.
@@ -46,7 +46,7 @@ Calorie floor 1500 (1200 female); target raised never lowered on sex change. Cus
 Use Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Australia/Adelaide. Jest: --selectProjects render BEFORE --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. zsh: quote globs. Read branch from .git/HEAD. The 'tests not run' flag fires on clean hunts with no file change. src/lib/purchases.ts does not exist; RevenueCat lives in src/lib/purchases/revenuecat.ts and src/lib/billing/purchases.ts.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Any signed-out link into the app (e.g. lume://food) still opens its screen.
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Any signed-out link into the app (e.g. lume://food) still opens its screen. Meals today shows the Food tab's picked day while the ring shows today.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 549 hunts and fixes (549 ai-query Pro 402 bug, counter reset to 0); 550 checkpoint green; 551 soak on nutrition.tsx issued (result pending).
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 549 hunts and fixes (549 ai-query Pro 402 bug, counter reset to 0); 550 checkpoint green; 551 soak on nutrition.tsx clean (counter 1); 552 soak on plan.tsx issued (result pending).

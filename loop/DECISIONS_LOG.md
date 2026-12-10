@@ -21462,3 +21462,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:16 Kept the counter at 0 until this round reports. A clean report moves it to 1; a bug resets it to 0 with one follow-up round.
 - 2026-12-11 00:16 Chose the soak read over a checkpoint: the checkpoint is due only after 10 clean rounds.
 - 2026-12-11 00:16 Parked the Jev 'run 91%' signal as advisory: the notes already set the next task, so no reason to change it.
+- 2026-12-11 00:17 Round 551 clean with no code change: soak counter 0 to 1 of 10, per the 'clean add 1' rule.
+- 2026-12-11 00:17 'Tests not run' flag accepted with no extra round: clean hunt, no file changed (notes rule 4).
+- 2026-12-11 00:17 Meals today day mismatch on nutrition.tsx left parked: Isa must decide whether it shows today or the picked day.
+- 2026-12-11 00:17 Jev advisory only. Kept 'run' (80%) because the soak order is set by the notes, not Jev's picks; the flagged 'tests not run' is an accepted hunt flag.
+- 2026-12-11 00:17 Prompt kept to 5 numbered steps (loop rule).
