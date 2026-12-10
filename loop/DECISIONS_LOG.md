@@ -21335,3 +21335,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:40 Next hunt is training-days.tsx, the next onboarding step, as the report recommends.
 - 2026-12-10 10:40 Repeat push on goal and activity cards stays parked with the Continue double tap, not a new bug.
 - 2026-12-10 10:40 Duplicated timer and pick code in goal and activity is parked as a cleanup item, not done in a soak round.
+- 2026-12-10 10:41 Round 527 runs the type check first, because the automatic flag said the last report's checks were not run.
+- 2026-12-10 10:41 Chose the cuisine hunt over a soak round: the soak counter is at 3 of 10 and the onboarding steps are still being checked in order.
+- 2026-12-10 10:41 Training days server gap goes to OWNER_CHECKS_phase4.md as Isa's decision, not a code fix, because it needs a backend field.
+- 2026-12-10 10:41 Training days hunt round 526 counted as CLEAN: no code change, so the soak counter moves from 2 to 3 of 10.
