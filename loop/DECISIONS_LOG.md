@@ -21447,3 +21447,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:13 Round 550 is a checkpoint: full Jest is overdue (last run 538, four fixes since) and the rule says a full checkpoint before soak 10 of 10.
 - 2026-12-11 00:13 The doubled useAIQuery comment and the SOAK log line 8 format are fixed in the same follow-up round, as wording only.
 - 2026-12-11 00:13 Jev suggested a different pick; I kept the checkpoint because the notes list the full run as overdue and it covers the fixes not yet verified.
+- 2026-12-11 00:14 Chose the checkpoint fix first because the last full run was red and the Jev risk score is 0.7; a green gate comes before any new soak read.
+- 2026-12-11 00:14 Changed the noFabricatedData test to skip /* and /** comment lines too, since the failure came from a block comment, not a real lume:// string. This stops the same false failure on future one-line doc comments.
+- 2026-12-11 00:14 Round 550 is a checkpoint, not a soak round, so the soak counter stays at 0 of 10.
+- 2026-12-11 00:14 Jev suggested running the next soak round; I kept the notes order, as the notes say, and did not take the Jev pick.
+- 2026-12-11 00:14 Did not treat the failing test as a reason to stop; fixed it inside the checkpoint round.

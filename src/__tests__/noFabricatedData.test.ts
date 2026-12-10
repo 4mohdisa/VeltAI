@@ -235,7 +235,7 @@ describe('the OAuth deep link uses the scheme this app actually registers', () =
       .filter(Boolean)
       .filter((l) => {
         const body = l.slice(l.indexOf(':', l.indexOf(':') + 1) + 1).trim();
-        return !body.startsWith('//') && !body.startsWith('*');
+        return !body.startsWith('//') && !body.startsWith('/*') && !body.startsWith('*');
       });
     expect(code).toEqual([]);
   });

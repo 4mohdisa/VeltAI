@@ -9,7 +9,7 @@ import { isClerkEnabled } from '@/lib/auth/clerkEnv';
 import { queueAccount } from '@/lib/offline/queue';
 import { ONBOARDING_ROOT, resumeTarget } from '@/lib/onboarding/resume';
 
-/** The step a link names, from lume://onboarding/<step> or https://<host>/onboarding/<step>. */
+// The step a link names, from lume://onboarding/<step> or https://<host>/onboarding/<step>.
 const ONBOARDING_STEP = /(?:^|\/)onboarding\/([^/]+)\/?$/;
 
 export const redirectSystemPath: NonNullable<NativeIntent['redirectSystemPath']> = ({ path, initial }) => {
