@@ -22057,3 +22057,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:21 Prompt now names the loop/phase4 branch and forbids git, switching and pushing, because the loop rejected the last prompt for omitting this.
 - 2026-12-11 06:21 Prompt capped at 5 numbered steps and asks Claude Code to read the row's items itself rather than copying them, to avoid guessing wording.
 - 2026-12-11 06:21 Full checkpoint deferred until row 41 or 39 closes, per the notes; Jev's 83 percent run signal agrees.
+- 2026-12-11 06:23 Row 39 accepted as BUILT from the round 682 report: items 1 to 4 were in code with tests, and the bodyWeightPoints band gap was fixed with 8 tests. Device checks stay in OWNER_CHECKS_phase4.md.
+- 2026-12-11 06:23 Row 41 is PARTIAL, so the loop cannot stop; next task is its first four items, one round.
+- 2026-12-11 06:23 Full checkpoint kept as the next action after row 41 closes, because rounds 676 to 682 changed components and tests without a full run.
+- 2026-12-11 06:23 The lb range copy ('66 to 661 lb' while 66 lb is refused) and the 0.45359237 versus 0.453592 conversion mismatch are copy or precision fixes that need Isa's English call; parked, not changed.
+- 2026-12-11 06:23 Row 36 _raw deletion and the English-only CLAUDE.md line stay with Isa (OWNER_CHECKS_phase4.md).

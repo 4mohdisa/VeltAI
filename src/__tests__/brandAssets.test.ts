@@ -16,8 +16,14 @@ const filesIn = (dir: string): string[] =>
 
 const FILES = filesIn('assets/brand');
 
-test('assets/brand holds at least the Strava file', () => {
-  expect(FILES).toContain('assets/brand/strava/api_logo_cptblWith_strava_stack_orange.svg');
+const SRC = join(ROOT, 'src');
+const requiredBySource = (readdirSync(SRC, { recursive: true }) as string[])
+  .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file))
+  .flatMap((file) => [...readFileSync(join(SRC, file), 'utf8').matchAll(/require\('(?:\.\.\/)+(assets\/brand\/[^']+)'\)/g)].map((m) => m[1]));
+
+test('the app requires every file under assets/brand, and no brand file that is not there', () => {
+  expect(FILES).toHaveLength(3);
+  expect([...new Set(requiredBySource)].sort()).toEqual([...FILES].sort());
 });
 
 test.each(FILES)('%s is recorded in BRAND_ASSETS.md and unchanged', (file) => {
@@ -31,4 +37,12 @@ test.each(['WHOOP', 'Apple Health'])('%s is recorded as parked with no file', (b
 
 test('only Strava has files until the owner checks for the others are done', () => {
   expect(FILES.filter((f) => !f.startsWith('assets/brand/strava/'))).toEqual([]);
+});
+
+test.each([
+  ['WHOOP', 'https://developer.whoop.com/docs/developing/design-guidelines/'],
+  ['Apple Health', 'https://developer.apple.com/health-fitness/works-with-apple-health/'],
+])('the %s download is parked as an open owner check with its URL', (_brand, url) => {
+  const open = readFileSync(join(ROOT, 'OWNER_CHECKS_phase4.md'), 'utf8').split('\n').filter((line) => line.startsWith('- [ ]'));
+  expect(open.some((line) => line.includes(url))).toBe(true);
 });
