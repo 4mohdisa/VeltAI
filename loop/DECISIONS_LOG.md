@@ -21737,3 +21737,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:35 Round 608 fix (unknown streak label 'Streak not available yet') accepted; soak counter reset to 0 of 10 per the rule that a bug fix resets it.
 - 2026-12-11 01:35 Visible caption and calendar icon stay parked for Isa; no change this round.
 - 2026-12-11 01:35 Soak file 2 picked as the untested refresh-failure case from the 608 report, because it is the most likely place for a wrong zero or stale value.
+- 2026-12-11 01:37 Round 610 is the checkpoint the loop note asked for: full tsc and full Jest, no file changes, because the 609 fixes touched profile and gym streak screens.
+- 2026-12-11 01:37 Soak counter stays at 0 of 10 because round 609 was not clean and fixed two bugs.
+- 2026-12-11 01:37 Follow up tests from the 609 report (other gymStreak files, Try again over kept numbers) move to round 611 so this checkpoint stays report only.
+- 2026-12-11 01:37 No Jev signal is mentioned in the prompt. Its advice to ask or stop is not taken, since the brief forbids asking and the work is clear.
