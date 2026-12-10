@@ -362,7 +362,9 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
             textContentType="emailAddress"
             autoComplete="email"
             returnKeyType="send"
-            onSubmitEditing={() => void sendCode()}
+            onSubmitEditing={() => {
+              if (!anyBusy) void sendCode();
+            }}
             placeholder="you@example.com"
             error={emailError}
           />
@@ -385,7 +387,9 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
             textContentType="oneTimeCode"
             autoComplete="one-time-code"
             returnKeyType="go"
-            onSubmitEditing={() => void verifyCode()}
+            onSubmitEditing={() => {
+              if (!anyBusy) void verifyCode();
+            }}
             placeholder="123456"
             error={codeError}
           />

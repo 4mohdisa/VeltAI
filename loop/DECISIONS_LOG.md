@@ -21376,3 +21376,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:39 The automatic 'tests not run' flag: round 535 includes one tsc run, and no two closing-check rounds in a row for the same task.
 - 2026-12-10 13:39 English-only rule kept: Isa's 25 Nov override (new strings en only) beats the CLAUDE.md en, es and fr rule for this project. Recorded here so it is not reopened.
 - 2026-12-10 13:39 Path fix: RevenueCat is reached only through src/lib/purchases/revenuecat.ts and src/lib/billing/purchases.ts. The RevenueCat-only rule holds.
+- 2026-12-10 13:40 Round 535 CLEAN per the report (welcome screen, no files changed): counter goes from 1 to 2 of 10.
+- 2026-12-10 13:40 Round 536 hunts signup.tsx, the next unread onboarding screen, per the soak order in the notes.
+- 2026-12-10 13:40 Jev ranks run at 85%; choice matches it. Jev's calc-bug pick declined, as in rounds 534 and 535, to keep the soak order.
+- 2026-12-10 13:40 The automatic 'tests not run' flag on the last report is expected for a clean hunt with no file change; no follow-up round needed.
+- 2026-12-10 13:40 English only: Isa's 25 Nov override applies to new strings. The CLAUDE.md en, es, fr rule does not apply. Isa to confirm (already on the owner list).
+- 2026-12-10 13:40 Rewrote the rejected round 536 prompt. The new prompt states the loop/phase4 branch rule first, with a .git/HEAD check before any edit, and forbids switching, merging, resetting, stashing or pushing branches.
+- 2026-12-10 13:40 Chose the signup hunt because the handover NEXT and the last report both name src/app/onboarding/signup.tsx as the last unread onboarding screen.
+- 2026-12-10 13:40 Kept the step count at 5 because the notes cap prompts at 5 numbered steps.
+- 2026-12-10 13:40 Kept English only for new strings, per Isa's 25 Nov override. The CLAUDE.md en, es, fr rule does not apply.
+- 2026-12-10 13:40 Left the Targets follow-up and paywall toast items for later, since the hunt order is fixed in the notes.

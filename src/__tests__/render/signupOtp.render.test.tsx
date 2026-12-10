@@ -71,6 +71,32 @@ test('sending a code reaches the code entry sub-stage with its prompt', async ()
   expect(buttonWithTitle(tree, 'Verify')).toBeDefined();
 });
 
+test('the keyboard Send while a code is being sent and Go while a code is being checked do nothing', async () => {
+  const tree = renderScreen(<SignupScreen />);
+  act(() => (buttonWithTitle(tree, 'Continue with email →')!.props.onPress as () => void)());
+  act(() => (findAll(tree, (p) => p.label === 'Email')[0].props.onChangeText as (t: string) => void)('otp-test@example.com'));
+
+  let finishCreate = () => {};
+  mockCreate.mockReturnValueOnce(new Promise<void>((r) => (finishCreate = r)));
+  act(() => (buttonWithTitle(tree, 'Send code')!.props.onPress as () => void)());
+  act(() => (findAll(tree, (p) => p.label === 'Email')[0].props.onSubmitEditing as () => void)());
+  await act(async () => finishCreate());
+  await settle();
+  expect(mockCreate).toHaveBeenCalledTimes(1);
+  expect(mockPrepareEmail).toHaveBeenCalledTimes(1);
+
+  act(() => (findAll(tree, (p) => p.label === 'Code')[0].props.onChangeText as (t: string) => void)('123456'));
+  let finishAttempt = () => {};
+  mockAttemptEmail.mockReturnValueOnce(
+    new Promise((r) => (finishAttempt = () => r({ status: 'complete', createdSessionId: 'sess_test' }))),
+  );
+  act(() => (buttonWithTitle(tree, 'Verify')!.props.onPress as () => void)());
+  act(() => (findAll(tree, (p) => p.label === 'Code')[0].props.onSubmitEditing as () => void)());
+  await act(async () => finishAttempt());
+  await settle();
+  expect(mockAttemptEmail).toHaveBeenCalledTimes(1);
+});
+
 test('verifying the code signs in and routes on success', async () => {
   const tree = renderScreen(<SignupScreen />);
   act(() => (buttonWithTitle(tree, 'Continue with email →')!.props.onPress as () => void)());
