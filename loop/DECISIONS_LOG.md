@@ -22083,3 +22083,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:32 Next soak target is preferences.tsx, the next Settings screen not marked clean.
 - 2026-12-11 06:32 Apple Health double permission request stays a candidate, not this round, to keep the prompt to 5 steps.
 - 2026-12-11 06:32 Notes condensed to fit the 600 word limit; no open item was dropped.
+- 2026-12-11 06:34 Chose the checkpoint because the loop note says this round is a checkpoint and asks for one task only, with no file changes.
+- 2026-12-11 06:34 Kept privacy.tsx as the next soak for round 689. Reason: a checkpoint round must stay one task, and Jev cannot see the loop note's rule.
+- 2026-12-11 06:34 Recorded the Preferences same-frame diet or cuisine race under Parked: it needs two taps in one frame.
+- 2026-12-11 06:34 Did not change any row status. Rows 39 and 41 are BUILT per the round 683 to 687 log; the handover line saying PARTIAL is older and is ignored.
+- 2026-12-11 06:34 Did not mark 'Blocked on Isa' for any item this round: the last report shows nothing failing and no new owner step.

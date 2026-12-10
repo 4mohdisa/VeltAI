@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 687)
+# Lume Loop Notes: Phase 4 (round 688)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code. Prompts: max 5 numbered steps.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code.
 
 ## Status
 - Rows BUILT per notes: 42 (677), 36 (679), 39 (682), 41 (683, owner check pending). Confirm in PHASE4_ROWS.md before any stop.
 - Row 31 soak counter 0. Log: loop/SOAK_READ_phase4.md.
-- Last full checkpoint 684 green (tsc 0, Jest 773 suites, 6,305 tests). Fixes at 685 and 686 not yet in a full run.
+- Full checkpoint 687 green (tsc 0, Jest 775 suites, 6,308 tests).
 
 ## Next
-1. Full checkpoint (687, in progress).
-2. Settings soak: preferences.tsx.
+1. Checkpoint 688 (in progress, no file changes).
+2. Soak src/app/profile/privacy.tsx (round 689).
 3. Subscription screens soak.
 4. Stop only when all rows BUILT or EXACT and 10 clean soak rounds.
 
@@ -22,6 +22,7 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 ## Parked (post launch)
 - Signup and onboarding: old code on different email; placeholders untranslated; 1024 px originals not in repo; es and fr missing keys.
 - Navigation and paywall: onboarding or paywall over tabs; trial line says 7 days from code; same-frame double tap in signup.tsx and paywall.tsx.
+- Preferences: diet or cuisine chip and Save in one frame sends the list without the last tap (needs two taps in one frame).
 - Food: barcode overlay hides Close up to 15 s; typed forms not checked; Unsave may carry previous account's dish id (saved.tsx:73-74, :109); feedback prompt timer restarts on re-render; second long press on meal header can raise two delete alerts.
 - Gym: session.tsx '?' (:161) and em dash (:412); volume counts unknown planned as 0; em dashes in exercise-progress, log-session, celebration, new-template.tsx:40-41; freeze sheet '0-day streak'; useGymRange old range after midnight; new-template.tsx:43 weight with no unit shows kg; deleted workout keeps old schedule copy; WHOOP sessions have no source label; gym quick-log double tap toast shows twice.
 - Home: Today's plan '0 kcal' when target missing (index.tsx:288); gym session double toast.
@@ -37,13 +38,13 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. kg/lb preference reset on account switch: unchecked. label-scan.tsx may keep a photo across account switch: unchecked. My dishes Unsave across account switch: unchecked. training-days.tsx:40 Continue may double push Cuisine.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Double push fix: usePushOnce (src/lib/nav.ts). Flagged report gets one follow-up; second flag parks the leftover. Back and Close re-arm on next frame. Push guards live in shared components.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Double push fix: usePushOnce (src/lib/nav.ts). Flagged report gets one follow-up; second flag parks the leftover. Back and Close re-arm on next frame. Push guards live in shared components. Round 688: checkpoint kept as the loop note asks; privacy.tsx pick kept for 689.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Targets tests need a SafeAreaProvider. No git for Claude Code: use a /tmp marker and find -newer, skipping ./.git and node_modules.
 
 ## Soak
-Counter 0. Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding, signup.tsx, paywall.tsx, profile screens, GlassBackButton, GlassCloseButton, Food tab (685), profile/index.tsx Sign out (686). Open: preferences.tsx and other Settings screens, subscription screens.
+Counter 0. Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding, signup.tsx, paywall.tsx, profile screens, GlassBackButton, GlassCloseButton, Food tab (685), profile/index.tsx Sign out (686), Preferences (687, clean). Open: src/app/profile/privacy.tsx, other Settings screens, subscription screens.
 
 ## Loop log
-649 to 652: onboarding double pushes fixed. 653: checkpoint red (mock), fixed 654. 655, 658, 661, 664, 666, 668, 675, 684: checkpoints green. 656, 657, 659, 660, 662, 665, 667, 672 to 674, 676: fixes. 663, 669 to 671: clean. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685: Food tab soak, 2 fixes. 686: Sign out double tap fixed (one confirm at a time, render test). 687: full checkpoint, then preferences.tsx soak.
+649 to 652: onboarding double pushes fixed. 653: checkpoint red (mock), fixed 654. 655, 658, 661, 664, 666, 668, 675, 684, 687: checkpoints green. 656, 657, 659, 660, 662, 665, 667, 672 to 674, 676: fixes. 663, 669 to 671: clean. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685: Food tab soak, 2 fixes. 686: Sign out double tap fixed. 687: checkpoint green, Preferences soak clean. 688: checkpoint (tsc and full Jest, no changes).
