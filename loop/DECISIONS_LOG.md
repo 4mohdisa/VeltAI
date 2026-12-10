@@ -21589,3 +21589,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:55 Split the account switch fix: label-scan.tsx this round, custom-food.tsx next round, so the prompt covers one screen.
 - 2026-12-11 00:55 Soak counter stays 0 until this fix and a clean round follow.
 - 2026-12-11 00:55 Did not run a checkpoint this round; the next full checkpoint comes after Row 41 is closed out.
+- 2026-12-11 00:58 Chose custom-food as the next task because the latest report names it as the next step and it is the same bug class as label-scan (typed figures carry across accounts).
+- 2026-12-11 00:58 Soak counter stays 0 until custom-food is fixed and a clean round follows (rule: a bug resets the counter).
+- 2026-12-11 00:58 Accepted: signing out and back in also clears the custom food form, because the screen cannot tell that apart from an account change. Safer than leaking figures.
+- 2026-12-11 00:58 Brief override applied: prompts may have up to 8 steps and cover up to 3 screens of the same kind; this prompt keeps to one screen, which matches the loop rule in the notes.
+- 2026-12-11 00:58 Label-scan test that asserted the old behaviour was replaced in round 579 (recorded there).

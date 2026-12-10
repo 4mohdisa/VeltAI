@@ -3,7 +3,7 @@
 // user's custom food list for reuse. Opened from the Food tab's "no matches" with
 // a meal (?slot), Save also logs 100 g of it to that meal.
 import { Button } from '@/components/forms/Button';
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useLocalSearchParams } from 'expo-router';
@@ -22,8 +22,16 @@ import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { figureText, useDetailSubject } from '@/lib/food/detailSubject';
 import { customFoodValues, typedNumber, type CustomFoodFields } from '@/lib/food/customFoodValues';
 import { closeOrFallback } from '@/lib/nav';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 
+// What is typed belongs to the session it was typed in: a new account, or a sign-out,
+// starts the form afresh, so nothing typed can be saved to the next account.
 export default function CustomFoodScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <CustomFood key={session} />;
+}
+
+function CustomFood() {
   const { t } = useTranslation();
   const { slot } = useLocalSearchParams<{ slot?: string }>();
   const energyUnit = useUnitPreferences().energy;
