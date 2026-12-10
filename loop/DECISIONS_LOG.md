@@ -21876,3 +21876,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:24 Added the branch rule (loop/phase4 only, no switch, push or merge) to the prompt, to fix the rejected prompt.
 - 2026-12-11 05:24 Bugs found in a soak round are reported and fixed the next round, test first, as the notes require.
 - 2026-12-11 05:24 Kept the clean soak round free of tests and file edits, per the decision for clean soak rounds.
+- 2026-12-11 05:25 Chose the activity.tsx fix over the checkpoint: it is a user visible bug (Back lands on a second Training days), and the soak counter is already reset by it.
+- 2026-12-11 05:25 Checkpoint moves to round 646. The 641 insights.tsx no-tests flag is resolved there, as the notes rule allows.
+- 2026-12-11 05:25 Covered goal.tsx and body-type.tsx in the same round because they use the identical unguarded navigate pattern (three screens of one kind, within the prompt limit).
+- 2026-12-11 05:25 Jev agrees (run 98%). Advisory only, so no override.
+- 2026-12-11 05:25 Round 645 split to one screen (activity.tsx) because the loop rejected the three-screen prompt; goal.tsx moves to round 646 and body-type.tsx to 647, reason: the loop asks for one screen per prompt.
+- 2026-12-11 05:25 Checkpoint moved from 646 to 648, reason: the split adds two rounds before it.
+- 2026-12-11 05:25 Test first, then the smallest fix, reason: the soak fix rule (test first, then fix the next round).

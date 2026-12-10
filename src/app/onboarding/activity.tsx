@@ -7,7 +7,7 @@ import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { OptionCard } from '@/components/onboarding/OptionCard';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { ActivityLevel } from '@/lib/types';
@@ -25,6 +25,7 @@ export default function ActivityScreen() {
   const activity = useOnboardingStore((s) => s.activity_level);
   const setActivity = useOnboardingStore((s) => s.setActivity);
   const reduceMotion = useReduceMotion();
+  const { pushOnce } = usePushOnce();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -36,10 +37,10 @@ export default function ActivityScreen() {
     haptics.selection();
     if (timer.current) clearTimeout(timer.current);
     if (reduceMotion) {
-      navigate('/onboarding/training-days');
+      pushOnce('/onboarding/training-days');
       return;
     }
-    timer.current = setTimeout(() => navigate('/onboarding/training-days'), 300);
+    timer.current = setTimeout(() => pushOnce('/onboarding/training-days'), 300);
   };
 
   return (
