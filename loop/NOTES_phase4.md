@@ -1,18 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 559)
+# Lume Loop Notes: Phase 4 (round 560)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code.
 
 ## Status
 - BUILT: 42, 36, 39, 41, 20 (owner checks pending on each).
-- PARTIAL: 31 soak, counter 4 of 10 (554 to 557 clean).
-- Round 558 checkpoint prompt was rejected (no branch rule). Reissued as round 559: tsc and full app Jest, no file changes. Last full Jest run: round 538 (overdue).
+- PARTIAL: 31 soak, counter 4 of 10 (554 to 557 clean). Checkpoint 559 green (tsc 0 errors, Jest 747 suites, 6,155 tests).
 
 ## Next
-1. Read checkpoint. Red: fix first (one follow-up).
-2. Soak read in sorted order from src/app/food/calendar.tsx. Clean adds 1.
-3. A bug resets counter to 0 and gets one follow-up round.
-4. Soak to 10 of 10, then full checkpoint (Jest, tsc, Go race for changed packages).
-5. 'Tests not run' flag on a clean no-change hunt: accept.
+1. Soak read in sorted order. Round 560: src/app/food/calendar.tsx. Clean adds 1.
+2. A bug resets counter to 0 and gets one follow-up round.
+3. Soak to 10 of 10, then full checkpoint (Jest, tsc, Go race for changed packages).
+4. 'Tests not run' flag on a clean no-change hunt: accept.
 
 ## Owner checks (detail in OWNER_CHECKS_phase4.md)
 Device checks rows 36, 39, 41, 42. Row 41 WHOOP, Strava, Apple Health artwork, gym logo. Row 39 wording, kg or lb. Haptic and Reduce Motion on Done. Done hand-off. Swipe back on Measurements. Done refused for signed-in users (Isa to confirm). Training days on device. TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today: today or picked Food day (Isa decides).
@@ -48,4 +46,4 @@ Use Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Au
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach server. Label scan prompt untested live. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Meals today shows Food tab's picked day while ring shows today.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 549 features, hunts and fixes; 550 checkpoint green; 551 to 552 nutrition, plan clean; 553 training bug fixed (counter reset); 554 to 557 clean (counter 4); 558 checkpoint rejected (branch rule missing); 559 checkpoint reissued.
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550, 559; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 549 features, hunts and fixes; 551 to 552 nutrition, plan clean; 553 training bug fixed (counter reset); 554 to 557 clean (counter 4); 558 checkpoint rejected (branch rule missing); 559 checkpoint green; 560 soak read calendar.tsx.

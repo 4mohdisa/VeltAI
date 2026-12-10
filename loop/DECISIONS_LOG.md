@@ -21494,3 +21494,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:24 Rewrote the rejected round 558 checkpoint prompt to name the loop/phase4 branch rule and forbid git writes, edits and switching branches. Reason: the rejection said it did not state the branch rule.
 - 2026-12-11 00:24 Kept the checkpoint to tsc and full app Jest with no file changes. Reason: notes say the last full Jest run was round 538, and the 557 flag needs a follow-up.
 - 2026-12-11 00:24 Left the soak counter at 4 of 10 until the checkpoint is green. Reason: a red result comes first under the notes order.
+- 2026-12-11 00:25 Chose the soak read: Row 31 is PARTIAL and the exit rule needs 10 clean rounds, so the sorted file read continues.
+- 2026-12-11 00:25 Kept the counter at 4 of 10: the green checkpoint 559 is a gate, not a soak round, and a clean soak round adds 1.
+- 2026-12-11 00:25 Kept the no-git and branch rules in the prompt, because round 558 was rejected for lacking them.
+- 2026-12-11 00:25 Did not run full Jest this round: the checkpoint just ran green; only the changed test file runs if a fix is made.
