@@ -1,49 +1,45 @@
-HANDOVER: loop/phase4, rounds 584 to 601
+HANDOVER: loop/phase4, rounds 602 to 618
 
 ROWS
-- BUILT: 20 (owner check pending), 36, 39, 42. No row changed status this session.
-- Row 41: PARTIAL. Strava is complete; WHOOP and Apple Health official artwork wait on Isa.
-- Row 31 soak: counter reset to 0 by the round 598 fix. Rounds 600 and 601 were clean, so 2 of 10 if the manager counts both.
+- Row 41 is now BUILT, with "owner check pending" (round 606). Strava is complete. The WHOOP and Apple Health official artwork is parked in OWNER_CHECKS_phase4.md line 271.
+- Rows 20 (owner check pending), 36, 39 and 42 were already BUILT; no change.
+- Row 31 soak: the counter is 0 after the round 618 bug fix.
 - Nothing is in progress.
 
 BUILT THIS SESSION
-- Settings (src/app/profile/index.tsx): Apple Health row uses link-outline; "Thinking of leaving" row uses calendar-outline. No heart icon remains.
-- Account switch reset added to src/app/food/new-recipe.tsx and src/app/food/quick-add.tsx.
-- Apple Health race fixed in src/lib/health/index.ts: setAppleHealth leaves the setting off if the session changed while the permission sheet was open.
-- New tests: quickAddAccountSwitch and goalsLogWeightAccountSwitch (src/__tests__/render/), plus new cases in settingsAppleHealth, recipeCreate and src/lib/health/index.test.ts.
-- OWNER_CHECKS_phase4.md line 270: heart question closed, Apple Health artwork check kept.
+- Settings (src/app/profile/index.tsx): an unknown streak shows a dash, never 0. The screen restarts on an account change (keyed on queueAccount).
+- StreakCounter: an unknown streak (null) shows a dash and reads "Streak not available yet" (key gym.streakUnavailable, en only, on ENGLISH_ONLY).
+- Streak detail (src/app/gym/streak.tsx): the "couldn't load" notice now shows above stored numbers when a read fails.
+- Notifications list: switches and the quiet hours row are disabled until saved settings load, and saves are blocked meanwhile. SettingsList link rows now honour disabled.
+- Photo capture (src/app/food/photo-capture.tsx): keyed on queueSession, so photos taken by one account are cleared on a switch or sign-out.
+- Last full run (round 613): tsc 0 errors; Jest 756 of 756 suites, 6,204 of 6,204 tests. Round 618 then added one test file.
 
-CHECKED CLEAN, NO CHANGE
-- Log weight (src/app/profile/goals.tsx), src/app/gym/exercise-progress.tsx, src/app/food/history.tsx, src/app/profile/integrations.tsx, src/components/domain/NotificationSettingsList.tsx.
-
-LAST CHECKS
-- Round 599: tsc 0 errors; Jest 754 suites, 6,198 tests, all passing. Round 601: tsc 0 errors.
-- Round 596: Go race, 50 packages ok.
+FILES
+src/app/profile/index.tsx, src/app/gym/streak.tsx, src/components/domain/StreakCounter.tsx, src/components/domain/NotificationSettingsList.tsx, src/components/display/SettingsList.tsx, src/app/food/photo-capture.tsx, src/__tests__/localeParity.test.ts (ENGLISH_ONLY), loop/SOAK_READ_phase4.md.
 
 DECISIONS
-- Account switch uses the inline wrapper keyed on useSyncExternalStore(subscribe, queueSession), with no shared helper. Plain functions compare queueSession() before and after, because a hook cannot be used there.
-- A late answer after a session change is dropped silently, so the next account sees no error it did not cause.
-- Tests that pinned the old "Save ready again for the next account" behaviour were replaced.
+- Account reset uses the inline wrapper keyed on useSyncExternalStore(subscribe, ...), with no shared helper. Settings keys on queueAccount, not the session, so the sign-out purge doesn't start a read. Photo capture keys on queueSession, as Quick add does.
+- The streak detail notice leaves while Try again reads and returns on failure, matching Settings and profileKeepsGymStats.render.test.tsx. The item is closed.
+- New strings go in en only and are listed on ENGLISH_ONLY (Isa's 25 Nov override).
 
 GOTCHAS
-- Node 22 at ~/.nvm/versions/node/v22.23.5/bin, TZ=Australia/Adelaide; --selectProjects before --ci; zsh needs an array for several paths.
-- Go tests need LUME_TEST_DATABASE_URL set on the command line (local lume_test_local database); it is not in the loop shell.
-- Never toEqual or toBeUndefined on render nodes; compare booleans, counts or strings.
-- quickAdd.render.test.tsx mocks subscribe, so the wrapper never re-keys in that file.
-- The manager owns loop/NOTES_phase4.md and loop/DECISIONS_LOG.md.
+- Node 22 is at ~/.nvm/versions/node/v22.23.5/bin; set TZ=Australia/Adelaide; put --selectProjects before --ci; zsh needs an array for several paths.
+- Keying a screen remounts it, so a test that holds a node across an account switch must look it up again (this broke profileExportAccount in round 609).
+- Dev builds reset the gym store to a mock seed, not zeros.
+- After a shared-component change, run the full suite, not only the changed files.
+- Run no git commands; the loop handles git.
 
 NEEDS ISA
-- Apple Health read scope: steps only, or the four types read now.
-- Reminder switches are on by default; only iOS permission holds notifications back.
-- A failed first streak read shows zeros, not dashes (Settings); history shows 0 kcal for unlogged days.
-- kJ preference is ignored where formatCalories is used.
+- The visible "day streak" caption under a dash.
+- The calendar icon shared by "Thinking of leaving" and Weekly summary.
+- WHOOP terms and the Apple artwork licence.
+- Plus the earlier list: Apple Health read scope, reminders on by default, kJ preference.
 
 NOT FIXED
-- loop/NOTES_phase4.md still lists the leaving row heart as open.
-- "Thinking of leaving" and Weekly summary share the calendar icon.
-- Notifications list briefly shows defaults before saved settings load.
-- Strava connect button has no busy spinner; no Strava or WHOOP logo seen on a device.
-- Whether the kg/lb preference resets on account switch is unchecked.
+- The screen reader reads an unknown Settings stat as "em dash, Longest".
+- No busy indicator while Try again reads, on either streak screen.
+- src/app/food/label-scan.tsx may keep a captured photo across an account switch; unchecked.
+- OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
 
 NEXT
-Continue the soak with the next file in the manager's list.
+Soak the next file in sorted order: src/app/food/quick-add.tsx.
