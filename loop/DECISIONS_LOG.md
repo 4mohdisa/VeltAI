@@ -22200,3 +22200,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:12 Chose the patterns card because the notes list it as the next step, and it reuses the MuscleChart pattern with no new strings.
 - 2026-12-11 07:12 Round 710 had no soak log line; this round backfills it so the soak record stays complete.
 - 2026-12-11 07:12 Full checkpoint stays after round 712 as the notes planned, since the notes say rounds 705 to 710 need one.
+- 2026-12-11 07:14 Chose the checkpoint over Jev's pick (schedule card, 82%) because the loop script marks this round as a checkpoint and six rounds (705 to 711) have gone in since the last full run at 705. Reason Jev cannot see: the script's checkpoint rule and the open full suite gap.
+- 2026-12-11 07:14 Checkpoint rounds do not add to the soak counter. Rounds 710 and 711 count once this checkpoint is green.
+- 2026-12-11 07:14 Corrected the report's counter numbers: the counter was 1 after round 709, not 2 at 710 and 3 at 711. SOAK_READ_phase4.md is append only, so the correction is recorded here, not by editing that file.
+- 2026-12-11 07:14 Schedule card busy state (MyScheduleCard.tsx) is next, in round 713.
