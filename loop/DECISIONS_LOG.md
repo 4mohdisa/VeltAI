@@ -21793,3 +21793,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:50 Unsave confirm dialog concern is parked as a possible same-class issue; the server refuses non-owner deletes, so it is not a blocker for this round.
 - 2026-12-11 01:50 The loop flag 'tests not run' covers the read-only round 622 with no file changes, which needed no tests (decision from round 621).
 - 2026-12-11 01:50 Soak folder src/app/food/ is complete after saved.tsx; the next soak folder is chosen in the round after the fix and checkpoint.
+- 2026-12-11 01:51 Chose the full checkpoint first: the round 623 report ran only the changed tests and did not run full Jest, so the automatic flag is handled by a full run with no file changes.
+- 2026-12-11 01:51 Kept the soak counter at 0 because a checkpoint is not a clean soak round and the saved.tsx fix is not yet confirmed by a full run.
+- 2026-12-11 01:51 Did not fix failures in the checkpoint round so a red result stays a clean report for the next fix round.
