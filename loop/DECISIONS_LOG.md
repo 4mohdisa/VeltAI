@@ -21525,3 +21525,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:29 Kept the prompt to 5 numbered steps and named the branch rule, as the notes require.
 - 2026-12-11 00:29 Told Claude Code to report 'no tests (clean round)' explicitly so the next check does not flag the round again.
 - 2026-12-11 00:29 Condensed the notes to stay under 600 words. No decision, blocked item or owner check was dropped.
+- 2026-12-11 00:30 Round 564 auto flag ('type check or tests failed or not run') is a false positive: clean round, no tests by rule. Same as round 563.
+- 2026-12-11 00:30 Form screens resetting on account change (meals.tsx, custom-food.tsx) is parked, not a bug yet: custom-food passed clean in round 561 and sign-out clears screen state. Raise only with a failing test.
+- 2026-12-11 00:30 Reading spinner with no Close button on meals.tsx is the same as the parked barcode overlay item, so it is recorded as already parked.
+- 2026-12-11 00:30 Next soak file is meals.tsx (sorted order). Counter goes to 10 of 10 on a clean round, then the full checkpoint runs.
