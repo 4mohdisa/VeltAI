@@ -21640,3 +21640,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:10 Kept the Settings leaving row heart icon parked for this round to keep the prompt to one screen and five steps.
 - 2026-12-11 01:10 Kept row 41 PARTIAL until WHOOP and Apple Health artwork are in assets/brand with SHA-256 entries, as an owner check.
 - 2026-12-11 01:10 Kept rows 37 and 38 out of this loop; they belong to branch body3d.
+- 2026-12-11 01:11 Chose the gym exercise-progress check because the latest report's NEXT and the notes' queue both name it, and the body weight check just finished green.
+- 2026-12-11 01:11 Kept the heart glyph parked: the notes list it as post launch, while the handover asks for a fix. Revisit after the gym forms queue.
+- 2026-12-11 01:11 Limited the round to one screen, one new test file and the changed-file tests, to respect the one screen per round rule.
