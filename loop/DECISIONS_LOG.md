@@ -21842,3 +21842,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:16 Soak counter stays at 0 of 10 because the notes record it there after the round 633 fix; it only moves when a checkpoint confirms the clean reads.
 - 2026-12-11 05:16 Jev rated a 98% chance of run. I agree: a read-only soak step is the smallest safe task, so no change of choice is needed.
 - 2026-12-11 05:16 Prompt kept to 5 steps and scoped to one screen plus up to 3 related files, per the rules.
+- 2026-12-11 05:17 Round 638 for the session soak. The last report assumed 637 for schedule, which I used as given; the next clean read is 638.
+- 2026-12-11 05:17 Chose the session soak over checkpoint because the checkpoint is due at 640 and the soak counter needs clean rounds first.
+- 2026-12-11 05:17 Parked: a day set to a workout that is later deleted keeps the old copy until the screen is reopened (post launch, low impact).
+- 2026-12-11 05:17 Notes condensed to fit the 600 word limit; no items dropped, only merged.
