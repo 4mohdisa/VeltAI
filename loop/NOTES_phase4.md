@@ -1,16 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 621)
+# Lume Loop Notes: Phase 4 (round 622)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git commands by Claude Code. Prompts: max 5 numbered steps. One follow-up per flagged task. Never touch src/components/body, BODY3D_PLAN.md or body3d. Every prompt must say: work only on loop/phase4, no branch switch, push, merge or main.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
-- Row 31 soak: counter 1 of 10 (round 619 quick-add read, no bug). Round 620 checkpoint green: tsc 0; Jest 757 suites, 6,208 tests.
+- Row 31 soak: counter 2 of 10 (round 619 quick-add, round 621 label-scan, no bug).
+- Round 620 checkpoint green: tsc 0; Jest 757 suites, 6,208 tests.
 - Go race 50 packages ok (round 596).
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 621: soak file 6, src/app/food/label-scan.tsx (read only). Check whether a captured photo survives an account switch (flagged round 618).
-2. If clean, counter goes to 2 and the next soak file in sorted order is checked. Track the list in loop/SOAK_READ_phase4.md.
+1. Round 622: next file in src/app/food/ after label-scan.tsx in sorted order, read only. Claude Code lists the folder first.
+2. Clean read: counter goes to 3. Track the list in loop/SOAK_READ_phase4.md.
 3. A soak bug resets the counter to 0 and gets a test-first fix round. A red checkpoint sets the counter to 0.
 4. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
@@ -33,16 +34,16 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Strava connect button has no busy spinner. Try again on streak and Settings has no busy indicator while the read runs.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. A red checkpoint keeps the counter at 0. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Prompts capped at 5 steps. Streak notice hidden while Try again reads is KEPT (round 616). Photo-capture fixed round 618.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. A red checkpoint keeps the counter at 0. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Prompts capped at 5 steps. Streak notice hidden while Try again reads is KEPT (round 616). Photo-capture fixed round 618. Round 621 flag ('tests not run') covered a read-only soak round with no file changes: no tests needed.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1 and LUME_TEST_DATABASE_URL on the command line (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes; compare booleans or counts. Keying a screen remounts it: re-look-up nodes after an account switch. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon. label-scan.tsx photo across account switch: checking in soak file 6 (round 621).
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon.
 
 ## Loop log
-600 to 612: profile, notifications list, quiet hours and SettingsList fixes; soak fixes at 608 and 609; checkpoint 610 failed, fixed at 612. 613 full checkpoint green. 614 gymStreak Try again tests. 615 to 617 soak files 3 and 4 (617 found photo-capture bug). 618 photo-capture fixed test first. 619 soak file 5 quick-add, no bug, counter 1. 620 checkpoint green (tsc 0; 757 suites, 6,208 tests). 621 soak file 6 label-scan.tsx (pending).
+600 to 612: profile, notifications list, quiet hours and SettingsList fixes; soak fixes at 608 and 609; checkpoint 610 failed, fixed at 612. 613 full checkpoint green. 614 gymStreak Try again tests. 615 to 617 soak files 3 and 4 (617 found photo-capture bug). 618 photo-capture fixed test first. 619 soak file 5 quick-add, no bug, counter 1. 620 checkpoint green. 621 soak file 6 label-scan.tsx, no bug, counter 2. 622 next file in src/app/food/ (pending).
 
 ## Soak
-Counter 1 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 621, soak file 6 label-scan.tsx, read only.
+Counter 2 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 622, next unlogged file in src/app/food/ after label-scan.tsx, read only.

@@ -21784,3 +21784,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:48 Kept the soak counter at 1: round 620 checkpoint was green, and this round is a read only check that adds no count until its result is known.
 - 2026-12-11 01:48 Left the Try again busy indicator and the owner check overlap for later: both are small polish items, and the soak order comes first.
 - 2026-12-11 01:48 Trimmed the notes to fit the 600 word limit: finished rounds are merged into the loop log, and the blocked list is grouped without dropping items.
+- 2026-12-11 01:49 Chose the soak read because the soak counter is 2 of 10 and the next soak file is the only open work item.
+- 2026-12-11 01:49 The automatic 'type check or tests not run' flag covers a read-only soak round with no file changes. Per the decision that clean soak rounds run no tests, no test run is needed. Not spending a closing check round on it.
+- 2026-12-11 01:49 Did not open src/app/food/ myself; the step tells Claude Code to list and sort it, since the previous report did not list the folder.
+- 2026-12-11 01:49 Still open from earlier: unknown Settings stat read as 'em dash, Longest'; no busy indicator during Try again on streak screens; OWNER_CHECKS_phase4.md lines 269 to 271 overlap (owner merge).
