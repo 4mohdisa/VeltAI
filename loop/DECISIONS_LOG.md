@@ -21758,3 +21758,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:41 The notice-vanishing bug on streak detail is logged for the next round, not fixed now, so this round stays a clean soak round and Jev's preference is kept.
 - 2026-12-11 01:41 The gymStreak Try again test from round 614 is treated as green (7 of 7 passing, tsc 0 errors), so the soak counter stays at 0 until a clean soak file round finishes.
 - 2026-12-11 01:41 Jev suggested a different order; kept the plan because the notes list soak file 3 next and Jev's confidence is low.
+- 2026-12-11 01:42 Round 615 soak read counted as clean for new bugs, but the counter stays at 0 of 10 because the streak notice bug is still open and round 616 fixes it.
+- 2026-12-11 01:42 The automatic flag (type check or tests not run in round 615) is answered by round 616, which runs tsc and the streak test file. This is the one allowed follow-up.
+- 2026-12-11 01:42 The report's NEXT item (Settings unknown stat spoken label) stays Parked. It was already logged in round 608 and in the Parked list, so it is not a new soak fix.
+- 2026-12-11 01:42 Round 616 uses a named test first and no new strings, so no English-only key is added.
+- 2026-12-11 01:42 The report's note that Freezes is read label first while Longest and Sessions are read number first is a wording item and stays Parked.

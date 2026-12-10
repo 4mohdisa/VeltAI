@@ -1,17 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 615)
+# Lume Loop Notes: Phase 4 (round 616)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git commands by Claude Code. Prompts: max 5 numbered steps. One follow-up per flagged task. Never touch src/components/body, BODY3D_PLAN.md or body3d. Every prompt must say: work only on loop/phase4, no branch switch, push, merge or main.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending: WHOOP and Apple Health artwork), 42.
 - Row 31 soak: counter 0 of 10. Round 613 checkpoint green: tsc 0; Jest 756 suites, 6,204 tests.
-- Round 614: gymStreak Try again tests added (7 of 7 pass, tsc 0). No bug found.
+- Round 615: soak file 3 read clean for new bugs (no tests by design). Counter stays 0 because the streak notice bug is still open.
 - Go race 50 packages ok (round 596).
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 615: soak file 3, read only (streak Try again path, Settings unknown stat spoken label).
-2. Round 616: fix streak detail notice vanishing during Try again (test first, named test only).
+1. Round 616: fix streak detail notice vanishing during Try again (named test first, then fix). Runs tsc and the streak test file (answers the round 615 flag).
+2. Round 617: soak file 4, read only.
 3. If a soak round finds a bug, counter resets to 0.
 4. Checkpoint at round 620: full tsc and full Jest, no file changes.
 5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
@@ -29,20 +29,22 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts.
 - Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; useGymRange old range after midnight.
 - Weigh-ins: future date accepted; non lb read as kg; 661.4 lb accepted.
-- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case; screen reader reads unknown Settings stat as 'em dash, Longest'.
-- Strava connect button has no busy spinner.
+- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case.
+- Settings unknown stat reads 'em dash, Longest' to screen readers (logged round 608); Settings unknown stat label could read 'Longest, not available yet' (needs new en key).
+- Streak detail: Freezes read label first, Longest and Sessions read number first (wording).
+- Strava connect button has no busy spinner. Try again on streak and Settings has no busy indicator.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. A red checkpoint keeps the soak counter at 0. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Prompts capped at 5 steps. Round 615 is soak file 3 (read only); the streak notice fix waits until 616.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Checkpoint rounds run full tsc and full Jest, no file changes. A red checkpoint keeps the soak counter at 0. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Prompts capped at 5 steps. Flagged task gets one follow-up (616 runs tsc and streak tests).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1 and LUME_TEST_DATABASE_URL on the command line (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes; the Restore row must be looked up again after an account switch. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon. Streak detail: while Try again is reading, the notice and button disappear (no test yet).
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon. Streak detail: while Try again is reading, the notice and button disappear (fix in round 616).
 
 ## Loop log
-600 profile clean; 601 NotificationSettingsList clean; 602 profile first streak read dash (fixed); 603 notifications list waits for saved settings (fixed); 604 quiet hours row waits for load, SettingsList link rows honour disabled (fixed); 605 full render project clean; 606 row 41 parked BUILT with owner check pending; 607 prompt rejected (8 steps); 608 soak file 1: unknown streak screen reader label (fixed, counter 0); 609 soak file 2: profile restarts on account change, streak detail keeps numbers under notice (fixed, counter 0); 610 checkpoint: tsc 0, Jest 1 failing test (restore test); 611 fix attempt not completed; 612 fixed stale restore row lookup (test only); 613 full checkpoint green; 614 gymStreak Try again tests added (7 of 7, no bug); 615 soak file 3 read only requested.
+600 profile clean; 601 NotificationSettingsList clean; 602 profile first streak read dash (fixed); 603 notifications list waits for saved settings (fixed); 604 quiet hours row waits for load, SettingsList link rows honour disabled (fixed); 605 full render project clean; 606 row 41 parked BUILT with owner check pending; 607 prompt rejected (8 steps); 608 soak file 1: unknown streak screen reader label (fixed, counter 0); 609 soak file 2: profile restarts on account change, streak detail keeps numbers under notice (fixed, counter 0); 610 checkpoint: 1 failing test (restore test); 611 fix attempt not completed; 612 fixed stale restore row lookup (test only); 613 full checkpoint green; 614 gymStreak Try again tests added (7 of 7, no bug); 615 soak file 3 read only, streak notice vanish and Settings label noted, no tests run (flagged); 616 streak notice fix requested.
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 615 soak file 3 (read only), then round 616 streak notice fix.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 616 streak notice fix (tsc and streak test file), then round 617 soak file 4 (read only).
