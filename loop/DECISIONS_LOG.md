@@ -21386,3 +21386,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:40 Kept the step count at 5 because the notes cap prompts at 5 numbered steps.
 - 2026-12-10 13:40 Kept English only for new strings, per Isa's 25 Nov override. The CLAUDE.md en, es, fr rule does not apply.
 - 2026-12-10 13:40 Left the Targets follow-up and paywall toast items for later, since the hunt order is fixed in the notes.
+- 2026-12-10 13:42 Round 536 found a real double submit bug (keyboard Send and Go keys) and fixed it; the soak counter resets to 0 per the rule.
+- 2026-12-10 13:42 Chose the signup follow-up first: the report itself says only one signup test file ran, so the same task gets its one allowed follow-up round.
+- 2026-12-10 13:42 Parked the stale code after 'Use a different email', the Verify-during-Resend gap and hard-coded sample placeholders; none is a core function and English only is in force.
+- 2026-12-10 13:42 Added the branch and no-git rule to the prompt after the earlier rejection.
