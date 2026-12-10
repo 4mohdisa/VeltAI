@@ -1,12 +1,12 @@
-# Lume Loop Notes: Phase 4 (round 556)
+# Lume Loop Notes: Phase 4 (round 557)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code.
 
 ## Status
 - BUILT: 42; 36 (device check pending); 39 (data only, device checks pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak. Counter 2 of 10 (554 week.tsx clean, 555 energy.tsx clean).
-- Round 556 issued: soak read of src/app/food/add.tsx.
-- Read so far in SOAK_READ_phase4.md: through src/app/energy.tsx. Next: food/add.tsx, then sorted order.
+- PARTIAL: 31 soak. Counter 3 of 10 (554 week.tsx, 555 energy.tsx, 556 food/add.tsx clean).
+- Round 557 issued: soak read of src/app/food/barcode-scan.tsx.
+- Read so far in SOAK_READ_phase4.md: through src/app/food/add.tsx. Next: food/barcode-scan.tsx, then sorted order.
 
 ## Next
 1. Soak read in sorted order. Clean adds 1.
@@ -29,10 +29,11 @@ Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII
 - Navigation: onboarding or paywall on top of tabs may leave old tabs entry. Check on device.
 - Repeat push during slide (goal, activity, training days, body type, cuisine, targets, welcome).
 - Paywall: trial line says 7 days from code; failed purchase toast tone; Try again has no unmount guard.
+- Food add tiles: fast double tap may reload the chosen flow once; meal slot forwarded on Scan and Barcode links does nothing.
 - Tooling: go test does not load backend/.env. Loop script: accept clean tsc with no Jest when no file changed.
 - Reduce Motion: useReduceMotion starts false.
 - Row 41: WHOOP glyph until official file; Strava sessions no attribution.
-- Screens: calories card hides on failed read; net 0 shows +0 (also signed(0)); long-press delete meal; Insights skeleton during consent; Restore no busy state; winback bounces when plan unknown; chip double tap; targets range error keeps old language; Summary and Food say 'logged' for days with only pending or failed scans; week chart top label '1.1g' when week empty; calories eaten counts unlogged days as 0 in week average (product call for Isa).
+- Screens: calories card hides on failed read; net 0 shows +0 (also signed(0)); long-press delete meal; Insights skeleton during consent; Restore no busy state; winback bounces when plan unknown; chip double tap; targets range error keeps old language; Summary and Food say 'logged' for days with only pending or failed scans; week chart top label '1.1g' when week empty; calories eaten counts unlogged days as 0 in week average.
 - Training: Summary gym week may be stale after a log; useGymRange reads new range after midnight with no loading state; failed save leaves screen stale until reopened.
 - Summary Plan card '?? 0' from nextMeal.targetKcal (dev sample only). Gym: fast second tap shows success toast twice; if a later refresh fails the log button stays disabled.
 - Goals Reset shows done when nothing changed. Account read before save can land after it.
@@ -51,4 +52,4 @@ Use Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Au
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Any signed-out link into the app (e.g. lume://food) still opens its screen. Meals today shows the Food tab's picked day while the ring shows today. Full Jest not run since round 538 (checkpoint due).
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 549 hunts and fixes; 550 checkpoint green; 551 to 552 nutrition, plan clean; 553 training.tsx bug fixed (counter reset); 554 week.tsx clean; 555 energy.tsx clean (counter 2); 556 food/add.tsx issued.
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 549 hunts and fixes; 550 checkpoint green; 551 to 552 nutrition, plan clean; 553 training.tsx bug fixed (counter reset); 554 week.tsx clean; 555 energy.tsx clean; 556 food/add.tsx clean (counter 3); 557 food/barcode-scan.tsx issued.

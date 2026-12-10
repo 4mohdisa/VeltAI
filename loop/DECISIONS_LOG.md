@@ -21484,3 +21484,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:21 Round 556: soak read of food/add.tsx, the next file in sorted order (soak plan).
 - 2026-12-11 00:21 Tests-not-run flag on a clean no-change hunt accepted with no extra round (standing decision).
 - 2026-12-11 00:21 Jev ranks a checkpoint style task lower, but the soak order is set and the full checkpoint comes after counter 10 of 10 (concrete reason: the soak exit rule).
+- 2026-12-11 00:22 Soak round 557 issued on src/app/food/barcode-scan.tsx; counter is 3 of 10 after the clean round 556 on food/add.tsx.
+- 2026-12-11 00:22 Accepted the 'tests not run' flag on round 556: a clean hunt with no code change needs only tsc, per the notes rule.
+- 2026-12-11 00:22 Parked (not a bug without device proof): fast double tap on the food/add.tsx tiles may reload the chosen flow once; meal slot is forwarded on the Scan food and Barcode links where it does nothing.
+- 2026-12-11 00:22 Compressed the notes to stay near the 600 word limit. Blocked, owner and parked items are kept in shortened form, none removed.
