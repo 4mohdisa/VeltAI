@@ -21813,3 +21813,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:06 Round 629: fixed the freeze bug test first, as the soak rule requires. Targeted tests only, because the full run belongs to the checkpoint.
 - 2026-12-11 05:06 Round 629: the 'tests not run' flag from round 628 is covered by this round's targeted tests and the next checkpoint.
 - 2026-12-11 05:06 Round 629: kept the freeze fix over the soak queue, because the bug is open and a soak bug must get a fix round before the next file.
+- 2026-12-11 05:07 Round 630: full checkpoint chosen over soak of history.tsx, because freeze.tsx changed in round 629 and the notes say checkpoint once src/app/gym is done.
+- 2026-12-11 05:07 Checkpoint round makes no file changes, per the standing rule. A red result keeps the soak counter at 0 and is fixed test first in the next round.
+- 2026-12-11 05:07 Jev ranked soak history.tsx at 99%. Kept the checkpoint because the freeze fix has not had a full run since round 625.
