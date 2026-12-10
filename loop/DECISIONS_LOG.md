@@ -21748,3 +21748,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:38 Kept the prompt to 5 numbered steps after the loop rejected the 8 step version.
 - 2026-12-11 01:38 Test-only fix for the stale row lookup, keeping the round 608 Settings reset as the intended behaviour.
 - 2026-12-11 01:38 Soak counter stays 0 until the checkpoint gate is green again.
+- 2026-12-11 01:39 Chose the full checkpoint first because round 610 was red and round 612 fixed it only in the render project; the soak counter cannot advance until the full Jest run is green.
+- 2026-12-11 01:39 Kept the soak counter at 0 of 10 until the checkpoint passes, per the existing decision that a red checkpoint keeps the counter at 0.
+- 2026-12-11 01:39 Prompt limited to 4 numbered steps plus a no-touch line, under the 5-step loop limit.
