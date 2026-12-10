@@ -21342,3 +21342,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:42 Cuisine.tsx hunt in round 527 was CLEAN per Claude Code report; soak counter goes from 3 to 4 of 10.
 - 2026-12-10 10:42 Type check is a closing check; it runs alone this round, then measurements.tsx hunt next round (speed rule: no two closing checks in a row).
 - 2026-12-10 10:42 Jev (run 85%) agrees with continuing; no reason to override.
+- 2026-12-10 10:42 Round 528 closed as a false positive: tsc ran with 0 errors and no Jest was needed because no file changed. The flag is closed; no further closing checks for that report.
+- 2026-12-10 10:42 Soak counter stays at 4 of 10 until the measurements hunt reports CLEAN or a new bug.
+- 2026-12-10 10:42 Chose the measurements hunt (candidate 1) because it is the next step in the soak and the brief's soak rule asks for a bug hunt per round; candidate 3 is a documentation task that adds no soak value this round.
+- 2026-12-10 10:42 Read-only hunt by default: a CLEAN result changes no files, so no Jest run is needed and the automatic flag should not fire.

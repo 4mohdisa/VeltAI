@@ -387,6 +387,19 @@ describe('a stored height reopened in ft/in', () => {
     expect(box(tree, 'Height, feet').props.value).toBe('6');
     expect(useOnboardingStore.getState().height_cm).toBe(182);
   });
+
+  // Round 529: the boxes were filled from the decimal and checked against the whole cm.
+  test.each(['153.5', '151.4'])('a decimal cm height (%s) keeps its saved value across both unit switches', (typed) => {
+    const tree = renderScreen(<MeasurementsScreen />);
+    act(() => (box(tree, 'Height in centimetres').props.onChangeText as (t: string) => void)(typed));
+    const saved = useOnboardingStore.getState().height_cm;
+    TestPress(findAll(tree, (p) => p.accessibilityLabel === 'ft / in')[0]);
+
+    expect(useOnboardingStore.getState().height_cm).toBe(saved);
+    TestPress(findAll(tree, (p) => p.accessibilityLabel === 'cm')[0]);
+    expect(box(tree, 'Height in centimetres').props.value).toBe(String(saved));
+    expect(useOnboardingStore.getState().height_cm).toBe(saved);
+  });
 });
 
 // Soak round 4: with both ft/in boxes blank, "Enter your height" sat under the feet

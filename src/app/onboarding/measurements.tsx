@@ -162,17 +162,18 @@ export default function MeasurementsScreen() {
   /** Same rule for height: cm↔ft/in carries the value across. */
   const changeHeightUnit = (next: HeightUnit) => {
     if (next === heightUnit) return;
+    // The height as saved, in whole cm, so the boxes are filled from the same number
+    // they are checked against: 153.5 cm filled as 5 ft 0 in read back as 152.
+    const cm = heightToCm();
     if (next === 'ftin') {
-      const cm = parseDecimal(heightCmText);
       if (cm != null) {
         const shown = cmToFtIn(cm);
         setFeetText(shown.feet);
         setInchesText(shown.inches);
       }
-      setFtInSourceCm(cm == null ? null : Math.round(cm));
-    } else {
-      const cm = heightToCm();
-      if (cm != null) setHeightCmText(String(cm));
+      setFtInSourceCm(cm);
+    } else if (cm != null) {
+      setHeightCmText(String(cm));
     }
     setHeightUnit(next);
   };
