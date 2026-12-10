@@ -21961,3 +21961,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:55 Clerk path double call in signup.tsx: fixing now with a ref guard, as set in Next 4 of the notes. Not parked; Isa's handover question is answered by that earlier decision.
 - 2026-12-11 05:55 Soak counter set to 1 of 10 because round 663 (paywall.tsx) was clean. The handover's 'by the usual rule' counts it.
 - 2026-12-11 05:55 Paywall retryPlans alive guard queued as its own round after the Clerk fix, so each fix has its own test-first round.
+- 2026-12-11 05:56 Round 665 picks the signup.tsx Clerk guard now, as Next 2 in the notes says. It is not parked, because the 662 DevSignup fix and the 664 green checkpoint leave it as the open soak item.
+- 2026-12-11 05:56 Soak counter stays at 0 until this round's fix is green. Red keeps it at 0.
+- 2026-12-11 05:56 Rounds 664 and 665 are both fixed in the notes order. Jev's run signal (64%) matches this choice. A single small task is kept because Jev's confidence is low (0.46).
+- 2026-12-11 05:56 Rewrote the round 665 prompt to 5 numbered steps after the loop rejected 8 steps (max 5).
+- 2026-12-11 05:56 Clerk guard in signup.tsx is decided yes (Isa's round 664 question), fixed now per Next 2.
+- 2026-12-11 05:56 Round 665 runs only the type check and the changed test files, no full suite, because it is not a checkpoint round.
+- 2026-12-11 05:56 Kept the soak counter at 1 until 665 is green (counter resets to 0 if the fix lands clean).

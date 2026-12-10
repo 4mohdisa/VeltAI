@@ -11,7 +11,7 @@
 // measurements and submits via POST /api/onboarding at the end, exactly as
 // before. It then tells the machine (SIGNED_IN), which routes nowhere. With no Clerk key (local dev auth mode) the original stub behaviour
 // remains so Expo Go stays fully navigable.
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
@@ -323,6 +323,17 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
 
   const anyBusy = busy !== null;
 
+  // busy only takes effect on the next render, so two taps in one frame would
+  // both reach Clerk. The ref is set at once: one Clerk call at a time.
+  const inFlight = useRef(false);
+  const once = (task: () => Promise<void>) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    void task().finally(() => {
+      inFlight.current = false;
+    });
+  };
+
   return (
     <View style={{ gap: space.md }}>
       {stage === 'buttons' ? (
@@ -330,7 +341,7 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
           <AppleSignInButton
             loading={busy === 'apple'}
             disabled={anyBusy && busy !== 'apple'}
-            onPress={() => void sso('apple')}
+            onPress={() => once(() => sso('apple'))}
           />
           <Button
             title={t('signup.continueGoogle')}
@@ -338,7 +349,7 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
             variant="secondary"
             loading={busy === 'google'}
             disabled={anyBusy && busy !== 'google'}
-            onPress={() => void sso('google')}
+            onPress={() => once(() => sso('google'))}
           />
           <Button
             title={t('signup.continueEmail')}
@@ -363,12 +374,12 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
             autoComplete="email"
             returnKeyType="send"
             onSubmitEditing={() => {
-              if (!anyBusy) void sendCode();
+              if (!anyBusy) once(sendCode);
             }}
             placeholder="you@example.com"
             error={emailError}
           />
-          <Button title={t('signup.sendCode')} loading={busy === 'email'} onPress={() => void sendCode()} />
+          <Button title={t('signup.sendCode')} loading={busy === 'email'} onPress={() => once(sendCode)} />
           <Button title={t('signup.back')} variant="tertiary" disabled={anyBusy} onPress={() => setStage('buttons')} />
         </>
       ) : (
@@ -388,18 +399,18 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
             autoComplete="one-time-code"
             returnKeyType="go"
             onSubmitEditing={() => {
-              if (!anyBusy) void verifyCode();
+              if (!anyBusy) once(verifyCode);
             }}
             placeholder="123456"
             error={codeError}
           />
-          <Button title={t('signup.verify')} loading={busy === 'email'} onPress={() => void verifyCode()} />
+          <Button title={t('signup.verify')} loading={busy === 'email'} onPress={() => once(verifyCode)} />
           <Button
             title={t('signup.resendCode')}
             variant="tertiary"
             loading={busy === 'resend'}
             disabled={anyBusy && busy !== 'resend'}
-            onPress={() => void resendCode()}
+            onPress={() => once(resendCode)}
           />
           <Button title={t('signup.differentEmail')} variant="tertiary" disabled={anyBusy} onPress={() => setStage('email')} />
         </>
