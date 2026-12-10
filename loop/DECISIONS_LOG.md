@@ -21582,3 +21582,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:50 Told the round to park the logo if its download needs a login, matching the rule that owner steps never block the loop.
 - 2026-12-11 00:50 Asked for the OWNER_CHECKS line 266 fix in the same round, since the last report flagged it as stale.
 - 2026-12-11 00:50 Soak counter stays at 0; no soak round runs in this round.
+- 2026-12-11 00:55 Chose the soak bug fix first: it is a real user facing bug, soak counter must stay 0 until fixed, and the notes put it at step 2.
+- 2026-12-11 00:55 Row 41 stays PARTIAL this round. Next round: replace the Apple Health heart glyph if it is a small change, otherwise move the WHOOP and Apple artwork terms to OWNER_CHECKS_phase4.md and mark the row BUILT with 'owner check pending'.
+- 2026-12-11 00:55 Only one follow-up was used for the flagged Row 41 report; the flag is now treated as handled by the Strava logo work.
+- 2026-12-11 00:55 Kept the prompt to one screen and 5 steps, because the loop rejected the last prompt for having 6 steps and covering more than one screen.
+- 2026-12-11 00:55 Split the account switch fix: label-scan.tsx this round, custom-food.tsx next round, so the prompt covers one screen.
+- 2026-12-11 00:55 Soak counter stays 0 until this fix and a clean round follow.
+- 2026-12-11 00:55 Did not run a checkpoint this round; the next full checkpoint comes after Row 41 is closed out.

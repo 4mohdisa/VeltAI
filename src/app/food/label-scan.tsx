@@ -3,7 +3,7 @@
 // present it PER SERVING for edit, then save to the food log. Fully graceful:
 // no camera, no API key, or offline → an empty review the user hand-fills.
 // Never crashes.
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Linking, ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -38,7 +38,7 @@ import { formatDecimal, servingToCanonical } from '@/lib/units';
 import { entryLimitMessage } from '@/lib/food/entryLimits';
 import { typedFigure, typedNumber } from '@/lib/food/customFoodValues';
 import { figureText, isKnownFigure } from '@/lib/food/detailSubject';
-import { queueSession } from '@/lib/offline/queue';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useStillHere } from '@/lib/useMounted';
 import type { MealSlot } from '@/lib/mock/data';
 
@@ -60,7 +60,14 @@ const BAND_KEY: Record<Band, string> = {
   Low: 'labelScan.confidenceLow',
 };
 
+// What is read or typed belongs to the session it was entered in: a new account, or a
+// sign-out, starts the screen afresh, so nothing typed can be saved to the next account.
 export default function LabelScanScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <LabelScan key={session} />;
+}
+
+function LabelScan() {
   const { t } = useTranslation();
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
@@ -220,8 +227,8 @@ export default function LabelScanScreen() {
     }
     sending.current = true;
     setSubmitting(true);
-    // A reply that comes after a sign out or a switch of account belongs to no one on screen,
-    // so it only frees Save for whoever is signed in now.
+    // A reply that comes after a sign out or a switch of account belongs to no one on screen:
+    // the screen has started afresh by then, so it shows no toast and goes nowhere.
     const session = queueSession();
     const release = () => {
       sending.current = false;

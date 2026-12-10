@@ -273,21 +273,27 @@ describe('a save still being sent', () => {
     expect(useToastStore.getState().current).toBeNull();
   });
 
-  test('saved after a switch of account frees Save, and two presses in one tap save once', async () => {
+  test('saved after a switch of account: the review is gone, so nothing more can be saved', async () => {
     const { tree, end } = await heldSave();
     await act(() => setQueueAccount('user-b'));
     end.saved();
     await settle();
-    const save = () => findAll(tree, (p) => p.title === 'Save to food log')[0].props;
-    expect(save().loading).toBe(false);
+    expect(findAll(tree, (p) => p.title === 'Save to food log').length).toBe(0);
+    expect(useToastStore.getState().current).toBeNull();
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
+  });
 
-    mockSaveFoodLog.mockResolvedValueOnce({ id: 'row-2' });
+  test('two more presses while the save is being sent save nothing more', async () => {
+    const { tree, end } = await heldSave();
+    const save = () => findAll(tree, (p) => p.title === 'Save to food log')[0].props;
     await act(async () => {
       (save().onPress as () => void)();
       (save().onPress as () => void)();
     });
+    end.saved();
     await settle();
-    expect(mockSaveFoodLog).toHaveBeenCalledTimes(2);
+    expect(mockSaveFoodLog).toHaveBeenCalledTimes(1);
   });
 
   test('saved in the same account shows the saved toast and goes to Food once', async () => {
