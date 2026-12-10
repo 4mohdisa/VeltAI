@@ -22193,3 +22193,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:09 Round 709 is the one allowed follow-up for the flagged round 708 task; a second flag parks the leftover.
 - 2026-12-11 07:09 Ran the untested TodayCard and Gym suites first, by exact path, before changing code, because the 708 report did not run them.
 - 2026-12-11 07:09 First read shows the skeleton, not failed text, since the failed text on a first read is a misleading state (the 708 report's spotted item).
+- 2026-12-11 07:11 Accepted the round 709 follow-up: one new test, and 17 suites pass by exact path. Soak counter is 1.
+- 2026-12-11 07:11 Chose the muscle chart busy state because it is the next item in the notes order and touches one component.
+- 2026-12-11 07:11 Jev said run at 99 percent; I agree. Its risk score of 1.1 is moderate, so each round stays to one component until the checkpoint.
+- 2026-12-11 07:11 Trimmed the notes to fit under 600 words. No open item was dropped; finished items were removed.

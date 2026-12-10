@@ -126,8 +126,13 @@ export function MuscleChart(): JSX.Element {
   const { t } = useTranslation();
   const { patterns: rawPatterns, loading, isError, refetch } = useGymPatterns();
   const patterns = isGymPatternsShape(rawPatterns) ? rawPatterns : null;
+  const map = patterns?.muscle_volume_map;
+  const hasData = map != null && Object.keys(map).length > 0;
+  // A failed read is not "no workouts": say so instead of the first-use prompt.
+  const failed = isError && !hasData;
 
-  if (loading) {
+  // A first read shows the skeleton. A read again after a failed one keeps the notice below.
+  if (loading && !failed) {
     return (
       <Card variant="elevated" padded={false} style={{ padding: space.lg }}>
         <View style={{ gap: space.md }}>
@@ -139,10 +144,7 @@ export function MuscleChart(): JSX.Element {
     );
   }
 
-  const map = patterns?.muscle_volume_map;
-  const hasData = map != null && Object.keys(map).length > 0;
-  // A failed read is not "no workouts": say so instead of the first-use prompt.
-  if (isError && !hasData) return <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />;
+  if (failed) return <LoadFailedNotice busy={loading} message={t('gym.loadFailed')} onRetry={refetch} />;
   const max = hasData ? Math.max(0, ...Object.values(map)) : 0;
   // Strongest focus first, as the design orders its muscle list.
   const ordered = hasData ? [...MUSCLE_GROUPS].sort((a, b) => (map[b] ?? 0) - (map[a] ?? 0)) : MUSCLE_GROUPS;
