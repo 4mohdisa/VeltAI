@@ -21945,3 +21945,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:44 Checkpoint is left for the round after index.tsx, as the notes already plan, to cover round 659 with the full suite.
 - 2026-12-11 05:51 Round 661 is the checkpoint the notes scheduled after index.tsx, because Preview and Welcome changed since round 658 and the full suite has not run since. Signup soak moves to round 662.
 - 2026-12-11 05:51 Checkpoints run no file changes and do not count toward the soak; the counter stays at 0 of 10 after the round 660 fix.
+- 2026-12-11 05:52 Round 661 checkpoint was green (770 suites, 6,236 tests), so the next soak screen is signup.tsx as the notes ask.
+- 2026-12-11 05:52 Checkpoint rounds do not count toward soak, so the counter stays at 0 of 10 until a clean soak round completes.
+- 2026-12-11 05:52 The find check now also excludes ./node_modules and ./.git, following the round 661 report.
+- 2026-12-11 05:52 Clean soak rounds run no tests, per the existing decision.
+- 2026-12-11 05:52 Kept the 662 signup soak as the next action, since the loop log says it was issued and the notes list it as next.
+- 2026-12-11 05:52 Capped the prompt at 5 numbered steps because the loop rejected a 6-step prompt last round. The brief allows 8, but the rejection is the newer fact.
+- 2026-12-11 05:52 Clean soak rounds run no tests, per the existing decision.
+- 2026-12-11 05:52 Added the git-folder exclusion from the last report to future find checks.

@@ -25,7 +25,7 @@ import { Pressable } from '@/components/primitives/Pressable';
 import { Text } from '@/components/primitives/Text';
 import { showToast } from '@/components/display/toastStore';
 import { color, space } from '@/lib/design/tokens';
-import { navigate, paywallHref } from '@/lib/nav';
+import { navigate, paywallHref, usePushOnce } from '@/lib/nav';
 import { isClerkEnabled } from '@/lib/auth/clerkEnv';
 import { useAppState } from '@/lib/auth/appState';
 import { classifyConnectivity, type AuthEvent } from '@/lib/auth/machine';
@@ -432,7 +432,8 @@ function ClerkSignup({ mode, setMode }: { mode: Mode; setMode: (next: Mode) => v
 
 function DevSignup() {
   const { t } = useTranslation();
-  const next = () => navigate('/onboarding/measurements');
+  const { pushOnce } = usePushOnce();
+  const next = () => pushOnce('/onboarding/measurements');
   return (
     <View style={{ gap: space.md }}>
       <AppleSignInButton onPress={next} />
