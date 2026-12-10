@@ -21403,3 +21403,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:45 Soak counter reset to 0 because round 539 found a bug (Measurements swipe back). It restarts only after a clean follow-up.
 - 2026-12-10 13:45 Asked Claude Code to park the device check for the Measurements swipe change in OWNER_CHECKS_phase4.md, because only Isa can judge it on a device.
 - 2026-12-10 13:45 Jev signals advisory only: next action run 91 percent agrees with the choice.
+- 2026-12-10 13:46 Round 540 follow-up for the round 539 flag is clean (tsc 0, screenTransitions 4 of 4, render 3 of 3, eslint 0), so the soak counter goes to 1 of 10.
+- 2026-12-10 13:46 Followed the notes order (next unread non-onboarding file) over the latest report's suggested measurements re-hunt, because onboarding reading is complete and the whole-pound weight issue is already on the Not fixed list.
+- 2026-12-10 13:46 Kept the 5-step limit from the notes, which overrides the brief's 8-step rule.
+- 2026-12-10 13:46 Compressed the notes to stay under 600 words; Blocked, Owner and Parked items are kept as short categories, with full detail in OWNER_CHECKS_phase4.md.
