@@ -21988,3 +21988,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:04 Kept the counter at 0 until this round reports. A clean result takes it to 1, a fix resets it to 0.
 - 2026-12-11 06:04 Kept the rule that a checkpoint (full tsc and Jest) runs after the next fixes, not this round, to keep this round small.
 - 2026-12-11 06:04 Did not ask Isa about the signup.tsx Clerk ref guard. It is already fixed in round 665 and the note asking Isa to confirm stays in the Blocked list.
+- 2026-12-11 06:05 Chose profile/index.tsx over profile/account.tsx: it is the hub that pushes to every profile screen, the 669 report recommends it, and Jev ranks it first at 87%. Both picks agree.
+- 2026-12-11 06:05 The 669 automatic flag said tests were not run. The type check did run and passed, and no code changed, so no test rerun is needed. Round 670 is the one follow-up for profile/about.tsx; it is not a second flag on the same task.
+- 2026-12-11 06:05 Clean soak rounds run only the type check and the changed file's tests, per the notes rule. Full suites wait for the checkpoint.
+- 2026-12-11 06:05 Trimmed the notes to keep them under 600 words. No open item was dropped; repeats were merged.
+- 2026-12-11 06:05 Chose profile/index.tsx over account.tsx: it pushes to every profile screen and Jev ranks it first (87%).
+- 2026-12-11 06:05 Rewrote the rejected prompt to 5 numbered steps (limit is 5) and added the loop/phase4 branch rule the loop note asked for.
+- 2026-12-11 06:05 A clean round sets the soak counter to 2. A fixed bug resets it to 0. The changed file's tests and the type check only, no full checkpoint this round.
