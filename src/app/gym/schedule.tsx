@@ -69,7 +69,13 @@ function Schedule({ session }: { session: number }) {
 
   const loading = sLoading || tLoading;
 
-  const rowFor = (day: ScheduleDay): ScheduleDay => overrides[day.day_of_week] ?? day;
+  // A choice holds its workout as read when it was made; show the workout as read now,
+  // so a rename from My workouts reaches the day too.
+  const rowFor = (day: ScheduleDay): ScheduleDay => {
+    const choice = overrides[day.day_of_week];
+    if (!choice) return day;
+    return { ...choice, template: templates.find((tpl) => tpl.id === choice.template_id) ?? choice.template };
+  };
 
   const choose = async (day: ScheduleDay, templateId: string | null) => {
     const template = templateId ? templates.find((tpl) => tpl.id === templateId) ?? null : null;

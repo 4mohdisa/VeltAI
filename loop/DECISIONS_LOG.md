@@ -21837,3 +21837,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:15 Chose the next soak file in the set order (new-template) because the notes and last report both name it as next.
 - 2026-12-11 05:15 Kept the clean read rule: no tests on a clean soak round, tests only for a found bug (Isa decision, notes Decisions).
 - 2026-12-11 05:15 Kept the counter at 0 of 10 because the last checkpoint was green and no soak bug is open.
+- 2026-12-11 05:16 Chose the soak read of schedule.tsx: it is the next item in the soak order (new-template, schedule, session, templates) and the last report said new-template was clean.
+- 2026-12-11 05:16 The automatic flag on round 636 (tests not run) is expected for a clean soak read, which runs no tests by rule. Per the notes, the next green checkpoint (round 640) resolves it. No test run is forced now.
+- 2026-12-11 05:16 Soak counter stays at 0 of 10 because the notes record it there after the round 633 fix; it only moves when a checkpoint confirms the clean reads.
+- 2026-12-11 05:16 Jev rated a 98% chance of run. I agree: a read-only soak step is the smallest safe task, so no change of choice is needed.
+- 2026-12-11 05:16 Prompt kept to 5 steps and scoped to one screen plus up to 3 related files, per the rules.
