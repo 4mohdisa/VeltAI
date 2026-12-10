@@ -21432,3 +21432,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:07 Kept the soak order from the notes instead of Jev's picks; Jev's 95 percent run signal agrees with a run action.
 - 2026-12-11 00:07 Notes trimmed to keep the open items (Blocked, Parked, Owner checks) in short form; no item removed.
 - 2026-12-11 00:07 Signed-out links to other screens (lume://food) stay a design call for Isa and are not changed this round.
+- 2026-12-11 00:09 Round 547 counted as CLEAN for src/app/_layout.tsx per the latest report (no code change). Soak counter set to 1 of 10.
+- 2026-12-11 00:09 Chose candidate 1 (soak read) over the full checkpoint: the notes order is to soak to 10 of 10 first, then run the full checkpoint. Jev's signals are advisory and were not followed here.
+- 2026-12-11 00:09 Notes trimmed to fit the 600 word cap. No item removed; Blocked on Isa, Parked and Not fixed lists were condensed to one line per topic.
+- 2026-12-11 00:09 Chose the soak read because the notes say the soak continues in sorted order and the next file is ai-consent.tsx.
+- 2026-12-11 00:09 Kept the prompt to 5 numbered steps. The loop rejected an 8 step prompt, and the brief's 8 step limit conflicts with the current loop rule, so 5 is the safe limit.
+- 2026-12-11 00:09 Kept the soak counter at 1 of 10 until this round reports. A clean result adds 1; a bug resets to 0 with one follow-up round.
+- 2026-12-11 00:09 Condensed the notes to stay under 600 words. Parked and owner items are kept in summary form; the full lists stay in OWNER_CHECKS_phase4.md and the parked files.
