@@ -21503,3 +21503,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:26 Accepted the 'tests not run' automatic flag. The last round was a clean no-change hunt, which the notes accept. No follow-up round.
 - 2026-12-11 00:26 Parked the weekday split versus spread cleanup as a non-bug.
 - 2026-12-11 00:26 Kept the notes under 600 words. The handover summary is stale (rounds 532 to 546) and was not used as the source of truth; the notes are current.
+- 2026-12-11 00:26 Chose soak read of detail.tsx: Row 31 is PARTIAL, so the loop must continue; the next soak file is the sorted order rule from the notes.
+- 2026-12-11 00:26 Accepted the 'tests or type check not run' loop flag on round 561: it was a clean no-change hunt with tsc 0 errors, which the notes accept.
+- 2026-12-11 00:26 Parked the kJ calories field issue (the field always takes kcal even when the user's energy unit is kJ): a product call, not a bug, logged under Parked.
+- 2026-12-11 00:26 Kept the rule that a soak bug resets the counter to 0; the counter is 6 of 10 after round 561.
+- 2026-12-11 00:27 Used the 5-step limit from the loop rejection note, not the brief's 8, because the loop rejected the 7-step prompt.
+- 2026-12-11 00:27 Kept round 562 on src/app/food/detail.tsx, the next file in sorted order, with the clean-hunt rule (no code change, one line in the soak log).
+- 2026-12-11 00:27 Soak counter stays at 6 of 10 until the 562 report is read; a clean report adds 1.
