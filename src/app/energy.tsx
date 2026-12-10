@@ -82,13 +82,18 @@ export default function EnergyScreen(): JSX.Element {
   return (
     <Screen variant="floating" detail showBack contentStyle={{ gap: space.lg }}>
       <KickerTitle kicker={t('dashboard.energy')} title={t('dashboard.energyBalance.title')} tint={categoryAccent.calories} />
-      {loading || rereading ? (
+      {isError || thisWeekMissing ? (
+        // Try again says it is reading: the notice stays, with a spinner in its place, until the read settles.
+        <LoadFailedNotice
+          busy={loading}
+          message={t(loading ? 'dashboard.energyLoading' : 'dashboard.energyLoadFailed')}
+          onRetry={refetch}
+        />
+      ) : loading || rereading ? (
         <>
           <Skeleton height={HERO_H} rounded={radius.xl} />
           <Skeleton height={SEC_H} rounded={radius.xl} />
         </>
-      ) : isError || thisWeekMissing ? (
-        <LoadFailedNotice message={t('dashboard.energyLoadFailed')} onRetry={refetch} />
       ) : latest == null ? (
         <EmptyState
           icon="flame"

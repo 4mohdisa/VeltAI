@@ -929,6 +929,7 @@
     "trainingNoEnergyTitle": "No energy data",
     "trainingNoEnergyMessage": "Lume could not work out what your training burned this week.",
     "energyLoadFailed": "Couldn't load your energy data.",
+    "energyLoading": "Loading your energy data",
     "weekMacrosLoadFailed": "Couldn't load this week's macros.",
     "gymSessionTitle": "Today's gym session",
     "gymSessionNotLogged": "You haven't logged today's session yet.",

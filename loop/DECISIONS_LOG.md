@@ -22158,3 +22158,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:58 Set soak counter to 3: the 702 checkpoint was green and covers round 701; the 702 report did not state the counter.
 - 2026-12-11 06:58 Prompt limited to one component and exact Jest paths; the full suite waits for the 705 checkpoint.
 - 2026-12-11 06:58 Rows 36, 39, 41 and 42 remain BUILT; no row is DIFFERENT or PARTIAL, so stop is still blocked only by the soak exit rule.
+- 2026-12-11 06:59 Round 703 anomaly banner fix accepted: ownerGuard per session, test added in anomaly.render.test.tsx, 27 of 27 suites green.
+- 2026-12-11 06:59 Soak counter reset to 0 because code changed in round 703 (the earlier note said 3, which is stale).
+- 2026-12-11 06:59 Chose the next LoadFailedNotice busy state as the smallest step that stays on the stated plan; checkpoint kept at 705.
+- 2026-12-11 06:59 The aiBrain dismiss double send is parked for the soak rounds, not fixed now, to keep this round to one screen.

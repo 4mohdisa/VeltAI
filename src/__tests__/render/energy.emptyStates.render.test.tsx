@@ -82,6 +82,36 @@ test('both energy reads failing shows the load failure and Retry runs the reads 
   expect(mockGetWeek).toHaveBeenCalledTimes(4);
 });
 
+test('while Try again reads, a spinner stands in for it, and a double tap reads once', async () => {
+  const tryAgainIn = () => findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function');
+  const spinners = () => findAll(tree, (p) => p.accessibilityLabel === en.dashboard.energyLoading);
+  mockGetWeek.mockRejectedValue(new Error('Network request failed'));
+  const tree = await renderEnergy();
+  expect(tryAgainIn().length).toBeGreaterThan(0);
+  expect(spinners()).toHaveLength(0);
+
+  let fail: (reason: Error) => void = () => undefined;
+  mockGetWeek.mockReturnValue(new Promise((_resolve, reject) => (fail = reject)));
+  const tap = tryAgainIn()[0].props.onPress as () => void;
+  act(() => {
+    tap();
+    tap();
+  });
+  await settle();
+
+  expect(mockGetWeek).toHaveBeenCalledTimes(4);
+  expect(spinners().length).toBeGreaterThan(0);
+  expect(tryAgainIn()).toHaveLength(0);
+  expect(allText(tree)).toContain(en.dashboard.energyLoading);
+  expect(allText(tree)).not.toContain(en.dashboard.energyLoadFailed);
+
+  await act(async () => fail(new Error('Network request failed')));
+  await settle();
+  expect(spinners()).toHaveLength(0);
+  expect(tryAgainIn().length).toBeGreaterThan(0);
+  expect(allText(tree)).toContain(en.dashboard.energyLoadFailed);
+});
+
 test('while the first read runs with nothing stored, neither the notice nor the empty state shows', async () => {
   mockGetWeek.mockReturnValue(new Promise(() => {}));
   const tree = await renderEnergy();

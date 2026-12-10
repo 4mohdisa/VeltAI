@@ -719,6 +719,7 @@
     "trainingNoEnergyTitle": "Sin datos de energía",
     "trainingNoEnergyMessage": "Lume no pudo calcular lo que quemó tu entrenamiento esta semana.",
     "energyLoadFailed": "No se pudieron cargar tus datos de energía.",
+    "energyLoading": "Cargando tus datos de energía",
     "weekMacrosLoadFailed": "No se pudieron cargar los macros de esta semana.",
     "gymSessionTitle": "Sesión de gimnasio de hoy",
     "gymSessionNotLogged": "Aún no has registrado la sesión de hoy.",
