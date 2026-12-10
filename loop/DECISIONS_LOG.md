@@ -22162,3 +22162,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:59 Soak counter reset to 0 because code changed in round 703 (the earlier note said 3, which is stale).
 - 2026-12-11 06:59 Chose the next LoadFailedNotice busy state as the smallest step that stays on the stated plan; checkpoint kept at 705.
 - 2026-12-11 06:59 The aiBrain dismiss double send is parked for the soak rounds, not fixed now, to keep this round to one screen.
+- 2026-12-11 07:01 Chose the round 705 checkpoint because the notes list it as the next step after round 704 and the Energy change has only been tested on its own files.
+- 2026-12-11 07:01 Checkpoints do not count toward the 10 clean soak rounds, so the soak counter stays at 0 after a green checkpoint.
+- 2026-12-11 07:01 Other LoadFailedNotice users get the busy state one screen at a time, after the checkpoint. Save and send retries (goals weight save, session finish, FeatureRatingForm) are checked first, because the report says a button may already show loading and the busy state may not be needed.
+- 2026-12-11 07:01 The 'about 50' count in the round 704 log line is wrong (exact count 45). The log is append only, so the correction goes in these notes.
