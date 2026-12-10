@@ -21713,3 +21713,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:30 Rewrote the rejected round 605 prompt to 5 numbered steps (loop limit) with the same scope: type check, full render project, fix only failing files, report.
 - 2026-12-11 01:30 Kept the render checkpoint first because it covers the round 602 and 604 changes that have not had a full run; counter stays 0 unless it finds a bug.
 - 2026-12-11 01:30 Kept the SettingsList link-row disabled change accepted in round 604 (no other screen sets disabled on a link row).
+- 2026-12-11 01:31 Round 605 render checkpoint is green (tsc 0, render project 536 suites, 3,130 tests), so the soak counter stays 0 of 10.
+- 2026-12-11 01:31 Row 41 is the only PARTIAL row left, so the loop cannot stop; I chose it next because the artwork fetch is quick to try and parks cleanly if it needs Isa.
+- 2026-12-11 01:31 Calendar icon sharing is a Parked UI item, not a bug, so it does not block the soak.
+- 2026-12-11 01:31 Heart icon question is closed per the handover (OWNER_CHECKS line 270); the stale NOT FIXED line is removed from notes.
+- 2026-12-11 01:31 Prompt kept to 5 steps, following the notes limit (the brief allows 8).
