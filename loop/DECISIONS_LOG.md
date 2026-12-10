@@ -22097,3 +22097,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:37 Soak continues on the subscription screens next, as the order in the last report says. The full checkpoint waits until 5 soak rounds have changed code (count is 1 of 5 after round 689).
 - 2026-12-11 06:37 The two em dash English strings on Privacy and the Try again race on the consent notice are not fixed this round: copy is Isa's call and the race gives the same answer. Both are parked.
 - 2026-12-11 06:37 The notes file was condensed to fit the 600 word limit. Nothing was dropped from the blocked list, the owner checks or the parked list; repeats were merged.
+- 2026-12-11 06:39 Chose the checkpoint first because 689 and 690 changed code since the last green checkpoint 688; the 5-change trigger is due.
+- 2026-12-11 06:39 Soak counter stays 0 because round 690 was a fix round.
+- 2026-12-11 06:39 Did not change row statuses: Claude Code verified in 690 that rows 36, 39, 41 and 42 are BUILT (41 with owner check pending), so the stop rule is not blocked by them.
+- 2026-12-11 06:39 Shared guard hook parked: refactor only, no behaviour change, post checkpoint.
+- 2026-12-11 06:39 Notes condensed to keep every open item while staying close to the 600 word limit.
+- 2026-12-11 06:39 Round 691 is the full checkpoint the notes ask for, because fixes in rounds 689 and 690 came after the last green checkpoint at 688.
+- 2026-12-11 06:39 Prompt kept to 5 numbered steps to match the loop limit in the rejection note, even though the brief allows 8.
+- 2026-12-11 06:39 No row status changed: rows 36, 39, 41 and 42 are already BUILT.
