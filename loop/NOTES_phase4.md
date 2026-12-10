@@ -1,29 +1,29 @@
-# Lume Loop Notes: Phase 4 (round 560)
+# Lume Loop Notes: Phase 4 (round 561)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code.
 
 ## Status
 - BUILT: 42, 36, 39, 41, 20 (owner checks pending on each).
-- PARTIAL: 31 soak, counter 4 of 10 (554 to 557 clean). Checkpoint 559 green (tsc 0 errors, Jest 747 suites, 6,155 tests).
+- PARTIAL: 31 soak, counter 5 of 10 (554 to 557 and 560 clean). Checkpoint 559 green (tsc 0 errors, Jest 747 suites, 6,155 tests).
 
 ## Next
-1. Soak read in sorted order. Round 560: src/app/food/calendar.tsx. Clean adds 1.
+1. Soak read in sorted order. Round 561: src/app/food/custom-food.tsx. Clean adds 1.
 2. A bug resets counter to 0 and gets one follow-up round.
 3. Soak to 10 of 10, then full checkpoint (Jest, tsc, Go race for changed packages).
 4. 'Tests not run' flag on a clean no-change hunt: accept.
 
 ## Owner checks (detail in OWNER_CHECKS_phase4.md)
-Device checks rows 36, 39, 41, 42. Row 41 WHOOP, Strava, Apple Health artwork, gym logo. Row 39 wording, kg or lb. Haptic and Reduce Motion on Done. Done hand-off. Swipe back on Measurements. Done refused for signed-in users (Isa to confirm). Training days on device. TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today: today or picked Food day (Isa decides).
+Device: rows 36, 39, 41, 42 (Row 41 artwork and logos; Row 39 wording and kg or lb; haptic, Reduce Motion, Done hand-off, swipe back on Measurements, Done refused for signed-in users, training days). TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Gemini live photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today: today or picked Food day.
 
 ## Blocked on Isa (do not retry)
-Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402 wording; aiBrain 403 consent push; label scan router.back; app-wide double back; Continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week vs Training; useGymRange held sessions at midnight; kcal on per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap wording; calorie target card before targets; cuisine POST not checked against library; heavy user on low target; no way back to recommendation once adjusted; signed-out links; 0 eaten for unlogged days in week averages.
+Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume 402 wording; aiBrain 403 consent push; label scan router.back; app-wide double back; Continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; Energy This week vs Training; useGymRange held sessions at midnight; kcal per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap wording; calorie target card before targets; cuisine POST not checked against library; heavy user on low target; no way back to recommendation once adjusted; signed-out links; 0 eaten for unlogged days in week averages.
 
 ## Parked (post launch)
 - Signup: Use a different email keeps old code; Verify not blocked during Resend; placeholders untranslated.
 - Row 36: check-assets.mjs ignores assets/onboarding; re-export from 1024 px originals (not in repo).
 - es and fr missing: figureLabel, figureLabelBack, accountDetails.loadFailed, appleHealthHint, Health purpose, poweredByStrava, kJ, dashboard kilojoule.
 - Measurements: '3 to 8 ft' message; cleared cm box brings back ft and in.
-- Cleanup: wholeNumber in 3 screens; three pick timers; RecipesList and SavedMealsList; restore logic; three Gemini clients; queue key in 8 test files; expo-router mocks.
+- Cleanup: wholeNumber in 3 screens; three pick timers; RecipesList and SavedMealsList; restore logic; three Gemini clients; queue key in 8 test files; expo-router mocks; weekday split versus spread.
 - Navigation: onboarding or paywall over tabs may leave old tabs entry. Check on device.
 - Paywall: trial line says 7 days from code; failed purchase toast tone; Try again no unmount guard.
 - Food add: fast double tap may reload flow; meal slot not forwarded on Scan and Barcode links.
@@ -46,4 +46,4 @@ Use Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Au
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach server. Label scan prompt untested live. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Meals today shows Food tab's picked day while ring shows today.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550, 559; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 549 features, hunts and fixes; 551 to 552 nutrition, plan clean; 553 training bug fixed (counter reset); 554 to 557 clean (counter 4); 558 checkpoint rejected (branch rule missing); 559 checkpoint green; 560 soak read calendar.tsx.
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550, 559; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 549 features, hunts, fixes; 551 to 552 nutrition, plan clean; 553 training bug fixed; 554 to 557 clean; 558 checkpoint rejected; 559 checkpoint green; 560 calendar.tsx clean; 561 soak read custom-food.tsx.

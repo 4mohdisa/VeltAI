@@ -21498,3 +21498,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:25 Kept the counter at 4 of 10: the green checkpoint 559 is a gate, not a soak round, and a clean soak round adds 1.
 - 2026-12-11 00:25 Kept the no-git and branch rules in the prompt, because round 558 was rejected for lacking them.
 - 2026-12-11 00:25 Did not run full Jest this round: the checkpoint just ran green; only the changed test file runs if a fix is made.
+- 2026-12-11 00:26 Chose the soak read of custom-food.tsx. It is the next file in sorted order and the soak needs 5 more clean rounds.
+- 2026-12-11 00:26 Counted round 560 as clean (soak 5 of 10), as the last report said. The notes allowed that count.
+- 2026-12-11 00:26 Accepted the 'tests not run' automatic flag. The last round was a clean no-change hunt, which the notes accept. No follow-up round.
+- 2026-12-11 00:26 Parked the weekday split versus spread cleanup as a non-bug.
+- 2026-12-11 00:26 Kept the notes under 600 words. The handover summary is stale (rounds 532 to 546) and was not used as the source of truth; the notes are current.

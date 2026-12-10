@@ -18,3 +18,4 @@ Files under src/app, src/lib and src/components read in full in the soak hunt, i
 - src/app/food/add.tsx round 556: clean, a static chooser with no reads or figures; every tile is labelled and the slot is encoded and forwarded.
 - src/app/food/barcode-scan.tsx round 557: clean, one lookup per detect, found, not-found and failed each have a state, and a late answer after leaving or an account change opens nothing.
 - src/app/food/calendar.tsx round 560: clean, no bugs found (day grid and month paging local-date based, dots from server days plus own rows so a log or delete shows at once, error, retry and loading states held per account); no tests run, tsc only.
+- src/app/food/custom-food.tsx round 561: clean, number parsing (comma decimal, blank, 0, negative, huge, non-ASCII digits rejected), entry limit before save, double tap ref guard, synchronous save then close, all strings in en.
