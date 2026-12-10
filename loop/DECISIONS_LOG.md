@@ -22137,3 +22137,15 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:51 Jev ranked run at 100%, which agrees with this choice; no reason to override.
 - 2026-12-11 06:51 Soak counter stays at 0 until this checkpoint reports. A green checkpoint with no fix counts as clean round 1 of 10; any fix resets the counter to 0.
 - 2026-12-11 06:51 The anomaly banner double dismiss stays unfixed and is listed in NEXT. It was seen only in code reading, not tested, so it waits until after the checkpoint and the busy prop task.
+- 2026-12-11 06:52 698 checkpoint was green with no fix, so it counts as soak round 1 of 10 and the counter moves from 0 to 1.
+- 2026-12-11 06:52 Chose the queued busy prop over the anomaly banner test because it is a known user facing gap on a screen Isa uses daily; the banner double dismiss stays open in notes.
+- 2026-12-11 06:52 Capped the prompt at 5 numbered steps and 3 screens, per the loop limit recorded in the notes.
+- 2026-12-11 06:52 Asked for the busy state through existing props and the existing dashboard.streakLoading string, so no new strings are needed.
+- 2026-12-11 06:52 The asyncToGenerator stack trace from the 698 report is not sent to Claude Code yet; it is recorded as an open item to check in a later round.
+- 2026-12-11 06:53 Rewrote the round 699 prompt to cover only src/app/gym/streak.tsx, because the last prompt was rejected for covering more than one screen.
+- 2026-12-11 06:53 Kept the busy state on the streak screen as the chosen candidate; the other LoadFailedNotice users wait for later rounds, one screen per prompt.
+- 2026-12-11 06:53 Left the asyncToGenerator stack trace open for a later round. It is not part of this single screen task.
+- 2026-12-11 06:53 Counted 699 as a soak round only if it is clean; the checkpoint remains due after 700.
+- 2026-12-11 06:53 Chose the checkpoint over Jev's pick (streak busy state, 96%) because the loop requires a full checkpoint at round 700, the last full run was round 696 and the handover says rounds 697 to 699 changed source files since then. Running the busy state change before the checkpoint would mix a new change into a green or red result, so the checkpoint runs first. Streak busy state moves to the next round.
+- 2026-12-11 06:53 Kept the rejected prompt's fix: the prompt now names the loop/phase4 branch, bans git commands and file changes, and gives one task only.
+- 2026-12-11 06:53 Did not count this round as a soak round until the checkpoint result is known.
