@@ -21510,3 +21510,13 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:27 Used the 5-step limit from the loop rejection note, not the brief's 8, because the loop rejected the 7-step prompt.
 - 2026-12-11 00:27 Kept round 562 on src/app/food/detail.tsx, the next file in sorted order, with the clean-hunt rule (no code change, one line in the soak log).
 - 2026-12-11 00:27 Soak counter stays at 6 of 10 until the 562 report is read; a clean report adds 1.
+- 2026-12-11 00:28 Round 562 was clean, so the soak counter is 7 of 10. Kept the sorted order and next file, src/app/food/history.tsx.
+- 2026-12-11 00:28 Accepted the 'tests not run' flag on the clean no-change hunt, per the standing decision.
+- 2026-12-11 00:28 Kept the 5-step prompt limit from the notes, since round 562 was rejected at 7 steps.
+- 2026-12-11 00:28 Parked the handover's new items (training skeleton flash, midnight range, Summary gym week, barcode Close during lookup, double tap replace, calendar split) as already on record. They are not raised again in soak rounds.
+- 2026-12-11 00:28 Condensed the notes to fit the 600 word limit. No open item was dropped.
+- 2026-12-11 00:29 Rewrote the rejected round 563 prompt to name the loop/phase4 branch rule, a branch check before any work, and no git write commands, as the loop note required.
+- 2026-12-11 00:29 Kept the soak counter at 7 of 10 because round 563 has not run yet; a clean result moves it to 8.
+- 2026-12-11 00:29 Kept history.tsx as the next file, because the handover and last report both name it as next.
+- 2026-12-11 00:29 Kept the soak as a clean no-change hunt with no tests run, per the accepted decision for clean rounds.
+- 2026-12-11 00:29 Condensed the notes to stay under 600 words; full detail stays in the existing owner, known issues and soak log files.
