@@ -21864,3 +21864,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:22 Round 641 (insights.tsx) was flagged for no tests run. The notes rule says a flagged clean soak round is resolved by the next checkpoint at 645, so no test run now.
 - 2026-12-11 05:22 Clean soak rounds run no tests, and checkpoints run full tsc and Jest every 5 rounds, so the soak continues without a full run now.
 - 2026-12-11 05:22 Prompt capped at 5 steps and names exact files and test paths, per the notes.
+- 2026-12-11 05:22 Chose the privacy and terms soak as round 643: the previous report named privacy.tsx as NEXT and the two legal screens are the same kind, so one round covers both.
+- 2026-12-11 05:22 Moved the onboarding screens soak to round 644 and kept the checkpoint at 645, as the notes say. The order is otherwise unchanged.
+- 2026-12-11 05:22 The earlier flag ('type check or tests not run') is on a clean soak read with no code change. Per the decision on flagged clean soak rounds, it is resolved by the 645 checkpoint, so no test run is forced now.
+- 2026-12-11 05:22 The soak counter stays at 3 of 10 because round 642 was clean and the 641 flag is still open until checkpoint 645.
