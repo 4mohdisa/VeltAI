@@ -21544,3 +21544,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:35 Left the label-scan and custom-food account switch bug for after the Row 36 audit, since Isa's instruction puts row audits first. It stays open and the soak counter stays 0 until it is fixed.
 - 2026-12-11 00:35 Jev ranked run highest at 65 percent. Its advice agrees with the choice, so no second look was needed.
 - 2026-12-11 00:35 Row 39 is data only (weigh-ins and bodyProgressInputs) and must not touch body figure code, so its audit has no body drawing scope.
+- 2026-12-11 00:39 569: Row 39 audit next, as the notes order says. Row 36 audit (568) confirmed 5 of 5 items with mutation checks, so Row 36 stays BUILT.
+- 2026-12-11 00:39 569: Row 41 audit after Row 39. The account switch fix follows the row audits, as the notes order says.
+- 2026-12-11 00:39 569: Soak counter stays 0 until the account switch fix and a clean round follow.
+- 2026-12-11 00:40 Kept the checkpoint over the Row 39 audit that Jev ranked first. Reason: the last full Jest run was at 566, and Row 36 audit (568) changed test files since then, so the Row 31 soak gate has no green full run covering the current tests. The loop script also marks this round as a checkpoint. Jev cannot see that the last full run predates the test changes.
+- 2026-12-11 00:40 Rewrote the rejected prompt to 5 numbered steps (limit is 5) and kept it to one task.
+- 2026-12-11 00:40 Allowed one write: a single log line in loop/CHECKPOINT_phase4.md, the file the checkpoint rule names.
+- 2026-12-11 00:40 Missing 559 checkpoint entry is still owed; add it at the next checkpoint from the 559 record rather than rerunning tests for it.

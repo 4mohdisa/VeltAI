@@ -73,3 +73,4 @@
 - Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 747 of 747 suites passed, 6,155 of 6,155 tests passed, 10 of 10 snapshots passed (24 s) (pass)
 - Go test -race -count=1 ./... (go1.26.11, local test database): 50 packages ok, 0 failed, 10 with no test files (16 s) (pass)
 - Fix made: none, every gate passed
+Round 570: tsc 0 errors; Jest 748 suites, 6,178 tests, 0 failing
