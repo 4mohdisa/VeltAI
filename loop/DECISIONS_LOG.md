@@ -21968,3 +21968,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:56 Clerk guard in signup.tsx is decided yes (Isa's round 664 question), fixed now per Next 2.
 - 2026-12-11 05:56 Round 665 runs only the type check and the changed test files, no full suite, because it is not a checkpoint round.
 - 2026-12-11 05:56 Kept the soak counter at 1 until 665 is green (counter resets to 0 if the fix lands clean).
+- 2026-12-11 05:58 Chose the checkpoint first: signup.tsx changed in 665 and the last full run was 664, so a full tsc and Jest run comes before more soak. Reason: the 665 report recommends it and the notes order step 4 after the fixes.
+- 2026-12-11 05:58 Kept each prompt to 5 numbered steps (loop limit), not the brief's 8.
+- 2026-12-11 05:58 Soak counter stays at 0 after 665. Checkpoints do not count toward the soak.
