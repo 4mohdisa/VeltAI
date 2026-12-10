@@ -21472,3 +21472,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:17 Soak order follows the notes (sorted file list), not Jev's picks, per the standing decision.
 - 2026-12-11 00:17 Next soak file is training.tsx, the next in sorted order after plan.tsx.
 - 2026-12-11 00:17 Notes trimmed to fit the 600 word guidance. Decisions, owner checks and parked items are kept, with repeats merged.
+- 2026-12-11 00:20 Chose the soak read of week.tsx because the notes order puts it next and the soak counter must reach 10 before the full checkpoint.
+- 2026-12-11 00:20 Round 553 bug (Training screen read sessions once) counts as a bug: counter reset to 0; the fix and its render test are already in the repo.
+- 2026-12-11 00:20 Full checkpoint Jest is overdue (last at round 538). It runs after the soak reaches 10 of 10, as the notes set. Flagged in the notes so it is not forgotten.
+- 2026-12-11 00:20 Summary gym week staleness (index.tsx:124) stays parked until that file comes up in the soak order.
+- 2026-12-11 00:20 Prompt kept to 5 numbered steps and stays inside the safety rules (no git, no live AI, no body figure code).
