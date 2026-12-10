@@ -15,3 +15,4 @@ Files under src/app, src/lib and src/components read in full in the soak hunt, i
 - src/app/dashboard/training.tsx round 553 (2026-12-11): bug fixed: a session logged from the empty state left "No sessions" on screen on return; the range is now read again when the stored sessions change.
 - src/app/dashboard/week.tsx round 554 (2026-12-11): clean. Server days only, unknown burn and net show a dash or a gap, Retry hides while reading, and the midnight and failed-week cases are handled.
 - src/app/energy.tsx round 555 (2026-12-11): clean. Server days only, unknown burn and net show a gap or are left out, Retry hides while reading, midnight and failed-week cases are handled, and the empty state is unreachable on a good read (the server always sends 7 days a window).
+- src/app/food/add.tsx round 556: clean, a static chooser with no reads or figures; every tile is labelled and the slot is encoded and forwarded.

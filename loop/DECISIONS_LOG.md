@@ -21481,3 +21481,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:20 The 'tests not run' loop flag on the clean round 554 is accepted under the existing rule (clean hunt, no code change, no extra round).
 - 2026-12-11 00:20 Counter is 1 of 10 after round 554 (clean). Round 555 continues the soak; a full checkpoint is due after the soak reaches 10 of 10.
 - 2026-12-11 00:20 Row 31 stays PARTIAL, so the loop does not stop.
+- 2026-12-11 00:21 Round 556: soak read of food/add.tsx, the next file in sorted order (soak plan).
+- 2026-12-11 00:21 Tests-not-run flag on a clean no-change hunt accepted with no extra round (standing decision).
+- 2026-12-11 00:21 Jev ranks a checkpoint style task lower, but the soak order is set and the full checkpoint comes after counter 10 of 10 (concrete reason: the soak exit rule).
