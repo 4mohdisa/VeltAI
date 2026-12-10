@@ -22079,3 +22079,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:30 Full checkpoint moved to round 687 because the 685 fixes have had no full run, and a flagged report gets only one follow-up.
 - 2026-12-11 06:30 Settings parked items (Profile label, streak Try again, busy indicator, unknown stat reading) are not fixed in this round, to keep it small and within the time box.
 - 2026-12-11 06:30 Notes trimmed to under 600 words. Items are kept, only condensed.
+- 2026-12-11 06:32 Round 687 is the full checkpoint the notes planned, because the 685 and 686 fixes have not yet had a full run.
+- 2026-12-11 06:32 Next soak target is preferences.tsx, the next Settings screen not marked clean.
+- 2026-12-11 06:32 Apple Health double permission request stays a candidate, not this round, to keep the prompt to 5 steps.
+- 2026-12-11 06:32 Notes condensed to fit the 600 word limit; no open item was dropped.
