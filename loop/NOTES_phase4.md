@@ -1,6 +1,6 @@
-# Lume Loop Notes: Phase 4 (round 639)
+# Lume Loop Notes: Phase 4 (round 640)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts max 5 steps. Every prompt says: work only on loop/phase4, no branch switch, push, merge or main. No git commands by Claude Code.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. Prompts max 5 steps. Every prompt says: work only on loop/phase4, no branch switch, push, merge or main. No git commands by Claude Code. Reports say checked and passed, never verified.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
@@ -9,15 +9,14 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 639: soak src/app/gym/templates.tsx (clean read). Log in loop/SOAK_READ_phase4.md.
-2. Round 640: checkpoint, full tsc and full Jest, no file changes. Resolves flagged clean rounds 634, 636, 638.
-3. A soak bug resets the counter to 0 and gets a test-first fix round.
-4. A red checkpoint keeps the counter at 0.
-5. After templates, cycle the soak through src/app/gym and src/app/food with one bug hunt method per round.
-6. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
+1. Round 640 (now): checkpoint, full tsc and full Jest, no file changes. If green, clean rounds 634, 636, 638 and 639 count and their flags close.
+2. A soak bug resets the counter to 0 and gets a test-first fix round.
+3. A red checkpoint keeps the counter at 0.
+4. Soak the rest of src/app/gym and src/app/food: take the first file with no line in loop/SOAK_READ_phase4.md. One bug hunt method per round.
+5. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
-Device checks for rows 36, 39, 41, 42 (log weight kg and lb). TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today day choice. Strava API Agreement. WHOOP logo zip and Apple Health artwork (row 41). Lines 269 to 271 overlap: merge once Isa acts. Reminders on by default, held back only by iOS permission (Isa to confirm).
+Device checks for rows 36, 39, 41, 42 (weigh-ins in kg and lb). TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today day choice. Strava API Agreement. WHOOP logo zip and Apple Health artwork (row 41). Lines 269 to 271 overlap: merge once Isa acts. Reminders on by default, held back only by iOS permission (Isa to confirm).
 
 ## Blocked on Isa (do not retry)
 Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume wording; aiBrain consent push; label scan router.back; app-wide double back; continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; energy This week vs Training; useGymRange midnight; kcal per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap; calorie target card before targets; cuisine POST check; heavy user on low target; no way back to recommendation; signed-out links; 0 eaten for unlogged days (history.tsx:79); kJ on kcal-only screens (history.tsx:167, :183); meals today follows Food tab day; failed first streak read dash vs Gym numbers; calendar icon shared by Thinking of leaving and Weekly summary; 'day streak' caption under the dash.
@@ -26,7 +25,7 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Signup and onboarding: old code kept on different email; placeholders untranslated; 1024 px originals not in repo; es and fr missing keys.
 - Navigation and paywall: onboarding or paywall over tabs; trial line says 7 days from code; Try again has no unmount guard.
 - Food and forms: double tap calls replace twice; barcode overlay hides Close up to 15 s; typed forms beyond label scan, custom food, New Recipe, quick add and body weight not checked; Unsave confirm may carry a previous account's dish id (saved.tsx:73-74, :109).
-- Gym: session.tsx unknown sets shown as '?' (:161) and em dash empty box (:412); log-session volume counts unknown planned figures as 0; 'Only some of it' rows show plan unit; exercise-progress 'Best set' and celebration use em dash, figureText uses en dash; freeze sheet '0-day streak' at streak 0; useGymRange old range after midnight; a day set to a workout later deleted keeps old copy.
+- Gym: session.tsx unknown sets shown as '?' (:161) and em dash empty box (:412); log-session volume counts unknown planned figures as 0; exercise-progress 'Best set' and celebration use em dash, figureText uses en dash; freeze sheet '0-day streak' at streak 0; useGymRange old range after midnight; new-template.tsx:43 planned weight with no unit shows kg; a day set to a workout later deleted keeps old copy.
 - Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts; muscleName repeats muscleLabel; history session rows indented shallow.
 - Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done.
 - Muscle names show in English in every language (needs a decision).
@@ -45,7 +44,7 @@ Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk firs
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths. Go needs -count=1 and LUME_TEST_DATABASE_URL (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes. Keying a screen remounts it. Files under assets/brand must be in BRAND_ASSETS.md with SHA-256. No Prettier config: ESLint only. allText() returns JSON text. No git for Claude Code: check changed files with a /tmp marker and find -newer.
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Done and clean or fixed: src/app/food/ (full), gym/streak.tsx, exercise-progress.tsx, freeze.tsx, history.tsx (fixed 632), log-session.tsx (fixed 633), muscles.tsx (clean 634), quick-add.tsx and label-scan.tsx (clean), new-template.tsx (clean 636), schedule.tsx (fixed 637), session.tsx (clean 638). Next: templates.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Done and clean or fixed: src/app/food/ (full), gym/streak.tsx, exercise-progress.tsx, freeze.tsx, history.tsx (fixed 632), log-session.tsx (fixed 633), muscles.tsx (clean 634), quick-add.tsx and label-scan.tsx (clean), new-template.tsx (clean 636), schedule.tsx (fixed 637), session.tsx (clean 638), templates.tsx (clean 639). Next: first gym or food file with no log line.
 
 ## Loop log
-613 full checkpoint green. 617 photo-capture bug, fixed 618. 622 saved.tsx search bug, fixed 623. 626 and 627 exercise-progress missing values, fixed. 628 and 629 freeze.tsx notice bug, fixed. 630 full checkpoint green (759 suites, 6,213 tests). 631 history.tsx bug, counter reset, fixed 632. 633 log-session.tsx bug fixed. 634 muscles.tsx clean. 635 full checkpoint green (759 suites, 6,215 tests). 636 new-template.tsx clean. 637 schedule.tsx bug fixed (counter reset). 638 session.tsx clean. 639 templates.tsx soak. 640 checkpoint due.
+613 full checkpoint green. 617 photo-capture bug, fixed 618. 622 saved.tsx search bug, fixed 623. 626 and 627 exercise-progress missing values, fixed. 628 and 629 freeze.tsx notice bug, fixed. 630 full checkpoint green (759 suites, 6,213 tests). 631 history.tsx bug, counter reset, fixed 632. 633 log-session.tsx bug fixed. 634 muscles.tsx clean. 635 full checkpoint green (759 suites, 6,215 tests). 636 new-template.tsx clean. 637 schedule.tsx bug fixed (counter reset). 638 session.tsx clean. 639 templates.tsx clean. 640 checkpoint due.

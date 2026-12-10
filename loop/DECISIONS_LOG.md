@@ -21851,3 +21851,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:19 Counter stays at 0 of 10; a clean read does not count until the checkpoint resolves it.
 - 2026-12-11 05:19 Session.tsx small items (unknown sets shown as '?', em dash in empty value box) are parked, not fixed in a clean round.
 - 2026-12-11 05:19 Auto flag on the last report (tests not run) is covered by the clean read rule and the round 640 checkpoint, so no test run is forced now.
+- 2026-12-11 05:19 Round 640 is the checkpoint the notes scheduled. It resolves the flagged clean rounds 634, 636 and 638, and round 639 (templates.tsx) is also counted if the checkpoint is green.
+- 2026-12-11 05:19 The 'verified' flag: the latest report did not use the word for a screen, but the checkpoint prompt now tells Claude Code to write 'checked' and 'passed' only, so the flag cannot repeat.
+- 2026-12-11 05:19 The latest report's NEXT said gym/streak.tsx had no soak line, but the notes list it as done. The prompt tells Claude Code to take the first file with no log line, so the log decides, not the notes.
+- 2026-12-11 05:19 The counter stays at 0 this round because a checkpoint is not a soak round. It only moves once the checkpoint is green.
