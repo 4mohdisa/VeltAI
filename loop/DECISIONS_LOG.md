@@ -21363,3 +21363,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:36 Kept the checkpoint (full tsc and full app Jest) over Jev's paywall hunt, because the loop note requires a checkpoint this round. Reason: no full run since round 521, and rounds 529, 531 and 532 changed onboarding files. Jev cannot see the loop's checkpoint rule.
 - 2026-12-10 13:36 Paywall hunt moves to round 534, after the checkpoint result is in.
 - 2026-12-10 13:36 Counter stays at 0 of 10 until the paywall hunt runs. A checkpoint does not add to the counter.
+- 2026-12-10 13:37 Round 534 follows the Next list: hunt paywall.tsx, read only unless a new bug is found.
+- 2026-12-10 13:37 Round 533 checkpoint was clean (tsc 0 errors, Jest 746 suites, 6,148 tests), so the soak counter stays at 0 of 10 until this hunt is clean.
+- 2026-12-10 13:37 Kept the hunt over the NOT FIXED calculation bugs because the soak order is set in Next; those bugs stay listed for Isa or a later round.
+- 2026-12-10 13:37 Jev paywall pick not taken: the loop's Next list is explicit and the soak needs the paywall hunt.
+- 2026-12-10 13:37 Rewrote the rejected prompt to 5 numbered steps, the loop maximum, and kept the paywall hunt.
+- 2026-12-10 13:37 Kept the paywall hunt over Jev's calc-bug pick, because the Next list sets the soak order.
+- 2026-12-10 13:37 Folded the four unrun Targets render tests into step 3 so they are not left open.
+- 2026-12-10 13:37 Kept the soak counter at 0 of 10 until this round reports.
