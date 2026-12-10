@@ -22029,3 +22029,17 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:16 Set rows 42, 36, 39 and 41 to PARTIAL until each numbered item is verified, per the strict rule in the brief.
 - 2026-12-11 06:16 Kept the Food tab soak behind the reopened rows, since the override says never choose stop while any row is DIFFERENT or PARTIAL and gives the order.
 - 2026-12-11 06:16 Kept rows 37 and 38 out of this loop (BODY3D_PLAN.md, branch body3d).
+- 2026-12-11 06:17 Chose row 36 because the 8 Dec order is 42, 36, 39, 41 and row 42 was re-verified BUILT in round 677.
+- 2026-12-11 06:17 Row 42 accepted as BUILT on the round 677 audit: all four items verified in code and tests, no code change needed.
+- 2026-12-11 06:17 Rows 36, 39 and 41 stay PARTIAL until every numbered item is verified; leftovers go to Parked, not new rounds.
+- 2026-12-11 06:17 Asset download that needs a login or terms is parked as an owner check and the old icon is kept, per the Row 36 item 5 rule.
+- 2026-12-11 06:17 Only one round for row 36 this turn; the one-follow-up rule for flagged reports applies if the next report is partial.
+- 2026-12-11 06:17 Round 679 covers row 36 items 1 to 5 in one shared option card only, because the last prompt was rejected for asking for more than one screen or component.
+- 2026-12-11 06:17 Row 36 stays PARTIAL until all five items are done and tested; the row is not marked BUILT on the download alone.
+- 2026-12-11 06:17 Failed downloads or ones needing login or terms are parked in OWNER_CHECKS_phase4.md, not blocking the round.
+- 2026-12-11 06:17 Order stays 36, then 39, then 41, then soak, as Isa set on 8 Dec.
+- 2026-12-11 06:18 Chose row 36 items 1 to 5 because it is the first unfinished item in the approved order 42, 36, 39, 41.
+- 2026-12-11 06:18 Kept the single-component scope, because the 678 prompt was rejected for naming more than one component.
+- 2026-12-11 06:18 Added the branch rule (loop/phase4 only, no git, no push or merge) at the top of the prompt, because the last prompt was rejected for leaving it out.
+- 2026-12-11 06:18 Failed or login-gated downloads are parked in OWNER_CHECKS_phase4.md with the exact URL, per the no-questions rule.
+- 2026-12-11 06:18 No live AI calls and no simulator flow this round, per the speed overrides and the row 23 rule.

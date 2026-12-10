@@ -115,3 +115,10 @@ test.each(NAMES.flatMap((name) => [PNG_PATH(name, 2), PNG_PATH(name, 3)]))(
     for (const count of Object.values(edges)) expect(count).toBeLessThanOrEqual(MAX_MARGIN);
   },
 );
+
+// Round 679: each exported image stays small on its own, not only in total.
+const MAX_FILE_BYTES = 60_000;
+
+test.each(NAMES.flatMap((name) => [PNG_PATH(name, 2), PNG_PATH(name, 3)]))('%s is under 60 KB', (file) => {
+  expect(statSync(file).size).toBeLessThan(MAX_FILE_BYTES);
+});
