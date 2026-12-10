@@ -22112,3 +22112,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:41 Kept the soak order from round 692: Strava connect first, then profile/account.tsx, streak Try again and the Settings busy indicator, because the Strava item was the open soak item in the notes.
 - 2026-12-11 06:41 Limited the prompt to 5 steps and changed tests only (no full suite) because only one screen is in scope this round; the full checkpoint follows any fix.
 - 2026-12-11 06:41 Compressed the notes to under 600 words; the Blocked on Isa and Parked items remain in the repo files and are not dropped.
+- 2026-12-11 06:42 Chose the full checkpoint: the 693 report flagged for tests not run, and the follow-up allowance is one round.
+- 2026-12-11 06:42 Kept the soak counter at 0: a checkpoint is not a soak round, and 10 clean soak rounds are still needed.
+- 2026-12-11 06:42 Next soak items stay in the order in the notes: streak Try again, then Settings busy indicator.
+- 2026-12-11 06:42 Strava connect counted as clean in round 693 with no code change, per the report and the rule to keep checks short.
