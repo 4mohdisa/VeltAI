@@ -21957,3 +21957,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:53 Round 664 is a checkpoint (full tsc and Jest), because signup.tsx changed in round 662 and the last full run was round 661.
 - 2026-12-11 05:53 The Clerk path double-call in signup.tsx is real, but it needs a ref guard, not usePushOnce. It is queued as its own soak item after paywall, test first, so it is not hidden in this round.
 - 2026-12-11 05:53 Notes condensed to stay under 600 words; blocked and parked items kept by name, not dropped.
+- 2026-12-11 05:55 Round 664 is a checkpoint: signup.tsx changed at round 662 and the full suite has not run since round 661. This also answers the round 663 flag, which said a report claimed a screen was verified with no tests run.
+- 2026-12-11 05:55 Clerk path double call in signup.tsx: fixing now with a ref guard, as set in Next 4 of the notes. Not parked; Isa's handover question is answered by that earlier decision.
+- 2026-12-11 05:55 Soak counter set to 1 of 10 because round 663 (paywall.tsx) was clean. The handover's 'by the usual rule' counts it.
+- 2026-12-11 05:55 Paywall retryPlans alive guard queued as its own round after the Clerk fix, so each fix has its own test-first round.
