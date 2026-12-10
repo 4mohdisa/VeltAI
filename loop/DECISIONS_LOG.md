@@ -21931,3 +21931,5 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:40 Kept the test first rule for any soak bug, and the rule that a clean soak round runs no tests.
 - 2026-12-11 05:40 Asked for usePushOnce from src/lib/nav.ts, the existing hook, not a new helper.
 - 2026-12-11 05:40 Chose targets.tsx as the next soak screen, as the notes list it next.
+- 2026-12-11 05:42 Kept the checkpoint over Jev's preview pick (82%). Reason: the automatic check flagged this task, the report says the full suite has not run since round 655, and two screens changed since. One follow-up round is allowed per flagged task, so the checkpoint goes first. Preview is next.
+- 2026-12-11 05:42 Checkpoint rounds do not count toward the soak. A green result keeps the counter at 0 (it was already reset in round 656), and a red result keeps it at 0 and gets a test-first fix next round.
