@@ -21979,3 +21979,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:02 Round 668 is a full checkpoint because paywall.tsx changed and the last full run (round 666) predates it. Checkpoints run full tsc and full Jest with no file changes and do not count toward the soak.
 - 2026-12-11 06:02 CLAUDE.md Phase 4 rule says en, es and fr; Isa's 25 Nov override says English only. The override wins for new strings. es and fr files stay untouched.
 - 2026-12-11 06:02 Next order after the checkpoint: profile/about.tsx, then profile/account.tsx, then a checkpoint, then soak the next screen group outside onboarding.
+- 2026-12-11 06:03 Chose the about.tsx soak because the notes list it as the next open item and the last checkpoint (668) was green.
+- 2026-12-11 06:03 Kept the rule that a clean round runs no tests beyond the changed file, so the counter moves only on a clean read.
+- 2026-12-11 06:03 Row 31 is not finished (counter 0 of 10), so the loop continues rather than stopping.
+- 2026-12-11 06:03 Noted the CLAUDE.md Phase 4 language line (en, es, fr) as an owner edit; Isa's 25 Nov English only override stays in force.
+- 2026-12-11 06:04 Round 669 prompt rewritten to 5 numbered steps, because the last prompt with 9 steps was rejected by the loop.
+- 2026-12-11 06:04 Chose the about.tsx soak first, because it is the open item in the notes and the soak order is onboarding, then profile, then tabs and settings.
+- 2026-12-11 06:04 Kept the counter at 0 until this round reports. A clean result takes it to 1, a fix resets it to 0.
+- 2026-12-11 06:04 Kept the rule that a checkpoint (full tsc and Jest) runs after the next fixes, not this round, to keep this round small.
+- 2026-12-11 06:04 Did not ask Isa about the signup.tsx Clerk ref guard. It is already fixed in round 665 and the note asking Isa to confirm stays in the Blocked list.
