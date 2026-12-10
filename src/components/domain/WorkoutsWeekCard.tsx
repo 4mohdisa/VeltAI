@@ -6,7 +6,7 @@
 // asked for) and "2,000 kcal burned in the gym" (sessions carry no calories).
 // The line under the count says the minutes that were actually recorded instead.
 import { View } from 'react-native';
-import { router, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Card } from '@/components/display/Card';
@@ -14,6 +14,7 @@ import { CardHeaderRow } from '@/components/display/CardHeaderRow';
 import { Text } from '@/components/primitives/Text';
 import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { workoutsLine, type WorkoutsWeek } from '@/lib/data/summaryCards';
+import { usePushOnce } from '@/lib/nav';
 
 /** The design's day pip: 32pt tall, a 6pt gap, 600 12/16 letters. */
 export const PIP_H = 32;
@@ -27,12 +28,13 @@ export type WorkoutsWeekCardProps = {
 
 export function WorkoutsWeekCard({ week, loading, error }: WorkoutsWeekCardProps) {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const line = loading ? t('workoutsWeek.loading') : error ? t('workoutsWeek.loadFailed') : workoutsLine(week);
   const known = !loading && !error;
   return (
     <Card
       variant="elevated"
-      onPress={() => router.push('/dashboard/training' as Href)}
+      onPress={() => pushOnce('/dashboard/training' as Href)}
       accessibilityLabel={known ? `${t('workoutsWeek.a11yLabel', { count: week.sessions })} ${line}.` : `${t('dashboard.workouts')}. ${line}.`}
     >
       <View style={{ gap: space.lg }}>

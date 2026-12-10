@@ -22018,3 +22018,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:12 Round 675 is a checkpoint (tsc and full Jest, no file changes), as the notes say, and it does not count toward the soak.
 - 2026-12-11 06:12 The prompt now names the loop/phase4 branch only and bans git and pushing, because the last prompt was rejected for leaving this out.
 - 2026-12-11 06:12 Soak counter stays at 0. A green checkpoint lets rounds 676 onward soak tabs and Settings. A red checkpoint keeps the counter at 0.
+- 2026-12-11 06:13 Round 676 is a soak round, not a checkpoint: the 675 checkpoint was green, so the counter stays at 0 and the next clean round makes it 1.
+- 2026-12-11 06:13 Chose Home first because it has the most push taps and was the first item on the open soak list.
+- 2026-12-11 06:13 Kept the rule that a fix resets the soak counter and needs a failing test first.
+- 2026-12-11 06:13 Carried over the Not fixed and Parked lists unchanged. Nothing new needs Isa.
+- 2026-12-11 06:13 Round 676 prompt rewritten to 5 numbered steps (the loop script limit), replacing the rejected 6-step prompt.
+- 2026-12-11 06:13 Brief's 8-step limit is overridden by the loop script's 5-step limit for this round.
+- 2026-12-11 06:13 Soak Home first, as set in the notes; a clean round counts toward the soak.

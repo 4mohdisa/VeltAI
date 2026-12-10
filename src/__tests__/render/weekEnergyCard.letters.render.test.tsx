@@ -11,7 +11,7 @@ import es from '@/lib/i18n/locales/es.json';
 import fr from '@/lib/i18n/locales/fr.json';
 import { act, allText, findAll, renderScreen } from './helpers';
 
-jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn() }, useFocusEffect: jest.fn() }));
 
 const day = (date: string): EnergyBalance => ({
   date,

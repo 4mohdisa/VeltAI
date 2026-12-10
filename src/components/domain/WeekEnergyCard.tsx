@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Line } from 'react-native-svg';
-import { router, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 
 import { Card } from '@/components/display/Card';
 import { CardHeaderRow } from '@/components/display/CardHeaderRow';
@@ -20,6 +20,7 @@ import { axisMax, dayReadout, weekStat } from '@/lib/data/summaryCards';
 import { formatNumber } from '@/lib/formatting';
 import i18n from '@/lib/i18n';
 import { kcalToDisplay, type EnergyUnit } from '@/lib/units';
+import { usePushOnce } from '@/lib/nav';
 import type { EnergyBalance } from '@/lib/api';
 
 // The design's chart geometry for this card.
@@ -47,6 +48,7 @@ export type WeekEnergyCardProps = {
 };
 
 export function WeekEnergyCard({ days, loading, error, energyUnit }: WeekEnergyCardProps) {
+  const { pushOnce } = usePushOnce();
   const [mode, setMode] = useState<Mode>('inout');
   const [picked, setPicked] = useState<number | null>(null);
   const show = (kcal: number) => formatNumber(kcalToDisplay(kcal, energyUnit));
@@ -54,7 +56,7 @@ export function WeekEnergyCard({ days, loading, error, energyUnit }: WeekEnergyC
 
   const header = (
     <Pressable
-      onPress={() => router.push('/dashboard/week' as Href)}
+      onPress={() => pushOnce('/dashboard/week' as Href)}
       haptic={false}
       accessibilityRole="button"
       accessibilityLabel={i18n.t('dashboard.weekCardLabel')}

@@ -73,7 +73,7 @@ describe('Profile is off the tab bar', () => {
   // and each tab is pinned to mount it.
   test('every tab is a way in, via the shared labelled control', () => {
     const button = src('src/components/navigation/ProfileAvatarButton.tsx');
-    expect(button).toContain("router.push('/profile')");
+    expect(button).toContain("pushOnce('/profile')");
     // Without a label this control is an unnamed circle to VoiceOver.
     expect(button).toMatch(/accessibilityLabel="Profile[^"]*"/);
     for (const tab of ['src/app/(tabs)/index.tsx', 'src/app/(tabs)/food.tsx', 'src/app/(tabs)/gym.tsx']) {

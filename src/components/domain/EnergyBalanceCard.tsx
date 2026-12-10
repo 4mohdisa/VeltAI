@@ -18,7 +18,7 @@ import type { JSX } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { router, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Card } from '@/components/display/Card';
@@ -31,6 +31,7 @@ import { burnOf, netOf } from '@/lib/data/energyRange';
 import { ringFraction } from '@/lib/data/summaryCards';
 import { formatNumber } from '@/lib/formatting';
 import { kcalToDisplay, type EnergyUnit } from '@/lib/units';
+import { usePushOnce } from '@/lib/nav';
 import type { EnergyBalance } from '@/lib/api';
 
 // The design's ring geometry (a 104pt box, radii 44 and 29, 10pt strokes).
@@ -134,6 +135,7 @@ export type EnergyBalanceCardProps = {
 
 export function EnergyBalanceCard({ day, loading, error, energyUnit }: EnergyBalanceCardProps): JSX.Element {
   const { t } = useTranslation();
+  const { pushOnce } = usePushOnce();
   const reduceMotion = useReduceMotion();
   const show = (kcal: number) => formatNumber(kcalToDisplay(kcal, energyUnit));
   const header = (
@@ -183,7 +185,7 @@ export function EnergyBalanceCard({ day, loading, error, energyUnit }: EnergyBal
 
   if (error || !day) {
     return (
-      <Card variant="elevated" onPress={() => router.push('/energy' as Href)} accessibilityLabel={t('dashboard.energyBalance.label')}>
+      <Card variant="elevated" onPress={() => pushOnce('/energy' as Href)} accessibilityLabel={t('dashboard.energyBalance.label')}>
         <View style={{ gap: space.lg }}>
           {header}
           <Text variant="callout" color={color.secondaryLabel}>
@@ -199,7 +201,7 @@ export function EnergyBalanceCard({ day, loading, error, energyUnit }: EnergyBal
   const nothingYet = day.calories_in === 0 && (burned == null || burned === 0);
 
   return (
-    <Card variant="elevated" onPress={() => router.push('/energy' as Href)} accessibilityLabel={t('dashboard.energyBalance.label')}>
+    <Card variant="elevated" onPress={() => pushOnce('/energy' as Href)} accessibilityLabel={t('dashboard.energyBalance.label')}>
       <View style={{ gap: space.lg }}>
         {header}
 

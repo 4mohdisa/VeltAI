@@ -1,6 +1,8 @@
 // PHASE4_ROWS.md row 31, round 1638: Summary (src/app/(tabs)/index.tsx) pushed its detail screen on
 // every tap, so a quick second tap on the Macros card or the streak line stacked the same screen twice.
-// It now opens once per visit, as the Food and Gym tabs do. Setup as dashboardSummary.render.test.tsx.
+// It now opens once per visit, as the Food and Gym tabs do. Round 676: the Workouts, This week and
+// Energy balance cards and the Profile button did the same from inside their own components.
+// Setup as dashboardSummary.render.test.tsx.
 import { router } from 'expo-router';
 import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 
@@ -38,6 +40,10 @@ beforeEach(() => {
 test.each([
   ['the Macros card', en.dashboard.macrosCardLabel, '/dashboard/nutrition'],
   ['the streak line', '11 day streak', '/gym/streak'],
+  ['the Workouts card', en.dashboard.workouts, '/dashboard/training'],
+  ['the This week card', en.dashboard.weekCardLabel, '/dashboard/week'],
+  ['the Energy balance card', en.dashboard.energyBalance.label, '/energy'],
+  ['the Profile button', 'Profile and settings', '/profile'],
 ])('two quick taps on %s open its screen once', async (_name, label, href) => {
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -46,7 +52,11 @@ test.each([
   );
   await settle();
   await settle();
-  const target = findAll(tree, (p) => p.accessibilityLabel === label && typeof p.onPress === 'function')[0];
+  // The Workouts card's label goes on to its counts, so the label is matched from the start.
+  const target = findAll(
+    tree,
+    (p) => typeof p.accessibilityLabel === 'string' && p.accessibilityLabel.startsWith(label) && typeof p.onPress === 'function',
+  )[0];
 
   act(() => {
     (target.props.onPress as () => void)();
