@@ -21883,3 +21883,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:25 Round 645 split to one screen (activity.tsx) because the loop rejected the three-screen prompt; goal.tsx moves to round 646 and body-type.tsx to 647, reason: the loop asks for one screen per prompt.
 - 2026-12-11 05:25 Checkpoint moved from 646 to 648, reason: the split adds two rounds before it.
 - 2026-12-11 05:25 Test first, then the smallest fix, reason: the soak fix rule (test first, then fix the next round).
+- 2026-12-11 05:26 Followed the 645 report's NEXT and the notes' order: goal.tsx at 646, body-type.tsx at 647, checkpoint at 648.
+- 2026-12-11 05:26 Kept one screen per prompt, max 5 steps, as the 645 rejection in the notes requires. The top brief's 3-screen allowance is overridden by that newer decision.
+- 2026-12-11 05:26 Test first, same pattern as activity.tsx, so the fix is shown to fail before it passes.
+- 2026-12-11 05:26 Soak counter stays at 0 of 10. The checkpoint at 648 resolves the open insights.tsx flag from round 641.

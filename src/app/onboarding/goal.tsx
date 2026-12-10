@@ -8,7 +8,7 @@ import { OnbScaffold } from '@/components/onboarding/OnbScaffold';
 import { OptionCard } from '@/components/onboarding/OptionCard';
 import { useReduceMotion } from '@/lib/design/reduceMotion';
 import { haptics } from '@/lib/haptics';
-import { navigate } from '@/lib/nav';
+import { usePushOnce } from '@/lib/nav';
 import { space } from '@/lib/design/tokens';
 import { useOnboardingStore } from '@/lib/stores/onboarding';
 import type { Goal } from '@/lib/types';
@@ -26,6 +26,7 @@ export default function GoalScreen() {
   const goal = useOnboardingStore((s) => s.goal);
   const setGoal = useOnboardingStore((s) => s.setGoal);
   const reduceMotion = useReduceMotion();
+  const { pushOnce } = usePushOnce();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -37,10 +38,10 @@ export default function GoalScreen() {
     haptics.selection();
     if (timer.current) clearTimeout(timer.current);
     if (reduceMotion) {
-      navigate('/onboarding/activity');
+      pushOnce('/onboarding/activity');
       return;
     }
-    timer.current = setTimeout(() => navigate('/onboarding/activity'), 300);
+    timer.current = setTimeout(() => pushOnce('/onboarding/activity'), 300);
   };
 
   return (
