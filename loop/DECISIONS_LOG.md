@@ -21488,3 +21488,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:22 Accepted the 'tests not run' flag on round 556: a clean hunt with no code change needs only tsc, per the notes rule.
 - 2026-12-11 00:22 Parked (not a bug without device proof): fast double tap on the food/add.tsx tiles may reload the chosen flow once; meal slot is forwarded on the Scan food and Barcode links where it does nothing.
 - 2026-12-11 00:22 Compressed the notes to stay near the 600 word limit. Blocked, owner and parked items are kept in shortened form, none removed.
+- 2026-12-11 00:23 Round 558 is the checkpoint the loop note asked for: full tsc and full app Jest, no file changes, because the last full Jest was round 538 and the 557 report flagged tests not run.
+- 2026-12-11 00:23 This is the single allowed follow-up round for the flagged task, so the soak read of calendar.tsx waits until the checkpoint result is known.
+- 2026-12-11 00:23 Soak counter stays at 4 of 10 because a checkpoint is not a soak read and 557 was already counted clean.
+- 2026-12-11 00:24 Rewrote the rejected round 558 checkpoint prompt to name the loop/phase4 branch rule and forbid git writes, edits and switching branches. Reason: the rejection said it did not state the branch rule.
+- 2026-12-11 00:24 Kept the checkpoint to tsc and full app Jest with no file changes. Reason: notes say the last full Jest run was round 538, and the 557 flag needs a follow-up.
+- 2026-12-11 00:24 Left the soak counter at 4 of 10 until the checkpoint is green. Reason: a red result comes first under the notes order.
