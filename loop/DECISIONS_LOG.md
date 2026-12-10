@@ -21346,3 +21346,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:42 Soak counter stays at 4 of 10 until the measurements hunt reports CLEAN or a new bug.
 - 2026-12-10 10:42 Chose the measurements hunt (candidate 1) because it is the next step in the soak and the brief's soak rule asks for a bug hunt per round; candidate 3 is a documentation task that adds no soak value this round.
 - 2026-12-10 10:42 Read-only hunt by default: a CLEAN result changes no files, so no Jest run is needed and the automatic flag should not fire.
+- 2026-12-10 10:45 Round 529 measurements bug accepted: cm to ft/in switch changed a decimal height by 1 to 2 cm; fixed with one test. Soak counter reset to 0 of 10 because a new bug was found.
+- 2026-12-10 10:45 Added the pounds rounding item (whole lb weights read back 0.1 lb off) to Blocked on Isa, because the fix is a store decision.
+- 2026-12-10 10:45 Kept the two spotted measurements items (ft/in range message, stale ft/in boxes) as post launch unless they block the next steps.
+- 2026-12-10 10:45 Chose the report's recommended order: run the other measurements render tests first, then hunt body-type.tsx.
+- 2026-12-10 10:45 Prompt cut to 5 numbered steps because the loop script rejected the 6-step prompt; this is the working limit even though the brief allows 8.
+- 2026-12-10 10:45 Kept the measurements and body-type work from the round 529 plan; the round 529 bug is already fixed, so this round only verifies and hunts.
+- 2026-12-10 10:45 Jev advisory (run 99%) agrees with the planned next action; no override.
