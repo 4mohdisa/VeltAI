@@ -21577,3 +21577,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:47 Jev said ask 66%. Ignored, because action ask is not allowed. The step is one small component with a park fallback.
 - 2026-12-11 00:47 Strava button: download only if it is public with no login or terms click-through; otherwise keep the app button and record why. Row 41 stays PARTIAL until the Powered by Strava logo is done.
 - 2026-12-11 00:47 Soak counter stays 0 until the account switch fix and a clean round follow.
+- 2026-12-11 00:50 Chose the Strava logo: it is the one open step of Row 41 and the last report's own NEXT item; the flag on the button task allows this one follow-up.
+- 2026-12-11 00:50 Limited the prompt to one screen (gym history) because the older one-screen rule still stands for this row.
+- 2026-12-11 00:50 Told the round to park the logo if its download needs a login, matching the rule that owner steps never block the loop.
+- 2026-12-11 00:50 Asked for the OWNER_CHECKS line 266 fix in the same round, since the last report flagged it as stale.
+- 2026-12-11 00:50 Soak counter stays at 0; no soak round runs in this round.

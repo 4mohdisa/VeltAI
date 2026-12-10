@@ -1,14 +1,14 @@
 // D6 · Gym session history
 // Reverse-chronological list of past sessions: date, duration, effort, notes, and
-// Strava's "Powered by Strava" attribution, beside Strava's own logo, on a session imported from Strava.
+// Strava's official Powered by Strava logo on a session imported from Strava (BRAND_ASSETS.md).
 // No XP, no verification, no photo — gym logging is a single tap. Each day is named
 // against today as the screen draws, so a list left open past midnight stays right.
 import { View } from 'react-native';
+import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 
 import { Screen } from '@/components/navigation/Screen';
-import { BrandIcon } from '@/components/display/BrandIcon';
 import { Card } from '@/components/display/Card';
 import { EmptyState } from '@/components/display/EmptyState';
 import { LoadFailedNotice } from '@/components/display/LoadFailedNotice';
@@ -20,8 +20,11 @@ import { useGym } from '@/lib/data';
 import { fromIso } from '@/lib/date/localDate';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 
-/** The Strava logo's height beside the attribution; no token is a logo height. */
-const STRAVA_LOGO_HEIGHT = 24;
+/** Strava's Powered by Strava logo, from its official file. The artwork is 365 by 37, so the
+ *  width follows the height and it is never stretched; no token is a logo height. */
+const POWERED_BY_STRAVA = require('../../../assets/brand/strava/api_logo_pwrdBy_strava_horiz_orange.svg');
+const POWERED_BY_STRAVA_HEIGHT = 16;
+const POWERED_BY_STRAVA_WIDTH = (POWERED_BY_STRAVA_HEIGHT * 365) / 37;
 
 export default function GymHistoryScreen() {
   const { t } = useTranslation();
@@ -74,12 +77,14 @@ export default function GymHistoryScreen() {
               </Text>
             ) : null}
             {session.strava ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-                <BrandIcon brand="strava" size={STRAVA_LOGO_HEIGHT} />
-                <Text variant="caption" color={color.gray500}>
-                  {t('gymHistory.poweredByStrava')}
-                </Text>
-              </View>
+              <Image
+                source={POWERED_BY_STRAVA}
+                contentFit="contain"
+                accessible
+                accessibilityRole="image"
+                accessibilityLabel={t('gymHistory.poweredByStrava')}
+                style={{ height: POWERED_BY_STRAVA_HEIGHT, width: POWERED_BY_STRAVA_WIDTH }}
+              />
             ) : null}
           </View>
           ))}

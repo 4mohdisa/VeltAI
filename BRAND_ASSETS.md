@@ -35,12 +35,13 @@ its rules.
     `1.2-Strava-API-Logos/Compatible with Strava/cptblWith_strava_orange/` in the logos zip downloaded
     on 8 December 2026. SHA-256 `8010e11ff3ad655368f7576e6f49b32005c24677daecd9aa4caf7e4b44e058cc`.
   - `assets/brand/strava/btn_strava_connect_with_orange.svg`, 237 by 48, unchanged from `1.1 Connect with Strava Buttons/Connect with Strava Orange/` in https://developers.strava.com/downloads/1.1-Connect-with-Strava-Buttons.zip, a public download with no login and no terms page, downloaded on 11 December 2026. SHA-256 `cc5b78798ae02919cfde7c2d9f66a9298e51d2c0bb3e9523c9d9b1aec8a63857`. Rule: the button is 48 px high at 1x, is never altered, and must link to Strava's OAuth authorise URL; it is the Strava card's connect control on Connected apps, drawn 237 by 48 pt.
+  - `assets/brand/strava/api_logo_pwrdBy_strava_horiz_orange.svg`, 365 by 37, unchanged from `1.2-Strava-API-Logos/Powered by Strava/pwrdBy_strava_orange/` in https://developers.strava.com/downloads/1.2-Strava-API-Logos.zip, a public download with no login and no terms page, downloaded on 11 December 2026. SHA-256 `888fdbc996942fe2420bf10c8d47612585e522fd3ebed0043c43487f87d43287`. Rule: the logo is used unchanged and unstretched; Strava's page gives no minimum size, so gym history draws it 16 pt high (about 158 pt wide), no more prominent than the row's own text.
   - Licence: no separate licence is published. The guidelines page says use is under the Strava API
     Agreement and these guidelines, and that "The Strava name and logos are all protected by applicable
     trademark, copyright and other intellectual property laws."
-- Where it shows: the Strava card on Connected apps (`src/app/profile/integrations.tsx`), and beside the
-  "Powered by Strava" text on a session imported from Strava in gym history (`src/app/gym/history.tsx`),
-  each with the accessibility label "Compatible with Strava".
+- Where they show: the Compatible with Strava logo and the Connect with Strava button on the Strava card
+  on Connected apps (`src/app/profile/integrations.tsx`); the Powered by Strava logo on a session imported
+  from Strava in gym history (`src/app/gym/history.tsx`), with the accessibility label "Powered by Strava".
 
 ## WHOOP (parked)
 
