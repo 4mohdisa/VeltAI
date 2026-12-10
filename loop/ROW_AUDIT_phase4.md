@@ -31,3 +31,20 @@ Re-verified 11 Dec 2026. Each test passes and was mutation checked: the guarding
    DONE (not triggered). No download failed: every manifest file is present, proven by item 1's test; OptionCard still falls back to its icon when no image is given.
 
 Result: 5 of 5 DONE. Status BUILT. Device check stays in OWNER_CHECKS_phase4.md (Row 36).
+
+## Row 39 audit round 571
+
+Audit only, 11 Dec 2026: no code changed and no mutation checks run this round (read and run only). Row 39 is data only: weigh-ins and bodyProgressInputs, nothing drawn.
+
+1. A small Log weight entry on the Goals screen that saves through the existing api.bodyWeight endpoint (backend route and Go test only if missing).
+   DONE and tested. src/app/profile/goals.tsx:113 calls saveWeighIn (src/lib/data/weighIns.ts:21), which posts through api.bodyWeight.create (src/lib/api.ts:1282). The route already exists: POST /api/body-weight at backend/internal/goals/goals.go:141. Tests: src/__tests__/weighIns.test.ts, src/__tests__/bodyWeightEntry.test.ts, src/__tests__/render/goalsLogWeight.render.test.tsx, src/__tests__/render/goalsWeighInHistory.render.test.tsx; Go: TestBodyWeightFlow, TestBodyWeightOwnership, TestBodyWeightValidation, TestBodyWeightBandMatchesTheApp, TestBodyWeightRejectsAbsurdValuesAndUnits in backend/tests/goals/goals_test.go.
+2. Read Apple Health body mass through the app's existing HealthKit module when the user has allowed it, no new permission screen.
+   DONE and tested. src/lib/data/useHealthBodyMass.ts:12 reads the last 90 days through getHealthProvider().readBodyMass only while the Apple Health setting is on; src/lib/data/weightProgress.ts:77 merges it into the trend; the real provider reads HealthKit at src/lib/health/appleHealthProvider.ts:49 and src/lib/health/appleHealth.ts:71. No permission screen was added. Tests: src/__tests__/render/goalsProgressHealth.render.test.tsx (off by default, not granted, failed read, logged weight over a Health sample), src/__tests__/bodyWeightPoints.test.ts, src/lib/health/appleHealthProvider.test.ts, src/lib/health/healthKitModule.test.ts, src/lib/health/mockProvider.test.ts. Not run on a device.
+3. A pure function bodyProgressInputs in src/lib/body/progress.ts that takes start weight, latest weight, target weight, sex, height, age, body type and recent training volume and returns bodyFat and muscle values clamped 0 to 1, with unit tests.
+   DONE and tested. src/lib/body/progress.ts:53, all eight inputs in BodyProgressInput (line 15), every value through clamp01, null without start weight, height or age. Tests: src/__tests__/bodyProgressInputs.test.ts (14 cases, including "every value is clamped 0 to 1"); weightEnds also in src/__tests__/bodyWeightChange.test.ts.
+4. Do not draw anything; the 3D project will consume bodyProgressInputs.
+   DONE, NOT TESTED. A search of src shows nothing outside tests imports bodyProgressInputs; src/lib/data/bodyWeightChange.ts imports only weightEnds; progress.ts imports types only. No test fails if a screen starts drawing from it. Leftover: one small guard test (progress.ts imports no React or drawing code, and no screen or component imports bodyProgressInputs).
+
+Tests run this round: 13 Jest files, 147 of 147 tests passed (the 13 files named above plus src/__tests__/render/goalsProgress.render.test.tsx and goalsProgressChange.render.test.tsx); Go -race: lume/backend/internal/goals ok, lume/backend/tests/goals ok, the five TestBodyWeight tests pass.
+
+Result: items 1 to 3 DONE and tested, item 4 DONE without a test. Status PARTIAL until the item 4 guard test exists. Device check of Log weight stays in OWNER_CHECKS_phase4.md (Row 39).

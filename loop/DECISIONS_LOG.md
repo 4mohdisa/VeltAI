@@ -21551,3 +21551,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:40 Rewrote the rejected prompt to 5 numbered steps (limit is 5) and kept it to one task.
 - 2026-12-11 00:40 Allowed one write: a single log line in loop/CHECKPOINT_phase4.md, the file the checkpoint rule names.
 - 2026-12-11 00:40 Missing 559 checkpoint entry is still owed; add it at the next checkpoint from the 559 record rather than rerunning tests for it.
+- 2026-12-11 00:41 571: Row 39 audit chosen over Row 41 and the account switch fix, following the notes order and Jev's 94% run signal.
+- 2026-12-11 00:41 571: Row 39 audit is audit only (no code change) so a PARTIAL result can be fixed in its own round.
+- 2026-12-11 00:41 571: Prompt uses 5 numbered steps to meet the notes limit (570 was rejected at 8).

@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 570)
+# Lume Loop Notes: Phase 4 (round 571)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git writes by manager or Claude Code. Prompts: max 5 numbered steps, one task per round.
 
@@ -6,19 +6,18 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 - Isa 8 Dec: Rows 42, 36, 39, 41 REOPENED. Order 42, 36, 39, 41. Re-verify each against its items in PHASE4_ROWS.md before BUILT.
 - Row 42 BUILT (567 re-verified). Device check in OWNER_CHECKS.
 - Row 36 BUILT (568 audit, 5 of 5 items, 12 mutation checks).
-- Row 39: audit still open (next after checkpoint 570).
+- Row 39: audit in progress (571).
 - Row 41: audit after 39.
 - Row 20 BUILT (owner checks pending).
-- Row 31 soak: counter 0 of 10. Last green full checkpoint 566 (tsc 0, Jest 747 suites / 6,155 tests, Go race 50 packages ok). Checkpoint 570 running now.
+- Row 31 soak: counter 0 of 10. Last green full checkpoint 570 (tsc 0, Jest 748 suites / 6,178 tests). Go race last green at 566 (50 packages ok).
 - Rows 37 and 38 moved to BODY3D_PLAN.md (branch body3d). Never touch src/components/body.
 
 ## Next
-1. Round 570: checkpoint (tsc, full app Jest), no file changes. Result to CHECKPOINT_phase4.md.
-2. Round 571: Row 39 audit (ROW_AUDIT_phase4.md), set Row 39 BUILT or PARTIAL.
-3. Row 41 audit, set BUILT or PARTIAL.
-4. Fix label-scan.tsx and custom-food.tsx: typed figures kept on direct account switch. Test first. Soak counter stays 0 until fixed and a clean round follows.
-5. Full checkpoint (tsc, full Jest, Go race) after the row audits. Write the missing 559 entry in loop/CHECKPOINT_phase4.md and log in loop/SOAK_READ_phase4.md.
-6. Only when all four reopened rows are BUILT and every other row is BUILT or EXACT: set Row 31 BUILT after 10 clean soak rounds, then stop.
+1. Round 571: Row 39 audit (ROW_AUDIT_phase4.md). Set Row 39 BUILT or PARTIAL.
+2. Row 41 audit. Set BUILT or PARTIAL.
+3. Fix label-scan.tsx and custom-food.tsx: typed figures kept on direct account switch. Test first. Soak counter stays 0 until fixed and a clean round follows.
+4. Full checkpoint (tsc, full Jest, Go race) after the row audits. Write the missing 559 entry in loop/CHECKPOINT_phase4.md and log in loop/SOAK_READ_phase4.md.
+5. Only when all four reopened rows are BUILT and every other row is BUILT or EXACT: set Row 31 BUILT after 10 clean soak rounds, then stop.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device checks rows 36, 39, 41, 42. TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today day choice.
@@ -36,7 +35,7 @@ Scan calibration, Idempotency-Key, hosted unit migrations, log bounds, non-ASCII
 - Test gaps: onboardingTargetsMissingMeasurements lacks a direct deriveTargets null guard test (Row 42). Decorative test counts about 5 nodes per image, not 4 (Row 36).
 
 ## Decisions
-Calorie floor 1500 (1200 female); target raised never lowered on sex change. Custom goals per account; cleared on sign-out, expiry, account switch, Reset. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Feedback: lume.feedbackDontAskAgain; sign-out clears. Week footnote: largest remainder. Account name 50 char cap. Unknown numbers show a dash, never zero. Label scan: Save blocked while energy, protein, carbs or fat blank. Body weight band 30 to 300 kg; note 140 chars. Row 36 @3x is 1.5 times @2x. Live AI only in row 20 and owner checks, 30 a day. Signed-out resume never targets onboarding Done or paywall. Done and Measurements gesture back disabled. Ask Lume: Pro refusal keeps question; daily limit shows unavailable. Jev advisory only. English only per Isa's 25 Nov override. Soak bug resets counter to 0. Clean no-change soak rounds run no tests. 567: Row 31 not set BUILT (bug found in 566 review). 567: reopened rows re-verified before trusting BUILT. 568: Row 36 audit first, then 39, 41, then account switch fix. 569: Row 39 audit before 41. 570: checkpoint kept over Row 39 audit (Jev 93%): full Jest last ran at 566 and Row 36 audit changed tests since, so the soak gate has no green run on current tests.
+Calorie floor 1500 (1200 female); target raised never lowered on sex change. Custom goals per account; cleared on sign-out, expiry, account switch, Reset. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Feedback: lume.feedbackDontAskAgain; sign-out clears. Week footnote: largest remainder. Account name 50 char cap. Unknown numbers show a dash, never zero. Label scan: Save blocked while energy, protein, carbs or fat blank. Body weight band 30 to 300 kg; note 140 chars. Row 36 @3x is 1.5 times @2x. Live AI only in row 20 and owner checks, 30 a day. Signed-out resume never targets onboarding Done or paywall. Done and Measurements gesture back disabled. Ask Lume: Pro refusal keeps question; daily limit shows unavailable. Jev advisory only. English only per Isa's 25 Nov override. Soak bug resets counter to 0. Clean no-change soak rounds run no tests. 567: Row 31 not set BUILT (bug found in 566 review). 567: reopened rows re-verified before trusting BUILT. 568: Row 36 audit first, then 39, 41, then account switch fix. 569: Row 39 audit before 41. 570: checkpoint kept over Row 39 audit (Jev 93%). 571: Row 39 audit chosen (Jev 94% run); audit only, no code change.
 
 ## Gotchas
 Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact test file paths. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. Branch rule in every prompt: only loop/phase4. Server energy week endpoint always returns 7 days.
@@ -45,4 +44,7 @@ Node 22: ~/.nvm/versions/node/v22.23.5/bin (default shell is Node 24). TZ Austra
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 1024 px onboarding originals not in repo. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. label-scan and custom-food keep typed figures on direct account switch (566, open).
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550, 559, 566, 570 (running); 497 Row 39 BUILT (pre-reopen); 508, 509 Row 36 BUILT (pre-reopen); 513 Row 20 live label scan passed; 549 Ask Lume 402 fix; 553 training fix; 554 to 566 clean; 567 Row 42 re-verified BUILT; 568 Row 36 audit BUILT (5 of 5); 569 Row 39 audit prompt rejected (8 steps, limit 5), rewritten in 570.
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538, 546, 550, 559, 566, 570 (green: tsc 0, Jest 748 suites / 6,178 tests); 497 Row 39 BUILT (pre-reopen); 508, 509 Row 36 BUILT (pre-reopen); 513 Row 20 live label scan passed; 549 Ask Lume 402 fix; 553 training fix; 554 to 566 clean; 567 Row 42 re-verified BUILT; 568 Row 36 audit BUILT (5 of 5); 569 Row 39 audit prompt rejected (8 steps, limit 5); 570 checkpoint green, Row 39 audit rewritten.
+
+## Soak
+Counter 0 of 10. Round 570 checkpoint green; no soak round counted yet. Soak log: loop/SOAK_READ_phase4.md (next file after src/app/food/detail.tsx is src/app/food/history.tsx).
