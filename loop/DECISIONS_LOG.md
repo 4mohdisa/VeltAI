@@ -21643,3 +21643,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:11 Chose the gym exercise-progress check because the latest report's NEXT and the notes' queue both name it, and the body weight check just finished green.
 - 2026-12-11 01:11 Kept the heart glyph parked: the notes list it as post launch, while the handover asks for a fix. Revisit after the gym forms queue.
 - 2026-12-11 01:11 Limited the round to one screen, one new test file and the changed-file tests, to respect the one screen per round rule.
+- 2026-12-11 01:12 Round 592: src/app/gym/exercise-progress.tsx has no typed fields; the account reset comes from the shared useApi hook, already covered by gymSchedule.accountSwitch.render.test.tsx. No change needed, so the gym check is closed.
+- 2026-12-11 01:12 Chose the history.tsx soak read because the notes schedule it next and the soak counter is at 0 of 10. The heart glyph check stays as candidate 2 because the notes disagree on whether it is still open (log entry 589 says the toggle row icon was fixed).
+- 2026-12-11 01:12 Soak round is read only with no tests unless a bug is found, per the clean soak rule.
+- 2026-12-11 01:13 Rewrote the rejected round 593 prompt to 5 numbered steps, because the loop limit is 5 steps (this overrides the brief's 8).
+- 2026-12-11 01:13 Kept the soak read of history.tsx as the next task, since the notes list it as in progress and it is a cheap bug hunt.
+- 2026-12-11 01:13 Left the heart glyph check after this round so one round covers one screen, as the notes ask.
+- 2026-12-11 01:13 Soak counter stays at 0 of 10 until this round's result is known.
