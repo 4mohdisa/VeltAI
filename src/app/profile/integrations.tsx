@@ -405,7 +405,7 @@ function Integrations({ session }: { session: number }) {
             <View style={{ gap: space.md }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: PROVIDER_ROW_GAP }}>
                 <GlyphChip tint={color.label}>
-                  <Icon name="heart.text.square" size={PROVIDER_GLYPH_SIZE} color={color.label} />
+                  <Icon name="link-outline" size={PROVIDER_GLYPH_SIZE} color={color.label} />
                 </GlyphChip>
                 <ProviderTitle
                   name={healthName}

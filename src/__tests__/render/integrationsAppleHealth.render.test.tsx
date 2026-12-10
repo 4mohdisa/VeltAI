@@ -150,3 +150,17 @@ test('a read error gives no data instead of an error', async () => {
   await render();
   expect(await getHealthProvider().readBodyMass(RANGE)).toBeNull();
 });
+
+// Apple asks apps not to make a graphic that stands for the Health app, so the card carries
+// the app's neutral link icon: no heart, and no image file of any kind.
+test('the card shows the neutral link icon, no heart and no image asset', async () => {
+  const tree = await render();
+  const row = tree.root.findAll((n) => typeof n.type !== 'string' && n.props.name === en.settings.appleHealth)[0].parent!;
+  const iconNames = row
+    .findAll((n) => typeof n.type !== 'string' && typeof n.props.name === 'string' && typeof n.props.size === 'number')
+    .map((n) => n.props.name as string);
+
+  expect(iconNames).toContain('link-outline');
+  expect(iconNames.filter((name) => /heart|health|apple/i.test(name))).toEqual([]);
+  expect(row.findAll((n) => n.props.source !== undefined).length).toBe(0);
+});

@@ -21594,3 +21594,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:58 Accepted: signing out and back in also clears the custom food form, because the screen cannot tell that apart from an account change. Safer than leaking figures.
 - 2026-12-11 00:58 Brief override applied: prompts may have up to 8 steps and cover up to 3 screens of the same kind; this prompt keeps to one screen, which matches the loop rule in the notes.
 - 2026-12-11 00:58 Label-scan test that asserted the old behaviour was replaced in round 579 (recorded there).
+- 2026-12-11 01:00 Chose Row 41 glyph over the report's suggested new-recipe check: Row 41 is a reopened PARTIAL row and the brief forbids stopping while a row is PARTIAL, so it goes first.
+- 2026-12-11 01:00 Soak counter stays 0 of 10: the 581 fix was a code change, so no clean round has run since.
+- 2026-12-11 01:00 new-recipe.tsx account check is parked to the soak queue for after Row 41, so the soak keeps its file by file order.
+- 2026-12-11 01:00 Artwork terms for WHOOP and Apple go to OWNER_CHECKS_phase4.md with 'owner check pending' if the glyph round closes the rest of Row 41.
+- 2026-12-11 01:00 Prompt is one screen only, per the one screen per prompt rule.

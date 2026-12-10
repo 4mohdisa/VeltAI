@@ -79,5 +79,5 @@ its rules.
   HealthKit-enabled app, which needs HealthKit on the app ID. No Apple artwork is in the repo. See
   OWNER_CHECKS_phase4.md.
 - Until then: `BrandIcon` renders nothing for Apple Health. The Apple Health card on Connected apps
-  (`src/app/profile/integrations.tsx`) shows the app's own generic heart glyph, which is not Apple
-  artwork, and Settings and Goals name Apple Health in words only.
+  (`src/app/profile/integrations.tsx`) shows the app's neutral link icon, since Apple asks apps not to
+  make a graphic that stands for the Health app, and Settings and Goals name Apple Health in words only.
