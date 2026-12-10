@@ -2,7 +2,8 @@
 // session-card shape: an elevated white card headed by a state dot, the plan's
 // name, its exercise-count line and a status pill, with the exercises as
 // chips and the Start action beneath. Self-contained via useToday(); a failed
-// read shows the load-failed notice with a retry.
+// read shows the load-failed notice with a retry, and keeps it, with a spinner in
+// place of Try again, while that retry reads.
 import type { JSX } from 'react';
 import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -196,7 +197,7 @@ function LoggedCard({ title, sessionId }: { title: string; sessionId: string | n
   const { balance } = useEnergyBalance(day);
   const energyUnit = useUnitPreferences().energy;
   const burned = balance?.calories_out_exercise ?? 0;
-  const { sessions, refetch } = useGymRange(2, day);
+  const { sessions, loading, refetch } = useGymRange(2, day);
   const session = sessions.find((s) => s.id === sessionId);
 
   return (
@@ -216,7 +217,7 @@ function LoggedCard({ title, sessionId }: { title: string; sessionId: string | n
           // already_checked_in named a session this range read didn't come back
           // with (e.g. just logged, outside the fetched window) — say so rather
           // than silently dropping the stats/chips below the header.
-          <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />
+          <LoadFailedNotice busy={loading} message={t('gym.loadFailed')} onRetry={refetch} />
         ) : null}
       </View>
     </Card>
@@ -225,13 +226,17 @@ function LoggedCard({ title, sessionId }: { title: string; sessionId: string | n
 
 export function TodayCard(): JSX.Element {
   const { t } = useTranslation();
-  const { today, loading, refetch, revalidate } = useToday();
+  const { today, loading, isError, refetch, revalidate } = useToday();
+  // useToday yields null only when the read failed; a real response is always an
+  // object with these fields — a truthy but malformed one reuses the same notice.
+  const failed = !isValidTodayWorkout(today);
 
   // A return to the tab (e.g. back from logging a session) re-reads silently: revalidate
   // never flips `loading`, so the card never blanks to the skeleton below.
   useRevalidateOnReturn(revalidate);
 
-  if (loading) {
+  // A first read shows the skeleton. A read again after a failed one keeps the notice below.
+  if (loading && !(failed && isError)) {
     return (
       <Card variant="elevated" padded={false} style={{ padding: space.lg }}>
         <View style={{ gap: space.sm }}>
@@ -242,9 +247,7 @@ export function TodayCard(): JSX.Element {
     );
   }
 
-  // useToday yields null only when the read failed; a real response is always an
-  // object with these fields — a truthy but malformed one reuses the same notice.
-  if (!isValidTodayWorkout(today)) return <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />;
+  if (failed) return <LoadFailedNotice busy={loading} message={t('gym.loadFailed')} onRetry={refetch} />;
 
   if (today.already_checked_in) {
     return <LoggedCard title={today.template?.name ?? t('gymLog.freestyleTitle')} sessionId={today.session_id} />;

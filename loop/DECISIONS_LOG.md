@@ -22179,3 +22179,9 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:05 Round 706 is a fix round, so the soak counter stays at 0; only clean rounds add to it.
 - 2026-12-11 07:05 Asked for the missing round 706 line in SOAK_READ_phase4.md, which the last report flagged as absent.
 - 2026-12-11 07:05 Full checkpoint deferred until after this and the Gym remaining notices, since several shared fixes have built up; a checkpoint does not count toward the soak.
+- 2026-12-11 07:07 Round 708 takes TodayCard, muscle chart and patterns together (up to 3 components of the same kind); schedule notice moves to round 709.
+- 2026-12-11 07:07 Summary tab Macros and gym card keep failed text beside the spinner because no new copy is allowed this round; treated as an open copy call for Isa.
+- 2026-12-11 07:07 Soak counter stays 0 because round 707 was a fix round.
+- 2026-12-11 07:07 Round 708 narrowed to TodayCard only, because the loop rejected the previous prompt for covering more than one component. Muscle chart, patterns and schedule move to rounds 709 to 711.
+- 2026-12-11 07:07 The prompt now names the loop/phase4 branch check and forbids git commands, as the rejection required.
+- 2026-12-11 07:07 Busy text reuses the failed text with a spinner and adds no strings, so en, es and fr stay in step without new copy.

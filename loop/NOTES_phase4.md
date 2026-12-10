@@ -1,17 +1,19 @@
-# Lume Loop Notes: Phase 4 (round 707)
+# Lume Loop Notes: Phase 4 (round 708)
 
 NOT FINISHED until every row is BUILT or EXACT and 10 clean soak rounds run in a row. Branch loop/phase4 only. No git by Claude Code. English only. Never touch src/components/body, BODY3D_PLAN.md or body3d.
 
 ## Status
 - Rows 36, 39, 41, 42 BUILT (41 owner check pending). No row DIFFERENT or PARTIAL.
 - Checkpoint 705 green: tsc 0 errors, Jest 777 suites, 6,319 tests.
-- Soak counter 0. Checkpoints do not count.
+- Soak counter 0. Checkpoints do not count toward the soak.
 
 ## Next
-1. Round 707: Summary tab (src/app/(tabs)/index.tsx) three failed notices get busy state. In progress.
-2. Gym tab remaining notices (Today card, muscle chart, patterns, schedule) busy state, one screen per round.
-3. Soak rounds after that. Each clean soak round adds 1. Need 10 in a row.
-4. Full checkpoint after several fixes.
+1. Round 708: Gym tab TodayCard busy state (one component only). Prompt rewritten after loop rejection.
+2. Round 709: Gym tab muscle chart notice.
+3. Round 710: Gym tab patterns notice.
+4. Round 711: Gym tab schedule notice, then the parent wiring for TodayCard if it needed a busy prop.
+5. Full checkpoint after those fixes.
+6. Soak rounds: each clean round adds 1. Need 10 in a row.
 
 ## Owner checks
 See OWNER_CHECKS_phase4.md. Main: device checks rows 36, 39, 41, 42 (kg and lb); TRIAL_DAYS 7 vs App Store; native review of es and fr customFood.calorieError and dashboard.energyLoading; live Gemini photo scan; rotate Gemini test key; Maestro install; E2E account; hosted migrations; Strava and WHOOP terms and logo; Apple Artwork Licence and Apple Health icon; reminders on by default; CLAUDE.md Phase 4 line; em dash copy call; streak spinner VoiceOver double read (device only).
@@ -23,7 +25,8 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Signup and onboarding: placeholders untranslated; es and fr missing keys.
 - Navigation and paywall: trial line says 7 days from code; same-frame double tap in paywall.tsx.
 - Food: barcode overlay hides Close up to 15 s; Unsave may carry previous dish id (saved.tsx:73-74, :109); second long press on meal header can raise two delete alerts.
-- Gym: session.tsx '?' (:161) and em dash (:412); volume counts unknown planned as 0; freeze sheet '0-day streak'; new-template.tsx:43 kg with no unit; deleted workout keeps old schedule copy; streak notice 'Loading your streak' vs failed text; Gym tab notices share failed text with retry spinner saying 'Loading your streak'.
+- Gym: session.tsx '?' (:161) and em dash (:412); volume counts unknown planned as 0; freeze sheet '0-day streak'; new-template.tsx:43 kg with no unit; deleted workout keeps old schedule copy; streak notice 'Loading your streak' vs failed text.
+- Summary tab: Macros and gym card spinners keep failed text (no loading copy yet; copy call for Isa).
 - Home: Today's plan '0 kcal' when target missing (index.tsx:288); gym double toast; quick-log double tap toast twice.
 - Cleanup: duplicated guard in GlassBackButton, GlassCloseButton, GlassButtons; Manage subscription guard repeated in subscription.tsx and leaving.tsx; history.tsx labelFor and isoDaysAgo repeat localDate.ts; muscleName repeats muscleLabel; Profile label hard-coded English.
 - Screens: calories card hides on failed read; spinners lack screen reader label; failed Insights dismiss returns; Settings unknown stat reads dash; official Strava button only dims while busy.
@@ -33,19 +36,19 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Test gaps: useHealthBodyMass has no own test file; goalsWeighInHistory passes without API call.
 - Delete-account double tap across two frames can skip 'what gets deleted'.
 - Two English Privacy strings carry an em dash. lb range message says 66 lb, which is refused. WHOOP sessions have no source label.
-- LoadFailedNotice busy state: most remaining uses have no busy state yet (Gym tab and Summary tab in progress). Some are save or send retries.
+- LoadFailedNotice busy state: remaining uses are Gym tab (in progress), schedule, and some save or send retries.
 
 ## Not fixed
 Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer; a slow first read can still be refreshed over. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine. Seven suites print act() warnings (pass today). 'HTTP undefined' in three failure messages: probably a mock, not checked. VoiceOver may read streak spinner text twice (device only).
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts). Useful refetch guard covers refetch over refetch only (useHydration). Flagged report gets one follow-up; second flag parks the leftover. Prompts use at most 5 numbered steps (loop limit) and up to 3 screens of the same kind. Streak spinner reuses dashboard.streakLoading; Try again is hidden, not disabled, while the read runs. Checkpoints do not count toward the soak counter.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts). Useful refetch guard covers refetch over refetch only (useHydration). Flagged report gets one follow-up; second flag parks the leftover. Prompts use one component or one screen per round, with at most 3 screens of the same kind only when the loop allows it. Streak spinner reuses dashboard.streakLoading; Try again is hidden, not disabled, while the read runs. Summary tab and Gym tab busy notices follow the same rule.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Repo folder is LumeAI, not VeltAI. No git for Claude Code; read .git/HEAD to confirm the branch. Counting render nodes by accessibilityLabel finds two per button. Run the full suite after any shared hook change.
 
 ## Soak
-Counter 0. Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding, signup.tsx, paywall.tsx, profile screens, GlassBackButton, GlassCloseButton, Food tab (697), Sign out (686), Preferences (687), Privacy (689), profile subscription, leaving and winback, Strava connect (693), streak Try again (695), streak busy state (701), anomaly banner double dismiss (703), Energy busy state (704), Gym tab failed notice busy state (706, fix round, counter stays 0). Checkpoints 688, 691, 694, 696, 698, 700, 702, 705 green. Open: round 707 Summary tab busy state.
+Counter 0. Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding, signup.tsx, paywall.tsx, profile screens, GlassBackButton, GlassCloseButton, Food tab (697), Sign out (686), Preferences (687), Privacy (689), profile subscription, leaving and winback, Strava connect (693), streak Try again (695), streak busy state (701), anomaly banner double dismiss (703), Energy busy state (704), Gym tab failed notice busy state (706), Summary tab busy state (707). Checkpoints 688, 691, 694, 696, 698, 700, 702, 705 green. Open: round 708 Gym tab TodayCard.
 
 ## Loop log
-649 to 652: onboarding double pushes fixed. 653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 697: Food tab, Settings, Privacy, Leaving, streak and insights fixes. 698, 700, 702, 705: checkpoints green. 703: anomaly banner double dismiss fixed. 704: Energy busy state. 705: checkpoint green. 706: Gym tab failed notice busy state (round 706 soak line was missing; requested in round 707). 707: Summary tab busy state prompt.
+649 to 652: onboarding double pushes fixed. 653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 697: Food tab, Settings, Privacy, Leaving, streak and insights fixes. 698, 700, 702, 705: checkpoints green. 703: anomaly banner double dismiss fixed. 704: Energy busy state. 705: checkpoint green. 706: Gym tab failed notice busy state. 707: Summary tab busy state. 708: rejected prompt (multi component, no branch line); rewritten as TodayCard only.

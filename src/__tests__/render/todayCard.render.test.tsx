@@ -7,7 +7,8 @@
 // garbage data. This EXECUTES the real component, mocking @/lib/api at the
 // module boundary only, so useToday's own loading/fallback logic still runs.
 import { TodayCard } from '@/components/gym/TodayCard';
-import { act, allText, renderScreen } from './helpers';
+import en from '@/lib/i18n/locales/en.json';
+import { act, allText, findAll, renderScreen } from './helpers';
 
 const mockGetToday = jest.fn();
 // LoggedCard's own reads (useGymRange's listSessions, useEnergyBalance's
@@ -205,4 +206,47 @@ test('a logged session dated the day before is still found and shown', async () 
   const text = allText(tree);
   expect(text).toContain('Bench press');
   expect(text).not.toContain("Couldn't load your gym data.");
+});
+
+describe('while Try again reads', () => {
+  type Tree = ReturnType<typeof renderScreen>;
+  const notice = (tree: Tree) => findAll(tree, (p) => p.message === en.gym.loadFailed && typeof p.onRetry === 'function')[0];
+  const tryAgainIn = (tree: Tree) =>
+    notice(tree).findAll((n) => n.props.accessibilityLabel === en.common.tryAgain && typeof n.props.onPress === 'function');
+  const spinnersIn = (tree: Tree) => notice(tree).findAll((n) => n.props.accessibilityLabel === en.gym.loadFailed);
+
+  /** Presses Try again over a read left open, then lands `secondAnswer`, checking the notice before, during and after. */
+  const expectBusyWhileReading = async (tree: Tree, read: jest.Mock, secondAnswer: () => Promise<unknown>) => {
+    expect(tryAgainIn(tree).length).toBeGreaterThan(0);
+    expect(spinnersIn(tree)).toHaveLength(0);
+
+    let land: (answer: Promise<unknown>) => void = () => undefined;
+    read.mockReturnValue(new Promise((resolve) => (land = resolve)));
+    act(() => (tryAgainIn(tree)[0].props.onPress as () => void)());
+    await settle();
+    expect(spinnersIn(tree).length).toBeGreaterThan(0);
+    expect(tryAgainIn(tree)).toHaveLength(0);
+    expect(allText(tree)).toContain(en.gym.loadFailed);
+
+    await act(async () => land(secondAnswer()));
+    await settle();
+    expect(spinnersIn(tree)).toHaveLength(0);
+    expect(tryAgainIn(tree).length).toBeGreaterThan(0);
+  };
+
+  test('a failed read of today keeps its notice, with a spinner and no Try again, until it fails again', async () => {
+    mockGetToday.mockRejectedValue(new Error('Bad request'));
+    const tree = renderScreen(<TodayCard />);
+    await settle();
+
+    await expectBusyWhileReading(tree, mockGetToday, () => Promise.reject(new Error('Bad request')));
+  });
+
+  test('a logged session missing from the range keeps its notice the same way', async () => {
+    mockGetToday.mockResolvedValue({ ...PLANNED_WORKOUT, already_checked_in: true, session_id: 'outside-range' });
+    const tree = renderScreen(<TodayCard />);
+    await settle();
+
+    await expectBusyWhileReading(tree, mockListSessions, () => Promise.resolve([]));
+  });
 });
