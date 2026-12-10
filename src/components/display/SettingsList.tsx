@@ -33,7 +33,7 @@ export type SettingsRowProps = {
   kind?: 'link' | 'toggle' | 'plain';
   switchValue?: boolean;
   onToggle?: (value: boolean) => void;
-  /** A toggle that cannot be changed right now, shown dimmed. */
+  /** A toggle or link that cannot be used right now, shown dimmed. */
   disabled?: boolean;
   /** VoiceOver hint: what turning a toggle on, or pressing a link, does. */
   accessibilityHint?: string;
@@ -133,6 +133,7 @@ function Row({ row, showDivider }: { row: SettingsRowProps; showDivider: boolean
         haptic={false}
         minTapTarget={false}
         onPress={row.onPress}
+        disabled={row.disabled}
         accessible
         accessibilityRole={row.destructive ? 'button' : 'button'}
         accessibilityLabel={combinedLabel}

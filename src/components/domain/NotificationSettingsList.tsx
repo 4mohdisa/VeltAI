@@ -120,6 +120,7 @@ export function NotificationSettingsList() {
     label: t('notifications.quietHours.label'),
     value: quiet ? t('notifications.quietHours.value', { start: clock(quiet.start), end: clock(quiet.end) }) : undefined,
     onPress: () => setDraft({}),
+    disabled: !loaded,
   });
 
   return (

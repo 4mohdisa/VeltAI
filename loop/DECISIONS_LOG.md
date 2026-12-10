@@ -21701,3 +21701,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:27 Settings keeps showing dashes after a failed first read even if the Gym tab loaded the streak earlier; no loaded flag added to the gym store. Simpler, and matches unknown numbers show a dash.
 - 2026-12-11 01:27 Screen reader label for the unknown streak ('— day streak') parked, not fixed now, to keep round 603 to the notifications bug.
 - 2026-12-11 01:27 Full render project run parked to the next checkpoint round, since round 603 is a fix round and only its own files are run.
+- 2026-12-11 01:28 Chose the quiet hours guard first: the round 603 report found that quiet hours changes made during the settings read are dropped silently, which is a real data loss bug in the notifications path.
+- 2026-12-11 01:28 English only for new strings: Isa's 25 Nov override beats the CLAUDE.md Phase 4 en, es and fr rule, so the report's rule clash is settled in favour of English only.
+- 2026-12-11 01:28 Soak counter stays at 0: round 603 and this round both fix bugs, so no clean soak round is counted.
+- 2026-12-11 01:28 Full render project deferred to the next round as a checkpoint, after the four notification test files pass.
+- 2026-12-11 01:28 Calendar icon sharing between Thinking of leaving and Weekly summary stays parked: it is cosmetic and already listed under Parked.
