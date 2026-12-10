@@ -21855,3 +21855,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:19 The 'verified' flag: the latest report did not use the word for a screen, but the checkpoint prompt now tells Claude Code to write 'checked' and 'passed' only, so the flag cannot repeat.
 - 2026-12-11 05:19 The latest report's NEXT said gym/streak.tsx had no soak line, but the notes list it as done. The prompt tells Claude Code to take the first file with no log line, so the log decides, not the notes.
 - 2026-12-11 05:19 The counter stays at 0 this round because a checkpoint is not a soak round. It only moves once the checkpoint is green.
+- 2026-12-11 05:21 Counter set to 3 of 10: rounds 638 and 639 were clean, and checkpoint 640 was green. Rounds 634 and 636 do not count because the round 637 bug reset the counter.
+- 2026-12-11 05:21 Round 641 soaks src/app/insights.tsx. The report says every gym and food file already has a soak line, so the next in-app screen is insights.tsx.
+- 2026-12-11 05:21 Next full checkpoint due at round 645 (every 5 rounds). Red keeps the counter at 0.
+- 2026-12-11 05:21 Clean soak rounds run no tests, per the existing decision. The round 637 flag closes with the 640 checkpoint, per the existing decision.
+- 2026-12-11 05:21 Notes condensed to fit the 600 word limit. Blocked and parked items are kept, merged where they repeat.
