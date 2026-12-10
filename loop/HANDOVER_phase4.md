@@ -1,44 +1,42 @@
-HANDOVER: loop/phase4, rounds 619 to 633
+HANDOVER: loop/phase4, rounds 634 to 648
 
 ROWS
-- No row in PHASE4_ROWS.md changed state this session. Everything was Row 31 soak work.
-- Rows 20 and 41 stay BUILT with owner check pending; rows 36, 39 and 42 stay BUILT.
-- Row 31 soak counter: 0. The bug fixes in rounds 623, 627, 629, 632 and 633 kept it there.
-- Nothing is in progress.
+No row in PHASE4_ROWS.md changed state. All work was Row 31 soak. Rows 20 and 41 stay BUILT, with the owner check pending. Rows 36, 39 and 42 stay BUILT. The soak counter is 0 after the round 647 fix. Nothing is in progress.
 
-BUILT THIS SESSION (each fix written test first)
-- food/saved.tsx (My dishes): the screen is keyed on queueSession, so the search box empties on a sign-out or account switch. Test: savedAccountSwitch.render.test.tsx.
-- gym/exercise-progress.tsx: a missing weight, reps or sets shows a dash. The bar is empty, not the 7% minimum, and "Best set" shows a dash instead of "0 sets". Test: exerciseProgressMissingFigures.render.test.tsx.
-- gym/freeze.tsx and gym/history.tsx: a failed read over stored data now shows LoadFailedNotice with Try again above the kept card or rows. Tests: added to gymFreeze.emptyStates and gymHistoryKeepsRows.
-- gym/log-session.tsx: "Only some of it" rows show a dash for unknown planned sets, reps or minutes. Test: added to gymLogSessionSomeOfIt.
-- Soaked clean: quick-add.tsx, label-scan.tsx.
-- Last full checkpoint (round 630): tsc 0 errors; Jest 759 of 759 suites, 6,213 of 6,213 tests. Rounds 632 and 633 then added 2 tests.
+BUILT THIS SESSION (each fix test first)
+- gym/schedule.tsx: rowFor takes a chosen day's workout from the current templates list, so a renamed workout shows its new name. Test: gymScheduleRenamedWorkout.
+- onboarding/activity.tsx, goal.tsx, body-type.tsx: the auto-advance pick uses usePushOnce instead of navigate. Under Reduce Motion a double tap had pushed the next step twice. Tests: onboarding{Activity,Goal,BodyType}DoublePush.render.test.tsx.
+- Soaked clean: muscles, new-template, session, templates, insights, index, legal/privacy, legal/terms, onboarding/_layout.
+- Checkpoint (round 648): tsc 0 errors. Jest passed 763 of 763 suites and 6,220 of 6,220 tests. All 6 insights test files passed.
 
 FILES
-The files above, their tests under src/__tests__/render/, and loop/SOAK_READ_phase4.md.
+src/lib/nav.ts (navigate is a plain push; usePushOnce re-arms on focus), the screens above, src/__tests__/render/, loop/SOAK_READ_phase4.md.
 
 DECISIONS
-- Unknown figures go through figureText and isKnownFigure from src/lib/food/detailSubject.ts, which give an en dash.
-- A failed read over stored data keeps the data and shows the notice above it, matching gym/streak.tsx:54.
-- The account reset is the inline wrapper keyed on useSyncExternalStore(subscribe, queueSession), with no shared helper.
+- A double push is fixed with the existing usePushOnce, not a new helper.
+- A schedule choice keeps its override so an offline queued choice still shows; only its template is re-read.
+- Unknown figures use figureText and isKnownFigure from src/lib/food/detailSubject.ts (en dash).
 
 GOTCHAS
-- Node 22: ~/.nvm/versions/node/v22.23.5/bin. Set TZ=Australia/Adelaide. Run Jest with --selectProjects node render --ci.
-- The repo has no Prettier config. Running prettier rewrites a whole file in double quotes, so use ESLint only.
-- allText() returns JSON text, not a list. Collect text with findAll on string children.
-- No git: check changed files with a /tmp marker and find -newer. loop/loop.log changes on its own.
+- Node 22 lives at ~/.nvm/versions/node/v22.23.5/bin. Set TZ=Australia/Adelaide. Run Jest as --selectProjects node render --ci with exact paths.
+- There is no Prettier config, so use ESLint only.
+- No git: check changes with a /tmp marker and find -newer.
+- The global render setup mocks expo-router, and its useFocusEffect runs only on mount. To test a re-arm, capture focus callbacks in a local mock (see the BodyType test).
+- Rest-day label on the schedule row: "rest day" (gymSchedule.restDay), not "Rest day".
+- Edit the soak log only by appending, unless a task names a line.
 
 NOT FIXED
-- Em dashes ('—') where figureText gives an en dash ('–'): exercise-progress (no personal best) and the log-session celebration.
-- log-session volume counts an unknown planned weight, sets or reps as 0. Its rows show the plan's weight unit, not the user's.
-- muscleName repeats muscleLabel. Muscle names are English in every language.
-- The freeze sheet says "0-day streak" when the current streak is 0.
-- Not checked: My dishes' Unsave dialog across an account switch.
-- history.tsx rows are indented one level shallow (existing).
-- Carried over: the screen reader reads "em dash, Longest" on Settings; no busy indicator on streak Try again; OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
+- training-days.tsx:40: Continue calls navigate with no guard, so a double tap may push Cuisine twice. Other navigate callers may share this.
+- session.tsx:161: an unknown planned sets or reps shows "?".
+- Em dashes where figureText gives an en dash: session.tsx:412, new-template.tsx:40-41, exercise-progress, log-session.
+- new-template.tsx:43: a weight with no unit shows "kg".
+- A schedule day set to a deleted workout keeps the old copy until the screen remounts.
+- Insights: a failed dismiss comes back on the next read.
+- The entry gate spinner has no screen reader label.
+- Carried over: the freeze sheet's "0-day streak"; history.tsx indent; muscle names are English in every language; OWNER_CHECKS_phase4.md lines 269 to 271 overlap.
 
 NEEDS ISA
-Unchanged: the "day streak" caption under a dash, the shared calendar icon, the WHOOP terms and Apple artwork licence, the Apple Health read scope, reminders on by default, and the kJ preference.
+Unchanged: the "day streak" caption, the calendar icon, the WHOOP terms and Apple artwork licence, the Apple Health scope, reminders on by default, the kJ preference.
 
 NEXT
-Soak src/app/gym/muscles.tsx. After it: new-template, schedule, session, templates.
+Soak src/app/onboarding/training-days.tsx. If the Continue double push is confirmed, write a failing test first, then switch it to usePushOnce. Then the remaining onboarding screens.
