@@ -3,7 +3,7 @@
 // SDK they use the real system Liquid Glass via expo-glass-effect; otherwise they
 // fall back to a clean light BlurView material circle. Icon inside is black.
 // Press feedback is opacity only (no spring) via the Pressable primitive.
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { BlurView } from 'expo-blur';
@@ -115,7 +115,15 @@ function goBackOrHome() {
 export function GlassBackButton({ onPress, label, testID }: GlassNavButtonProps & { label?: string }) {
   const { t } = useTranslation();
   const reduceTransparency = useReduceTransparency();
+  // A second tap in the same frame would go back again and pop the screen behind. A back
+  // the screen cancels (a step flow stepping back inside itself) re-arms on the next frame.
+  const pending = useRef(false);
   const handlePress = () => {
+    if (pending.current) return;
+    pending.current = true;
+    requestAnimationFrame(() => {
+      pending.current = false;
+    });
     if (onPress) onPress();
     else goBackOrHome();
   };

@@ -22002,3 +22002,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:07 The 671 automatic flag said type check or tests were not run. tsc ran and passed, and no code changed, so no Jest run was needed. This counts as the one follow-up allowed, and the soak rule for read-only clean rounds covers it. No extra round spent on it.
 - 2026-12-11 06:07 Chose delete-account.tsx next: it is the riskiest async tap in the account group and was flagged for GlassBackButton double tap in the last report.
 - 2026-12-11 06:07 Counter stays at 2 because 671 was clean. The counter only resets on a fix.
+- 2026-12-11 06:09 Chose the GlassBackButton fix over the signup Clerk guard: it is a real double pop bug on floating screens, and the report's NEXT points to it. Rows 36, 39, 41, 42 and 20 stay BUILT, so no row is PARTIAL.
+- 2026-12-11 06:09 Soak counter reset to 0 because round 672 fixed a bug and this round also fixes one.
+- 2026-12-11 06:09 Guard reuses the existing leavingRef pattern or usePushOnce. No new helper, as the clean code rules require.
+- 2026-12-11 06:09 Stop not chosen: Row 31 soak is still PARTIAL until 10 clean rounds, and the brief forbids stopping while a row is open.
+- 2026-12-11 06:09 Owner items stay parked in OWNER_CHECKS_phase4.md. None blocks this round.
