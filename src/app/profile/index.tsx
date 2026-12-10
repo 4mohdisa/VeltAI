@@ -11,7 +11,7 @@
 // it onto the root stack unchanged. Same three parts as the scaffold: grey page,
 // blurred header strip, floating glass back button. Streak-only (no XP, no
 // ranks, no points).
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Alert, View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +39,7 @@ import { isDevBuild } from '@/lib/env';
 import { usePushOnce } from '@/lib/nav';
 import { useExportShare } from '@/lib/exportShare';
 import { useOpenLegalPage } from '@/lib/legal';
-import { queueSession } from '@/lib/offline/queue';
+import { queueAccount, queueSession, subscribe } from '@/lib/offline/queue';
 import { accent, categoryAccent, color, layout, radius, space, surface } from '@/lib/design/tokens';
 import { useUserProfile, useGym } from '@/lib/data';
 import { isAppleHealthAvailable, setAppleHealth } from '@/lib/health';
@@ -72,7 +72,13 @@ async function restore(t: TFunction): Promise<void> {
   });
 }
 
+// Another account starts the screen again: what the last account's reads settled is not this one's.
 export default function ProfileScreen() {
+  const account = useSyncExternalStore(subscribe, queueAccount);
+  return <Profile key={account ?? ''} />;
+}
+
+function Profile() {
   const { t } = useTranslation();
   const openLegalPage = useOpenLegalPage();
   const { pushOnce } = usePushOnce();

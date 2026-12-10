@@ -6,6 +6,7 @@ import type { ReactTestRenderer } from 'react-test-renderer';
 
 import ProfileScreen from '@/app/profile/index';
 import { useGymStore } from '@/lib/data/gymStore';
+import { setQueueAccount } from '@/lib/offline/queue';
 import en from '@/lib/i18n/locales/en.json';
 import { act, findAll, renderScreen } from './helpers';
 
@@ -120,4 +121,21 @@ test('a failed first gym read shows a dash for the streak stats, not 0', async (
   const values = stats(tree).map((n) => String(n.props.value));
   expect(values.join(',')).toBe('—');
   expect(values.includes('0')).toBe(false);
+});
+
+test('after a good read, another account whose first read fails sees dashes, not 0 or the last numbers', async () => {
+  await setQueueAccount('user-a');
+  mockStreak.mockResolvedValue({ current_streak: 4, longest_streak: 9, total_days: 21, freeze_used: false, last_gym_date: null, last_freeze_date: null });
+  const tree = await renderProfile();
+  const longest = () => String(stats(tree)[0].props.value);
+  expect(longest()).toBe('9');
+
+  mockStreak.mockImplementation(badRequest);
+  await act(async () => {
+    useGymStore.getState().reset();
+    await setQueueAccount('user-b');
+  });
+  await settle();
+  expect(findAll(tree, (p) => p.message === en.profile.loadFailed).length).toBe(1);
+  expect(longest()).toBe('—');
 });

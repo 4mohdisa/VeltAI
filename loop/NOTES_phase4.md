@@ -1,4 +1,4 @@
-# Lume Loop Notes: Phase 4 (round 608)
+# Lume Loop Notes: Phase 4 (round 609)
 
 NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git commands by Claude Code. Prompts: max 5 numbered steps. One follow-up per flagged task. Never touch src/components/body, BODY3D_PLAN.md or body3d. Every prompt must say: work only on loop/phase4, no branch switch, push, merge or main.
 
@@ -8,7 +8,7 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d).
 
 ## Next
-1. Round 608: soak file 1, StreakCounter and its screens, unknown streak screen reader label.
+1. Round 609: soak file 2, Gym streak detail and Settings streak refresh failure (keeps numbers on screen, no zero or dash in their place, no stale account value).
 2. One soak file per round until counter 10 of 10.
 3. Stop only when every row is BUILT or EXACT and the soak exit rule is met.
 
@@ -16,7 +16,7 @@ NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFF
 Device checks for rows 36, 39, 41, 42; log weight kg and lb. TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Meals today day choice. Strava API Agreement. WHOOP logo zip and Apple Health artwork (row 41). Lines 269, 270 and 271 overlap: merge once Isa acts. Reminder switches on by default, held back only by iOS permission (Isa to confirm).
 
 ## Blocked on Isa (do not retry)
-Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume wording; aiBrain consent push; label scan router.back; app-wide double back; continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; energy This week vs Training; useGymRange midnight; kcal per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap; calorie target card before targets; cuisine POST check; heavy user on low target; no way back to recommendation; signed-out links; 0 eaten for unlogged days (history.tsx:79); kJ on kcal-only screens (history.tsx:167, :183); meals today follows Food tab day; failed first streak read dash vs Gym-loaded numbers (Settings); calendar icon shared by Thinking of leaving and Weekly summary (Isa picks icon).
+Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume wording; aiBrain consent push; label scan router.back; app-wide double back; continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; energy This week vs Training; useGymRange midnight; kcal per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap; calorie target card before targets; cuisine POST check; heavy user on low target; no way back to recommendation; signed-out links; 0 eaten for unlogged days (history.tsx:79); kJ on kcal-only screens (history.tsx:167, :183); meals today follows Food tab day; failed first streak read dash vs Gym-loaded numbers (Settings); calendar icon shared by Thinking of leaving and Weekly summary (Isa picks icon); visible streak caption 'day streak' under the dash (Isa: change or keep).
 
 ## Parked (post launch)
 - Signup and onboarding: old code kept on different email; placeholders untranslated; 1024 px originals not in repo; es and fr missing keys.
@@ -25,20 +25,20 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts.
 - Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; useGymRange old range after midnight.
 - Weigh-ins: future date accepted; non lb read as kg; 661.4 lb accepted.
-- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file.
+- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case (soak 609 checks it).
 - Strava connect button has no busy spinner.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled. Round 607 prompt rejected for 8 steps; rewritten to 5 steps with branch rule.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only; round 609 kept run over Jev ask (brief forbids ask, caption question already parked). English only (Isa, 25 Nov). Soak bug resets counter to 0. Clean soak rounds run no tests. Account switch uses inline useSyncExternalStore pattern, no shared helper. Link rows in SettingsList honour disabled.
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1 and LUME_TEST_DATABASE_URL on the command line (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. Never toEqual on render nodes. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon. Screen reader says '— day streak' when unknown (soak 607, fix in 608).
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Thinking of leaving and Weekly summary share the calendar icon.
 
 ## Loop log
-584 to 599 as before; 600 profile clean (counter 1); 601 NotificationSettingsList clean (counter 2); 602 profile first streak read dash (fixed, counter 0); 603 notifications list waits for saved settings (fixed, counter 0); 604 quiet hours row waits for load, SettingsList link rows honour disabled (fixed, counter 0); 605 full render project clean (counter 0); 606 row 41 parked BUILT with owner check pending (counter 0); 607 prompt rejected (8 steps, no branch rule); 608 rewritten as soak file 1.
+600 profile clean; 601 NotificationSettingsList clean; 602 profile first streak read dash (fixed); 603 notifications list waits for saved settings (fixed); 604 quiet hours row waits for load, SettingsList link rows honour disabled (fixed); 605 full render project clean; 606 row 41 parked BUILT with owner check pending; 607 prompt rejected (8 steps); 608 soak file 1: unknown streak screen reader label now 'Streak not available yet' (fixed, counter 0); 609 soak file 2 (Gym streak detail and Settings refresh failure).
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 608 StreakCounter read.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: round 609 soak file 2.

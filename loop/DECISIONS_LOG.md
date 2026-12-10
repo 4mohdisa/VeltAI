@@ -21733,3 +21733,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:33 Kept the icon choice and the owner check merge on Blocked or owner lists, since both need Isa.
 - 2026-12-11 01:33 Row 41 is BUILT with owner check pending, so no stop: the soak is at 0 of 10 and the loop continues.
 - 2026-12-11 01:33 Ignored the Jev ask signal: the brief forbids ask, and the loop can carry on with a soak file.
+- 2026-12-11 01:35 Jev said ask (81%). Kept run: the brief forbids ask, and the open question (visible 'day streak' caption) is already parked on the Blocked list, so nothing stops the loop.
+- 2026-12-11 01:35 Round 608 fix (unknown streak label 'Streak not available yet') accepted; soak counter reset to 0 of 10 per the rule that a bug fix resets it.
+- 2026-12-11 01:35 Visible caption and calendar icon stay parked for Isa; no change this round.
+- 2026-12-11 01:35 Soak file 2 picked as the untested refresh-failure case from the 608 report, because it is the most likely place for a wrong zero or stale value.

@@ -109,3 +109,12 @@ test('a real streak shows the stat labels from en.json', async () => {
   expect(hasText(tree, en.profile.freezes)).toBe(true);
   expect(hasText(tree, en.gymStreak.emptyTitle)).toBe(false);
 });
+
+test('a failed read over a stored streak keeps its numbers and shows the load failure above them', async () => {
+  useGymStore.setState({ streak: { current: 3, longest: 6, totalGymDays: 14, freezesAvailable: 1, gymLoggedToday: false } });
+  const tree = await renderStreak(failed);
+
+  expect(hasText(tree, en.gym.loadFailed)).toBe(true);
+  expect(findAll(tree, (p) => p.label === en.profile.longest && p.value === 6).length).toBe(1);
+  expect(findAll(tree, (p) => p.value === '—' || p.value === 0).length).toBe(0);
+});

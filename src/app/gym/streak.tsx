@@ -50,6 +50,8 @@ export default function StreakDetailScreen() {
         />
       ) : (
         <>
+          {/* A failed read over a stored streak: the numbers stay, labelled as not current. */}
+          {!isLoading && error ? <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} /> : null}
           <Card variant="elevated">
             <StreakCounter days={streak.current} />
           </Card>
