@@ -22166,3 +22166,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:01 Checkpoints do not count toward the 10 clean soak rounds, so the soak counter stays at 0 after a green checkpoint.
 - 2026-12-11 07:01 Other LoadFailedNotice users get the busy state one screen at a time, after the checkpoint. Save and send retries (goals weight save, session finish, FeatureRatingForm) are checked first, because the report says a button may already show loading and the busy state may not be needed.
 - 2026-12-11 07:01 The 'about 50' count in the round 704 log line is wrong (exact count 45). The log is append only, so the correction goes in these notes.
+- 2026-12-11 07:02 Round 706 is a soak round, not a checkpoint, so the counter can move. Round 705 was a checkpoint and does not count, so the counter stays at 0.
+- 2026-12-11 07:02 Chose the Gym tab busy state because the latest report names it as the next read-type LoadFailedNotice user and it follows the pattern already proven in rounds 696 and 704.
+- 2026-12-11 07:02 Save and send retries are excluded from busy state unless they are reads, since the report says they may not need it.
+- 2026-12-11 07:02 Phase 4 has no row that is DIFFERENT or PARTIAL, so stop is not allowed until the 10-round soak exit rule is met.
+- 2026-12-11 07:02 No simulator flow this round, per override 7 (simulator only in row 23 and soak checkpoints).
+- 2026-12-11 07:03 Rewrote the round 706 prompt to 5 numbered steps because the loop rejected the 8 step version. The brief allows 8, but the loop limit is 5, so 5 is the rule from now on.
+- 2026-12-11 07:03 Kept the Gym tab task as the pick: it is the next read-type LoadFailedNotice user in the list and is small.
+- 2026-12-11 07:03 Try again is hidden, not disabled, while the read runs, matching the streak screen and its existing test.
+- 2026-12-11 07:03 Checkpoint still due after the 697 to 705 changes; it runs after this fix, not as a soak round.

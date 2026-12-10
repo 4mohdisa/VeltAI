@@ -104,3 +104,32 @@ test('a pull to refresh after a read has landed keeps the real streak on screen'
   act(() => (scroll.props.onRefresh as () => void)());
   expect(stripCount(tree, STREAK.current_streak).length).toBeGreaterThan(0);
 });
+
+test('while Try again reads, the notice stays with a spinner and no Try again, which returns when the read ends', async () => {
+  // The streak notice alone takes busy; the Today card has a notice of its own with the same failed text.
+  const notice = () => findAll(tree, (p) => typeof p.busy === 'boolean' && typeof p.onRetry === 'function')[0];
+  const tryAgainIn = () => notice().findAll((n) => n.props.accessibilityLabel === en.common.tryAgain && typeof n.props.onPress === 'function');
+  const spinners = () => notice().findAll((n) => n.props.accessibilityLabel === en.dashboard.streakLoading);
+  down.gym = true;
+  const tree = await renderGym();
+  expect(notice().props.message).toBe(en.gym.loadFailed);
+  expect(tryAgainIn().length).toBeGreaterThan(0);
+  expect(spinners()).toHaveLength(0);
+
+  let land: (response: unknown) => void = () => undefined;
+  fetchMock.mockImplementation((url: string) =>
+    url.includes('/api/gym/streak') ? new Promise((resolve) => (land = resolve)) : online(url),
+  );
+  act(() => (tryAgainIn()[0].props.onPress as () => void)());
+  await settle();
+
+  expect(notice().props.message).toBe(en.dashboard.streakLoading);
+  expect(spinners().length).toBeGreaterThan(0);
+  expect(tryAgainIn()).toHaveLength(0);
+
+  await act(async () => land(await badRequest()));
+  await settle();
+  expect(notice().props.message).toBe(en.gym.loadFailed);
+  expect(spinners()).toHaveLength(0);
+  expect(tryAgainIn().length).toBeGreaterThan(0);
+});

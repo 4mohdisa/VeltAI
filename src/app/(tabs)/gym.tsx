@@ -159,8 +159,15 @@ export default function GymLogScreen() {
           </View>
 
           {/* The streak read failed. Until one has landed the store holds its seed, so
-              the strip shows no count, as the Summary streak does. */}
-          {gymError ? <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} /> : null}
+              the strip shows no count, as the Summary streak does. While it reads again,
+              a spinner stands in for Try again, as on the streak screen. */}
+          {gymError ? (
+            <LoadFailedNotice
+              busy={gymLoading}
+              message={t(gymLoading ? 'dashboard.streakLoading' : 'gym.loadFailed')}
+              onRetry={refetch}
+            />
+          ) : null}
 
           {/* Streak strip: flame, count and the right-aligned sessions and freezes footnote on one line. */}
           <Card
