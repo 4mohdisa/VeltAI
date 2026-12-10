@@ -21467,3 +21467,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:17 Meals today day mismatch on nutrition.tsx left parked: Isa must decide whether it shows today or the picked day.
 - 2026-12-11 00:17 Jev advisory only. Kept 'run' (80%) because the soak order is set by the notes, not Jev's picks; the flagged 'tests not run' is an accepted hunt flag.
 - 2026-12-11 00:17 Prompt kept to 5 numbered steps (loop rule).
+- 2026-12-11 00:17 Round 552 plan.tsx read was clean with no code change, so the soak counter goes to 2 of 10 (rule: clean adds 1).
+- 2026-12-11 00:17 The 'tsc or tests not run' flag on the round 552 clean hunt is accepted with no extra round (notes rule 4: clean hunt, no code change).
+- 2026-12-11 00:17 Soak order follows the notes (sorted file list), not Jev's picks, per the standing decision.
+- 2026-12-11 00:17 Next soak file is training.tsx, the next in sorted order after plan.tsx.
+- 2026-12-11 00:17 Notes trimmed to fit the 600 word guidance. Decisions, owner checks and parked items are kept, with repeats merged.

@@ -10,6 +10,7 @@ import TrainingDetailScreen from '@/app/dashboard/training';
 import i18n from '@/lib/i18n';
 import en from '@/lib/i18n/locales/en.json';
 import es from '@/lib/i18n/locales/es.json';
+import { useGymStore } from '@/lib/data/gymStore';
 import { todayISO } from '@/lib/data/mappers';
 import { act, buttonWithTitle, findAll, renderScreen } from './helpers';
 
@@ -85,6 +86,24 @@ test('a successful read with no sessions shows the empty state', async () => {
 
   expect(hasText(tree, en.dashboard.trainingNoSessionsTitle)).toBe(true);
   expect(hasText(tree, en.gym.loadFailed)).toBe(false);
+});
+
+test('a session logged from the empty state is read again and shown on return', async () => {
+  mockListSessions.mockResolvedValue([]);
+  const tree = await renderTraining();
+  expect(hasText(tree, en.dashboard.trainingNoSessionsTitle)).toBe(true);
+
+  const date = todayISO();
+  mockListSessions.mockResolvedValue([
+    { id: 's1', user_id: 'u1', date, name: 'Push day', notes: null, duration_minutes: 40, created_at: `${date}T09:00:00Z` },
+  ]);
+  await act(async () => {
+    useGymStore.getState().logGymSession({ durationMin: 40 });
+  });
+  await settle();
+
+  expect(mockListSessions).toHaveBeenCalledTimes(2);
+  expect(hasText(tree, en.dashboard.trainingNoSessionsTitle)).toBe(false);
 });
 
 test('Fix 19: the empty state opens Log gym, the route the Gym tab uses', async () => {

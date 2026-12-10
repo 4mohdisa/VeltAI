@@ -14,7 +14,7 @@
 // The layout chrome (kicker, stat line, plot, axis, Breakdown row) is shared
 // with the other three detail routes: src/components/display/DetailChart.tsx.
 import type { JSX } from 'react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -40,6 +40,7 @@ import { categoryAccent, color, radius, space } from '@/lib/design/tokens';
 import { formatDuration, formatNumber, formatRelativeDate } from '@/lib/formatting';
 import { mean, useEnergyRange, weekdayLetter } from '@/lib/data/energyRange';
 import { weekOf } from '@/lib/data/foodDays';
+import { useGymStore } from '@/lib/data/gymStore';
 import { minutesByDate, sessionsOn, useGymRange } from '@/lib/data/gymRange';
 import { useLocalDay } from '@/lib/data/useLocalDay';
 import { usePushOnce } from '@/lib/nav';
@@ -70,6 +71,15 @@ export default function TrainingDetailScreen(): JSX.Element {
   const { pushOnce } = usePushOnce();
   const today = useLocalDay();
   const { sessions, dates, loading, error, refetch } = useGymRange(RANGE_DAYS, today);
+  // A session logged from here (the empty state opens Log gym), and again once the server has
+  // it, changes the stored sessions: read the range again, or it stays as it was before.
+  const stored = useGymStore((s) => s.sessions);
+  const readWith = useRef(stored);
+  useEffect(() => {
+    if (readWith.current === stored) return;
+    readWith.current = stored;
+    refetch();
+  }, [stored, refetch]);
   const energy = useEnergyRange(today);
   // A landed read of this week always holds every day up to today, so held days that stop
   // before this Monday are the week before alone (this week's read failed: a failed read here,
