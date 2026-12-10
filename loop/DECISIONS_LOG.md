@@ -21772,3 +21772,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:44 The automatic flag on the round 617 report is expected: a read-only soak round runs no tests by design. The fix round (618) runs the type check and tests, which closes it.
 - 2026-12-11 01:44 Chose the fix round over another soak read because a known account bug can send another account's photos to a scan. Fixing it is the safer path.
 - 2026-12-11 01:44 Kept the Jev 'ask' advice out. A bug fix with a failing test is a concrete step Jev cannot see.
+- 2026-12-11 01:46 Round 619: soak file 5 is quick-add.tsx, read only, per the round 618 report and the notes' Next list.
+- 2026-12-11 01:46 label-scan.tsx is queued as soak file 6, since the round 618 report flagged it as an unchecked account switch risk. It is not run this round, so a single read-only round covers one file.
+- 2026-12-11 01:46 Read-only round: no tests run, as the soak rules require. The automatic 'tests not run' flag is expected and is not a reason to add tests.
+- 2026-12-11 01:46 Round 620 checkpoint stays as planned: full tsc and full Jest, no file changes.
