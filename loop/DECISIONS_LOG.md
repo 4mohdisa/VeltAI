@@ -21529,3 +21529,10 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 00:30 Form screens resetting on account change (meals.tsx, custom-food.tsx) is parked, not a bug yet: custom-food passed clean in round 561 and sign-out clears screen state. Raise only with a failing test.
 - 2026-12-11 00:30 Reading spinner with no Close button on meals.tsx is the same as the parked barcode overlay item, so it is recorded as already parked.
 - 2026-12-11 00:30 Next soak file is meals.tsx (sorted order). Counter goes to 10 of 10 on a clean round, then the full checkpoint runs.
+- 2026-12-11 00:31 Chose the checkpoint because the soak counter reached 10 of 10 and the exit rule needs every gate green.
+- 2026-12-11 00:31 Clean-round rule means no tests ran in 565, so the loop flag is treated as expected and fixed by running the full gates now.
+- 2026-12-11 00:31 Stop is not allowed yet: the row 31 checkpoint must pass first and the other rows must be confirmed BUILT or EXACT in PHASE4_ROWS.md.
+- 2026-12-11 00:32 Rewrote the rejected prompt to 5 numbered steps (the loop limit), keeping the checkpoint as the only task.
+- 2026-12-11 00:32 Checkpoint first because the counter is 10 of 10 and the exit rule needs a green checkpoint. Reason: last full run was round 559.
+- 2026-12-11 00:32 Kept the Node 22 path, TZ and local test database from the gotchas. Reason: prevent wrong runtime and non local DB.
+- 2026-12-11 00:32 Condensed the notes to about 600 words by merging repeated Parked and Blocked items. No open item was dropped.

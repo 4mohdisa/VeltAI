@@ -65,3 +65,11 @@
 - Go test -race -count=1 ./... (go1.26.11): 50 packages ok, 0 failed, 10 with no test files (pass)
 - ESLint (npx eslint src): 0 findings (pass)
 - Fix made: none, every gate passed
+
+## Checkpoint 566 (2026-12-11, 00:33 ACDT)
+
+- Row 31 soak checkpoint after clean rounds 563 to 565
+- tsc --noEmit errors: 0 (4 s) (pass)
+- Jest (--ci, TZ=Australia/Adelaide, Node 22.23.5): 747 of 747 suites passed, 6,155 of 6,155 tests passed, 10 of 10 snapshots passed (24 s) (pass)
+- Go test -race -count=1 ./... (go1.26.11, local test database): 50 packages ok, 0 failed, 10 with no test files (16 s) (pass)
+- Fix made: none, every gate passed
