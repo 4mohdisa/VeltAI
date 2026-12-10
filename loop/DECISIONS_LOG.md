@@ -21830,3 +21830,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 05:12 Clean soak round runs no tests, per the standing decision, so the counter logic stays simple.
 - 2026-12-11 05:12 Full checkpoint kept for round 635 as the notes say; the em dash fix is parked until the soak pass is done to avoid a mixed round.
 - 2026-12-11 05:12 Jev ranks run at 99 percent; I kept the same choice. No reason to override.
+- 2026-12-11 05:13 Round 635 is the scheduled full checkpoint in the notes. It runs before new-template so the soak continues from a known green state. Jev ranked the new-template soak first; I kept the checkpoint for this concrete reason and it is written here.
+- 2026-12-11 05:13 The flagged report (type check or tests not run) is expected: round 634 was a clean soak round, which runs no tests by rule. The checkpoint round resolves the flag, so no separate follow-up round is needed.
+- 2026-12-11 05:13 Soak order is unchanged: new-template, schedule, session, templates. Each soak is logged in loop/SOAK_READ_phase4.md.
+- 2026-12-11 05:13 Counter stays at 0 of 10 until a clean soak run of 10 rounds in a row is recorded.
