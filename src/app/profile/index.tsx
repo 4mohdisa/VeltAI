@@ -172,7 +172,7 @@ export default function ProfileScreen() {
           rows={[
             { icon: 'person-outline', label: t('settings.account'), onPress: () => pushOnce('/profile/account') },
             { icon: 'card-outline', tint: accent.purple, label: t('settings.subscription'), onPress: () => pushOnce('/profile/subscription') },
-            { icon: 'heart-outline', label: t('subscription.leaving.settingsRow'), onPress: () => pushOnce('/profile/leaving' as Href) },
+            { icon: 'calendar-outline', label: t('subscription.leaving.settingsRow'), onPress: () => pushOnce('/profile/leaving' as Href) },
             { icon: 'refresh-outline', label: t('profile.restorePurchases'), onPress: () => void restore(t) },
             { icon: 'flag-outline', tint: categoryAccent.calories, label: t('settings.goals'), onPress: () => pushOnce('/profile/goals') },
             { icon: 'options-outline', tint: categoryAccent.positive, label: t('settings.scanAccuracy'), onPress: () => pushOnce('/profile/scan-calibration' as Href) },

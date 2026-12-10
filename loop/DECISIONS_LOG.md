@@ -21650,3 +21650,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:13 Kept the soak read of history.tsx as the next task, since the notes list it as in progress and it is a cheap bug hunt.
 - 2026-12-11 01:13 Left the heart glyph check after this round so one round covers one screen, as the notes ask.
 - 2026-12-11 01:13 Soak counter stays at 0 of 10 until this round's result is known.
+- 2026-12-11 01:14 Round 594 soak read accepted: no new bug, no code change. Soak counter goes from 0 to 1 of 10. Known items seen again (unlogged day 0, kcal always, read order) stay on their existing lists.
+- 2026-12-11 01:14 Heart glyph: verify first; the Apple Health toggle row was already fixed in round 584, so only the leaving row at line 175 should need a change. Fix only if a glyph remains. A real fix resets the soak counter to 0.
+- 2026-12-11 01:14 Row 41: the WHOOP and Apple Health artwork downloads are owner steps under the brand terms. They go to OWNER_CHECKS_phase4.md (already listed there). Row 41 is marked BUILT with the text 'owner check pending' so the loop can finish. Strava stays complete. This overrides the older PARTIAL rule in the notes, per the brief's owner check rule.
+- 2026-12-11 01:14 Soak rounds run no tests when clean. This round runs tests only because it may change code.
+- 2026-12-11 01:14 Prompt kept to 5 numbered steps, one screen file, one test file.

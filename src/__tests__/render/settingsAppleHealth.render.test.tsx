@@ -149,3 +149,15 @@ test('the switch row shows the neutral link icon, never a heart or health glyph'
   expect(iconNames()).toContain('link-outline');
   expect(iconNames().filter((n) => /heart|health|apple/i.test(n)).length).toBe(0);
 });
+
+test('no Settings row shows a heart: Thinking of leaving has the calendar icon, Apple Health the link icon', async () => {
+  const tree = await render();
+  const iconNames = (row: ReturnType<typeof healthSwitch>) =>
+    [...new Set(row.findAll((n) => typeof n.props.name === 'string').map((n) => String(n.props.name)))].join(',');
+  const leaving = findAll(tree, (p) => p.accessibilityRole === 'button' && p.accessibilityLabel === en.subscription.leaving.settingsRow)[0];
+  let health = healthSwitch(tree);
+  while (iconNames(health) === '') health = health.parent!;
+  expect(iconNames(leaving)).toContain('calendar-outline');
+  expect(iconNames(health)).toContain('link-outline');
+  expect(findAll(tree, (p) => typeof p.name === 'string' && /heart/i.test(p.name)).length).toBe(0);
+});
