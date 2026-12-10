@@ -4,7 +4,7 @@
 // to retake it. Any single shot still works end-to-end — extra angles are purely
 // additive. Capture failure (no camera in the dev binary) falls back to the
 // mock single-shot flow so the screen never dead-ends.
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Image, Linking, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -23,6 +23,7 @@ import { showToast } from '@/components/display/toastStore';
 import { slotFromParam, startMultiPhotoScan, startPhotoScan } from '@/lib/data';
 import { color, radius, space } from '@/lib/design/tokens';
 import { isDevBuild } from '@/lib/env';
+import { queueSession, subscribe } from '@/lib/offline/queue';
 import { useStillHere } from '@/lib/useMounted';
 
 type Angle = 'top' | 'side' | 'oblique';
@@ -41,7 +42,13 @@ const ANGLE_KEY: Record<Angle, string> = {
   oblique: 'photoCapture.angleOblique',
 };
 
+// Photos taken belong to the account that took them: another session starts the screen again.
 export default function PhotoCaptureScreen() {
+  const session = useSyncExternalStore(subscribe, queueSession);
+  return <PhotoCapture key={session} />;
+}
+
+function PhotoCapture() {
   const { t } = useTranslation();
   // From a meal's "Add to dinner" the Add sheet passes ?slot; the scan logs to it.
   const { slot } = useLocalSearchParams<{ slot?: string }>();

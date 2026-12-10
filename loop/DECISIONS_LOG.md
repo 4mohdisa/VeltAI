@@ -21767,3 +21767,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:43 Jev said ask at 85%. Kept run because the report gives a concrete reason Jev cannot see: a passing test pins the behaviour, and the only fix would break it. Ask is not allowed under the brief.
 - 2026-12-11 01:43 Round 616 flag (tests not run) closed: no code changed, and the streak Try again tests passed 7 of 7 at round 614.
 - 2026-12-11 01:43 Soak counter stays at 0 of 10. Round 616 ran no tests and changed nothing, so it does not count as a clean soak round. Round 617 is the first to count.
+- 2026-12-11 01:44 Accepted photo-capture.tsx as soak file 4, as the report asked the manager to confirm. The sorted log order supports it.
+- 2026-12-11 01:44 Soak counter stays 0. The photo-capture bug reset it in round 617. Clean rounds count again from the fix.
+- 2026-12-11 01:44 The automatic flag on the round 617 report is expected: a read-only soak round runs no tests by design. The fix round (618) runs the type check and tests, which closes it.
+- 2026-12-11 01:44 Chose the fix round over another soak read because a known account bug can send another account's photos to a scan. Fixing it is the safer path.
+- 2026-12-11 01:44 Kept the Jev 'ask' advice out. A bug fix with a failing test is a concrete step Jev cannot see.
