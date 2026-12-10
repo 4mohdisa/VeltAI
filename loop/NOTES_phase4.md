@@ -1,15 +1,15 @@
-# Lume Loop Notes: Phase 4 (round 543)
+# Lume Loop Notes: Phase 4 (round 544)
 
-NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. English only (Isa 25 Nov). Max 5 numbered steps per prompt.
+NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. English only (Isa 25 Nov). Up to 8 numbered steps per prompt, up to 3 screens of one kind (Isa 26 Nov).
 
 ## Status
-- BUILT: 42; 39 (data only, device checks pending); 36 (device check pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak. Counter 0 of 10 after the 542 food.tsx bug (unknown fibre shown as 0g, now a dash). Round 543 is the one follow-up for that fix plus the gym.tsx read.
+- BUILT: 42; 36 (device check pending); 39 (data only, device checks pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
+- PARTIAL: 31 soak. Counter 1 of 10 (round 543: food follow-up green, gym.tsx clean).
 - Last full checkpoint: 538 green (746 suites, 6,149 tests, tsc 0).
 
 ## Next
-1. Round 543: follow-up on food fix (tsc, render project), then soak read src/app/(tabs)/gym.tsx.
-2. A clean hunt adds 1 to the counter. A bug resets it to 0 and gets one follow-up round.
+1. Round 544: soak-read src/app/(tabs)/index.tsx (Summary).
+2. A clean hunt adds 1. A bug resets the counter to 0 and gets one follow-up round.
 3. Soak to 10 of 10, then a full checkpoint (Jest, tsc, Go race for changed packages). Stop only when every row is BUILT or EXACT.
 4. 'Tests not run' flag on a clean hunt with no code change: accept, no extra round.
 
@@ -36,9 +36,10 @@ Scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII
 - Custom food: unreadable fibre dropped; name has no length limit.
 - Label scan: negative figure clamps to 0; angled labels untested; prompt untested against live Gemini.
 - Weigh-ins: server future date; useBodyWeight treats non lb unit as kg; 661.4 lb accepted.
+- Gym: if a later refresh fails the log button stays disabled (Try again notice covers it); month read twice on first launch (harmless).
 
 ## Decisions
-Calorie floor 1500 (1200 female); target raised never lowered on sex change. Custom goals per account; cleared on sign-out, expiry, account switch, Reset. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Feedback: lume.feedbackDontAskAgain; sign-out clears. Week footnote: largest remainder. Account name 50 char cap. Unknown numbers show a dash, never zero. Label scan: Save blocked while energy, protein, carbs or fat blank. Body weight band 30 to 300 kg; note 140 chars. Row 36 @3x resized 1.5 times @2x. Live AI only in row 20 and owner checks, 30 a day. Signed-out resume never targets /onboarding/done or /onboarding/paywall; signed-in Done also refused. Done and Measurements gesture back disabled. Jev advisory only. Max 5 steps per prompt. English only per Isa's 25 Nov override. Soak hunts follow the notes order, not Jev's picks.
+Calorie floor 1500 (1200 female); target raised never lowered on sex change. Custom goals per account; cleared on sign-out, expiry, account switch, Reset. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics and notifications off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default; steps read only. Feedback: lume.feedbackDontAskAgain; sign-out clears. Week footnote: largest remainder. Account name 50 char cap. Unknown numbers show a dash, never zero. Label scan: Save blocked while energy, protein, carbs or fat blank. Body weight band 30 to 300 kg; note 140 chars. Row 36 @3x resized 1.5 times @2x. Live AI only in row 20 and owner checks, 30 a day. Signed-out resume never targets /onboarding/done or /onboarding/paywall; signed-in Done also refused. Done and Measurements gesture back disabled. Jev advisory only. Max 8 steps per prompt. English only per Isa's 25 Nov override. Soak hunts follow the notes order, not Jev's picks.
 
 ## Gotchas
 nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; default shell is Node 24. TZ Australia/Adelaide. Jest: --selectProjects render BEFORE --ci. LUME_TEST_DATABASE_URL=postgres://localhost:5432/lume_test_local?sslmode=disable for Go and verify. Go needs -count=1. New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. zsh: quote globs. Read branch from .git/HEAD. The 'tests not run' flag fires on clean hunts with no file change.
@@ -47,4 +48,4 @@ nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; default shell is Node 24. 
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 539 onboarding bug fixed (Measurements swipe back); 540 clean; 541 tabs layout clean; 542 food.tsx bug fixed (fibre dash), counter reset; 543 food follow-up and gym.tsx read (running).
+414 to 469 build; 470 to 488 fixes; checkpoints 485, 489, 506, 511, 521, 533, 538; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 to 518 preview, done, dietary; 520 resume fix; 522 to 528 hunts; 529 to 532 measurements and targets; 534 paywall clean; 535 welcome clean; 536 to 537 signup; 539 onboarding bug fixed; 540 clean; 541 tabs layout clean; 542 food.tsx fibre bug fixed (dash), counter reset; 543 food follow-up green, gym.tsx clean, counter 1; 544 index.tsx read (running).
