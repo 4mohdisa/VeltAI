@@ -1,50 +1,53 @@
-# Lume Loop Notes: Phase 4 (round 676)
+# Lume Loop Notes: Phase 4 (round 677)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code. Prompts max 5 numbered steps.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. Never touch src/components/body, BODY3D_PLAN.md or body3d. No git by Claude Code.
 
 ## Status
-- BUILT: 20 (owner check pending), 36, 39 (data only), 41 (owner check pending), 42.
+- Reopened 8 Dec (Isa, overrides older notes): rows 42, 36, 39, 41 are PARTIAL until every what-to-do item is verified in code and tests. Order: 42, 36, 39, 41.
 - Rows 37 and 38: BODY3D_PLAN.md (branch body3d), not this loop.
-- Row 31 soak counter: 0. Last checkpoint green at 675 (tsc 0; Jest 773 suites, 6,251 tests).
+- Row 39: data only (weigh-ins, bodyProgressInputs).
+- Row 20 BUILT (owner check pending). Row 31 soak counter 0.
+- Last green checkpoint 675: tsc 0 errors, Jest 773 suites, 6,251 tests.
 
 ## Next
-1. Round 676: soak Home (src/app/(tabs)/index.tsx). Clean round counts as 1.
-2. Then Food tab, then Settings and its sub screens.
-3. Stop only when every row is BUILT or EXACT and the soak exit rule (10 clean rounds) is met.
+1. Round 677: audit row 42 against its what-to-do items, fix gaps.
+2. Then rows 36, 39, 41 the same way.
+3. Then soak Food tab (src/app/(tabs)/food.tsx), then Settings and sub screens.
+4. Stop only when every row is BUILT or EXACT and 10 clean soak rounds are met.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Device checks rows 36, 39, 41, 42 (kg and lb weigh-ins). TRIAL_DAYS 7 vs App Store. Native review of es and fr customFood.calorieError. Live Gemini photo scan on new default. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Strava API Agreement. WHOOP logo zip and Apple Health artwork (row 41). Lines 269 to 271 overlap: merge once Isa acts. Reminders on by default. CLAUDE.md Phase 4 line: Isa to change to English only. Device check for two back taps in one frame (673).
 
 ## Blocked on Isa (do not retry)
-Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume wording; aiBrain consent push; label scan router.back; app-wide double back; continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; energy This week vs Training; useGymRange midnight; kcal per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap; calorie target card before targets; cuisine POST check; heavy user on low target; no way back to recommendation; signed-out links; 0 eaten for unlogged days (history.tsx:79); kJ on kcal-only screens (history.tsx:167, :183); meals today follows Food tab day; failed first streak read dash vs Gym numbers; calendar icon shared by Thinking of leaving and Weekly summary; 'day streak' caption under the dash; guard Clerk calls in signup.tsx.
+Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migrations; log bounds; non-ASCII digits; minus sign; unknown units; whole-gram chips; Clerk; SDK 57; npm audit; nested screens; streak for imports; Ask Lume wording; aiBrain consent push; label scan router.back; app-wide double back; continue double tap; saveScannedItem check; privacy AI switch; saved meals servings; unread queue; deep links; meal history back pill; privacy Back; food tab Retry; useEnergyRange week check; sex and target weight gate; week carbs and fibre per source; subscription Try again and restore lag; consent-date read; preferences dash wording; energy This week vs Training; useGymRange midnight; kcal per 100 g when kJ chosen; one-tap plus double tap; 66 lb lower bound; onboarding cuisine cap; calorie target card before targets; cuisine POST check; heavy user on low target; no way back to recommendation; signed-out links; 0 eaten for unlogged days (history.tsx:79); kJ on kcal-only screens (history.tsx:167, :183); meals today follows Food tab day; failed first streak read dash vs Gym numbers; calendar icon shared by Thinking of leaving and Weekly summary; 'day streak' caption under the dash; guard Clerk calls in signup.tsx; WHOOP terms and Apple artwork licence; kJ preference.
 
 ## Parked (post launch)
 - Signup and onboarding: old code on different email; placeholders untranslated; 1024 px originals not in repo; es and fr missing keys.
-- Navigation and paywall: onboarding or paywall over tabs; trial line says 7 days from code.
-- Food and forms: double tap calls replace twice; barcode overlay hides Close up to 15 s; typed forms not checked; Unsave may carry previous account's dish id (saved.tsx:73-74, :109).
-- Gym: session.tsx '?' (:161) and em dash (:412); volume counts unknown planned as 0; em dash in exercise-progress, log-session, celebration; freeze sheet '0-day streak'; useGymRange old range after midnight; new-template.tsx:43 weight with no unit shows kg; deleted workout keeps old schedule copy.
-- Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts; muscleName repeats muscleLabel; history indent; GlassBackButton and GlassCloseButton share one guard (hook candidate).
-- Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; spinners have no screen reader label; Insights failed dismiss returns on next read.
+- Navigation and paywall: onboarding or paywall over tabs; trial line says 7 days from code; paywall retryPlans no alive guard; same-frame double tap risk in signup.tsx and paywall.tsx.
+- Food and forms: barcode overlay hides Close up to 15 s; typed forms not checked; Unsave may carry previous account's dish id (saved.tsx:73-74, :109).
+- Gym: session.tsx '?' (:161) and em dash (:412); volume counts unknown planned as 0; em dashes in exercise-progress, log-session, celebration, new-template.tsx:40-41; freeze sheet '0-day streak'; useGymRange old range after midnight; new-template.tsx:43 weight with no unit shows kg; deleted workout keeps old schedule copy.
+- Home: Today's plan '0 kcal' when target missing (index.tsx:288); Log gym session double toast.
+- Cleanup: wholeNumber in 3 screens; RecipesList and SavedMealsList; three Gemini clients; expo-router mocks; calendar header split(''); history.tsx labelFor and isoDaysAgo repeat localDate.ts; muscleName repeats muscleLabel; history indent; GlassBackButton, GlassCloseButton and GlassButtons share one guard (hook candidate).
+- Screens: calories card hides on failed read; net 0 shows +0; training re-read flashes skeleton; Summary gym week stale; Plan card '?? 0'; Goals Reset shows done; spinners have no screen reader label; Insights failed dismiss returns on next read; Profile label hard-coded English.
 - profile/index.tsx lines 96 and 99 set state during render (left as is).
 - Muscle names English in every language (needs decision).
 - Weigh-ins: future date accepted; non lb read as kg; 661.4 lb accepted.
-- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass has no own test file; Settings streak later-refresh-failure case.
+- Test gaps: onboardingTargetsMissingMeasurements lacks deriveTargets null guard test; goalsWeighInHistory passes without API call; useHealthBodyMass no own test file; Settings streak later-refresh-failure case.
 - Settings unknown stat reads 'em dash, Longest' to screen readers; streak detail reading order.
 - Strava connect, streak Try again and Settings have no busy indicator while reading.
-- signup.tsx Clerk calls and paywall.tsx retryPlans: same-frame double tap risk.
-- delete-account.tsx: quick double tap across two frames on Continue can skip the 'what gets deleted' step. Typing DELETE still required.
+- delete-account.tsx: quick double tap across two frames on Continue can skip 'what gets deleted'. Typing DELETE still required.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. kg/lb preference reset on account switch: unchecked. label-scan.tsx may keep a captured photo across account switch: unchecked. My dishes Unsave across account switch: unchecked. training-days.tsx:40 Continue may double push Cuisine. signup.tsx Clerk calls rely on busy state. paywall.tsx retryPlans: no alive guard.
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. kg/lb preference reset on account switch: unchecked. label-scan.tsx may keep a captured photo across account switch: unchecked. My dishes Unsave across account switch: unchecked. training-days.tsx:40 Continue may double push Cuisine.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0, fixed test first. Clean soak rounds run tsc and the changed file's tests only. Checkpoint rounds run full tsc and full Jest, no file changes, not counted. Red checkpoint keeps counter at 0. Account switch uses inline useSyncExternalStore. Link rows in SettingsList honour disabled. Unknown figures go through figureText and isKnownFigure (en dash). Double push fix: usePushOnce from src/lib/nav.ts. A flagged report gets one follow-up round. Find check excludes ./.git and ./node_modules. Frame guard for back and close buttons is a pending ref with requestAnimationFrame. Round 676 prompt cut to 5 steps after the 6-step prompt was rejected.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. English only (Isa, 25 Nov). Soak bug resets counter to 0, fixed test first. Clean soak rounds run tsc and the changed file's tests only. Checkpoint rounds run full tsc and full Jest, not counted. Red checkpoint keeps counter at 0. Double push fix: usePushOnce from src/lib/nav.ts. A flagged report gets one follow-up round. Find check excludes ./.git and ./node_modules.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci; exact paths. Never toEqual on render nodes. Keying a screen remounts it. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock, or Jest hangs. Targets tests need a SafeAreaProvider wrapper. No git for Claude Code: check changed files with a /tmp marker and find -newer, skipping ./.git and node_modules. Rest-day label is 'rest day'.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci; exact paths. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock, or Jest hangs. Targets tests need a SafeAreaProvider wrapper. No git for Claude Code: use a /tmp marker and find -newer, skipping ./.git and node_modules.
 
 ## Soak
-Counter 0. Log: loop/SOAK_READ_phase4.md (append only). Done and clean or fixed: all gym and food files in src/app, insights.tsx, legal screens, onboarding (all screens), signup.tsx, paywall.tsx, profile/about.tsx, profile/index.tsx, profile/account.tsx, profile/delete-account.tsx, GlassBackButton, GlassCloseButton. Open: tabs (Home first, then Food) and Settings.
+Counter 0. Log: loop/SOAK_READ_phase4.md (append only). Clean or fixed: gym and food files in src/app, insights.tsx, legal screens, onboarding (all), signup.tsx, paywall.tsx, profile/about.tsx, profile/index.tsx, profile/account.tsx, profile/delete-account.tsx, GlassBackButton, GlassCloseButton. Open: tabs (Home done in 676 with fix, Food next), Settings.
 
 ## Loop log
-649 to 652: onboarding double pushes fixed, counter reset. 653: checkpoint red (mock), fixed 654. 655, 658, 661, 664, 666, 668: checkpoints green. 656, 657, 659, 660, 662, 665, 667: fixes, counter reset. 663: paywall.tsx clean. 669 to 671: about, index, account clean. 672 to 674: delete-account, GlassBackButton, GlassCloseButton double back fixed, counter reset. 675: checkpoint green. 676: soak Home issued (prompt rewritten to 5 steps after rejection).
+649 to 652: onboarding double pushes fixed. 653: checkpoint red (mock), fixed 654. 655, 658, 661, 664, 666, 668, 675: checkpoints green. 656, 657, 659, 660, 662, 665, 667, 672 to 674, 676: fixes, counter reset. 663, 669 to 671: clean. 677: row 42 audit (reopened rows).

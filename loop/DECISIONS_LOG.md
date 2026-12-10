@@ -22025,3 +22025,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:13 Round 676 prompt rewritten to 5 numbered steps (the loop script limit), replacing the rejected 6-step prompt.
 - 2026-12-11 06:13 Brief's 8-step limit is overridden by the loop script's 5-step limit for this round.
 - 2026-12-11 06:13 Soak Home first, as set in the notes; a clean round counts toward the soak.
+- 2026-12-11 06:16 Chose row 42 audit because Isa's 8 Dec override reopens rows 42, 36, 39 and 41 and sets the order 42, 36, 39, 41. Older BUILT statuses in the notes are overridden.
+- 2026-12-11 06:16 Set rows 42, 36, 39 and 41 to PARTIAL until each numbered item is verified, per the strict rule in the brief.
+- 2026-12-11 06:16 Kept the Food tab soak behind the reopened rows, since the override says never choose stop while any row is DIFFERENT or PARTIAL and gives the order.
+- 2026-12-11 06:16 Kept rows 37 and 38 out of this loop (BODY3D_PLAN.md, branch body3d).
