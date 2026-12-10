@@ -5,7 +5,7 @@
 // and supplied by the caller. design/Lume App.html has no counterpart. Screens
 // place it ABOVE whatever the device already had, so local data stays visible and
 // is labelled rather than presented as current.
-import { View, type ViewStyle } from 'react-native';
+import { ActivityIndicator, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
@@ -21,14 +21,17 @@ export type LoadFailedNoticeProps = {
    *  fetch layer does not supply one. */
   message: string;
   onRetry?: () => void;
+  /** The read is running again: a spinner read out as `message` stands in for the alert
+   *  icon, and Try again is not offered until it settles. */
+  busy?: boolean;
   style?: ViewStyle;
 };
 
-export function LoadFailedNotice({ message, onRetry, style }: LoadFailedNoticeProps) {
+export function LoadFailedNotice({ message, onRetry, busy = false, style }: LoadFailedNoticeProps) {
   const { t } = useTranslation();
   return (
     <View
-      accessibilityRole="alert"
+      accessibilityRole={busy ? undefined : 'alert'}
       style={[
         {
           flexDirection: 'row',
@@ -42,11 +45,15 @@ export function LoadFailedNotice({ message, onRetry, style }: LoadFailedNoticePr
         style,
       ]}
     >
-      <Icon name="alert-circle-outline" size={16} color={color.secondaryLabel} />
+      {busy ? (
+        <ActivityIndicator size="small" color={color.secondaryLabel} accessibilityLabel={message} />
+      ) : (
+        <Icon name="alert-circle-outline" size={16} color={color.secondaryLabel} />
+      )}
       <Text variant="footnote" color={color.secondaryLabel} style={{ flex: 1 }}>
         {message}
       </Text>
-      {onRetry ? (
+      {onRetry && !busy ? (
         <Pressable
           onPress={onRetry}
           haptic={false}

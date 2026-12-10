@@ -108,11 +108,22 @@ function useHydration(hydrate: () => Promise<void>): { isLoading: boolean; error
         }),
     [hydrate],
   );
+  // The refetch running now, if any: what it reads and for whom. A second refetch of the same
+  // read for the same account starts no other: `isLoading` shows on the next render only, so a
+  // second tap in the same frame would read again. Only the refetch that set the mark clears
+  // it, so one left over from an earlier day or account never frees a later one. The read on
+  // mount sets no mark: a refresh over a first read that is slow still reads again.
+  const refetching = useRef<{ hydrate: () => Promise<void>; account: typeof account } | null>(null);
   const refetch = useCallback(() => {
-    setIsLoading(true);
     const startedAs = queueAccount();
-    void run(() => queueAccount() === startedAs);
-  }, [run]);
+    if (refetching.current?.hydrate === hydrate && refetching.current.account === startedAs) return;
+    const mark = { hydrate, account: startedAs };
+    refetching.current = mark;
+    setIsLoading(true);
+    void run(() => queueAccount() === startedAs).finally(() => {
+      if (refetching.current === mark) refetching.current = null;
+    });
+  }, [run, hydrate]);
   useEffect(() => {
     let alive = true;
     void run(() => alive);

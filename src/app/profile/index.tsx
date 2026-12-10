@@ -144,8 +144,14 @@ function Profile() {
       >
         {/* The streak read failed, so the card below is showing whatever the
             device already had. Label it rather than let it pass as current.
-            Try again says it is reading: the notice leaves until the read settles. */}
-        {!gymLoading && gymError ? <LoadFailedNotice message={t('profile.loadFailed')} onRetry={refetchGym} /> : null}
+            Try again says it is reading: a spinner stands in for it until the read settles. */}
+        {gymError ? (
+          <LoadFailedNotice
+            busy={gymLoading}
+            message={t(gymLoading ? 'dashboard.streakLoading' : 'profile.loadFailed')}
+            onRetry={refetchGym}
+          />
+        ) : null}
 
         {/* Title block — the name only appears here; the avatar below carries no
             second copy of it. Before hydration there is no name, and a

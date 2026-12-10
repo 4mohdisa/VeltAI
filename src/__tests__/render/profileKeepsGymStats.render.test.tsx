@@ -119,6 +119,45 @@ test('one tap on Try again reads once; while it reads, the notice and its button
   expect(mockStreak.mock.calls.length).toBe(readsBefore + 1);
 });
 
+const tryAgainIn = (tree: ReactTestRenderer) =>
+  findAll(tree, (p) => p.accessibilityLabel === en.common.tryAgain && typeof p.onPress === 'function');
+const spinners = (tree: ReactTestRenderer) => findAll(tree, (p) => p.accessibilityLabel === en.dashboard.streakLoading);
+const STREAK = { current_streak: 4, longest_streak: 9, total_days: 21, freeze_used: false, last_gym_date: null, last_freeze_date: null };
+
+test('two taps on Try again in the same frame read the streak once', async () => {
+  mockStreak.mockImplementation(badRequest);
+  const tree = await renderProfile();
+  const readsBefore = mockStreak.mock.calls.length;
+
+  const tap = tryAgainIn(tree)[0].props.onPress as () => void;
+  act(() => {
+    tap();
+    tap();
+  });
+  await settle();
+  // Was 2 more: the shared read hook started a second read over the one running.
+  expect(mockStreak.mock.calls.length).toBe(readsBefore + 1);
+});
+
+test('while Try again reads, a spinner says the streak is loading, and it goes when the read lands', async () => {
+  mockStreak.mockImplementation(badRequest);
+  const tree = await renderProfile();
+  expect(spinners(tree)).toHaveLength(0);
+
+  let land: (streak: typeof STREAK) => void = () => undefined;
+  mockStreak.mockImplementation(() => new Promise((resolve) => (land = resolve)));
+  act(() => (tryAgainIn(tree)[0].props.onPress as () => void)());
+  expect(spinners(tree).length).toBeGreaterThan(0);
+  expect(tryAgainIn(tree)).toHaveLength(0);
+
+  await settle();
+  expect(spinners(tree).length).toBeGreaterThan(0);
+  await act(async () => land(STREAK));
+  await settle();
+  expect(spinners(tree)).toHaveLength(0);
+  expect(String(stats(tree)[0].props.value)).toBe('9');
+});
+
 test('a failed first gym read shows a dash for the streak stats, not 0', async () => {
   mockStreak.mockImplementation(badRequest);
   const tree = await renderProfile();

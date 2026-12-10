@@ -22124,3 +22124,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 06:43 Chose streak Try again first because it is the open soak item in the notes and is small.
 - 2026-12-11 06:43 Kept full checkpoint for after the next fix, since round 694 was green and only one file set changes.
 - 2026-12-11 06:43 Notes trimmed to the open items so the reply stays short.
+- 2026-12-11 06:44 Chose the busy indicator and double tap guard first: it is the open soak item from 695 and the report flagged a real same frame double read.
+- 2026-12-11 06:44 Soak counter stays 0: 695 changed only a test, and the busy indicator change must be soaked before it counts as clean.
+- 2026-12-11 06:44 Full checkpoint runs after the busy indicator fix, because the last full run was 694 and the shared hook changes.
+- 2026-12-11 06:44 Prompt capped at 5 numbered steps to match the loop limit that rejected the earlier 8 step prompt.
+- 2026-12-11 06:44 Spinner label stays English only per Isa's 25 Nov override, even though CLAUDE.md still mentions es and fr.
