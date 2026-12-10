@@ -21390,3 +21390,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 13:42 Chose the signup follow-up first: the report itself says only one signup test file ran, so the same task gets its one allowed follow-up round.
 - 2026-12-10 13:42 Parked the stale code after 'Use a different email', the Verify-during-Resend gap and hard-coded sample placeholders; none is a core function and English only is in force.
 - 2026-12-10 13:42 Added the branch and no-git rule to the prompt after the earlier rejection.
+- 2026-12-10 13:43 Round 537 signup follow-up was clean (84 of 84 render tests pass, tsc 0, eslint 0), so the soak counter goes from 0 to 1.
+- 2026-12-10 13:43 Chose the full Jest checkpoint: the last full run (round 533) came before the round 536 keyboard double submit fix, and the round 537 report recommends it.
+- 2026-12-10 13:43 The NEXT list still says to hunt paywall.tsx, but the log shows it was done clean at round 534. Not repeated.
+- 2026-12-10 13:43 The four Targets render tests were covered by the round 532 follow-up and the round 533 full run, so they are not repeated separately.
+- 2026-12-10 13:43 Row 31 stays PARTIAL until the counter reaches 10. Stop is not allowed while it is PARTIAL.

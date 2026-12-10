@@ -1,18 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 537)
+# Lume Loop Notes: Phase 4 (round 538)
 
-NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Never import or run scripts/trimOnboardingPng.js. Max 5 numbered steps per prompt. Rows say built or checked, never verified. English only (Isa 25 Nov).
+NOT FINISHED. Branch loop/phase4 only. Never use ask. Never stop while a row is DIFFERENT or PARTIAL. No git by manager or Claude Code. Never touch src/components/body or body figure code. Never import or run scripts/trimOnboardingPng.js. Max 5 numbered steps per prompt. English only (Isa 25 Nov).
 
 ## Status
 - BUILT: 42; 39 (data only, device checks pending); 36 (device check pending); 41 (owner check pending); 20 (live label scan passed 513; photo scan owner check pending).
-- PARTIAL: 31 soak, counter 0 of 10. Round 536 found a keyboard double submit on signup.tsx and fixed it, so the counter reset.
-- 533 checkpoint CLEAN: tsc 0 errors, Jest 746 suites, 6,148 tests pass.
+- PARTIAL: 31 soak, counter 1 of 10 (537 signup follow-up CLEAN).
+- 533 checkpoint green: tsc 0 errors, Jest 746 suites, 6,148 tests. No full run since the 536 signup fix.
 
 ## Next
-1. Round 537: run all signup render tests together, one tsc, eslint on signup.tsx. This is the one allowed follow-up for the signup hunt.
-2. A CLEAN hunt adds 1 to the counter. A new bug resets it to 0.
-3. Then hunt src/app/onboarding/paywall.tsx.
-4. Then the four Targets render tests not run after round 531.
-5. Soak to 10 of 10, then stop only when every row is BUILT or EXACT.
+1. Round 538: full checkpoint. npx tsc --noEmit and npx jest --ci. A clean result adds 1 to the counter (2 of 10).
+2. A CLEAN hunt adds 1. A new bug resets the counter to 0.
+3. Next hunt: the next onboarding screen not yet read in this pass. paywall.tsx was done clean at 534.
+4. Soak to 10 of 10, then stop only when every row is BUILT or EXACT.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
 Row 36 @2x and @3x device check incl. stretch. Row 41 WHOOP terms and logo, Apple Health artwork and icon, Strava button and files, Strava agreement, gym logo device check. Row 39 wording, failure lines, kg/lb log, real Health body mass. Goals 66 lb. Three custom food. Gemini live photo scan on new default; confirm prices. Rotate Gemini test key. Maestro install. E2E account. Hosted migrations. Native review of es and fr customFood.calorieError. Row 42 device check. Haptic and Reduce Motion on done (device). Done swipe-back cannot be used on device. Isa to confirm: Done refused for signed-in users too. Device check: Done hand-off removes onboarding stack. Training days stored on device only (needs backend field, Isa decides). Confirm App Store trial is 7 days (paywall uses TRIAL_DAYS). Confirm language rule for new strings.
@@ -48,4 +47,4 @@ nvm use 22 or PATH ~/.nvm/versions/node/v22.23.5/bin; TZ Australia/Adelaide. Jes
 Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Energy equal intake and burn shows blue. CHECKPOINT_phase4.md not git ignored. 661.4 lb accepted. Server weigh-in future date accepted. 1024 px onboarding originals not in repo. Training days never reach the server. Label scan prompt untested against live Gemini. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories.
 
 ## Loop log
-414 to 469 build; 470 to 488 fixes; 485, 489, 506, 511 checkpoints; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 soak 3; 516 to 518 preview, done, dietary; 520 resume fix; 521 checkpoint green (746 suites, 6,144 tests); 522 to 528 hunts; 529 measurements BUG FIXED; 530 measurements clean; 531 targets BUG FIXED; 532 Targets follow-up clean; 533 checkpoint green (6,148 tests, tsc 0); 534 paywall CLEAN; 535 welcome CLEAN; 536 signup hunt BUG FIXED (keyboard double submit, counter reset); 537 signup follow-up (running).
+414 to 469 build; 470 to 488 fixes; 485, 489, 506, 511 checkpoints; 497 Row 39 BUILT; 499 Row 41 audit; 508 and 509 Row 36 BUILT; 510 soak clean; 513 Row 20 live label scan passed; 515 soak 3; 516 to 518 preview, done, dietary; 520 resume fix; 521 checkpoint green (746 suites, 6,144 tests); 522 to 528 hunts; 529 measurements BUG FIXED; 530 measurements clean; 531 targets BUG FIXED; 532 Targets follow-up clean; 533 checkpoint green (6,148 tests, tsc 0); 534 paywall CLEAN; 535 welcome CLEAN; 536 signup hunt BUG FIXED (keyboard double submit, counter reset); 537 signup follow-up CLEAN (84 of 84 render tests, counter 1); 538 full checkpoint (running).
