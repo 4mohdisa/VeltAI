@@ -21675,3 +21675,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:20 Checkpoint chosen because the loop note for this round asks for a full type check and full app suite with no file changes.
 - 2026-12-11 01:20 Checkpoints are not soak rounds, so the soak counter stays at 0 of 10 after the round 598 reset.
 - 2026-12-11 01:20 Jev's 86 percent run signal agrees with the choice. No reason to override it.
+- 2026-12-11 01:22 Round 599 checkpoint green (tsc 0, Jest 754 suites, 6,198 tests), so the soak counter starts at 0 of 10 for round 600.
+- 2026-12-11 01:22 Chose the Settings screen because the Apple Health row and heart glyph fix are the most recent edits near it.
+- 2026-12-11 01:22 Clean rounds run no tests, per the notes. Bug rounds run only the new test and tsc.
+- 2026-12-11 01:22 Row 41 stays BUILT with owner check pending (WHOOP and Apple Health artwork). Owner steps are not blocking.
+- 2026-12-11 01:22 Strava busy spinner and new-recipe.tsx account switch stay on the list for later soak files.
+- 2026-12-11 01:22 Kept the prompt to 5 numbered steps. The loop rejected the last one for having 6, and the brief allows 8, so 5 satisfies both.
+- 2026-12-11 01:22 Round 600 is a soak read of src/app/profile/index.tsx, the next file in the notes. It also checks the Apple Health heart glyph, which the last report still listed as open at line 191.
+- 2026-12-11 01:22 Counter stays 0 of 10 until the report confirms a clean round. A clean round moves it to 1; a bug resets it to 0.
+- 2026-12-11 01:22 Notes condensed to fit the 600 word limit. The Blocked on Isa list and owner checks are kept, only shortened.

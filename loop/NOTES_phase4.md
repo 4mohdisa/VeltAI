@@ -1,16 +1,16 @@
-# Lume Loop Notes: Phase 4 (round 599)
+# Lume Loop Notes: Phase 4 (round 600)
 
-NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git writes. Prompts: max 5 numbered steps. One follow-up per flagged task.
+NOT FINISHED. Branch loop/phase4 only. Never ask. Never stop while a row is DIFFERENT or PARTIAL. No git writes. Prompts: max 5 numbered steps (loop limit). One follow-up per flagged task.
 
 ## Status
 - BUILT: 20 (owner check pending), 36, 39, 41 (owner check pending: WHOOP and Apple Health artwork), 42.
 - PARTIAL: none.
-- Row 31 soak: counter 0 of 10. Reset at 598 (setAppleHealth race fixed). Last full checkpoint 596 green: tsc 0, Jest 754 suites, 6,195 tests, Go race 50 packages ok.
+- Row 31 soak: 0 of 10. Round 599 checkpoint green: tsc 0, Jest 754 suites, 6,198 tests. Go race 50 packages ok (round 596).
 - Rows 37 and 38 are in BODY3D_PLAN.md (branch body3d). Never touch src/components/body.
 
 ## Next
-1. Round 599: checkpoint. Full tsc and full app Jest, no file changes. Report failures only.
-2. Then soak from counter 0: one new file per round, clean rounds run no tests, until counter 10 of 10.
+1. Round 600: soak src/app/profile/index.tsx, check the Apple Health heart glyph (line 191). Clean: no tests, counter +1. Bug: fix, one test, counter 0.
+2. One new file per soak round until counter 10 of 10.
 3. Then stop if every row is BUILT or EXACT.
 
 ## Owner checks (OWNER_CHECKS_phase4.md)
@@ -36,10 +36,10 @@ Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk firs
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects before --ci; exact paths; zsh needs an array for several paths. Go needs -count=1 and LUME_TEST_DATABASE_URL on the command line (lume_test_local, localhost). New en-only keys go on ENGLISH_ONLY. A 500 is retried, so failing reads use 400. Never sed with && in a replacement. Never git stash. Never toEqual on render nodes. Every file under assets/brand must be in BRAND_ASSETS.md with its SHA-256.
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Signing out mid-form also clears label scan and custom food (accepted). Strava connect has no busy spinner. Heart glyph on Apple Health toggle row (src/app/profile/index.tsx:191): confirm and replace. new-recipe.tsx account switch: unchecked.
+Carbs floored at 0. Setting change during launch read can lose. addUnread replaces newer with older. Shared useApi: older read can land after newer. Training days never reach server. Whole-pound weights read back 0.1 lb off. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens its screen. Whether kg/lb preference resets on account switch: not checked. Signing out mid-form also clears label scan and custom food (accepted). Strava connect has no busy spinner. new-recipe.tsx account switch: unchecked (soak candidate).
 
 ## Loop log
-566 Go race green; 567 Row 42 BUILT; 568 Row 36 BUILT; 570 checkpoint green; 572 Row 39 BUILT; 577 Strava Connect button; 578 Powered by Strava logo; 579 label scan account switch; 581 custom-food account switch; 584 Apple Health glyph fixed; 585 checkpoint green; 586 row 41 parked as owner check; 587 new-recipe.tsx account switch fix; 590 quick-add account switch fix; 591 body weight entry check green; 592 gym exercise-progress closed; 593 history.tsx rewritten; 594 history.tsx clean; 595 heart glyph fixed on leaving row, counter reset to 0; 596 checkpoint green; 597 soak read integrations.tsx clean; 598 setAppleHealth session race real, fixed in src/lib/health/index.ts, 3 new tests pass, counter reset to 0; 599 checkpoint (in progress).
+566 Go race green; 567 Row 42 BUILT; 568 Row 36 BUILT; 570 checkpoint green; 572 Row 39 BUILT; 577 Strava Connect button; 578 Powered by Strava logo; 579 label scan account switch; 581 custom-food account switch; 584 Apple Health glyph fixed; 585 checkpoint green; 586 row 41 parked as owner check; 587 new-recipe.tsx account switch fix; 590 quick-add account switch fix; 591 body weight entry check green; 592 gym exercise-progress closed; 593 history.tsx rewritten; 594 history.tsx clean; 595 heart glyph fixed on leaving row, counter reset to 0; 596 checkpoint green; 597 soak read integrations.tsx clean; 598 setAppleHealth session race fixed, counter reset to 0; 599 checkpoint green (754 suites, 6,198 tests); 600 soak round issued: profile/index.tsx and Apple Health heart glyph check.
 
 ## Soak
-Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: one new file per round after the checkpoint, no tests on clean rounds.
+Counter 0 of 10. Log: loop/SOAK_READ_phase4.md. Next: one new file per round, no tests on clean rounds.
