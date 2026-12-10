@@ -21672,3 +21672,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 01:19 Round 598 is the one allowed follow-up for the flagged setAppleHealth race, so the soak counter stays at 1 of 10 until it is closed.
 - 2026-12-11 01:19 Apple Health read scope not changed: Isa has not answered, so it stays on Blocked and is not retried.
 - 2026-12-11 01:19 Soak continues one file per round after 598; full checkpoint kept for a later round.
+- 2026-12-11 01:20 Checkpoint chosen because the loop note for this round asks for a full type check and full app suite with no file changes.
+- 2026-12-11 01:20 Checkpoints are not soak rounds, so the soak counter stays at 0 of 10 after the round 598 reset.
+- 2026-12-11 01:20 Jev's 86 percent run signal agrees with the choice. No reason to override it.
