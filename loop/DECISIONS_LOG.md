@@ -21339,3 +21339,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-10 10:41 Chose the cuisine hunt over a soak round: the soak counter is at 3 of 10 and the onboarding steps are still being checked in order.
 - 2026-12-10 10:41 Training days server gap goes to OWNER_CHECKS_phase4.md as Isa's decision, not a code fix, because it needs a backend field.
 - 2026-12-10 10:41 Training days hunt round 526 counted as CLEAN: no code change, so the soak counter moves from 2 to 3 of 10.
+- 2026-12-10 10:42 Cuisine.tsx hunt in round 527 was CLEAN per Claude Code report; soak counter goes from 3 to 4 of 10.
+- 2026-12-10 10:42 Type check is a closing check; it runs alone this round, then measurements.tsx hunt next round (speed rule: no two closing checks in a row).
+- 2026-12-10 10:42 Jev (run 85%) agrees with continuing; no reason to override.
