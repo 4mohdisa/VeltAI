@@ -22204,3 +22204,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-11 07:14 Checkpoint rounds do not add to the soak counter. Rounds 710 and 711 count once this checkpoint is green.
 - 2026-12-11 07:14 Corrected the report's counter numbers: the counter was 1 after round 709, not 2 at 710 and 3 at 711. SOAK_READ_phase4.md is append only, so the correction is recorded here, not by editing that file.
 - 2026-12-11 07:14 Schedule card busy state (MyScheduleCard.tsx) is next, in round 713.
+- 2026-12-12 00:00 Round 712 checkpoint is red for one test: the pattern in hydrationErrorScreens.test.ts does not read conditional messages. Fixed in the test, not the screen, because the screen shows the correct failed text.
+- 2026-12-12 00:00 Schedule card busy state (MyScheduleCard.tsx) waits until the checkpoint is green, so the next round is not a second closing check on a red gate.
+- 2026-12-12 00:00 Soak counter stays at 1: rounds 710 and 711 are clean by exact path but count only after a green checkpoint. Round 712 does not count.

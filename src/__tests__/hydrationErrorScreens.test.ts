@@ -51,26 +51,50 @@ test('a failed food read no longer hides rows the device already has', () => {
   expect(s).toMatch(/if \(itemCount === 0\) return \[\]/);
 });
 
+// The streak and Energy screens read through other hooks, so they are not CALLERS, but
+// their notices make the same promise about their copy.
+const NOTICE_SCREENS = [...CALLERS, 'app/gym/streak.tsx', 'app/energy.tsx'];
+
+/** The copy keys of each notice's message: one for a plain t('key'), and both sides of a
+ *  ternary, as in t(loading ? 'loadingKey' : 'failedKey'). */
+const noticeKeys = (path: string): string[][] =>
+  [...code(src(path)).matchAll(/LoadFailedNotice[^>]*?message=\{t\(([^)]*)\)\}/g)].map((m) =>
+    [...m[1].matchAll(/'([^']+)'/g)].map((k) => k[1]),
+  );
+
 test('no screen invents a reason for the failure', () => {
   // The fetch layer supplies no user-facing cause, so the copy must not claim
   // one (no "server", "network down", "500", etc. in the notice messages).
-  for (const path of CALLERS) {
+  for (const path of NOTICE_SCREENS) {
     const messages = [...code(src(path)).matchAll(/LoadFailedNotice[^>]*message="([^"]+)"/g)].map((m) => m[1]);
     for (const msg of messages) {
       expect(msg).toMatch(/^Couldn't load/);
       expect(msg).not.toMatch(/server|network|offline|500|timeout/i);
     }
   }
-  const copy = (locale: string, path: string) =>
+  const copy = (locale: string, path: string): string =>
     path.split('.').reduce((node, key) => node[key], JSON.parse(src(`lib/i18n/locales/${locale}.json`)));
-  const keys = CALLERS.flatMap((path) =>
-    [...code(src(path)).matchAll(/LoadFailedNotice[^>]*message=\{t\('([^']+)'\)\}/g)].map((m) => m[1]),
-  );
-  expect(keys).toContain('dashboard.streakLoadError');
-  for (const key of keys) {
-    expect(copy('en', key)).toMatch(/^Couldn't load/);
-    expect(copy('en', key)).not.toMatch(/server|network|offline|500|timeout/i);
-    expect(copy('es', key)).toMatch(/\S/);
-    expect(copy('fr', key)).toMatch(/\S/);
+  const failedKeys: string[] = [];
+  for (const path of NOTICE_SCREENS) {
+    const notices = noticeKeys(path);
+    // Every notice on the screen is read: one in a form this cannot read fails here, not silently.
+    const rendered = code(src(path)).match(/<LoadFailedNotice/g)?.length ?? 0;
+    expect({ path, read: notices.length }).toEqual({ path, read: rendered });
+    expect(rendered).toBeGreaterThan(0);
+    for (const keys of notices) {
+      // Every notice names what failed. Its other text, if any, only says it is loading again.
+      const failed = keys.filter((key) => /^Couldn't load/.test(copy('en', key)));
+      expect({ path, keys, failed: failed.length > 0 }).toEqual({ path, keys, failed: true });
+      failedKeys.push(...failed);
+      for (const key of keys) {
+        expect(copy('en', key)).toMatch(/^(Couldn't load|Loading )/);
+        expect(copy('en', key)).not.toMatch(/server|network|offline|500|timeout/i);
+        expect(copy('es', key)).toMatch(/\S/);
+        expect(copy('fr', key)).toMatch(/\S/);
+      }
+    }
   }
+  expect(failedKeys).toEqual(
+    expect.arrayContaining(['dashboard.streakLoadError', 'gym.loadFailed', 'profile.loadFailed', 'dashboard.energyLoadFailed']),
+  );
 });
