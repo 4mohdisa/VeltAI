@@ -1,16 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 715)
+# Lume Loop Notes: Phase 4 (round 716)
 
 NOT FINISHED until every row is BUILT or EXACT and 10 clean soak rounds run in a row. Branch loop/phase4 only. No git by Claude Code. English only. Never touch src/components/body, BODY3D_PLAN.md or body3d.
 
 ## Status
 - Rows 36, 39, 41, 42 BUILT (41 owner check pending). No row DIFFERENT or PARTIAL.
 - Checkpoint 713 GREEN: 777 of 777 suites, 6,328 tests, tsc 0 errors.
-- Round 714 (MyScheduleCard busy state) clean. Soak counter 1.
-- Round 715 (useInsights double dismiss guard) running.
+- Round 714 (MyScheduleCard busy state) clean.
+- Round 715 (useInsights per-id dismiss guard) clean. Soak counter 2.
+- Round 716 running: render tests for AI hub and Food tab against the 715 change.
 
 ## Next
-1. Round 715 result: if clean, counter becomes 2. Check SOAK_READ_phase4.md has the 714 and 715 lines.
-2. Round 716 candidates: stale header comment in hydrationErrorScreens.test.ts (says streak screen is parked); busy state for the next read-type failed notice outside the Gym tab (one screen per round).
+1. Round 716 result: clean makes the counter 3. Check SOAK_READ_phase4.md has lines for 714, 715, 716.
+2. Round 717 candidates: stale header comment in hydrationErrorScreens.test.ts; busy state for the next read-type failed notice outside the Gym tab (one screen per round).
 3. Soak: each clean round adds 1. Need 10 in a row. A red checkpoint resets to 0.
 
 ## Owner checks
@@ -29,7 +30,6 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Cleanup: duplicated guard in GlassBackButton, GlassCloseButton, GlassButtons; Manage subscription guard repeated in subscription.tsx and leaving.tsx; history.tsx labelFor and isoDaysAgo repeat localDate.ts; muscleName repeats muscleLabel; Profile label hard-coded English.
 - Screens: calories card hides on failed read; spinners lack screen reader label; failed Insights dismiss returns; Settings unknown stat reads dash; official Strava button only dims while busy.
 - TodayCard: if the account changes while the logged card is mounted, its 'read landed' flag is not reset (path untested).
-- Anomaly dismiss in aiBrain.ts sends again if called twice for one id.
 - Muscle names English in every language (needs decision).
 - Weigh-ins: future date accepted; 661.4 lb accepted.
 - Test gaps: useHealthBodyMass has no own test file; goalsWeighInHistory passes without API call.
@@ -43,13 +43,13 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer; a slow first read can still be refreshed over. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine. Seven suites print act() warnings (pass today). 'HTTP undefined' in three failure messages: probably a mock, not checked. VoiceOver may read streak spinner text twice (device only). Busy states checked in Jest only, not on a device. Round 712 has no line of its own in the soak log.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts). Flagged report gets one follow-up; second flag parks the leftover. Prompts use one component or one screen per round, at most 5 numbered steps. Streak spinner reuses dashboard.streakLoading; Try again is hidden, not disabled, while the read runs. First read shows the skeleton; only a retry keeps the notice. No new strings during soak. Checkpoints do not add to the soak counter. Round 712 red: fixed in the test, not the screen. Round 715: useInsights double dismiss fixed before the stale header comment (real bug over cleanup).
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts); useInsights dismiss uses one guard per id (round 715). Flagged report gets one follow-up; second flag parks the leftover. Prompts use one component or one screen per round, at most 5 numbered steps. Streak spinner reuses dashboard.streakLoading; Try again is hidden, not disabled, while the read runs. First read shows the skeleton; only a retry keeps the notice. No new strings during soak. Checkpoints do not add to the soak counter.
 
 ## Gotchas
-Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Repo folder is LumeAI, not VeltAI. No git for Claude Code; read .git/HEAD. Run the full suite after any shared hook change. Run hydrationErrorScreens.test.ts after any LoadFailedNotice or copy change (source text test, not caught by exact-path runs). The Gym tab renders several notices with the same failed text; scope matchers to one notice.
+Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Repo folder is LumeAI, not VeltAI. No git for Claude Code; read .git/HEAD. Run the full suite after any shared hook change. Run hydrationErrorScreens.test.ts after any LoadFailedNotice or copy change. The Gym tab renders several notices with the same failed text; scope matchers to one notice.
 
 ## Soak
-Counter 1 after clean round 714. Round 715 pending. Earlier clean rounds 697 to 711 are listed in SOAK_READ_phase4.md and do not count toward the current run of 10. Checkpoints do not count.
+Counter 2 after clean round 715. Round 716 pending. Earlier clean rounds 697 to 711 are listed in SOAK_READ_phase4.md and do not count toward the current run of 10. Checkpoints do not count.
 
 ## Loop log
-653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 711: Food tab, Settings, Privacy, Leaving, streak, insights, Energy, Gym tab, Summary tab, Today card, muscle chart and patterns card busy states. 712: checkpoint RED (conditional message pattern). 713: pattern widened, checkpoint GREEN. 714: schedule card busy state, clean. 715: useInsights double dismiss guard (running).
+653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 711: Food tab, Settings, Privacy, Leaving, streak, insights, Energy, Gym tab, Summary tab, Today card, muscle chart and patterns card busy states. 712: checkpoint RED (conditional message pattern). 713: pattern widened, checkpoint GREEN. 714: schedule card busy state, clean. 715: useInsights per-id dismiss guard, clean. 716: render tests for AI hub and Food tab (running).

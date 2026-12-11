@@ -22220,3 +22220,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:04 Round 714 counted as clean (targeted tests, tsc and eslint green, no screen change beyond the busy state), so the soak counter moves from 0 to 1.
 - 2026-12-12 00:04 Full suite not run this round: it is not a checkpoint round, and the change is one hook with its own test. Checkpoint runs stay on the schedule.
 - 2026-12-12 00:04 No new strings, so no es or fr work is needed this round.
+- 2026-12-12 00:06 Chose the render check first: round 715 changed a shared hook, and the notes say its screen tests were not run yet. A real regression matters more than the stale comment.
+- 2026-12-12 00:06 Kept the soak counter at 2 until round 716 reports; a red check resets it.
+- 2026-12-12 00:06 Kept the stale comment and the next busy state as the next candidates, one per round.
