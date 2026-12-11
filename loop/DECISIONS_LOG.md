@@ -22231,3 +22231,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:15 Unbraced act() grep and CaloriesCard act() warnings are queued for later soak rounds, one per round.
 - 2026-12-12 00:15 Three old node processes noted by Claude Code are left alone; they are not part of this loop's work and killing processes is not needed for progress. Isa to check when convenient.
 - 2026-12-12 00:15 No simulator flow this round: the brief allows simulator runs only in row 23 and the soak rows, and this is a comment-only change.
+- 2026-12-12 00:16 Chose candidate 1: it is the recommended next step, test only, small, and it extends an existing guard to two screens that now show the failed-read notice.
+- 2026-12-12 00:16 Round 719 must not add strings or edit app code, so the soak rule 'no new strings during soak' holds.
+- 2026-12-12 00:16 Header conflict: the brief's CURRENT STATE says rows 36, 39, 41 and 42 were reopened on 8 Dec, but the notes record them as BUILT with fixes and soak rounds since 677 to 691. Treated the reopen as already handled by those rounds, since no row is DIFFERENT or PARTIAL in the notes. Row 39 stays data only and body files stay untouched. Owner checks stay in OWNER_CHECKS_phase4.md.
+- 2026-12-12 00:16 Soak exit still needs 10 clean rounds in a row. Counter is 5 after round 718 (already logged by the report). Round 719 clean makes it 6.
+- 2026-12-12 00:16 Stop is not allowed: rows 36, 39, 41 and 42 are BUILT, but the soak exit rule is unmet and Isa's brief requires 10 clean soak rounds.

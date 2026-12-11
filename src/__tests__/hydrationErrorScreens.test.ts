@@ -1,7 +1,7 @@
 // Failed reads say so, honestly. Reads the screens' source text:
 // - each useHydration caller (CALLERS) renders LoadFailedNotice on a real error,
 //   rather than letting what the store already held pass as current;
-// - on those screens plus the streak and Energy screens (NOTICE_SCREENS), every
+// - on those screens plus the streak, history, freeze and Energy screens (NOTICE_SCREENS), every
 //   notice's message, both sides of a conditional t(loading ? ... : ...) included,
 //   names what failed, claims no cause, and has en, es and fr copy;
 // - since round 712, a notice this file cannot read fails the test, not skips it.
@@ -49,9 +49,9 @@ test('a failed food read no longer hides rows the device already has', () => {
   expect(s).toMatch(/if \(itemCount === 0\) return \[\]/);
 });
 
-// The streak and Energy screens read through other hooks, so they are not CALLERS, but
-// their notices make the same promise about their copy.
-const NOTICE_SCREENS = [...CALLERS, 'app/gym/streak.tsx', 'app/energy.tsx'];
+// The streak, history, freeze and Energy screens read through other hooks, so they are not
+// CALLERS, but their notices make the same promise about their copy.
+const NOTICE_SCREENS = [...CALLERS, 'app/gym/streak.tsx', 'app/gym/history.tsx', 'app/gym/freeze.tsx', 'app/energy.tsx'];
 
 /** The copy keys of each notice's message: one for a plain t('key'), and both sides of a
  *  ternary, as in t(loading ? 'loadingKey' : 'failedKey'). */
