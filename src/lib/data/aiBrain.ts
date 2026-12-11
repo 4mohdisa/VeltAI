@@ -14,6 +14,7 @@ import type { AIAnomaly, AIBrainProfile, AIInsight, MorningBrief } from '@/lib/t
 import { handleUpgradeRequired, isUpgradeRequired } from '@/lib/billing/upgradePrompt';
 import { recordFeatureUse } from '@/lib/feedback/featureUse';
 import { queueSession, subscribe } from '@/lib/offline/queue';
+import { ownerGuard } from '@/lib/ownerGuard';
 import { useMounted } from '@/lib/useMounted';
 import { isAnomalies, isAnswer, isInsights, isMorningBrief, isProfile } from './aiShapes';
 import { readInSession } from './session';
@@ -72,6 +73,8 @@ export function useMorningBrief(): { brief: MorningBrief | null; loading: boolea
 
 type DismissType = 'insight' | 'anomaly';
 
+const sessionGuard = () => ownerGuard(queueSession);
+
 /** The combined insights + anomalies feed with optimistic dismissal.
  *  `refetch` reads the feed again, e.g. from a failed read's Retry. */
 export function useInsights(): {
@@ -126,16 +129,28 @@ export function useInsights(): {
     setAttempt((n) => n + 1);
   }, []);
 
-  const dismiss = useCallback((id: string, type: DismissType) => {
-    // Optimistic local removal, then fire the API call (swallowing failures).
-    if (type === 'insight') {
-      setInsights((prev) => prev.filter((i) => i.id !== id));
-      void api.ai.dismissInsight(id).catch(() => undefined);
-    } else {
-      setAnomalies((prev) => prev.filter((a) => a.id !== id));
-      void api.ai.dismissAnomaly(id).catch(() => undefined);
-    }
-  }, []);
+  // One guard per id, as AnomalyBanner's per session: a second dismiss of the same id, in
+  // the same frame or while its request is in flight, sends nothing; another id still sends.
+  // ponytail: one small entry per dismissed id for the hook's life; prune if feeds grow large.
+  const [guards] = useState(() => new Map<string, ReturnType<typeof sessionGuard>>());
+
+  const dismiss = useCallback(
+    (id: string, type: DismissType) => {
+      // Optimistic local removal, then fire the API call (swallowing failures).
+      if (type === 'insight') setInsights((prev) => prev.filter((i) => i.id !== id));
+      else setAnomalies((prev) => prev.filter((a) => a.id !== id));
+      const key = `${type}:${id}`;
+      const once = guards.get(key) ?? sessionGuard();
+      guards.set(key, once);
+      void once(queueSession(), () =>
+        (type === 'insight' ? api.ai.dismissInsight(id) : api.ai.dismissAnomaly(id)).then(
+          () => undefined,
+          () => undefined,
+        ),
+      );
+    },
+    [guards],
+  );
 
   return { insights, anomalies, loading, isError, dismiss, refetch };
 }

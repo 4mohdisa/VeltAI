@@ -22215,3 +22215,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:03 Rewrote the prompt to 5 numbered steps, the maximum, after the loop rejected the 7 step prompt.
 - 2026-12-12 00:03 Asked for a soak correction line so the counter history is right (3 after 711 was wrong; 712 red reset it; a clean 714 makes it 1).
 - 2026-12-12 00:03 Ran the exact test paths and tsc, not the full suite, because the checkpoint is later.
+- 2026-12-12 00:04 Chose the useInsights double dismiss bug over the stale header comment: a real user-facing bug outranks a comment fix, and the header fix can wait for a later quiet round.
+- 2026-12-12 00:04 Jev suggested run at 70%, which matches this choice; no second look needed.
+- 2026-12-12 00:04 Round 714 counted as clean (targeted tests, tsc and eslint green, no screen change beyond the busy state), so the soak counter moves from 0 to 1.
+- 2026-12-12 00:04 Full suite not run this round: it is not a checkpoint round, and the change is one hook with its own test. Checkpoint runs stay on the schedule.
+- 2026-12-12 00:04 No new strings, so no es or fr work is needed this round.
