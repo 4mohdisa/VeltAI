@@ -2,6 +2,7 @@
 // reads, with a spinner and no Try again, the same busy state as TodayCard. A first
 // read still shows the skeleton. Runs the real useSchedule, mocking @/lib/api only.
 import { MyScheduleCard } from '@/components/gym/MyScheduleCard';
+import type { WeeklySchedule } from '@/lib/api';
 import en from '@/lib/i18n/locales/en.json';
 import { act, allText, findAll, renderScreen } from './helpers';
 
@@ -20,6 +21,15 @@ jest.mock('expo-router', () => ({
 }));
 
 type Tree = ReturnType<typeof renderScreen>;
+
+/** Every day planned with the same workout, so today's row names it whatever the date. */
+const PLANNED: WeeklySchedule = [0, 1, 2, 3, 4, 5, 6].map((dow) => ({
+  day_of_week: dow,
+  day_name: `Day ${dow}`,
+  is_rest_day: false,
+  template_id: 't1',
+  template: { id: 't1', user_id: 'u', name: 'Push day', estimated_duration_minutes: null, created_at: '', updated_at: '', exercises: [] },
+}));
 
 const settle = async () => {
   await act(async () => {
@@ -44,7 +54,7 @@ test('a first read in flight shows the skeleton, not the notice', async () => {
   expect(notices(tree)).toHaveLength(0);
 });
 
-test('a failed read shows the notice with Try again, keeps it busy while Try again reads, and drops it once the read lands', async () => {
+test('a failed read shows the notice with Try again, keeps it busy while Try again reads, and shows the plan once the read lands', async () => {
   mockGetSchedule.mockRejectedValue(new Error('Bad request'));
   const tree = renderScreen(<MyScheduleCard />);
   await settle();
@@ -55,7 +65,9 @@ test('a failed read shows the notice with Try again, keeps it busy while Try aga
 
   let land: (schedule: unknown) => void = () => undefined;
   mockGetSchedule.mockReturnValue(new Promise((resolve) => (land = resolve)));
-  act(() => (tryAgainIn(tree)[0].props.onPress as () => void)());
+  act(() => {
+    (tryAgainIn(tree)[0].props.onPress as () => void)();
+  });
   await settle();
 
   expect(notices(tree)).toHaveLength(1);
@@ -63,9 +75,10 @@ test('a failed read shows the notice with Try again, keeps it busy while Try aga
   expect(tryAgainIn(tree)).toHaveLength(0);
   expect(skeletonLines(tree)).toBe(0);
 
-  await act(async () => land([]));
+  await act(async () => land(PLANNED));
   await settle();
 
   expect(notices(tree)).toHaveLength(0);
   expect(allText(tree)).toContain(en.gym.mySchedule);
+  expect(allText(tree)).toContain('Push day');
 });

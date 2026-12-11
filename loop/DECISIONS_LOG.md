@@ -22252,3 +22252,12 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:20 Round 721 does not count as clean until tsc and the changed and Food tab suites pass; counter stays at 8 pending this round.
 - 2026-12-12 00:20 Any red result caused by copy or behaviour is recorded and the counter resets, per the soak rule, with the fix decided in a separate round.
 - 2026-12-12 00:20 Candidate MyScheduleCard and worklet warnings are parked until the soak run of 10 clean rounds is either met or reset.
+- 2026-12-12 00:21 Round 722 verified clean, so the soak counter is 9. One more clean round finishes the run of 10.
+- 2026-12-12 00:21 Picked MyScheduleCard busy state: it is the last Gym tab notice in the busy-state series and needs no new strings.
+- 2026-12-12 00:21 Calories card goals product call stays out of soak, because it needs copy in en, es and fr.
+- 2026-12-12 00:21 Kept the rule that a fix round does not count as clean, so the counter only moves on a verified clean round.
+- 2026-12-12 00:21 Rows 36, 39, 41 and 42 stay BUILT. No row is DIFFERENT or PARTIAL, so stop is not allowed yet.
+- 2026-12-12 00:22 Round 723 prompt rewritten after rejection: it now states the loop/phase4 only rule, the no git rule, the protected body files and the allowed file list.
+- 2026-12-12 00:22 Round 723 counts toward the 10 only if tsc, the changed suite and the hydration test pass with zero act warnings and nothing needs fixing.
+- 2026-12-12 00:22 Red results in soak are recorded and not fixed in the same round, so copy and behaviour changes stay out of soak.
+- 2026-12-12 00:22 Candidate 1 chosen: it is the last Gym tab notice and needs no new strings. Candidate 3 needs a product call and copy.
