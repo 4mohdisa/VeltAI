@@ -22236,3 +22236,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:16 Header conflict: the brief's CURRENT STATE says rows 36, 39, 41 and 42 were reopened on 8 Dec, but the notes record them as BUILT with fixes and soak rounds since 677 to 691. Treated the reopen as already handled by those rounds, since no row is DIFFERENT or PARTIAL in the notes. Row 39 stays data only and body files stay untouched. Owner checks stay in OWNER_CHECKS_phase4.md.
 - 2026-12-12 00:16 Soak exit still needs 10 clean rounds in a row. Counter is 5 after round 718 (already logged by the report). Round 719 clean makes it 6.
 - 2026-12-12 00:16 Stop is not allowed: rows 36, 39, 41 and 42 are BUILT, but the soak exit rule is unmet and Isa's brief requires 10 clean soak rounds.
+- 2026-12-12 00:17 Round 719 treated as clean (report says hydration check green, 10 of 10 tests), so the soak counter goes to 6.
+- 2026-12-12 00:17 Chose the act() grep for round 720 because the round 717 test silently failed on that pattern and the same mistake may be elsewhere.
+- 2026-12-12 00:17 Kept the gym busy-state work for later: soak rounds are for checks, not new UI behaviour.
+- 2026-12-12 00:17 Jev ranked the grep task highest (run 90%); agreed on the same reason.
+- 2026-12-12 00:17 Round 720 prompt was rejected for 6 steps (max 5); rewritten to 5 steps with the same task, so the soak counter stays at 6 until this round is clean.
+- 2026-12-12 00:17 Kept the soak round to the unbraced act grep because it is the open recommendation and a silent failure risk, and it needs no new strings.
+- 2026-12-12 00:17 Red copy or behaviour found in soak is recorded, not fixed, to keep soak rounds free of product changes.
+- 2026-12-12 00:17 Candidate 2 and 3 kept for round 721 and later, since round 720 is the current soak step.
