@@ -2,8 +2,9 @@
 // card language: an elevated white card, a CardHeaderRow with the planned-day
 // count, and one row each for today, tomorrow and the day after. Tapping anywhere
 // opens the full week. Self-contained via useSchedule(): a skeleton card while
-// the first read runs, a load-failed notice with retry if it failed, and three
-// rest days when nothing is planned yet.
+// the first read runs, a load-failed notice with retry if it failed (kept, with a
+// spinner in place of Try again, while that retry reads), and three rest days when
+// nothing is planned yet.
 import { useCallback } from 'react';
 import { PixelRatio, View, type TextStyle } from 'react-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
@@ -36,7 +37,8 @@ export function MyScheduleCard() {
     }, [refetch]),
   );
 
-  if (schedule.length === 0 && loading) {
+  // A first read shows the skeleton. A read again after a failed one keeps the notice below.
+  if (schedule.length === 0 && loading && !isError) {
     return (
       <Card variant="elevated" padded={false} style={{ padding: space.lg, gap: space.md }}>
         <Skeleton width="50%" height={18} />
@@ -45,7 +47,7 @@ export function MyScheduleCard() {
       </Card>
     );
   }
-  if (schedule.length === 0 && isError) return <LoadFailedNotice message={t('gym.loadFailed')} onRetry={refetch} />;
+  if (schedule.length === 0 && isError) return <LoadFailedNotice busy={loading} message={t('gym.loadFailed')} onRetry={refetch} />;
 
   const now = new Date();
   const planned = t('gym.daysPlanned', { count: schedule.filter((day) => day.template).length });

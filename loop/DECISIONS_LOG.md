@@ -22207,3 +22207,11 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:00 Round 712 checkpoint is red for one test: the pattern in hydrationErrorScreens.test.ts does not read conditional messages. Fixed in the test, not the screen, because the screen shows the correct failed text.
 - 2026-12-12 00:00 Schedule card busy state (MyScheduleCard.tsx) waits until the checkpoint is green, so the next round is not a second closing check on a red gate.
 - 2026-12-12 00:00 Soak counter stays at 1: rounds 710 and 711 are clean by exact path but count only after a green checkpoint. Round 712 does not count.
+- 2026-12-12 00:02 Chose the schedule card busy state because it is the last Gym tab notice and the checkpoint is green.
+- 2026-12-12 00:02 Soak counter set to 0 after round 712 failed the checkpoint. Clean rounds 710 and 711 do not carry over. Checkpoints do not add to the counter.
+- 2026-12-12 00:02 Stale header comment and soak log fix are folded into round 714 as a log line, not a separate round.
+- 2026-12-12 00:02 Jev advisory run was followed (run 99%). No Isa question needed.
+- 2026-12-12 00:03 Kept the 714 task (MyScheduleCard busy state) because it is the last Gym tab notice and needs no new strings.
+- 2026-12-12 00:03 Rewrote the prompt to 5 numbered steps, the maximum, after the loop rejected the 7 step prompt.
+- 2026-12-12 00:03 Asked for a soak correction line so the counter history is right (3 after 711 was wrong; 712 red reset it; a clean 714 makes it 1).
+- 2026-12-12 00:03 Ran the exact test paths and tsc, not the full suite, because the checkpoint is later.
