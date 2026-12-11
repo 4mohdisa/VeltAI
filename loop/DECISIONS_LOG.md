@@ -22223,3 +22223,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:06 Chose the render check first: round 715 changed a shared hook, and the notes say its screen tests were not run yet. A real regression matters more than the stale comment.
 - 2026-12-12 00:06 Kept the soak counter at 2 until round 716 reports; a red check resets it.
 - 2026-12-12 00:06 Kept the stale comment and the next busy state as the next candidates, one per round.
+- 2026-12-12 00:08 Chose the anomaly dismiss render test: the 715 guard is only covered by its own hook test, and the report flags this gap as the recommended next step.
+- 2026-12-12 00:08 Kept the round to one test file with no source change, so no new strings and no risk to the soak.
+- 2026-12-12 00:08 Header comment fix and CaloriesCard act() warnings stay queued for later rounds; both are small and do not block the soak.
