@@ -1,17 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 723 rewritten and prompted)
+# Lume Loop Notes: Phase 4 (round 724: full checkpoint before stop)
 
 NOT FINISHED until every row is BUILT or EXACT and 10 clean soak rounds run in a row. Branch loop/phase4 only. No git by Claude Code. English only. Never touch src/components/body, BODY3D_PLAN.md or body3d. Never choose stop while any row is DIFFERENT or PARTIAL.
 
 ## Status
 - Rows 36, 39, 41, 42 BUILT (41 owner check pending). No row DIFFERENT or PARTIAL.
-- Checkpoint 713 GREEN: 777 suites, 6,328 tests, tsc 0 errors.
-- Rounds 721 and 722 clean. Soak counter 9.
-- Round 723 was rejected before it ran (prompt lacked the loop/phase4 branch rule). Rewritten and prompted: MyScheduleCard busy state.
+- Checkpoint 713 GREEN: 777 suites, 6,328 tests, tsc 0 errors. Last full run.
+- Rounds 714 to 723 clean (exact-path runs only). Soak counter 10 after round 723.
+- Round 724 is a full checkpoint (tsc and full Jest, no file changes).
 
 ## Next
-1. If 723 is clean, counter becomes 10 and the soak run is complete. Check SOAK_READ_phase4.md has lines for 721, 722 and 723. Then stop.
-2. Red because of real copy or behaviour: do not fix in soak. Record it, reset the counter to 0, decide the fix in a separate round.
-3. Candidates after soak: gesture handler worklet warnings (test only); calories card goals loading and error (product call, needs en, es, fr copy).
+1. If 724 is green: stop. The soak run is complete (counter 10). Check SOAK_READ_phase4.md has lines for 721, 722 and 723.
+2. If 724 is red: do not fix in soak. Record the failure, reset the counter to 0, decide the fix in a separate round.
+3. Candidates after soak (not required for stop): calories card goals loading and error (product call, needs en, es, fr copy); gesture handler worklet warnings (test only).
 4. A fix round never counts as clean. A red checkpoint resets the counter to 0.
 
 ## Owner checks
@@ -38,16 +38,16 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Spinner screen reader copy is the failed text on Macros, gym card, Today card, muscle chart, patterns card, schedule card (needs en, es, fr copy).
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer; slow first read can be refreshed over. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine. Food tab suites print gesture handler worklet warnings. 'HTTP undefined' in three failure messages: probably a mock. VoiceOver may read streak spinner twice (device only). Busy states checked in Jest only. Round 712 has no soak line. useInsights dismiss sends twice if called twice for one id. React warns act only once per file.
+Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer; slow first read can be refreshed over. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine. Food tab suites print gesture handler worklet warnings. 'HTTP undefined' in three failure messages: probably a mock. VoiceOver may read streak spinner twice (device only). Busy states checked in Jest only. Round 712 has no soak line. useInsights dismiss sends twice if called twice for one id. React warns act only once per file. Stale header comment in hydrationErrorScreens.test.ts says streak screen is parked.
 
 ## Decisions
-Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts). Flagged report gets one follow-up; second flag parks the leftover. Prompts: at most 5 numbered steps, one component or screen per round, and every prompt names the loop/phase4 branch rule. Streak spinner reuses dashboard.streakLoading; Try again hidden, not disabled, while the read runs. First read shows the skeleton; only a retry keeps the notice. Spinner text only where the read is streak or gym. No new strings during soak. Checkpoints do not add to the soak counter.
+Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts). Flagged report gets one follow-up; second flag parks the leftover. Prompts: at most 5 numbered steps, one component or screen per round, and every prompt names the loop/phase4 branch rule. Streak spinner reuses dashboard.streakLoading; Try again hidden, not disabled, while the read runs. First read shows the skeleton; only a retry keeps the notice. Spinner text only where the read is streak or gym. No new strings during soak. Checkpoints do not add to the soak counter. Round 724 full checkpoint run before stop (last full run was 713).
 
 ## Gotchas
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths, under bash. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Repo folder is LumeAI, not VeltAI. No git for Claude Code; read .git/HEAD. Run the full suite after any shared hook change. Run hydrationErrorScreens.test.ts after any LoadFailedNotice or copy change. Scope matchers to one notice on the Gym tab. Braced act bodies are needed when the handler returns a promise.
 
 ## Soak
-Counter 9 after clean round 722. Round 723 prompted (rewritten after rejection): MyScheduleCard busy state. One more clean round gives 10. Earlier clean rounds 697 to 720 are in SOAK_READ_phase4.md and do not count toward this run. Checkpoints do not count.
+Counter 10 after clean round 723. Round 724 is a checkpoint (does not count). Earlier clean rounds 697 to 723 are in SOAK_READ_phase4.md.
 
 ## Loop log
-653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 711: busy states across Food, Settings, Privacy, Leaving, streak, insights, Energy, Gym, Summary, Today card, muscle chart, patterns card. 712: checkpoint RED (conditional message pattern). 713: pattern widened, checkpoint GREEN. 714 to 720: clean. 721: CaloriesCard act cleanup (test only). 722: verified clean, counter 9. 723: first prompt rejected for missing branch rule; rewritten and prompted (MyScheduleCard busy state).
+653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 711: busy states across Food, Settings, Privacy, Leaving, streak, insights, Energy, Gym, Summary, Today card, muscle chart, patterns card. 712: checkpoint RED (conditional message pattern). 713: pattern widened, checkpoint GREEN. 714 to 720: clean. 721: CaloriesCard act cleanup (test only). 722: clean. 723: MyScheduleCard busy state, test tightened, clean, counter 10. 724: full checkpoint prompted.
