@@ -22265,3 +22265,6 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:23 No file changes in the checkpoint, so the soak counter is not touched; the counter stays at 10 from clean round 723.
 - 2026-12-12 00:23 If the checkpoint is green, the next round stops. If red, the counter resets to 0 and the failure is decided in a separate fix round.
 - 2026-12-12 00:23 Jev signals (stop 52%, run 42%) read as a near tie. Running one cheap full checkpoint keeps the stop safe; the prompt is advisory only and not mentioned to Claude Code.
+- 2026-12-12 00:24 Stopped after round 724 full checkpoint was green, because the soak exit rule (10 clean rounds) is met and no row is DIFFERENT or PARTIAL.
+- 2026-12-12 00:24 Did not start the optional post soak candidates (calories card goals loading and error, gesture handler worklet warnings) because they need product and native copy decisions or are test only, and are not required for stop.
+- 2026-12-12 00:24 Treated the checkpoint's 779 suites and 6,335 tests as the final gate numbers, replacing the 777 and 6,328 from round 713.
