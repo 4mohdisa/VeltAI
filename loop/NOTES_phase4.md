@@ -1,17 +1,17 @@
-# Lume Loop Notes: Phase 4 (round 721 prepared)
+# Lume Loop Notes: Phase 4 (round 721 prompted)
 
 NOT FINISHED until every row is BUILT or EXACT and 10 clean soak rounds run in a row. Branch loop/phase4 only. No git by Claude Code. English only. Never touch src/components/body, BODY3D_PLAN.md or body3d.
 
 ## Status
 - Rows 36, 39, 41, 42 BUILT (41 owner check pending). No row DIFFERENT or PARTIAL.
 - Checkpoint 713 GREEN: 777 suites, 6,328 tests, tsc 0 errors.
-- Round 719 clean. Soak counter 6.
-- Round 720 prompt was rejected (6 steps, max 5). Rewritten to 5 steps: grep render tests for unbraced act(() => handler()) on promise handlers, fix, lint, Jest, soak line. Not yet run.
+- Round 720 clean (grep for unbraced act on promise handlers: 0 warnings across 239 files). Soak counter 7.
+- Round 721 prompted: CaloriesCard act() warnings in Food tab suites (test only).
 
 ## Next
-1. Round 720 result: clean makes the counter 7. Check SOAK_READ_phase4.md has a line for it.
+1. Round 721 clean makes the counter 8. Check SOAK_READ_phase4.md has a line for it.
 2. Red because of real copy or behaviour: do not fix in soak. Record it, reset the counter, decide the fix in a separate round.
-3. Candidates: CaloriesCard act() warnings in Food tab suites; busy state for MyScheduleCard.
+3. Candidates: MyScheduleCard busy state; gesture handler worklet warnings in Food tab suites.
 4. Need 10 clean rounds in a row. A red checkpoint resets to 0.
 
 ## Owner checks
@@ -38,7 +38,7 @@ Apple Health read scope; scan calibration; Idempotency-Key; hosted unit migratio
 - Spinner screen reader copy is the failed text on Macros, gym card, Today card, muscle chart, patterns card, schedule card (needs en, es, fr copy).
 
 ## Not fixed
-Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer; a slow first read can be refreshed over. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine. Seven suites print act() warnings. Food tab suites print gesture handler worklet warnings. 'HTTP undefined' in three failure messages: probably a mock. VoiceOver may read streak spinner twice (device only). Busy states checked in Jest only. Round 712 has no soak line of its own. useInsights dismiss sends twice if called twice for one id.
+Carbs floored at 0. Setting change during launch read can lose. Shared useApi: older read can land after newer; a slow first read can be refreshed over. Training days never reach server. Heavy user on low target: protein and fat exceed calories. Signed-out lume://food still opens. training-days.tsx:40 Continue may double push Cuisine. Seven suites print act() warnings (CaloriesCard on Food tab is the lead). Food tab suites print gesture handler worklet warnings (184 in round 716). 'HTTP undefined' in three failure messages: probably a mock. VoiceOver may read streak spinner twice (device only). Busy states checked in Jest only. Round 712 has no soak line of its own. useInsights dismiss sends twice if called twice for one id. React warns act only once per file and only on paths tests run.
 
 ## Decisions
 Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk first; 404 means deleted. Only src/lib/purchases/revenuecat.ts imports RevenueCat. No health or body values in analytics. Analytics off by default. AI consent per account. Legal links open lume.fit. Manual entries win over Health. Health read off by default. Unknown numbers show a dash, never zero. Body weight band 30 to 300 kg. Live AI only in row 20 and owner checks, 30 a day. Jev advisory only. Double push fix: usePushOnce (src/lib/nav.ts). Back and Close re-arm on next frame. Push guards live in shared components. Ownership guard per account or session (src/lib/ownerGuard.ts). Flagged report gets one follow-up; second flag parks the leftover. Prompts: at most 5 numbered steps, one component or screen per round. Streak spinner reuses dashboard.streakLoading; Try again hidden, not disabled, while the read runs. First read shows the skeleton; only a retry keeps the notice. No new strings during soak. Checkpoints do not add to the soak counter.
@@ -47,7 +47,7 @@ Calorie floor 1500 (1200 female). Custom goals per account. Deletion: Clerk firs
 Node 22 at ~/.nvm/versions/node/v22.23.5/bin. TZ Australia/Adelaide. Jest: --selectProjects node render --ci, exact paths, under bash. Never toEqual on render nodes. Local expo-router mocks must define useFocusEffect if the screen uses usePushOnce. Screens importing @clerk/clerk-expo need the Clerk mock or Jest hangs. Repo folder is LumeAI, not VeltAI. No git for Claude Code; read .git/HEAD. Run the full suite after any shared hook change. Run hydrationErrorScreens.test.ts after any LoadFailedNotice or copy change. The Gym tab repeats the same failed text in several notices; scope matchers to one notice. Braced act bodies are needed when the handler returns a promise.
 
 ## Soak
-Counter 6 after clean round 719. Round 720 (rewritten unbraced act grep) pending. Earlier clean rounds 697 to 719 are in SOAK_READ_phase4.md and do not count toward the current run of 10. Checkpoints do not count.
+Counter 7 after clean round 720. Round 721 (CaloriesCard act cleanup) prompted. Need 3 more clean rounds (721, 722, 723) for 10. Earlier clean rounds 697 to 720 are in SOAK_READ_phase4.md and do not count toward the current run of 10. Checkpoints do not count.
 
 ## Loop log
-653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 711: busy states across Food, Settings, Privacy, Leaving, streak, insights, Energy, Gym, Summary, Today card, muscle chart, patterns card. 712: checkpoint RED (conditional message pattern). 713: pattern widened, checkpoint GREEN. 714 to 719: clean. 720: prompt rejected for 6 steps, rewritten to 5, pending.
+653 to 691: fixes, clean rounds, checkpoints. 677: row 42 BUILT. 679: row 36 BUILT. 682: row 39 BUILT. 683, 684: row 41 BUILT, owner check pending. 685 to 711: busy states across Food, Settings, Privacy, Leaving, streak, insights, Energy, Gym, Summary, Today card, muscle chart, patterns card. 712: checkpoint RED (conditional message pattern). 713: pattern widened, checkpoint GREEN. 714 to 720: clean (720 grep check found no unawaited act warnings). 721: prompted.

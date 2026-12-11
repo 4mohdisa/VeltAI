@@ -22244,3 +22244,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:17 Kept the soak round to the unbraced act grep because it is the open recommendation and a silent failure risk, and it needs no new strings.
 - 2026-12-12 00:17 Red copy or behaviour found in soak is recorded, not fixed, to keep soak rounds free of product changes.
 - 2026-12-12 00:17 Candidate 2 and 3 kept for round 721 and later, since round 720 is the current soak step.
+- 2026-12-12 00:19 Chose the CaloriesCard act() cleanup because the last report recommended it, it is test only, and it does not add strings or change behaviour during soak.
+- 2026-12-12 00:19 Kept the prompt at 5 numbered steps, per the notes rule, one component per round.
+- 2026-12-12 00:19 Soak counter goes 7 to 8 on clean 721; 10 clean rounds in a row are needed, so 722 and 723 must also be clean.
+- 2026-12-12 00:19 No owner checks added this round.

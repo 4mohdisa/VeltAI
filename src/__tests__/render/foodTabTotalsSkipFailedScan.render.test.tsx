@@ -8,7 +8,7 @@ import { SafeAreaProvider, type Metrics } from 'react-native-safe-area-context';
 import FoodLogScreen from '@/app/(tabs)/food';
 import type { StoredMeal } from '@/lib/data';
 import { useFoodLog } from '@/lib/data';
-import { findAll, renderScreen } from './helpers';
+import { act, findAll, renderScreen } from './helpers';
 
 jest.mock('@/lib/data', () => ({
   ...jest.requireActual('@/lib/data'),
@@ -40,13 +40,17 @@ const LUNCH: StoredMeal = {
   ],
 };
 
-test('a failed scan stays in the list but adds nothing to the calories card or the meal subtotal', () => {
+test('a failed scan stays in the list but adds nothing to the calories card or the meal subtotal', async () => {
   (useFoodLog as jest.Mock).mockReturnValue({ data: [LUNCH], isLoading: false, error: null, refetch: jest.fn() });
   const tree = renderScreen(
     <SafeAreaProvider initialMetrics={METRICS}>
       <FoodLogScreen />
     </SafeAreaProvider>,
   );
+  // The calories card's goals read settles inside act, not after the test.
+  await act(async () => {
+    await new Promise((r) => setImmediate(r));
+  });
 
   expect(findAll(tree, (p) => p.children === 'Pasta').length).toBeGreaterThan(0);
   expect(findAll(tree, (p) => p.variant === 'statLarge')[0].props.children).toBe('300');
