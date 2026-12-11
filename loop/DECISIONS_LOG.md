@@ -22248,3 +22248,7 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:19 Kept the prompt at 5 numbered steps, per the notes rule, one component per round.
 - 2026-12-12 00:19 Soak counter goes 7 to 8 on clean 721; 10 clean rounds in a row are needed, so 722 and 723 must also be clean.
 - 2026-12-12 00:19 No owner checks added this round.
+- 2026-12-12 00:20 Chose the follow-up verification because the automatic flag said the type check or tests were not run for round 721; this is the one allowed follow-up for that task.
+- 2026-12-12 00:20 Round 721 does not count as clean until tsc and the changed and Food tab suites pass; counter stays at 8 pending this round.
+- 2026-12-12 00:20 Any red result caused by copy or behaviour is recorded and the counter resets, per the soak rule, with the fix decided in a separate round.
+- 2026-12-12 00:20 Candidate MyScheduleCard and worklet warnings are parked until the soak run of 10 clean rounds is either met or reset.
