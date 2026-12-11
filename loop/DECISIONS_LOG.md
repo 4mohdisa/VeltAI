@@ -22226,3 +22226,8 @@ Round 1655: npm run verify exit 0 on Node 22 (tsc, Jest, Go race uncached, migra
 - 2026-12-12 00:08 Chose the anomaly dismiss render test: the 715 guard is only covered by its own hook test, and the report flags this gap as the recommended next step.
 - 2026-12-12 00:08 Kept the round to one test file with no source change, so no new strings and no risk to the soak.
 - 2026-12-12 00:08 Header comment fix and CaloriesCard act() warnings stay queued for later rounds; both are small and do not block the soak.
+- 2026-12-12 00:15 Round 718 takes the stale header comment: smallest change, one file, no logic, keeps the soak clean and counts toward the run of 10.
+- 2026-12-12 00:15 Counter is 4 after clean round 717 (SOAK_READ_phase4.md has the line). Six more clean rounds are needed before the exit rule.
+- 2026-12-12 00:15 Unbraced act() grep and CaloriesCard act() warnings are queued for later soak rounds, one per round.
+- 2026-12-12 00:15 Three old node processes noted by Claude Code are left alone; they are not part of this loop's work and killing processes is not needed for progress. Isa to check when convenient.
+- 2026-12-12 00:15 No simulator flow this round: the brief allows simulator runs only in row 23 and the soak rows, and this is a comment-only change.

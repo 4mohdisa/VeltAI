@@ -1,12 +1,10 @@
-// Every screen that reads through useHydration says so when the read fails.
-//
-// The hook now reports a real error (see render/hydrationErrorState). This pins
-// the other half: each non-parked caller renders LoadFailedNotice rather than
-// letting whatever the store already held pass as current.
-//
-// The parked screens (gym/streak, gym/history, gym/freeze) are deliberately NOT
-// in this list — they only read `data` and must not be edited. That gap is
-// recorded in DECISIONS.md rather than papered over here.
+// Failed reads say so, honestly. Reads the screens' source text:
+// - each useHydration caller (CALLERS) renders LoadFailedNotice on a real error,
+//   rather than letting what the store already held pass as current;
+// - on those screens plus the streak and Energy screens (NOTICE_SCREENS), every
+//   notice's message, both sides of a conditional t(loading ? ... : ...) included,
+//   names what failed, claims no cause, and has en, es and fr copy;
+// - since round 712, a notice this file cannot read fails the test, not skips it.
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
